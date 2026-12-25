@@ -313,6 +313,13 @@ def main() -> int:
             html_violations += 1
             err(f"{html_name}:{line}: HTML-Coverage fehlt (<{tag}>): \"{excerpt}\"")
 
+    # 4e. Negativ-Guard alte Kapazitaetsformel (m2/P0-5)
+    old_formula_re = re.compile(r"15[.,\s]?000\s*\+\s*52\s*[×x]\s*km")
+    scan_files = [ROOT / "data" / "sources.json"] + sorted((ROOT / "i18n").glob("*/paper.json")) + sorted((ROOT / "i18n").glob("*/data_overlay.json"))
+    for sp in scan_files:
+        if sp.exists() and old_formula_re.search(sp.read_text(encoding="utf-8")):
+            err(f"{sp.relative_to(ROOT)}: veraltete Kapazitaetsformel '15.000 + 52 x km' gefunden (P0-1: 5.760 LKW-Aeq./Tag)")
+
     # 5. Glossar
     glossary = parsed.get(ROOT / "i18n" / "glossary.json", {})
     terms = glossary.get("terms", []) if isinstance(glossary, dict) else []

@@ -243,6 +243,18 @@ def main() -> int:
         for rel in ["OUTREACH_ENTWUERFE_Baulos0.md", "LOI_MUSTER_Baulos0.md", "GOVERNANCE_SCE_ECKPOINTS.md", "REGULATORY_ROADMAP_Baulos0.md"]:
             if rel not in wt:
                 errors.append(f"Portal-/Outreach-Gate: {rel} fehlt im Pages-Copy-Schritt")
+    # 8a. Quellen-URL-Hygiene (m1/P0-5)
+    src_text = (ROOT / "data" / "sources.json").read_text(encoding="utf-8")
+    if "tsb-europa-backbone/tsb-europa-backbone" in src_text:
+        errors.append("Quellen-Gate: doppelter Repo-Pfad in data/sources.json")
+    for ip in sorted((ROOT / "i18n").glob("*/paper.json")):
+        if "tsb-europa-backbone/tsb-europa-backbone" in ip.read_text(encoding="utf-8"):
+            errors.append(f"Quellen-Gate: doppelter Repo-Pfad in {ip.relative_to(ROOT)}")
+    for sid in ("src_uba_texte_50_2022", "src_scsne_2026"):
+        entry = next((s for s in (sources_doc.get("sources") or []) if s.get("id") == sid), None)
+        if entry is not None and entry.get("url_status") != "unverified_url":
+            errors.append(f"Quellen-Gate: {sid} braucht status unverified_url oder verifizierten Permalink")
+
     # 8b. Chart-Export & Drift-Guard (P0)
     import hashlib as _hashlib
     chart_path = ROOT / "data" / "chart_series.json"

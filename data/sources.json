@@ -560,7 +560,9 @@
       "url": "https://www.umweltbundesamt.de/publikationen/preiselastizitaeten-der-verkehrsnachfrage",
       "additional_urls": [],
       "claims": "Empirische Einordnung von Preis- und Verlagerungselastizitäten im Straßengüterverkehr zur Abgrenzung der exogenen reliefRules-Szenarioannahmen (M7).",
-      "values": {}
+      "values": {},
+      "url_status": "unverified_url",
+      "locator_note": "URL bei Review-Runde 2 nicht erreichbar (404); Permalink/Archivlink vor Primärzitat nachzutragen."
     },
     {
       "id": "src_svr_jg_2024_25",
@@ -604,7 +606,9 @@
       "url": "https://www.seine-nord-europe.fr/",
       "additional_urls": [],
       "claims": "Canal Seine-Nord Europe im aktiven Bau (u. a. Schleusen Montmacq/Oisy-le-Verger, Somme-Kanalbrücke vergeben); Inbetriebnahme 2033–2034; komplementäre Wasserstraßen-Anbindung Paris–Nordseehäfen, kein Parallelbau.",
-      "values": {}
+      "values": {},
+      "url_status": "unverified_url",
+      "locator_note": "URL bei Review-Runde 2 mit Timeout; Baufortschrittsberichte 2026 vor Primärzitat über Permalink/Archiv verifizieren."
     },
     {
       "id": "src_rail_baltica_2026",

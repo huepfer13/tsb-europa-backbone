@@ -3,10 +3,14 @@ message: "Wenn Sie dieses Arbeitspapier, das Simulationsmodell oder das SCE-Fina
 type: software
 title: "TSB Europa-Backbone: Gekoppelter Güter- und HGÜ-Korridor mit genossenschaftlicher Finanzierungsarchitektur (SCE) und Pilot-Nukleus Baulos 0"
 version: "1.2.0"
+draft_attribution: true
+attribution_notes: "TODO: reale Autor:innen, Affiliationen und ORCID vor externer Zitation ergaenzen; Projekt Hardtoneselector ist ein Pseudonym/Projektalias."
 date-released: "2026-12-25"
 repository-code: "https://github.com/huepfer13/tsb-europa-backbone"
 url: "https://huepfer13.github.io/tsb-europa-backbone/"
 license: "MIT"
+funding: "TODO: Finanzierung/Sponsoren offenlegen (keine erfundenen Angaben)."
+conflicts_of_interest: "TODO: Interessenkonflikte offenlegen (keine erfundenen Angaben)."
 authors:
   - alias: "hardtoneselector"
     name-particle: ""
