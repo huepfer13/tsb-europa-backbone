@@ -254,8 +254,10 @@ def main() -> int:
             errors.append(f"Quellen-Gate: doppelter Repo-Pfad in {ip.relative_to(ROOT)}")
     for sid in ("src_uba_texte_50_2022", "src_scsne_2026"):
         entry = next((s for s in (sources_doc.get("sources") or []) if s.get("id") == sid), None)
-        if entry is not None and entry.get("url_status") != "unverified_url":
-            errors.append(f"Quellen-Gate: {sid} braucht status unverified_url oder verifizierten Permalink")
+        if entry is not None and entry.get("url_status") not in ("unverified_url", "verified"):
+            errors.append(f"Quellen-Gate: {sid} braucht status verified oder unverified_url")
+        if entry is not None and entry.get("url_status") == "unverified_url":
+            warnings.append(f"Quellen-Gate: {sid} bleibt unverified_url (Permalink/Archiv offen)")
 
     # 8b. Chart-Export & Drift-Guard (P0)
     import hashlib as _hashlib

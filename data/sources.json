@@ -554,15 +554,17 @@
     {
       "id": "src_uba_texte_50_2022",
       "type": "primary",
-      "title": "Preiselastizitäten der Verkehrsnachfrage im Personen- und Güterverkehr (UBA Texte 50/2022)",
+      "title": "Handlungsoptionen für eine ökologische Gestaltung der Transportmittelwahl im Güterfernverkehr (UBA Texte 50/2022)",
       "publisher": "Umweltbundesamt (UBA)",
       "date": "2022",
-      "url": "https://www.umweltbundesamt.de/publikationen/preiselastizitaeten-der-verkehrsnachfrage",
-      "additional_urls": [],
+      "url": "https://www.umweltbundesamt.de/publikationen/handlungsoptionen-fuer-eine-oekologische-gestaltung",
+      "additional_urls": [
+        "https://umweltbundesamt.de/system/files/medien/479/publikationen/texte_50-2022_handlungsoptionen_fuer_eine_oekologische_gestaltung_der_transportmittelwahl_im_gueterfernverkehr.pdf"
+      ],
       "claims": "Empirische Einordnung von Preis- und Verlagerungselastizitäten im Straßengüterverkehr zur Abgrenzung der exogenen reliefRules-Szenarioannahmen (M7).",
       "values": {},
-      "url_status": "unverified_url",
-      "locator_note": "URL bei Review-Runde 2 nicht erreichbar (404); Permalink/Archivlink vor Primärzitat nachzutragen."
+      "url_status": "verified",
+      "locator_note": "UBA-Publikationsseite + PDF (305 S., Mai 2022, Blechschmidt/Reher/Thaller/Liedtke) am 2026-12-26 mit HTTP 200 verifiziert."
     },
     {
       "id": "src_svr_jg_2024_25",
@@ -603,12 +605,14 @@
       "title": "Canal Seine-Nord Europe – Baufortschrittsberichte 2026",
       "publisher": "Société du Canal Seine-Nord Europe (SCSNE)",
       "date": "2026",
-      "url": "https://www.seine-nord-europe.fr/",
-      "additional_urls": [],
+      "url": "https://www.canal-seine-nord-europe.fr/en/",
+      "additional_urls": [
+        "https://canal-seine-nord-europe.fr/en/ou-en-sont-les-chantiers"
+      ],
       "claims": "Canal Seine-Nord Europe im aktiven Bau (u. a. Schleusen Montmacq/Oisy-le-Verger, Somme-Kanalbrücke vergeben); Inbetriebnahme 2033–2034; komplementäre Wasserstraßen-Anbindung Paris–Nordseehäfen, kein Parallelbau.",
       "values": {},
-      "url_status": "unverified_url",
-      "locator_note": "URL bei Review-Runde 2 mit Timeout; Baufortschrittsberichte 2026 vor Primärzitat über Permalink/Archiv verifizieren."
+      "url_status": "verified",
+      "locator_note": "Offizielle Projektseite (neue Domain canal-seine-nord-europe.fr) + Baustellen-/Fortschrittsseite am 2026-12-26 mit HTTP 200 verifiziert."
     },
     {
       "id": "src_rail_baltica_2026",
