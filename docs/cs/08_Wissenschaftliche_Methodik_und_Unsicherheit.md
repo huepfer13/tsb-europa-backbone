@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Vědecká metodika, nejistota a falzifikovatelnost
 
-> **Stav:** M1 (metodika, Monte Carlo nejistota, zdroje) je implementováno. Rozšíření PTDF/LODF/EENS v `js/power_simulation.js` je specifikováno jako M2 a zatím není implementováno.
+> **Stav:** M1 (metodika, Monte Carlo nejistota, zdroje) a M2 (PTDF/LODF/EENS jádro v `js/power_core.mjs`, UMD vrstva `js/power_simulation.js`, sada fixture `tests/power_simulation.test.mjs`, CI audit `coupling-rent-audits`) jsou implementovány. Vlna 2 doplňuje jednoznačný znaménkový nákladový ledger s oddělenými fyzikálními základnami, rozkladem vazební renty (nákladová synergie vs. fyzikální síťová interakce) a double-counting guard včetně fault-injection důkazu.
 
 ## 1. Taxonomie modelu: co je pozorováno, plánováno a předpokládáno
 
@@ -76,6 +76,12 @@
 
 `ΔW_TSB = W_TSB − W_0`, `ΔW_HVDC = W_HVDC − W_0`, `ΔW_joint = W_joint − W_0` a **`ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`**. `ΔW_syn > 0`: skutečná synergie (sdílená trasa, nižší fixní náklady, vyhnuté dvojí zásahy); `ΔW_syn < 0`: kanibalizace/zesílení úzkého místa. Horizont, diskontní sazba (1,8 % vs. 3,0 %) a seed jsou ve všech čtyřech bězích shodné.
 
+#### 3.4.1 Jednoznačný nákladový ledger a anti-double-counting
+
+Každý ze čtyř běhů je veden jako znaménkově orientovaný ledger současné hodnoty (`cost_ledger`, mil. €); součet PV řádků `transport_benefit`, `transport_opex`, `tsb_capex`, `grid_redispatch_cost`, `grid_eens_cost`, `pv_energy_value` a `shared_corridor_cost_synergy` přesně odpovídá blahobytu `W` (tolerance `< 1e-3` mil. €). Vazební renta se rozkládá jako `ΔW_syn = ΔW_Kostensynergie + ΔW_fyzická_síťová_interakce + ΔW_transport_CAPEX_reziduum`; reziduum musí být nulové. Nákladová synergie ze sdílené trasy/koridoru (`shared_corridor_cost_synergy`) vzniká pouze v běhu `joint`, kdežto fyzická síťová interakce vzniká výhradně z interakcí nákladů na redispečink/EENS a hodnoty FV energie mezi dopravou/sektorovým propojením a sítí (v referenčním běhu bez dopravních/sektorových efektů může být renta zcela nákladovou synergií).
+
+Disjunktní základny zamezují dvojímu započtení: redispečink se oceňuje pouze na `edge_curtailment_mw + converter_curtailment_mw + sector_uncoupled_mw`; ostrovní/bilanční odchylky (`island_imbalance_mw`) se navíc neoceňují jako redispečink, zatímco EENS vychází pouze z neobsloužené energie (`eens_volume_mwh`). Hodnota FV energie je samostatná řádka (`capacity_mwp × plné hodiny × €/kWh`) a nepřičítá se k dopravnímu užitku; dopravní užitek (CO₂ + externí náklady), OPEX a CAPEX zůstávají oddělené. Deterministický guard (`double_counting_guard`) kontroluje všechny identity ledgeru/rozkladu a pravidla základen; fault-injection testy (`options.ledgerFaultInjection`: `island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) ověřují, že porušená pravidla jsou detekována.
+
 ### 3.5 Rozhraní modulu a sada fixture (`node --test`)
 
 Čistá funkce `computePowerSimulation({ grid, costModel, trafficState, snapshot, preset, contingencies, options, regime, n1Mode })` bez přístupu k DOM; deterministická, nezávislá na locale (surové hodnoty shodné pod `de-DE`/`en-US`/`cs-CZ`/`pl-PL`). Fixtures:
@@ -84,6 +90,7 @@
 3. **Smlouva snímku/záložního režimu:** 503/timeout/chybějící pole/zaměněné jednotky → `status: "fallback"`, `show_live_badge: false`, `reference_flow_type: "cbpf"`, funkční simulace.
 4. **Saturace měniče:** příliv > `converter_gw`/`hvdc_capacity_gw` → tlumení, curtailment > 0, energetická bilance přesně.
 5. **Kontrafaktuály:** identita vazební renty `< 1e-3` mil. €; monotonie při diskontní sazbě 1,8 % → 3,0 %.
+6. **Nákladový ledger & fault injection:** identity ledgeru `< 1e-3` mil. €, `double_counting_guard.ok === true`, přesný rozklad vazební renty; fault injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) musí spustit guard.
 
 ## 4. Falzifikovatelnost a omezení
 

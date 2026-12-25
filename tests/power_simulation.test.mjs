@@ -93,6 +93,26 @@ function exportAuditIfRequested() {
     dW_syn: result.dW_syn,
     identity_residual_meur: identityResidual,
     identity_ok: Math.abs(identityResidual) < 1e-3,
+    coupling_rent_cost_synergy_meur: result.coupling_rent_cost_synergy_meur,
+    coupling_rent_physical_interaction_meur: result.coupling_rent_physical_interaction_meur,
+    coupling_rent_transport_capex_residual_meur: result.coupling_rent_transport_capex_residual_meur,
+    coupling_rent_decomposition_residual_meur: result.coupling_rent_decomposition_residual_meur,
+    double_counting_guard_ok: result.double_counting_guard.ok,
+    ledger_invariants: result.double_counting_guard.invariants,
+    cost_ledger_coupling_rent: result.cost_ledger.coupling_rent,
+    cost_ledger_runs: Object.fromEntries(
+      ['baseline', 'tsb_only', 'hvdc_only', 'joint'].map((key) => {
+        const r = result.cost_ledger.runs[key];
+        return [key, {
+          welfare_meur: r.welfare_meur,
+          annual_net_mio_eur: r.annual_net_mio_eur,
+          pv_mio_eur: r.pv_mio_eur,
+          physical_bases: r.physical_bases,
+          shared_corridor_basis: r.shared_corridor_basis,
+          basis_flags: r.basis_flags
+        }];
+      })
+    ),
     counterfactuals: {
       baseline: {
         welfare_meur: result.counterfactuals.baseline.welfare_meur,
@@ -493,4 +513,147 @@ test('F3.4: Null-Injektion liefert Null-Flüsse, Null-Curtailment und Null-Koppl
   assert.ok(Math.abs(identityResidual) <= 1e-3, `Identitätsresiduum ${identityResidual}`);
   assert.ok(Number.isFinite(Number(res.eens_mwh)));
   assert.equal(res.kcl_max_residual_gw < 1e-6, true);
+});
+
+// ---------------------------------------------------------------------------
+// Welle 2: Eindeutiges Kosten-Ledger, Anti-Double-Counting, Fault-Injection
+// ---------------------------------------------------------------------------
+test('Welle 2: Kosten-Ledger-Identitäten, getrennte Basen und Kopplungsrenten-Zerlegung', () => {
+  const res = computePowerSimulation({
+    grid: powerGrid, costModel, trafficState: null, snapshot: liveSnapshot,
+    preset: 'wind_north', contingencies: [],
+    options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+    regime: 'joint', n1Mode: 'lodf'
+  });
+  assert.ok(res.cost_ledger, 'cost_ledger fehlt');
+  assert.equal(res.cost_ledger, res.ledger);
+  assert.deepEqual(Object.keys(res.cost_ledger.runs).sort(), ['baseline', 'hvdc_only', 'joint', 'tsb_only']);
+  assert.equal(res.double_counting_guard.ok, true);
+  assert.deepEqual(res.double_counting_guard.violations, []);
+  for (const value of Object.values(res.double_counting_guard.invariants)) assert.equal(value, true);
+
+  const pvLines = ['transport_benefit', 'transport_opex', 'tsb_capex', 'grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value', 'shared_corridor_cost_synergy'];
+  const annualLines = ['transport_benefit', 'transport_opex', 'grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value', 'shared_corridor_cost_synergy'];
+  for (const key of ['baseline', 'tsb_only', 'hvdc_only', 'joint']) {
+    const run = res.cost_ledger.runs[key];
+    const pvSum = pvLines.reduce((sum, line) => sum + Number(run.pv_mio_eur[line] || 0), 0);
+    const annualSum = annualLines.reduce((sum, line) => sum + Number(run.annual_mio_eur_per_year[line] || 0), 0);
+    assert.ok(Math.abs(run.welfare_meur - pvSum) < 1e-3, `${key}: PV-Ledger-Identität`);
+    assert.ok(Math.abs(run.annual_net_mio_eur - annualSum) < 1e-3, `${key}: Jahres-Ledger-Identität`);
+    assert.ok(Math.abs(run.pv_mio_eur.sum_residual_meur) < 1e-3, `${key}: Summenresiduum`);
+    assert.equal(run.basis_flags.traffic_benefit_includes_pv, false);
+    assert.equal(run.basis_flags.redispatch_includes_island, false);
+    assert.equal(run.basis_flags.shared_corridor_scope, 'joint_only');
+    assert.ok(Math.abs(run.physical_bases.redispatch_basis_residual_mw) < 1e-3, `${key}: Curtailment-Basis`);
+    if (key !== 'joint') {
+      assert.ok(Math.abs(run.shared_corridor_basis.annual_saving_mio_eur_per_year) < 1e-9, `${key}: Kostensynergie darf nur im joint-Lauf stehen`);
+    }
+  }
+
+  const coupling = res.cost_ledger.coupling_rent;
+  assert.ok(Math.abs(coupling.identity_residual_meur) < 1e-3);
+  assert.ok(Math.abs(coupling.decomposition_residual_meur) < 1e-3);
+  assert.ok(Math.abs(res.coupling_rent_meur - (res.dW_joint - (res.dW_TSB + res.dW_HVDC))) < 1e-3);
+  assert.ok(Math.abs(
+    res.coupling_rent_meur -
+    (coupling.cost_synergy_meur + coupling.physical_network_interaction_meur + coupling.transport_and_capex_residual_meur)
+  ) < 1e-3);
+  assert.ok(Math.abs(res.coupling_rent_cost_synergy_meur - coupling.cost_synergy_meur) < 1e-9);
+  assert.ok(Math.abs(res.coupling_rent_physical_interaction_meur - coupling.physical_network_interaction_meur) < 1e-9);
+  assert.ok(Math.abs(coupling.cost_synergy_meur - res.cost_ledger.runs.joint.pv_mio_eur.shared_corridor_cost_synergy) < 1e-3);
+  assert.ok(Math.abs(res.coupling_rent_transport_capex_residual_meur) < 1e-3);
+});
+
+test('Welle 2: Fault-Injection erkennt Doppelzählung (Shared-Corridor, PV im Verkehrsnutzen, Insel-Redispatch)', () => {
+  const baseInput = {
+    grid: powerGrid, costModel, trafficState: null, snapshot: liveSnapshot,
+    preset: 'wind_north', contingencies: [],
+    options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+    regime: 'joint', n1Mode: 'lodf'
+  };
+  const normal = computePowerSimulation(baseInput);
+  assert.equal(normal.double_counting_guard.ok, true);
+
+  // Fault 1: Kostensynergie fälschlich in allen Netzläufen
+  const sharedFault = computePowerSimulation({
+    ...baseInput,
+    options: { ...baseInput.options, ledgerFaultInjection: 'shared_corridor_all_runs' }
+  });
+  assert.equal(sharedFault.double_counting_guard.ok, false);
+  assert.ok(sharedFault.double_counting_guard.violations.includes('shared_corridor_only_joint'));
+  assert.ok(sharedFault.cost_ledger.runs.hvdc_only.shared_corridor_basis.annual_saving_mio_eur_per_year > 0);
+
+  // Fault 2: PV-Energiewert zusätzlich im Verkehrsnutzen
+  const trafficWithPv = { kpis: { tsbKm: 150 }, motorways: {}, edges: {}, terminals: {} };
+  const pvInput = { ...baseInput, trafficState: trafficWithPv };
+  const pvNormal = computePowerSimulation(pvInput);
+  assert.equal(pvNormal.double_counting_guard.ok, true);
+  const pvFault = computePowerSimulation({
+    ...pvInput,
+    options: { ...pvInput.options, ledgerFaultInjection: 'pv_in_traffic' }
+  });
+  assert.equal(pvFault.double_counting_guard.ok, false);
+  assert.ok(pvFault.double_counting_guard.violations.includes('pv_value_not_in_traffic'));
+  assert.equal(pvFault.cost_ledger.runs.joint.basis_flags.traffic_benefit_includes_pv, true);
+  const pvLine = pvNormal.cost_ledger.runs.joint.annual_mio_eur_per_year.pv_energy_value;
+  assert.ok(pvLine > 0);
+  assert.ok(
+    pvFault.cost_ledger.runs.joint.annual_mio_eur_per_year.transport_benefit -
+    pvNormal.cost_ledger.runs.joint.annual_mio_eur_per_year.transport_benefit >
+    pvLine * 0.99
+  );
+
+  // Fault 3: Inselbilanz zusätzlich als Redispatch bepreist (Überlappung mit EENS)
+  const islandGrid = {
+    zones: [{ id: 'A' }, { id: 'B' }, { id: 'C' }],
+    ac_edges: [{ id: 'AC_AB', from: 'A', to: 'B', capacity_gw: 2, reactance_pu: 0.1 }],
+    injections: { A: 1, B: 0, C: -1 }
+  };
+  const islandInput = {
+    grid: islandGrid, costModel, trafficState: null, snapshot: liveSnapshot,
+    preset: 'wind_north', contingencies: [],
+    options: { stage: 0, discountRate: DISCOUNT_RATE, computeN1: false },
+    regime: 'joint', n1Mode: 'lodf'
+  };
+  const islandNormal = computePowerSimulation(islandInput);
+  assert.ok(islandNormal.kpis.islandImbalanceMw > 0);
+  assert.ok(islandNormal.eens_mwh > 0);
+  assert.equal(islandNormal.double_counting_guard.ok, true);
+  const islandFault = computePowerSimulation({
+    ...islandInput,
+    options: { ...islandInput.options, ledgerFaultInjection: 'island_double_count' }
+  });
+  assert.equal(islandFault.double_counting_guard.ok, false);
+  assert.ok(islandFault.double_counting_guard.violations.includes('redispatch_eens_disjoint'));
+  assert.ok(islandFault.double_counting_guard.violations.includes('curtailment_basis_exact'));
+  assert.ok(islandFault.cost_ledger.runs.joint.physical_bases.redispatch_basis_residual_mw > 0);
+});
+
+test('Welle 2: PV-Energiewert = MWp × Volllaststunden, getrennt vom Verkehrsnutzen', () => {
+  const trafficWithPv = { kpis: { tsbKm: 150 }, motorways: {}, edges: {}, terminals: {} };
+  const res = computePowerSimulation({
+    grid: powerGrid, costModel, trafficState: trafficWithPv, snapshot: liveSnapshot,
+    preset: 'wind_north', contingencies: [],
+    options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+    regime: 'joint', n1Mode: 'lodf'
+  });
+  assert.equal(res.double_counting_guard.ok, true);
+  const joint = res.cost_ledger.runs.joint;
+  assert.ok(Math.abs(joint.pv_basis.capacity_mwp - 150) < 1e-9);
+  assert.ok(Math.abs(joint.pv_basis.full_load_hours - 950) < 1e-9);
+  assert.ok(Math.abs(joint.pv_basis.annual_generation_mwh - 142500) < 1e-6);
+  assert.ok(Math.abs(joint.pv_basis.annual_value_mio_eur_per_year - 19.95) < 1e-9);
+  assert.ok(Math.abs(joint.annual_mio_eur_per_year.pv_energy_value - 19.95) < 1e-6);
+  assert.ok(Math.abs(joint.pv_mio_eur.pv_energy_value - 19.95 * joint.pv_factor) < 1e-3);
+  assert.ok(Math.abs(joint.annual_mio_eur_per_year.transport_benefit - 191.394) < 1e-6);
+  assert.equal(joint.basis_flags.traffic_benefit_includes_pv, false);
+  assert.ok(Math.abs(res.cost_ledger.runs.hvdc_only.annual_mio_eur_per_year.pv_energy_value) < 1e-9);
+  assert.ok(Math.abs(res.cost_ledger.runs.baseline.annual_mio_eur_per_year.pv_energy_value) < 1e-9);
+  // Mit realem Sektor-/PV-Effekt muss die Zerlegung physische Netzinteraktion tatsächlich isolieren.
+  assert.ok(Math.abs(res.coupling_rent_physical_interaction_meur) > 1e-6, 'physische Netzinteraktion muss ausgewiesen werden');
+  assert.ok(Math.abs(res.coupling_rent_cost_synergy_meur) > 1e-6, 'Kostensynergie muss ausgewiesen werden');
+  assert.ok(Math.abs(
+    res.coupling_rent_meur -
+    (res.coupling_rent_cost_synergy_meur + res.coupling_rent_physical_interaction_meur + res.coupling_rent_transport_capex_residual_meur)
+  ) < 1e-3);
 });

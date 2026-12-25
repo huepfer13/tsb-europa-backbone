@@ -1,6 +1,6 @@
 # TSB Europe Backbone – Scientific Methodology, Uncertainty and Falsifiability
 
-> **Status:** M1 (methodology, Monte Carlo uncertainty, sources) and M2 (PTDF/LODF/EENS core in `js/power_core.mjs`, UMD layer `js/power_simulation.js`, fixture suite `tests/power_simulation.test.mjs`, CI audit `coupling-rent-audits`) are implemented.
+> **Status:** M1 (methodology, Monte Carlo uncertainty, sources) and M2 (PTDF/LODF/EENS core in `js/power_core.mjs`, UMD layer `js/power_simulation.js`, fixture suite `tests/power_simulation.test.mjs`, CI audit `coupling-rent-audits`) are implemented. Wave 2 adds an unambiguous signed cost ledger with disjoint physical bases, coupling-rent decomposition (cost synergy vs. physical network interaction) and an anti-double-counting guard with fault-injection evidence.
 
 ## 1. Model taxonomy
 
@@ -76,6 +76,12 @@ The deterministic point input (70 % shift, 22.5m EUR/km, 300 EUR/t, 1.8 %) sits 
 
 `ΔW_TSB = W_TSB − W_0`, `ΔW_HVDC = W_HVDC − W_0`, `ΔW_joint = W_joint − W_0`, and **`ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`**. `ΔW_syn > 0` indicates genuine synergy (shared corridor, lower fixed costs, avoided duplicate interventions); `ΔW_syn < 0` indicates cannibalisation or bottleneck reinforcement. Horizon, discount rate (1.8 % vs. 3.0 %) and seed are identical across all four runs.
 
+#### 3.4.1 Unambiguous cost ledger and anti-double-counting
+
+Each of the four runs is recorded as a signed present-value ledger (`cost_ledger`, million EUR); the sum of the PV lines `transport_benefit`, `transport_opex`, `tsb_capex`, `grid_redispatch_cost`, `grid_eens_cost`, `pv_energy_value` and `shared_corridor_cost_synergy` equals the welfare present value `W` exactly (tolerance `< 1e-3`m EUR). The coupling rent is decomposed as `ΔW_syn = ΔW_cost_synergy + ΔW_physical_network_interaction + ΔW_transport_capex_residual`; the residual must be zero. Cost synergy from shared corridor (`shared_corridor_cost_synergy`) arises only in the `joint` run, while physical network interaction arises exclusively from interactions of redispatch/EENS costs and PV energy value between transport/sector coupling and grid (in the reference run without transport/sector effects the rent can therefore be entirely cost synergy).
+
+Disjoint accounting bases prevent double counting: redispatch is priced only on `edge_curtailment_mw + converter_curtailment_mw + sector_uncoupled_mw`; island/balance deviations (`island_imbalance_mw`) are not additionally priced as redispatch, while EENS follows only from unserved energy (`eens_volume_mwh`). PV energy value is a separate line (`capacity_mwp × full-load hours × €/kWh`) and is not added to transport benefit; transport benefit (CO₂ + external costs), OPEX and CAPEX remain separate. A deterministic guard (`double_counting_guard`) checks all ledger/decomposition identities and basis rules; fault-injection tests (`options.ledgerFaultInjection`: `island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) verify that violated rules are detected.
+
 ### 3.5 Module interface and `node --test` fixture suite
 
 Pure function `computePowerSimulation({ grid, costModel, trafficState, snapshot, preset, contingencies, options, regime, n1Mode })` without DOM access; deterministic and locale-independent (identical raw values under `de-DE`/`en-US`/`cs-CZ`/`pl-PL`). Fixtures:
@@ -84,6 +90,7 @@ Pure function `computePowerSimulation({ grid, costModel, trafficState, snapshot,
 3. **Snapshot/fallback contract:** 503/timeout/missing fields/swapped units → `status: "fallback"`, `show_live_badge: false`, `reference_flow_type: "cbpf"`, simulation remains operational.
 4. **Converter saturation:** inflow > `converter_gw`/`hvdc_capacity_gw` → curtailment > 0, exact energy balance.
 5. **Counterfactuals:** coupling-rent identity `< 1e-3`m EUR; monotonicity for discount rate 1.8 % → 3.0 %.
+6. **Cost ledger & fault injection:** ledger identities `< 1e-3`m EUR, `double_counting_guard.ok === true`, exact coupling-rent decomposition; fault injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) must trip the guard.
 
 CI reproduction: `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs`; `artifacts/` is ignored by git and the audit JSON files are uploaded as workflow artifact `coupling-rent-audits`.
 

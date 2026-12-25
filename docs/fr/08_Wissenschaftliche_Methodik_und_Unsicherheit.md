@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Méthodologie scientifique, incertitude et falsifiabilité
 
-> **Statut :** M1 (méthodologie, incertitude Monte-Carlo, sources) et M2 (noyau PTDF/LODF/EENS dans `js/power_core.mjs`, couche UMD `js/power_simulation.js`, suite de fixtures `tests/power_simulation.test.mjs`, audit CI `coupling-rent-audits`) sont mis en œuvre.
+> **Statut :** M1 (méthodologie, incertitude Monte-Carlo, sources) et M2 (noyau PTDF/LODF/EENS dans `js/power_core.mjs`, couche UMD `js/power_simulation.js`, suite de fixtures `tests/power_simulation.test.mjs`, audit CI `coupling-rent-audits`) sont mis en œuvre. La vague 2 ajoute un ledger de coûts signé univoque avec bases physiques disjointes, décomposition de la rente de couplage (synergie de coûts vs. interaction physique du réseau) et garde anti-double-comptage avec preuve par injection de faute.
 
 ## 1. Taxonomie du modèle : ce qui est observé, planifié et supposé
 
@@ -76,6 +76,12 @@
 
 `ΔW_TSB = W_TSB − W_0`, `ΔW_HVDC = W_HVDC − W_0`, `ΔW_joint = W_joint − W_0` et **`ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`**. `ΔW_syn > 0` : synergie réelle (tracé partagé, coûts fixes plus faibles, doubles interventions évitées) ; `ΔW_syn < 0` : cannibalisation/renforcement des goulets d'étranglement. L'horizon, le taux d'actualisation (1,8 % vs 3,0 %) et la graine sont identiques dans les quatre exécutions.
 
+#### 3.4.1 Ledger de coûts univoque et anti-double-comptage
+
+Chacune des quatre exécutions est tenue comme un ledger signé en valeur actuelle (`cost_ledger`, M€) ; la somme des lignes PV `transport_benefit`, `transport_opex`, `tsb_capex`, `grid_redispatch_cost`, `grid_eens_cost`, `pv_energy_value` et `shared_corridor_cost_synergy` correspond exactement au bien-être `W` (tolérance `< 1e-3` M€). La rente de couplage est décomposée en `ΔW_syn = ΔW_synergie_coûts + ΔW_interaction_physique_réseau + ΔW_résidu_transport_CAPEX` ; le résidu doit être nul. La synergie de coûts du tracé partagé (`shared_corridor_cost_synergy`) n'apparaît que dans l'exécution `joint`, tandis que l'interaction physique du réseau provient exclusivement des interactions des coûts de redispatching/EENS et de la valeur énergétique PV entre trafic/couplage sectoriel et réseau (dans l'exécution de référence sans effets trafic/secteur, la rente peut donc être entièrement une synergie de coûts).
+
+Des bases comptables disjointes empêchent le double comptage : le redispatching n'est valorisé que sur `edge_curtailment_mw + converter_curtailment_mw + sector_uncoupled_mw` ; les écarts d'îlot/bilan (`island_imbalance_mw`) ne sont pas valorisés en plus comme redispatching, tandis que l'EENS découle uniquement de l'énergie non desservie (`eens_volume_mwh`). La valeur énergétique PV est une ligne séparée (`capacity_mwp × heures pleines × €/kWh`) et n'est pas ajoutée au bénéfice transport ; bénéfice transport (CO₂ + coûts externes), OPEX et CAPEX restent séparés. Un garde déterministe (`double_counting_guard`) vérifie toutes les identités du ledger/de la décomposition et les règles de base ; les tests d'injection de faute (`options.ledgerFaultInjection` : `island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) vérifient que les règles violées sont détectées.
+
 ### 3.5 Interface de module et suite de fixtures (`node --test`)
 
 Fonction pure `computePowerSimulation({ grid, costModel, trafficState, snapshot, preset, contingencies, options, regime, n1Mode })` sans accès au DOM ; déterministe, découplée de la locale (valeurs brutes identiques sous `de-DE`/`en-US`/`cs-CZ`/`pl-PL`). Fixtures :
@@ -84,6 +90,7 @@ Fonction pure `computePowerSimulation({ grid, costModel, trafficState, snapshot,
 3. **Contrat snapshot/repli :** 503/timeout/champs manquants/unités inversées → `status: "fallback"`, `show_live_badge: false`, `reference_flow_type: "cbpf"`, simulation opérationnelle.
 4. **Saturation des convertisseurs :** afflux > `converter_gw`/`hvdc_capacity_gw` → limitation, écrêtement > 0, bilan énergétique exact.
 5. **Contrefactuels :** identité de la rente de couplage `< 1e-3` M€ ; monotonie pour un taux d'actualisation de 1,8 % → 3,0 %.
+6. **Ledger de coûts & injection de faute :** identités du ledger `< 1e-3` M€, `double_counting_guard.ok === true`, décomposition exacte de la rente de couplage ; l'injection de faute (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) doit déclencher le garde.
 
 Reproduction CI : `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs` ; `artifacts/` n'est pas versionné, les JSON d'audit sont téléversés comme artefact de workflow `coupling-rent-audits`.
 

@@ -75,6 +75,17 @@ jobs:
             if (Math.abs(residual) >= 1e-3) {
               throw new Error(`${file}: Kopplungsrenten-Identität verletzt (Residuum ${residual})`);
             }
+            for (const key of ['coupling_rent_cost_synergy_meur', 'coupling_rent_physical_interaction_meur', 'coupling_rent_transport_capex_residual_meur', 'coupling_rent_decomposition_residual_meur']) {
+              if (!Number.isFinite(Number(data[key]))) throw new Error(`${file}: ${key} nicht endlich`);
+            }
+            const decompositionResidual = Number(data.coupling_rent_meur) -
+              (Number(data.coupling_rent_cost_synergy_meur) + Number(data.coupling_rent_physical_interaction_meur) + Number(data.coupling_rent_transport_capex_residual_meur));
+            if (Math.abs(decompositionResidual) >= 1e-3) {
+              throw new Error(`${file}: Kopplungsrenten-Zerlegung verletzt (Residuum ${decompositionResidual})`);
+            }
+            if (data.double_counting_guard_ok !== true) {
+              throw new Error(`${file}: Double-Counting-Guard nicht ok`);
+            }
             return data;
           });
           const [a18, a30] = audits;
@@ -119,6 +130,9 @@ jobs:
           ];
           const rows = [
             ['coupling_rent_meur', 'Kopplungsrente ΔW_syn'],
+            ['coupling_rent_cost_synergy_meur', 'davon Kostensynergie (geteilte Trasse)'],
+            ['coupling_rent_physical_interaction_meur', 'davon physische Netzinteraktion'],
+            ['coupling_rent_transport_capex_residual_meur', 'Transport-/CAPEX-Residuum (soll 0)'],
             ['dW_TSB', 'ΔW_TSB (nur Verkehr/Sektor)'],
             ['dW_HVDC', 'ΔW_HVDC (nur Netz/Korridor)'],
             ['dW_joint', 'ΔW_joint (gemeinsam)']
@@ -134,7 +148,7 @@ jobs:
             }
           }
           lines.push('');
-          lines.push('_Identität: `coupling_rent_meur = dW_joint − (dW_TSB + dW_HVDC)`; Audit-Artefakte: `coupling-rent-audits`._');
+          lines.push('_Identität: `coupling_rent_meur = dW_joint − (dW_TSB + dW_HVDC) = cost_synergy + physical_network_interaction + transport_capex_residual`; Double-Counting-Guard: `' + (a && b && a.double_counting_guard_ok === true && b.double_counting_guard_ok === true ? 'ok' : 'nicht ok') + '`; Audit-Artefakte: `coupling-rent-audits`._');
           const md = lines.join('\n') + '\n';
           if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
           else process.stdout.write(md);

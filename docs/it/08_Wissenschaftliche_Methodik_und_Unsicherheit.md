@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Metodologia scientifica, incertezza e falsificabilità
 
-> **Stato:** M1 (metodologia, incertezza Monte-Carlo, fonti) e M2 (nucleo PTDF/LODF/EENS in `js/power_core.mjs`, strato UMD `js/power_simulation.js`, suite di fixture `tests/power_simulation.test.mjs`, audit CI `coupling-rent-audits`) sono implementati.
+> **Stato:** M1 (metodologia, incertezza Monte-Carlo, fonti) e M2 (nucleo PTDF/LODF/EENS in `js/power_core.mjs`, strato UMD `js/power_simulation.js`, suite di fixture `tests/power_simulation.test.mjs`, audit CI `coupling-rent-audits`) sono implementati. L'Ondata 2 aggiunge un ledger dei costi firmato e univoco con basi fisiche disgiunte, decomposizione della rendita di accoppiamento (sinergia di costo vs. interazione fisica di rete) e guardia anti-double-counting con prova di fault-injection.
 
 ## 1. Tassonomia del modello: cosa è osservato, pianificato e ipotizzato
 
@@ -76,6 +76,12 @@
 
 `ΔW_TSB = W_TSB − W_0`, `ΔW_HVDC = W_HVDC − W_0`, `ΔW_joint = W_joint − W_0` e **`ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`**. `ΔW_syn > 0`: sinergia reale (tratta condivisa, costi fissi inferiori, doppi interventi evitati); `ΔW_syn < 0`: cannibalizzazione/rafforzamento della congestione. Orizzonte, tasso di sconto (1,8 % vs. 3,0 %) e seed sono identici in tutte e quattro le esecuzioni.
 
+#### 3.4.1 Ledger dei costi univoco e anti-double-counting
+
+Ciascuna delle quattro esecuzioni è registrata come ledger firmato al valore attuale (`cost_ledger`, Mio. €); la somma delle righe PV `transport_benefit`, `transport_opex`, `tsb_capex`, `grid_redispatch_cost`, `grid_eens_cost`, `pv_energy_value` e `shared_corridor_cost_synergy` corrisponde esattamente al benessere `W` (tolleranza `< 1e-3` Mio. €). La rendita di accoppiamento è decomposta come `ΔW_syn = ΔW_sinergia_costi + ΔW_interazione_fisica_rete + ΔW_residuo_trasporto_CAPEX`; il residuo deve essere nullo. La sinergia di costo da tracciato condiviso (`shared_corridor_cost_synergy`) sorge solo nell'esecuzione `joint`, mentre l'interazione fisica di rete deriva esclusivamente dalle interazioni di costi di ridispacciamento/EENS e valore energetico FV tra trasporto/accoppiamento settoriale e rete (nell'esecuzione di riferimento senza effetti trasporto/settore la rendita può quindi essere interamente sinergia di costo).
+
+Basi contabili disgiunte impediscono il double counting: il ridispacciamento è valorizzato solo su `edge_curtailment_mw + converter_curtailment_mw + sector_uncoupled_mw`; le deviazioni di isola/bilancio (`island_imbalance_mw`) non sono valorizzate in aggiunta come ridispacciamento, mentre l'EENS deriva solo da energia non servita (`eens_volume_mwh`). Il valore energetico FV è una riga separata (`capacity_mwp × ore equivalenti × €/kWh`) e non viene aggiunto al beneficio trasporto; beneficio trasporto (CO₂ + costi esterni), OPEX e CAPEX restano separati. Una guardia deterministica (`double_counting_guard`) verifica tutte le identità ledger/decomposizione e le regole di base; i test di fault-injection (`options.ledgerFaultInjection`: `island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) verificano che le violazioni siano rilevate.
+
 ### 3.5 Interfaccia del modulo e suite di fixture (`node --test`)
 
 Funzione pura `computePowerSimulation({ grid, costModel, trafficState, snapshot, preset, contingencies, options, regime, n1Mode })` senza accesso DOM; deterministica, disaccoppiata da locale (valori grezzi identici in `de-DE`/`en-US`/`cs-CZ`/`pl-PL`). Fixture:
@@ -84,6 +90,7 @@ Funzione pura `computePowerSimulation({ grid, costModel, trafficState, snapshot,
 3. **Contratto snapshot/fallback:** 503/timeout/campi mancanti/unità scambiate → `status: "fallback"`, `show_live_badge: false`, `reference_flow_type: "cbpf"`, simulazione funzionante.
 4. **Saturazione del convertitore:** afflusso > `converter_gw`/`hvdc_capacity_gw` → strozzamento, curtailment > 0, bilancio energetico esatto.
 5. **Controfattuali:** identità della rendita di accoppiamento `< 1e-3` Mio. €; monotonia con tasso di sconto 1,8 % → 3,0 %.
+6. **Ledger dei costi & fault injection:** identità ledger `< 1e-3` Mio. €, `double_counting_guard.ok === true`, decomposizione esatta della rendita di accoppiamento; fault injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) deve attivare la guardia.
 
 Riproduzione CI: `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs`; `artifacts/` non è versionato, i JSON di audit vengono caricati come artefatto del workflow `coupling-rent-audits`.
 

@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Wissenschaftliche Methodik, Unsicherheit und Falsifizierbarkeit
 
-> **Status:** M1 (Methodik, Monte-Carlo-Unsicherheit, Quellen) und M2 (PTDF-/LODF-/EENS-Kern in `js/power_core.mjs`, UMD-Schicht `js/power_simulation.js`, Fixture-Suite `tests/power_simulation.test.mjs`, CI-Audit `coupling-rent-audits`) sind umgesetzt.
+> **Status:** M1 (Methodik, Monte-Carlo-Unsicherheit, Quellen) und M2 (PTDF-/LODF-/EENS-Kern in `js/power_core.mjs`, UMD-Schicht `js/power_simulation.js`, Fixture-Suite `tests/power_simulation.test.mjs`, CI-Audit `coupling-rent-audits`) sind umgesetzt. Welle 2 ergänzt ein eindeutiges, signiertes Kosten-Ledger mit getrennten physischen Basen, Kopplungsrenten-Zerlegung (Kostensynergie vs. physische Netzinteraktion) und Double-Counting-Guard inkl. Fault-Injection-Nachweis.
 
 ## 1. Modell-Taxonomie: was beobachtet, geplant und angenommen ist
 
@@ -76,6 +76,12 @@
 
 `ΔW_TSB = W_TSB − W_0`, `ΔW_HVDC = W_HVDC − W_0`, `ΔW_joint = W_joint − W_0` und **`ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`**. `ΔW_syn > 0`: echte Synergie (geteilte Trasse, geringere Fixkosten, vermiedene Doppel-Eingriffe); `ΔW_syn < 0`: Kannibalisierung/Engpassverstärkung. Horizont, Diskontsatz (1,8 % vs. 3,0 %) und Seed sind in allen vier Läufen identisch.
 
+#### 3.4.1 Eindeutiges Kosten-Ledger und Anti-Double-Counting
+
+Jeder der vier Läufe wird als vorzeichenbehaftetes Barwert-Ledger (`cost_ledger`, Mio. €) geführt; die Summe der PV-Zeilen `transport_benefit`, `transport_opex`, `tsb_capex`, `grid_redispatch_cost`, `grid_eens_cost`, `pv_energy_value` und `shared_corridor_cost_synergy` entspricht exakt dem Wohlfahrtsbarwert `W` (Toleranz `< 1e-3` Mio. €). Die Kopplungsrente wird getrennt ausgewiesen als `ΔW_syn = ΔW_Kostensynergie + ΔW_physische_Netzinteraktion + ΔW_Transport_CAPEX_Residuum`; das Residuum muss null sein. Kostensynergie aus geteilter Trasse/Korridor (`shared_corridor_cost_synergy`) entsteht nur im `joint`-Lauf, während physische Netzinteraktion ausschließlich aus den Interaktionen von Redispatch-/EENS-Kosten und PV-Energiewert zwischen Verkehrs-/Sektorkopplung und Netz entsteht (im Referenzlauf ohne Verkehrs-/Sektoreffekt kann die Rente daher vollständig Kostensynergie sein).
+
+Disjunkte Rechnungsbasen verhindern Double-Counting: Redispatch wird nur auf `edge_curtailment_mw + converter_curtailment_mw + sector_uncoupled_mw` bepreist; Insel-/Bilanzabweichungen (`island_imbalance_mw`) werden nicht zusätzlich als Redispatch bepreist, während EENS ausschließlich aus unserved Energie (`eens_volume_mwh`) folgt. Der PV-Energiewert ist eine eigene Zeile (`capacity_mwp × Volllaststunden × €/kWh`) und wird nicht dem Verkehrsnutzen zugeschlagen; Verkehrsnutzen (CO₂ + externe Kosten), OPEX und CAPEX werden getrennt geführt. Ein deterministischer Guard (`double_counting_guard`) prüft alle Ledger- und Zerlegungsidentitäten sowie die Basisregeln; die Fault-Injection-Tests (`options.ledgerFaultInjection`: `island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) weisen nach, dass verletzte Regeln erkannt werden.
+
 ### 3.5 Modul-Schnittstelle und Fixture-Suite (`node --test`)
 
 Reine Funktion `computePowerSimulation({ grid, costModel, trafficState, snapshot, preset, contingencies, options, regime, n1Mode })` ohne DOM-Zugriff; deterministisch, Locale-entkoppelt (Rohwerte identisch unter `de-DE`/`en-US`/`cs-CZ`/`pl-PL`). Fixtures:
@@ -84,6 +90,7 @@ Reine Funktion `computePowerSimulation({ grid, costModel, trafficState, snapshot
 3. **Snapshot-/Fallback-Vertrag:** 503/Timeout/fehlende Felder/vertauschte Einheiten → `status: "fallback"`, `show_live_badge: false`, `reference_flow_type: "cbpf"`, lauffähige Simulation.
 4. **Konverter-Sättigung:** Zufluss > `converter_gw`/`hvdc_capacity_gw` → Drosselung, Curtailment > 0, Energiebilanz exakt.
 5. **Kontrafaktuale:** Kopplungsrenten-Identität `< 1e-3` Mio. €; Monotonie bei Diskontsatz 1,8 % → 3,0 %.
+6. **Kosten-Ledger & Fault-Injection:** Ledger-Identitäten `< 1e-3` Mio. €, `double_counting_guard.ok === true`, Kopplungsrenten-Zerlegung exakt; Fault-Injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) muss den Guard auslösen.
 
 CI-Reproduktion: `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs`; `artifacts/` wird nicht versioniert, die Audit-JSONs werden als Workflow-Artefakt `coupling-rent-audits` hochgeladen.
 

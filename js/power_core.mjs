@@ -2022,7 +2022,8 @@ function deriveTrafficMetrics(trafficState, costModel, options) {
   };
 }
 
-function computeWelfare(run, flags, ctx, costModel, metrics) {
+function computeWelfare(run, flags, ctx, costModel, metrics, faultInjection) {
+  const fi = faultInjection ? String(faultInjection) : null;
   const horizon = Math.max(1, num(ctx.options && ctx.options.horizonYears,
     num(costModel && costModel.assumptions && costModel.assumptions.horizon_years && costModel.assumptions.horizon_years.value,
       num(costModel && costModel.calculator && costModel.calculator.horizon_years, 60))));
@@ -2031,33 +2032,139 @@ function computeWelfare(run, flags, ctx, costModel, metrics) {
   const redispatchCost = num(ctx.options && ctx.options.redispatchCostEurPerMwh, num(ctx.params.redispatch_cost_eur_per_mwh, DEFAULT_OPTIONS.redispatchCostEurPerMwh));
   const redispatchHours = num(ctx.options && ctx.options.redispatchHoursPerYear, num(ctx.params.redispatch_hours_per_year, DEFAULT_OPTIONS.redispatchHoursPerYear));
   const voll = num(ctx.options && ctx.options.vollEurPerMwh, DEFAULT_OPTIONS.vollEurPerMwh);
-  const curtailmentMw = num(run.kpis.curtailmentMw, 0);
-  const eensMwh = num(run.eens && run.eens.eens_mwh, 0);
-  const annualRedispatchMio = (curtailmentMw * redispatchHours * redispatchCost) / 1e6;
-  const annualEensMio = (eensMwh * voll) / 1e6;
-  const pvRevenue = flags.traffic && flags.sector !== false
-    ? (num(run.sectorSummary.pvGenerationMw, 0) * num(ctx.options && ctx.options.pvFullLoadHours, 950) * num(ctx.options && ctx.options.pvValueEurPerKwh, 0.14) * 1000) / 1e6
-    : 0;
 
-  let annualTrafficMio = 0;
-  let capexMio = 0;
-  if (flags.traffic) {
-    annualTrafficMio = metrics.traffic.annualNetBenefitMio;
-    capexMio = metrics.traffic.capexMio;
-  }
+  // Disjunkte physische Kostenbasen:
+  // - Redispatch/Curtailment: Kante + Konverter + nicht ankoppelbarer Sektorüberschuss
+  // - EENS: ausschließlich unserved Energie aus Inseln/Lastabwurf
+  // Insel-/Bilanzabweichungen werden NICHT zusätzlich als Redispatch-Menge bepreist.
+  const curtailmentTotalMw = finiteOr(run.kpis.curtailmentMw, 0);
+  const edgeCurtailmentMw = finiteOr(run.kpis.edgeCurtailmentMw, 0);
+  const converterCurtailmentMw = finiteOr(run.kpis.converterCurtailmentMw, 0);
+  const sectorUncoupledMw = finiteOr(run.kpis.sectorUncoupledMw, 0);
+  const islandImbalanceMw = finiteOr(run.kpis.islandImbalanceMw, 0);
+  const nonIslandCurtailmentMw = Math.max(0, edgeCurtailmentMw + converterCurtailmentMw + sectorUncoupledMw);
+  const islandDoubleCountFault = fi === 'island_double_count';
+  const redispatchVolumeMw = islandDoubleCountFault ? curtailmentTotalMw : nonIslandCurtailmentMw;
+  const redispatchBasisResidualMw = Math.abs((redispatchVolumeMw + islandImbalanceMw) - curtailmentTotalMw);
+  const annualRedispatchMio = (redispatchVolumeMw * redispatchHours * redispatchCost) / 1e6;
+  const eensMwh = finiteOr(run.eens && run.eens.eens_mwh, 0);
+  const annualEensMio = (eensMwh * voll) / 1e6;
+
+  // Fahrweg-PV: Jahresenergie = installierte MWp × Volllaststunden (nicht Snapshot-MW).
+  // Der PV-Energiewert ist eine eigene private Erlöszeile und wird nicht dem Verkehrsnutzen zugeschlagen.
+  const pvActive = !!(flags.traffic && flags.sector !== false);
+  const pvCapacityMwp = finiteOr(run.sectorSummary.pvCapacityMwp, 0);
+  const pvFullLoadHours = num(ctx.options && ctx.options.pvFullLoadHours, 950);
+  const pvValueEurPerKwh = num(ctx.options && ctx.options.pvValueEurPerKwh, 0.14);
+  const annualPvMio = pvActive
+    ? (pvCapacityMwp * pvFullLoadHours * pvValueEurPerKwh * 1000) / 1e6
+    : 0;
+  const pvInTrafficFault = fi === 'pv_in_traffic';
+
+  const annualTrafficBenefitBaseMio = flags.traffic ? metrics.traffic.annualBenefitMio : 0;
+  const annualTrafficOpexMio = flags.traffic ? metrics.traffic.annualOpexMio : 0;
+  const annualTrafficBenefitMio = annualTrafficBenefitBaseMio + (pvInTrafficFault && pvActive ? annualPvMio : 0);
+  const annualTrafficMio = annualTrafficBenefitMio - annualTrafficOpexMio;
+  const capexMio = flags.traffic ? metrics.traffic.capexMio : 0;
+
+  // Geteilte Trassen-/Korridorkostensynergie entsteht nur im gemeinsamen Lauf (joint).
+  // Fault-Injection 'shared_corridor_all_runs' weist sie fälschlich allen Netzlauf-Läufen zu.
+  const sharedScopeFault = fi === 'shared_corridor_all_runs';
+  const sharedScope = sharedScopeFault ? 'all_tsb_grid_runs' : 'joint_only';
+  const sharedEligible = sharedScopeFault ? !!flags.tsbEdges : !!(flags.traffic && flags.tsbEdges);
   let sharedCorridorMio = 0;
-  if (flags.traffic && flags.tsbEdges) {
+  let sharedKm = 0;
+  if (sharedEligible) {
     const activeTsbKm = finiteOr(run.sectorSummary.activeTsbKm, 0);
     const fallbackActiveKm = (ctx.grid.tsb_hvdc_edges || [])
       .filter((e) => num(e.stage, 0) <= ctx.stageNum)
       .reduce((sum, e) => sum + num(e.km, 0), 0);
-    const km = activeTsbKm > 0 ? activeTsbKm : fallbackActiveKm;
-    sharedCorridorMio = km * num(ctx.options && ctx.options.sharedCorridorSavingMioPerKmYear, DEFAULT_OPTIONS.sharedCorridorSavingMioPerKmYear);
+    sharedKm = activeTsbKm > 0 ? activeTsbKm : fallbackActiveKm;
+    const sharedRate = num(ctx.options && ctx.options.sharedCorridorSavingMioPerKmYear, DEFAULT_OPTIONS.sharedCorridorSavingMioPerKmYear);
+    sharedCorridorMio = sharedKm * sharedRate;
   }
 
-  const annualNetMio = annualTrafficMio - annualRedispatchMio - annualEensMio + pvRevenue + sharedCorridorMio;
+  const annualNetMio = annualTrafficMio - annualRedispatchMio - annualEensMio + annualPvMio + sharedCorridorMio;
   const welfareMio = annualNetMio * pvFactor - capexMio;
   const safeWelfare = round6(Number.isFinite(welfareMio) ? welfareMio : 0);
+
+  const annualLines = {
+    transport_benefit: round(annualTrafficBenefitMio, 6),
+    transport_opex: round(-annualTrafficOpexMio, 6),
+    grid_redispatch_cost: round(-annualRedispatchMio, 6),
+    grid_eens_cost: round(-annualEensMio, 6),
+    pv_energy_value: round(annualPvMio, 6),
+    shared_corridor_cost_synergy: round(sharedCorridorMio, 6)
+  };
+  const annualLineSum = round6(Object.values(annualLines).reduce((sum, v) => sum + num(v, 0), 0));
+  const pvLines = {
+    transport_benefit: round6(annualTrafficBenefitMio * pvFactor),
+    transport_opex: round6(-annualTrafficOpexMio * pvFactor),
+    tsb_capex: round6(-capexMio),
+    grid_redispatch_cost: round6(-annualRedispatchMio * pvFactor),
+    grid_eens_cost: round6(-annualEensMio * pvFactor),
+    pv_energy_value: round6(annualPvMio * pvFactor),
+    shared_corridor_cost_synergy: round6(sharedCorridorMio * pvFactor)
+  };
+  const pvLineSum = round6(Object.values(pvLines).reduce((sum, v) => sum + num(v, 0), 0));
+  const pvSumResidual = round6(safeWelfare - pvLineSum);
+
+  const ledger = {
+    annual_mio_eur_per_year: Object.assign({}, annualLines, {
+      net_annual_mio_eur: round(annualNetMio, 6),
+      sum_of_lines_residual: round6(round(annualNetMio, 6) - annualLineSum)
+    }),
+    pv_mio_eur: Object.assign({}, pvLines, {
+      sum_of_lines_mio_eur: pvLineSum,
+      welfare_meur: safeWelfare,
+      sum_residual_meur: pvSumResidual
+    }),
+    pv_factor: round(pvFactor, 8),
+    discount_rate: r,
+    horizon_years: horizon,
+    physical_bases: {
+      curtailment_total_mw: round(curtailmentTotalMw, 6),
+      edge_curtailment_mw: round(edgeCurtailmentMw, 6),
+      converter_curtailment_mw: round(converterCurtailmentMw, 6),
+      sector_uncoupled_mw: round(sectorUncoupledMw, 6),
+      island_imbalance_mw: round(islandImbalanceMw, 6),
+      non_island_curtailment_mw: round(nonIslandCurtailmentMw, 6),
+      redispatch_volume_mw: round(redispatchVolumeMw, 6),
+      redispatch_basis_residual_mw: round(redispatchBasisResidualMw, 6),
+      redispatch_hours_per_year: redispatchHours,
+      redispatch_cost_eur_per_mwh: redispatchCost,
+      eens_volume_mwh: round(eensMwh, 6),
+      eens_hours: finiteOr(run.eens && run.eens.hours, DEFAULT_OPTIONS.eensHours),
+      voll_eur_per_mwh: voll,
+      redispatch_formula: 'edge_curtailment_mw + converter_curtailment_mw + sector_uncoupled_mw',
+      eens_formula: 'unserved_gw * 1000 * eens_hours'
+    },
+    pv_basis: {
+      active: pvActive,
+      capacity_mwp: round(pvCapacityMwp, 6),
+      full_load_hours: pvFullLoadHours,
+      value_eur_per_kwh: pvValueEurPerKwh,
+      annual_generation_mwh: round(pvCapacityMwp * pvFullLoadHours, 6),
+      annual_value_mio_eur_per_year: round(annualPvMio, 6)
+    },
+    shared_corridor_basis: {
+      scope: sharedScope,
+      active_km: round(sharedKm, 6),
+      saving_mio_per_km_year: round(num(ctx.options && ctx.options.sharedCorridorSavingMioPerKmYear, DEFAULT_OPTIONS.sharedCorridorSavingMioPerKmYear), 6),
+      annual_saving_mio_eur_per_year: round(sharedCorridorMio, 6)
+    },
+    basis_flags: {
+      traffic_benefit_includes_pv: !!(pvInTrafficFault && pvActive),
+      redispatch_includes_island: islandDoubleCountFault,
+      shared_corridor_scope: sharedScope
+    },
+    flags: {
+      traffic: !!flags.traffic,
+      tsb_edges: !!flags.tsbEdges,
+      sector: !!(flags.sector !== false)
+    }
+  };
+
   return {
     welfare_meur: safeWelfare,
     welfare_mio_eur: safeWelfare,
@@ -2073,10 +2180,75 @@ function computeWelfare(run, flags, ctx, costModel, metrics) {
       traffic_net_mio_eur_per_year: round(annualTrafficMio, 6),
       redispatch_cost_mio_eur_per_year: round(annualRedispatchMio, 6),
       eens_cost_mio_eur_per_year: round(annualEensMio, 6),
-      pv_revenue_mio_eur_per_year: round(pvRevenue, 6),
+      pv_revenue_mio_eur_per_year: round(annualPvMio, 6),
       shared_corridor_saving_mio_eur_per_year: round(sharedCorridorMio, 6),
       capex_mio_eur: round(capexMio, 6)
+    },
+    ledger: ledger
+  };
+}
+
+function validateAccountingLedger(costLedger, couplingRent, dW, faultInjection) {
+  const tolerance = 1e-3;
+  const invariants = {
+    run_pv_ledger_identities: true,
+    run_annual_ledger_identities: true,
+    redispatch_eens_disjoint: true,
+    curtailment_basis_exact: true,
+    shared_corridor_only_joint: true,
+    pv_value_not_in_traffic: true,
+    coupling_identity: true,
+    coupling_decomposition: true
+  };
+  const pvLineKeys = ['transport_benefit', 'transport_opex', 'tsb_capex', 'grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value', 'shared_corridor_cost_synergy'];
+  const annualLineKeys = ['transport_benefit', 'transport_opex', 'grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value', 'shared_corridor_cost_synergy'];
+  Object.keys(costLedger.runs || {}).forEach((key) => {
+    const run = costLedger.runs[key];
+    const pvSum = pvLineKeys.reduce((sum, line) => sum + num(run.pv_mio_eur && run.pv_mio_eur[line], 0), 0);
+    if (Math.abs(num(run.welfare_meur, 0) - pvSum) > tolerance) invariants.run_pv_ledger_identities = false;
+    const annualSum = annualLineKeys.reduce((sum, line) => sum + num(run.annual_mio_eur_per_year && run.annual_mio_eur_per_year[line], 0), 0);
+    if (Math.abs(num(run.annual_net_mio_eur, 0) - annualSum) > tolerance) invariants.run_annual_ledger_identities = false;
+    const bases = run.physical_bases || {};
+    const basisResidual = num(bases.redispatch_basis_residual_mw, 0);
+    if (Math.abs(basisResidual) > tolerance) invariants.curtailment_basis_exact = false;
+    if (num(bases.island_imbalance_mw, 0) > tolerance &&
+        num(bases.redispatch_volume_mw, 0) + num(bases.island_imbalance_mw, 0) > num(bases.curtailment_total_mw, 0) + tolerance) {
+      invariants.redispatch_eens_disjoint = false;
     }
+    const flags = run.basis_flags || {};
+    if (flags.redispatch_includes_island && num(bases.island_imbalance_mw, 0) > tolerance) {
+      invariants.redispatch_eens_disjoint = false;
+      invariants.curtailment_basis_exact = false;
+    }
+    if (key !== 'joint' && Math.abs(num(run.shared_corridor_basis && run.shared_corridor_basis.annual_saving_mio_eur_per_year, 0)) > tolerance) {
+      invariants.shared_corridor_only_joint = false;
+    }
+    if (flags.traffic_benefit_includes_pv) invariants.pv_value_not_in_traffic = false;
+  });
+  if (Math.abs(num(couplingRent.total_meur, 0) - (num(dW.dW_joint, 0) - (num(dW.dW_TSB, 0) + num(dW.dW_HVDC, 0)))) > tolerance) {
+    invariants.coupling_identity = false;
+  }
+  const decomposed = num(couplingRent.cost_synergy_meur, 0) + num(couplingRent.physical_network_interaction_meur, 0) + num(couplingRent.transport_and_capex_residual_meur, 0);
+  if (Math.abs(num(couplingRent.total_meur, 0) - decomposed) > tolerance ||
+      Math.abs(num(couplingRent.decomposition_residual_meur, 0)) > tolerance) {
+    invariants.coupling_decomposition = false;
+  }
+  const violations = Object.keys(invariants).filter((key) => !invariants[key]);
+  return {
+    ok: violations.length === 0,
+    invariants: invariants,
+    violations: violations,
+    detected_faults: violations,
+    faults_injected: faultInjection ? [String(faultInjection)] : [],
+    tolerance_mio_eur: tolerance,
+    unit: 'Mio. € (Barwert)',
+    rules: [
+      'redispatch_volume_mw = edge_curtailment_mw + converter_curtailment_mw + sector_uncoupled_mw (ohne Inselbilanz)',
+      'eens_volume_mwh basiert ausschließlich auf unserved Energie; keine zusätzliche Redispatch-Bepreisung von Inseln',
+      'pv_energy_value = capacity_mwp * full_load_hours * value_eur_per_kwh, getrennt vom Verkehrsnutzen',
+      'shared_corridor_cost_synergy nur im joint-Lauf',
+      'coupling_rent_meur = dW_joint - (dW_TSB + dW_HVDC) = cost_synergy + physical_network_interaction + transport_capex_residual'
+    ]
   };
 }
 
@@ -2187,10 +2359,11 @@ export function computePowerSimulation({
   const discountRate = resolveDiscountRate(safeOptions, costModel, regimeObj);
   const trafficMetrics = deriveTrafficMetrics(trafficState, costModel, safeOptions);
   const welfareMetrics = { discountRate, traffic: trafficMetrics };
+  const ledgerFaultInjection = safeOptions.ledgerFaultInjection || safeOptions.faultInjection || null;
   const counterfactualRuns = {};
   const counterfactuals = {};
   ['baseline', 'tsb_only', 'hvdc_only', 'joint'].forEach((key) => {
-    const w = computeWelfare(runs[key].run, runFlags[key], runs[key].ctx, costModel, welfareMetrics);
+    const w = computeWelfare(runs[key].run, runFlags[key], runs[key].ctx, costModel, welfareMetrics, ledgerFaultInjection);
     counterfactualRuns[key] = runs[key];
     counterfactuals[key] = Object.assign({
       key,
@@ -2209,6 +2382,80 @@ export function computePowerSimulation({
   const dW_HVDC = Whvdc - W0;
   const dW_joint = Wjoint - W0;
   const coupling_rent = dW_joint - (dW_TSB + dW_HVDC);
+
+  // Eindeutiges, vorzeichenbehaftetes Kosten-Ledger (Barwert Mio. €) mit
+  // getrennten physikalischen Basen und expliziter Kopplungsrenten-Zerlegung.
+  const ledgerRuns = {};
+  ['baseline', 'tsb_only', 'hvdc_only', 'joint'].forEach((key) => {
+    ledgerRuns[key] = Object.assign({
+      key: key,
+      welfare_meur: counterfactuals[key].welfare_meur,
+      annual_net_mio_eur: counterfactuals[key].annual_net_mio_eur,
+      dW_vs_baseline_meur: key === 'baseline' ? 0 : round6(counterfactuals[key].welfare_meur - W0)
+    }, counterfactuals[key].ledger);
+  });
+  const pvLineKeys = ['transport_benefit', 'transport_opex', 'tsb_capex', 'grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value', 'shared_corridor_cost_synergy'];
+  const lineValue = (runKey, lineKey) => num(
+    counterfactuals[runKey] && counterfactuals[runKey].ledger && counterfactuals[runKey].ledger.pv_mio_eur
+      ? counterfactuals[runKey].ledger.pv_mio_eur[lineKey] : 0, 0);
+  const interactionByLine = {};
+  pvLineKeys.forEach((lineKey) => {
+    interactionByLine[lineKey] = round6(
+      lineValue('joint', lineKey) - lineValue('tsb_only', lineKey) - lineValue('hvdc_only', lineKey) + lineValue('baseline', lineKey)
+    );
+  });
+  const costSynergyLines = ['shared_corridor_cost_synergy'];
+  const physicalLines = ['grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value'];
+  const neutralLines = ['transport_benefit', 'transport_opex', 'tsb_capex'];
+  const sumInteraction = (lines) => round6(lines.reduce((sum, lineKey) => sum + num(interactionByLine[lineKey], 0), 0));
+  const couplingCostSynergy = sumInteraction(costSynergyLines);
+  const couplingPhysical = sumInteraction(physicalLines);
+  const couplingNeutralResidual = sumInteraction(neutralLines);
+  const couplingDecompositionResidual = round6(coupling_rent - (couplingCostSynergy + couplingPhysical + couplingNeutralResidual));
+
+  const costLedgerCoupling = {
+    total_meur: coupling_rent,
+    cost_synergy_meur: couplingCostSynergy,
+    physical_network_interaction_meur: couplingPhysical,
+    physical_meur: couplingPhysical,
+    transport_and_capex_residual_meur: couplingNeutralResidual,
+    decomposition_residual_meur: couplingDecompositionResidual,
+    identity_residual_meur: round6(coupling_rent - (dW_joint - (dW_TSB + dW_HVDC))),
+    interaction_by_pv_line_mio_eur: interactionByLine,
+    identity_formula: 'coupling_rent_meur = dW_joint - (dW_TSB + dW_HVDC)',
+    decomposition_formula: 'coupling_rent_meur = cost_synergy_meur + physical_network_interaction_meur + transport_and_capex_residual_meur'
+  };
+  const costLedger = {
+    schema_version: '2.0',
+    title: 'Signed Present-Value Cost Ledger (Mio. €)',
+    unit: 'Mio. € (Barwert, konsistenter Horizont/Diskontsatz je Lauf)',
+    boundary: {
+      horizon_years: counterfactuals.joint.ledger.horizon_years,
+      discount_rate: discountRate,
+      pv_factor: counterfactuals.joint.ledger.pv_factor,
+      sign_convention: 'positive Beiträge erhöhen das Wohlfahrtsbarwert-Ledger; Kosten tragen negatives Vorzeichen',
+      physical_cost_separation: 'Redispatch/Curtailment und EENS nutzen disjunkte physische Basen; Inselbilanz wird nicht doppelt als Redispatch bepreist',
+      pv_separation: 'PV-Energiewert = installierte MWp × Volllaststunden × €/kWh und ist eine eigene Zeile, kein Bestandteil des Verkehrsnutzens',
+      cost_synergy_separation: 'shared_corridor_cost_synergy entsteht ausschließlich im joint-Lauf und wird getrennt von physischer Netzinteraktion ausgewiesen',
+      transport_capex: 'Verkehrsnutzen (CO₂ + externe Kosten), OPEX und TSB-CAPEX sind getrennte Zeilen und kappen sich in der Kopplungsrenten-Interaktion heraus'
+    },
+    runs: ledgerRuns,
+    deltas: {
+      dW_TSB: dW_TSB,
+      dW_HVDC: dW_HVDC,
+      dW_joint: dW_joint,
+      coupling_rent_meur: coupling_rent
+    },
+    coupling_rent: costLedgerCoupling
+  };
+  const accountingGuard = validateAccountingLedger(
+    costLedger,
+    costLedgerCoupling,
+    { dW_TSB: dW_TSB, dW_HVDC: dW_HVDC, dW_joint: dW_joint },
+    ledgerFaultInjection
+  );
+  costLedger.invariants = accountingGuard.invariants;
+  costLedger.guard = accountingGuard;
 
   // Main output (kompatibel zur UMD-/Browser-Schicht + M2-Felder)
   const snapshotSummary = {
@@ -2336,6 +2583,15 @@ export function computePowerSimulation({
     coupling_rent_meur: coupling_rent,
     coupling_rent: coupling_rent,
     couplingRentMioEur: coupling_rent,
+    coupling_rent_cost_synergy_meur: couplingCostSynergy,
+    coupling_rent_physical_interaction_meur: couplingPhysical,
+    coupling_rent_physical_meur: couplingPhysical,
+    coupling_rent_transport_capex_residual_meur: couplingNeutralResidual,
+    coupling_rent_decomposition_residual_meur: couplingDecompositionResidual,
+    cost_ledger: costLedger,
+    ledger: costLedger,
+    double_counting_guard: accountingGuard,
+    accounting_guard: accountingGuard,
     discount_rate: discountRate,
     failures: {
       powerEdges: Array.from(baseCtx.failedEdges),

@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Metodyka naukowa, niepewność i falsyfikowalność
 
-> **Status:** M1 (metodyka, niepewność Monte Carlo, źródła) jest wdrożone. Rozszerzenie PTDF/LODF/EENS w `js/power_simulation.js` jest wyspecyfikowane jako M2 i nie jest jeszcze wdrożone.
+> **Status:** M1 (metodyka, niepewność Monte Carlo, źródła) oraz M2 (rdzeń PTDF/LODF/EENS w `js/power_core.mjs`, warstwa UMD `js/power_simulation.js`, zestaw fixture `tests/power_simulation.test.mjs`, audyt CI `coupling-rent-audits`) są wdrożone. Fala 2 dodaje jednoznaczny znakowany ledger kosztowy z rozłącznymi podstawami fizycznymi, rozkładem renty sprzężenia (synergia kosztowa vs. fizyczna interakcja sieci) oraz strażnik anty-double-counting z dowodem fault-injection.
 
 ## 1. Taksonomia modelu: co jest obserwowane, planowane i założone
 
@@ -76,6 +76,12 @@
 
 `ΔW_TSB = W_TSB − W_0`, `ΔW_HVDC = W_HVDC − W_0`, `ΔW_joint = W_joint − W_0` oraz **`ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`**. `ΔW_syn > 0`: rzeczywista synergia (wspólna trasa, niższe koszty stałe, uniknięte podwójne ingerencje); `ΔW_syn < 0`: kanibalizacja/wzmocnienie wąskiego gardła. Horyzont, stopa dyskontowa (1,8 % vs. 3,0 %) i seed są identyczne we wszystkich czterech biegach.
 
+#### 3.4.1 Jednoznaczny ledger kosztowy i anty-double-counting
+
+Każdy z czterech biegów jest prowadzony jako znakowany ledger wartości bieżącej (`cost_ledger`, mln €); suma wierszy PV `transport_benefit`, `transport_opex`, `tsb_capex`, `grid_redispatch_cost`, `grid_eens_cost`, `pv_energy_value` i `shared_corridor_cost_synergy` odpowiada dokładnie dobrobytowi `W` (tolerancja `< 1e-3` mln €). Renta sprzężenia jest rozkładana jako `ΔW_syn = ΔW_synergia_kosztowa + ΔW_fizyczna_interakcja_sieci + ΔW_transport_CAPEX_reszta`; reszta musi być zerowa. Synergia kosztowa ze wspólnej trasy/korytarza (`shared_corridor_cost_synergy`) powstaje wyłącznie w biegu `joint`, natomiast fizyczna interakcja sieci wynika wyłącznie z interakcji kosztów redysponowania/EENS i wartości energii PV między transportem/sprzężeniem sektorowym a siecią (w biegu referencyjnym bez efektów transportowych/sektorowych renta może być w całości synergią kosztową).
+
+Rozłączne podstawy zapobiegają podwójnemu liczeniu: redysponowanie jest wyceniane tylko na `edge_curtailment_mw + converter_curtailment_mw + sector_uncoupled_mw`; odchylenia wyspowe/bilansowe (`island_imbalance_mw`) nie są dodatkowo wyceniane jako redysponowanie, a EENS wynika wyłącznie z energii nieobsłużonej (`eens_volume_mwh`). Wartość energii PV jest osobnym wierszem (`capacity_mwp × godziny pełnego obciążenia × €/kWh`) i nie jest dodawana do korzyści transportowej; korzyść transportowa (CO₂ + koszty zewnętrzne), OPEX i CAPEX pozostają rozdzielone. Deterministyczny guard (`double_counting_guard`) sprawdza wszystkie tożsamości ledgeru/rozkładu i reguły podstaw; testy fault-injection (`options.ledgerFaultInjection`: `island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) weryfikują wykrywanie naruszeń.
+
 ### 3.5 Interfejs modułu i zestaw fixture (`node --test`)
 
 Czysta funkcja `computePowerSimulation({ grid, costModel, trafficState, snapshot, preset, contingencies, options, regime, n1Mode })` bez dostępu do DOM; deterministyczna, niezależna od locale (surowe wartości identyczne pod `de-DE`/`en-US`/`cs-CZ`/`pl-PL`). Fixtures:
@@ -84,6 +90,7 @@ Czysta funkcja `computePowerSimulation({ grid, costModel, trafficState, snapshot
 3. **Kontrakt migawki/trybu awaryjnego:** 503/timeout/brakujące pola/zamienione jednostki → `status: "fallback"`, `show_live_badge: false`, `reference_flow_type: "cbpf"`, działająca symulacja.
 4. **Nasycenie konwertera:** dopływ > `converter_gw`/`hvdc_capacity_gw` → dławienie, curtailment > 0, bilans energii dokładny.
 5. **Kontrfakty:** tożsamość renty sprzężenia `< 1e-3` mln €; monotoniczność przy stopie dyskontowej 1,8 % → 3,0 %.
+6. **Ledger kosztowy & fault injection:** tożsamości ledgeru `< 1e-3` mln €, `double_counting_guard.ok === true`, dokładny rozkład renty sprzężenia; fault injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) musi uruchomić guard.
 
 ## 4. Falsyfikowalność i ograniczenia
 
