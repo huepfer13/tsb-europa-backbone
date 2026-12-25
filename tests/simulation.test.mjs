@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -1112,7 +1113,8 @@ test('v13_b1_geometry_baselines_and_highway_coverage_ledger', () => {
 test('dem_profile_importer_fail_closed_and_fixture_guard', () => {
   const script = path.join(ROOT, 'scripts/import_dem_profile.py');
   const fixture = path.join(ROOT, 'tests/fixtures/dem_profile_stub.json');
-  const tmpRv = path.join('/tmp/opencode', 'route_variants_importer_test.json');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tsb-dem-importer-'));
+  const tmpRv = path.join(tmpDir, 'route_variants_importer_test.json');
   fs.writeFileSync(tmpRv, fs.readFileSync(path.join(ROOT, 'data/route_variants.json')));
   // 1) Test-Fixture ohne Flag -> Exit 1 (fail closed)
   assert.throws(() => execFileSync('python3', [script, fixture, '--route-variants', tmpRv], { stdio: 'pipe' }));
@@ -1129,9 +1131,10 @@ test('dem_profile_importer_fail_closed_and_fixture_guard', () => {
   assert.equal(prodP1b.dem_gis_validated, true);
   assert.ok(prodP1b.dem_profile_length_km > 150 && prodP1b.dem_profile_length_km < 180, 'Produktionsprofil P1-B bleibt unveraendert');
   // 3) Negativfall validated=false -> Exit 1
-  const badPath = '/tmp/opencode/bad_profile.json';
+  const badPath = path.join(tmpDir, 'bad_profile.json');
   const bad = JSON.parse(fs.readFileSync(fixture, 'utf8'));
   bad.validated = false;
   fs.writeFileSync(badPath, JSON.stringify(bad));
   assert.throws(() => execFileSync('python3', [script, badPath, '--allow-test-stub', '--route-variants', tmpRv], { stdio: 'pipe' }));
+  fs.rmSync(tmpDir, { recursive: true, force: true });
 });
