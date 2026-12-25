@@ -80,7 +80,10 @@
     activeDoc: 0,
     nutsLayers: new Map(),
     nutsLayer: null,
-    renderQueued: false
+    renderQueued: false,
+    openPopupLayer: null,
+    openPopupGenerator: null,
+    i18nHookBound: false
   };
 
   var map, basemaps, currentBasemapKey = 'esriDark', currentBasemap;
@@ -121,10 +124,75 @@
     });
     return html ? '<div class="popup-sources"><span>' + esc(tr('popup_quellen_prefix', 'Quellen:')) + '</span> ' + html + '</div>' : '';
   }
-  function popupOpen(layer, html, latlng) {
+  function popupOpen(layer, contentOrGenerator, latlng) {
+    var generator = typeof contentOrGenerator === 'function' ? contentOrGenerator : function () { return contentOrGenerator; };
     layer.unbindPopup();
-    layer.bindPopup(html, POPUP_OPTS);
+    layer._tsbPopupGenerator = generator;
+    layer.bindPopup(generator(), POPUP_OPTS);
+    state.openPopupLayer = layer;
+    state.openPopupGenerator = generator;
     if (latlng) layer.openPopup(latlng); else layer.openPopup();
+  }
+  function bindGeneratedTooltip(layer, generator, options) {
+    layer._tsbTooltipGenerator = generator;
+    layer.bindTooltip(generator(), options || { sticky: true });
+    return layer;
+  }
+  function refreshTooltipForLayer(layer) {
+    if (!layer || typeof layer._tsbTooltipGenerator !== 'function') return;
+    var html = layer._tsbTooltipGenerator();
+    if (typeof layer.setTooltipContent === 'function') layer.setTooltipContent(html);
+    var tooltip = layer.getTooltip && layer.getTooltip();
+    if (tooltip && typeof tooltip.setContent === 'function' && typeof layer.setTooltipContent !== 'function') tooltip.setContent(html);
+    if (tooltip && tooltip.isOpen && tooltip.isOpen() && typeof tooltip.update === 'function') tooltip.update();
+  }
+  function visitLayersDeep(layer, fn) {
+    if (!layer) return;
+    fn(layer);
+    if (typeof layer.eachLayer === 'function') {
+      layer.eachLayer(function (child) { visitLayersDeep(child, fn); });
+    }
+  }
+  function refreshAllTooltips() {
+    Object.keys(layerGroups).forEach(function (key) {
+      visitLayersDeep(layerGroups[key], refreshTooltipForLayer);
+    });
+  }
+  function refreshOpenPopup() {
+    if (!map) return;
+    var popup = map._popup;
+    if (!popup || (typeof map.hasLayer === 'function' && !map.hasLayer(popup))) return;
+    if (popup.isOpen && !popup.isOpen()) return;
+    var source = popup._source || state.openPopupLayer;
+    var generator = (source && source._tsbPopupGenerator) || state.openPopupGenerator;
+    if (typeof generator !== 'function') return;
+    popup.setContent(generator());
+    if (typeof popup.update === 'function') popup.update();
+  }
+  function refreshLayerLabels() {
+    if (layerGroups.hubs && typeof layerGroups.hubs.eachLayer === 'function') {
+      layerGroups.hubs.eachLayer(function (marker) {
+        var terminal = marker && marker._tsbTerminal;
+        if (!terminal) return;
+        var el = marker.getElement && marker.getElement();
+        var labelEl = el && el.querySelector && el.querySelector('.terminal-short-label');
+        if (labelEl) labelEl.textContent = labelText(terminal, terminalVisual(terminal));
+      });
+    }
+    if (layerGroups.cells && typeof layerGroups.cells.eachLayer === 'function') {
+      layerGroups.cells.eachLayer(function (layer) {
+        var cell = layer && layer._tsbCell;
+        if (!cell) return;
+        var el = layer.getElement && layer.getElement();
+        var nameEl = el && el.querySelector && el.querySelector('.cell-label-name');
+        if (nameEl) nameEl.textContent = cellName(cell).replace(/^Z\d+:\s*/, '');
+      });
+    }
+  }
+  function refreshLayerLanguage() {
+    refreshAllTooltips();
+    refreshLayerLabels();
+    refreshOpenPopup();
   }
   function showToast(message, tone) {
     var el = dom.toast;
@@ -326,12 +394,10 @@
       syncControlsFromState();
       bindEvents();
       renderStep(false);
-      if (window.TSBI18n) window.TSBI18n.onChange(function () {
-        updateStaticMeta();
-        if (data) buildMilestones();
-        if (simResult) renderStep(false);
-        setPlayButton();
-      });
+      if (window.TSBI18n && !state.i18nHookBound) {
+        state.i18nHookBound = true;
+        window.TSBI18n.onChange(function () { refreshDynamicUiForLanguage(); });
+      }
       applyInitialView();
       dom.status.hidden = true;
       if (state.embed) setupEmbedMode();
@@ -378,6 +444,21 @@
       var pane = map.createPane('pane-' + name);
       pane.style.zIndex = String(panes[name]);
     });
+    map.on('popupopen', function (e) {
+      var popup = e && e.popup;
+      var source = popup && popup._source;
+      if (source && typeof source._tsbPopupGenerator === 'function') {
+        state.openPopupLayer = source;
+        state.openPopupGenerator = source._tsbPopupGenerator;
+      }
+    });
+    map.on('popupclose', function (e) {
+      var popup = e && e.popup;
+      if (popup && popup._source === state.openPopupLayer && (!map._popup || map._popup === popup)) {
+        state.openPopupLayer = null;
+        state.openPopupGenerator = null;
+      }
+    });
   }
 
   function buildBasemaps() {
@@ -406,59 +487,70 @@
   /* ------------------------------------------------------------------------
      Statische Bestands-Layer
      ------------------------------------------------------------------------ */
+  function railTooltipHtml(r, tabu) {
+    return '<strong>' + esc(tr('rail_tooltip_label', 'TEN-T-Schiene:')) + '</strong> ' + esc(railName(r)) + (tabu ? '<br/><span class="tt-warn">' + esc(tr('rail_tabu_tooltip', 'Tabu-Layer · kein TSB-Ring über den Belt')) + '</span>' : '');
+  }
+  function railPopupHtml(r, tabu) {
+    return '<div class="popup-box"><span class="popup-badge" style="background:#60a5fa22;color:#93c5fd;border:1px solid #60a5fa66;">' + esc(tr('rail_badge_baseline', 'TEN-T-Schiene · Bestand')) + (tabu ? esc(tr('rail_badge_tabu', ' · Tabu')) : '') + '</span>' +
+      '<div class="popup-title">' + esc(railName(r)) + '</div><div class="popup-text">' + esc(railNote(r)) + '</div>' +
+      '<div class="savings-banner' + (tabu ? ' none' : '') + '">' + esc(tabu ? tr('rail_banner_tabu', 'Kein TSB-Ring über den Fehmarnbelt – Bestandsschutz') : tr('rail_banner_general', 'Tabu-Layer: TSB ergänzt, ohne Konkurrenz aufzubauen')) + '</div>' +
+      citeHtml(['src_15']) + '</div>';
+  }
+  function waterTooltipHtml(w) {
+    var low = !!w.lowWaterRisk;
+    return '<strong>' + esc(waterName(w)) + '</strong> (' + esc(waterKindLabel(w.kind)) + ')' + (low ? '<br/><span class="tt-warn">' + esc(tr('water_low_risk', '⚠ Niedrigwasser-Risiko')) + '</span>' : '');
+  }
+  function waterPopupHtml(w) {
+    var low = !!w.lowWaterRisk;
+    var wKind = waterKindLabel(w.kind);
+    return '<div class="popup-box"><span class="popup-badge" style="background:#0ea5e922;color:#7dd3fc;border:1px solid #0ea5e966;">' + esc(tr('water_badge', 'Binnenwasserstraße · Bestand')) + (low ? esc(tr('water_badge_low', ' · Niedrigwasser-Risiko')) : '') + '</span>' +
+      '<div class="popup-title">' + esc(waterName(w)) + '</div><div class="popup-meta-grid"><div class="popup-meta-item"><span>' + esc(tr('popup_type', 'Typ')) + '</span><strong>' + esc(wKind) + '</strong></div><div class="popup-meta-item"><span>' + esc(tr('popup_role', 'Rolle')) + '</span><strong>' + esc(tr('water_role_value', 'Tabu-Layer · Landbrücke')) + '</strong></div></div>' +
+      '<div class="popup-text">' + esc(waterNote(w)) + '</div>' + (low ? '<div class="savings-banner none">' + esc(tr('water_low_banner', 'Niedrigwasser-Risiko: TSB wirkt als witterungsunabhängige Landbrücke, ersetzt die Donau aber nicht.')) + '</div>' : '') +
+      citeHtml(['src_15']) + '</div>';
+  }
+  function seaTooltipHtml(s) {
+    return '<strong>' + esc(tr('sea_tooltip_label', 'Short Sea Shipping:')) + '</strong> ' + esc(seaName(s));
+  }
+  function seaPopupHtml(s) {
+    return '<div class="popup-box"><span class="popup-badge" style="background:#22d3ee22;color:#67e8f9;border:1px solid #22d3ee66;">' + esc(tr('sea_badge', 'Short Sea · Bestand')) + '</span>' +
+      '<div class="popup-title">' + esc(seaName(s)) + '</div><div class="popup-text">' + esc(seaNote(s)) + '</div>' +
+      '<div class="savings-banner">' + esc(tr('sea_banner', 'Tabu-Layer: keine Konkurrenz zu Seewegen und Fähren')) + '</div>' + citeHtml(['src_15']) + '</div>';
+  }
+
   function initStaticLayers() {
     data.baseline.rail.forEach(function (r) {
       var tabu = r.name.indexOf('Fehmarnbelt') !== -1 || r.corridor === 'Fehmarnbelttunnel';
-      var rName = railName(r);
-      var rNote = railNote(r);
       var line = L.polyline(r.coords, {
         pane: 'pane-rail', color: tabu ? '#93c5fd' : '#60a5fa', weight: tabu ? 2.9 : 2.2,
         opacity: tabu ? 0.72 : 0.5, dashArray: tabu ? '3 6' : '7 7', lineCap: 'round', lineJoin: 'round'
       });
-      line.bindTooltip('<strong>' + esc(tr('rail_tooltip_label', 'TEN-T-Schiene:')) + '</strong> ' + esc(rName) + (tabu ? '<br/><span class="tt-warn">' + esc(tr('rail_tabu_tooltip', 'Tabu-Layer · kein TSB-Ring über den Belt')) + '</span>' : ''), { sticky: true });
+      bindGeneratedTooltip(line, function () { return railTooltipHtml(r, tabu); }, { sticky: true });
       line.on('click', function () {
-        popupOpen(line,
-          '<div class="popup-box"><span class="popup-badge" style="background:#60a5fa22;color:#93c5fd;border:1px solid #60a5fa66;">' + esc(tr('rail_badge_baseline', 'TEN-T-Schiene · Bestand')) + (tabu ? esc(tr('rail_badge_tabu', ' · Tabu')) : '') + '</span>' +
-          '<div class="popup-title">' + esc(rName) + '</div><div class="popup-text">' + esc(rNote) + '</div>' +
-          '<div class="savings-banner' + (tabu ? ' none' : '') + '">' + esc(tabu ? tr('rail_banner_tabu', 'Kein TSB-Ring über den Fehmarnbelt – Bestandsschutz') : tr('rail_banner_general', 'Tabu-Layer: TSB ergänzt, ohne Konkurrenz aufzubauen')) + '</div>' +
-          citeHtml(['src_15']) + '</div>');
+        popupOpen(line, function () { return railPopupHtml(r, tabu); });
       });
       line.addTo(layerGroups.rail);
     });
 
     data.baseline.waterways.forEach(function (w) {
       var isCanal = w.kind.indexOf('Kanal') !== -1;
-      var low = !!w.lowWaterRisk;
-      var wName = waterName(w);
-      var wKind = waterKindLabel(w.kind);
-      var wNote = waterNote(w);
       var line = L.polyline(w.coords, {
         pane: 'pane-water', color: isCanal ? '#14b8a6' : '#0ea5e9', weight: isCanal ? 2.6 : 3.2,
         opacity: 0.56, lineCap: 'round', lineJoin: 'round'
       });
-      line.bindTooltip('<strong>' + esc(wName) + '</strong> (' + esc(wKind) + ')' + (low ? '<br/><span class="tt-warn">' + esc(tr('water_low_risk', '⚠ Niedrigwasser-Risiko')) + '</span>' : ''), { sticky: true });
+      bindGeneratedTooltip(line, function () { return waterTooltipHtml(w); }, { sticky: true });
       line.on('click', function () {
-        popupOpen(line,
-          '<div class="popup-box"><span class="popup-badge" style="background:#0ea5e922;color:#7dd3fc;border:1px solid #0ea5e966;">' + esc(tr('water_badge', 'Binnenwasserstraße · Bestand')) + (low ? esc(tr('water_badge_low', ' · Niedrigwasser-Risiko')) : '') + '</span>' +
-          '<div class="popup-title">' + esc(wName) + '</div><div class="popup-meta-grid"><div class="popup-meta-item"><span>' + esc(tr('popup_type', 'Typ')) + '</span><strong>' + esc(wKind) + '</strong></div><div class="popup-meta-item"><span>' + esc(tr('popup_role', 'Rolle')) + '</span><strong>' + esc(tr('water_role_value', 'Tabu-Layer · Landbrücke')) + '</strong></div></div>' +
-          '<div class="popup-text">' + esc(wNote) + '</div>' + (low ? '<div class="savings-banner none">' + esc(tr('water_low_banner', 'Niedrigwasser-Risiko: TSB wirkt als witterungsunabhängige Landbrücke, ersetzt die Donau aber nicht.')) + '</div>' : '') +
-          citeHtml(['src_15']) + '</div>');
+        popupOpen(line, function () { return waterPopupHtml(w); });
       });
       line.addTo(layerGroups.water);
     });
 
     data.baseline.shortSea.forEach(function (s) {
-      var sName = seaName(s);
-      var sNote = seaNote(s);
       var line = L.polyline(s.coords, {
         pane: 'pane-water', color: '#22d3ee', weight: 2.4, opacity: 0.56, dashArray: '2 8', lineCap: 'round'
       });
-      line.bindTooltip('<strong>' + esc(tr('sea_tooltip_label', 'Short Sea Shipping:')) + '</strong> ' + esc(sName), { sticky: true });
+      bindGeneratedTooltip(line, function () { return seaTooltipHtml(s); }, { sticky: true });
       line.on('click', function () {
-        popupOpen(line,
-          '<div class="popup-box"><span class="popup-badge" style="background:#22d3ee22;color:#67e8f9;border:1px solid #22d3ee66;">' + esc(tr('sea_badge', 'Short Sea · Bestand')) + '</span>' +
-          '<div class="popup-title">' + esc(sName) + '</div><div class="popup-text">' + esc(sNote) + '</div>' +
-          '<div class="savings-banner">' + esc(tr('sea_banner', 'Tabu-Layer: keine Konkurrenz zu Seewegen und Fähren')) + '</div>' + citeHtml(['src_15']) + '</div>');
+        popupOpen(line, function () { return seaPopupHtml(s); });
       });
       line.addTo(layerGroups.water);
     });
@@ -492,6 +584,10 @@
     };
   }
 
+  function nutsTooltipHtml(p) {
+    return '<strong>' + esc(p.name) + '</strong> · ' + esc(countryLabel(p)) + (p.gdp_pps != null ? ' · ' + esc(tr('nuts_tooltip_bip', 'BIP/KKS')) + ' ' + fmt(p.gdp_pps, 1) + ' % EU-27' : '');
+  }
+
   function initNutsLayer() {
     state.nutsLayer = L.geoJSON(data.nuts, {
       pane: 'pane-nuts',
@@ -499,9 +595,9 @@
       onEachFeature: function (feature, layer) {
         var p = feature.properties;
         state.nutsLayers.set(p.nuts_id, layer);
-        layer.bindTooltip('<strong>' + esc(p.name) + '</strong> · ' + esc(countryLabel(p)) + (p.gdp_pps != null ? ' · ' + esc(tr('nuts_tooltip_bip', 'BIP/KKS')) + ' ' + fmt(p.gdp_pps, 1) + ' % EU-27' : ''), { sticky: true });
+        bindGeneratedTooltip(layer, function () { return nutsTooltipHtml(p); }, { sticky: true });
         layer.on('click', function () {
-          popupOpen(layer, buildNutsPopup(p));
+          popupOpen(layer, function () { return buildNutsPopup(p); });
         });
       }
     });
@@ -574,6 +670,11 @@
     return out;
   }
 
+  function routeTooltipHtml(v) {
+    var vLabel = dataT('variants', v.id, 'label', v.label);
+    return '<strong>' + esc(vLabel) + '</strong><br/>' + esc(unitKm(fmt(v.length_km)) + ' · ' + tr('route_tooltip_capex', 'CAPEX {value}', { value: unitMio(fmt(v.capex_base_mio_eur)) }) + ' · ' + tr('route_tooltip_duration', '{value} Bauzeit', { value: unitYears(fmt(v.construction_years, 1)) }));
+  }
+
   function renderRoutes() {
     layerGroups.routes.clearLayers();
     var ids = visibleVariantIds();
@@ -583,10 +684,9 @@
         pane: 'pane-routes', color: v.color, weight: v.variant === 'C' ? 3.4 : 4.2, opacity: 0.94,
         dashArray: v.dash_array || null, lineCap: 'round', lineJoin: 'round', className: 'route-variant-line'
       });
-      var vLabel = dataT('variants', v.id, 'label', v.label);
-      line.bindTooltip('<strong>' + esc(vLabel) + '</strong><br/>' + esc(unitKm(fmt(v.length_km)) + ' · ' + tr('route_tooltip_capex', 'CAPEX {value}', { value: unitMio(fmt(v.capex_base_mio_eur)) }) + ' · ' + tr('route_tooltip_duration', '{value} Bauzeit', { value: unitYears(fmt(v.construction_years, 1)) })), { sticky: true });
+      bindGeneratedTooltip(line, function () { return routeTooltipHtml(v); }, { sticky: true });
       line.on('click', function (e) {
-        popupOpen(line, buildRoutePopup(v), e.latlng);
+        popupOpen(line, function () { return buildRoutePopup(v); }, e.latlng);
       });
       line.addTo(layerGroups.routes);
     });
@@ -721,22 +821,34 @@
     return id ? simResult.edges[id] : null;
   }
 
+  function motorwayTooltipHtml(hw, m) {
+    return '<strong>' + esc(highwayName(hw)) + '</strong><br/>' + esc(tr('mw_tooltip_load', 'Auslastung {year}: ', { year: m.year })) + '<strong>' + m.withTsbLoad + ' %</strong> (' + esc(unitLkwDay(fmt(m.withTsbLkw))) + ')' +
+      (m.trend === 'worsened' ? '<br/><span class="tt-warn">' + esc(tr('mw_warn_funnel', '⚠ zusätzlich belastet (Trichter-Effekt)')) + '</span>' : '') +
+      (m.overloadedEdgeCount ? '' : '');
+  }
+
   function renderMotorways(step) {
     layerGroups.motorways.clearLayers();
     data.highways.forEach(function (hw) {
       var m = simResult.motorways[hw.id];
-      var hwName = highwayName(hw);
       var weight = Math.max(3.0, Math.min(7.8, 2.2 + (m.withTsbLkw / 5400)));
       var line = L.polyline(hw.coords, {
         pane: 'pane-motorways', color: m.color, weight: weight, opacity: 0.86, lineCap: 'round', lineJoin: 'round'
       });
       line.on('mouseover', function () { line.setStyle({ weight: weight + 2.4, opacity: 1 }); });
       line.on('mouseout', function () { line.setStyle({ weight: weight, opacity: 0.86 }); });
-      line.bindTooltip(
-        '<strong>' + esc(hwName) + '</strong><br/>' + esc(tr('mw_tooltip_load', 'Auslastung {year}: ', { year: m.year })) + '<strong>' + m.withTsbLoad + ' %</strong> (' + esc(unitLkwDay(fmt(m.withTsbLkw))) + ')' +
-        (m.trend === 'worsened' ? '<br/><span class="tt-warn">' + esc(tr('mw_warn_funnel', '⚠ zusätzlich belastet (Trichter-Effekt)')) + '</span>' : '') +
-        (m.overloadedEdgeCount ? '' : ''), { sticky: true });
-      line.on('click', function (e) { popupOpen(line, buildMotorwayPopup(hw, m), e.latlng); });
+      bindGeneratedTooltip(line, function () {
+        var mm = simResult && simResult.motorways[hw.id];
+        return mm ? motorwayTooltipHtml(hw, mm) : '';
+      }, { sticky: true });
+      line.on('click', function (e) {
+        var mm = simResult && simResult.motorways[hw.id];
+        if (!mm) return;
+        popupOpen(line, function () {
+          var curr = simResult && simResult.motorways[hw.id];
+          return curr ? buildMotorwayPopup(hw, curr) : '';
+        }, e.latlng);
+      });
       line.addTo(layerGroups.motorways);
     });
   }
@@ -806,6 +918,13 @@
     return best;
   }
 
+  function cellTooltipHtml(c) {
+    return '<strong>' + esc(cellName(c)) + '</strong><br/>' + esc(tr('cell_tooltip', 'Makro-Raute · Stufe {step} · Umfang ca. {km} km', { step: c.step, km: fmt(c.km) })) + (state.failureMode ? '<br/><span class="tt-warn">' + esc(tr('cell_tooltip_failure_mode', 'Störungsmodus: Klick auf eine Kante schaltet den Ausfall um')) + '</span>' : '');
+  }
+  function cellLabelTooltipHtml(c) {
+    return '<strong>' + esc(cellName(c)) + '</strong><br/>' + esc(state.failureMode ? tr('cell_label_tooltip_failure', 'Störungsmodus: Kante der Raute anklicken (N-1)') : tr('cell_label_tooltip', 'Klick öffnet Details zur Raute'));
+  }
+
   function cellPopup(c) {
     var activeEdges = Object.keys(simResult.edges).filter(function (id) { return simResult.edges[id].layer === c.id && simResult.edges[id].refs.some(function (r) { return r.indexOf('cell:' + c.id + ':') === 0; }); });
     var failed = activeEdges.filter(function (id) { return simResult.edges[id].failed; }).length;
@@ -828,14 +947,14 @@
         pane: 'pane-cells', color: c.color, weight: isNew ? 3.8 : 2.2, opacity: isNew ? 1 : 0.72,
         dashArray: isNew ? null : '8 6', fill: false, fillOpacity: 0, interactive: true, className: isNew ? 'cell-new' : ''
       });
-      poly.bindTooltip('<strong>' + esc(cName) + '</strong><br/>' + esc(tr('cell_tooltip', 'Makro-Raute · Stufe {step} · Umfang ca. {km} km', { step: c.step, km: fmt(c.km) })) + (state.failureMode ? '<br/><span class="tt-warn">' + esc(tr('cell_tooltip_failure_mode', 'Störungsmodus: Klick auf eine Kante schaltet den Ausfall um')) + '</span>' : ''), { sticky: true });
+      bindGeneratedTooltip(poly, function () { return cellTooltipHtml(c); }, { sticky: true });
       poly.on('click', function (e) {
         if (state.failureMode) {
           var idx = nearestSegmentIndex(c.coords, e.latlng);
           toggleFailureRef('cell:' + c.id + ':' + idx);
           return;
         }
-        popupOpen(poly, cellPopup(c), e.latlng);
+        popupOpen(poly, function () { return cellPopup(c); }, e.latlng);
       });
       poly.addTo(layerGroups.cells);
 
@@ -845,16 +964,34 @@
         iconSize: [0, 0]
       });
       var label = L.marker(c.labelPos, { icon: labelIcon, pane: 'pane-cellLabels', keyboard: false, interactive: true, zIndexOffset: isNew ? 200 : 0 });
-      label.bindTooltip('<strong>' + esc(cName) + '</strong><br/>' + esc(state.failureMode ? tr('cell_label_tooltip_failure', 'Störungsmodus: Kante der Raute anklicken (N-1)') : tr('cell_label_tooltip', 'Klick öffnet Details zur Raute')), { direction: 'top', offset: [0, -10] });
+      label._tsbCell = c;
+      bindGeneratedTooltip(label, function () { return cellLabelTooltipHtml(c); }, { direction: 'top', offset: [0, -10] });
       label.on('click', function () {
         if (state.failureMode) {
           showToast(tr('cell_toast_click_edge', 'Bitte auf eine Kante der Raute klicken, um sie ausfallen zu lassen.'), 'error');
           return;
         }
-        popupOpen(label, cellPopup(c));
+        popupOpen(label, function () { return cellPopup(c); });
       });
       label.addTo(layerGroups.cells);
     });
+  }
+
+  function braceTooltipHtml(b) {
+    var es = edgeForRef('brace:' + b.id);
+    var failed = es && es.failed;
+    return '<strong>' + esc(braceName(b)) + '</strong><br/>' + esc(tr('brace_tooltip', 'Querstrebe/Zubringer · Stufe {step} · ca. {km} km', { step: b.step, km: fmt(b.km) })) + (failed ? '<br/><span class="tt-warn">' + esc(tr('failure_suffix_tooltip', 'AUSFALL (N-1-Störungstest)')) + '</span>' : '');
+  }
+  function buildBracePopup(b) {
+    var es = edgeForRef('brace:' + b.id);
+    var failed = es && es.failed;
+    var edgeLoad = es ? tr('edge_load_value', '{load} / {capacity} LKW · {util} %', { load: fmt(es.loadLkw), capacity: fmt(es.capacityLkw), util: fmt(es.utilizationPct, 1) }) : '–';
+    return '<div class="popup-box"><span class="popup-badge" style="background:#fbbf2422;color:#fbbf24;border:1px solid #fbbf2466;">' + esc(tr('brace_badge', 'Querstrebe/Zubringer · Stufe {step}', { step: b.step })) + (failed ? esc(tr('badge_failed_suffix', ' · AUSFALL')) : '') + '</span>' +
+      '<div class="popup-title">' + esc(braceName(b)) + '</div>' +
+      '<div class="popup-meta-grid"><div class="popup-meta-item"><span>' + esc(tr('popup_len', 'Länge')) + '</span><strong>' + esc(approxKm(fmt(b.km))) + '</strong></div><div class="popup-meta-item"><span>' + esc(tr('edge_load', 'Kantenlast')) + '</span><strong>' + esc(edgeLoad) + '</strong></div></div>' +
+      '<div class="popup-text">' + esc(braceNote(b)) + '</div>' +
+      (es && es.carriedBy.length ? '<div class="savings-banner">' + esc(tr('brace_carries_flow', 'Trägt Fluss von {list}', { list: es.carriedBy.join(', ') })) + '</div>' : '<div class="savings-banner none">' + esc(tr('brace_no_flow', 'Kein Fluss zugeordnet')) + '</div>') +
+      citeHtml(['src_15']) + '</div>';
   }
 
   function renderCrossBraces(step) {
@@ -865,26 +1002,34 @@
       var es = edgeForRef(ref);
       var failed = es && es.failed;
       var isNew = b.step === step;
-      var bName = braceName(b);
-      var bNote = braceNote(b);
-      var edgeLoad = es ? tr('edge_load_value', '{load} / {capacity} LKW · {util} %', { load: fmt(es.loadLkw), capacity: fmt(es.capacityLkw), util: fmt(es.utilizationPct, 1) }) : '–';
       var line = L.polyline(b.coords, {
         pane: 'pane-crossBraces', color: failed ? '#ef4444' : '#fbbf24', weight: failed ? 4 : (isNew ? 3.6 : 2.6),
         opacity: failed ? 0.95 : (isNew ? 1 : 0.82), dashArray: failed ? '3 7' : '6 6', lineCap: 'round'
       });
-      line.bindTooltip('<strong>' + esc(bName) + '</strong><br/>' + esc(tr('brace_tooltip', 'Querstrebe/Zubringer · Stufe {step} · ca. {km} km', { step: b.step, km: fmt(b.km) })) + (failed ? '<br/><span class="tt-warn">' + esc(tr('failure_suffix_tooltip', 'AUSFALL (N-1-Störungstest)')) + '</span>' : ''), { sticky: true });
+      bindGeneratedTooltip(line, function () { return braceTooltipHtml(b); }, { sticky: true });
       line.on('click', function (e) {
         if (state.failureMode) { toggleFailureRef(ref); return; }
-        popupOpen(line,
-          '<div class="popup-box"><span class="popup-badge" style="background:#fbbf2422;color:#fbbf24;border:1px solid #fbbf2466;">' + esc(tr('brace_badge', 'Querstrebe/Zubringer · Stufe {step}', { step: b.step })) + (failed ? esc(tr('badge_failed_suffix', ' · AUSFALL')) : '') + '</span>' +
-          '<div class="popup-title">' + esc(bName) + '</div>' +
-          '<div class="popup-meta-grid"><div class="popup-meta-item"><span>' + esc(tr('popup_len', 'Länge')) + '</span><strong>' + esc(approxKm(fmt(b.km))) + '</strong></div><div class="popup-meta-item"><span>' + esc(tr('edge_load', 'Kantenlast')) + '</span><strong>' + esc(edgeLoad) + '</strong></div></div>' +
-          '<div class="popup-text">' + esc(bNote) + '</div>' +
-          (es && es.carriedBy.length ? '<div class="savings-banner">' + esc(tr('brace_carries_flow', 'Trägt Fluss von {list}', { list: es.carriedBy.join(', ') })) + '</div>' : '<div class="savings-banner none">' + esc(tr('brace_no_flow', 'Kein Fluss zugeordnet')) + '</div>') +
-          citeHtml(['src_15']) + '</div>', e.latlng);
+        popupOpen(line, function () { return buildBracePopup(b); }, e.latlng);
       });
       line.addTo(layerGroups.crossBraces);
     });
+  }
+
+  function pilotTooltipHtml(p) {
+    var es = edgeForRef('pilot:' + p.id);
+    var failed = es && es.failed;
+    return '<strong>' + esc(pilotName(p)) + '</strong><br/>' + esc(tr('pilot_tooltip', 'TSB-Pilottrasse · Stufe {step} · ca. {km} km', { step: p.step, km: fmt(p.km) })) + (failed ? '<br/><span class="tt-warn">' + esc(tr('failure_suffix_tooltip', 'AUSFALL (N-1-Störungstest)')) + '</span>' : '');
+  }
+  function buildPilotPopup(p) {
+    var es = edgeForRef('pilot:' + p.id);
+    var failed = es && es.failed;
+    var edgeLoad = es ? tr('edge_load_value', '{load} / {capacity} LKW · {util} %', { load: fmt(es.loadLkw), capacity: fmt(es.capacityLkw), util: fmt(es.utilizationPct, 1) }) : '–';
+    return '<div class="popup-box"><span class="popup-badge" style="background:' + p.color + '22;color:' + p.color + ';border:1px solid ' + p.color + '66;">' + esc(tr('pilot_badge', 'TSB-Pilottrasse · Stufe {step}', { step: p.step })) + (failed ? esc(tr('badge_failed_suffix', ' · AUSFALL')) : (es && es.routeType === 'rerouted' ? esc(tr('badge_rerouted_suffix', ' · N-1-Umleitung')) : '')) + '</span>' +
+      '<div class="popup-title">' + esc(pilotName(p)) + '</div>' +
+      '<div class="popup-meta-grid"><div class="popup-meta-item"><span>' + esc(tr('popup_len', 'Länge')) + '</span><strong>' + esc(approxKm(fmt(p.km))) + '</strong></div><div class="popup-meta-item"><span>' + esc(tr('edge_load', 'Kantenlast')) + '</span><strong>' + esc(edgeLoad) + '</strong></div></div>' +
+      '<div class="popup-text">' + esc(tr('pilot_popup_text', 'Pilottrasse zwischen realen Umschlagplätzen. Bei Ausfall wird der Fluss über die Nachbarkanten der Makro-Raute umgeleitet oder fällt auf die Autobahn zurück.')) + '</div>' +
+      (es && es.carriedBy.length ? '<div class="savings-banner">' + esc(tr('brace_carries_flow', 'Trägt Fluss von {list}', { list: es.carriedBy.join(', ') }) + (es.overloaded ? tr('pilot_carried_overloaded_suffix', ' · Kante war überlastet, Flow gedrosselt') : '')) + '</div>' : '<div class="savings-banner none">' + esc(tr('pilot_no_flow', 'Kein Fluss zugeordnet (Stufe oder Störung)')) + '</div>') +
+      citeHtml(['src_15']) + '</div>';
   }
 
   function renderPilots(step) {
@@ -895,23 +1040,15 @@
       var es = edgeForRef(ref);
       var failed = es && es.failed;
       var isNew = p.step === step;
-      var pName = pilotName(p);
-      var edgeLoad = es ? tr('edge_load_value', '{load} / {capacity} LKW · {util} %', { load: fmt(es.loadLkw), capacity: fmt(es.capacityLkw), util: fmt(es.utilizationPct, 1) }) : '–';
       var line = L.polyline(p.coords, {
         pane: 'pane-pilots', color: failed ? '#ef4444' : p.color, weight: failed ? 4.4 : (isNew ? 4.8 : 3.2),
         opacity: failed ? 0.96 : (isNew ? 1 : 0.8), lineCap: 'round', lineJoin: 'round',
         dashArray: failed ? '3 7' : null, className: failed ? 'sim-failed-line' : (isNew ? 'step-new-line' : '')
       });
-      line.bindTooltip('<strong>' + esc(pName) + '</strong><br/>' + esc(tr('pilot_tooltip', 'TSB-Pilottrasse · Stufe {step} · ca. {km} km', { step: p.step, km: fmt(p.km) })) + (failed ? '<br/><span class="tt-warn">' + esc(tr('failure_suffix_tooltip', 'AUSFALL (N-1-Störungstest)')) + '</span>' : ''), { sticky: true });
+      bindGeneratedTooltip(line, function () { return pilotTooltipHtml(p); }, { sticky: true });
       line.on('click', function (e) {
         if (state.failureMode) { toggleFailureRef(ref); return; }
-        popupOpen(line,
-          '<div class="popup-box"><span class="popup-badge" style="background:' + p.color + '22;color:' + p.color + ';border:1px solid ' + p.color + '66;">' + esc(tr('pilot_badge', 'TSB-Pilottrasse · Stufe {step}', { step: p.step })) + (failed ? esc(tr('badge_failed_suffix', ' · AUSFALL')) : (es && es.routeType === 'rerouted' ? esc(tr('badge_rerouted_suffix', ' · N-1-Umleitung')) : '')) + '</span>' +
-          '<div class="popup-title">' + esc(pName) + '</div>' +
-          '<div class="popup-meta-grid"><div class="popup-meta-item"><span>' + esc(tr('popup_len', 'Länge')) + '</span><strong>' + esc(approxKm(fmt(p.km))) + '</strong></div><div class="popup-meta-item"><span>' + esc(tr('edge_load', 'Kantenlast')) + '</span><strong>' + esc(edgeLoad) + '</strong></div></div>' +
-          '<div class="popup-text">' + esc(tr('pilot_popup_text', 'Pilottrasse zwischen realen Umschlagplätzen. Bei Ausfall wird der Fluss über die Nachbarkanten der Makro-Raute umgeleitet oder fällt auf die Autobahn zurück.')) + '</div>' +
-          (es && es.carriedBy.length ? '<div class="savings-banner">' + esc(tr('brace_carries_flow', 'Trägt Fluss von {list}', { list: es.carriedBy.join(', ') }) + (es.overloaded ? tr('pilot_carried_overloaded_suffix', ' · Kante war überlastet, Flow gedrosselt') : '')) + '</div>' : '<div class="savings-banner none">' + esc(tr('pilot_no_flow', 'Kein Fluss zugeordnet (Stufe oder Störung)')) + '</div>') +
-          citeHtml(['src_15']) + '</div>', e.latlng);
+        popupOpen(line, function () { return buildPilotPopup(p); }, e.latlng);
       });
       line.addTo(layerGroups.pilots);
     });
@@ -1062,6 +1199,14 @@
       citeHtml(['src_15']) + '</div>';
   }
 
+  function terminalTooltipHtml(t) {
+    var vis = terminalVisual(t);
+    var ts = vis.ts;
+    return '<strong>' + esc(t.name) + '</strong><br/>' + esc(termTypeLabel(t.terminalType)) + ' · ' + esc(tr('terminal_tooltip_pressure', 'Druck {pressure}/5', { pressure: t.pressure })) + ' · ' +
+      esc(ts.failed ? tr('terminal_state_failed_tooltip', 'AUSFALL (Störungstest)') : ts.backpressure ? tr('terminal_state_backpressure_tooltip', 'Überlastet / Backpressure ({util} %)', { util: fmt(ts.utilizationPct, 1) }) : vis.isConnected ? tr('terminal_state_connected_tooltip', 'TSB-entlastet seit Stufe {stage}', { stage: t.connectStage }) : tr('terminal_state_unrelieved_tooltip', 'LKW-Staudruck · TSB ab Stufe {stage}', { stage: t.connectStage })) +
+      (state.failureMode ? '<br/><span class="tt-warn">' + esc(tr('terminal_tooltip_failure_mode', 'Klick schaltet Terminal-Ausfall um')) + '</span>' : '');
+  }
+
   function renderTerminals() {
     if (!simResult || !layerGroups.hubs) return;
     layerGroups.hubs.clearLayers();
@@ -1077,12 +1222,11 @@
         '<div class="terminal-tile type-' + t.terminalType + superClass + (ts.backpressure ? ' is-backpressure' : '') + (ts.failed ? ' is-failed' : '') + '" style="width:' + vis.tileSize + 'px;height:' + vis.tileSize + 'px;background:' + vis.tileBg + ';">' + terminalSvg(t.terminalType) + '</div>' + labelHtml + '</div>';
       var icon = L.divIcon({ className: 'terminal-div-icon', html: html, iconSize: [vis.wrapSize, vis.wrapSize], iconAnchor: [vis.wrapSize / 2, vis.wrapSize / 2] });
       var marker = L.marker(t.coords, { icon: icon, zIndexOffset: t.pressure * 120 + (t.isSuperHub ? 600 : 0) + (vis.isConnected ? 60 : 0), riseOnHover: true });
-      marker.bindTooltip('<strong>' + esc(t.name) + '</strong><br/>' + esc(termTypeLabel(t.terminalType)) + ' · ' + esc(tr('terminal_tooltip_pressure', 'Druck {pressure}/5', { pressure: t.pressure })) + ' · ' +
-        esc(ts.failed ? tr('terminal_state_failed_tooltip', 'AUSFALL (Störungstest)') : ts.backpressure ? tr('terminal_state_backpressure_tooltip', 'Überlastet / Backpressure ({util} %)', { util: fmt(ts.utilizationPct, 1) }) : vis.isConnected ? tr('terminal_state_connected_tooltip', 'TSB-entlastet seit Stufe {stage}', { stage: t.connectStage }) : tr('terminal_state_unrelieved_tooltip', 'LKW-Staudruck · TSB ab Stufe {stage}', { stage: t.connectStage })) +
-        (state.failureMode ? '<br/><span class="tt-warn">' + esc(tr('terminal_tooltip_failure_mode', 'Klick schaltet Terminal-Ausfall um')) + '</span>' : ''), { direction: 'top', offset: [0, -vis.tileSize / 2 - 2] });
+      marker._tsbTerminal = t;
+      bindGeneratedTooltip(marker, function () { return terminalTooltipHtml(t); }, { direction: 'top', offset: [0, -vis.tileSize / 2 - 2] });
       marker.on('click', function () {
         if (state.failureMode) { toggleTerminalFailure(t.id); return; }
-        popupOpen(marker, terminalPopup(t, terminalVisual(t)));
+        popupOpen(marker, function () { return terminalPopup(t, terminalVisual(t)); });
       });
       marker.addTo(layerGroups.hubs);
     });
@@ -1219,6 +1363,43 @@
     dom.embedSubtitle.textContent = tr('embed_subtitle', 'Stufe {step} · {year} · {focus}', { step: state.currentStep, year: s.labelYear, focus: focusLabel });
     dom.embedStatus.textContent = activeLayers.join(' · ') + (simResult && simResult.kpis.failedEdges ? ' · ' + tr('embed_n1_active', 'N-1-Ausfall aktiv') : '');
     dom.embedFullLink.href = buildFullUrl();
+  }
+
+  function trimDocCacheToCurrentLang() {
+    if (!state.docCache) return;
+    var lang = window.TSBI18n ? window.TSBI18n.getLang() : 'de';
+    Array.from(state.docCache.keys()).forEach(function (key) {
+      if (key.indexOf(lang + '|') !== 0) state.docCache.delete(key);
+    });
+  }
+
+  function refreshDynamicUiForLanguage() {
+    updateStaticMeta();
+    if (!data) return;
+    buildMilestones();
+    updateVariantControls();
+    refreshLayerLanguage();
+    if (simResult) {
+      updateKpis(data.network.stages[state.currentStep]);
+      updateNutsLegend();
+      updateSimUI();
+      updateTimelineUI();
+      updateCounts();
+      updateEmbedTopbar();
+    }
+    setPlayButton();
+    var simToggle = $('simToggle');
+    if (simToggle && dom.simSection) {
+      var simCollapsed = dom.simSection.classList.contains('collapsed');
+      simToggle.title = simCollapsed ? tr('map_sim_expand', 'Simulationsregler ausklappen') : tr('map_sim_collapse', 'Simulationsregler einklappen');
+    }
+    if (dom.storyCard) setStoryCollapsed(dom.storyCard.classList.contains('collapsed'));
+    trimDocCacheToCurrentLang();
+    if (state.modalOpen) {
+      reloadActiveDocForLanguage();
+    } else {
+      state.docLoadToken++;
+    }
   }
 
   function buildFullUrl() {
@@ -1550,11 +1731,7 @@
     return state.docCache.get(key);
   }
 
-  function selectDoc(index) {
-    var idx = clamp(index, 0, DOCS.length - 1);
-    state.activeDoc = idx;
-    var doc = DOCS[idx];
-    var file = doc.file || doc.url.split('/').pop();
+  function updateModalTabState(idx, doc) {
     dom.modalTabs.forEach(function (tab, i) {
       var active = i === idx;
       tab.classList.toggle('active', active);
@@ -1562,19 +1739,43 @@
       tab.tabIndex = active ? 0 : -1;
     });
     dom.docPanel.setAttribute('aria-labelledby', doc.id);
-    dom.docSource.textContent = '… ' + file;
-    dom.docPanel.innerHTML = '<div class="doc-loading"><span class="spinner" aria-hidden="true"></span> ' + esc(tr('doc_loading', 'Dokument wird geladen …')) + '</div>';
-    dom.docPanel.scrollTop = 0;
+  }
+
+  function selectDoc(index, opts) {
+    opts = opts || {};
+    var idx = clamp(index, 0, DOCS.length - 1);
+    state.activeDoc = idx;
+    var doc = DOCS[idx];
+    var file = doc.file || doc.url.split('/').pop();
+    updateModalTabState(idx, doc);
     var token = ++state.docLoadToken;
+    var keepContent = !!opts.keepContent;
+    var prevScroll = keepContent ? dom.docPanel.scrollTop : 0;
+    if (!keepContent) {
+      dom.docSource.textContent = '… ' + file;
+      dom.docPanel.innerHTML = '<div class="doc-loading"><span class="spinner" aria-hidden="true"></span> ' + esc(tr('doc_loading', 'Dokument wird geladen …')) + '</div>';
+      dom.docPanel.scrollTop = 0;
+    }
     docFetch(file).then(function (res) {
       if (token !== state.docLoadToken || !state.modalOpen) return;
       dom.docSource.textContent = tr('doc_source_prefix', 'Quelle:') + ' ' + res.url;
       dom.docPanel.innerHTML = '<article class="doc-content">' + renderMarkdown(res.text) + '</article>';
-      dom.docPanel.scrollTop = 0;
+      if (keepContent) {
+        var maxScroll = Math.max(0, dom.docPanel.scrollHeight - dom.docPanel.clientHeight);
+        dom.docPanel.scrollTop = Math.min(prevScroll, maxScroll);
+      } else {
+        dom.docPanel.scrollTop = 0;
+      }
     }).catch(function (err) {
-      if (token !== state.docLoadToken) return;
+      if (token !== state.docLoadToken || !state.modalOpen) return;
       dom.docPanel.innerHTML = '<div class="doc-error"><strong>' + esc(tr('doc_error', 'Dokument konnte nicht geladen werden.')) + '</strong><span>' + esc(doc.url) + ' (' + esc(err.message) + ')</span><span><code>python3 -m http.server 8080</code></span></div>';
+      dom.docPanel.scrollTop = 0;
     });
+  }
+
+  function reloadActiveDocForLanguage() {
+    if (!state.modalOpen) return;
+    selectDoc(state.activeDoc || 0, { keepContent: true });
   }
 
   function inlineMd(text) {
