@@ -26,7 +26,7 @@ Die Baseline bildet bestehende und geplante HGÜ-Verbindungen mit gerundeten Nen
 | Kante | Nennleistung | Status | Rolle im Modell |
 |---|---:|---|---|
 | SuedLink (Brunsbüttel – Bergrheinfeld/Grainau) | 4,0 GW | NEP-Planung | Nord-Süd-Rückgrat DE |
-| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW (Bandbreite 2–4 GW) | NEP-Planung | Ost-Süd-Rückgrat DE |
+| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW  | NEP-Planung | Ost-Süd-Rückgrat DE |
 | A-Nord / Ultranet (Nordsee – Osterath – Philippsburg) | 2,0 GW | NEP-Planung | Nordsee-Wind Richtung West/Süd |
 | NordLink (Büsum – Tonstad, NO) | 1,4 GW | Bestand | Norwegen-Ausgleich |
 | NorNed (Eemshaven, NL – Fedafjord, NO) | 0,7 GW | Bestand | Nordsee-Interkonnektor |

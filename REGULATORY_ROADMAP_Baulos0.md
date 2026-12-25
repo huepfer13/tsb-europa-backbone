@@ -1,7 +1,7 @@
 # REGULATORY ROADMAP: TSB EUROPA-BACKBONE – BAULOS 0 (BAYERN)
 **Juristische, genehmigungsrechtliche und organisatorische Einordnung für Bund, Freistaat, Kommunen, Netzbetreiber & Eigentümer**
 
-*Stand: Konzeptphase / Vorbereitung Release v1.2.0 | Hinweis: Dieses Dokument strukturiert die maßgeblichen Rechtsrahmen und Prüfaufträge als Arbeitsgrundlage für Fachbehörden und Gutachter; es ersetzt keine formelle Rechtsberatung.*
+*Stand: Konzeptphase / Release v1.2.0 | Hinweis: Dieses Dokument strukturiert die maßgeblichen Rechtsrahmen und Prüfaufträge als Arbeitsgrundlage für Fachbehörden und Gutachter; es ersetzt keine formelle Rechtsberatung.*
 
 ---
 

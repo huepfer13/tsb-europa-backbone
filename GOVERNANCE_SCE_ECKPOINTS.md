@@ -1,7 +1,7 @@
 # GOVERNANCE_SCE_ECKPOINTS: Satzungs- und Struktur-Eckpunkte für Baulos 0
 **Gesprächsgrundlage für Genossenschaftsverband Bayern (GVB), Kommunen, Landwirte und Banken**
 
-*Stand: Konzeptphase / Vorbereitung Release v1.2.0 | Keine Rechtsberatung; die Eckpunkte müssen vor Gründung durch einen Prüfungsverband und Rechtsberater in eine prüfungsfähige Satzung überführt werden.*
+*Stand: Konzeptphase / Release v1.2.0 | Keine Rechtsberatung; die Eckpunkte müssen vor Gründung durch einen Prüfungsverband und Rechtsberater in eine prüfungsfähige Satzung überführt werden.*
 
 ## 1. Zweck und Rechtsform-Stufe
 - **Zweck:** Planung, Bau und Betrieb eines gekoppelten Güter- und Stromkorridors mit Pilot-Nukleus **Baulos 0 (Sengenthal – Feucht/Nürnberg – Regensburg)**.

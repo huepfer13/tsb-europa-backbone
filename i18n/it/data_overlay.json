@@ -187,7 +187,7 @@
     "src_18": "[Ipotesi di modello] Fotovoltaico sul tracciato: 1,0 MWp/km (intervallo 0,8–1,2), 950 ore equivalenti a pieno carico, 0,14 €/kWh → ca. 19,95 Mio. €/anno su 150 km; cofinanziamento HVDC 525 kV…",
     "src_19": "[Ipotesi di modello] La variante B segue come tracciato di contorno curvilineo curve di livello e discontinuità portanti, aggira su piccola scala zone alluvionali (ad es. …",
     "src_20": "API Energy-Charts senza chiave: public_power?country=de|cz|pl|fr|nl|at|ch (GW vento/solare) e cbet?country=de (flussi transfrontalieri); power_snapshot orario con fallback.",
-    "src_21": "Bundesnetzagentur/NEP: baseline HVDC arrotondata (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) e interconnessioni 380 kV; i parametri del modello di rete sono [Ipotesi di modello].",
+    "src_21": "Bundesnetzagentur/NEP: baseline HVDC arrotondata (SuedLink 4 GW, SuedOstLink 4 GW, A-Nord/Ultranet 2 GW) e interconnessioni 380 kV; i parametri del modello di rete sono [Ipotesi di modello].",
     "src_22": "ENTSO-E TYNDP: interconnector europei (NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) e interconnessioni di frontiera.",
     "src_23": "Linee guida CINEA: ENPV e controfattuale",
     "src_24": "Linee guida EC-CBA: tasso di sconto 3 %",
@@ -209,7 +209,7 @@
       "name": "SuedLink: Brunsbüttel – Bergrheinfeld/Grainau"
     },
     "hvdc_suedostlink": {
-      "name": "SuedOstLink: Wolmirstedt – Landshut/Isar (2–4 GW)"
+      "name": "SuedOstLink: Wolmirstedt – Landshut/Isar (4 GW)"
     },
     "hvdc_anord_ultranet": {
       "name": "A-Nord / Ultranet (Mare del Nord – Osterath – Philippsburg)"

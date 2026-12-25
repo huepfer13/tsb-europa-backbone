@@ -187,7 +187,7 @@
     "src_18": "[Hypothèse de modèle] PV sur la voie : 1,0 MWc/km (fourchette 0,8–1,2), 950 heures de pleine charge, 0,14 €/kWh → env. 19,95 M€/an sur 150 km ; cofinancement CCHT 525 kV…",
     "src_19": "[Hypothèse de modèle] La variante B suit comme tracé de contour sinueux des courbes de niveau et lignes de relief porteuses, contourne localement les zones d’inondation (p. ex. …",
     "src_20": "API Energy-Charts sans clé : public_power?country=de|cz|pl|fr|nl|at|ch (vent/solaire GW) et cbet?country=de (flux transfrontaliers) ; power_snapshot horaire avec repli.",
-    "src_21": "Bundesnetzagentur/NEP : CCHT de référence arrondi (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) et lignes de couplage 380 kV ; les paramètres du modèle de réseau sont [Hypothèse de modèle].",
+    "src_21": "Bundesnetzagentur/NEP : CCHT de référence arrondi (SuedLink 4 GW, SuedOstLink 4 GW, A-Nord/Ultranet 2 GW) et lignes de couplage 380 kV ; les paramètres du modèle de réseau sont [Hypothèse de modèle].",
     "src_22": "ENTSO-E TYNDP : interconnexions européennes (NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) et postes d’interconnexion frontalière.",
     "src_23": "Guide CINEA : ENPV et contrefactuel",
     "src_24": "Guide EC-CBA : taux d’actualisation de 3 %",
@@ -209,7 +209,7 @@
       "name": "Liaison CCHT SuedLink (Brunsbüttel – Bergrheinfeld/Grainau)"
     },
     "hvdc_suedostlink": {
-      "name": "Liaison CCHT SuedOstLink (Wolmirstedt – Landshut/Isar, 2–4 GW)"
+      "name": "Liaison CCHT SuedOstLink (Wolmirstedt – Landshut/Isar, 4 GW)"
     },
     "hvdc_anord_ultranet": {
       "name": "Liaison CCHT A-Nord / Ultranet (mer du Nord – Osterath – Philippsburg)"

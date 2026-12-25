@@ -187,7 +187,7 @@
     "src_18": "[Modelový předpoklad] FV na traťovém tělese: 1,0 MWp/km (rozpětí 0,8–1,2), 950 plných zátěžových hodin, 0,14 €/kWh → cca 19,95 mil. €/rok na 150 km; spolufinancování HVDC 525 kV…",
     "src_19": "[Modelový předpoklad] Varianta B sleduje jako křivková vrstevnicová trasa únosné vrstevnice a hrany terénu a lokálně obtéká záplavové zóny (např. …",
     "src_20": "Energy-Charts API bez klíče: public_power?country=de|cz|pl|fr|nl|at|ch (vítr/slunce GW) a cbet?country=de (přeshraniční toky); hodinový power_snapshot se záložním režimem.",
-    "src_21": "Bundesnetzagentur/NEP: zaokrouhlená základní síť HVDC (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) a 380kV spojovací vedení; parametry síťového modelu jsou [Modelový předpoklad].",
+    "src_21": "Bundesnetzagentur/NEP: zaokrouhlená základní síť HVDC (SuedLink 4 GW, SuedOstLink 4 GW, A-Nord/Ultranet 2 GW) a 380kV spojovací vedení; parametry síťového modelu jsou [Modelový předpoklad].",
     "src_22": "ENTSO-E TYNDP: evropské propojovací vedení (NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) a hraniční propojení.",
     "src_23": "CINEA: ENPV a kontrafaktuál",
     "src_24": "EC CBA: diskontní sazba 3 %",
@@ -209,7 +209,7 @@
       "name": "SuedLink (Brunsbüttel – Bergrheinfeld/Grainau, Německo)"
     },
     "hvdc_suedostlink": {
-      "name": "SuedOstLink (Wolmirstedt – Landshut/Isar, 2–4 GW výkonu)"
+      "name": "SuedOstLink (Wolmirstedt – Landshut/Isar, 4 GW výkonu)"
     },
     "hvdc_anord_ultranet": {
       "name": "A-Nord / Ultranet (Severní moře – Osterath – Philippsburg)"

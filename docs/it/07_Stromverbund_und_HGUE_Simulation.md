@@ -26,7 +26,7 @@ La baseline rappresenta collegamenti esistenti e pianificati della trasmissione 
 | Lato | Potenza nominale | Stato | Ruolo nel modello |
 |---|---:|---|---|
 | SuedLink (Brunsbüttel – Bergrheinfeld/Grainau) | 4,0 GW | Pianificazione NEP | Spina dorsale nord-sud DE |
-| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW (intervallo 2–4 GW) | Pianificazione NEP | Spina dorsale est-sud DE |
+| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW  | Pianificazione NEP | Spina dorsale est-sud DE |
 | A-Nord / Ultranet (Mare del Nord – Osterath – Philippsburg) | 2,0 GW | Pianificazione NEP | Eolico del Mare del Nord verso ovest/sud |
 | NordLink (Büsum – Tonstad, NO) | 1,4 GW | Esistente | Compensazione Norvegia |
 | NorNed (Eemshaven, NL – Fedafjord, NO) | 0,7 GW | Esistente | Interconnettore del Mare del Nord |

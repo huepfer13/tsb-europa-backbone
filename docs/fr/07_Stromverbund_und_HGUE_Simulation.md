@@ -26,7 +26,7 @@ Le niveau de référence représente les liaisons CCHT existantes et prévues av
 | Arête | Puissance nominale | Statut | Rôle dans le modèle |
 |---|---:|---|---|
 | SuedLink (Brunsbüttel – Bergrheinfeld/Grainau) | 4,0 GW | planification NEP | colonne vertébrale nord-sud DE |
-| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW (fourchette 2–4 GW) | planification NEP | colonne vertébrale est-sud DE |
+| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW  | planification NEP | colonne vertébrale est-sud DE |
 | A-Nord / Ultranet (mer du Nord – Osterath – Philippsburg) | 2,0 GW | planification NEP | éolien mer du Nord vers ouest/sud |
 | NordLink (Büsum – Tonstad, NO) | 1,4 GW | existant | compensation Norvège |
 | NorNed (Eemshaven, NL – Fedafjord, NO) | 0,7 GW | existant | interconnexion mer du Nord |

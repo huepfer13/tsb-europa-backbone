@@ -187,7 +187,7 @@
     "src_18": "[Założenie modelowe] PV torowiska: 1,0 MWp/km (zakres 0,8–1,2), 950 pełnych godzin obciążenia, 0,14 €/kWh → ok. 19,95 mln €/rok na 150 km; współfinansowanie HVDC 525 kV…",
     "src_19": "[Założenie modelowe] Wariant B jako krzywoliniowa trasa konturowa podąża za nośnymi warstwicami i krawędziami terenu, lokalnie omija strefy zalewowe (np. …",
     "src_20": "API Energy-Charts bez klucza: public_power?country=de|cz|pl|fr|nl|at|ch (wiatr/słońce GW) i cbet?country=de (przepływy transgraniczne); cogodzinna migawka power_snapshot z trybem awaryjnym.",
-    "src_21": "Bundesnetzagentur/NEP: zaokrąglona baza HVDC (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) i linie sprzęgające 380 kV; parametry modelu sieci są [Założenie modelowe].",
+    "src_21": "Bundesnetzagentur/NEP: zaokrąglona baza HVDC (SuedLink 4 GW, SuedOstLink 4 GW, A-Nord/Ultranet 2 GW) i linie sprzęgające 380 kV; parametry modelu sieci są [Założenie modelowe].",
     "src_22": "ENTSO-E TYNDP: europejskie łączniki (NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) i połączenia graniczne.",
     "src_23": "CINEA: ENPV i kontrafaktyka",
     "src_24": "EC CBA: stopa dyskontowa 3 %",
@@ -209,7 +209,7 @@
       "name": "SuedLink (Brunsbüttel – Bergrheinfeld/Grainau, Niemcy)"
     },
     "hvdc_suedostlink": {
-      "name": "SuedOstLink (Wolmirstedt – Landshut/Isar, 2–4 GW mocy)"
+      "name": "SuedOstLink (Wolmirstedt – Landshut/Isar, 4 GW mocy)"
     },
     "hvdc_anord_ultranet": {
       "name": "A-Nord / Ultranet (Morze Północne – Osterath – Philippsburg)"

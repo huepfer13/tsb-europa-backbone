@@ -187,7 +187,7 @@
     "src_18": "[Modelaanname] PV langs de rijweg: 1,0 MWp/km (bandbreedte 0,8–1,2), 950 volllasturen, 0,14 €/kWh → ca. 19,95 mln. €/jaar op 150 km; HVDC-525-kV-medefinancie…",
     "src_19": "[Modelaanname] Variant B volgt als kronkelend contourtracé haalbare hoogtelijnen en terreinranden en buigt kleinschalig om hoogwaterzones (bijv. …",
     "src_20": "Energy-Charts-API zonder sleutel: public_power?country=de|cz|pl|fr|nl|at|ch (wind/zonne-GW) en cbet?country=de (grensstromen); uurlijkse power_snapshot met fallback.",
-    "src_21": "Bundesnetzagentur/NEP: afgeronde HVDC-basis (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) en 380-kV-koppelverbindingen; netmodelparameters zijn [Modelaanname].",
+    "src_21": "Bundesnetzagentur/NEP: afgeronde HVDC-basis (SuedLink 4 GW, SuedOstLink 4 GW, A-Nord/Ultranet 2 GW) en 380-kV-koppelverbindingen; netmodelparameters zijn [Modelaanname].",
     "src_22": "ENTSO-E TYNDP: Europese interconnectoren (NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) en grenskoppelpunten.",
     "src_23": "CINEA-leidraad: ENPV & contrafeitelijke situatie",
     "src_24": "EC-CBA-leidraad: 3 % discontovoet",
@@ -209,7 +209,7 @@
       "name": "SuedLink (Brunsbüttel–Bergrheinfeld/Grainau)"
     },
     "hvdc_suedostlink": {
-      "name": "SuedOstLink (Wolmirstedt–Landshut/Isar, 2–4 GW)"
+      "name": "SuedOstLink (Wolmirstedt–Landshut/Isar, 4 GW)"
     },
     "hvdc_anord_ultranet": {
       "name": "A-Nord / Ultranet (Noordzee – Osterath – Philippsburg)"

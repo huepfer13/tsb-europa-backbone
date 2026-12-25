@@ -187,7 +187,7 @@
     "src_18": "[Model assumption] Multi-utility co-financing: PV, HVDC, dark fibre, local heat, SHM.",
     "src_19": "[Model assumption] Geological-topological contour alignment (variant B, 45 m radius, 10 % gradient).",
     "src_20": "Energy-Charts API without key: public_power?country=de|cz|pl|fr|nl|at|ch (wind/solar GW) and cbet?country=de (cross-border flows); hourly power_snapshot with fallback.",
-    "src_21": "Federal Network Agency/NEP: rounded HVDC baseline (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) and 380 kV couplings; grid model parameters are [model assumption].",
+    "src_21": "Federal Network Agency/NEP: rounded HVDC baseline (SuedLink 4 GW, SuedOstLink 4 GW, A-Nord/Ultranet 2 GW) and 380 kV couplings; grid model parameters are [model assumption].",
     "src_22": "ENTSO-E TYNDP: European interconnectors (NordLink 1.4 GW, NorNed 0.7 GW, Baltic Cable 0.6 GW, ALEGrO 1.0 GW, INELFE 2.0 GW) and border couplings.",
     "src_23": "CINEA guide: ENPV & counterfactual",
     "src_24": "EC CBA guide: 3 % discount rate",
@@ -209,7 +209,7 @@
       "name": "SuedLink (Brunsbüttel – Bergrheinfeld/Grainau, Germany)"
     },
     "hvdc_suedostlink": {
-      "name": "SuedOstLink (Wolmirstedt – Landshut/Isar, 2–4 GW capacity)"
+      "name": "SuedOstLink (Wolmirstedt – Landshut/Isar, 4 GW capacity)"
     },
     "hvdc_anord_ultranet": {
       "name": "A-Nord / Ultranet (North Sea – Osterath – Philippsburg)"

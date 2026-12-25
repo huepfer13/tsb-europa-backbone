@@ -26,7 +26,7 @@ Základ zobrazuje stávající a plánovaná HVDC spojení se zaokrouhlenými jm
 | Hrana | Jmenovitý výkon | Stav | Role v modelu |
 |---|---:|---|---|
 | SuedLink (Brunsbüttel – Bergrheinfeld/Grainau) | 4,0 GW | Plánování NEP | Severojižní páteř DE |
-| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW (rozpětí 2–4 GW) | Plánování NEP | Východojužní páteř DE |
+| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW  | Plánování NEP | Východojužní páteř DE |
 | A-Nord / Ultranet (Severní moře – Osterath – Philippsburg) | 2,0 GW | Plánování NEP | Vítr Severního moře směrem na západ/jih |
 | NordLink (Büsum – Tonstad, NO) | 1,4 GW | Stávající | Vyrovnávání Norsko |
 | NorNed (Eemshaven, NL – Fedafjord, NO) | 0,7 GW | Stávající | Propojení Severního moře |

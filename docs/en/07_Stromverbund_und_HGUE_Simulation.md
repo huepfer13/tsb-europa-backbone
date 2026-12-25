@@ -26,7 +26,7 @@ The baseline represents existing and planned HVDC links with rounded ratings and
 | Edge | Rated capacity | Status | Role in the model |
 |---|---:|---|---|
 | SuedLink (Brunsbüttel – Bergrheinfeld/Grainau) | 4.0 GW | NEP planning | German north–south backbone |
-| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4.0 GW (range 2–4 GW) | NEP planning | German east–south backbone |
+| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4.0 GW  | NEP planning | German east–south backbone |
 | A-Nord / Ultranet (North Sea – Osterath – Philippsburg) | 2.0 GW | NEP planning | North Sea wind towards west/south |
 | NordLink (Büsum – Tonstad, NO) | 1.4 GW | Existing | Norwegian balancing |
 | NorNed (Eemshaven, NL – Fedafjord, NO) | 0.7 GW | Existing | North Sea interconnector |

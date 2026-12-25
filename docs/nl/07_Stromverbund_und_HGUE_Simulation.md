@@ -26,7 +26,7 @@ De baseline beeldt bestaande en geplande HVDC-verbindingen met afgeronde nominal
 | Rand | Nominaal vermogen | Status | Rol in het model |
 |---|---|---|---|
 | SuedLink (Brunsbüttel – Bergrheinfeld/Grainau) | 4,0 GW | NEP-planning | Noord-zuid-ruggengraat DE |
-| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW (bandbreedte 2–4 GW) | NEP-planning | Oost-zuid-ruggengraat DE |
+| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW  | NEP-planning | Oost-zuid-ruggengraat DE |
 | A-Nord / Ultranet (Noordzee – Osterath – Philippsburg) | 2,0 GW | NEP-planning | Noordzee-wind richting west/zuid |
 | NordLink (Büsum – Tonstad, NO) | 1,4 GW | bestaand | Noorwegen-compensatie |
 | NorNed (Eemshaven, NL – Fedafjord, NO) | 0,7 GW | bestaand | Noordzee-interconnector |

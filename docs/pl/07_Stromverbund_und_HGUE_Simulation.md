@@ -26,7 +26,7 @@ Baza odwzorowuje istniejące i planowane połączenia HVDC z zaokrąglonymi moca
 | Krawędź | Moc znamionowa | Status | Rola w modelu |
 |---|---:|---|---|
 | SuedLink (Brunsbüttel – Bergrheinfeld/Grainau) | 4,0 GW | Planowanie NEP | Szkielet północ–południe DE |
-| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW (zakres 2–4 GW) | Planowanie NEP | Szkielet wschód–południe DE |
+| SuedOstLink (Wolmirstedt – Landshut/Isar) | 4,0 GW  | Planowanie NEP | Szkielet wschód–południe DE |
 | A-Nord / Ultranet (Morze Północne – Osterath – Philippsburg) | 2,0 GW | Planowanie NEP | Wiatr Morza Północnego w kierunku zachód/południe |
 | NordLink (Büsum – Tonstad, NO) | 1,4 GW | Istniejąca | Bilansowanie Norwegia |
 | NorNed (Eemshaven, NL – Fedafjord, NO) | 0,7 GW | Istniejąca | Łącznik Morza Północnego |
