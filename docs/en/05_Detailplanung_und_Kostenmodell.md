@@ -81,7 +81,7 @@ The calculator values the P1 corridor over 60 years at a 1.8 % discount rate (`s
 | Metric (P1, base) | Gross reference | Rebound 10 % | Stage-9 deductions 13.36 % | Construction 3.5 yrs | Combined (deduction + construction) |
 |---|---:|---:|---:|---:|---:|
 | NKI (€m) | +360.6 | −338.1 | −572.9 | −62.3 | −939.3 |
-| BCR (benefit/cost) | 1.054 | 0.949 | 0.913 | 0.991 | 0.858 |
+| BCR (benefit/cost) | 1.054 | 0.949 | 0.914 | 0.991 | 0.858 |
 
 The honest mode is implemented deterministically in `js/economics.js` and covered by `tests/simulation.test.mjs`. TCO uses discounted present values (1.8 %): TSB **€6,627m** vs rail **€17,971m** = **+€11.3bn** (undiscounted +€16.6bn). Symmetric OPEX sensitivity (2.2 % vs 2.2 % p.a.) yields **+€7.25bn** (60-year comparison, undiscounted; discounted +€5.63bn). Passenger-rail benefits of the Dresden–Prague NBS are not valued in this freight calculator; the comparison is a freight infrastructure cost comparison, not a full rail appraisal. The risk buffer is uniformly **€4,593.75m** (25 % on €3,675m base CAPEX incl. nodes).
 

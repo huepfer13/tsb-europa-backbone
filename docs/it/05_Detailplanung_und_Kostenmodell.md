@@ -105,7 +105,7 @@ Il calcolatore nel paper valuta il corridoio di riferimento P1 su 60 anni con un
 | Indicatore (P1, base) | Riferimento lordo | Rebound 10 % | Deduzioni fase 9 13,36 % | Costruzione 3,5 anni | Combinato |
 |---|---:|---:|---:|---:|---:|
 | NKI (Mio. €) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
-| BCR (benefici/costi) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+| BCR (benefici/costi) | 1,054 | 0,949 | 0,914 | 0,991 | 0,858 |
 
 La modalità onesta è implementata deterministicamente in `js/economics.js` e coperta da `tests/simulation.test.mjs`. Il TCO usa valori attualizzati (1,8 %): TSB **6.627 Mio. €** vs ferrovia **17.971 Mio. €** = **+11,3 Mrd€** (non attualizzato +16,6 Mrd€). La sensibilità OPEX simmetrica (2,2 % vs 2,2 % p.a.) dà **+7,25 Mrd€**. I benefici passeggeri della NBS Dresda–Praga non sono valutati in questo calcolatore merci. Il buffer di rischio è uniformemente **4.593,75 Mio. €**.
 

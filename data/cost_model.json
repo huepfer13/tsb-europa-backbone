@@ -860,17 +860,17 @@
     },
     "honest_reference": {
       "note": "[Modellannahme] Ehrlicher Modus: NKI (Mio. €) und BCR (Quotient) getrennt; Abzüge wirken auf den Nutzenstrom, Bauzeit 3,5 Jahre verzögert den Nutzenbeginn (CAPEX konservativ in t=0).",
-      "gross_nki_mio_eur": 360.9,
+      "gross_nki_mio_eur": 360.6,
       "gross_bcr": 1.054,
-      "rebound_10_nki_mio_eur": -337.9,
+      "rebound_10_nki_mio_eur": -338.1,
       "rebound_10_bcr": 0.949,
-      "stage9_deduction_13_36_nki_mio_eur": -572.7,
+      "stage9_deduction_13_36_nki_mio_eur": -572.9,
       "stage9_deduction_13_36_bcr": 0.914,
-      "construction_3_5y_nki_mio_eur": -62.1,
+      "construction_3_5y_nki_mio_eur": -62.3,
       "construction_3_5y_bcr": 0.991,
-      "combined_honest_nki_mio_eur": -939.1,
+      "combined_honest_nki_mio_eur": -939.3,
       "combined_honest_bcr": 0.858,
-      "combined_honest_with_rampup_nki_mio_eur": -1091.2,
+      "combined_honest_with_rampup_nki_mio_eur": -1091.4,
       "combined_honest_with_rampup_bcr": 0.835
     },
     "discounted_tco_reference": {

@@ -105,7 +105,7 @@ Kalkulačka v dokumentu hodnotí referenční koridor P1 po dobu 60 let s diskon
 | Ukazatel (P1, základ) | Hrubá reference | Rebound 10 % | Odpočty stupně 9 13,36 % | Výstavba 3,5 roku | Kombinovaně |
 |---|---:|---:|---:|---:|---:|
 | NKI (mil. €) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
-| BCR (přínosy/náklady) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+| BCR (přínosy/náklady) | 1,054 | 0,949 | 0,914 | 0,991 | 0,858 |
 
 Poctivý režim je deterministicky implementován v `js/economics.js` a pokryt testem `tests/simulation.test.mjs`. TCO používá diskontované hodnoty (1,8 %): TSB **6 627 mil. €** vs železnice **17 971 mil. €** = **+11,3 mld. €** (nediskontovaně +16,6 mld. €). Symetrická citlivost OPEX (2,2 % vs 2,2 % p.a.) dává **+7,25 mld. €**. Přínosy osobní železnice NBS Drážďany–Praha nejsou v nákladní kalkulačce oceněny. Rizikový buffer je jednotně **4 593,75 mil. €**.
 

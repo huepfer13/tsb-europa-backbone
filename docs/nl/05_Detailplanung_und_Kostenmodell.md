@@ -105,7 +105,7 @@ De rekenmachine in het paper waardeert de P1-referentiecorridor over 60 jaar met
 | Kengetal (P1, basis) | Bruto referentie | Rebound 10 % | Fase-9-aftrek 13,36 % | Bouwtijd 3,5 jr | Gecombineerd |
 |---|---:|---:|---:|---:|---:|
 | NKI (mln €) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
-| BCR (baten/kosten) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+| BCR (baten/kosten) | 1,054 | 0,949 | 0,914 | 0,991 | 0,858 |
 
 De eerlijke modus is deterministisch geïmplementeerd in `js/economics.js` en gedekt door `tests/simulation.test.mjs`. TCO gebruikt verdisconteerde waarden (1,8 %): TSB **6.627 mln. €** vs spoor **17.971 mln. €** = **+11,3 mld. €** (niet-verdisconteerd +16,6 mld. €). Symmetrische OPEX-gevoeligheid (2,2 % vs 2,2 % p.a.) geeft **+7,25 mld. €**. Reizigersbaten van de NBS Dresden–Praag zijn niet gewaardeerd in deze goederenrekenmachine. De risicobuffer is uniform **4.593,75 mln. €**.
 

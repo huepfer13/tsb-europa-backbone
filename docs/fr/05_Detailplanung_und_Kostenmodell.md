@@ -105,7 +105,7 @@ Les variantes TSB A/B coûtent, y compris deux grands nœuds (base 150 M€/nœu
 | Indicateur (P1, base) | Référence brute | Rebond 10 % | Déductions étape 9 13,36 % | Construction 3,5 ans | Combiné |
 |---|---:|---:|---:|---:|---:|
 | NKI (M€) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
-| BCR (bénéfices/coûts) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+| BCR (bénéfices/coûts) | 1,054 | 0,949 | 0,914 | 0,991 | 0,858 |
 
 Le mode honnête est implémenté de façon déterministe dans `js/economics.js` et couvert par `tests/simulation.test.mjs`. Le TCO utilise des valeurs actualisées (1,8 %) : TSB **6 627 M€** vs rail **17 971 M€** = **+11,3 Md€** (non actualisé +16,6 Md€). La sensibilité OPEX symétrique (2,2 % vs 2,2 % p.a.) donne **+7,25 Md€**. Les bénéfices voyageurs de la LGV Dresde–Prague ne sont pas valorisés dans ce calculateur fret. La réserve de risque est uniformément **4 593,75 M€**.
 

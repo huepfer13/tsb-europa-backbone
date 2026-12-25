@@ -105,7 +105,7 @@ Kalkulator w dokumencie ocenia korytarz referencyjny P1 przez 60 lat ze stopą d
 | Wskaźnik (P1, baza) | Referencja brutto | Rebound 10 % | Odliczenia etapu 9 13,36 % | Budowa 3,5 roku | Łącznie |
 |---|---:|---:|---:|---:|---:|
 | NKI (mln €) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
-| BCR (korzyści/koszty) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+| BCR (korzyści/koszty) | 1,054 | 0,949 | 0,914 | 0,991 | 0,858 |
 
 Tryb uczciwy jest deterministycznie zaimplementowany w `js/economics.js` i objęty testem `tests/simulation.test.mjs`. TCO stosuje wartości zdyskontowane (1,8 %): TSB **6 627 mln €** vs kolej **17 971 mln €** = **+11,3 mld €** (bez dyskonta +16,6 mld €). Symetryczna wrażliwość OPEX (2,2 % vs 2,2 % p.a.) daje **+7,25 mld €**. Korzyści pasażerskie KDP Drezno–Praga nie są wycenione w kalkulatorze towarowym. Bufor ryzyka wynosi jednolicie **4 593,75 mln €**.
 

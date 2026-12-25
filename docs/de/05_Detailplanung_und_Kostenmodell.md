@@ -105,7 +105,7 @@ Der Rechner im Paper bewertet den P1-Referenzkorridor über 60 Jahre mit einem D
 | Kennzahl (P1, Basis) | Brutto-Referenz | Rebound 10 % | Stufe-9-Abzüge 13,36 % | Bauzeit 3,5 J. | Kombiniert (Abzug + Bauzeit) |
 |---|---:|---:|---:|---:|---:|
 | NKI (Mio. €) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
-| BCR (Nutzen/Kosten) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+| BCR (Nutzen/Kosten) | 1,054 | 0,949 | 0,914 | 0,991 | 0,858 |
 
 Der ehrliche Modus ist deterministisch in `js/economics.js` implementiert und durch `tests/simulation.test.mjs` abgesichert. Die TCO-Rechnung verwendet diskontierte Barwerte (1,8 %): TSB **6.627 Mio. €** vs. Schiene **17.971 Mio. €** = **+11,3 Mrd. €** (undiskontiert +16,6 Mrd. €). Die symmetrische OPEX-Sensitivität (2,2 % vs. 2,2 % p.a.) ergibt **+7,25 Mrd. €** (60-Jahres-Vergleich, undiskontiert; diskontiert +5,63 Mrd. €). Der Personenverkehrsnutzen der NBS Dresden–Prag ist im Güter-Rechner nicht bewertet; der Vergleich ist eine Güter-Infrastrukturkosten-Gegenüberstellung, keine vollständige Bahnbewertung. Der Risiko-Puffer beträgt einheitlich **4.593,75 Mio. €** (25 % auf 3.675 Mio. € Basis-CAPEX inkl. Knoten).
 

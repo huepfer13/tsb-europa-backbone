@@ -156,7 +156,7 @@ Engpass-/Backpressure-Mechanik; `backpressureTerminals = 0` (die Kette bindet au
 | Kennzahl | Brutto-Referenz | Rebound 10 % | Stufe-9-Abzüge inkl. Rebound 13,36 % | Bauzeit 3,5 J. | Kombiniert (Abzug + Bauzeit) |
 |---|---:|---:|---:|---:|---:|
 | NKI (Mio. €) | **+360,6** | **−338,1** | **−572,9** (≈ −573) | **−62,3** | **−939,3** |
-| BCR (Quotient) | **1,054** | 0,949 | 0,913 | 0,991 | 0,858 |
+| BCR (Quotient) | **1,054** | 0,949 | 0,914 | 0,991 | 0,858 |
 
 - Optionaler 3-Jahres-Ramp-up verschärft den kombinierten NKI weiter (`rampUp: true`).
 - **Diskontierter TCO (1,8 %, Barwertfaktor 36,51):** TSB **6.626,6 Mio. €** vs. Schiene
