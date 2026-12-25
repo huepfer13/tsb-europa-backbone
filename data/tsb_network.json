@@ -946,5 +946,353 @@
         ]
       ]
     }
-  ]
+  ],
+  "baulos0": {
+    "schema_version": "1.0",
+    "id": "BAULOS0",
+    "phase": "0a_0b",
+    "title_de": "Baulos 0 – Nukleus Bayern: Nürnberg ↔ Feucht-Loop ↔ Sengenthal ↔ Regensburg (Zwei-Richtungs-Ausbau)",
+    "title_en": "Package 0 – Bavarian nucleus: Nuremberg ↔ Feucht loop ↔ Sengenthal ↔ Regensburg (two-direction expansion)",
+    "status": "[Modellannahme] Planungs- und Betriebskonzept; Koordinaten/Längen gerundet, physische Trassierung und Genehmigungen offen.",
+    "note": "Baulos 0 ist ein baulogistischer Vorlauf vor Stufe 1 und verändert die bestehenden 10 Ausbaustufen, 41 Terminals und 11 Pilottrassen nicht. Das Max Bögl Fertigteilwerk Sengenthal bildet als zentraler Bau-Hub den Mittelpunkt: Der Vor-Kopf-Bau wächst zweistufig nach Nordwesten (0a: Feucht-Loop → Bayernhafen Nürnberg/GVZ) und nach Südosten (0b: entlang der A3-Achse → Bayernhafen Regensburg). Nürnberg und Regensburg werden als gekoppelter, hochredundanter bayerischer Doppel-Hub positioniert; 0b umgeht den niedrigwasser- und schleusenanfälligen Donau-Oberstrom inkl. Main-Donau-Kanal wetterunabhängig.",
+    "total_length_km": 44.5,
+    "axis_length_km": 38.0,
+    "loop_length_km": 6.5,
+    "main_axis": {
+      "id": "B0-AXIS",
+      "name_de": "Hauptachse Sengenthal Werk – A6/Südwesttangente – Bayernhafen Nürnberg/GVZ (Transit-Bypass)",
+      "name_en": "Main axis Sengenthal plant – A6/Südwesttangente – Bayernhafen Nuremberg/GVZ (transit bypass)",
+      "from": "SENG_WERK",
+      "to": "NUE_HAFEN_GVZ",
+      "transit_bypass": true,
+      "coords": [
+        [
+          49.2167,
+          11.4667
+        ],
+        [
+          49.27,
+          11.42
+        ],
+        [
+          49.33,
+          11.28
+        ],
+        [
+          49.37,
+          11.16
+        ],
+        [
+          49.386,
+          11.115
+        ]
+      ],
+      "werk_gleisanschluss": {
+        "station": "Neumarkt (Oberpfalz)",
+        "existing_since": 1992,
+        "mode": "rail",
+        "raw_materials_inbound": [
+          "Zuschlagstoffe",
+          "Zement",
+          "Spannstahl",
+          "525-kV-Kabeltrommeln"
+        ],
+        "purpose": "Bündelung der Rohstoffanlieferung per Zug statt Schwerlast-LKW-Lawine",
+        "source_ids": [
+          "src_01",
+          "src_12",
+          "src_18"
+        ]
+      },
+      "vor_kopf_bau": {
+        "existing_test_track_m": 860,
+        "test_track_since": 2012,
+        "mode": "pre_heading_from_plant",
+        "purpose": "Stützen und Fahrwegträger aus Serienfertigung über den frisch montierten Fahrweg bzw. mitwachsende Bau-Shuttle-Einheit zur Montagespitze fahren",
+        "heavy_truck_reduction_share_range": [
+          0.7,
+          0.9
+        ],
+        "source_ids": [
+          "src_01",
+          "src_18"
+        ]
+      }
+    },
+    "offline_loop": {
+      "id": "B0-LOOP-FEUCHT",
+      "name_de": "Offline-Loop Gewerbepark Feucht / A6",
+      "name_en": "Offline loop Feucht business park / A6",
+      "principle": "loop_and_bypass",
+      "closed_one_way": true,
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.376,
+          11.185
+        ],
+        [
+          49.365,
+          11.215
+        ],
+        [
+          49.35,
+          11.22
+        ],
+        [
+          49.342,
+          11.18
+        ],
+        [
+          49.36,
+          11.14
+        ],
+        [
+          49.386,
+          11.115
+        ]
+      ],
+      "switch_out": {
+        "from_main_axis": true,
+        "location": "Ausfahrtsweiche vor Feucht/A6",
+        "decouples_local_from_transit": true
+      },
+      "switch_in": {
+        "acceleration_ramp_m": 420,
+        "slot_merging": true,
+        "digital_slot_reservation": true,
+        "target": "Transit-Hauptstrom ohne Bremsung des Durchgangsverkehrs",
+        "note": "[Modellannahme] Beschleunigungsstrecke und Slot-Fenster in der Leitsteuerung reservieren"
+      },
+      "buffer": {
+        "repeat_loop_round": true,
+        "buffer_siding": true,
+        "main_corridor_never_blocked": true,
+        "note": "Bei vollem Stakeholder-Stationen entweder Pufferstich oder eine weitere Runde im Kreis, ohne Hauptkorridor zu blockieren"
+      },
+      "operations": {
+        "automatic_load_unload": true,
+        "stakeholder_stops": [
+          "Containerbahnhof/GVZ Nürnberg",
+          "Gewerbepark Feucht Verteilhub",
+          "A6/A73 Puffer- und Übergabestation"
+        ],
+        "local_speed_kmh": 60,
+        "transit_speed_unaffected": true
+      }
+    },
+    "anchors": [
+      {
+        "id": "SENG_WERK",
+        "name_de": "Max Bögl Fertigteilwerk Sengenthal (Stammwerk)",
+        "name_en": "Max Bögl precast plant Sengenthal (headquarters)",
+        "role": "central_build_hub_production_and_start",
+        "terminal_id": null,
+        "coords": [
+          49.2167,
+          11.4667
+        ],
+        "existing_infrastructure": [
+          "precast_series_production",
+          "860m_tsb_test_track_since_2012",
+          "works_rail_siding_since_1992"
+        ],
+        "note": "Zentraler Bau-Hub für zweistufigen Vor-Kopf-Bau nach Nordwesten (0a) und Südosten (0b)."
+      },
+      {
+        "id": "FEUCHT_LOOP",
+        "name_de": "Offline-Loop Gewerbepark Feucht / A6",
+        "name_en": "Offline loop Feucht business park / A6",
+        "role": "local_distribution_loop",
+        "terminal_id": null,
+        "coords": [
+          49.365,
+          11.215
+        ],
+        "governance_reference": "SCE point/pillar reference segment"
+      },
+      {
+        "id": "NUE_HAFEN_GVZ",
+        "name_de": "bayernhafen Nürnberg / GVZ & Gewerbepark Feucht",
+        "name_en": "bayernhafen Nuremberg / GVZ & Feucht business park",
+        "role": "trimodal_anchor_extended_gate_rotterdam",
+        "terminal_id": "NUE",
+        "coords": [
+          49.386,
+          11.115
+        ],
+        "immediate_benefit": "Container-Pendelverkehr Hafen ↔ Containerbahnhof ↔ Gewerbepark-Hubs; Extended Gate Rotterdam"
+      },
+      {
+        "id": "REGENSBURG_HAFEN",
+        "name_de": "bayernhafen Regensburg (Donau/Naab)",
+        "name_en": "bayernhafen Regensburg (Danube/Naab)",
+        "role": "south_east_anchor_bayernhafen_regensburg",
+        "terminal_id": null,
+        "coords": [
+          49.004,
+          12.1
+        ],
+        "note": "[Modellannahme] Baulos-0b-Südost-Ziel; nicht Teil der bestehenden 41-Terminal-Liste (Terminalanzahl bleibt unverändert)."
+      }
+    ],
+    "expansion_0b": {
+      "id": "B0B-REGENSBURG",
+      "name_de": "Baulos 0b: Sengenthal → bayernhafen Regensburg (A3-Achse)",
+      "name_en": "Package 0b: Sengenthal → bayernhafen Regensburg (A3 axis)",
+      "status": "planned_fixed_target",
+      "from": "SENG_WERK",
+      "to": "REGENSBURG_HAFEN",
+      "approx_length_km": 68.0,
+      "length_range_km": [
+        65,
+        70
+      ],
+      "corridor": "A3",
+      "coords": [
+        [
+          49.2167,
+          11.4667
+        ],
+        [
+          49.15,
+          11.7
+        ],
+        [
+          49.08,
+          11.88
+        ],
+        [
+          49.004,
+          12.1
+        ]
+      ],
+      "pre_heading_from_sengenthal": true,
+      "resilience_case": "Wetterunabhängige Umgehung des niedrigwasser- und schleusenanfälligen Donau-Oberstroms inkl. Übergang Main-Donau-Kanal; federt Abladetiefenverluste und Fahrzeitverluste ab.",
+      "strategic_effect": "Koppelt bayernhafen Nürnberg und bayernhafen Regensburg zu einem hochredundanten bayerischen Doppel-Hub; 0a und 0b wachsen aus dem zentralen Bau-Hub Sengenthal in beide Richtungen.",
+      "note": "[Modellannahme] Fester Südost-Zielkorridor nach Sengenthal; Länge/Trasse entlang A3 gerundet, physische Planung und Genehmigungen offen."
+    },
+    "cost_separation": {
+      "pilot_only": true,
+      "rule": "Baulogistik-Vorteile aus Werk-Gleisanschluss, 860-m-Teststrecke und Vor-Kopf-Montage gelten ausschließlich für Baulos 0 und werden nicht auf die Regel-Kilometerkosten des Europa-Backbone verallgemeinert.",
+      "regular_network_capex_untouched": true,
+      "cost_model_ref": "data/cost_model.json#baulos0_logistics",
+      "applies_to_phases": [
+        "0a",
+        "0b"
+      ]
+    },
+    "source_ids": [
+      "src_01",
+      "src_11",
+      "src_12",
+      "src_18"
+    ],
+    "operational_start_phase": "0a",
+    "two_direction_expansion": {
+      "central_build_hub": "SENG_WERK",
+      "pre_heading_from_central_hub": true,
+      "northwest_0a": {
+        "target": "NUE_HAFEN_GVZ",
+        "approx_length_km": 43.0,
+        "loop_length_km": 6.5,
+        "status": "pilot_operational_start"
+      },
+      "southeast_0b": {
+        "target": "REGENSBURG_HAFEN",
+        "approx_length_km": 68.0,
+        "length_range_km": [
+          65,
+          70
+        ],
+        "corridor": "A3",
+        "status": "planned_fixed_target"
+      }
+    },
+    "total_length_km_phase_0a": 44.5,
+    "total_length_km_both_directions": 112.5,
+    "bavarian_double_hub": {
+      "name_de": "Gekoppelter bayerischer Doppel-Hub Nürnberg + Regensburg",
+      "name_en": "Coupled Bavarian double hub Nuremberg + Regensburg",
+      "members": [
+        "NUE_HAFEN_GVZ",
+        "REGENSBURG_HAFEN"
+      ],
+      "redundancy": "Zwei trimodale Häfen über eine wetterunabhängige TSB-Achse verbunden; Ausfall-/Niedrigwasserresilienz für Donau-Oberstrom und Main-Donau-Kanal-Schleusen"
+    },
+    "bulk_supply_from_ports": {
+      "enabled": true,
+      "supply_direction": "ports_to_SENG_WERK",
+      "description": "Beide bayernhäfen (Nürnberg/GVZ und Regensburg) versorgen das Werk Sengenthal über Schiene/Wasser/TSB-Achse 0a/0b mit Schüttgut und Rohstoffen.",
+      "ports": [
+        {
+          "anchor_id": "NUE_HAFEN_GVZ",
+          "role": "northwest_port_supply",
+          "modes": [
+            "binnenschiff",
+            "bahn",
+            "tsb"
+          ],
+          "materials": [
+            "Zuschlagstoffe",
+            "Zement",
+            "Spannstahl",
+            "Schüttgut",
+            "525-kV-Kabeltrommeln"
+          ]
+        },
+        {
+          "anchor_id": "REGENSBURG_HAFEN",
+          "role": "southeast_port_supply",
+          "modes": [
+            "binnenschiff",
+            "bahn",
+            "tsb"
+          ],
+          "materials": [
+            "Zuschlagstoffe",
+            "Zement",
+            "Spannstahl",
+            "Schüttgut"
+          ]
+        }
+      ],
+      "route_via": "TSB-Achse 0a/0b + Werk-Gleisanschluss Neumarkt/Sengenthal",
+      "bidirectional": true,
+      "pilot_only": true,
+      "note": "[Modellannahme] Bündelt Schüttgut- und Rohstoffanlieferung aus beiden Häfen am zentralen Bau-Hub Sengenthal."
+    },
+    "precast_delivery_from_plant": {
+      "enabled": true,
+      "from": "SENG_WERK",
+      "mode": "pre_heading_from_plant_and_rail_tsb",
+      "uses_existing_test_track": true,
+      "elements": [
+        "Fahrwegträger",
+        "Stützen",
+        "Fertigteile"
+      ],
+      "construction_sites": [
+        {
+          "target": "P2_PRG",
+          "name_de": "Strecke nach Prag (P2: GVZ Nürnberg/Feucht – Pilsen – Praha)",
+          "name_en": "Route to Prague (P2: GVZ Nuremberg/Feucht – Pilsen – Praha)",
+          "primary_example": true,
+          "via": "0a Feucht-Loop / Anschluss P2"
+        },
+        {
+          "target": "P1_DRS_PRG",
+          "name_de": "P1 Dresden–Prag (optional späterer Baustellenanschluss)",
+          "name_en": "P1 Dresden–Prague (optional later construction-site link)",
+          "primary_example": false,
+          "via": "Rail/TSB-Zulieferung nach P1"
+        }
+      ],
+      "description": "Das Werk Sengenthal liefert Fahrwegträger und Stützen aus der Serienfertigung vor Kopf bzw. per Bahn/TSB an die Baustellen des Backbone, z. B. für die Strecke nach Prag (P2).",
+      "pilot_only": true
+    }
+  }
 }

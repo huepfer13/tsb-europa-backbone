@@ -951,7 +951,217 @@
     "src_11",
     "src_12",
     "src_14",
-    "src_19"
+    "src_19",
+    "src_18"
   ],
-  "sources_file": "data/sources.json"
+  "sources_file": "data/sources.json",
+  "baulos0_route": {
+    "id": "BAULOS0",
+    "phase": "0a",
+    "corridor": "B0",
+    "stage": 0,
+    "title": "Baulos 0 – Nukleus Bayern: Nürnberg ↔ Feucht-Loop ↔ Sengenthal ↔ Regensburg (Zwei-Richtungs-Ausbau)",
+    "short_title": "Baulos 0: Nürnberg Hafen/GVZ – Feucht-Loop – Sengenthal – Regensburg",
+    "status": "[Modellannahme] Pilot- und Referenzkorridor vor Stufe 1; zentraler Bau-Hub Sengenthal mit zweistufigem Vor-Kopf-Bau nach Nordwesten (0a) und Südosten (0b); bestehende 10 Ausbaustufen bleiben unverändert.",
+    "mode": "tsb_pilot",
+    "length_km": 44.5,
+    "axis_length_km": 38.0,
+    "loop_length_km": 6.5,
+    "max_gradient_pct": 4.0,
+    "min_radius_m": 45,
+    "construction_years": 1.5,
+    "planning_status": "Baulos 0 startet im Max Bögl Werk Sengenthal (Werk-Gleisanschluss seit 1992, 860-m-Teststrecke seit 2012) als zentralem Bau-Hub und wächst im Vor-Kopf-Bau nach Nordwesten (0a: A6/Südwesttangente → Offline-Loop Gewerbepark Feucht → Bayernhafen Nürnberg/GVZ) sowie nach Südosten (0b: entlang A3 → Bayernhafen Regensburg). Beide Häfen (Nürnberg/GVZ und Regensburg) versorgen das Werk mit Schüttgut; das Werk liefert Fahrwegträger/Stützen an Baustellen, z. B. Strecke nach Prag (P2).",
+    "planning_assessment": "Zwei-Richtungs-Nukleus mit sofortigem Container-Pendelverkehr Hafen/GVZ/Feucht und gekoppeltem bayerischen Doppel-Hub Nürnberg+Regensburg; 0b umgeht den Donau-Oberstrom/Main-Donau-Kanal wetterunabhängig.",
+    "immediate_benefits": [
+      "Entlastung von Südwesttangente, A6 und A73 durch lokalen Container-Pendelverkehr",
+      "Extended Gate Rotterdam im bayernhafen Nürnberg",
+      "Gekoppelter Doppel-Hub Nürnberg + Regensburg gegen Donau-Niedrigwasser und Schleusenstau",
+      "Reales Referenzsegment für SCE-Punkte-/Säulenmodell",
+      "Baulogistik ohne Schwerlast-LKW-Lawine durch Werk-Gleisanschluss und Vor-Kopf-Bau"
+    ],
+    "extension_0b": {
+      "id": "B0B-REGENSBURG",
+      "status": "planned_fixed_target",
+      "to": "bayernhafen Regensburg",
+      "corridor": "A3",
+      "approx_length_km": 68.0,
+      "length_range_km": [
+        65,
+        70
+      ],
+      "description": "Fester Südost-Ast Sengenthal → bayernhafen Regensburg entlang A3 (65–70 km) als wetterunabhängige Umgehung des Donau-Oberstroms inkl. Main-Donau-Kanal-Schleusen; koppelt Nürnberg+Regensburg zum Doppel-Hub.",
+      "coords": [
+        [
+          49.2167,
+          11.4667
+        ],
+        [
+          49.15,
+          11.7
+        ],
+        [
+          49.08,
+          11.88
+        ],
+        [
+          49.004,
+          12.1
+        ]
+      ]
+    },
+    "coords": [
+      [
+        49.2167,
+        11.4667
+      ],
+      [
+        49.27,
+        11.42
+      ],
+      [
+        49.33,
+        11.28
+      ],
+      [
+        49.37,
+        11.16
+      ],
+      [
+        49.386,
+        11.115
+      ]
+    ],
+    "loop_coords": [
+      [
+        49.386,
+        11.115
+      ],
+      [
+        49.376,
+        11.185
+      ],
+      [
+        49.365,
+        11.215
+      ],
+      [
+        49.35,
+        11.22
+      ],
+      [
+        49.342,
+        11.18
+      ],
+      [
+        49.36,
+        11.14
+      ],
+      [
+        49.386,
+        11.115
+      ]
+    ],
+    "source_ids": [
+      "src_01",
+      "src_11",
+      "src_12",
+      "src_18"
+    ],
+    "length_km_0a": 44.5,
+    "length_km_0b": 68.0,
+    "length_range_0b_km": [
+      65,
+      70
+    ],
+    "total_length_km_both_directions": 112.5,
+    "south_east_coords": [
+      [
+        49.2167,
+        11.4667
+      ],
+      [
+        49.15,
+        11.7
+      ],
+      [
+        49.08,
+        11.88
+      ],
+      [
+        49.004,
+        12.1
+      ]
+    ],
+    "bulk_supply_from_ports": {
+      "enabled": true,
+      "supply_direction": "ports_to_SENG_WERK",
+      "description": "Beide bayernhäfen (Nürnberg/GVZ und Regensburg) versorgen das Werk Sengenthal über Schiene/Wasser/TSB-Achse 0a/0b mit Schüttgut und Rohstoffen.",
+      "ports": [
+        {
+          "anchor_id": "NUE_HAFEN_GVZ",
+          "role": "northwest_port_supply",
+          "modes": [
+            "binnenschiff",
+            "bahn",
+            "tsb"
+          ],
+          "materials": [
+            "Zuschlagstoffe",
+            "Zement",
+            "Spannstahl",
+            "Schüttgut",
+            "525-kV-Kabeltrommeln"
+          ]
+        },
+        {
+          "anchor_id": "REGENSBURG_HAFEN",
+          "role": "southeast_port_supply",
+          "modes": [
+            "binnenschiff",
+            "bahn",
+            "tsb"
+          ],
+          "materials": [
+            "Zuschlagstoffe",
+            "Zement",
+            "Spannstahl",
+            "Schüttgut"
+          ]
+        }
+      ],
+      "route_via": "TSB-Achse 0a/0b + Werk-Gleisanschluss Neumarkt/Sengenthal",
+      "bidirectional": true,
+      "pilot_only": true,
+      "note": "[Modellannahme] Bündelt Schüttgut- und Rohstoffanlieferung aus beiden Häfen am zentralen Bau-Hub Sengenthal."
+    },
+    "precast_delivery_from_plant": {
+      "enabled": true,
+      "from": "SENG_WERK",
+      "mode": "pre_heading_from_plant_and_rail_tsb",
+      "uses_existing_test_track": true,
+      "elements": [
+        "Fahrwegträger",
+        "Stützen",
+        "Fertigteile"
+      ],
+      "construction_sites": [
+        {
+          "target": "P2_PRG",
+          "name_de": "Strecke nach Prag (P2: GVZ Nürnberg/Feucht – Pilsen – Praha)",
+          "name_en": "Route to Prague (P2: GVZ Nuremberg/Feucht – Pilsen – Praha)",
+          "primary_example": true,
+          "via": "0a Feucht-Loop / Anschluss P2"
+        },
+        {
+          "target": "P1_DRS_PRG",
+          "name_de": "P1 Dresden–Prag (optional späterer Baustellenanschluss)",
+          "name_en": "P1 Dresden–Prague (optional later construction-site link)",
+          "primary_example": false,
+          "via": "Rail/TSB-Zulieferung nach P1"
+        }
+      ],
+      "description": "Das Werk Sengenthal liefert Fahrwegträger und Stützen aus der Serienfertigung vor Kopf bzw. per Bahn/TSB an die Baustellen des Backbone, z. B. für die Strecke nach Prag (P2).",
+      "pilot_only": true
+    }
+  }
 }

@@ -78,7 +78,15 @@
       49.386,
       11.115
     ],
-    "isSuperHub": true
+    "isSuperHub": true,
+    "baulos0": {
+      "anchor_id": "NUE_HAFEN_GVZ",
+      "role": "trimodal_anchor_extended_gate_rotterdam",
+      "extended_gate_rotterdam": true,
+      "container_pendulum_target": true,
+      "loop_connection": "B0-LOOP-FEUCHT",
+      "note": "[Modellannahme] Baulos-0-Südanker; Terminalanzahl bleibt 41, keine neue Terminal-ID."
+    }
   },
   {
     "id": "PRG",

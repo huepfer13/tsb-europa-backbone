@@ -51,6 +51,22 @@ Numeracja podąża za koncepcją referencyjną: P4 jest prowadzone jako **P4a** 
 | P10 | 7 | 310 km | Lyon Vénissieux – SITO Orbassano (Alpy Zachodnie) | Bezpośredni most Lyon–Turyn |
 | P5 | 8 | 420 km | Barcelona BEST – Marseille-Fos 2XL (Pireneje) | Pirenejski most szerokości torów (standardowa szerokość w eksploatacji TSB) |
 
+## 4.1 Odcinek budowy 0 – bawarski rdzeń: Norymberga ↔ pętla Feucht ↔ Sengenthal ↔ Ratyzbona (rozbudowa dwukierunkowa)
+
+Odcinek budowy 0 jest przedetapem logistyki budowy **przed etapem 1** i nie zmienia istniejących 10 etapów, 41 terminali ani 11 tras pilotażowych. Czyni Europa-Backbone fizycznie startowalnym i służy zarazem jako rzeczywisty segment referencyjny systemu punktowego SCE (`docs/03` sekcja 3.1, `docs/05` sekcja 5.1, `data/cooperative_model.json#baulos0_reference`). Wszystkie długości, współrzędne i parametry to **[Założenie modelowe]**; fizyczne prowadzenie trasy i pozwolenia pozostają otwarte.
+
+**Odcinek budowy 0a (rdzeń pilotażowy, ~38 km oś + ~6,5 km pętla):**
+- **Start w zakładzie prefabrykatów Max Bögl Sengenthal:** seryjna produkcja belek i słupów, **860 m tor testowy TSB (od 2012)** oraz **zakładowa bocznica kolejowa z Neumarkt (Górny Palatynat, od 1992)**. Surowce (kruszywa, cement, stal sprężająca, bębny kabli 525 kV) przyjeżdżają koleją; słupy i belki jadą do frontu montażu **budową przed czołem** po przedłużonym torze testowym lub rosnącym shuttlu budowlanym — bez lawiny ciężarówek.
+- **Oś główna / bypass tranzytowy:** zakład Sengenthal – A6/Südwesttangente – **bayernhafen Norymberga / GVZ & Feucht**; tranzyt pozostaje z prędkością szlakową.
+- **Pętla offline park przemysłowy Feucht / A6:** zwrotnica do zamkniętej jednokierunkowej pętli, automatyczne obsługiwanie przystanków interesariuszy (dworzec kontenerowy/GVZ, hub dystrybucyjny parku, przekazanie A6/A73), zwrotnica wjazdowa z rampą przyspieszającą i cyfrowym **slot merging** z powrotem do strumienia tranzytowego. Przy pełnych stacjach jednostka wykonuje kolejne okrążenie lub korzysta z toru buforowego; korytarz główny nigdy nie jest blokowany.
+- **Natychmiastowa korzyść:** wahadłowy ruch kontenerowy port ↔ dworzec kontenerowy ↔ huby parku odciąża Südwesttangente, A6 i A73; bayernhafen Norymberga staje się **Extended Gate Rotterdam** (zautomatyzowany hub śródlądowy).
+- **Rozbudowa dwukierunkowa z centralnego hubu budowy Sengenthal:** budowa przed czołem rośnie na północny zachód (0a: Sengenthal → pętla Feucht → Bayernhafen Norymberga/GVZ, ~38 km oś + ~6,5 km pętla) i na południowy wschód (0b: Sengenthal → oś A3 → **bayernhafen Ratyzbona**, ~65–70 km, stały cel). 0b niezależnie od pogody omija **górny Dunaj wraz ze śluzami Main-Dunaj** wrażliwy na niski stan wody i łączy Norymbergę + Ratyzbonę w wysoce redundantny bawarski **podwójny hub**; nie zastępuje drogi wodnej, lecz jest odpornym mostem lądowym.
+- **Materiały sypkie z obu portów i dostawa elementów na budowy:** Osią 0a/0b i bocznicą zakładową **oba bawarskie porty (Norymberga/GVZ i Ratyzbona)** zaopatrują zakład Sengenthal w materiały sypkie i surowce (kruszywa, cement, stal sprężająca, bębny kabli 525 kV); zakład dostarcza natomiast belki i słupy z produkcji seryjnej na budowy Backbone — np. na **trasę do Pragi (P2: GVZ Norymberga/Feucht – Pilzno – Praha)**.
+
+**Rozdzielenie kosztów (pilot vs. sieć regularna):** bocznica zakładowa, 860 m tor testowy i budowa przed czołem to wyłącznie logistyka odcinka 0 (`data/cost_model.json#baulos0_logistics`, `pilot_only: true`, `regular_network_capex_untouched: true`). Regularne koszty kilometrowe (domyślnie 22,5 mln €/km) i kalkulacja Europa-Backbone pozostają bez zmian; brak uogólniania korzyści pilota na P1/P2/P3, romby ani pełną rozbudowę UE.
+
+**Zakotwiczenie w danych:** topologia w `data/tsb_network.json#baulos0` i `data/route_variants.json#baulos0_route`; flagi węzła południowego przy istniejącym terminalu `NUE` w `data/terminals.json` (liczba terminali pozostaje 41) oraz stały 0b-kotwica `REGENSBURG_HAFEN` w `data/tsb_network.json#baulos0.anchors` (poza listą 41 terminali); parametry logistyki budowy w `data/cost_model.json#baulos0_logistics`; segment referencyjny SCE w `data/cooperative_model.json#baulos0_reference`; deterministyczna weryfikacja w `tests/cooperative_model.test.mjs`.
+
 ## 5. Poprzeczki i dowiązania
 
 | ID | Etap | Długość | Przebieg | Uwaga |

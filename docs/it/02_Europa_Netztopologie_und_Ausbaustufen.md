@@ -51,6 +51,22 @@ La numerazione segue il concetto di riferimento: P4 è indicata come **P4a** e *
 | P10 | 7 | 310 km | Lyon Vénissieux – SITO Orbassano (Alpi occidentali) | Ponte diretto Lione–Torino |
 | P5 | 8 | 420 km | Barcelona BEST – Marsiglia-Fos 2XL (Pirenei) | Ponte sugli scartamenti dei Pirenei (scartamento standard in esercizio TSB) |
 
+## 4.1 Lotto 0 – nucleo bavarese: Norimberga ↔ loop Feucht ↔ Sengenthal ↔ Ratisbona (espansione bidirezionale)
+
+Il lotto 0 è un pre-stadio di logistica di costruzione **prima della fase 1** e non modifica le 10 fasi, i 41 terminal e le 11 tratte pilota esistenti. Rende l'Europe Backbone fisicamente avviabile e funge da segmento di riferimento reale per il sistema a punti SCE (`docs/03` sezione 3.1, `docs/05` sezione 5.1, `data/cooperative_model.json#baulos0_reference`). Tutte le lunghezze, coordinate e parametri sono **[Ipotesi di modello]**; tracciato fisico e autorizzazioni restano aperti.
+
+**Lotto 0a (nucleo pilota, ~38 km asse + ~6,5 km loop):**
+- **Partenza nello stabilimento Max Bögl Sengenthal:** produzione in serie di travi e piloni, **pista di prova TSB da 860 m (dal 2012)** e **raccordo ferroviario di stabilimento da Neumarkt (Alto Palatinato, dal 1992)**. Le materie prime (aggregati, cemento, acciaio da precompressione, tamburi cavi 525 kV) arrivano in treno; piloni e travi raggiungono il fronte di montaggio con **costruzione a testa avanzata** lungo la pista prolungata o navetta di cantiere — nessuna valanga di camion pesanti.
+- **Asse principale / bypass transito:** stabilimento Sengenthal – A6/Südwesttangente – **bayernhafen Norimberga / GVZ & Feucht**; il transito resta a velocità di linea.
+- **Loop offline parco industriale Feucht / A6:** scambio verso un anello chiuso a senso unico, servizio automatico delle stazioni degli stakeholder (scalo container/GVZ, hub distributivo del parco, trasferimento A6/A73), scambio d'ingresso con rampa di accelerazione e **slot merging** digitale verso il flusso di transito. Con stazioni piene l'unità compie un altro giro o usa un binario di buffer; il corridoio principale non viene mai bloccato.
+- **Beneficio immediato:** il traffico pendolare container porto ↔ scalo container ↔ hub del parco alleggerisce Südwesttangente, A6 e A73; bayernhafen Norimberga diventa **Extended Gate Rotterdam** (hub interno automatizzato).
+- **Espansione bidirezionale dal hub di costruzione centrale di Sengenthal:** la costruzione a testa avanzata cresce a nord-ovest (0a: Sengenthal → loop Feucht → Bayernhafen Norimberga/GVZ, ~38 km asse + ~6,5 km loop) e a sud-est (0b: Sengenthal → asse A3 → **bayernhafen Ratisbona**, ~65–70 km, obiettivo fisso). 0b aggira indipendentemente dal meteo il **Danubio superiore e le chiuse Main-Danubio** sensibili alla bassa portata e accoppia Norimberga + Ratisbona in un **doppio hub** bavarese altamente ridondante; non sostituisce la via d'acqua, ma è un ponte terrestre resiliente.
+- **Materiali sfusi da entrambi i porti e consegna di elementi ai cantieri:** Tramite l'asse 0a/0b e il raccordo ferroviario di stabilimento, **entrambi i porti bavaresi (Norimberga/GVZ e Ratisbona)** riforniscono lo stabilimento di Sengenthal di materiali sfusi e materie prime (aggregati, cemento, acciaio da precompressione, tamburi cavi 525 kV); viceversa lo stabilimento consegna travi e piloni di serie ai cantieri del Backbone — ad es. per la **tratta verso Praga (P2: GVZ Norimberga/Feucht – Pilsen – Praha)**.
+
+**Separazione dei costi (pilota vs rete regolare):** raccordo ferroviario di stabilimento, pista di prova da 860 m e costruzione a testa avanzata sono esclusivamente logistica del lotto 0 (`data/cost_model.json#baulos0_logistics`, `pilot_only: true`, `regular_network_capex_untouched: true`). I costi regolari al km (22,5 M€/km default) e il conteggio Europe Backbone restano invariati; nessuna generalizzazione dei vantaggi pilota a P1/P2/P3, rombi o pieno sviluppo UE.
+
+**Ancoraggio nei dati:** topologia in `data/tsb_network.json#baulos0` e `data/route_variants.json#baulos0_route`; flag di ancoraggio sud sul terminal esistente `NUE` in `data/terminals.json` (numero terminal resta 41) e ancora 0b fissa `REGENSBURG_HAFEN` in `data/tsb_network.json#baulos0.anchors` (fuori dalla lista dei 41 terminal); parametri logistici in `data/cost_model.json#baulos0_logistics`; segmento di riferimento SCE in `data/cooperative_model.json#baulos0_reference`; verifica deterministica in `tests/cooperative_model.test.mjs`.
+
 ## 5. Traverse e raccordi di adduzione
 
 | ID | Fase | Lunghezza | Percorso | Osservazione |

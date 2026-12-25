@@ -909,5 +909,105 @@
       ],
       "note": "Checkboxen im Rechner: PV-Erträge, HGÜ-Kofinanzierung, Dark-Fiber-Pacht. OPEX = 2,2 % des effektiven Netto-CAPEX; TCO_TSB = Netto-CAPEX + 60 × OPEX − 60 × (PV- + Fiber-Erlöse)."
     }
+  },
+  "baulos0_logistics": {
+    "schema_version": "1.0",
+    "route_id": "BAULOS0",
+    "phase": "0a_0b",
+    "status": "[Modellannahme] Pilot-Baulogistik; strikt von den Regel-Kilometerkosten des Europa-Backbone getrennt.",
+    "pilot_only": true,
+    "regular_network_capex_untouched": true,
+    "axis_length_km": 38.0,
+    "loop_length_km": 6.5,
+    "total_length_km": 44.5,
+    "werk_gleisanschluss": {
+      "station": "Neumarkt (Oberpfalz)",
+      "existing_since": 1992,
+      "rail_supply_share_assumption": 0.8,
+      "raw_materials": [
+        "Zuschlagstoffe",
+        "Zement",
+        "Spannstahl",
+        "525-kV-Kabeltrommeln"
+      ],
+      "effect": "Bündelung der Rohstoffanlieferung per Zug; reduziert Schwerlast-LKW-Fahrten und Baustelleneinrichtung"
+    },
+    "vor_kopf_bau": {
+      "existing_test_track_m": 860,
+      "test_track_since": 2012,
+      "heavy_truck_km_reduction_pct_range": [
+        70,
+        90
+      ],
+      "site_setup_cost_reduction_pct_range": [
+        20,
+        40
+      ],
+      "effect": "Fertigteile werden über den frisch montierten Fahrweg bzw. eine mitwachsende Bau-Shuttle-Einheit vor Kopf transportiert"
+    },
+    "pilot_cost_adjustment_mio_per_km_range": [
+      -2.0,
+      -0.5
+    ],
+    "separation_rule": "Diese Pilotparameter dürfen ausschließlich in Baulos-0-Szenarien (0a Nordwest-Ast und 0b Südost-Ast Regensburg) verwendet werden; die Regel-Kilometerkosten (calculator.sliders.capex_mio_per_km.default = 22.5 Mio. €/km) und die Europa-Backbone-Hochrechnung bleiben unverändert.",
+    "explicit_non_applicability": "Keine Übertragung der Baulogistik-Vorteile auf P1/P2/P3, Rauten oder den EU-Vollausbau; Pilot-Baulogistik ist keine allgemeine CAPEX-Senkung.",
+    "source_ids": [
+      "src_01",
+      "src_11",
+      "src_12",
+      "src_18"
+    ],
+    "two_direction_expansion": true,
+    "central_build_hub": "SENG_WERK",
+    "northwest_axis_length_km_0a": 38.0,
+    "southeast_axis_length_km_0b": 68.0,
+    "southeast_length_range_km": [
+      65,
+      70
+    ],
+    "total_length_km_both_directions": 112.5,
+    "southeast_ast": {
+      "corridor": "A3",
+      "from": "SENG_WERK",
+      "to": "REGENSBURG_HAFEN",
+      "length_range_km": [
+        65,
+        70
+      ],
+      "resilience_case": "Umgehung Donau-Oberstrom/Main-Donau-Kanal bei Niedrigwasser und Schleusenstau; Nürnberg+Regensburg als Doppel-Hub"
+    },
+    "bulk_supply_from_ports": {
+      "ports": [
+        "NUE_HAFEN_GVZ",
+        "REGENSBURG_HAFEN"
+      ],
+      "modes": [
+        "binnenschiff",
+        "bahn",
+        "tsb"
+      ],
+      "materials": [
+        "Zuschlagstoffe",
+        "Zement",
+        "Spannstahl",
+        "Schüttgut",
+        "525-kV-Kabeltrommeln"
+      ],
+      "pilot_only": true,
+      "note": "Schüttgut-/Rohstoffanlieferung aus beiden bayernhäfen an den zentralen Bau-Hub Sengenthal"
+    },
+    "precast_delivery_from_plant": {
+      "from": "SENG_WERK",
+      "primary_target": "P2_PRG",
+      "target_description": "Strecke nach Prag (P2: GVZ Nürnberg/Feucht – Pilsen – Praha)",
+      "elements": [
+        "Fahrwegträger",
+        "Stützen",
+        "Fertigteile"
+      ],
+      "mode": "vor_kopf_bau_and_rail_tsb",
+      "pilot_only": true,
+      "note": "Elementelieferung aus dem Werk an Baustellen, z. B. P2 nach Prag"
+    }
   }
 }

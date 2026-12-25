@@ -51,6 +51,22 @@ Trasa P7 křižuje u Poznaně východozápadní osu (cca 52,40° s. š., 16,92°
 | P10 | 7 | 310 km | Lyon Vénissieux – SITO Orbassano (Západní Alpy) | Přímý most Lyon–Turín |
 | P5 | 8 | 420 km | Barcelona BEST – Marseille-Fos 2XL (Pyreneje) | Pyrenejský most rozchodu kolejí (standardní rozchod v provozu TSB) |
 
+## 4.1 Stavební úsek 0 – bavorské jádro: Norimberk ↔ smyčka Feucht ↔ Sengenthal ↔ Řezno (dvousměrný rozvoj)
+
+Stavební úsek 0 je stavebně-logistický předstupeň **před etapou 1** a nemění stávajících 10 etap, 41 terminálů ani 11 pilotních tras. Činí Europa-Backbone fyzicky spustitelným a zároveň slouží jako reálný referenční segment pro SCE bodový systém (`docs/03` oddíl 3.1, `docs/05` oddíl 5.1, `data/cooperative_model.json#baulos0_reference`). Všechny délky, souřadnice a parametry jsou **[Modelový předpoklad]**; fyzické vedení trasy a povolení zůstávají otevřené.
+
+**Stavební úsek 0a (pilotní jádro, ~38 km osa + ~6,5 km smyčka):**
+- **Start v závodě Max Bögl Sengenthal:** sériová výroba nosníků a stožárů, **860m zkušební trať TSB (od 2012)** a **závodní železniční přípojka z Neumarktu (Horní Falc, od 1992)**. Suroviny (kamenivo, cement, předpjatá ocel, kabelové bubny 525 kV) přicházejí vlakem; stožáry a nosníky se dopravují k montážní frontě **stavbou před čelem** po prodloužené zkušební trati nebo srostoucím stavebním shuttlu — bez laviny těžkých kamionů.
+- **Hlavní osa / transitní bypass:** závod Sengenthal – A6/Südwesttangente – **bayernhafen Norimberk / GVZ & Feucht**; tranzit zůstává na traťové rychlosti.
+- **Offline smyčka průmyslový park Feucht / A6:** výhybka do uzavřené jednosměrné smyčky, automatické obsluhování zastávek aktérů (kontejnerové nádraží/GVZ, distribuční uzel parku, předávka A6/A73), vjezdová výhybka se zrychlovací rampou a digitálním **slot merging** zpět do tranzitního proudu. Při plných stanicích jednotka jede další kolo nebo použije odstavnou kolej; hlavní koridor není nikdy blokován.
+- **Okamžitý přínos:** kyvadlová kontejnerová doprava přístav ↔ kontejnerové nádraží ↔ uzly parku odlehčuje Südwesttangente, A6 a A73; bayernhafen Norimberk se stává **Extended Gate Rotterdam** (automatizovaný vnitrozemský hub).
+- **Dvousměrný rozvoj z centrálního stavebního hubu Sengenthal:** Stavba před čelem roste na severozápad (0a: Sengenthal → smyčka Feucht → Bayernhafen Norimberk/GVZ, ~38 km osa + ~6,5 km smyčka) a na jihovýchod (0b: Sengenthal → osa A3 → **bayernhafen Řezno**, ~65–70 km, pevný cíl). 0b povětrnostně nezávisle obchází **horní Dunaj včetně plavebních komor Main-Dunaj** náchylný na nízký stav vody a spojuje Norimberk + Řezno do vysoce redundantního bavorského **dvojitého hubu**; nejde o náhradu vodní cesty, ale o odolnou pevninskou spojnici.
+- **Sypké materiály z obou přístavů a dodávka dílů na staveniště:** Po ose 0a/0b a závodní železniční přípojce zásobují **oba bavorské přístavy (Norimberk/GVZ a Řezno)** závod Sengenthal sypkými materiály a surovinami (kamenivo, cement, předpjatá ocel, bubny kabelů 525 kV); závod naopak dodává nosníky a stožáry ze sériové výroby na staveniště Backbone — např. pro **trasu do Prahy (P2: GVZ Norimberk/Feucht – Plzeň – Praha)**.
+
+**Oddělení nákladů (pilot vs. pravidelná síť):** závodní železniční přípojka, 860m zkušební trať a stavba před čelem jsou výhradně logistikou úseku 0 (`data/cost_model.json#baulos0_logistics`, `pilot_only: true`, `regular_network_capex_untouched: true`). Pravidelné kilometrové náklady (22,5 mil. €/km výchozí) a kalkulace Europa-Backbone zůstávají beze změny; žádné zobecnění pilotních výhod na P1/P2/P3, rauty ani plnou výstavbu EU.
+
+**Zakotvení v datech:** topologie v `data/tsb_network.json#baulos0` a `data/route_variants.json#baulos0_route`; příznaky jižního uzlu u existujícího terminálu `NUE` v `data/terminals.json` (počet terminálů zůstává 41) a pevný 0b-anker `REGENSBURG_HAFEN` v `data/tsb_network.json#baulos0.anchors` (mimo seznam 41 terminálů); parametry stavební logistiky v `data/cost_model.json#baulos0_logistics`; referenční segment SCE v `data/cooperative_model.json#baulos0_reference`; deterministické ověření v `tests/cooperative_model.test.mjs`.
+
 ## 5. Příčná spojení a přivaděče
 
 | ID | Etapa | Délka | Průběh | Poznámka |

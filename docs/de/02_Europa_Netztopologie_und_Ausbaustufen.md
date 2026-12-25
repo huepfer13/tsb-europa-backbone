@@ -51,6 +51,22 @@ Die Nummerierung folgt dem Referenzkonzept: P4 wird als **P4a** und **P4b** gef�
 | P10 | 7 | 310 km | Lyon Vénissieux – SITO Orbassano (Westalpen) | Direkte Lyon–Turin-Brücke |
 | P5 | 8 | 420 km | Barcelona BEST – Marseille-Fos 2XL (Pyrenäen) | Pyrenäen-Spurweiten-Brücke (Standardspur im TSB-Betrieb) |
 
+## 4.1 Baulos 0 – Nukleus Bayern: Nürnberg ↔ Feucht-Loop ↔ Sengenthal ↔ Regensburg (Zwei-Richtungs-Ausbau)
+
+Baulos 0 ist ein baulogistischer Vorlauf **vor Stufe 1** und verändert die bestehenden 10 Ausbaustufen, 41 Terminals und 11 Pilottrassen nicht. Es macht den Europa-Backbone physisch startfähig und dient zugleich als reales Referenzsegment für das SCE-Punktesystem (`docs/03` Abschnitt 3.1, `docs/05` Abschnitt 5.1, `data/cooperative_model.json#baulos0_reference`). Alle Längen, Koordinaten und Parameter sind **[Modellannahme]**; physische Trassierung und Genehmigungen stehen aus.
+
+**Baulos 0a (Pilot-Nukleus, ~38 km Achse + ~6,5 km Loop):**
+- **Start am Max Bögl Fertigteilwerk Sengenthal:** industrielle Serienfertigung für Fahrwegträger/Stützen, **860-m-TSB-Teststrecke (seit 2012)** und **Werk-Gleisanschluss ab Neumarkt (Oberpfalz, seit 1992)**. Rohstoffe (Zuschlagstoffe, Zement, Spannstahl, 525-kV-Kabeltrommeln) laufen gebündelt per Zug ins Werk; Stützen und Träger werden im **Vor-Kopf-Bau** über die verlängerte Teststrecke bzw. eine mitwachsende Bau-Shuttle-Einheit zur Montagespitze gefahren — ohne Schwerlast-LKW-Lawine.
+- **Hauptachse / Transit-Bypass:** Sengenthal Werk – A6/Südwesttangente – **bayernhafen Nürnberg / GVZ & Feucht**; durchgehender Fernverkehr bleibt auf Streckengeschwindigkeit.
+- **Offline-Loop Gewerbepark Feucht / A6:** Ausfahrtsweiche in eine geschlossene Einbahn-Schleife, automatisches Abklappern der Stakeholder-Stationen (Containerbahnhof/GVZ, Gewerbepark-Verteilhub, A6/A73-Übergabe), Einfahrtsweiche mit Beschleunigungsrampe und digitalem **Slot-Merging** zurück in den Transitstrom. Bei vollen Stationen dreht die Einheit eine weitere Runde oder nutzt einen Pufferstich; der Hauptkorridor wird nie blockiert.
+- **Sofortnutzen:** Container-Pendelverkehr Hafen ↔ Containerbahnhof ↔ Gewerbepark-Hubs entlastet Südwesttangente, A6 und A73; bayernhafen Nürnberg wird zum **Extended Gate Rotterdam** (automatisierter Binnen-Hub).
+- **Zwei-Richtungs-Ausbau ab dem zentralen Bau-Hub Sengenthal:** Der Vor-Kopf-Bau wächst nach Nordwesten (0a: Sengenthal → Feucht-Loop → Bayernhafen Nürnberg/GVZ, ~38 km Achse + ~6,5 km Loop) und nach Südosten (0b: Sengenthal → A3-Achse → **bayernhafen Regensburg**, ~65–70 km, festes Ziel). 0b umgeht den niedrigwasser- und schleusenanfälligen **Donau-Oberstrom inkl. Main-Donau-Kanal** wetterunabhängig und koppelt Nürnberg + Regensburg zum hochredundanten bayerischen **Doppel-Hub**; kein Ersatz der Wasserstraße, sondern resiliente Landbrücke.
+- **Schüttgut von beiden Häfen & Elementelieferung an Baustellen:** Über die 0a/0b-Achse und den Werk-Gleisanschluss versorgen **beide bayernhäfen (Nürnberg/GVZ und Regensburg)** das Werk Sengenthal mit Schüttgut und Rohstoffen (Zuschlagstoffe, Zement, Spannstahl, 525-kV-Kabeltrommeln); umgekehrt liefert das Werk Fahrwegträger und Stützen aus der Serienfertigung an die Baustellen des Backbone — z. B. für die **Strecke nach Prag (P2: GVZ Nürnberg/Feucht – Pilsen – Praha)**.
+
+**Kostentrennung (Pilot statt Regelnetz):** Werk-Gleisanschluss, 860-m-Teststrecke und Vor-Kopf-Bau sind ausschließlich Baulos-0-Baulogistik (`data/cost_model.json#baulos0_logistics`, `pilot_only: true`, `regular_network_capex_untouched: true`). Die Regel-Kilometerkosten (22,5 Mio. €/km Default) und die Europa-Backbone-Hochrechnung bleiben unverändert; keine Verallgemeinerung der Pilotvorteile auf P1/P2/P3, Rauten oder EU-Vollausbau.
+
+**Datenverankerung:** Topologie in `data/tsb_network.json#baulos0` und `data/route_variants.json#baulos0_route`; Südanker-Flags am bestehenden Terminal `NUE` in `data/terminals.json` (Terminalanzahl bleibt 41) sowie fester 0b-Anker `REGENSBURG_HAFEN` in `data/tsb_network.json#baulos0.anchors` (nicht Teil der 41-Terminal-Liste); Baulogistik-Parameter in `data/cost_model.json#baulos0_logistics`; SCE-Referenzsegment in `data/cooperative_model.json#baulos0_reference`; deterministische Prüfung in `tests/cooperative_model.test.mjs`.
+
 ## 5. Querstreben und Zubringer
 
 | ID | Stufe | Länge | Verlauf | Bemerkung |

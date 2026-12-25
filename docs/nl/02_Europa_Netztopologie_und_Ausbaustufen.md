@@ -51,6 +51,22 @@ De nummering volgt het referentieconcept: P4 wordt als **P4a** en **P4b** gevoer
 | P10 | 7 | 310 km | Lyon Vénissieux – SITO Orbassano (Westalpen) | Directe brug Lyon–Turijn |
 | P5 | 8 | 420 km | Barcelona BEST – Marseille-Fos 2XL (Pyreneeën) | Pyreneeën-spoorbreedtebrug (normaalspoor in TSB-exploitatie) |
 
+## 4.1 Bouwdeel 0 – Beierse kern: Neurenberg ↔ lus Feucht ↔ Sengenthal ↔ Regensburg (tweerichtingsuitbouw)
+
+Bouwdeel 0 is een bouwlogistieke voorfase **vóór Fase 1** en laat de bestaande 10 fasen, 41 terminals en 11 proeftracés ongemoeid. Het maakt de Europa-Backbone fysiek startbaar en dient tegelijk als echt referentiesegment voor het SCE-puntensysteem (`docs/03` sectie 3.1, `docs/05` sectie 5.1, `data/cooperative_model.json#baulos0_reference`). Alle lengtes, coördinaten en parameters zijn **[Modelaanname]**; fysieke tracé en vergunningen blijven open.
+
+**Bouwdeel 0a (pilotkern, ~38 km as + ~6,5 km lus):**
+- **Start bij de Max Bögl prefabfabriek Sengenthal:** industriële serieproductie van baanliggers/pilaren, **860 m TSB-testbaan (sinds 2012)** en **fabrieksspooraansluiting vanuit Neumarkt (Opper-Palts, sinds 1992)**. Grondstoffen (toeslagstoffen, cement, voorspanstaal, 525 kV-kabeltrommels) komen per trein; pilaren en liggers gaan via **voor-kop-bouw** over de verlengde testbaan of een meegroeiende bouwshuttle naar het montagefront — geen zware vrachtwagenlawine.
+- **Hoofdas / transito-bypass:** fabriek Sengenthal – A6/Südwesttangente – **bayernhafen Neurenberg / GVZ & Feucht**; doorgaand verkeer blijft op lijnsnelheid.
+- **Offline-lus bedrijvenpark Feucht / A6:** wissel naar een gesloten eenrichtingslus, automatisch aandoen van stakeholderstations (containerstation/GVZ, distributiehub park, A6/A73-overdracht), invoegwissel met versnellingsbaan en digitaal **slot merging** terug in de transito-stroom. Bij volle stations rijdt de eenheid nog een ronde of gebruikt een bufferspoor; de hoofdcorridor wordt nooit geblokkeerd.
+- **Direct voordeel:** pendelcontainerverkeer haven ↔ containerstation ↔ parkhubs ontlast Südwesttangente, A6 en A73; bayernhafen Neurenberg wordt **Extended Gate Rotterdam** (geautomatiseerde binnenlandse hub).
+- **Tweerichtingsuitbouw vanuit de centrale bouwhub Sengenthal:** de voor-kop-bouw groeit naar het noordwesten (0a: Sengenthal → lus Feucht → Bayernhafen Neurenberg/GVZ, ~38 km as + ~6,5 km lus) en naar het zuidoosten (0b: Sengenthal → A3-as → **bayernhafen Regensburg**, ~65–70 km, vast doel). 0b omzeilt weeronafhankelijk de **boven-Donau inclusief de Main-Donau-sluizen** die gevoelig zijn voor laagwater en koppelt Neurenberg + Regensburg tot een zeer redundante Beierse **dubbele hub**; geen vervanging van de waterweg, maar een veerkrachtige landbrug.
+- **Bulkgoederen van beide havens en elementlevering aan bouwplaatsen:** Via de 0a/0b-as en de fabrieksspooraansluiting bevoorraden **beide Beierse havens (Neurenberg/GVZ en Regensburg)** de fabriek Sengenthal met bulkgoederen en grondstoffen (toeslagstoffen, cement, voorspanstaal, 525 kV-kabeltrommels); omgekeerd levert de fabriek liggers en pilaren uit serieproductie aan bouwplaatsen van de Backbone — bijv. voor de **route naar Praag (P2: GVZ Neurenberg/Feucht – Pilsen – Praha)**.
+
+**Kostenscheiding (pilot vs. regulier net):** fabrieksspooraansluiting, 860 m testbaan en voor-kop-bouw zijn uitsluitend bouwlogistiek van bouwdeel 0 (`data/cost_model.json#baulos0_logistics`, `pilot_only: true`, `regular_network_capex_untouched: true`). Reguliere kilometerkosten (22,5 mln €/km standaard) en de Europa-Backbone-berekening blijven ongewijzigd; geen generalisatie van pilotvoordelen naar P1/P2/P3, ruiten of volledige EU-uitbouw.
+
+**Dataverankering:** topologie in `data/tsb_network.json#baulos0` en `data/route_variants.json#baulos0_route`; zuid-ankervlaggen op bestaande terminal `NUE` in `data/terminals.json` (terminalaantal blijft 41) en vaste 0b-anker `REGENSBURG_HAFEN` in `data/tsb_network.json#baulos0.anchors` (buiten de 41-terminallijst); bouwlogistieke parameters in `data/cost_model.json#baulos0_logistics`; SCE-referentiesegment in `data/cooperative_model.json#baulos0_reference`; deterministische verificatie in `tests/cooperative_model.test.mjs`.
+
 ## 5. Dwarsverbindingen en aanvoerlijnen
 
 | ID | Fase | Lengte | Verloop | Opmerking |

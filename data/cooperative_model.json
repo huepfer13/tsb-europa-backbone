@@ -113,6 +113,19 @@
       ]
     },
     {
+      "actor_type": "industrial_anchor",
+      "actor_group_de": "Max Bögl / industrieller Anker und Werksbetreiber (Sengenthal)",
+      "actor_group_en": "Max Bögl / industrial anchor and works operator (Sengenthal)",
+      "contribution": "Fertigteilwerk Sengenthal, 860-m-TSB-Teststrecke (seit 2012), Werk-Gleisanschluss (seit 1992), Vor-Kopf-Baulogistik und Anker-Startfinanzierung",
+      "consideration": "gedeckelte/nachrangige Anker-Startanteile plus Baulogistik-Dienstleistungsvertrag",
+      "economic_effect": "Ermöglicht sofortigen Baustart von Baulos 0 ohne Schwerlast-LKW-Lawine; Fahrwegträger/Stützen aus Serienfertigung; sichert Bau-Cashflow-Brücke",
+      "instruments": [
+        "Sacheinlage Werk-/Teststrecken-/Gleisanschlusszugang",
+        "Anker-Startanteil (gedeckelt/nachrangig)",
+        "Baulogistik-Dienstleistungsvertrag"
+      ]
+    },
+    {
       "actor_type": "public_anchor",
       "actor_group_de": "Bund, Länder, DB InfraGO",
       "actor_group_en": "Federal government, states, DB InfraGO",
@@ -270,6 +283,23 @@
         "full_goods_participation": true,
         "no_scarcity_premium": true,
         "maintenance_liability": "SCE"
+      },
+      "industrial_anchor": {
+        "label_de": "Max Bögl / industrieller Anker (Sengenthal)",
+        "label_en": "Max Bögl / industrial anchor (Sengenthal)",
+        "energy_factor": 1.0,
+        "goods_factor": 1.0,
+        "factor_range": [
+          1.0,
+          1.0
+        ],
+        "primary_pot": "balanced",
+        "priority_energy": false,
+        "priority_tier": 2,
+        "full_goods_participation": true,
+        "capped": true,
+        "subordinated": true,
+        "maintenance_liability": "SCE"
       }
     },
     "early_signing_bonus": {
@@ -323,7 +353,8 @@
           "landowner",
           "freight_forwarder",
           "tso_utility",
-          "public_anchor"
+          "public_anchor",
+          "industrial_anchor"
         ],
         "claim": "ordinary_equity",
         "target_share_pct": 35,
@@ -345,7 +376,8 @@
         "name_de": "Bürgschaften / nachrangige Ankeranteile",
         "name_en": "Guarantees / subordinated anchor shares",
         "sources": [
-          "public_anchor"
+          "public_anchor",
+          "industrial_anchor"
         ],
         "claim": "subordinated_capped",
         "target_share_pct": 15,
@@ -516,5 +548,190 @@
         "contribution": "Bau-Liquidität"
       }
     ]
+  },
+  "model_version": "1.1.0",
+  "baulos0_reference": {
+    "name": "Baulos 0 – Nukleus Bayern: Nürnberg ↔ Feucht-Loop ↔ Sengenthal ↔ Regensburg (Zwei-Richtungs-Ausbau)",
+    "note": "[Modellannahme] Deterministisches Referenzsegment für das SCE-Punkte-/Säulenmodell auf dem bestehenden cost_ledger; umfasst den zentralen Bau-Hub Sengenthal mit Nordwest-Ast 0a (Nürnberg/Feucht-Loop) und festem Südost-Ast 0b (Regensburg). Keine zweite oder parallele Kostenrechnung. Beide Häfen (Nürnberg/GVZ und Regensburg) versorgen das Werk mit Schüttgut; das Werk liefert Elemente an Baustellen, z. B. Strecke nach Prag (P2).",
+    "topology_ref": "data/tsb_network.json#baulos0",
+    "cost_model_ref": "data/cost_model.json#baulos0_logistics",
+    "segments": [
+      {
+        "id": "B0_AXIS",
+        "name_de": "Baulos 0a Nordwest-Achse: Sengenthal Werk – A6/Südwesttangente – Bayernhafen Nürnberg/GVZ (Transit-Bypass)",
+        "name_en": "Package 0a north-west axis: Sengenthal plant – A6/Südwesttangente – Bayernhafen Nuremberg/GVZ (transit bypass)",
+        "goods_ledger_share": 0.5,
+        "energy_ledger_share": 0.45
+      },
+      {
+        "id": "B0_FEUCHT_LOOP",
+        "name_de": "Baulos 0a Offline-Loop Gewerbepark Feucht / A6 (automatischer Feinverteiler)",
+        "name_en": "Package 0a offline loop Feucht business park / A6 (automatic local distributor)",
+        "goods_ledger_share": 0.2,
+        "energy_ledger_share": 0.2
+      },
+      {
+        "id": "B0B_REGENSBURG",
+        "name_de": "Baulos 0b Südost-Ast: Sengenthal → A3 → bayernhafen Regensburg (Donau-Resilienz/Doppel-Hub)",
+        "name_en": "Package 0b south-east axis: Sengenthal → A3 → bayernhafen Regensburg (Danube resilience/double hub)",
+        "goods_ledger_share": 0.3,
+        "energy_ledger_share": 0.35
+      }
+    ],
+    "pillars": [
+      {
+        "id": "SENG-WERK-S001",
+        "segment_id": "B0_AXIS",
+        "containers_per_day": 800,
+        "mwh_per_day": 1200
+      },
+      {
+        "id": "A6-SUD-S001",
+        "segment_id": "B0_AXIS",
+        "containers_per_day": 1200,
+        "mwh_per_day": 900
+      },
+      {
+        "id": "NUE-HAFEN-S001",
+        "segment_id": "B0_AXIS",
+        "containers_per_day": 4200,
+        "mwh_per_day": 1500
+      },
+      {
+        "id": "FEUCHT-LOOP-S001",
+        "segment_id": "B0_FEUCHT_LOOP",
+        "containers_per_day": 900,
+        "mwh_per_day": 450
+      },
+      {
+        "id": "FEUCHT-LOOP-S002",
+        "segment_id": "B0_FEUCHT_LOOP",
+        "containers_per_day": 700,
+        "mwh_per_day": 380
+      },
+      {
+        "id": "A3-SENG-S001",
+        "segment_id": "B0B_REGENSBURG",
+        "containers_per_day": 1500,
+        "mwh_per_day": 700
+      },
+      {
+        "id": "REGENSBURG-HAFEN-S001",
+        "segment_id": "B0B_REGENSBURG",
+        "containers_per_day": 2600,
+        "mwh_per_day": 900
+      }
+    ],
+    "contributions": [
+      {
+        "id": "c_b0_land_axis",
+        "actor_type": "landowner",
+        "segment_id": "B0_AXIS",
+        "pillar_id": "A6-SUD-S001",
+        "units": 120,
+        "signing_months": 2,
+        "contribution": "Grunddienstbarkeit/Erbbaurecht Stützenstandorte Achse"
+      },
+      {
+        "id": "c_b0_mb_anchor",
+        "actor_type": "industrial_anchor",
+        "segment_id": "B0_AXIS",
+        "pillar_id": "SENG-WERK-S001",
+        "units": 100,
+        "signing_months": 1,
+        "contribution": "Werk Sengenthal/Teststrecke/Werk-Gleisanschluss/Vor-Kopf-Bau/Anker-Startfinanzierung"
+      },
+      {
+        "id": "c_b0_ff_harbor",
+        "actor_type": "freight_forwarder",
+        "segment_id": "B0_AXIS",
+        "pillar_id": "NUE-HAFEN-S001",
+        "units": 110,
+        "signing_months": 2,
+        "contribution": "Vorab-Kapazitätsabnahme Container-Pendel Hafen/GVZ"
+      },
+      {
+        "id": "c_b0_tso_axis",
+        "actor_type": "tso_utility",
+        "segment_id": "B0_AXIS",
+        "pillar_id": "NUE-HAFEN-S001",
+        "units": 60,
+        "signing_months": 4,
+        "contribution": "Netzanschluss/Mitnutzung Energie-Topf am Hafen/GVZ"
+      },
+      {
+        "id": "c_b0_public_axis",
+        "actor_type": "public_anchor",
+        "segment_id": "B0_AXIS",
+        "pillar_id": "NUE-HAFEN-S001",
+        "units": 55,
+        "signing_months": 8,
+        "contribution": "Bestandstrassen-Randstreifen/Bürgschaft Bayern"
+      },
+      {
+        "id": "c_b0_ff_loop",
+        "actor_type": "freight_forwarder",
+        "segment_id": "B0_FEUCHT_LOOP",
+        "pillar_id": "FEUCHT-LOOP-S001",
+        "units": 90,
+        "signing_months": 3,
+        "contribution": "Loop-Anschluss und Mindestmenge Gewerbepark Feucht"
+      },
+      {
+        "id": "c_b0_land_loop",
+        "actor_type": "landowner",
+        "segment_id": "B0_FEUCHT_LOOP",
+        "pillar_id": "FEUCHT-LOOP-S002",
+        "units": 65,
+        "signing_months": 5,
+        "contribution": "Grunddienstbarkeit/Erbbaurecht Loop-Station Gewerbepark"
+      },
+      {
+        "id": "c_b0_bank_axis",
+        "actor_type": "financial_investor",
+        "segment_id": "B0_AXIS",
+        "pillar_id": "SENG-WERK-S001",
+        "units": 45,
+        "signing_months": 24,
+        "contribution": "Bau-Liquidität Vorzugsanteil/grüne Anleihe"
+      },
+      {
+        "id": "c_b0b_land_a3",
+        "actor_type": "landowner",
+        "segment_id": "B0B_REGENSBURG",
+        "pillar_id": "A3-SENG-S001",
+        "units": 85,
+        "signing_months": 4,
+        "contribution": "Grunddienstbarkeit/Erbbaurecht Stützenstandorte A3-Ast"
+      },
+      {
+        "id": "c_b0b_ff_regensburg",
+        "actor_type": "freight_forwarder",
+        "segment_id": "B0B_REGENSBURG",
+        "pillar_id": "REGENSBURG-HAFEN-S001",
+        "units": 95,
+        "signing_months": 3,
+        "contribution": "Vorab-Kapazitätsabnahme Hafen Regensburg/Doppel-Hub"
+      },
+      {
+        "id": "c_b0b_tso_regensburg",
+        "actor_type": "tso_utility",
+        "segment_id": "B0B_REGENSBURG",
+        "pillar_id": "REGENSBURG-HAFEN-S001",
+        "units": 45,
+        "signing_months": 6,
+        "contribution": "Netzanschluss/Mitnutzung Energie-Topf Regensburg"
+      }
+    ],
+    "logistics_roles": {
+      "inbound_bulk_ports": [
+        "NUE_HAFEN_GVZ",
+        "REGENSBURG_HAFEN"
+      ],
+      "outbound_precast_from": "SENG_WERK",
+      "outbound_primary_construction_site": "P2_PRG",
+      "outbound_example_corridor": "Strecke nach Prag (P2: GVZ Nürnberg/Feucht – Pilsen – Praha)",
+      "description": "Schüttgut/Rohstoffe aus beiden Häfen Nürnberg und Regensburg zum Werk Sengenthal; Fahrwegträger/Stützen vom Werk zu den Baustellen, z. B. P2 nach Prag."
+    }
   }
 }

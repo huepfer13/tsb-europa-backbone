@@ -76,7 +76,7 @@ test('Welle 4: Modellvertrag, Ledger-Dispositionen, Rechts- und Finanzierungsrah
   const instrumentShare = model.financing_layer.instruments.reduce((sum, i) => sum + Number(i.target_share_pct || 0), 0);
   assert.equal(instrumentShare, 100);
   const actorTypes = Object.keys(model.point_system.actor_classes).sort();
-  assert.deepEqual(actorTypes, ['financial_investor', 'freight_forwarder', 'landowner', 'public_anchor', 'tso_utility']);
+  assert.deepEqual(actorTypes, ['financial_investor', 'freight_forwarder', 'industrial_anchor', 'landowner', 'public_anchor', 'tso_utility']);
   for (const row of model.asset_contribution_matrix) {
     assert.ok(actorTypes.includes(row.actor_type), `Akteur ${row.actor_type} in Matrix`);
     assert.ok(row.contribution && row.consideration && row.economic_effect);
@@ -306,6 +306,219 @@ test('Welle 4: Finanzierungsschicht trennt CAPEX von Verteilung und dokumentiert
   assert.equal(res.ledger_bridge.line_disposition.tsb_capex.distributed, false);
   assert.ok(Math.abs(totalParticipantPayout(res) -
     (res.ledger_bridge.totals.goods_pot_net_mio_eur + res.ledger_bridge.totals.energy_pot_net_mio_eur)) < 1e-3);
+});
+
+test('Welle 5 / Baulos 0: Topologie, Offline-Loop, Werk-Gleisanschluss und Kostentrennung', () => {
+  const network = readJson('data/tsb_network.json');
+  const routes = readJson('data/route_variants.json');
+  const cost = readJson('data/cost_model.json');
+  const terminals = readJson('data/terminals.json');
+  assert.equal(network.stages.length, 10, 'bestehende 10 Ausbaustufen bleiben unverändert');
+  assert.equal(network.pilots.length, 11, 'bestehende 11 Pilottrassen bleiben unverändert');
+  assert.equal(terminals.length, 41, 'bestehende 41 Terminals bleiben unverändert');
+
+  const b0 = network.baulos0;
+  assert.ok(b0, 'tsb_network.baulos0 fehlt');
+  assert.equal(b0.id, 'BAULOS0');
+  assert.equal(b0.phase, '0a_0b');
+  assert.equal(b0.operational_start_phase, '0a');
+  assert.equal(b0.axis_length_km, 38.0);
+  assert.equal(b0.loop_length_km, 6.5);
+  assert.equal(b0.total_length_km_phase_0a, 44.5);
+  assert.equal(b0.total_length_km_both_directions, 112.5);
+  assert.equal(b0.two_direction_expansion.central_build_hub, 'SENG_WERK');
+  assert.equal(b0.two_direction_expansion.pre_heading_from_central_hub, true);
+  assert.equal(b0.two_direction_expansion.northwest_0a.target, 'NUE_HAFEN_GVZ');
+  assert.equal(b0.two_direction_expansion.southeast_0b.target, 'REGENSBURG_HAFEN');
+  assert.equal(b0.two_direction_expansion.southeast_0b.approx_length_km, 68.0);
+  assert.equal(b0.two_direction_expansion.southeast_0b.corridor, 'A3');
+  assert.equal(b0.two_direction_expansion.southeast_0b.status, 'planned_fixed_target');
+  assert.equal(b0.main_axis.transit_bypass, true);
+  assert.equal(b0.main_axis.werk_gleisanschluss.existing_since, 1992);
+  assert.equal(b0.main_axis.werk_gleisanschluss.mode, 'rail');
+  assert.ok(b0.main_axis.werk_gleisanschluss.raw_materials_inbound.includes('525-kV-Kabeltrommeln'));
+  assert.equal(b0.main_axis.vor_kopf_bau.existing_test_track_m, 860);
+  assert.equal(b0.main_axis.vor_kopf_bau.test_track_since, 2012);
+  assert.equal(b0.main_axis.vor_kopf_bau.mode, 'pre_heading_from_plant');
+  assert.equal(b0.offline_loop.principle, 'loop_and_bypass');
+  assert.equal(b0.offline_loop.closed_one_way, true);
+  assert.equal(b0.offline_loop.switch_out.decouples_local_from_transit, true);
+  assert.equal(b0.offline_loop.switch_in.slot_merging, true);
+  assert.equal(b0.offline_loop.switch_in.digital_slot_reservation, true);
+  assert.ok(b0.offline_loop.switch_in.acceleration_ramp_m > 0);
+  assert.equal(b0.offline_loop.buffer.repeat_loop_round, true);
+  assert.equal(b0.offline_loop.buffer.buffer_siding, true);
+  assert.equal(b0.offline_loop.buffer.main_corridor_never_blocked, true);
+  assert.equal(b0.offline_loop.operations.automatic_load_unload, true);
+  assert.equal(b0.offline_loop.operations.transit_speed_unaffected, true);
+  assert.equal(b0.anchors.find((a) => a.id === 'NUE_HAFEN_GVZ').terminal_id, 'NUE');
+  assert.equal(b0.anchors.find((a) => a.id === 'NUE_HAFEN_GVZ').role, 'trimodal_anchor_extended_gate_rotterdam');
+  assert.equal(b0.anchors.find((a) => a.id === 'SENG_WERK').role, 'central_build_hub_production_and_start');
+  assert.equal(b0.anchors.find((a) => a.id === 'REGENSBURG_HAFEN').role, 'south_east_anchor_bayernhafen_regensburg');
+  assert.equal(b0.anchors.find((a) => a.id === 'REGENSBURG_HAFEN').terminal_id, null);
+  assert.equal(b0.bavarian_double_hub.members.includes('NUE_HAFEN_GVZ'), true);
+  assert.equal(b0.bavarian_double_hub.members.includes('REGENSBURG_HAFEN'), true);
+  assert.equal(b0.expansion_0b.to, 'REGENSBURG_HAFEN');
+  assert.equal(b0.expansion_0b.status, 'planned_fixed_target');
+  assert.equal(b0.expansion_0b.corridor, 'A3');
+  assert.equal(b0.expansion_0b.approx_length_km, 68.0);
+  assert.deepEqual(b0.expansion_0b.length_range_km, [65, 70]);
+  assert.equal(b0.expansion_0b.pre_heading_from_sengenthal, true);
+  assert.match(b0.expansion_0b.resilience_case, /Donau-Oberstrom/);
+  assert.match(b0.expansion_0b.resilience_case, /Main-Donau-Kanal/);
+  assert.equal(b0.cost_separation.pilot_only, true);
+  assert.equal(b0.cost_separation.regular_network_capex_untouched, true);
+  assert.deepEqual(b0.cost_separation.applies_to_phases, ['0a', '0b']);
+
+  assert.equal(b0.bulk_supply_from_ports.enabled, true);
+  assert.equal(b0.bulk_supply_from_ports.bidirectional, true);
+  assert.equal(b0.bulk_supply_from_ports.supply_direction, 'ports_to_SENG_WERK');
+  assert.deepEqual(
+    b0.bulk_supply_from_ports.ports.map((p) => p.anchor_id).sort(),
+    ['NUE_HAFEN_GVZ', 'REGENSBURG_HAFEN']
+  );
+  const bulkMaterials = b0.bulk_supply_from_ports.ports.flatMap((p) => p.materials);
+  assert.ok(bulkMaterials.includes('Schüttgut'));
+  assert.ok(bulkMaterials.includes('Zuschlagstoffe'));
+  assert.ok(bulkMaterials.includes('525-kV-Kabeltrommeln'));
+  assert.equal(b0.precast_delivery_from_plant.enabled, true);
+  assert.equal(b0.precast_delivery_from_plant.from, 'SENG_WERK');
+  assert.equal(b0.precast_delivery_from_plant.uses_existing_test_track, true);
+  assert.ok(b0.precast_delivery_from_plant.elements.includes('Fahrwegträger'));
+  assert.ok(b0.precast_delivery_from_plant.elements.includes('Stützen'));
+  const pragueSite = b0.precast_delivery_from_plant.construction_sites.find((s) => s.target === 'P2_PRG');
+  assert.ok(pragueSite && pragueSite.primary_example === true);
+  assert.match(pragueSite.name_de, /Strecke nach Prag/);
+  assert.match(pragueSite.name_de, /Pilsen/);
+  assert.match(pragueSite.name_de, /Praha/);
+  const loop = b0.offline_loop.coords;
+  assert.deepEqual(loop[0], loop[loop.length - 1], 'Offline-Loop muss geschlossen sein');
+
+  assert.ok(routes.baulos0_route, 'route_variants.baulos0_route fehlt');
+  assert.equal(routes.baulos0_route.length_km, 44.5);
+  assert.equal(routes.baulos0_route.length_km_0b, 68.0);
+  assert.equal(routes.baulos0_route.total_length_km_both_directions, 112.5);
+  assert.equal(routes.baulos0_route.loop_length_km, 6.5);
+  assert.equal(routes.baulos0_route.extension_0b.status, 'planned_fixed_target');
+  assert.equal(routes.baulos0_route.extension_0b.corridor, 'A3');
+  assert.equal(routes.baulos0_route.extension_0b.approx_length_km, 68.0);
+  assert.deepEqual(routes.baulos0_route.extension_0b.length_range_km, [65, 70]);
+  assert.match(routes.baulos0_route.planning_status, /Vor-Kopf-Bau/);
+  assert.match(routes.baulos0_route.planning_status, /Regensburg/);
+  assert.match(routes.baulos0_route.planning_status, /Schüttgut/);
+  assert.match(routes.baulos0_route.planning_status, /Strecke nach Prag/);
+  assert.deepEqual(
+    routes.baulos0_route.bulk_supply_from_ports.ports.map((p) => p.anchor_id).sort(),
+    ['NUE_HAFEN_GVZ', 'REGENSBURG_HAFEN']
+  );
+  assert.equal(routes.baulos0_route.precast_delivery_from_plant.construction_sites[0].target, 'P2_PRG');
+  assert.deepEqual(routes.baulos0_route.loop_coords[0], routes.baulos0_route.loop_coords[routes.baulos0_route.loop_coords.length - 1]);
+
+  const nue = terminals.find((t) => t.id === 'NUE');
+  assert.equal(nue.baulos0.extended_gate_rotterdam, true);
+  assert.equal(nue.baulos0.loop_connection, 'B0-LOOP-FEUCHT');
+  assert.equal(nue.baulos0.container_pendulum_target, true);
+
+  assert.ok(cost.baulos0_logistics, 'cost_model.baulos0_logistics fehlt');
+  assert.equal(cost.baulos0_logistics.pilot_only, true);
+  assert.equal(cost.baulos0_logistics.regular_network_capex_untouched, true);
+  assert.equal(cost.baulos0_logistics.phase, '0a_0b');
+  assert.equal(cost.baulos0_logistics.two_direction_expansion, true);
+  assert.equal(cost.baulos0_logistics.central_build_hub, 'SENG_WERK');
+  assert.equal(cost.baulos0_logistics.southeast_axis_length_km_0b, 68.0);
+  assert.deepEqual(cost.baulos0_logistics.southeast_length_range_km, [65, 70]);
+  assert.equal(cost.baulos0_logistics.werk_gleisanschluss.existing_since, 1992);
+  assert.equal(cost.baulos0_logistics.vor_kopf_bau.existing_test_track_m, 860);
+  assert.deepEqual(cost.baulos0_logistics.bulk_supply_from_ports.ports.slice().sort(), ['NUE_HAFEN_GVZ', 'REGENSBURG_HAFEN']);
+  assert.ok(cost.baulos0_logistics.bulk_supply_from_ports.materials.includes('Schüttgut'));
+  assert.equal(cost.baulos0_logistics.precast_delivery_from_plant.from, 'SENG_WERK');
+  assert.equal(cost.baulos0_logistics.precast_delivery_from_plant.primary_target, 'P2_PRG');
+  assert.match(cost.baulos0_logistics.precast_delivery_from_plant.target_description, /Strecke nach Prag/);
+  assert.equal(cost.baulos0_logistics.bulk_supply_from_ports.pilot_only, true);
+  assert.equal(cost.baulos0_logistics.precast_delivery_from_plant.pilot_only, true);
+  assert.equal(cost.calculator.sliders.capex_mio_per_km.default, 22.5,
+    'Regel-Kilometerkosten dürfen durch Baulos 0 nicht verändert werden');
+  assert.equal(cost.baulos0_logistics.separation_rule.includes('ausschließlich'), true);
+  assert.equal(Object.hasOwn(cost.reference_parameters, 'baulos0_logistics'), false);
+});
+
+test('Welle 5 / Baulos 0: deterministisches SCE-Referenzsegment ohne Double-Counting', () => {
+  const b0 = model.baulos0_reference;
+  assert.ok(b0, 'cooperative_model.baulos0_reference fehlt');
+  assert.equal(b0.topology_ref, 'data/tsb_network.json#baulos0');
+  assert.equal(b0.cost_model_ref, 'data/cost_model.json#baulos0_logistics');
+  assert.deepEqual(b0.logistics_roles.inbound_bulk_ports.slice().sort(), ['NUE_HAFEN_GVZ', 'REGENSBURG_HAFEN']);
+  assert.equal(b0.logistics_roles.outbound_precast_from, 'SENG_WERK');
+  assert.equal(b0.logistics_roles.outbound_primary_construction_site, 'P2_PRG');
+  assert.match(b0.logistics_roles.outbound_example_corridor, /Prag/);
+  assert.match(b0.note, /Schüttgut/);
+  assert.match(b0.note, /Strecke nach Prag/);
+  const goodsShare = b0.segments.reduce((s, x) => s + x.goods_ledger_share, 0);
+  const energyShare = b0.segments.reduce((s, x) => s + x.energy_ledger_share, 0);
+  assert.ok(Math.abs(goodsShare - 1) < 1e-9);
+  assert.ok(Math.abs(energyShare - 1) < 1e-9);
+  assert.deepEqual(b0.segments.map((s) => s.id).sort(), ['B0B_REGENSBURG', 'B0_AXIS', 'B0_FEUCHT_LOOP']);
+  assert.ok(b0.segments.find((s) => s.id === 'B0B_REGENSBURG').name_de.includes('Regensburg'));
+  assert.ok(b0.pillars.some((p) => p.id === 'SENG-WERK-S001' && p.segment_id === 'B0_AXIS'));
+  assert.ok(b0.pillars.some((p) => p.id === 'FEUCHT-LOOP-S001' && p.segment_id === 'B0_FEUCHT_LOOP'));
+  assert.ok(b0.pillars.some((p) => p.id === 'REGENSBURG-HAFEN-S001' && p.segment_id === 'B0B_REGENSBURG'));
+  const actorTypes = new Set(b0.contributions.map((c) => c.actor_type));
+  for (const actor of ['landowner', 'industrial_anchor', 'freight_forwarder', 'tso_utility', 'public_anchor', 'financial_investor']) {
+    assert.equal(actorTypes.has(actor), true, `Baulos-0-Akteur ${actor}`);
+  }
+
+  const res = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    segments: b0.segments,
+    pillars: b0.pillars,
+    contributions: b0.contributions
+  });
+  assert.equal(res.guard.ok, true, res.guard.failures.join(', '));
+  for (const value of Object.values(res.invariants)) assert.equal(value, true);
+  assert.ok(Math.abs(res.ledger_bridge.totals.total_distributable_mio_eur - 130.494) < 1e-6);
+  assert.ok(Math.abs(totalParticipantPayout(res) - res.ledger_bridge.totals.total_distributable_mio_eur) < 1e-3);
+  const segmentPayoutSum = res.segments.B0_AXIS.total_payout_mio_eur + res.segments.B0_FEUCHT_LOOP.total_payout_mio_eur + res.segments.B0B_REGENSBURG.total_payout_mio_eur;
+  assert.ok(Math.abs(segmentPayoutSum - res.ledger_bridge.totals.total_distributable_mio_eur) < 1e-3);
+  assert.ok(res.segments.B0B_REGENSBURG.total_payout_mio_eur > 0);
+  assert.ok(res.segments.B0B_REGENSBURG.goods_gross_mio_eur > 0 && res.segments.B0B_REGENSBURG.energy_gross_mio_eur > 0);
+  assert.ok(Math.abs(res.pool.conservation_residual_meur) < 1e-6);
+  assert.ok(res.pool.total_mio_eur > 0 && res.pool.distributed_mio_eur > 0);
+  const mb = res.participants.c_b0_mb_anchor;
+  assert.ok(mb && mb.actor_type === 'industrial_anchor');
+  assert.equal(mb.early_bonus_multiplier, 1.25);
+  assert.equal(mb.pillar_id, 'SENG-WERK-S001');
+  assert.ok(mb.total_payout_mio_eur > 0);
+  assert.ok(res.actors_summary.industrial_anchor);
+  assert.ok(res.pillar_principle.pillar_map['SENG-WERK-S001'].assigned_actor_types.includes('industrial_anchor'));
+  assert.equal(res.pillar_principle.pillar_map['SENG-WERK-S001'].maintenance_liability, 'SCE');
+  assert.ok(res.pillar_principle.pillar_map['FEUCHT-LOOP-S001'].containers_per_day > 0);
+  assert.ok(res.pillar_principle.pillar_map['REGENSBURG-HAFEN-S001'].assigned_actor_types.includes('freight_forwarder'));
+  assert.equal(res.participants.c_b0_ff_loop.rebate_channel, 'goods_pot_points');
+  assert.equal(res.participants.c_b0_ff_harbor.rebate_eligible, true);
+  assert.equal(res.participants.c_b0b_ff_regensburg.rebate_eligible, true);
+
+  // Auch das Baulos-0-Referenzsegment darf ausgeschlossene Welle-2-Zeilen nicht verteilen.
+  const basePayouts = Object.fromEntries(Object.entries(res.participants).map(([id, p]) => [id, p.total_payout_mio_eur]));
+  for (const [line, value] of [
+    ['grid_redispatch_cost', -4321.0],
+    ['grid_eens_cost', -999.0],
+    ['shared_corridor_cost_synergy', 500.0],
+    ['tsb_capex', -12345.0]
+  ]) {
+    const mutated = computeCooperativeDistribution({
+      model,
+      ledger: ledgerWithLine(line, value),
+      segments: b0.segments,
+      pillars: b0.pillars,
+      contributions: b0.contributions
+    });
+    assert.equal(mutated.guard.ok, true);
+    for (const id of Object.keys(basePayouts)) {
+      assert.ok(Math.abs(mutated.participants[id].total_payout_mio_eur - basePayouts[id]) < 1e-6,
+        `Baulos 0: ${line} darf Payout ${id} nicht verändern`);
+    }
+  }
 });
 
 test('Welle 4: Determinismus und CI-Gate für cooperative_model.test.mjs', () => {
