@@ -1,9 +1,8 @@
-# OUTREACH-ENTWÜRFE: TSB EUROPA-BACKBONE – BAULOS 0 (BAYERN)
+# Outreach-Entwürfe: Baulos 0 (`tsb-europa-backbone`)
 
-> **STATUS: ÖFFENTLICHER ENTWURF (NICHT VERSENDET)**  
-> Diese Anschreiben liegen bewusst bereits vor dem ersten Versand öffentlich im Repository. Ein Versand erfolgt **erst nach vollständigem Abschluss der Major Revision, grünem Verifikations-Gate und bestandenem unabhängigem Re-Review** (0 offene Major-Befunde). Korrekturen, Kritik und Verbesserungsvorschläge sind jederzeit über GitHub Issues willkommen.
->
-> **Outreach-Gate (Stand 25.12.2026, Review-Runde 2):** Die Punkte 1–7 und das Verifikations-Gate (Punkt 8) sind erfüllt; **Punkt 9 ist nicht bestanden**. Das unabhängige wissenschaftliche Review (Runde 2, gegen `v1.2.0` @ `792af33`) bewertet das Arbeitspapier mit **Major Revision (4/10)** und acht offenen Major-Befunden (M1–M8: Kapazität ↔ Ökonomie, Energie-/OPEX-Bilanz, Kopplungsrente/Ledger, H2/GIS, NKI/TCO, Multi-Utility-Bilanzierung, Simulation/N-1, NUTS-Pull). Der Versand bleibt bis zur Behebung mindestens der P0-Befunde und einem erneuten unabhängigen Re-Review gesperrt. Es wurde keine E-Mail versendet.
+> **STATUS: ÖFFENTLICHER ENTWURF – NICHT VERSENDET / Freigabe-Gate Punkt 9 noch geschlossen** (Major Revision M2–M8 & m1–m7 in Arbeit; Review-Runde 2: Major Revision, 4/10).  
+> **Stand Modellzahlen:** `main` @ `03563c6` (P0-1 Kapazitätskopplung auf **5.760 LKW-Äq./Tag** je Doppelspur + P0-2 Brutto-OPEX/Energiebilanz/Ledger-Trennung aktiv; P0-3 bis P0-5 in Arbeit).  
+> **Verwendung:** Erst nach positivem Re-Review (Runde 3) und vollständiger Befüllung von `impressum.html` mit echten Anbieterdaten extern nutzen. Es wurde keine E-Mail versendet.
 
 **Verlinkte Referenz-Artefakte (Single Source of Truth):**
 * **Portal-Startseite:** [https://huepfer13.github.io/tsb-europa-backbone/](https://huepfer13.github.io/tsb-europa-backbone/)
@@ -13,111 +12,100 @@
 
 ---
 
-## 1. Entwurf: Politik, Kommunen & kommunale Verbände
-*(Zielgruppe: Bürgermeister, Landräte Raum Neumarkt / Feucht / Nürnberg / Regensburg, StMB, StMWi, kommunale Spitzenverbände)*
+## Gemeinsamer Fakten- & Non-Claim-Block (für alle 4 Entwürfe)
 
-**Betreff:** Offenes Infrastrukturkonzept „TSB Europa-Backbone – Baulos 0 (Bayern)“: Einladung zur kritischen Prüfung (Europäische Open-Source-Genossenschaft)
+- **Charakter:** Offenes, deterministisch reproduzierbares Konzept- und Forschungsmodell (Open Source / GitHub Pages) – **kein** baureifes Infrastrukturprojekt, **kein** öffentliches Beteiligungsangebot, **keine** Anlage-, Rechts- oder Steuerberatung.
+- **Ehrliche Kernzahlen (P1-Referenz, gedeckelt auf 5.760 LKW-Äq./Tag, Stand P0-2):**
+  - Wunsch-Verlagerung `10.850 LKW/Tag` → **bedient `5.760 LKW/Tag`** (`5.090 LKW/Tag` Spill, `100 %` Auslastung).
+  - Brutto-NKI (P1 Basis): **−2.917,2 Mio. €** (BCR `0,560`); ehrlich inkl. Bauzeit: **−2.866,6 Mio. €** (BCR `0,551`); Basis-FNPV: **−4.395,98 Mio. €**; Min-DSCR: **−0,024**. All-on ehrlich: NKI **−3.004,9 Mio. €** (BCR `0,552`), FNPV **−3.912,59 Mio. €**, Min-DSCR **0,211**.
+  - Monte-Carlo (`honest_all_on`, P0-2): P50 **−3.731,9 Mio. €**, BCR `0,433`, Ausschüttung in **100 %** der Läufe gesperrt (`DSCR < 1,0`).
+  - Finanzierungslücke (PV-CAPEX): rund **94–100 %** öffentlicher Förderbedarf im ehrlichen Modellmodus (P1 Basis 100 %, P1 All-on 93,7 %, Baulos 0 96,4 %).
+- **Methodische Vorbehalte:** `45 m / 10 % / 150 km/h` (H2) ist für Güter-TSB **nicht** physikalisch validiert; Variante B ist eine Skizze ohne DEM-/GIS-Höhenmodell; Donau-Resilienz und NUTS-Pull sind qualitativ bzw. illustrativ; ein TCO-Vergleich mit Mischverkehrs-Schiene ist nicht deckungsgleich. HGÜ-Kofinanzierung ist eine Transfergröße, kein Wohlfahrtsnutzen; PV-Erträge sind private Erlöse und nicht Teil des Wohlfahrtsbarwerts `W`.
 
-Sehr geehrte(r) `[Anrede / Name]`,
-
-wir wenden uns als **europäische Open-Source-Genossenschaftsinitiative** an Sie, weil wir ein transparentes, vollständig nachrechenbares Infrastrukturkonzept für unsere Region entwickelt haben – und zwar **ohne geschlossene Gutachten und ohne klassisches 100-%-Steuerfinanzierungsmodell**.
-
-Unser Ziel sind nachhaltige, zukunftsweisende Transportsysteme, die Gesellschaft und Straßen spürbar entlasten und die regionale Wirtschaft stärken. Mit **Baulos 0 (Nukleus Bayern)** untersuchen wir die gebündelte Führung einer leisen, vollautomatischen Güter-Magnetbahn (TSB) zusammen mit einer Hochspannungs-Gleichstrom-Leitung (HGÜ) entlang bestehender Autobahnkorridore (**A3, A6, Südwesttangente**) – im Vor-Kopf-Bau ab dem Fertigteilwerk **Sengenthal** zum **bayernhafen Nürnberg/GVZ (0a)** und Richtung **bayernhafen Regensburg (0b)**.
-
-**Warum wir Ihnen dieses Konzept bereits in der Prüfphase vorlegen:**
-* **Volle Transparenz bei Chancen und Risiken:** Unser offenes Simulationsmodell weist auch kritische Grenzen ehrlich aus – insbesondere, dass ein solcher Korridor als isoliertes Güterprojekt ökonomisch unter Druck gerät und seine Tragfähigkeit erst durch die **Sektorkopplung mit dem Stromnetz (Energie-Topf)** und die Trassenbündelung gewinnt.
-* **Kommunalrecht & Haushaltsschutz:** Die geplante Genossenschaftsstruktur (eG/SCE) sieht den zwingenden **Ausschluss der Nachschusspflicht** (relevant für Art. 87 ff. BayGO), einen satzungsmäßigen Schutz vor Finanzinvestoren (Stimmrechtsdeckel, Transfer-Reset, Core-Cap) sowie eine strikte Haftungstrennung zur Betriebsgesellschaft vor.
-* **Kein politischer Beschluss, sondern Prüfgrundlage:** Alle Zahlen, Quellen, Rechtsfragen (`AMbG`, `§ 9 FStrG`, `EnWG`, `Art. 107 AEUV`) und Bürgerfragen liegen offen auf unserem Portal:
-  * **Portal & 2-Seiten-Executive-Brief:** [https://huepfer13.github.io/tsb-europa-backbone/](https://huepfer13.github.io/tsb-europa-backbone/)
-  * **Interaktive Karte (Baulos 0 & Schutzregeln):** [https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5](https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5)
-
-Wir bitten Sie heute ausdrücklich um **keinerlei finanzielle oder rechtliche Zusage**. Wenn Sie das Konzept für prüfenswert halten, freuen wir uns über ein kurzes Fachgespräch, kritische Hinweise aus Ihrer Kommune oder – als rein unverbindliches Signal für eine Machbarkeitsprüfung – das beigefügte 1-Seiten-Muster (`LOI_MUSTER_Baulos0.md`).
-
-Mit freundlichen Grüßen  
-`[Name / Funktion]`  
-*Projektinitiative TSB Europa-Backbone (Europäische Open-Source-Genossenschaft i. Gr.)*
+**Was kostet der Container-Kilometer?** Der Rechnerwert von `26 ct/km` (`20–35 ct/km`) ist nur der **Infrastruktur-Slot** (Maut an die SCE), nicht der All-in-Preis. Der kalkulatorische All-in-Tarif besteht aus: (1) **Slot/Maut** (26,0 ct/km), (2) **Traktion & Leitbetrieb** (18,0 ct/km, ohne Fahrerlohn) und (3) **Terminal-Handling** (35 €/Container, umgelegt auf die Korridorlänge). Die **Take-or-Pay-Staffeln** (`spot` 0 %, `anchor_commit` ab 30 % → 5 % Slot-Rabatt, `multi_year_take_or_pay` ab 60 % → 10 %) laufen ausschließlich über `goods_pot_points` ohne parallelen Kostenabzug. Die **E-LKW-Mautbefreiung bis 2031** ist eine befristete Ramp-up-Sensitivität; ab 01.07.2031 wird das Post-Window-Regime als offene Sensitivität geführt (z. B. CO₂-Klasse 4 mit 26,9 ct/km) und nicht still gegen 0,0 ct/km gerechnet. Details: `data/cost_model.json#calculator.shipper_tariff`.
 
 ---
 
-## 2. Entwurf: Wirtschaft, Häfen, Speditionen & Industrie
-*(Zielgruppe: bayernhafen Nürnberg/Regensburg, IHK, Gewerbepark Feucht/A6, Speditionen, Verlader)*
+## 1. Entwurf: Politik & Kommunen
 
-**Betreff:** Baulos 0 (Sengenthal – Feucht/Nürnberg – Regensburg): Offene Machbarkeitsstudie für einen automatisierten Güter- & Energiekorridor (Open Access / Tranche 0)
-
-Sehr geehrte(r) `[Anrede / Name]`,
-
-Staus auf A3 und A6, Fahrermangel und wiederkehrendes Niedrigwasser auf der Donau setzen die bayerische Logistik- und Industriebasis zunehmend unter Druck. Als **europäische Open-Source-Genossenschaftsinitiative** legen wir mit **TSB Europa-Backbone – Baulos 0** ein offen nachrechenbares Konzept vor, das genau diese Engpässe zwischen dem Raum **Nürnberg/Feucht/Sengenthal** und dem **bayernhafen Regensburg** adressiert.
-
-**Was das Konzept für Logistik, Häfen und Verlader konkret bedeutet:**
-* **Doppel-Hub & Offline-Loop Feucht/A6:** Direkte, wetterunabhängige Container-Anbindung ohne Straßen-Durchgangsverkehr; der geplante Offline-Loop im Raum Feucht/A6 ermöglicht das Ein- und Ausfädeln, ohne den Hauptfluss zu bremsen.
-* **Diskriminierungsfreier Open Access:** Die Genossenschaft betreibt die Infrastruktur nicht für einen einzelnen Konzern, sondern als offenes System für regionale Speditionen, Häfen und Verlader.
-* **Tranche-0-Pioniervorteil & Anti-Übernahme-Schutz:** Frühe gewerbliche und kommunale Partner (Tranche 0) profitieren von einem satzungsmäßig verankerten **1,50×-Pionierfaktor** und vorrangigen Ausschüttungen aus dem Energie-/HGÜ-Topf. Ein Transfer-Reset, Stimmrechtsdeckel (Art. 59 SCE-VO) und ein 10-%-Core-Cap verhindern, dass Finanzinvestoren die Infrastruktur später übernehmen und die Tarife diktieren.
-
-**Was kostet der Container-Kilometer?** Der Rechnerwert von `26 ct/km` (`20–35 ct/km`) beschreibt nur den **Infrastruktur-Slot** (Maut an die SCE) – nicht den Gesamtpreis für den Spediteur. Der kalkulatorische All-in-Tarif setzt sich aus drei Bausteinen zusammen: (1) **Slot/Maut**, (2) **Traktion & Leitbetrieb** (ohne Fahrerlohn) und (3) **Terminal-Handling** (umgelegt auf die Korridorlänge). Gegenüber dem Lkw (inkl. `34,8 ct/km` Maut in CO₂-Klasse 1, aber mit E-LKW-Mautbefreiung bis 2031) gewinnt das TSB vor allem über **Vor-/Nachlauf-Distanz**, **Slot-Garantie** und **Take-or-Pay-Staffeln** (Rückvergütung ausschließlich über Güter-Punkte ohne parallelen Kostenabzug). Auf der 150-km-Referenz liegt der kalkulatorische All-in-Tarif bei rund **67 ct/Container-km** (Spot) bzw. **65 ct/Container-km** (Multi-Year-Take-or-Pay); die Break-even-Korridordistanz gegenüber dem Diesel-Lkw liegt bei etwa **37 km**, mit mautfreiem E-Lkw (bis 30.06.2031) bei etwa **60 km**. Die Mautbefreiung ist ausdrücklich eine **befristete Ramp-up-Sensitivität** (Jahre 1–5, kein 60-Jahres-Abschlag auf den Slot und kein zusätzlicher FCFE-Abzug); ab 01.07.2031 wird der Post-Window-Satz als offene Sensitivität geführt (z. B. 26,9 ct/km CO₂-Klasse 4), statt still gegen 0,0 zu rechnen – Details und Annahmen offen im Rechenmodell (`data/cost_model.json#calculator.shipper_tariff`).
-
-Alle Annahmen, Sensitivitäten (inkl. Monte-Carlo-Risikoband und TCO-Vergleich) sowie das interaktive Genossenschafts-Dashboard sind öffentlich einsehbar und nachrechenbar:
-* **Live-Dashboard (Baulos 0 & Core-Cap-Simulation):** [https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5](https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5)
-* **Portal, Executive Brief & Regulatory Roadmap:** [https://huepfer13.github.io/tsb-europa-backbone/](https://huepfer13.github.io/tsb-europa-backbone/)
-
-Wir laden Sie herzlich ein, unsere operativen Annahmen (Umschlagzeiten, Schnittstellen, Tarifkorridor) kritisch zu prüfen. Für einen unverbindlichen Fachaustausch oder eine Rückmeldung zu den Anforderungen aus der Praxis stehen wir jederzeit gerne zur Verfügung.
-
-Mit freundlichen Grüßen  
-`[Name / Funktion]`  
-*Projektinitiative TSB Europa-Backbone (Europäische Open-Source-Genossenschaft i. Gr.)*
-
----
-
-## 3. Entwurf: Landwirte, Grundeigentümer & Bauernverbände
-*(Zielgruppe: Bayerischer Bauernverband – Bezirks-/Kreisverbände, lokale Grundstückseigentümer entlang A3/A6)*
-
-**Betreff:** „Pacht & Dividende statt Enteignung“ – Offenes Konzept und Bürger-FAQ zu Baulos 0 (TSB Europa-Backbone)
-
-Sehr geehrte(r) `[Anrede / Name]`,
-
-bei Infrastrukturprojekten werden Landwirte und Grundstückseigentümer oft erst informiert, wenn die Trassen längst feststehen und Enteignungen im Raum stehen. Als **europäische Open-Source-Genossenschaftsinitiative** gehen wir bewusst den umgekehrten Weg: Wir legen unser gesamtes Konzept für **Baulos 0 (Raum Sengenthal – Feucht/Nürnberg – Regensburg)** bereits in der frühen Konzeptphase offen auf den Tisch.
-
-Unser Prinzip lautet: **Keine Zerschneidung von Feldern, keine Enteignung, keine Haftung für Eigentümer.**
-
-**Die fünf wichtigsten Punkte für Landwirte und Eigentümer (alle Details im 8-Fragen-Bürger-FAQ):**
-1. **Aufgeständert entlang bestehender Autobahnen:** Die Trasse orientiert sich an A3 und A6. Durch schlanke Stützen und **Vor-Kopf-Bau** (Montage vom bereits gebauten Fahrweg aus) bleiben Ackerflächen weitgehend unberührt und weiter bewirtschaftbar.
-2. **Kein Eigentumsverlust:** Genutzt werden nur kleinflächige Stützenstandorte über freiwillige Dienstbarkeiten oder Erbbaurechte – der Grund bleibt in Ihrem Eigentum.
-3. **Null Haftung & verpflichtende Rückbaubürgschaft:** Grundstückseigentümer werden vertraglich vollständig von Bau- und Betriebsrisiken freigestellt; die Genossenschaft schließt jede Nachschusspflicht aus. Vor Baubeginn wird eine insolvenzfeste **Rückbaubürgschaft** (wie bei Windkraftanlagen) hinterlegt.
-4. **Dauerhafte Pacht & Vorrang-Beteiligung:** Eigentümer, die Stützenflächen bereitstellen, können als Tranche-0-Pioniere vorrangig an den stabilen Einnahmen aus der mitgeführten Stromtrasse (HGÜ) beteiligt werden.
-5. **Leiser Betrieb:** Durch den berührungslosen Magnetantrieb entfallen Schienen- und Rollgeräusche weitgehend.
-
-Alle Fragen haben wir ohne Fachjargon im **Bürger-FAQ** zusammengefasst; auch die rechtliche Einordnung zu Grundbuch und Rückbau liegt offen vor:
-* **Portal & Bürger-FAQ (8 Fragen):** [https://huepfer13.github.io/tsb-europa-backbone/](https://huepfer13.github.io/tsb-europa-backbone/)
-* **Interaktive Karte (Baulos 0):** [https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5](https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5)
-
-Wir freuen uns über eine offene, kritische Rückmeldung aus landwirtschaftlicher Sicht – insbesondere zu konkreten Konfliktpunkten vor Ort.
-
-Mit freundlichen Grüßen  
-`[Name / Funktion]`  
-*Projektinitiative TSB Europa-Backbone (Europäische Open-Source-Genossenschaft i. Gr.)*
-
----
-
-## 4. Entwurf: Presse, Lokalredaktionen & Fachmedien
-*(Zielgruppe: Regionalpresse Nürnberg/Neumarkt/Regensburg, Verkehrs-, Energie- & Wirtschaftsredaktionen)*
-
-**Betreff:** Themenvorschlag / Open-Source-Konzept: Europäische Genossenschaft legt offen nachrechenbare Studie für Güter-Magnetbahn + HGÜ-Korridor in Bayern (Baulos 0) vor
+**Betreff:** Offenes Diskussionsmodell „TSB Europa-Backbone / Baulos 0“ – Einladung zur kritischen Einordnung (kein Förder- oder Planungsantrag)
 
 Sehr geehrte Damen und Herren,
 
-während Großprojekte in Deutschland oft an Intransparenz, Kostenexplosionen und Bürgerprotesten scheitern, geht eine **europäische Open-Source-Genossenschaftsinitiative** einen neuen Weg: Unter dem Titel **„TSB Europa-Backbone“** ist ein vollständig offenes, deterministisch nachrechenbares Infrastruktur- und Finanzierungsmodell erschienen – inklusive konkretem Pilotvorschlag für Bayern (**Baulos 0: Sengenthal – Feucht/Nürnberg – Regensburg**).
+mit **TSB Europa-Backbone** liegt ein vollständig offengelegtes Open-Source-Konzeptmodell zur Entlastung hochbelasteter Güterkorridore und zur möglichen Kombination von Schienen-Güterverkehr (TSB) mit Energieinfrastruktur vor. Für ein etwaiges Pilotvorhaben (**Baulos 0**) haben wir bewusst keine geschönten Wirtschaftlichkeitsversprechen veröffentlicht, sondern sämtliche Annahmen, Code, Tests und negativen Kennzahlen offen dokumentiert.
 
-**Was an diesem Ansatz journalistisch bemerkenswert ist:**
-* **Radikale Nachprüfbarkeit (Open Science):** Sämtlicher Simulationscode (Verkehrsmodell, DC-OPF-Stromnetzmodell, 10.000-Läufe-Monte-Carlo), alle Quellen und selbst die Schwachstellen des Konzepts liegen öffentlich auf GitHub und sind in 7 Sprachen abrufbar.
-* **Ehrliche Wirtschaftlichkeitsbilanz:** Das Arbeitspapier beschönigt nichts – es weist offen aus, dass sich ein isolierter Güterkorridor kaum trägt und die Wirtschaftlichkeit erst durch die **Sektorkopplung mit dem Stromnetzausbau (HGÜ)** entsteht.
-* **Anti-Finanzhai-Schutz als ausführbarer Code:** Statt klassischer PPP-Modelle schlägt das Konzept eine europäische Genossenschaft (SCE) vor, deren Schutzregeln (Stimmrechtsdeckel, Transfer-Reset, 10-%-Core-Cap) nicht nur auf dem Papier stehen, sondern live im Browser-Dashboard getestet werden können.
+Im aktuellen, kapazitätsgedeckelten Modellstand (`5.760 LKW-Äq./Tag`) ist das System **nicht eigenwirtschaftlich bankfähig** (Brutto-NKI **−2.917,2 Mio. €**, BCR `0,560`, Funding Gap rund `94–100 %`). Eine vertiefte Prüfung ist daher nur sinnvoll, wenn öffentliche Stellen die Methodik kritisch gegenprüfen – insbesondere die Flächen-, Genehmigungs- und Governance-Fragen.
 
-**Direkt nutzbare Ressourcen für Ihre Redaktion (inkl. Presse-Kit & Boilerplate):**
-* **Portal & Presse-Kit:** [https://huepfer13.github.io/tsb-europa-backbone/](https://huepfer13.github.io/tsb-europa-backbone/)
-* **Interaktive Karte & SCE-Dashboard:** [https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5](https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5)
-* **Vollständiges Arbeitspapier & Reproduzierbarkeit:** [https://huepfer13.github.io/tsb-europa-backbone/paper.html?lang=de](https://huepfer13.github.io/tsb-europa-backbone/paper.html?lang=de)
+**Explizite Abgrenzung (Governance):** Dieses Schreiben ist **keine** Aufforderung zu einer Vorab-Beteiligung (`T0`) oder politischen Festlegung. Etwaige kommunale Beteiligungsoptionen müssen strikt von hoheitlichen Planungs- und Abwägungsentscheidungen vor bestandskräftiger Planfeststellung getrennt bleiben.
 
-Wichtiger Hinweis zur Einordnung: Es handelt sich ausdrücklich um ein **offenes Konzept- und Simulationsprojekt in der Prüfphase**, nicht um einen politischen Beschluss. Für Rückfragen, Hintergrundgespräche oder eine kurze Live-Demonstration des Modells stehen wir Ihnen gerne zur Verfügung.
+Modell, Code und offene Review-Punkte finden Sie unter: `<PORTAL_URL>`
 
 Mit freundlichen Grüßen  
-`[Name / Funktion]`  
-*Projektinitiative TSB Europa-Backbone (Europäische Open-Source-Genossenschaft i. Gr.)*
+`<NAME / ORGANISATION>` · `<KONTAKT / IMPRESSUM_LINK>`
+
+---
+
+## 2. Entwurf: Wirtschaft, Logistik & Häfen
+
+**Betreff:** Open-Source-Kapazitäts- und Tarifmodell „TSB Europa-Backbone“ – Bitte um Praxis-Feedback zu Annahmen & Schnittstellen
+
+Sehr geehrte Damen und Herren,
+
+für die Weiterentwicklung des offenen Konzeptmodells **TSB Europa-Backbone** suchen wir gezielt kritisches Praxis-Feedback aus Logistik, Spedition und Hafenwirtschaft. Das Modell untersucht einen automatisierten Container-Korridor, ist aber ausdrücklich **kein** marktreifes Angebot und **keine** unverbindliche Buchungs- oder Investitionsaufforderung.
+
+In der aktuellen Rechnung ist die Doppelspur-Kapazität hart auf **5.760 LKW-Äq./Tag** gedeckelt. Bereits bei `10.850 LKW/Tag` angenommener Wunsch-Verlagerung entstehen **`5.090 LKW/Tag` Spill**; zudem sind Vor-/Nachlauf, zweifaches Terminal-Handling, Flotten-/Re-CAPEX, PV-/Batterie-CAPEX und die technische Machbarkeit von H2 (`45 m` Radius / `10 %` Steigung bei `150 km/h`) noch **nicht** belastbar validiert.
+
+Für uns sind vor allem drei Rückmeldungen wertvoll:
+1. Sind Durchsatz-, Takt- und Verfügbarkeitsannahmen realistisch?
+2. Wie sind Vor-/Nachlauf- und Umschlagkosten im Vergleich zum reinen LKW-Lauf anzusetzen?
+3. Welche Rolle spielt eine faire Gewichtung zwischen Infrastruktur-/Flächenpartnern (`energy_factor = 2,5`) und zahlenden Spediteuren (`0,5`)?
+
+Repository und interaktives Portal: `<PORTAL_URL>`
+
+Mit freundlichen Grüßen  
+`<NAME / ORGANISATION>` · `<KONTAKT / IMPRESSUM_LINK>`
+
+---
+
+## 3. Entwurf: Landwirte, Grundstückseigentümer & Verbände
+
+**Betreff:** Transparentes Konzeptmodell „TSB Europa-Backbone“ – Offenlegung von Trassen-, Flächen- und Beteiligungsfragen
+
+Sehr geehrte Damen und Herren,
+
+Infrastrukturprojekte scheitern häufig an intransparenten Annahmen über Flächenbedarf und Nutzenverteilung. Das Open-Source-Projekt **TSB Europa-Backbone** legt deshalb vor jeder realen Planung offen, wie ein möglicher Multi-Utility-Korridor (Gütertrasse, Energie, Glasfaser) rechnerisch abgebildet wird – inklusive der offenen Schwachstellen.
+
+Wichtig vorab: **Es existiert derzeit keine festgelegte Trasse, kein Flächenzugriff und kein Zeichnungsangebot.** Alle im Portal gezeigten Linien für ein mögliches **Baulos 0** sind grobe Polylinien-Skizzen ohne DEM-/GIS-Höhenmodell oder Katasterprüfung.
+
+Auch bei einer späteren genossenschaftlichen Beteiligungslogik weisen wir offen darauf hin, dass:
+- im aktuellen Modellstand keine Überschüsse für Ausschüttungen entstehen (`Min-DSCR −0,024`, Ausschüttung in `100 %` der MC-Läufe gesperrt), und
+- ein etwaiger `T0`-Multiplikator (`1,5×` bei 10 Jahren Haltepflicht) **nicht** zur Vorfestlegung vor bestandskräftiger Planfeststellung genutzt werden darf; ein Genossenschaftsanteil ist Eigenkapital mit Totalverlustrisiko.
+
+Über Ihre sachliche Einschätzung zu Flächenkonflikten, Bewirtschaftungsfähigkeit und fairen Beteiligungsregeln freuen wir uns. Die unverbindliche Interessenbekundung finden Sie im Muster `LOI_MUSTER_Baulos0.md` (kein Zeichnungsangebot).
+
+Unterlagen und Kartenansicht: `<PORTAL_URL>`
+
+Mit freundlichen Grüßen  
+`<NAME / ORGANISATION>` · `<KONTAKT / IMPRESSUM_LINK>`
+
+---
+
+## 4. Entwurf: Presse & Fachjournalismus
+
+**Betreff:** Transparenz-Hinweis zum Open-Source-Konzept „TSB Europa-Backbone“ – offenes Peer-Review statt Hochglanz-Prognose
+
+Sehr geehrte Redaktion,
+
+das Projekt **TSB Europa-Backbone** veröffentlicht ein vollständig offenes, reproduzierbares Berechnungsmodell für einen möglichen europäischen Güter- und Energiekorridor (**Baulos 0**). Statt ein positives Ergebnis zu behaupten, dokumentiert das Projekt öffentlich ein wissenschaftliches **Major-Revision-Review** – inklusive der Schwachstellen des eigenen Modells.
+
+Die aktuell wichtigsten Zahlen (Stand `03563c6`, auf **5.760 LKW-Äq./Tag** gedeckelt):
+- **NKI:** **−2.917,2 Mio. €** brutto (`BCR 0,560`) bzw. **−2.866,6 Mio. €** ehrlich inkl. Bauzeit (`BCR 0,551`); All-on ehrlich **−3.004,9 Mio. €** (`BCR 0,552`).
+- **Bankfähigkeit:** Nicht gegeben (`Basis-FNPV −4.395,98 Mio. €`, `Min-DSCR −0,024`, `100 %` der MC-Läufe mit gesperrter Ausschüttung; Funding Gap rund `94–100 %`).
+- **Methodenstatus:** Mehrere zentrale Annahmen (NKI ohne externe Kosten/TCO-Symmetrie/Kopplungsrente, H2-Geometrie, N-1-Semantik, Quellen-/Lizenzhygiene) befinden sich in aktiver Überarbeitung (P0-3 bis P0-5).
+
+Das Projekt versteht sich als **offenes Diskussions- und Forschungsartefakt**, nicht als fertige Machbarkeitsstudie oder Investitionsprojekt. Für Rückfragen zur Methodik, zu den offenen Review-Befunden oder zum Reproduzierbarkeits-Code stehen wir gerne zur Verfügung.
+
+Portal & Repository: `<PORTAL_URL>` · Kontakt: `<KONTAKT / IMPRESSUM_LINK>`
+
+Mit freundlichen Grüßen  
+`<NAME / ORGANISATION>` · `<KONTAKT / IMPRESSUM_LINK>`
