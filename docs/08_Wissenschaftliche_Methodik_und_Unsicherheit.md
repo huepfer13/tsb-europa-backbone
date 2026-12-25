@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Wissenschaftliche Methodik, Unsicherheit und Falsifizierbarkeit
 
-> **Status:** M1 (Methodik, Monte-Carlo-Unsicherheit, Quellen) ist umgesetzt. Die PTDF-/LODF-/EENS-Erweiterung in `js/power_simulation.js` ist als M2 spezifiziert und noch nicht implementiert.
+> **Status:** M1 (Methodik, Monte-Carlo-Unsicherheit, Quellen) und M2 (PTDF-/LODF-/EENS-Kern in `js/power_core.mjs`, UMD-Schicht `js/power_simulation.js`, Fixture-Suite `tests/power_simulation.test.mjs`, CI-Audit `coupling-rent-audits`) sind umgesetzt.
 
 ## 1. Modell-Taxonomie: was beobachtet, geplant und angenommen ist
 
@@ -10,7 +10,7 @@
 | **Engineering Design** | Kettenhemd-Topologie, 525-kV-Mitverlegung, 380-kV-Kuppelleitungen, Konverter-/Batteriestandorte, PV am Fahrweg, Kontur-Trassierung | Entwurfsentscheidungen, keine Prognosen |
 | **Scenario Heuristics** | Verlagerungsquoten, Ankerkanten-Fluss, Trichter-Effekt, Backpressure, Rebound, NUTS-2-Pull, Strom-Presets, Kosten-/NKI-Parameter | transparente Annahmen (`[Modellannahme]`); keine Gleichgewichts- oder Netzphysikbehauptung |
 
-**Klarstellung:** Das Verkehrsmodell (`js/simulation.js`) ist eine **deterministische Szenario- und Kommunikationsheuristik** – kein Wardrop-User-Equilibrium, kein Queuing-Modell (M/D/c) und kein stochastisches Nachfragemodell. Das Strommodell (`js/power_simulation.js`) ist im Ist-Stand eine Auslastungs-/Sektorkopplungs-Heuristik; eine PTDF-basierte DC-Netzberechnung, LODF-Kontingenzanalyse und EENS/VoLL sind M2. Die 1,8-%-Diskontierung des Rechners ist eine bewusst niedrige reale Zeitpräferenz; der EC/CINEA-Benchmark von 3 % (ökonomisch) bzw. 4 % (finanziell) wird als Sensitivitätsband 1,8–3,0 % ausgewiesen (`src_23`, `src_24`).
+**Klarstellung:** Das Verkehrsmodell (`js/simulation.js`) ist eine **deterministische Szenario- und Kommunikationsheuristik** – kein Wardrop-User-Equilibrium, kein Queuing-Modell (M/D/c) und kein stochastisches Nachfragemodell. Das Strommodell (`js/power_core.mjs` mit UMD-Kompatibilitätsschicht `js/power_simulation.js`) nutzt seit M2 eine PTDF-basierte DC-Netzberechnung über `B_red`, LODF-/Rebuild-N-1, EENS/VoLL-Schutz und vier Kontrafaktuale; es bleibt ein deterministisches Planungsmodell, keine Netzbetreiber-Lastflussrechnung. Die 1,8-%-Diskontierung des Rechners ist eine bewusst niedrige reale Zeitpräferenz; der EC/CINEA-Benchmark von 3 % (ökonomisch) bzw. 4 % (finanziell) wird als Sensitivitätsband 1,8–3,0 % ausgewiesen (`src_23`, `src_24`).
 
 ## 2. Monte-Carlo-Unsicherheitsanalyse (M1)
 
@@ -46,9 +46,9 @@
 
 **Treiber (Spearman-Rangkorrelation mit NKI, Basis):** CAPEX/km −0,66; Verlagerungsquote +0,52; CO₂-Preis +0,45; OPEX-Satz −0,41. Im Puffer-Szenario dominieren CAPEX/km (−0,73), Verlagerung (+0,47) und OPEX (−0,44).
 
-## 3. M2-Spezifikation: PTDF-DC-Netz, N-1, EENS/VoLL und Kopplungsrente
+## 3. M2-Umsetzung: PTDF-DC-Netz, N-1, EENS/VoLL und Kopplungsrente
 
-### 3.1 PTDF-Kern in `js/power_simulation.js`
+### 3.1 PTDF-Kern in `js/power_core.mjs` (UMD-Schicht `js/power_simulation.js`)
 
 - **Knoten/Injektionen:** 23 Netzzonen; Netto-Injektion `P_inj,i` aus Wind/PV, konventioneller Erzeugung/Last, aktivem HGÜ-Transfer-saldo und TSB-Sektorkopplung (Traktion, Kräne, MCS-Lader minus Fahrweg-PV und Batterien). Bezugsknoten (Slack) wird reduziert.
 - **AC-Netz:** Suszeptanzen `b_e = 1/x_e`; reduzierte Laplace-Matrix `B_red`; Invertierung per Gauß-Jordan/LU, gecacht; `PTDF ∈ R^{E×(N−1)}`, `f_AC = PTDF · P_inj,red`.
@@ -85,13 +85,15 @@ Reine Funktion `computePowerSimulation({ grid, costModel, trafficState, snapshot
 4. **Konverter-Sättigung:** Zufluss > `converter_gw`/`hvdc_capacity_gw` → Drosselung, Curtailment > 0, Energiebilanz exakt.
 5. **Kontrafaktuale:** Kopplungsrenten-Identität `< 1e-3` Mio. €; Monotonie bei Diskontsatz 1,8 % → 3,0 %.
 
+CI-Reproduktion: `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs`; `artifacts/` wird nicht versioniert, die Audit-JSONs werden als Workflow-Artefakt `coupling-rent-audits` hochgeladen.
+
 ## 4. Falsifizierbarkeit und Limitationen
 
 - **Monte-Carlo-Pfade sind keine frequentistische Prognose:** Wahrscheinlichkeiten sind bedingte Szenario-Gewichte unter Annahmen; Verteilungsformen und Korrelationen sind setzbar und in `config/model_runs.json` offengelegt.
 - **Bauzeit- und Genehmigungsrisiko:** Der Rechner modelliert keine Bauzeitverzögerungen oder Nachfinanzierung; 25 % Puffer ist eine Größenordnung, kein Nachweis.
 - **Schienen-Kannibalisierung:** Die Bahnreferenz bleibt fix; Verdrängungseffekte, Kapazitätswechselwirkungen und Umstiegsverluste sind nicht endogenisiert.
 - **Rebound:** Die DfT-Evidenz (Kapazitätselastizität ~0,2; 10 % Kapazität → 1–4 % induzierter Verkehr; `src_26`) stützt das Band 5–25 %, ersetzt aber kein Verhaltensmodell.
-- **Keine Netzphysik im Ist-Stand:** Aussagen zu Ringflüssen, Redispatch oder EENS sind bis zur M2-Umsetzung ausdrücklich Prognose-/Szenariocharakter, keine Lastflussergebnisse.
+- **Planungsmodell statt Netzbetreiber-Lastfluss:** Die M2-PTDF-/LODF-Rechnung nutzt gerundete Kapazitäten und synthetische Reaktanzen (`[Modellannahme]`); sie ersetzt keine operative Lastfluss- oder Netzsicherheitsrechnung der Übertragungsnetzbetreiber.
 - **Datenqualität:** Energy-Charts kann 503 liefern; cbet/cbpf können abweichen; Monopol-/Schnittstellenrisiken und Governance-Fragen sind qualitativ in Dokument 03 behandelt.
 
 ## 5. Quellen der Methodik (Ergänzung)

@@ -1,6 +1,6 @@
 # TSB Europe Backbone – Scientific Methodology, Uncertainty and Falsifiability
 
-> **Status:** M1 (methodology, Monte Carlo uncertainty, sources) is implemented. The PTDF/LODF/EENS upgrade of `js/power_simulation.js` is specified as M2 and not yet implemented.
+> **Status:** M1 (methodology, Monte Carlo uncertainty, sources) and M2 (PTDF/LODF/EENS core in `js/power_core.mjs`, UMD layer `js/power_simulation.js`, fixture suite `tests/power_simulation.test.mjs`, CI audit `coupling-rent-audits`) are implemented.
 
 ## 1. Model taxonomy
 
@@ -10,7 +10,7 @@
 | **Engineering design** | Chainmail topology, 525 kV co-laying, 380 kV couplings, converter/battery sites, PV on guideway, contour alignment | design decisions, not forecasts |
 | **Scenario heuristics** | Modal shift, anchor-edge flow, funnel effect, backpressure, rebound, NUTS-2 pull, power presets, cost/BCR parameters | transparent assumptions (`[Model assumption]`), no equilibrium or grid-physics claim |
 
-The traffic engine (`js/simulation.js`) is a **deterministic scenario and communication heuristic** – not a Wardrop equilibrium, not an M/D/c queue and not a stochastic demand model. The power engine is currently a utilisation/sector-coupling heuristic; PTDF-based DC flows, LODF contingencies and EENS/VoLL belong to M2. The 1.8 % discount rate in the calculator is a deliberately low real social time preference; the EC/CINEA benchmark of 3 % economic (4 % financial) is covered by the 1.8–3.0 % sensitivity band (`src_23`, `src_24`).
+The traffic engine (`js/simulation.js`) is a **deterministic scenario and communication heuristic** – not a Wardrop equilibrium, not an M/D/c queue and not a stochastic demand model. The power engine (`js/power_core.mjs` with UMD compatibility layer `js/power_simulation.js`) uses a PTDF-based DC grid formulation over `B_red`, LODF/rebuild N-1, EENS/VoLL safeguards and four counterfactuals since M2; it remains a deterministic planning model, not a TSO load-flow calculation. The 1.8 % discount rate in the calculator is a deliberately low real social time preference; the EC/CINEA benchmark of 3 % economic (4 % financial) is covered by the 1.8–3.0 % sensitivity band (`src_23`, `src_24`).
 
 ## 2. Monte Carlo uncertainty analysis (M1)
 
@@ -46,9 +46,9 @@ The deterministic point input (70 % shift, 22.5m EUR/km, 300 EUR/t, 1.8 %) sits 
 
 **Drivers (Spearman rank correlation with BCR, base):** CAPEX/km −0.66; modal shift +0.52; CO₂ price +0.45; OPEX rate −0.41. With the risk buffer, CAPEX/km dominates (−0.73), followed by modal shift (+0.47) and OPEX (−0.44).
 
-## 3. M2 specification: PTDF DC grid, N-1, EENS/VoLL and coupling rent
+## 3. M2 implementation: PTDF DC grid, N-1, EENS/VoLL and coupling rent
 
-### 3.1 PTDF core in `js/power_simulation.js`
+### 3.1 PTDF core in `js/power_core.mjs` (UMD layer `js/power_simulation.js`)
 
 - **Nodes/injections:** 23 grid zones; net injection `P_inj,i` from wind/PV, conventional generation/load, active HVDC transfer balances and TSB sector coupling (traction, cranes, MCS chargers minus guideway PV and batteries); one slack bus is eliminated.
 - **AC grid:** susceptances `b_e = 1/x_e`; reduced Laplacian `B_red`, inverted by Gauss-Jordan/LU and cached; `PTDF ∈ R^{E×(N−1)}`, `f_AC = PTDF · P_inj,red`.
@@ -85,13 +85,15 @@ Pure function `computePowerSimulation({ grid, costModel, trafficState, snapshot,
 4. **Converter saturation:** inflow > `converter_gw`/`hvdc_capacity_gw` → curtailment > 0, exact energy balance.
 5. **Counterfactuals:** coupling-rent identity `< 1e-3`m EUR; monotonicity for discount rate 1.8 % → 3.0 %.
 
+CI reproduction: `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs`; `artifacts/` is ignored by git and the audit JSON files are uploaded as workflow artifact `coupling-rent-audits`.
+
 ## 4. Falsifiability and limitations
 
 - **Monte Carlo paths are not frequentist forecasts:** probabilities are conditional scenario weights under assumptions; distribution shapes and correlations are explicit in `config/model_runs.json`.
 - **Construction and permitting risk:** delays and cost overruns are not modelled dynamically; the 25 % buffer is an order of magnitude, not evidence.
 - **Rail cannibalisation:** the rail reference is fixed; diversion, capacity interactions and transfer losses are not endogenous.
 - **Rebound:** DfT evidence (capacity elasticity ~0.2; 10 % capacity → 1–4 % induced traffic; `src_26`) supports the 5–25 % band but does not replace a behavioural model.
-- **No grid physics in the current state:** claims on loop flows, redispatch or EENS remain scenario-based until M2 is implemented.
+- **Planning model, not a TSO load flow:** The M2 PTDF/LODF calculation uses rounded capacities and synthetic reactances (`[Model assumption]`); it does not replace operational load-flow or grid-security studies by transmission system operators.
 - **Data quality:** Energy-Charts may return 503; cbet and cbpf can differ; monopoly/interface risks and governance are discussed qualitatively in document 03.
 
 ## 5. Methodology sources (added)

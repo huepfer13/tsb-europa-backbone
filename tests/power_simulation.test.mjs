@@ -1,0 +1,392 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { computePowerSimulation } from '../js/power_core.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+function readJson(rel) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+}
+
+const powerGrid = readJson('data/power_grid.json');
+const liveSnapshot = readJson('data/live_snapshot.json');
+const costModel = readJson('data/cost_model.json');
+
+const RAW_RATE = process.env.COUPLING_DISCOUNT_RATE;
+const DISCOUNT_RATE = RAW_RATE !== undefined && RAW_RATE !== '' && Number.isFinite(Number(RAW_RATE))
+  ? Number(RAW_RATE)
+  : 0.018;
+const AUDIT_OUT = process.env.COUPLING_AUDIT_OUT;
+
+function miniDiamondGrid(injections) {
+  return {
+    schema_version: 'fixture-mini-diamond',
+    zones: [{ id: 'N1' }, { id: 'N2' }, { id: 'N3' }, { id: 'N4' }],
+    ac_edges: [
+      { id: 'AC_12A', from: 'N1', to: 'N2', capacity_gw: 2.0, reactance_pu: 0.12 },
+      { id: 'AC_12B', from: 'N1', to: 'N2', capacity_gw: 2.0, reactance_pu: 0.12 },
+      { id: 'AC_23', from: 'N2', to: 'N3', capacity_gw: 2.0, reactance_pu: 0.10 },
+      { id: 'AC_34', from: 'N3', to: 'N4', capacity_gw: 2.0, reactance_pu: 0.10 },
+      { id: 'AC_41', from: 'N4', to: 'N1', capacity_gw: 2.0, reactance_pu: 0.10 }
+    ],
+    injections: injections || { N1: 0, N2: 2, N3: -2, N4: 0 }
+  };
+}
+
+function runMini(overrides = {}) {
+  const injections = overrides.injections || { N1: 0, N2: 2, N3: -2, N4: 0 };
+  return computePowerSimulation({
+    grid: overrides.grid || miniDiamondGrid(injections),
+    costModel,
+    trafficState: null,
+    snapshot: liveSnapshot,
+    preset: 'wind_north',
+    contingencies: overrides.contingencies !== undefined ? overrides.contingencies : ['AC_12A'],
+    options: Object.assign({ discountRate: DISCOUNT_RATE }, overrides.options || {}),
+    regime: overrides.regime || 'joint',
+    n1Mode: overrides.n1Mode || 'lodf'
+  });
+}
+
+function kclResidualFromFlowMap(result) {
+  const balance = {};
+  (result.nodeIds || []).forEach((id) => { balance[id] = Number(result.nodeInjections[id] || 0); });
+  (result.edgeList || []).forEach((e) => {
+    if (e.failed || !e.included) return;
+    const f = Number(result.flows[e.id] || 0);
+    if (balance[e.from] === undefined) return;
+    if (balance[e.from] !== undefined) balance[e.from] -= f;
+    if (balance[e.to] !== undefined) balance[e.to] += f;
+  });
+  return Math.max(0, ...Object.values(balance).map((v) => Math.abs(v)));
+}
+
+function exportAuditIfRequested() {
+  if (!AUDIT_OUT) return;
+  const result = computePowerSimulation({
+    grid: powerGrid,
+    costModel,
+    trafficState: null,
+    snapshot: liveSnapshot,
+    preset: 'wind_north',
+    contingencies: [],
+    options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+    regime: 'joint',
+    n1Mode: 'lodf'
+  });
+  const identityResidual = result.coupling_rent_meur - (result.dW_joint - (result.dW_TSB + result.dW_HVDC));
+  const audit = {
+    schema_version: '1.0',
+    metric: 'coupling_rent',
+    preset: result.preset,
+    stage: result.stage,
+    discount_rate: DISCOUNT_RATE,
+    coupling_rent_meur: result.coupling_rent_meur,
+    dW_baseline: result.dW_baseline,
+    dW_TSB: result.dW_TSB,
+    dW_HVDC: result.dW_HVDC,
+    dW_joint: result.dW_joint,
+    dW_syn: result.dW_syn,
+    identity_residual_meur: identityResidual,
+    identity_ok: Math.abs(identityResidual) < 1e-3,
+    counterfactuals: {
+      baseline: {
+        welfare_meur: result.counterfactuals.baseline.welfare_meur,
+        annual_net_mio_eur: result.counterfactuals.baseline.annual_net_mio_eur,
+        curtailment_mw: result.counterfactuals.baseline.curtailment_mw,
+        eens_mwh: result.counterfactuals.baseline.eens_mwh
+      },
+      tsb_only: {
+        welfare_meur: result.counterfactuals.tsb_only.welfare_meur,
+        annual_net_mio_eur: result.counterfactuals.tsb_only.annual_net_mio_eur,
+        curtailment_mw: result.counterfactuals.tsb_only.curtailment_mw,
+        eens_mwh: result.counterfactuals.tsb_only.eens_mwh
+      },
+      hvdc_only: {
+        welfare_meur: result.counterfactuals.hvdc_only.welfare_meur,
+        annual_net_mio_eur: result.counterfactuals.hvdc_only.annual_net_mio_eur,
+        curtailment_mw: result.counterfactuals.hvdc_only.curtailment_mw,
+        eens_mwh: result.counterfactuals.hvdc_only.eens_mwh
+      },
+      joint: {
+        welfare_meur: result.counterfactuals.joint.welfare_meur,
+        annual_net_mio_eur: result.counterfactuals.joint.annual_net_mio_eur,
+        curtailment_mw: result.counterfactuals.joint.curtailment_mw,
+        eens_mwh: result.counterfactuals.joint.eens_mwh
+      }
+    },
+    sector: result.sector,
+    kpis: {
+      curtailmentMw: result.kpis.curtailmentMw,
+      selfSupplyPct: result.kpis.selfSupplyPct,
+      avgHvdcUtilizationPct: result.kpis.avgHvdcUtilizationPct
+    },
+    snapshot_status: result.status,
+    show_live_badge: result.show_live_badge,
+    reference_flow_type: result.reference_flow_type
+  };
+  const absolute = path.resolve(process.cwd(), AUDIT_OUT);
+  fs.mkdirSync(path.dirname(absolute), { recursive: true });
+  fs.writeFileSync(absolute, JSON.stringify(audit, null, 2) + '\n', 'utf8');
+}
+
+exportAuditIfRequested();
+
+test('Mini-Raute: KCL < 1e-6 GW, PTDF-Linearität und Superposition', () => {
+  const base = runMini();
+  assert.ok(base.kcl_max_residual_gw < 1e-6, `KCL max residual ${base.kcl_max_residual_gw}`);
+  assert.ok(kclResidualFromFlowMap(base) < 1e-6);
+  assert.ok(Math.abs(base.flows.AC_12A) > 1e-3, 'parallele Kante AC_12A muss Fluss tragen');
+
+  const doubled = runMini({ injections: { N1: 0, N2: 4, N3: -4, N4: 0 } });
+  const alt = runMini({ injections: { N1: 0, N2: -1, N3: 1, N4: 0 } });
+  const sumGrid = miniDiamondGrid({ N1: 0, N2: 1, N3: -1, N4: 0 });
+  const sum = runMini({ grid: sumGrid });
+
+  for (const id of Object.keys(base.flows)) {
+    assert.ok(Number.isFinite(base.flows[id]), `${id} endlich`);
+    assert.ok(Math.abs(doubled.flows[id] - 2 * base.flows[id]) < 1e-9, `PTDF-Linearität ${id}`);
+    assert.ok(Math.abs(sum.flows[id] - (base.flows[id] + alt.flows[id])) < 1e-9, `Superposition ${id}`);
+  }
+});
+
+test('Mini-Raute: LODF vs. rebuild_b_red bei paralleler Kante < 1e-4 GW', () => {
+  const lodf = runMini({ n1Mode: 'lodf', contingencies: ['AC_12A'] });
+  const rebuilt = runMini({ n1Mode: 'rebuild_b_red', contingencies: ['AC_12A'] });
+  const a = lodf.n1.results.AC_12A;
+  const b = rebuilt.n1.results.AC_12A;
+  assert.equal(lodf.n1.mode, 'lodf');
+  assert.equal(rebuilt.n1.mode, 'rebuild_b_red');
+  assert.equal(a.method, 'lodf');
+  assert.equal(b.method, 'rebuild_b_red');
+  let maxDiff = 0;
+  for (const id of Object.keys(a.flows)) {
+    assert.ok(Number.isFinite(a.flows[id]));
+    assert.ok(Number.isFinite(b.flows[id]));
+    maxDiff = Math.max(maxDiff, Math.abs(a.flows[id] - b.flows[id]));
+  }
+  assert.ok(maxDiff < 1e-4, `LODF vs rebuild max diff ${maxDiff}`);
+  assert.equal(a.islanded, false);
+  assert.ok(Number.isFinite(a.eens_mwh));
+  assert.ok(Number.isFinite(b.eens_mwh));
+  assert.equal(a.flows.AC_12A, 0);
+  assert.ok(Math.abs(b.flows.AC_12A) < 1e-12);
+});
+
+test('Full Grid: Presets, N-1 (SuedLink + Konverterausfall), endliche Flüsse und EENS', () => {
+  for (const preset of ['wind_north', 'solar_south', 'dunkelflaute', 'fallback']) {
+    const res = computePowerSimulation({
+      grid: powerGrid,
+      costModel,
+      trafficState: null,
+      snapshot: liveSnapshot,
+      preset,
+      contingencies: [],
+      options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+      regime: 'joint',
+      n1Mode: 'rebuild_b_red'
+    });
+    assert.ok(res.nodeIds.length === 23);
+    assert.ok(res.kcl_max_residual_gw < 1e-6, `${preset} KCL ${res.kcl_max_residual_gw}`);
+    assert.ok(Number.isFinite(res.curtailment_mw));
+    assert.ok(Number.isFinite(res.eens_mwh));
+    for (const value of Object.values(res.flows)) assert.ok(Number.isFinite(value), `${preset} Fluss endlich`);
+  }
+
+  for (const mode of ['lodf', 'rebuild_b_red']) {
+    const res = computePowerSimulation({
+      grid: powerGrid,
+      costModel,
+      trafficState: null,
+      snapshot: liveSnapshot,
+      preset: 'wind_north',
+      contingencies: ['hvdc_suedlink', 'converter:cv_sl_n'],
+      options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: true },
+      regime: 'joint',
+      n1Mode: mode
+    });
+    const n1 = res.n1.results;
+    assert.ok(n1.hvdc_suedlink, `${mode}: SuedLink-Ergebnis`);
+    assert.ok(n1.cv_sl_n, `${mode}: Konverterergebnis`);
+    for (const key of ['hvdc_suedlink', 'cv_sl_n']) {
+      const r = n1[key];
+      assert.ok(r.finite !== false);
+      assert.ok(Number.isFinite(r.eens_mwh));
+      assert.ok(Number.isFinite(r.max_loading_pct));
+      assert.ok(Number.isFinite(r.redispatch_mw));
+      for (const value of Object.values(r.flows)) assert.ok(Number.isFinite(value));
+    }
+  }
+});
+
+test('cbet/cbpf-Fallback-Vertrag bei HTTP 503: kein Live-Badge, reference_flow_type cbpf', () => {
+  const snapshot503 = {
+    generated_at: '2026-12-25T16:53:47Z',
+    source: 'Energy-Charts Test',
+    status: 'fallback',
+    fallback_reason: 'public_power[de] und cbet: HTTP Error 503: Service Unavailable',
+    errors: ['public_power[de]: HTTPError: HTTP Error 503: Service Unavailable', 'cbet: HTTPError: HTTP Error 503: Service Unavailable'],
+    cbet: { status: 'fallback', errors: ['cbet: HTTPError: HTTP Error 503: Service Unavailable'] },
+    units: { generation: 'MW', exchange_cbet: 'GW', physical_flow_cbpf: 'GW' },
+    sign_convention: 'import_positive_export_negative',
+    countries: liveSnapshot.power_snapshot.countries
+  };
+  const res = computePowerSimulation({
+    grid: powerGrid,
+    costModel,
+    trafficState: null,
+    snapshot: snapshot503,
+    preset: 'live',
+    contingencies: [],
+    options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+    regime: 'joint',
+    n1Mode: 'lodf'
+  });
+  assert.equal(res.status, 'fallback');
+  assert.equal(res.show_live_badge, false);
+  assert.equal(res.reference_flow_type, 'cbpf');
+  assert.equal(res.snapshot.status, 'fallback');
+  assert.equal(res.snapshot.show_live_badge, false);
+  assert.equal(res.snapshot.reference_flow_type, 'cbpf');
+  assert.equal(res.cbet_cbpf.status, 'fallback');
+  assert.equal(res.cbet_cbpf.show_live_badge, false);
+  assert.equal(res.cbet_cbpf.reference_flow_type, 'cbpf');
+  assert.match(res.fallback_reason, /503|fallback/i);
+  // lauffähige Simulation trotz 503
+  assert.ok(res.edgeList.length > 0);
+  assert.ok(res.kcl_max_residual_gw < 1e-6);
+  for (const value of Object.values(res.flows)) assert.ok(Number.isFinite(value));
+});
+
+test('cbet/cbpf-Schema: ok-Vertrag und Einheiten-Tausch → fallback', () => {
+  const okSnapshot = {
+    generated_at: '2026-12-25T17:00:00Z',
+    source: 'Energy-Charts Test',
+    status: 'ok',
+    units: { generation: 'MW', exchange_cbet: 'GW', physical_flow_cbpf: 'GW' },
+    sign_convention: 'import_positive_export_negative',
+    countries: {
+      de: { wind_mw: 18500, solar_mw: 9000, cbet_net_gw: -3.2, cbpf_net_gw: -3.4, status: 'ok' },
+      cz: { wind_mw: 600, solar_mw: 1800, cbet_net_gw: 1.1, cbpf_net_gw: 1.2, status: 'ok' },
+      pl: { wind_mw: 2200, solar_mw: 3500, cbet_net_gw: -0.8, cbpf_net_gw: -0.7, status: 'ok' },
+      fr: { wind_mw: 6500, solar_mw: 5000, cbet_net_gw: -2.0, cbpf_net_gw: -2.0, status: 'ok' },
+      nl: { wind_mw: 4500, solar_mw: 2800, cbet_net_gw: -1.2, cbpf_net_gw: -1.2, status: 'ok' },
+      at: { wind_mw: 1200, solar_mw: 1500, cbet_net_gw: 0.4, cbpf_net_gw: 0.4, status: 'ok' },
+      ch: { wind_mw: 200, solar_mw: 1200, cbet_net_gw: 1.5, cbpf_net_gw: 1.5, status: 'ok' }
+    }
+  };
+  const ok = computePowerSimulation({
+    grid: powerGrid, costModel, trafficState: null, snapshot: okSnapshot, preset: 'live',
+    contingencies: [], options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false }, regime: 'joint', n1Mode: 'lodf'
+  });
+  assert.equal(ok.status, 'ok');
+  assert.equal(ok.show_live_badge, true);
+  assert.equal(ok.reference_flow_type, 'cbpf');
+  assert.equal(ok.snapshot.de.wind_gw, 18.5);
+  assert.equal(ok.snapshot.de.cbpf_net_gw, -3.4);
+
+  const swapped = JSON.parse(JSON.stringify(okSnapshot));
+  swapped.units.generation = 'GW'; // vertauschte Einheit -> Fallback
+  const fb = computePowerSimulation({
+    grid: powerGrid, costModel, trafficState: null, snapshot: swapped, preset: 'live',
+    contingencies: [], options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false }, regime: 'joint', n1Mode: 'lodf'
+  });
+  assert.equal(fb.status, 'fallback');
+  assert.equal(fb.show_live_badge, false);
+  assert.equal(fb.reference_flow_type, 'cbpf');
+  assert.match(fb.fallback_reason, /unit_swap/);
+});
+
+test('Konverter-Sättigung: Drosselung, Curtailment > 0, Energiebilanz/KCL exakt', () => {
+  const satGrid = {
+    zones: [{ id: 'A' }, { id: 'B' }, { id: 'C' }],
+    converters: [
+      { id: 'cvA', kind: 'tsb_multi_terminal', stage: 1, zone: 'A', converter_gw: 0.1, battery_mwh: 0 },
+      { id: 'cvB', kind: 'tsb_multi_terminal', stage: 1, zone: 'B', converter_gw: 0.1, battery_mwh: 0 }
+    ],
+    ac_edges: [
+      { id: 'AC_AB', from: 'A', to: 'B', capacity_gw: 10, reactance_pu: 0.1 },
+      { id: 'AC_BC', from: 'B', to: 'C', capacity_gw: 10, reactance_pu: 0.1 },
+      { id: 'AC_CA', from: 'C', to: 'A', capacity_gw: 10, reactance_pu: 0.1 }
+    ],
+    hvdc_edges: [{ id: 'H_AB', from: 'cvA', to: 'cvB', capacity_gw: 5, reactance_pu: 0.1 }],
+    tsb_hvdc_edges: [],
+    injections: { A: 2, B: -1, C: -1 }
+  };
+  const res = computePowerSimulation({
+    grid: satGrid, costModel, trafficState: null, snapshot: liveSnapshot, preset: 'wind_north',
+    contingencies: [], options: { stage: 1, discountRate: DISCOUNT_RATE, computeN1: false }, regime: 'joint', n1Mode: 'lodf'
+  });
+  assert.ok(res.curtailment_mw > 0, `Curtailment ${res.curtailment_mw}`);
+  assert.ok(res.kpis.curtailmentMw > 0);
+  assert.ok(res.kcl_max_residual_gw < 1e-6, `KCL ${res.kcl_max_residual_gw}`);
+  assert.ok(Math.abs(res.energy_balance.total_injection_gw) < 1e-9);
+  assert.ok(Number.isFinite(res.flows.H_AB));
+  assert.ok(Math.abs(res.flows.H_AB) <= 0.1 + 1e-9, 'HVDC-Transfer auf Konvertergrenze gedrosselt');
+  assert.ok(res.converters.cvA.overloaded);
+});
+
+test('Vier Kontrafaktuale & Kopplungsrenten-Identität < 1e-3 Mio. €', () => {
+  const res = computePowerSimulation({
+    grid: powerGrid,
+    costModel,
+    trafficState: null,
+    snapshot: liveSnapshot,
+    preset: 'wind_north',
+    contingencies: [],
+    options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+    regime: 'joint',
+    n1Mode: 'lodf'
+  });
+  assert.equal(res.discount_rate, DISCOUNT_RATE);
+  for (const key of ['baseline', 'tsb_only', 'hvdc_only', 'joint']) {
+    assert.ok(res.counterfactuals[key], `Kontrafaktual ${key}`);
+    assert.ok(Number.isFinite(res.counterfactuals[key].welfare_meur));
+    assert.ok(Number.isFinite(res.counterfactuals[key].welfareMioEur === undefined ? res.counterfactuals[key].welfare_meur : res.counterfactuals[key].welfareMioEur));
+  }
+  const identity = res.coupling_rent_meur - (res.dW_joint - (res.dW_TSB + res.dW_HVDC));
+  assert.ok(Math.abs(identity) < 1e-3, `Identität ${identity}`);
+  assert.ok(Math.abs(res.dW_joint - (res.counterfactuals.joint.welfare_meur - res.counterfactuals.baseline.welfare_meur)) < 1e-6);
+  assert.ok(Math.abs(res.dW_TSB - (res.counterfactuals.tsb_only.welfare_meur - res.counterfactuals.baseline.welfare_meur)) < 1e-6);
+  assert.ok(Math.abs(res.dW_HVDC - (res.counterfactuals.hvdc_only.welfare_meur - res.counterfactuals.baseline.welfare_meur)) < 1e-6);
+
+  // Monotonie im Sensitivitätsband 1,8 % → 3,0 % (Diskontierung verringert positive Kopplungsrente)
+  const r18 = computePowerSimulation({
+    grid: powerGrid, costModel, trafficState: null, snapshot: liveSnapshot, preset: 'wind_north', contingencies: [],
+    options: { stage: 5, discountRate: 0.018, computeN1: false }, regime: 'joint', n1Mode: 'lodf'
+  });
+  const r30 = computePowerSimulation({
+    grid: powerGrid, costModel, trafficState: null, snapshot: liveSnapshot, preset: 'wind_north', contingencies: [],
+    options: { stage: 5, discountRate: 0.030, computeN1: false }, regime: 'joint', n1Mode: 'lodf'
+  });
+  assert.ok(Math.abs(r30.coupling_rent_meur) <= Math.abs(r18.coupling_rent_meur) + 1e-9);
+  assert.ok(Math.abs(r30.coupling_rent_meur - r18.coupling_rent_meur) > 1e-6);
+});
+
+test('UMD-Kompatibilitätsschicht läuft ohne DOM (require/js/power_simulation.js)', async () => {
+  const { createRequire } = await import('node:module');
+  const require = createRequire(import.meta.url);
+  const legacy = require(path.join(ROOT, 'js', 'power_simulation.js'));
+  assert.equal(typeof legacy.run, 'function');
+  assert.equal(typeof legacy.solveDcPower, 'function');
+  assert.equal(typeof legacy.computePowerSimulation, 'function');
+  const result = legacy.run(
+    powerGrid,
+    { year: 2039, motorways: {}, edges: {}, terminals: {}, kpis: { tsbKm: 150 } },
+    5,
+    'wind_north',
+    liveSnapshot,
+    { powerEdges: ['hvdc_suedlink'], powerConverters: ['cv_sl_n'] }
+  );
+  assert.ok(result);
+  assert.equal(result.preset, 'wind_north');
+  assert.ok(result.edgeList.length > 0);
+  assert.ok(result.converterList.length > 0);
+  assert.ok(result.kcl_max_residual_gw < 1e-6);
+  assert.ok(result.edges.hvdc_suedlink.failed);
+  assert.ok(result.converters.cv_sl_n.failed);
+});

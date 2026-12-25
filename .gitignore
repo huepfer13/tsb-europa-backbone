@@ -3,6 +3,7 @@ reference_map.html
 
 # Build-/Betriebsartefakte
 _site/
+artifacts/
 __pycache__/
 *.pyc
 .DS_Store

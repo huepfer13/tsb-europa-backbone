@@ -21,6 +21,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Node.js 22 LTS einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
@@ -30,9 +35,118 @@ jobs:
           for f in data/*.json; do python3 -m json.tool "$f" > /dev/null; done
           python3 -m json.tool data/nuts2_prosperity.geojson > /dev/null
           node --check js/simulation.js
+          node --check js/power_core.mjs
           node --check js/power_simulation.js
           node --check js/app.js
           node --check js/paper.js
+          node --check tests/power_simulation.test.mjs
+
+      - name: M2-Stromkern Tests (Diskontsatz 1,8 %)
+        env:
+          COUPLING_DISCOUNT_RATE: "0.018"
+          COUPLING_AUDIT_OUT: artifacts/coupling-rent-audit-1_8.json
+        run: node --test tests/power_simulation.test.mjs
+
+      - name: M2-Stromkern Tests (Diskontsatz 3,0 %)
+        env:
+          COUPLING_DISCOUNT_RATE: "0.030"
+          COUPLING_AUDIT_OUT: artifacts/coupling-rent-audit-3_0.json
+        run: node --test tests/power_simulation.test.mjs
+
+      - name: Kopplungsrenten-Identität & Diskontsatz-Delta prüfen
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const files = [
+            { file: 'artifacts/coupling-rent-audit-1_8.json', rate: 0.018 },
+            { file: 'artifacts/coupling-rent-audit-3_0.json', rate: 0.030 }
+          ];
+          const audits = files.map(({ file, rate }) => {
+            if (!fs.existsSync(file)) throw new Error(`Audit-Artefakt fehlt: ${file}`);
+            const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+            if (Math.abs(Number(data.discount_rate) - rate) > 1e-12) {
+              throw new Error(`${file}: discount_rate ${data.discount_rate} != ${rate}`);
+            }
+            for (const key of ['dW_TSB', 'dW_HVDC', 'dW_joint', 'coupling_rent_meur']) {
+              if (!Number.isFinite(Number(data[key]))) throw new Error(`${file}: ${key} nicht endlich`);
+            }
+            const residual = Number(data.coupling_rent_meur) - (Number(data.dW_joint) - (Number(data.dW_TSB) + Number(data.dW_HVDC)));
+            if (Math.abs(residual) >= 1e-3) {
+              throw new Error(`${file}: Kopplungsrenten-Identität verletzt (Residuum ${residual})`);
+            }
+            return data;
+          });
+          const [a18, a30] = audits;
+          const delta = Number(a30.coupling_rent_meur) - Number(a18.coupling_rent_meur);
+          if (!Number.isFinite(delta) || Math.abs(delta) < 1e-6) {
+            throw new Error(`Diskontsatz-Delta erwartet != 0, erhalten ${delta}`);
+          }
+          if (Math.abs(Number(a30.coupling_rent_meur)) > Math.abs(Number(a18.coupling_rent_meur)) + 1e-6) {
+            throw new Error('Monotonie verletzt: |Kopplungsrente 3,0 %| > |Kopplungsrente 1,8 %|');
+          }
+          console.log(`Kopplungsrenten-Identität OK: 1,8 % = ${a18.coupling_rent_meur.toFixed(3)} Mio. €, 3,0 % = ${a30.coupling_rent_meur.toFixed(3)} Mio. €, Delta = ${delta.toFixed(3)} Mio. €`);
+          NODE
+
+      - name: Kopplungsrenten-Vergleichstabelle (Step Summary)
+        if: always()
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          function load(file) {
+            try {
+              if (!fs.existsSync(file)) return null;
+              return JSON.parse(fs.readFileSync(file, 'utf8'));
+            } catch (err) {
+              return null;
+            }
+          }
+          const a = load('artifacts/coupling-rent-audit-1_8.json');
+          const b = load('artifacts/coupling-rent-audit-3_0.json');
+          function fmt(value) {
+            return Number.isFinite(Number(value)) ? Number(value).toFixed(3).replace('.', ',') : 'n/a';
+          }
+          function delta(key) {
+            if (!a || !b || !Number.isFinite(Number(a[key])) || !Number.isFinite(Number(b[key]))) return 'n/a';
+            return (Number(b[key]) - Number(a[key])).toFixed(3).replace('.', ',');
+          }
+          const lines = [
+            '## M2-Kopplungsrente: Sensitivität Diskontsatz (1,8 % vs. 3,0 %)',
+            '',
+            '| Kennzahl (Mio. €) | 1,8 % | 3,0 % | Delta (3,0 % − 1,8 %) |',
+            '|---|---:|---:|---:|'
+          ];
+          const rows = [
+            ['coupling_rent_meur', 'Kopplungsrente ΔW_syn'],
+            ['dW_TSB', 'ΔW_TSB (nur Verkehr/Sektor)'],
+            ['dW_HVDC', 'ΔW_HVDC (nur Netz/Korridor)'],
+            ['dW_joint', 'ΔW_joint (gemeinsam)']
+          ];
+          for (const [key, label] of rows) {
+            lines.push(`| ${label} | ${a ? fmt(a[key]) : 'n/a'} | ${b ? fmt(b[key]) : 'n/a'} | ${delta(key)} |`);
+          }
+          for (const [label, data] of [['1,8 %', a], ['3,0 %', b]]) {
+            if (data) {
+              const residual = Number(data.coupling_rent_meur) - (Number(data.dW_joint) - (Number(data.dW_TSB) + Number(data.dW_HVDC)));
+              lines.push(`| Identitätsresiduum (${label}) | ${fmt(residual)} | ${fmt(residual)} | 0,000 |`);
+              break;
+            }
+          }
+          lines.push('');
+          lines.push('_Identität: `coupling_rent_meur = dW_joint − (dW_TSB + dW_HVDC)`; Audit-Artefakte: `coupling-rent-audits`._');
+          const md = lines.join('\n') + '\n';
+          if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+          else process.stdout.write(md);
+          NODE
+
+      - name: Kopplungsrenten-Audit-Artefakte hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coupling-rent-audits
+          path: artifacts/coupling-rent-audit-*.json
+          if-no-files-found: warn
 
       - name: i18n validieren (Key-Parität, Quellen, Dokumente, Glossar)
         run: python3 scripts/validate_i18n.py
