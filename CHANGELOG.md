@@ -14,7 +14,7 @@ Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. D
 - **P0-5 `d3b9f4b` / `d093f1a` / `8c17599`:** Quellen-URL-Status, Formel-Negativ-Guard, `LICENSE` (MIT), `CITATION.cff`-Draft-Felder, Outreach-Sync, Impressum-Copy-Gate & Fail-Closed-Impressum-Guard.
 - **Offen vor Tag `v1.2.0`:** unabhängiges Runde-3-Signoff, echte Anbieterdaten in `config/impressum.json` → `impressum.html`.
 
-## [v1.3.0] – in Arbeit (Branch `feat/v1.3.0-backlog`, nicht auf `main`)
+## [v1.3.0] - 2026-12-26
 
 ### Added
 - **B1 – DEM/GIS-Geometrie:** `geometry_baselines` mit getrennten Feldern `nominal_length_km`, `dem_profile_length_km`, `dem_gis_validated` und `msf_corridor_km` (3.720); `scripts/import_dem_profile.py` (fail-closed, Test-Stub-Guard, flaches/verschachteltes Schema); `scripts/build_dem_profiles.py` + versionierte EU-DEM-25m-Profile `data/dem_profiles/P1-B.json`, `P2-B.json`, `P3-B.json`; reale DEM-Importe: P1-B 162,955 km / max 27,25 %, P2-B 268,446 km / 12,69 %, P3-B 165,577 km / 15,04 %; H2 bleibt `open_research_question`.
