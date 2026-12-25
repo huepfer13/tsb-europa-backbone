@@ -14,6 +14,8 @@ The Fehmarnbelt tunnel remains **strictly TEN-T rail**; there is no TSB ring acr
 - **P7: Lübeck-Travemünde – GVZ Berlin Süd (Großbeeren) – Poznań – Warszawa-Praga** (780 km, stage 5), a continuous west–east axis along Berlin–Poznań–Warsaw.
 - **P6: Baltic Hub Gdańsk – Łódź-Olechów – Warszawa-Praga** (340 km, stage 5), a direct Baltic port bridge from Gdańsk into the Polish hinterland.
 
+Route P7 crosses the east–west axis at Poznań (approx. 52.40° N, 16.92° E) and thus geographically follows the Berlin–Poznań–Warsaw axis without inventing an additional hub there.
+
 ## 3. Macro diamonds (chainmail, unfilled)
 
 | ID | Macro diamond | Stage | Perimeter | Nodes / course | Function |
@@ -28,6 +30,8 @@ The Fehmarnbelt tunnel remains **strictly TEN-T rail**; there is no TSB ring acr
 | Z6 | France | 8 | 2,150 km | Paris – Lyon – Marseille-Fos – Bordeaux – Paris | French diamond with Atlantic and Mediterranean access |
 | Z7 | Iberia | 8 | 1,650 km | Barcelona – Madrid – Algeciras – Valencia – Barcelona | Iberian Peninsula incl. Pyrenees gauge bridge (P5) |
 | Z8 | Italy | 8 | 1,680 km | Milan – Verona – Trieste – Naples – Genoa – Milan | Italian diamond with Adriatic, Tyrrhenian and Ligurian coasts |
+
+**Why unfilled?** The diamonds are ring corridors. Area shading would cover motorways, waterways and TEN-T rail and falsely suggest land claims. The outline (with `fillOpacity: 0`) and a centred cell label make each cell clearly identifiable.
 
 ## 4. Pilot routes P1–P10
 
@@ -45,6 +49,8 @@ The Fehmarnbelt tunnel remains **strictly TEN-T rail**; there is no TSB ring acr
 | P10 | 7 | 310 km | Lyon Vénissieux – SITO Orbassano (Western Alps) | Direct Lyon–Turin bridge |
 | P5 | 8 | 420 km | Barcelona BEST – Marseille-Fos 2XL (Pyrenees) | Pyrenees gauge bridge (standard gauge in TSB operation) |
 
+*Numbering:* P4 is split into **P4a** and **P4b**, giving 11 line segments in total.
+
 ## 4.1 Package 0 – Bavarian nucleus: Nuremberg ↔ Feucht loop ↔ Sengenthal ↔ Regensburg (two-direction expansion)
 
 Package 0 is a construction-logistics pre-stage **before Stage 1** and leaves the existing 10 stages, 41 terminals and 11 pilot routes unchanged. It makes the Europe Backbone physically startable and serves as the real reference segment for the SCE point system (`docs/03` Section 3.1, `docs/05` Section 5.1, `data/cooperative_model.json#baulos0_reference`). All lengths, coordinates and parameters are **[Model assumption]**; physical alignment and permits remain open.
@@ -60,13 +66,15 @@ Package 0 is a construction-logistics pre-stage **before Stage 1** and leaves th
 **Planning-law framework – pre-loaded bundling corridor with reduced litigation risk (not a permit-free corridor):** The alignment along **A3** (towards Regensburg) and **A6 / A73 / Südwesttangente** (towards Feucht/Nuremberg) uses the statutory **bundling principle** and pre-loaded corridors; this reduces new landscape fragmentation and eases the EIA, but the EIA remains mandatory. Four concrete hurdles are anchored in the model:
 - **Construction prohibition zone (§ 9 FStrG):** 40 m construction prohibition / 100 m building restriction from the carriageway edge; mandatory approval by **Autobahn GmbH des Bundes** (impact protection for pillars, maintenance access, preserving future lane widening options).
 - **Dedicated sector planning law:** The maglev system falls under neither road law nor classic rail law, but under the **General Maglev Act (AMbG)** and a dedicated plan-approval procedure with EIA – even immediately adjacent to a motorway.
+- **Approval status (as of Nov 2025):** The general operating licence for public maglev lines under § 5 AMbG has been granted (EBA, 19 Nov 2025, TSB Betrieb GmbH) – **not a blanket route approval**. Route-specific plan approval (incl. EIA, § 9 FStrG, switches/nodes) and the transfer of TSB Cargo parameters (loads, continuous operation, switches/handling, interfaces) to long-haul/double-hub corridors remain in the approval and review path.
+- **Cargo parameters & governance:** The general AMbG licence is a strong starting point; in overland freight operation, elevation reduces conflicts with road traffic but replaces neither route-specific plan approval nor proof of heavy-load/cargo parameters (axle loads, wind loads, braking/emergency-stop energy, incident consequences) in continuous operation. Type and cargo extension is in the manufacturer's own interest, but must not be mixed with cooperative governance under procurement and state-aid law.
 - **Protected areas along the corridor:** **Nuremberg Reichswald** (bannwald/protected-area status) between Sengenthal, Feucht and bayernhafen Nuremberg, plus sensitive valley and forest sections along the A3 axis towards Regensburg; protected-area, bannwald and compensation review remains mandatory.
 - **Nodes rather than open line:** The open line alongside the motorway is comparatively easier; the real permitting effort lies at motorway interchanges (**AK Nuremberg-South / AK Altdorf**), the **Feucht business-park loop** and the entrances to the **Bavarian ports**.
 **Autobahn GmbH des Bundes** is anchored as infrastructure partner for fringe strips/bundling areas and § 9 FStrG coordination against capped backbone shares in the SCE actor matrix (`docs/03` Section 3.1, `data/cooperative_model.json`).
 
 **Cost separation (pilot vs. regular network):** works rail siding, 860 m test track and pre-head construction are exclusively Package 0 construction logistics (`data/cost_model.json#baulos0_logistics`, `pilot_only: true`, `regular_network_capex_untouched: true`). Regular per-km costs (22.5 m EUR/km default) and the Europe Backbone costing remain unchanged; no generalisation of pilot benefits to P1/P2/P3, diamonds or the EU full build-out.
 
-**Data anchoring:** topology in `data/tsb_network.json#baulos0` and `data/route_variants.json#baulos0_route`; south-anchor flags on existing terminal `NUE` in `data/terminals.json` (terminal count remains 41) and fixed 0b anchor `REGENSBURG_HAFEN` in `data/tsb_network.json#baulos0.anchors` (not part of the 41-terminal list); construction-logistics parameters in `data/cost_model.json#baulos0_logistics`; SCE reference segment in `data/cooperative_model.json#baulos0_reference`; deterministic verification in `tests/cooperative_model.test.mjs`.
+**Data anchoring:** topology in `data/tsb_network.json#baulos0` and `data/route_variants.json#baulos0_route`; south-anchor flags on existing terminal `NUE` in `data/terminals.json` (terminal count remains 41) and fixed 0b anchor `REGENSBURG_HAFEN` in `data/tsb_network.json#baulos0.anchors` (not part of the 41-terminal list); construction-logistics parameters in `data/cost_model.json#baulos0_logistics`; SCE reference segment in `data/cooperative_model.json#baulos0_reference`; standalone business case in `data/cost_model.json#baulos0_business_case` (112.5 km, W4, strictly separated from P1); deterministic verification in `tests/cooperative_model.test.mjs` and `tests/simulation.test.mjs`.
 
 ## 5. Cross-braces and feeders
 
@@ -74,13 +82,44 @@ B1 (stage 5, 75 km) Lübeck–Hamburg; B2 (stage 4, 195 km) Antwerp–Duisburg; 
 
 ## 6. Existing infrastructure as no-go layers
 
-- **TEN-T rail (7 corridors):** Rhine–Alpine/NEAT, Scandinavia–Mediterranean (Brenner), Fehmarnbelt rail (strictly TEN-T, no TSB ring), Baltic–Adriatic, North Sea–Baltic, Mediterranean, Orient/East-Med.
-- **Inland waterways (10):** Rhine, Danube (to Constanța; **low-water risk**, TSB as all-weather land bridge), Main & Main-Danube Canal, Elbe, Mittelland Canal/DEK, Moselle, Rhône & Saône, Seine, Po, Oder & Gliwice Canal.
-- **Short sea (3):** North Sea–English Channel–Gibraltar–Mediterranean; Baltic Sea (Lübeck–Gdańsk–Scandinavia); Adriatic–Aegean (Trieste–Piraeus).
+Existing networks are kept as **no-go layers**: the TSB backbone does not compete but relieves, connects and secures resilience.
+
+### 6.1 TEN-T rail (7 corridors)
+
+1. **Rhine–Alpine / NEAT (Gotthard):** Rotterdam – Duisburg – Basel – Milan – Genoa.
+2. **Scandinavia–Mediterranean (Brenner):** Hamburg – Hanover – Munich – Verona.
+3. **Fehmarnbelt rail (existing / no-go):** Hamburg – Lübeck – Fehmarnbelt – Copenhagen – Malmö. **No TSB ring across the Belt.**
+4. **Baltic–Adriatic rail:** Gdańsk – Sławków – Vienna – Trieste.
+5. **North Sea–Baltic rail:** Rotterdam – Hanover – Berlin – Warsaw.
+6. **Mediterranean corridor (rail):** Algeciras – Valencia – Barcelona – Lyon – Milan – Budapest.
+7. **Orient / East-Med rail:** Vienna – Budapest – Belgrade – Piraeus.
+
+### 6.2 Inland waterways and canals (10)
+
+| No. | Waterway | Type | Note |
+|---|---|---|---|
+| W1 | Rhine | River | Most important inland waterway; capacity limits at low water |
+| W2 | Danube (to Constanța) | River | **Low-water risk:** seasonally fluctuating levels; TSB as year-round land bridge |
+| W3 | Main & Main-Danube Canal | Canal | Rhine–Danube link; connection Nuremberg/Feucht |
+| W4 | Elbe | River | Feeder Hamburg–Dresden–Prague; low-water phases possible |
+| W5 | Mittelland Canal / DEK | Canal | East–west axis connecting to Elbe-Havel Canal and Berlin |
+| W6 | Moselle | River | Rhine feeder for Lorraine and Luxembourg |
+| W7 | Rhône & Saône | River | Southern France axis to Marseille-Fos |
+| W8 | Seine | River | Paris/Gennevilliers as inland-port hub |
+| W9 | Po | River | Northern Italian waterway towards the Adriatic |
+| W10 | Oder & Gliwice Canal | River/canal | Waterway towards Silesia; complements the Poland diamond |
+
+### 6.3 Short-sea shipping (3 motorways of the sea)
+
+- **North Sea–English Channel–Gibraltar–Mediterranean:** Rotterdam – Atlantic – Algeciras – Valencia – Barcelona – Marseille – Genoa.
+- **Baltic Sea (Lübeck–Gdańsk–Scandinavia):** Skandinavienkai – Copenhagen – Gdańsk.
+- **Adriatic–Aegean (Trieste–Piraeus):** Trieste – Adriatic – Piraeus.
 
 ## 7. The 10 build-out stages 2026–2055
 
-| Stage | Period | Focus | New elements | Terminals | TSB km | Trucks/day saved (base) | Avg. load without → with TSB (base) |
+Timeline stages 0 to 9 are the ten build-out stages. KPI values come from the map model (rounded; average motorway load = arithmetic mean over 18 corridors).
+
+| Stage | Period | Focus | New elements | Terminals | TSB km | Trucks/day saved | Avg. load without → with TSB (base) |
 |---|---|---|---|---|---|---|---|
 | 0 | 2026 | Status quo without TSB | – | 0/41 | 0 | 0 | 116 % → 116 % |
 | 1 | 2028–2030 | First pilots | P1, P4a, P4b | 6/41 | 505 | 38,468 | 119 % → 107 % |
@@ -93,20 +132,64 @@ B1 (stage 5, 75 km) Lübeck–Hamburg; B2 (stage 4, 195 km) Antwerp–Duisburg; 
 | 8 | 2048–2052 | France, Iberia & Italy | Z6, Z7, Z8, P5 | 37/41 | 17,790 | 293,338 | 150 % → 61 % |
 | 9 | 2052–2055 | Full chainmail | B3–B8 (Balkan–Aegean, Black Sea, cross-braces) | 41/41 | 21,810 | 90,202 (TSB: 103,680 / 515,887; spill 222,385) | 171 % → 140 % |
 
-*Note stage 9:* simulation value with live damping and physical edge capacity (5,760 truck equiv./day per double track): TSB-served volume **103,680 trucks/day** out of 515,887 total trucks/day; saved **90,202 trucks/day (−17.5 %)**, average load 171 % → 140 %, 18 overloaded edges, spill **222,385 trucks/day**; 10 % rebound and 3,110 trucks/day funnel are included.
+*Note stage 9:* simulation value with live damping and physical edge capacity (5,760 truck equiv./day per double track): TSB-served volume **103,680 trucks/day** out of 515,887 total trucks/day; saved **90,202 trucks/day (−17.5 %)**, average load 171 % → 140 %, 18 overloaded edges, spill **222,385 trucks/day**; 10 % rebound and 3,110 trucks/day funnel are included. The previous linear length formula without physical capacity binding is replaced; `reliefRules` and `tsbShiftPct` are exogenous scenario inputs (M7).
 
-*Note stage 9:* simulation value with live damping and physical edge capacity (5,760 truck equiv./day per double track): TSB-served volume **103,680 trucks/day** out of 515,887 total trucks/day; saved **90,202 trucks/day (−17.5 %)**, average load 171 % → 140 %, 18 overloaded edges, spill **222,385 trucks/day**; 10 % rebound and 3,110 trucks/day funnel are included.
+**Reading guide:** stages 4 and 9 include additional cross-braces (B2 and B3–B8) not always named in the short title. Stage 5 includes the northern architecture with P7 and B1 without a Fehmarn ring. In stage 9, 17 of 18 motorway corridors are green (< 70 %); MW7 (Rotterdam–Duisburg) is yellow at 70 %.
 
 ## 8. Motorway impact model and limits
 
-For each motorway: `LKW_ohne = round(baseLkw × (1+annualGrowth)^(year−2026))`, `Last_ohne = round(baseLoad2026 × growth / liveFactor)`, relief `r = min(0.75; Σ rules)`; in the base model `LKW_mit = round(LKW_ohne × (1−r))`. Colours: >115 % magenta, 100–115 % red, 85–99 % orange, 70–84 % yellow, <70 % green. Assumptions (base loads 104–128 %, 12,000–29,500 trucks/day, 1.0–1.3 % annual growth) are planning assumptions, not an official forecast.
+All 18 corridors rise to 139–178 % load without TSB by 2055 (all > 115 %, i.e. collapse range). With TSB, load falls depending on activated relief rules and the capped maximum relief of 75 %.
+
+**Formulas per motorway `h` and stage `s` with year `Y(s)`:**
+
+1. Growth factor: `G = (1 + annualGrowth_h)^(Y(s) − 2026)`
+2. Without TSB: `LKW_without = round(baseLkw_h × G)` and `Load_without = round(baseLoad2026_h × G)`
+3. Relief: `r = min(0.75; Σ pct for all rules with step ≤ s)`
+4. With TSB: `LKW_with = round(LKW_without × (1 − r))` and `Load_with = round(Load_without × (1 − r))` (the interactive simulation additionally applies funnel effect, backpressure, rebound and N-1 routing)
+5. Saved: `LKW_saved = LKW_without − LKW_with`
+
+**Colour and status logic of load (with TSB):**
+
+| Load | Colour | Status |
+|---|---|---|
+| > 115 % | Magenta `#ff0055` | Collapse |
+| 100–115 % | Red `#ef4444` | Overloaded |
+| 85–99 % | Orange `#f59e0b` | Highly loaded |
+| 70–84 % | Yellow `#eab308` | Normalised |
+| < 70 % | Green `#10b981` | Smooth / relieved |
+
+**Assumptions and limits:** 2026 base values (104–128 % load, 12,000–29,500 trucks/day) and annual growth rates (1.0–1.3 %) are planning assumptions from the reference concept. The model does not represent roadworks, daily profiles, corridor-to-corridor diversion, induced demand or terminal capacity limits. It is a transparent deterministic heuristic for communication and scenario comparison – not an official appraisal. Relief rules are calibrated to plausibilise the build-out of the respective TSB routes and cross-braces.
 
 ## 9. Terminals and pressure scale
 
-14 seaport terminals, 21 rail-road terminals/GVZ, 5 inland ports and 1 super-hub (Nürnberg/Feucht). Pulse ring diameter scales from 14 px (pressure 1) to 72 px (pressure 5); disconnected hubs pulse in warning red/orange. Once connected at the current stage, the pulse turns emerald/cyan and shrinks to 65 % (−35 %). Backpressure changes the pulse to warning magenta.
+| Category | Count | Examples | Symbol |
+|---|---|---|---|
+| Seaport terminal | 14 | Rotterdam Maasvlakte II, Antwerp Deurganckdok, Hamburg CTA, Gdańsk Baltic Hub, Trieste, Genoa, Marseille-Fos, Piraeus | Anchor |
+| Rail-road terminal / GVZ | 21 | Praha-Uhříněves, MegaHub Lehrte, Kornwestheim, Warszawa-Praga, Quadrante Europa (Verona), Madrid Vicálvaro | Container + track |
+| Inland port terminal | 5 | Duisburg Logport, WienCont, Lyon Vénissieux, Gennevilliers, Linz-Stadthafen | Barge + waves |
+| Super-hub GVZ / motorway hub | 1 | Bayernhafen Nürnberg / GVZ & Gewerbepark Feucht | Hub star |
+
+**Freight pressure (`pressure` 1–5):** pulse ring diameter scales from 14 px (pressure 1) via 24 px, 36 px and 52 px to 72 px (pressure 5). Disconnected terminals pulse in warning red/orange (pressure 4–5 red, 3 orange, 1–2 amber). Once connected at the current stage, the pulse turns emerald/cyan and shrinks to 65 % (−35 %). Backpressure changes the pulse to warning magenta.
 
 ## 10. Data model and limits
 
-`terminals.json` (41 hubs), `highways.json` (18 motorways), `baseline_infra.json` (7 rail, 10 waterways, 3 short-sea), `tsb_network.json` (11 pilots, 10 unfilled diamonds, 8 braces, 10 stages), plus `route_variants.json`, `cost_model.json`, `live_snapshot.json`, `nuts2_prosperity.geojson` and `sources.json`. Line geometries are corridor-level planning approximations, not final alignments.
+| File | Content |
+|---|---|
+| `data/terminals.json` | 41 real freight hubs with type, pressure, connection stage, short text, country and coordinates |
+| `data/highways.json` | 18 transit motorways with base trucks/day, 2026 base load, growth, relief rules, coordinates |
+| `data/baseline_infra.json` | TEN-T rail (7), inland waterways/canals (10), short sea (3) and no-go rule |
+| `data/tsb_network.json` | Pilot routes (11), macro diamonds (10, unfilled), cross-braces (8), build-out stages (10) |
+
+The **GeoJSON export** (`tsb_europa_backbone.geojson`) contains all sidebar-active layers for the current stage – including relief metrics per motorway, connection status per terminal and `fill-opacity: 0` for macro diamonds. Inactive or deselected layers are not exported.
+
+**Basemaps:** exclusively Esri ArcGIS MapServer tiles without API key: Dark Gray Canvas (default, with reference labels), Light Gray Canvas, World Topo Map and World Street Map. No Carto, no OSM tile server.
+
+## 11. Open points of network development
+
+- **Capacity proof at nodes:** handling capacity, buffer areas and access (e-trucks, rail, inland waterway) must be verified site-specifically for each terminal.
+- **Detailed alignment:** map lines are corridors between real nodes; physical alignment (pier locations, nature conservation, settlement proximity, crossings) follows in later planning stages.
+- **Cross-border approvals:** Alpine crossings, the Pyrenees gauge bridge and Balkan–Aegean links in particular require bilateral/multilateral procedures and standards.
+- **Low-water resilience:** the Danube remains a supporting pillar despite TSB; TSB adds a weather-independent option but does not replace the waterway.
+- **Monitoring:** every build-out stage is accompanied by before/after monitoring (truck counts, modal shift, CO₂, availability, cost); the map is updated with real measurements.
 
 > **M7 framing: `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; the model deterministically tests routing, bundling, physical edge capacity, bottlenecks and backpressure.**

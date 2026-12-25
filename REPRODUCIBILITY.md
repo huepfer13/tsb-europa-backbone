@@ -1,7 +1,7 @@
-# Reproduzierbarkeit & Peer-Review-Nachweis (v1.2.0)
+# Reproduzierbarkeit & Peer-Review-Nachweis (Stand main: Welle W1–W4 nach v1.2.0)
 
 Dieses Dokument beschreibt den vollständigen, deterministischen Reproduktionspfad des
-*TSB Europa-Backbone* (**v1.2.0**, Major Revision Welle A–C + Academic Upgrade): Laufzeitumgebungen,
+*TSB Europa-Backbone* (**main nach v1.2.0**, Welle W1–W4: Bankability, Cash-basierte SCE-Bridge, MC-Härtung, Baulos-0-Business-Case, Hygiene): Laufzeitumgebungen,
 Prüfkommandos, erwartete Kennzahlen, Daten-Provenance, Annahmen-Trennung sowie die expliziten
 MAUP-, Snapshot-, M7- und Modell-Non-Claims. Die statische Site benötigt **keinen Bundler und keine
 npm-Installation**; alle Skripte verwenden ausschließlich Node-Standardbibliothek bzw.
@@ -19,7 +19,7 @@ Python-Standardbibliothek. Zitierfähigkeit: `CITATION.cff` (CFF 1.2.0, Working 
 Die Website ist rein statisch (`index.html` Portal, `paper.html` Arbeitspapier, `map.html`
 Karte, `css/`, `js/`, `data/`, `docs/`, `i18n/`). `js/power_simulation.js` ist ein generierter,
 synchroner UMD-Adapter gegen `js/power_core.mjs` (Quelle der Wahrheit). Reine Rechenkerne:
-`js/simulation.js` (Verkehr/Backpressure/NUTS), `js/economics.js` (NKI/BCR/TCO/ehrlicher Modus),
+`js/simulation.js` (Verkehr/Backpressure/NUTS), `js/economics.js` (ENPV/NKI/BCR/TCO + Betriebswirtschaft FNPV/FIRR/DSCR/Funding Gap + `buildCashflowLedger`),
 `js/power_core.mjs` (DC-OPF/PTDF/Ledger), `js/cooperative_model.mjs` (SCE).
 
 ## 2. Deterministische Verifikation (alle Gates)
@@ -60,19 +60,24 @@ python3 scripts/run_uncertainty.py --output /tmp/opencode/uncertainty_check.json
 diff -q /tmp/opencode/uncertainty_check.json data/uncertainty_summary.json
 
 # 10) Root-Mirrors synchron zu docs/de/
-for num in 01 02 04 05 06 07 08; do b=$(ls docs/${num}_*.md); diff -q "$b" "docs/de/$(basename "$b")" || exit 1; done
+for num in 01 02 03 04 05 06 07 08; do b=$(ls docs/${num}_*.md); diff -q "$b" "docs/de/$(basename "$b")" || exit 1; done
 ```
 
-**Erwartete Ergebnisse (Referenzstand v1.2.0):**
+**Erwartete Ergebnisse (Stand main nach W1–W4):**
 
 - `node --check`: 0 Fehler.
 - `build_power_umd.mjs --check`: Exit 0, keine Drift-Meldung (SHA-256-Präfix `540b3fa31364`).
-- `tests/simulation.test.mjs`: **10/10 pass** (physikalische Kantenkapazität 5.760 LKW-Äq./Tag,
-  Engpass-/Backpressure-Bindung, N-1 `DRS|PRG`, NKI/BCR-Trennung, Rebound-/Stufe-9-/Bauzeit-Kipppunkte,
-  diskontierter TCO + symmetrische OPEX-Sensitivität, Risikopuffer, NUTS-`no_data`, 250-km-Stetigkeit).
+- `tests/simulation.test.mjs`: **17/17 pass** (physikalische Kantenkapazität 5.760 LKW-Äq./Tag,
+  Engpass-/Backpressure-Bindung, N-1 `DRS|PRG`, NKI/BCR-Trennung, ehrlicher Modus inkl.
+  Bauzeit-S-Kurve/OPEX-Verzögerung, diskontierter TCO + symmetrische OPEX-Sensitivität,
+  Risikopuffer, **5 neue Finanztests** `financial_waterfall_separates_enpv_and_fnpv`,
+  `recapex_cycles_applied`, `dscr_and_lockup_enforced`, `funding_gap_monotonicity`,
+  `firr_deterministic_bounds`, W4-Baulos-0-Business-Case, NUTS-`no_data`, 250-km-Stetigkeit).
 - `tests/power_simulation.test.mjs`: **15/15 pass** unter `0.018` und **15/15 pass** unter `0.030`.
-- `tests/cooperative_model.test.mjs`: **15/15 pass** (Fach-/Mutations-/Karten-Tests,
-  Tranchen-Anti-Finanzhai inkl. Fault-Injection, Core-Cap 5/10/15 %).
+- `tests/cooperative_model.test.mjs`: **17/17 pass** (Cashflow-Bridge statt Welfare-Payout,
+  `no_welfare_shadow_payout`/`senior_debt_precedence`/`fcfe_conservation`, Mutation
+  `transport_benefit`-invariant, Fault-Injection `welfare_in_goods_pot`/`payout_under_dscr_breach`,
+  Tranchen-Anti-Finanzhai, Transfer-Reset, Voting-Cap, Core-Cap 5/10/15 %, Baulos 0, Kartenvertrag).
 - `scripts/check_provenance.py`: Exit 0 –
   `Quellen: 37 | referenziert: 37 | verwaist: 0 | ungenutzt: 0`,
   `Baulos-0-Geometrien valide: 3/3 | pilot_only getrennt: True | Regel-CAPEX: 22.5`,
@@ -105,22 +110,33 @@ Identitäten (Toleranz `< 1e-3` Mio. €, in Tests/CI geprüft):
 `coupling_rent_meur = cost_synergy + physical_network_interaction + transport_capex_residual`.
 Die Audit-Metadaten weisen `reference_flow_type = "cbpf"` und `snapshot_status = "fallback"` aus.
 
-### 3.2 SCE-Genossenschaftsmodell & Baulos 0 (Referenzfixture, 1,8 %)
+### 3.2 SCE-Genossenschaftsmodell & Baulos 0 (Cashflow-Bridge, W2)
 
-- Güter-Topf netto `G_netto = 110.544` Mio. €, Energie-Topf netto `E_netto = 19.950` Mio. €,
-  gesamt `130.494` Mio. €; Netzpool `45.6729` Mio. € (35 % Zwei-Stufen-Pool); Direktanteile 65 %.
-- Segmente `P1` direkt `56.430465`, Solidarität `−2.032169`, Gesamtauszahlung `84.783931` Mio. €;
-  `ALPS` direkt `28.390635`, Solidarität `+2.032169`, Gesamtauszahlung `45.710069` Mio. €.
-- Tranchen `T0 = 1.50`, `T1 = 1.25`, `T2 = 1.00`; `P_eff = P_basis × f_Akteur × m_tranche`,
-  exakte 100-%-Topf-/Pool-Konservierung; Anti-Finanzhai-Regeln (Transfer-Reset 10/7 J.,
-  SCE-Stimmrechtsdeckel max. 5 Stimmen, T2-Core-Cap 10 % im Energie-Topf) und Fault-Injection
-  (`ledger_double_count`, `pool_leak`, `open_access_exclusive`, `invalid_tranche_multiplier`,
-  `negative_tranche_multiplier`, `transfer_reset_violation`, `voting_cap_violation`, `core_cap_violation`).
-- Baulos 0 (`data/cooperative_model.json#baulos0_reference`): `B0_AXIS 66.190524`,
-  `B0_FEUCHT_LOOP 25.026762`, `B0B_REGENSBURG 39.276714` Mio. € Gesamtauszahlung;
+- **Kein Welfare-Payout:** `computeCooperativeDistribution({ model, ledger, cashflowLedger, ... })`
+  verteilt ausschließlich reale Cashflows (`toll_revenue`, `dark_fiber_revenue`, `transport_opex` →
+  `goods_pot_cash`; `pv_energy_value`, `hvdc_lease_revenue` → `energy_pot_cash`;
+  `senior_debt_service`, `reserves_and_decomm` → Vorrangabzug; `transport_benefit` →
+  `excluded_welfare_shadow`; `grid_redispatch_cost`, `grid_eens_cost`,
+  `shared_corridor_cost_synergy` und `tsb_capex` bleiben ausgeschlossen bzw.
+  Finanzierungsreferenz). Fehlt `cashflowLedger`, bricht die Funktion deterministisch ab.
+- **Deterministischer Fixture-Nachweis (P1-Betriebsjahr, bankable):** `G_cash = 126.000`,
+  `E_cash = 29.950`, `SD = 90.000`, DSCR `1.949375` (`bankable`), `goods_first`:
+  `G_dist = 36.000`, `E_dist = 29.950`, `fcfe_distributable = 65.950` Mio. €; Netzpool
+  `23.0825` Mio. € (35 %), Direktanteil 65 %; Segmente `P1` gesamt `44.140104` (Solidarität
+  `−1.722396`) und `ALPS` `21.809896` (`+1.722396`) Mio. €; Core-Cap 5 % bindet in `ALPS`
+  (Überschuss `0.188667`), 10 % / 15 % nicht; `pro_rata`-Wasserfall und negative Topfanteile
+  sind getestet.
+- **Ökonomischer Ehrlichkeits-Cashflow (All-on):** DSCR `0.941` (`breach`) →
+  `distribution_locked = true`, `fcfe_distributable = 0`, alle Teilnehmer-Ausschüttungen 0;
+  Brutto-All-on (Watch-Zone): DSCR `1.174`, `fcfe = 9.279754` Mio. € vollständig aus dem
+  Energie-Topf (`G_cash 79.8525 < SD 90.522746`).
+- **Invarianten/Faults:** `no_welfare_shadow_payout`, `senior_debt_precedence`,
+  `fcfe_conservation`, `transfer_reset`, `voting_cap`, `core_cap` (5/10/15 %);
+  `welfare_in_goods_pot` und `payout_under_dscr_breach` lösen `guard.ok = false` aus;
+  Mutation von `transport_benefit` verändert keine Ausschüttung.
+- **Baulos-0-Referenzsegment:** `B0_AXIS 32.806150`, `B0_FEUCHT_LOOP 12.648206`,
+  `B0B_REGENSBURG 20.495644` Mio. € Gesamtauszahlung (Summe `65.950`, Netzpool `23.0825`);
   Baulogistik strikt `pilot_only`, Regel-CAPEX `22.5` Mio. €/km unverändert.
-- Core-Cap-Sensitivität `5 % / 10 % / 15 %`: alle Fixtures erhalten 100-%-Pool-Konservierung;
-  `worked_example` bei 5 % mit bindendem Cap (`ALPS`, Umverteilung `0.125673` Mio. €).
 
 ### 3.3 Verkehrssimulation, physikalische Kantenkapazität & N-1 (Welle B/C)
 
@@ -155,8 +171,8 @@ Engpass-/Backpressure-Mechanik; `backpressureTerminals = 0` (die Kette bindet au
 
 | Kennzahl | Brutto-Referenz | Rebound 10 % | Stufe-9-Abzüge inkl. Rebound 13,36 % | Bauzeit 3,5 J. | Kombiniert (Abzug + Bauzeit) |
 |---|---:|---:|---:|---:|---:|
-| NKI (Mio. €) | **+360,6** | **−338,1** | **−572,9** (≈ −573) | **−62,3** | **−939,3** |
-| BCR (Quotient) | **1,054** | 0,949 | 0,914 | 0,991 | 0,858 |
+| NKI (Mio. €) | **+360,6** | **−338,1** | **−572,9** (≈ −573) | **+240,4** | **−644,4** |
+| BCR (Quotient) | **1,054** | 0,949 | 0,914 | 1,038 | 0,899 |
 
 - Optionaler 3-Jahres-Ramp-up verschärft den kombinierten NKI weiter (`rampUp: true`).
 - **Diskontierter TCO (1,8 %, Barwertfaktor 36,51):** TSB **6.626,6 Mio. €** vs. Schiene
@@ -172,6 +188,41 @@ Engpass-/Backpressure-Mechanik; `backpressureTerminals = 0` (die Kette bindet au
   `multi_utility.all_on_with_risk_buffer`: Brutto-CAPEX 4.593,75, Netto 4.293,75 Mio. €,
   OPEX 94,46 Mio. €/a, Amortisation 53,9 J., TCO 8.404,5 Mio. €, NKI −755,1 Mio. € (BCR 0,902).
   Die frühere km-only-Pufferbasis ist in Daten, Tabelle, Rechner und Doku konsistent ersetzt.
+
+### 3.4a Betriebswirtschaftliche Referenz (W1, 4 % real)
+
+| Kennzahl P1 | Basis brutto | Basis ehrlich | All-on brutto | All-on ehrlich |
+|---|---:|---:|---:|---:|
+| ENPV/NKI (Mio. €) / BCR | +360,6 / 1,054 | −572,9 / 0,914 | +901,6 / 1,148 | −123,4 / 0,979 |
+| `totalCapex` / `debtAmount` / `grantAmount` (Mio. €) | 3.975 / 1.590 / 397,5 | 3.975 / 1.590 / 397,5 | 3.675 / 1.470 / 367,5 | 3.675 / 1.470 / 367,5 |
+| Annuität 30 J. / 4 % (Mio. €/a) | 91,95 | 91,95 | 85,01 | 85,01 |
+| EBITDA Betriebsjahr 1 (Mio. €) | 67,253 | 47,466 | 99,803 | 80,016 |
+| Min-DSCR (Status) | 0,731 (`breach`) | 0,516 (`breach`, gesperrt) | 1,174 (`watch_below_covenant`) | 0,941 (`breach`, gesperrt) |
+| FNPV(C) @ 4 % (Mio. €) | −2.998,616 | −3.396,566 | −2.084,861 | −2.457,738 |
+| FIRR (%) | −1,762 | −3,395 | +0,140 | −0,754 |
+| Funding Gap (Mio. € / %) | 2.998,616 / 70,716 % | 3.396,566 / 80,101 % | 2.084,861 / 52,699 % | 2.457,738 / 62,124 % |
+| FCFE Betriebsjahr 1 (Mio. €) | 0 | 0 | 9,279754 | 0 |
+
+Bauzeit-Kurve `[0.20, 0.35, 0.30, 0.15]` (4 diskrete Jahre, Betrieb ab t = 4); Re-CAPEX
+Betriebsjahr 20/40 = Flotte 300 + 10 % `grossInfraCapex` (367,5) = 667,5 Mio. €, Jahr 30 =
+8 % Stator (294,0 Mio. €); Rückbau-Rücklage 5,5125 Mio. €/a; Steuer 30 % mit Verlustvortrag.
+DSCR-Zonen: < 1,00 `breach` + Cash-Trap (`fcfe = 0`); 1,00–1,19 `watch_below_covenant`
+(weder bankable noch gesperrt); ≥ 1,20 `bankable` (Test mit 20 % Debt-Share: Min-DSCR 1,883).
+`fundingGapPct` ist Prozentwert 0–100 und entspricht `max(0, −FNPV)`.
+
+### 3.4b Eigener Baulos-0-Business-Case (W4, 112,5 km)
+
+- 112,5 km = 38,0 km 0a + 6,5 km Feucht-Loop + 68,0 km 0b Regensburg; 8.500 LKW/Tag
+  (3.200 / 1.300 / 4.000), 350 Betriebstage, 60 % Verlagerung; Pilot-Baulogistik-Bandbreite
+  `[-2,0; -0,5]` Mio. €/km (Mittel −1,25 → 21,25 Mio. €/km), 3 Knoten × 150 Mio. €,
+  Flotte 120 × 0,60 = 72,0 Mio. €; Multi-Utility HGÜ-Kofinanzierung 2,0 Mio. €/km,
+  HGÜ-Pacht 0,10 Mio. €/km/a, PV 1 MWp/km, Dark Fiber 40.000 €/km/a.
+- Deterministisch (`baulos0_business_case.computed`): Brutto-ENPV −2.253,1 Mio. € (BCR 0,522),
+  ehrlich −2.519,8 Mio. € (BCR 0,445); ehrlich `totalCapex` 2.687,625 Mio. €, `debtAmount`
+  1.075,05 Mio. €, Annuität 62,17 Mio. €/a, EBITDA J1 18,405 Mio. €, Min-DSCR 0,296
+  (`breach`, gesperrt), FNPV(C) @ 4 % −2.534,089 Mio. €, FIRR −5,967 %, Funding Gap
+  2.534,089 Mio. € / 89,908 %; Baulogistik-Spanne (20,5–22,0 Mio. €/km) ENPV ehrlich
+  −2.373,3 bis −2.666,4 Mio. €. Strikt getrennt von P1 (nicht in `computed_results`).
 
 ### 3.5 M1-Monte-Carlo-Verteilung des NKI (P1-Referenzkorridor)
 
@@ -195,6 +246,20 @@ der eigenen Verteilung (`data/uncertainty_summary.json`, LHS + Gauß-Copula, See
 Als isoliertes Güterprojekt ist der NKI in der Mehrzahl der Modellwelten negativ; die
 wirtschaftliche Tragfähigkeit hängt zentral an Sektorkopplung (Energie-Topf/HGÜ), Bündelung
 und dem stufenweisen Pilotstart (Baulos 0).
+
+**W3 – Ehrliche MC-Szenarien, FNPV/DSCR und symmetrischer TCO** (`config/model_runs.json`,
+`N = 10000`, Seed `20261225`; Bauzeit 4 diskrete Jahre, Abzug 13,36 %, optionaler Ramp-up 3 J.):
+
+| Szenario | NKI P10 / P50 / P90 (Mio. €) | P(NKI > 0) | FNPV @ 4 % P50 | P(DSCR ≥ 1,2) | TCO-Vorteil diskontiert P50 |
+|---|---:|---:|---:|---:|---:|
+| `honest_base` | −3.832,3 / −1.904,9 / −222,4 | 7,0 % | −3.885,1 | 0,3 % | +9.898,4 |
+| `honest_all_on` | −3.284,4 / −1.424,7 / +250,3 | 14,4 % | −2.928,4 | 10,4 % | +11.168,9 |
+| `honest_all_on_risk_buffer` | −5.257,6 / −3.065,1 / −1.196,4 | 1,5 % | −4.440,7 | 0,3 % | +9.539,7 |
+| `honest_all_on_rampup` | −5.265,4 / −3.110,9 / −1.278,7 | 1,2 % | −4.551,4 | 0,0 % | +9.612,3 |
+
+Der TSB- und der Bahn-TCO werden je Pfad mit demselben Diskontsatz symmetrisch diskontiert;
+die 7 deterministischen Checks (`base`, `all_on`, `all_on_risk_buffer`, `base_risk_buffer`,
+`honest_base` ENPV/BCR, `honest_base`/`honest_all_on` FNPV/DSCR) sind bestanden.
 
 ### 3.6 NUTS-2-Pull-Modell: `no_data`-Ausschluss, 250-km-Stetigkeit & Einheit (Welle C)
 
@@ -285,22 +350,22 @@ und dem stufenweisen Pilotstart (Baulos 0).
 2. `node --check` für alle Produktions-, Skript- und Test-JS/MJS-Dateien (inkl. `js/economics.js`).
 3. `node scripts/build_power_umd.mjs --check` (Core/UMD-Drift).
 4. `python3 scripts/check_provenance.py` (Quellen, Annahmen, Pilot-Trennung, Geometrie, M1).
-5. `node --test tests/simulation.test.mjs` (Welle B/C: Kapazität, N-1, NKI/BCR, ehrlicher Modus,
-   diskontierter TCO, Risikopuffer, NUTS `no_data`/250-km-Stetigkeit).
-6. `node --test tests/cooperative_model.test.mjs` (SCE, Anti-Double-Counting, Tranchen,
-   Anti-Finanzhai-Fault-Injection, Baulos 0, Kartenvertrag, 7-Sprachen-Parität).
+5. `node --test tests/simulation.test.mjs` (Welle B/C + W1/W4: Kapazität, N-1, NKI/BCR, ehrlicher Modus,
+   diskontierter TCO, Risikopuffer, 5 Finanztests ENPV/FNPV/Re-CAPEX/DSCR/Funding Gap/FIRR, Baulos-0-Business-Case, NUTS `no_data`/250-km-Stetigkeit).
+6. `node --test tests/cooperative_model.test.mjs` (W2-Cashflow-Bridge, Welfare-Sperre, Senior-Wasserfall,
+   `welfare_in_goods_pot`/`payout_under_dscr_breach`, Tranchen, Anti-Finanzhai, Core-Cap, Baulos 0, Kartenvertrag).
 7. `node --test tests/power_simulation.test.mjs` mit `COUPLING_DISCOUNT_RATE=0.018` und `0.030`,
    inkl. `coupling-rent-audit-*.json`, `double_counting_guard_ok`, Identität/Delta/Monotonie.
 8. `python3 scripts/validate_i18n.py` (Key-Parität, Quellen, Dokumente, HTML-Coverage, Glossar, JS-Syntax).
-9. Statische Site-Zusammenstellung ohne `reference_map.html` und Pages-Deploy.
+9. `python3 scripts/run_uncertainty.py --output /tmp/opencode/unc_w1w4.json && diff -q /tmp/opencode/unc_w1w4.json data/uncertainty_summary.json`.
+10. Statische Site-Zusammenstellung ohne `reference_map.html` und Pages-Deploy.
 
 ## 7. Versionierung, Zitierbarkeit & Einstiege (v1.2.0)
 
 - `CITATION.cff` (CFF 1.2.0) im Repository-Root; GitHub/Zenodo-kompatible Zitiermetadaten für
   Working Paper 2.0.
 - Portal/Dashboard-Deeplink: `map.html?lang=de&focus=baulos0&sce_cap=5`.
-- `CHANGELOG.md` dokumentiert `v1.2.0` (Portal, SCE-Dashboard/Core-Cap 5/10/15 %, Kommunikations-
-  artefakte, Major Revision Welle A–C, `tests/simulation.test.mjs`, Academic Upgrade/Related Work).
+- `CHANGELOG.md` dokumentiert `v1.2.0` sowie den `[Unreleased]`-Block Welle W1–W4 (Bankability, Cashflow-SCE-Bridge, MC-Härtung, Baulos-0-Business-Case, Hygiene/LoI-Konsolidierung, Pensionsfonds-Refinanzierungskaskade).
 - `docs/08` (7 Sprachen + Root) enthält Stand der Forschung, M7-Framing, NUTS-Bereinigung und
   die deterministischen Zielwerte; `docs/02`, `docs/04`, `docs/05`, `docs/06` sind synchronisiert.
 - Governance-/Regulatory-Artefakte: `GOVERNANCE_SCE_ECKPOINTS.md`,

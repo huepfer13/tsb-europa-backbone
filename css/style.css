@@ -2704,3 +2704,31 @@ body.embed-mode .sidebar-contact { display: none !important; }
   0%, 100% { box-shadow: 0 0 10px rgba(255, 45, 149, 0.65), 0 2px 6px rgba(0, 0, 0, 0.5); }
   50% { box-shadow: 0 0 22px rgba(255, 45, 149, 0.98), 0 2px 8px rgba(0, 0, 0, 0.55); }
 }
+
+.sce-cashflow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.sce-cashflow .sce-cf-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.45);
+}
+.sce-cashflow .sce-cf-item span {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.sce-cashflow .sce-cf-item strong {
+  color: #e2e8f0;
+  font-size: 13px;
+}
+.sce-cashflow .sce-cf-item strong.is-fail { color: #f87171; }
+.sce-cashflow .sce-cf-item strong.is-ok { color: #34d399; }

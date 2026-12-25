@@ -363,7 +363,7 @@ def main() -> int:
         required_portal_docs = [
             "GOVERNANCE_SCE_ECKPOINTS.md",
             "REGULATORY_ROADMAP_Baulos0.md",
-            "LOI_INTERESSENBEKUNDUNG_Baulos0.md",
+            "LOI_MUSTER_Baulos0.md",
             "OUTREACH_ENTWUERFE_Baulos0.md",
         ]
         for doc in required_portal_docs:

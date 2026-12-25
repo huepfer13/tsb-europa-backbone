@@ -8,6 +8,7 @@
 
   var SIM = window.TSBSimulation;
   var PG = window.TSBPowerSimulation;
+  var ECON = window.TSBEconomics;
   var POWER_PRESETS = ['live', 'wind_north', 'solar_south', 'dunkelflaute'];
   var SLIDE_DURATION_MS = 6000;
   var POPUP_OPTS = { maxWidth: 340, minWidth: 270, autoPanPadding: [22, 22], className: 'tsb-popup' };
@@ -93,6 +94,7 @@
     sceSensitivity: null,
     sceSensitivityKey: '',
     sceLedger: null,
+    sceCashflowLedger: null,
     variantFilter: null,
     routeShowAll: false,
     layerVisibility: {
@@ -1638,7 +1640,7 @@
   }
 
   function sceStateKey() {
-    return 'canonical-v1';
+    return 'canonical-v2-cashflow';
   }
 
   function sceCanonicalLedger() {
@@ -1656,6 +1658,21 @@
       n1Mode: 'lodf'
     });
     return state.sceLedger;
+  }
+
+  function sceCanonicalCashflow() {
+    if (state.sceCashflowLedger) return state.sceCashflowLedger;
+    if (!ECON || typeof ECON.computeProjectEconomics !== 'function' || !data || !data.costModel) return null;
+    try {
+      var econ = ECON.computeProjectEconomics(data.costModel, {
+        pv: true, hvdc: true, fiber: true, realistic: true
+      });
+      state.sceCashflowLedger = ECON.buildCashflowLedger(econ, { scenario: 'honest' });
+      return state.sceCashflowLedger;
+    } catch (err) {
+      if (window.console && console.error) console.error(err);
+      return null;
+    }
   }
 
   function sceFixtureRow(sensitivity, fixtureId, capPct) {
@@ -1697,6 +1714,27 @@
     var tranches = Array.isArray(model.tranches) ? model.tranches : [];
     var baselineCap = sensitivity.baseline_cap_pct || 10;
     var baseRow = sceFixtureRow(sensitivity, 'baulos0_reference', baselineCap) || {};
+    var dscrEl = $('sceDscrValue');
+    if (dscrEl) dscrEl.textContent = baseRow.dscr != null ? fmt(baseRow.dscr, 3) : '–';
+    var statusEl = $('sceDscrStatusValue');
+    if (statusEl) {
+      var st = baseRow.dscr_status || 'no_debt';
+      var statusLabel = tr('map_sce_status_' + st, st);
+      statusEl.textContent = statusLabel;
+      statusEl.classList.toggle('is-fail', st === 'breach' || st === 'watch_below_covenant');
+      statusEl.classList.toggle('is-ok', st === 'bankable');
+    }
+    var lockEl = $('sceLockValue');
+    if (lockEl) {
+      var locked = baseRow.distribution_locked === true;
+      lockEl.textContent = locked
+        ? tr('map_sce_lock_locked', 'Gesperrt (DSCR < 1,0)')
+        : tr('map_sce_lock_open', 'Offen');
+      lockEl.classList.toggle('is-fail', locked);
+      lockEl.classList.toggle('is-ok', !locked);
+    }
+    var fcfeEl = $('sceFcfeValue');
+    if (fcfeEl) fcfeEl.textContent = sceFmtMio(baseRow.fcfe_distributable_mio_eur || 0, 3);
     var trancheShares = baseRow.tranche_points_share_pct || {};
     var tranchePayouts = baseRow.tranche_total_payouts_mio_eur || {};
     var grid = $('sceTrancheGrid');
@@ -1791,7 +1829,8 @@
     if (!dashboard) return;
     var guardEl = $('sceGuardState');
     var ledger = sceCanonicalLedger();
-    if (!data || !data.cooperativeModel || !ledger) {
+    var cashflowLedger = sceCanonicalCashflow();
+    if (!data || !data.cooperativeModel || !ledger || !cashflowLedger) {
       if (guardEl) guardEl.textContent = tr('map_sce_loading', 'SCE-Kennzahlen werden berechnet …');
       return;
     }
@@ -1806,7 +1845,7 @@
     getCoopEngine().then(function (engine) {
       if (!engine || !data || !data.cooperativeModel) return;
       try {
-        var sens = engine.runCoreCapSensitivity(data.cooperativeModel, [0.05, 0.10, 0.15], { ledger: ledger });
+        var sens = engine.runCoreCapSensitivity(data.cooperativeModel, [0.05, 0.10, 0.15], { ledger: ledger, cashflowLedger: cashflowLedger });
         state.sceSensitivity = sens;
         state.sceSensitivityKey = sceStateKey();
         paintSceDashboard(sens);

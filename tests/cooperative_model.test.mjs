@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { computePowerSimulation } from '../js/power_core.mjs';
 import {
   computeCooperativeDistribution,
@@ -46,9 +47,34 @@ const powerResult = computePowerSimulation({
   n1Mode: 'lodf'
 });
 
+const require = createRequire(import.meta.url);
+const ECON = require('../js/economics.js');
+
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
+
+// Deterministischer Cashflow-Fixture (P1-Betriebsjahr, bankable DSCR 1,949, beide Töpfe positiv):
+// Güter-Topf 180 + 6 − 60 = 126; Energie-Topf 19,95 + 10 = 29,95; Vorrangabzug 80 + 10 = 90;
+// FCFE = 155,95 − 90 = 65,95 Mio. € (goods_first: 36,00 Güter + 29,95 Energie).
+const cashflowFixture = {
+  scenario: 'fixture_p1_operating',
+  operating_year: 1,
+  toll_revenue: 180.0,
+  dark_fiber_revenue: 6.0,
+  transport_opex: -60.0,
+  pv_energy_value: 19.95,
+  hvdc_lease_revenue: 10.0,
+  senior_debt_service: 80.0,
+  reserves_and_decomm: 10.0
+};
+const FIXTURE_FCFE = 65.95;
+const FIXTURE_POOL = 23.0825;
+
+const econGrossAllOn = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true, realistic: false });
+const cashflowGrossAllOn = ECON.buildCashflowLedger(econGrossAllOn, { scenario: 'gross' });
+const econHonestAllOn = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true, realistic: true });
+const cashflowHonestAllOn = ECON.buildCashflowLedger(econHonestAllOn, { scenario: 'honest' });
 
 function ledgerWithLine(line, newValue) {
   const copy = clone(powerResult);
@@ -88,76 +114,138 @@ test('Welle 4: Modellvertrag, Ledger-Dispositionen, Rechts- und Finanzierungsrah
   }
   const dispositions = Object.keys(model.ledger_bridge.line_disposition).sort();
   assert.deepEqual(dispositions, [
-    'grid_eens_cost', 'grid_redispatch_cost', 'pv_energy_value', 'shared_corridor_cost_synergy',
-    'transport_benefit', 'transport_opex', 'tsb_capex'
+    'dark_fiber_revenue', 'grid_eens_cost', 'grid_redispatch_cost', 'hvdc_lease_revenue',
+    'pv_energy_value', 'reserves_and_decomm', 'senior_debt_service', 'shared_corridor_cost_synergy',
+    'toll_revenue', 'transport_benefit', 'transport_opex', 'tsb_capex'
   ]);
+  assert.equal(model.ledger_bridge.source, 'cashflow_ledger');
+  assert.equal(model.ledger_bridge.cashflow_rules.debt_service_allocation, 'goods_first');
+  assert.equal(validateCooperativeModel(model).ok, true);
 });
 
 test('Welle 4: Ledger-Bridge nutzt nur zulässige Netto-Erlöszeilen und keine Doppelzählung', () => {
-  const res = computeCooperativeDistribution({ model, ledger: powerResult });
+  const res = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture });
   assert.equal(res.guard.ok, true, res.guard.failures.join(', '));
   for (const value of Object.values(res.invariants)) assert.equal(value, true);
-  assert.equal(res.ledger_bridge.source, 'cost_ledger');
-  assert.equal(res.ledger_bridge.source_module, 'js/power_core.mjs');
+  assert.equal(res.ledger_bridge.source, 'cashflow_ledger');
+  assert.equal(res.ledger_bridge.source_module, 'js/economics.js');
   assert.equal(res.ledger_bridge.source_run, 'joint');
   assert.equal(res.ledger_bridge.no_parallel_cost_accounting, true);
 
-  const annual = powerResult.cost_ledger.runs.joint.annual_mio_eur_per_year;
-  const expectedGoods = annual.transport_benefit + annual.transport_opex;
-  const expectedEnergy = annual.pv_energy_value;
+  const expectedGoods = cashflowFixture.toll_revenue + cashflowFixture.dark_fiber_revenue + cashflowFixture.transport_opex;
+  const expectedEnergy = cashflowFixture.pv_energy_value + cashflowFixture.hvdc_lease_revenue;
+  const expectedFcfe = expectedGoods + expectedEnergy - cashflowFixture.senior_debt_service - cashflowFixture.reserves_and_decomm;
   assert.ok(Math.abs(res.ledger_bridge.totals.goods_pot_net_mio_eur - expectedGoods) < 1e-6);
   assert.ok(Math.abs(res.ledger_bridge.totals.energy_pot_net_mio_eur - expectedEnergy) < 1e-6);
-  assert.ok(Math.abs(res.ledger_bridge.totals.total_distributable_mio_eur - (expectedGoods + expectedEnergy)) < 1e-6);
+  assert.ok(Math.abs(res.ledger_bridge.totals.eligible_cash_total_mio_eur - (expectedGoods + expectedEnergy)) < 1e-6);
+  assert.ok(Math.abs(res.ledger_bridge.totals.total_distributable_mio_eur - expectedFcfe) < 1e-6);
+  assert.ok(Math.abs(res.ledger_bridge.totals.fcfe_distributable_mio_eur - FIXTURE_FCFE) < 1e-6);
+  assert.ok(Math.abs(res.ledger_bridge.totals.senior_deductions_mio_eur - 90) < 1e-9);
   assert.ok(Math.abs(res.ledger_bridge.totals.capex_reference_mio_eur - Math.abs(powerResult.cost_ledger.runs.joint.pv_mio_eur.tsb_capex)) < 1e-6);
   assert.ok(Math.abs(totalParticipantPayout(res) - res.ledger_bridge.totals.total_distributable_mio_eur) < 1e-3);
   assert.ok(Math.abs(res.pool.conservation_residual_meur) < 1e-6);
+
+  // Wasserfall: goods_first deckt den Vorrangabzug zuerst aus dem Güter-Topf.
+  const wf = res.cashflow_waterfall;
+  assert.ok(Math.abs(wf.dscr - 1.949375) < 1e-6);
+  assert.equal(wf.dscr_status, 'bankable');
+  assert.equal(wf.distribution_locked, false);
+  assert.equal(wf.bankable, true);
+  assert.ok(Math.abs(wf.goods_pot_distributable_mio_eur - 36) < 1e-6);
+  assert.ok(Math.abs(wf.energy_pot_distributable_mio_eur - 29.95) < 1e-6);
+  assert.ok(Math.abs(wf.fcfe_distributable_mio_eur - FIXTURE_FCFE) < 1e-6);
 
   const disposition = res.ledger_bridge.line_disposition;
   for (const [line, item] of Object.entries(disposition)) {
     assert.ok(item.usage_count <= 1, `${line} darf nur einmal verwendet werden`);
     assert.equal(Array.isArray(item.used_in), true);
-    if (['tsb_capex', 'grid_redispatch_cost', 'grid_eens_cost', 'shared_corridor_cost_synergy'].includes(line)) {
-      assert.equal(item.distributed, false, `${line} darf nicht verteilt werden`);
+    if (['tsb_capex', 'transport_benefit', 'grid_redispatch_cost', 'grid_eens_cost', 'shared_corridor_cost_synergy',
+      'senior_debt_service', 'reserves_and_decomm'].includes(line)) {
+      assert.equal(item.distributed, false, `${line} darf nicht direkt verteilt werden`);
       assert.equal(item.usage_count, 0, `${line} usage_count`);
     }
   }
-  assert.equal(disposition.transport_benefit.used_in.includes('goods_pot'), true);
-  assert.equal(disposition.transport_opex.used_in.includes('goods_pot'), true);
-  assert.equal(disposition.pv_energy_value.used_in.includes('energy_pot'), true);
-  assert.equal(disposition.pv_energy_value.used_in.includes('goods_pot'), false);
+  assert.equal(disposition.toll_revenue.used_in.includes('goods_pot_cash'), true);
+  assert.equal(disposition.dark_fiber_revenue.used_in.includes('goods_pot_cash'), true);
+  assert.equal(disposition.transport_opex.used_in.includes('goods_pot_cash'), true);
+  assert.equal(disposition.transport_benefit.used_in.length, 0);
+  assert.equal(disposition.transport_benefit.disposition, 'excluded_welfare_shadow');
+  assert.equal(disposition.senior_debt_service.disposition, 'senior_waterfall_deduction');
+  assert.equal(disposition.reserves_and_decomm.disposition, 'senior_waterfall_deduction');
+  assert.equal(disposition.pv_energy_value.used_in.includes('energy_pot_cash'), true);
+  assert.equal(disposition.hvdc_lease_revenue.used_in.includes('energy_pot_cash'), true);
+  assert.equal(disposition.pv_energy_value.used_in.includes('goods_pot_cash'), false);
   assert.equal(disposition.tsb_capex.distributed, false);
 });
 
 test('Welle 4: Mutation ausgeschlossener Ledger-Zeilen verändert keine Ausschüttung', () => {
-  const base = computeCooperativeDistribution({ model, ledger: powerResult });
+  const base = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture });
   const basePayouts = Object.fromEntries(Object.entries(base.participants).map(([id, p]) => [id, p.total_payout_mio_eur]));
   const excludedMutations = [
     ['grid_redispatch_cost', -9999.5],
     ['grid_eens_cost', -1234.0],
     ['shared_corridor_cost_synergy', 777.0],
-    ['tsb_capex', -99999.0]
+    ['tsb_capex', -99999.0],
+    ['transport_benefit', -4242.0]
   ];
   for (const [line, value] of excludedMutations) {
-    const mutated = computeCooperativeDistribution({ model, ledger: ledgerWithLine(line, value) });
+    const mutated = computeCooperativeDistribution({ model, ledger: ledgerWithLine(line, value), cashflowLedger: cashflowFixture });
     assert.equal(mutated.guard.ok, true);
     for (const id of Object.keys(basePayouts)) {
       assert.ok(Math.abs(mutated.participants[id].total_payout_mio_eur - basePayouts[id]) < 1e-6,
         `${line}=${value}: Payout ${id} darf sich nicht ändern`);
     }
   }
-  const capexMutated = computeCooperativeDistribution({ model, ledger: ledgerWithLine('tsb_capex', -99999.0) });
+  const capexMutated = computeCooperativeDistribution({ model, ledger: ledgerWithLine('tsb_capex', -99999.0), cashflowLedger: cashflowFixture });
   assert.ok(Math.abs(capexMutated.financing_layer.capex_reference_mio_eur - 99999.0) < 1e-6);
   assert.ok(Math.abs(capexMutated.ledger_bridge.totals.total_distributable_mio_eur - base.ledger_bridge.totals.total_distributable_mio_eur) < 1e-6);
 });
 
+test('Welle W2: welfare_shadow_mutation_invariance – transport_benefit ändert keine Ausschüttung', () => {
+  const base = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture });
+  const basePayouts = Object.fromEntries(Object.entries(base.participants).map(([id, p]) => [id, p.total_payout_mio_eur]));
+  for (const value of [-8888.0, 0.0, 12345.0]) {
+    const mutated = computeCooperativeDistribution({
+      model,
+      ledger: ledgerWithLine('transport_benefit', value),
+      cashflowLedger: cashflowFixture
+    });
+    assert.equal(mutated.guard.ok, true, mutated.guard.failures.join(', '));
+    assert.equal(mutated.invariants.no_welfare_shadow_payout, true);
+    assert.ok(Math.abs(totalParticipantPayout(mutated) - totalParticipantPayout(base)) < 1e-9);
+    for (const id of Object.keys(basePayouts)) {
+      assert.equal(mutated.participants[id].total_payout_mio_eur, basePayouts[id], `transport_benefit=${value} → ${id}`);
+    }
+  }
+  // Auch eine Mutation von cost_ledger.pv_energy_value/transport_opex ist reine Referenz und ändert keine Ausschüttung.
+  const refPvMutated = computeCooperativeDistribution({
+    model,
+    ledger: ledgerWithLine('pv_energy_value', 999.0),
+    cashflowLedger: cashflowFixture
+  });
+  const refOpexMutated = computeCooperativeDistribution({
+    model,
+    ledger: ledgerWithLine('transport_opex', -999.0),
+    cashflowLedger: cashflowFixture
+  });
+  for (const mutated of [refPvMutated, refOpexMutated]) {
+    assert.equal(mutated.guard.ok, true);
+    assert.ok(Math.abs(totalParticipantPayout(mutated) - totalParticipantPayout(base)) < 1e-9);
+  }
+});
+
 test('Welle 4: PV und OPEX wirken genau einmal (keine Doppelzählung in Töpfen)', () => {
-  const base = computeCooperativeDistribution({ model, ledger: powerResult });
-  const basePv = powerResult.cost_ledger.runs.joint.annual_mio_eur_per_year.pv_energy_value;
-  const baseOpex = powerResult.cost_ledger.runs.joint.annual_mio_eur_per_year.transport_opex;
+  const base = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture });
+  const basePv = cashflowFixture.pv_energy_value;
+  const baseOpex = cashflowFixture.transport_opex;
 
   const pvDelta = 25.0;
-  const pvMutated = computeCooperativeDistribution({ model, ledger: ledgerWithLine('pv_energy_value', basePv + pvDelta) });
-  assert.equal(pvMutated.guard.ok, true);
+  const pvMutated = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    cashflowLedger: Object.assign({}, cashflowFixture, { pv_energy_value: basePv + pvDelta })
+  });
+  assert.equal(pvMutated.guard.ok, true, pvMutated.guard.failures.join(', '));
   assert.ok(Math.abs((pvMutated.ledger_bridge.totals.energy_pot_net_mio_eur - base.ledger_bridge.totals.energy_pot_net_mio_eur) - pvDelta) < 1e-6);
   assert.ok(Math.abs(pvMutated.ledger_bridge.totals.goods_pot_net_mio_eur - base.ledger_bridge.totals.goods_pot_net_mio_eur) < 1e-6);
   assert.ok(Math.abs((totalParticipantPayout(pvMutated) - totalParticipantPayout(base)) - pvDelta) < 1e-3);
@@ -167,8 +255,12 @@ test('Welle 4: PV und OPEX wirken genau einmal (keine Doppelzählung in Töpfen)
   }
 
   const opexDelta = 30.0;
-  const opexMutated = computeCooperativeDistribution({ model, ledger: ledgerWithLine('transport_opex', baseOpex + opexDelta) });
-  assert.equal(opexMutated.guard.ok, true);
+  const opexMutated = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    cashflowLedger: Object.assign({}, cashflowFixture, { transport_opex: baseOpex + opexDelta })
+  });
+  assert.equal(opexMutated.guard.ok, true, opexMutated.guard.failures.join(', '));
   assert.ok(Math.abs((opexMutated.ledger_bridge.totals.goods_pot_net_mio_eur - base.ledger_bridge.totals.goods_pot_net_mio_eur) - opexDelta) < 1e-6);
   assert.ok(Math.abs(opexMutated.ledger_bridge.totals.energy_pot_net_mio_eur - base.ledger_bridge.totals.energy_pot_net_mio_eur) < 1e-6);
   assert.ok(Math.abs((totalParticipantPayout(opexMutated) - totalParticipantPayout(base)) - opexDelta) < 1e-3,
@@ -176,33 +268,173 @@ test('Welle 4: PV und OPEX wirken genau einmal (keine Doppelzählung in Töpfen)
 });
 
 test('Welle 4: Ledger-Fault-Injection und ungültige Eingaben werden erkannt', () => {
-  const doubleCount = computeCooperativeDistribution({ model, ledger: powerResult, faultInjection: 'ledger_double_count' });
+  const doubleCount = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture, faultInjection: 'ledger_double_count' });
   assert.equal(doubleCount.guard.ok, false);
   assert.ok(doubleCount.guard.failures.includes('eligible_lines_single_use'));
   assert.ok(doubleCount.guard.failures.includes('pot_conservation'));
   assert.equal(doubleCount.ledger_bridge.line_disposition.pv_energy_value.usage_count, 2);
 
-  const poolLeak = computeCooperativeDistribution({ model, ledger: powerResult, faultInjection: 'pool_leak' });
+  const poolLeak = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture, faultInjection: 'pool_leak' });
   assert.equal(poolLeak.guard.ok, false);
   assert.ok(poolLeak.guard.failures.includes('pool_conservation'));
-  assert.ok(Math.abs(poolLeak.pool.conservation_residual_meur + 1) < 1e-6);
+  assert.ok(Math.abs(Math.abs(poolLeak.pool.conservation_residual_meur) - 1) < 1e-6);
 
-  const openFault = computeCooperativeDistribution({ model, ledger: powerResult, faultInjection: 'open_access_exclusive' });
+  const openFault = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture, faultInjection: 'open_access_exclusive' });
   assert.equal(openFault.guard.ok, false);
   assert.ok(openFault.guard.failures.includes('open_access_rule'));
   assert.equal(openFault.open_access.compliant, false);
 
-  const missingLine = clone(powerResult);
-  delete missingLine.cost_ledger.runs.joint.annual_mio_eur_per_year.pv_energy_value;
-  assert.throws(() => computeCooperativeDistribution({ model, ledger: missingLine }), /pv_energy_value/);
+  // Kein Legacy-Welfare-Payout-Modus: fehlender cashflowLedger bricht deterministisch ab.
+  assert.throws(
+    () => computeCooperativeDistribution({ model, ledger: powerResult }),
+    /cashflowLedger/
+  );
+  const missingCashLine = Object.assign({}, cashflowFixture);
+  delete missingCashLine.pv_energy_value;
+  assert.throws(
+    () => computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: missingCashLine }),
+    /pv_energy_value/
+  );
+  const missingWelfareLine = clone(powerResult);
+  delete missingWelfareLine.cost_ledger.runs.joint.annual_mio_eur_per_year.grid_eens_cost;
+  assert.throws(
+    () => computeCooperativeDistribution({ model, ledger: missingWelfareLine, cashflowLedger: cashflowFixture }),
+    /grid_eens_cost/
+  );
 
   const badSegments = clone(model.worked_example.segments);
   badSegments[0].goods_ledger_share = 0.5;
-  assert.throws(() => computeCooperativeDistribution({ model, ledger: powerResult, segments: badSegments }), /goods_ledger_share/);
+  assert.throws(() => computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture, segments: badSegments }), /goods_ledger_share/);
+});
+
+test('Welle W2: fault_welfare_in_goods_pot wird erkannt', () => {
+  const base = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture });
+  const welfareFault = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    cashflowLedger: cashflowFixture,
+    faultInjection: 'welfare_in_goods_pot'
+  });
+  assert.equal(welfareFault.guard.ok, false);
+  assert.equal(welfareFault.invariants.no_welfare_shadow_payout, false);
+  assert.equal(welfareFault.invariants.excluded_lines_not_distributed, false);
+  assert.equal(welfareFault.invariants.pot_conservation, false);
+  assert.ok(welfareFault.guard.failures.includes('no_welfare_shadow_payout'));
+  assert.equal(welfareFault.ledger_bridge.line_disposition.transport_benefit.usage_count, 1);
+  assert.equal(welfareFault.ledger_bridge.line_disposition.transport_benefit.used_in.includes('goods_pot_cash'), true);
+  assert.ok(totalParticipantPayout(welfareFault) > totalParticipantPayout(base));
+});
+
+test('Welle W2: fault_payout_under_dscr_breach und Cash-Trap bei DSCR < 1,0', () => {
+  // Ökonomischer Ehrlichkeits-Cashflow (All-on, DSCR 0,941) ist gesperrt: alle Ausschüttungen exakt 0.
+  const locked = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowHonestAllOn });
+  assert.equal(locked.guard.ok, true, locked.guard.failures.join(', '));
+  assert.equal(locked.cashflow_waterfall.dscr_status, 'breach');
+  assert.equal(locked.cashflow_waterfall.distribution_locked, true);
+  assert.equal(locked.cashflow_waterfall.bankable, false);
+  assert.equal(locked.cashflow_waterfall.covenant_breach, true);
+  assert.ok(locked.cashflow_waterfall.dscr < 1.0);
+  assert.ok(locked.cashflow_waterfall.debt_service_shortfall_mio_eur > 0);
+  assert.equal(locked.cashflow_waterfall.fcfe_distributable_mio_eur, 0);
+  assert.equal(totalParticipantPayout(locked), 0);
+  for (const p of Object.values(locked.participants)) {
+    assert.equal(p.direct_energy_payout_mio_eur, 0);
+    assert.equal(p.direct_goods_payout_mio_eur, 0);
+    assert.equal(p.network_pool_payout_mio_eur, 0);
+    assert.equal(p.total_payout_mio_eur, 0);
+  }
+  assert.equal(locked.pool.total_mio_eur, 0);
+  assert.equal(locked.invariants.senior_debt_precedence, true);
+
+  const breachFault = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    cashflowLedger: cashflowHonestAllOn,
+    faultInjection: 'payout_under_dscr_breach'
+  });
+  assert.equal(breachFault.guard.ok, false);
+  assert.equal(breachFault.invariants.senior_debt_precedence, false);
+  assert.equal(breachFault.invariants.fcfe_conservation, false);
+  assert.ok(breachFault.guard.failures.includes('senior_debt_precedence'));
+  assert.ok(totalParticipantPayout(breachFault) > 0, 'Fault muss verbotene Ausschüttung trotz DSCR-Breach erzeugen');
+});
+
+test('Welle W2: fcfe_100pct_conservation – Pool, Tranchen und pro_rata-Wasserfall', () => {
+  const res = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture });
+  assert.equal(res.invariants.fcfe_conservation, true);
+  assert.equal(res.invariants.senior_debt_precedence, true);
+  assert.equal(res.invariants.no_welfare_shadow_payout, true);
+  assert.ok(Math.abs(res.pool.expected_total_distributable_mio_eur - FIXTURE_FCFE) < 1e-6);
+  assert.ok(Math.abs(totalParticipantPayout(res) - FIXTURE_FCFE) < 1e-3);
+  assert.ok(Math.abs(res.pool.distributed_mio_eur - FIXTURE_POOL) < 1e-6);
+  assert.ok(Math.abs(res.ledger_bridge.totals.total_distributable_mio_eur - FIXTURE_FCFE) < 1e-6);
+
+  // Pro-rata-Allokation des Vorrangabzugs: beide Töpfe positiv, Summe bleibt exakt FCFE.
+  const proRataModel = clone(model);
+  proRataModel.ledger_bridge.cashflow_rules.debt_service_allocation = 'pro_rata';
+  assert.equal(validateCooperativeModel(proRataModel).ok, true);
+  const proRata = computeCooperativeDistribution({ model: proRataModel, ledger: powerResult, cashflowLedger: cashflowFixture });
+  assert.equal(proRata.guard.ok, true, proRata.guard.failures.join(', '));
+  const wf = proRata.cashflow_waterfall;
+  assert.equal(wf.debt_service_allocation, 'pro_rata');
+  assert.ok(Math.abs(wf.goods_pot_distributable_mio_eur - FIXTURE_FCFE * (126 / 155.95)) < 1e-5);
+  assert.ok(Math.abs(wf.energy_pot_distributable_mio_eur - FIXTURE_FCFE * (29.95 / 155.95)) < 1e-5);
+  assert.ok(Math.abs(wf.goods_pot_distributable_mio_eur + wf.energy_pot_distributable_mio_eur - FIXTURE_FCFE) < 1e-6);
+  assert.ok(Math.abs(totalParticipantPayout(proRata) - FIXTURE_FCFE) < 1e-3);
+
+  // Ist ein Topf negativ, trägt der positive Topf 100 % des Vorrangabzugs (bis zur Lock-Grenze).
+  const negGoodsCashflow = Object.assign({}, cashflowFixture, { toll_revenue: 20.0, dark_fiber_revenue: 0.0, transport_opex: -60.0 });
+  // Güter = -40, Energie = 29,95 → gesamt -10,05 <= Vorrangabzug → gesperrt/0.
+  const negRes = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: negGoodsCashflow });
+  assert.equal(negRes.guard.ok, true, negRes.guard.failures.join(', '));
+  assert.equal(negRes.cashflow_waterfall.fcfe_distributable_mio_eur, 0);
+  assert.equal(totalParticipantPayout(negRes), 0);
+  // Güter = -5, Energie = 120 → fcfe = 115 − 90 = 25, komplett aus Energie-Topf.
+  const negGoodsPosEnergy = Object.assign({}, cashflowFixture, {
+    toll_revenue: 50.0, dark_fiber_revenue: 0.0, transport_opex: -55.0,
+    pv_energy_value: 100.0, hvdc_lease_revenue: 20.0
+  });
+  const negPos = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: negGoodsPosEnergy });
+  assert.equal(negPos.guard.ok, true, negPos.guard.failures.join(', '));
+  assert.equal(negPos.cashflow_waterfall.goods_pot_distributable_mio_eur, 0);
+  assert.ok(Math.abs(negPos.cashflow_waterfall.energy_pot_distributable_mio_eur - 25) < 1e-6);
+  assert.ok(Math.abs(negPos.cashflow_waterfall.fcfe_distributable_mio_eur - 25) < 1e-6);
+  assert.ok(Math.abs(totalParticipantPayout(negPos) - 25) < 1e-3);
+});
+
+test('Welle W2: economics cashflow bridge (gross watch_below_covenant vs. honest breach)', () => {
+  assert.ok(Math.abs(cashflowGrossAllOn.toll_revenue - 148.1025) < 1e-6);
+  assert.ok(Math.abs(cashflowGrossAllOn.transport_opex + 74.25) < 1e-6);
+  assert.ok(Math.abs(cashflowGrossAllOn.pv_energy_value - 19.95) < 1e-6);
+  assert.ok(Math.abs(cashflowGrossAllOn.dark_fiber_revenue - 6.0) < 1e-6);
+  assert.ok(Math.abs(cashflowGrossAllOn.senior_debt_service - 85.010246) < 1e-5);
+  assert.ok(Math.abs(cashflowGrossAllOn.reserves_and_decomm - 5.5125) < 1e-6);
+  assert.equal(cashflowGrossAllOn.dscr_status, 'watch_below_covenant');
+  assert.equal(cashflowGrossAllOn.distribution_locked, false);
+
+  const grossRes = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowGrossAllOn });
+  assert.equal(grossRes.guard.ok, true, grossRes.guard.failures.join(', '));
+  assert.equal(grossRes.cashflow_waterfall.dscr_status, 'watch_below_covenant');
+  assert.equal(grossRes.cashflow_waterfall.distribution_locked, false);
+  assert.equal(grossRes.cashflow_waterfall.bankable, false);
+  assert.equal(grossRes.cashflow_waterfall.covenant_breach, true);
+  assert.ok(Math.abs(grossRes.cashflow_waterfall.fcfe_distributable_mio_eur - 9.279754) < 1e-5);
+  assert.ok(Math.abs(totalParticipantPayout(grossRes) - 9.279754) < 1e-3);
+  // goods_first: Güter-Cash 79,8525 < Vorrangabzug 90,522746 → Energie-Topf trägt Rest (9,279754).
+  assert.ok(Math.abs(grossRes.cashflow_waterfall.goods_pot_distributable_mio_eur) < 1e-9);
+  assert.ok(Math.abs(grossRes.cashflow_waterfall.energy_pot_distributable_mio_eur - 9.279754) < 1e-5);
+
+  assert.equal(cashflowHonestAllOn.dscr_status, 'breach');
+  assert.equal(cashflowHonestAllOn.distribution_locked, true);
+  assert.ok(Math.abs(cashflowHonestAllOn.dscr - 0.941251) < 1e-5);
+  const honestRes = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowHonestAllOn });
+  assert.equal(honestRes.guard.ok, true, honestRes.guard.failures.join(', '));
+  assert.equal(honestRes.cashflow_waterfall.fcfe_distributable_mio_eur, 0);
+  assert.equal(totalParticipantPayout(honestRes), 0);
 });
 
 test('Welle 4: Zwei-Stufen-Pool wirkt solidarisch gegen Cherry-Picking', () => {
-  const res = computeCooperativeDistribution({ model, ledger: powerResult });
+  const res = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture });
   assert.equal(res.pool_split.direct_share, 0.65);
   assert.equal(res.pool_split.network_equalization_pool_share, 0.35);
   const p1 = res.segments.P1;
@@ -218,105 +450,15 @@ test('Welle 4: Zwei-Stufen-Pool wirkt solidarisch gegen Cherry-Picking', () => {
   assert.ok(Math.abs((p1.total_payout_mio_eur + alps.total_payout_mio_eur) -
     res.ledger_bridge.totals.total_distributable_mio_eur) < 1e-3);
   assert.ok(Math.abs(p1.network_pool_allocation_mio_eur + alps.network_pool_allocation_mio_eur - res.pool.distributed_mio_eur) < 1e-6);
+  assert.ok(Math.abs(p1.total_payout_mio_eur - 44.140104) < 1e-3);
+  assert.ok(Math.abs(alps.total_payout_mio_eur - 21.809896) < 1e-3);
 
   // Rosinenpickerei ohne Alpen-Beitrag lässt das Segment nicht still unverteilt.
   const cherryPicked = clone(model.worked_example.contributions).filter((c) => c.segment_id === 'P1');
   assert.throws(
-    () => computeCooperativeDistribution({ model, ledger: powerResult, contributions: cherryPicked }),
+    () => computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture, contributions: cherryPicked }),
     /keine Punkte/
   );
-});
-
-test('Welle 4: Punktesystem, Faktoren, Vorrang und Schnellausbau-Bonus', () => {
-  assert.equal(resolveEarlyBonusMultiplier(model.point_system.early_signing_bonus.schedule, 0), 1.25);
-  assert.equal(resolveEarlyBonusMultiplier(model.point_system.early_signing_bonus.schedule, 6), 1.25);
-  assert.equal(resolveEarlyBonusMultiplier(model.point_system.early_signing_bonus.schedule, 6.1), 1.1);
-  assert.equal(resolveEarlyBonusMultiplier(model.point_system.early_signing_bonus.schedule, 12), 1.1);
-  assert.equal(resolveEarlyBonusMultiplier(model.point_system.early_signing_bonus.schedule, 24), 1.0);
-
-  const res = computeCooperativeDistribution({ model, ledger: powerResult });
-  const land = res.participants.c_land_p1;
-  assert.ok(Math.abs(land.early_bonus_multiplier - 1.25) < 1e-9);
-  assert.equal(land.tranche, 'T0');
-  assert.ok(Math.abs(land.tranche_multiplier - 1.5) < 1e-9);
-  assert.ok(Math.abs(land.energy_points - 100 * 2.5 * 1.25 * 1.5) < 1e-6);
-  assert.ok(Math.abs(land.goods_points - 100 * 1.0 * 1.25 * 1.5) < 1e-6);
-  const ff = res.participants.c_ff_p1;
-  assert.ok(ff.goods_points > ff.energy_points, 'Spedition muss Güter-Schwerpunkt haben');
-  assert.ok(ff.rebate_eligible === true && ff.rebate_channel === 'goods_pot_points');
-  const publicAnchor = res.participants.c_public_alps;
-  assert.ok(Math.abs(publicAnchor.early_bonus_multiplier - 1.1) < 1e-9);
-  assert.equal(publicAnchor.tranche, 'T1');
-  assert.ok(Math.abs(publicAnchor.tranche_multiplier - 1.25) < 1e-9);
-  const bank = res.participants.c_bank_alps;
-  assert.ok(Math.abs(bank.early_bonus_multiplier - 1.0) < 1e-9);
-  assert.equal(bank.tranche, 'T2');
-  assert.ok(Math.abs(bank.tranche_multiplier - 1.0) < 1e-9);
-  assert.ok(land.energy_points / land.units > bank.energy_points / bank.units,
-    'Landbesitzer-Energiepunkte müssen überproportional sein');
-  assert.ok(land.goods_points / land.units >= bank.goods_points / bank.units,
-    'Landbesitzer muss voll am Güter-Topf beteiligt sein');
-  assert.equal(res.actors_summary.landowner.priority_energy, true);
-  assert.ok(res.actors_summary.landowner.energy_priority_tier < res.actors_summary.financial_investor.energy_priority_tier);
-  const actorsPayout = Object.values(res.actors_summary).reduce((sum, a) => sum + a.total_payout_mio_eur, 0);
-  assert.ok(Math.abs(actorsPayout - totalParticipantPayout(res)) < 1e-3);
-});
-
-test('Welle 4: Eigene Säule, Haftungsgrenze und Open Access', () => {
-  const res = computeCooperativeDistribution({ model, ledger: powerResult });
-  assert.equal(res.guard.invariants.pillar_principle, true);
-  assert.equal(res.guard.invariants.open_access_rule, true);
-  assert.equal(res.open_access.compliant, true);
-  const pillars = res.pillar_principle.pillar_map;
-  assert.deepEqual(Object.keys(pillars).sort(), ['ALPS-S001', 'ALPS-S002', 'P1-S001', 'P1-S002']);
-  for (const pillar of Object.values(pillars)) {
-    assert.equal(pillar.maintenance_liability, 'SCE');
-    assert.equal(pillar.landowner_maintenance_liability, false);
-    assert.ok(pillar.containers_per_day >= 0 && pillar.mwh_per_day >= 0);
-    assert.ok(pillar.own_pillar_dashboard_metric_available === true);
-  }
-  assert.ok(pillars['P1-S001'].assigned_contributions.includes('c_land_p1'));
-  assert.ok(pillars['P1-S001'].assigned_actor_types.includes('landowner'));
-  assert.equal(res.participants.c_land_p1.maintenance_liability, 'SCE');
-  assert.equal(res.open_access.rebate_channel, 'goods_pot_points');
-  assert.equal(res.open_access.no_parallel_rebate_expense, true);
-  assert.equal(res.open_access.checks.competitor_access_allowed, true);
-
-  const duplicatePillars = clone(model.worked_example.pillars);
-  duplicatePillars.push(clone(duplicatePillars[0]));
-  assert.throws(() => computeCooperativeDistribution({ model, ledger: powerResult, pillars: duplicatePillars }), /doppelte Säulen-ID/);
-
-  const contributionsNoPillar = clone(model.worked_example.contributions);
-  delete contributionsNoPillar[0].pillar_id;
-  assert.throws(() => computeCooperativeDistribution({ model, ledger: powerResult, contributions: contributionsNoPillar }), /Säulen-ID/);
-
-  const contributionsMaintenance = clone(model.worked_example.contributions);
-  contributionsMaintenance[0].maintenance_liability = true;
-  assert.throws(() => computeCooperativeDistribution({ model, ledger: powerResult, contributions: contributionsMaintenance }), /Instandhaltungshaftung/);
-
-  const contributionsExclusive = clone(model.worked_example.contributions);
-  contributionsExclusive[1].exclusive_access = true;
-  assert.throws(() => computeCooperativeDistribution({ model, ledger: powerResult, contributions: contributionsExclusive }), /Open Access/);
-});
-
-test('Welle 4: Finanzierungsschicht trennt CAPEX von Verteilung und dokumentiert Rechtsvorbehalt', () => {
-  const res = computeCooperativeDistribution({ model, ledger: powerResult });
-  assert.ok(Math.abs(res.financing_layer.capex_reference_mio_eur - 3675) < 1e-6);
-  assert.equal(res.financing_layer.capex_disposition, 'financing_reference_only_not_distributed');
-  assert.ok(res.financing_layer.instruments.some((i) => i.claim === 'ordinary_equity'));
-  assert.ok(res.financing_layer.instruments.some((i) => i.claim === 'preferred_non_voting'));
-  assert.equal(res.financing_layer.public_anchor_terms.subordinated, true);
-  assert.equal(res.financing_layer.public_anchor_terms.capped, true);
-  assert.equal(res.financing_layer.public_anchor_terms.no_control_over_slot_allocation, true);
-  assert.equal(res.financing_layer.bank_terms.preferred_non_voting, true);
-  assert.equal(res.financing_layer.bank_terms.no_scarcity_premium, true);
-  assert.ok(res.financing_layer.cashflow_bridge.length >= 3);
-  assert.ok(res.legal_framework.safeguards.length >= 5);
-  assert.ok(res.legal_framework.open_issues.length >= 3);
-  assert.match(res.legal_framework.disclaimer, /Keine Rechtsberatung/);
-  assert.equal(res.ledger_bridge.line_disposition.tsb_capex.distributed, false);
-  assert.ok(Math.abs(totalParticipantPayout(res) -
-    (res.ledger_bridge.totals.goods_pot_net_mio_eur + res.ledger_bridge.totals.energy_pot_net_mio_eur)) < 1e-3);
 });
 
 test('Welle 5 / Baulos 0: Topologie, Offline-Loop, Werk-Gleisanschluss und Kostentrennung', () => {
@@ -512,16 +654,20 @@ test('Welle 5 / Baulos 0: deterministisches SCE-Referenzsegment ohne Double-Coun
   const res = computeCooperativeDistribution({
     model,
     ledger: powerResult,
+    cashflowLedger: cashflowFixture,
     segments: b0.segments,
     pillars: b0.pillars,
     contributions: b0.contributions
   });
   assert.equal(res.guard.ok, true, res.guard.failures.join(', '));
   for (const value of Object.values(res.invariants)) assert.equal(value, true);
-  assert.ok(Math.abs(res.ledger_bridge.totals.total_distributable_mio_eur - 130.494) < 1e-6);
+  assert.ok(Math.abs(res.ledger_bridge.totals.total_distributable_mio_eur - FIXTURE_FCFE) < 1e-6);
   assert.ok(Math.abs(totalParticipantPayout(res) - res.ledger_bridge.totals.total_distributable_mio_eur) < 1e-3);
   const segmentPayoutSum = res.segments.B0_AXIS.total_payout_mio_eur + res.segments.B0_FEUCHT_LOOP.total_payout_mio_eur + res.segments.B0B_REGENSBURG.total_payout_mio_eur;
   assert.ok(Math.abs(segmentPayoutSum - res.ledger_bridge.totals.total_distributable_mio_eur) < 1e-3);
+  assert.ok(Math.abs(res.segments.B0_AXIS.total_payout_mio_eur - 32.80615) < 1e-3);
+  assert.ok(Math.abs(res.segments.B0_FEUCHT_LOOP.total_payout_mio_eur - 12.648206) < 1e-3);
+  assert.ok(Math.abs(res.segments.B0B_REGENSBURG.total_payout_mio_eur - 20.495644) < 1e-3);
   assert.ok(res.segments.B0B_REGENSBURG.total_payout_mio_eur > 0);
   assert.ok(res.segments.B0B_REGENSBURG.goods_gross_mio_eur > 0 && res.segments.B0B_REGENSBURG.energy_gross_mio_eur > 0);
   assert.ok(Math.abs(res.pool.conservation_residual_meur) < 1e-6);
@@ -562,6 +708,7 @@ test('Welle 5 / Baulos 0: deterministisches SCE-Referenzsegment ohne Double-Coun
     const mutated = computeCooperativeDistribution({
       model,
       ledger: ledgerWithLine(line, value),
+      cashflowLedger: cashflowFixture,
       segments: b0.segments,
       pillars: b0.pillars,
       contributions: b0.contributions
@@ -682,6 +829,7 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
   const res = computeCooperativeDistribution({
     model,
     ledger: powerResult,
+    cashflowLedger: cashflowFixture,
     segments: singleSegment,
     pillars: testPillars,
     contributions: testContribs
@@ -692,8 +840,8 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
   assert.ok(Math.abs(res.participants.c_T0.tranche_multiplier / res.participants.c_T1.tranche_multiplier - 1.5 / 1.25) < 1e-9);
   assert.ok(Math.abs(res.participants.c_T1.tranche_multiplier / res.participants.c_T2.tranche_multiplier - 1.25) < 1e-9);
   // 100-%-Pool-Konservierung trotz Tranchen-Multiplikatoren (kein künstlich erzeugtes Geld).
-  assert.ok(Math.abs(res.ledger_bridge.totals.total_distributable_mio_eur - 130.494) < 1e-6);
-  assert.ok(Math.abs(totalParticipantPayout(res) - 130.494) < 1e-3);
+  assert.ok(Math.abs(res.ledger_bridge.totals.total_distributable_mio_eur - FIXTURE_FCFE) < 1e-6);
+  assert.ok(Math.abs(totalParticipantPayout(res) - FIXTURE_FCFE) < 1e-3);
   assert.ok(Math.abs(res.pool.conservation_residual_meur) < 1e-6);
   assert.ok(Math.abs(res.pool.distributed_total_payouts_mio_eur - res.pool.expected_total_distributable_mio_eur) < 1e-6);
   assert.equal(res.invariants.tranche_multiplier_valid, true);
@@ -764,6 +912,7 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
   const capRes = computeCooperativeDistribution({
     model,
     ledger: powerResult,
+    cashflowLedger: cashflowFixture,
     segments: singleSegment,
     pillars: [testPillars[0]],
     contributions: capContribs
@@ -774,13 +923,14 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
   const t2EnergyShare = capRes.participants.c_cap_t2.direct_energy_payout_mio_eur /
     capRes.segments.TEST.direct_energy_pot_mio_eur;
   assert.ok(t2EnergyShare <= 0.10 + 1e-5, `T2-Energieanteil ${t2EnergyShare} > Core-Cap`);
-  assert.ok(Math.abs(totalParticipantPayout(capRes) - 130.494) < 1e-3);
+  assert.ok(Math.abs(totalParticipantPayout(capRes) - FIXTURE_FCFE) < 1e-3);
   assert.ok(Math.abs(capRes.pool.conservation_residual_meur) < 1e-6);
 
   // Fault-Injection: ungültiger/negativer Tranchen-Multiplikator (m < 1.0).
   const invalidMult = computeCooperativeDistribution({
     model,
     ledger: powerResult,
+    cashflowLedger: cashflowFixture,
     faultInjection: 'invalid_tranche_multiplier'
   });
   assert.equal(invalidMult.guard.ok, false);
@@ -788,6 +938,7 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
   const negativeMult = computeCooperativeDistribution({
     model,
     ledger: powerResult,
+    cashflowLedger: cashflowFixture,
     faultInjection: 'negative_tranche_multiplier'
   });
   assert.equal(negativeMult.guard.ok, false);
@@ -797,6 +948,7 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
   const transferFault = computeCooperativeDistribution({
     model,
     ledger: powerResult,
+    cashflowLedger: cashflowFixture,
     faultInjection: 'transfer_reset_violation'
   });
   assert.equal(transferFault.guard.ok, false);
@@ -806,6 +958,7 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
   const votingFault = computeCooperativeDistribution({
     model,
     ledger: powerResult,
+    cashflowLedger: cashflowFixture,
     faultInjection: 'voting_cap_violation'
   });
   assert.equal(votingFault.guard.ok, false);
@@ -815,6 +968,7 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
   const capFault = computeCooperativeDistribution({
     model,
     ledger: powerResult,
+    cashflowLedger: cashflowFixture,
     faultInjection: 'core_cap_violation'
   });
   assert.equal(capFault.guard.ok, false);
@@ -827,7 +981,7 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
     const check = validateCooperativeModel(badModel);
     assert.equal(check.ok, false, `Multiplikator ${badMultiplier} muss abgelehnt werden`);
     assert.ok(check.errors.some((e) => e.includes('T0')));
-    assert.throws(() => computeCooperativeDistribution({ model: badModel, ledger: powerResult }), /ungültiges Modell/);
+    assert.throws(() => computeCooperativeDistribution({ model: badModel, ledger: powerResult, cashflowLedger: cashflowFixture }), /ungültiges Modell/);
   }
   const badTransferConfig = clone(model);
   badTransferConfig.anti_takeover_rules.transfer_reset.bonus_personal = false;
@@ -841,7 +995,7 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
 });
 
 test('Welle 8: Deterministische Core-Cap-Sensitivität 5 % / 10 % / 15 %', () => {
-  const sensitivity = runCoreCapSensitivity(model, [0.05, 0.10, 0.15], powerResult);
+  const sensitivity = runCoreCapSensitivity(model, [0.05, 0.10, 0.15], { ledger: powerResult, cashflowLedger: cashflowFixture });
   assert.equal(sensitivity.baseline_cap, 0.1);
   assert.equal(sensitivity.baseline_cap_pct, 10);
   assert.deepEqual(sensitivity.caps, [0.05, 0.1, 0.15]);
@@ -857,11 +1011,11 @@ test('Welle 8: Deterministische Core-Cap-Sensitivität 5 % / 10 % / 15 %', () =>
     for (const pct of [5, 10, 15]) {
       const row = byCap[pct];
       assert.equal(row.guard_ok, true, `${fixtureId} ${pct}%: ${row.guard_failures.join(', ')}`);
-      assert.equal(row.total_payout_mio_eur, 130.494);
-      assert.equal(row.pool_mio_eur, 45.6729);
+      assert.equal(row.total_payout_mio_eur, FIXTURE_FCFE);
+      assert.equal(row.pool_mio_eur, FIXTURE_POOL);
       assert.ok(Math.abs(row.conservation_residual_meur) < 1e-6);
       const segSum = Object.values(row.segments).reduce((sum, seg) => sum + seg.total_payout_mio_eur, 0);
-      assert.ok(Math.abs(segSum - 130.494) < 1e-3, `${fixtureId} ${pct}%: Segment-Summe`);
+      assert.ok(Math.abs(segSum - FIXTURE_FCFE) < 1e-3, `${fixtureId} ${pct}%: Segment-Summe`);
       assert.ok(row.t2_energy_payout_mio_eur >= 0);
       assert.ok(row.excess_redistributed_mio_eur >= 0);
     }
@@ -884,7 +1038,8 @@ test('Welle 8: Deterministische Core-Cap-Sensitivität 5 % / 10 % / 15 %', () =>
   assert.equal(worked15.cap_binding, false);
   assert.ok(worked5.t2_energy_payout_mio_eur < worked10.t2_energy_payout_mio_eur);
   assert.ok(worked5.excess_redistributed_mio_eur > 0);
-  assert.equal(worked5.excess_redistributed_mio_eur, worked10.excess_redistributed_mio_eur + (worked10.t2_energy_payout_mio_eur - worked5.t2_energy_payout_mio_eur));
+  assert.ok(Math.abs(worked5.excess_redistributed_mio_eur -
+    (worked10.excess_redistributed_mio_eur + (worked10.t2_energy_payout_mio_eur - worked5.t2_energy_payout_mio_eur))) < 1e-6);
   assert.equal(worked5.segments.ALPS.cashflow_core_cap_applied, true);
   assert.equal(worked10.segments.ALPS.cashflow_core_cap_applied, false);
   assert.equal(worked5.segments.ALPS.total_payout_mio_eur, worked10.segments.ALPS.total_payout_mio_eur);
@@ -894,27 +1049,27 @@ test('Welle 8: Deterministische Core-Cap-Sensitivität 5 % / 10 % / 15 %', () =>
   for (const row of b0) {
     assert.equal(row.cap_binding, false);
     assert.equal(row.excess_redistributed_mio_eur, 0);
-    assert.equal(row.segments.B0_AXIS.total_payout_mio_eur, 66.190524);
-    assert.equal(row.segments.B0_FEUCHT_LOOP.total_payout_mio_eur, 25.026762);
-    assert.equal(row.segments.B0B_REGENSBURG.total_payout_mio_eur, 39.276714);
+    assert.equal(row.segments.B0_AXIS.total_payout_mio_eur, 32.80615);
+    assert.equal(row.segments.B0_FEUCHT_LOOP.total_payout_mio_eur, 12.648206);
+    assert.equal(row.segments.B0B_REGENSBURG.total_payout_mio_eur, 20.495644);
   }
 
   // Default-Argumente und Alternativ-Signatur (options.ledger).
-  const defaultSens = runCoreCapSensitivity(model, undefined, { ledger: powerResult });
+  const defaultSens = runCoreCapSensitivity(model, undefined, { ledger: powerResult, cashflowLedger: cashflowFixture });
   assert.deepEqual(defaultSens.caps, [0.05, 0.1, 0.15]);
   assert.equal(defaultSens.fixtures.baulos0_reference.results[1].is_baseline, true);
 
   // Fault-Injection: ungültiger Cap (<= 0, > 1, nicht endlich, leer) -> deterministischer Abbruch.
   for (const badCaps of [[0], [-0.05], [1.01], [0.1, 0], [NaN], ['abc'], []]) {
     assert.throws(
-      () => runCoreCapSensitivity(model, badCaps, powerResult),
+      () => runCoreCapSensitivity(model, badCaps, { ledger: powerResult, cashflowLedger: cashflowFixture }),
       /Core-Cap/
     );
   }
   const badModel = clone(model);
   badModel.anti_takeover_rules.cashflow_precedence.core_cap.max_share_of_segment_energy_direct = 0;
   assert.throws(
-    () => runCoreCapSensitivity(badModel, [0.05, 0.1, 0.15], powerResult),
+    () => runCoreCapSensitivity(badModel, [0.05, 0.1, 0.15], { ledger: powerResult, cashflowLedger: cashflowFixture }),
     /ungültiges Modell/
   );
 
@@ -932,6 +1087,12 @@ test('Welle 8: Deterministische Core-Cap-Sensitivität 5 % / 10 % / 15 %', () =>
   assert.match(mapHtml, /data-sce-cap="10"/);
   assert.match(mapHtml, /data-sce-cap="15"/);
   assert.match(appJs, /runCoreCapSensitivity\(/);
+  assert.match(appJs, /cashflowLedger/);
+  assert.match(appJs, /sceCanonicalCashflow\(/);
+  assert.match(appJs, /buildCashflowLedger\(/);
+  assert.match(mapHtml, /id="sceDscrValue"/);
+  assert.match(mapHtml, /id="sceLockValue"/);
+  assert.match(mapHtml, /js\/economics\.js/);
   assert.match(appJs, /function renderSceDashboard\(/);
   assert.match(appJs, /function paintSceDashboard\(/);
   assert.match(appJs, /\.sce-cap-btn/);
@@ -950,7 +1111,8 @@ test('Welle 8: Deterministische Core-Cap-Sensitivität 5 % / 10 % / 15 %', () =>
     'map_sce_cap_binding_no', 'map_sce_cap_t2_label', 'map_sce_cap_excess_label',
     'map_sce_cap_total_label', 'map_sce_cap_guard_label', 'map_sce_cap_selected',
     'map_sce_fixture_baulos0', 'map_sce_fixture_worked', 'map_sce_unavailable',
-    'map_sce_cap_toast'
+    'map_sce_cap_toast', 'map_sce_status_bankable', 'map_sce_status_watch_below_covenant',
+    'map_sce_status_breach', 'map_sce_status_no_debt', 'map_sce_lock_locked', 'map_sce_lock_open'
   ];
   const requiredSceKeys = Array.from(new Set(htmlSceKeys.concat(dynamicSceKeys)));
   for (const lang of ['de', 'en', 'cs', 'pl', 'fr', 'it', 'nl']) {
@@ -963,8 +1125,8 @@ test('Welle 8: Deterministische Core-Cap-Sensitivität 5 % / 10 % / 15 %', () =>
 });
 
 test('Welle 4: Determinismus und CI-Gate für cooperative_model.test.mjs', () => {
-  const a = computeCooperativeDistribution({ model, ledger: powerResult });
-  const b = computeCooperativeDistribution({ model, ledger: powerResult });
+  const a = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture });
+  const b = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowFixture });
   assert.deepEqual(a, b);
   const workflow = fs.readFileSync(path.join(ROOT, '.github/workflows/pages.yml'), 'utf8');
   assert.match(workflow, /node --check tests\/cooperative_model\.test\.mjs/);

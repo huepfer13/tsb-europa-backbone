@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "title": "M1 Monte-Carlo-Unsicherheitsanalyse P1-Referenzkorridor (TSB Europa-Backbone)",
   "seed": 20261225,
   "n_samples": 10000,
@@ -251,6 +251,86 @@
       "hvdc": true,
       "fiber": true,
       "risk_buffer": 1.25
+    },
+    "honest_base": {
+      "label": "Ehrlich: Basis + 13,36 % Abzug (Rebound 10 % + Trichter 3,36 %) + Bauzeit 3,5 J. (4 Jahre S-Kurve)",
+      "pv": false,
+      "hvdc": false,
+      "fiber": false,
+      "risk_buffer": 1.0,
+      "honest": true,
+      "deduction_pct": 13.36,
+      "rebound_pct": 10.0,
+      "funnel_backpressure_pct": 3.36,
+      "construction": true,
+      "construction_years": 3.5,
+      "construction_curve": [
+        0.2,
+        0.35,
+        0.3,
+        0.15
+      ],
+      "ramp_up_years": 0
+    },
+    "honest_all_on": {
+      "label": "Ehrlich: alle drei Multi-Utility-Optionen + 13,36 % Abzug + Bauzeit 3,5 J.",
+      "pv": true,
+      "hvdc": true,
+      "fiber": true,
+      "risk_buffer": 1.0,
+      "honest": true,
+      "deduction_pct": 13.36,
+      "rebound_pct": 10.0,
+      "funnel_backpressure_pct": 3.36,
+      "construction": true,
+      "construction_years": 3.5,
+      "construction_curve": [
+        0.2,
+        0.35,
+        0.3,
+        0.15
+      ],
+      "ramp_up_years": 0
+    },
+    "honest_all_on_risk_buffer": {
+      "label": "Ehrlich: alle drei Multi-Utility-Optionen + 25 % Risiko-Puffer + 13,36 % Abzug + Bauzeit 3,5 J.",
+      "pv": true,
+      "hvdc": true,
+      "fiber": true,
+      "risk_buffer": 1.25,
+      "honest": true,
+      "deduction_pct": 13.36,
+      "rebound_pct": 10.0,
+      "funnel_backpressure_pct": 3.36,
+      "construction": true,
+      "construction_years": 3.5,
+      "construction_curve": [
+        0.2,
+        0.35,
+        0.3,
+        0.15
+      ],
+      "ramp_up_years": 0
+    },
+    "honest_all_on_rampup": {
+      "label": "Ehrlich: alle drei Optionen + 25 % Risiko-Puffer + 13,36 % Abzug + Bauzeit 3,5 J. + 3 Jahre Ramp-up",
+      "pv": true,
+      "hvdc": true,
+      "fiber": true,
+      "risk_buffer": 1.25,
+      "honest": true,
+      "deduction_pct": 13.36,
+      "rebound_pct": 10.0,
+      "funnel_backpressure_pct": 3.36,
+      "construction": true,
+      "construction_years": 3.5,
+      "construction_curve": [
+        0.2,
+        0.35,
+        0.3,
+        0.15
+      ],
+      "ramp_up_years": 3
     }
   },
   "deterministic_reference": "data/cost_model.json → computed_results",
@@ -294,8 +374,38 @@
         "tco_tsb_60_mio_eur": "tco_tsb_60_mio_eur",
         "nki_pv_60_mio_eur": "nki_pv_60_mio_eur"
       }
+    },
+    {
+      "scenario": "honest_base",
+      "ref": "honest_reference",
+      "expected": {
+        "nki_pv_60_mio_eur": "combined_honest_nki_mio_eur",
+        "bcr_60": "combined_honest_bcr"
+      }
+    },
+    {
+      "scenario": "honest_all_on",
+      "ref": "financial_reference.all_on_honest.financial",
+      "expected": {
+        "fnpv_4_mio_eur": "fnpvC",
+        "min_dscr": "minDscr",
+        "funding_gap_pct": "fundingGapPct",
+        "ebitda_year1_mio_eur": "ebitdaYear1",
+        "total_capex_mio_eur": "totalCapex"
+      }
+    },
+    {
+      "scenario": "honest_base",
+      "ref": "financial_reference.base_honest.financial",
+      "expected": {
+        "fnpv_4_mio_eur": "fnpvC",
+        "min_dscr": "minDscr",
+        "funding_gap_pct": "fundingGapPct",
+        "ebitda_year1_mio_eur": "ebitdaYear1",
+        "total_capex_mio_eur": "totalCapex"
+      }
     }
   ],
   "output": "data/uncertainty_summary.json",
-  "notes": "Eigene Simulationsparameter sind [Modellannahme] (src_17, src_18, src_23–src_26). Monte-Carlo-Pfade sind Szenario-Wahrscheinlichkeiten unter Annahmen, keine frequentistischen Prognosen. PTDF/EENS/VoLL und Wardrop/Queuing bleiben M2."
+  "notes": "Eigene Simulationsparameter sind [Modellannahme] (src_17, src_18, src_23–src_26). Monte-Carlo-Pfade sind Szenario-Wahrscheinlichkeiten unter Annahmen, keine frequentistischen Prognosen. PTDF/EENS/VoLL und Wardrop/Queuing bleiben M2. W3: Ehrliche MC-Szenarien (honest_base, honest_all_on, honest_all_on_risk_buffer, honest_all_on_rampup) integrieren 13,36 % Abzug, 4 diskrete Baujahre und optionalen 3-Jahres-Ramp-up; FNPV @ 4 % und P(DSCR >= 1,2) werden aus demselben Cashflow-Wasserfall wie js/economics.js berechnet; MC-TCO wird für TSB und Bahn mit demselben Diskontsatz symmetrisch diskontiert."
 }

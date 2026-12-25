@@ -28,6 +28,7 @@
   <script defer src="js/contact.js"></script>
   <script defer src="js/simulation.js"></script>
   <script defer src="js/power_simulation.js"></script>
+  <script defer src="js/economics.js"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -378,6 +379,12 @@
             <span class="sce-kicker" data-i18n="map_sce_badge">Genossenschaftsmodell</span>
             <span id="sceGuardState" class="sce-guard-ok" data-i18n="map_sce_loading">SCE-Kennzahlen werden berechnet …</span>
           </div>
+          <div class="sce-cashflow" id="sceCashflow">
+            <div class="sce-cf-item"><span data-i18n="map_sce_dscr_label">Min-DSCR (Cashflow-Ledger)</span><strong id="sceDscrValue">–</strong></div>
+            <div class="sce-cf-item"><span data-i18n="map_sce_dscr_status_label">DSCR-Status</span><strong id="sceDscrStatusValue">–</strong></div>
+            <div class="sce-cf-item"><span data-i18n="map_sce_lock_label">Cash-Trap / Verteilung</span><strong id="sceLockValue">–</strong></div>
+            <div class="sce-cf-item"><span data-i18n="map_sce_fcfe_label">Verteilbares FCFE (Mio. €)</span><strong id="sceFcfeValue">–</strong></div>
+          </div>
           <div class="sce-subhead" data-i18n="map_sce_tranches_title">Tranchen-Staffel im Baulos-0-Referenzsegment</div>
           <div id="sceTrancheGrid" class="sce-tranche-grid"></div>
           <div class="sce-subhead" data-i18n="map_sce_anti_title">Anti-Finanzhai-Schutzregeln</div>
@@ -402,7 +409,7 @@
             <button class="sce-cap-btn" type="button" data-sce-cap="15" aria-pressed="false" data-i18n="map_sce_cap_15">15 %</button>
           </div>
           <div id="sceCapDetail" class="sce-cap-detail" aria-live="polite"></div>
-          <p class="sce-note" data-i18n="map_sce_note">Deterministische Core-Cap-Sensitivität: 5 % / 10 % / 15 %; der Cap begrenzt T2 im direkten Energie-Topf je Segment, die 100-%-Pool-Konservierung bleibt erhalten.</p>
+          <p class="sce-note" data-i18n="map_sce_note">Die Verteilung speist sich ausschließlich aus realen Cashflows nach Betriebskosten, vorrangigem Schuldendienst und Rücklagen. Bei DSCR &lt; 1,0 greift die Cash-Trap (alle Ausschüttungen 0); Wohlfahrts-Schattenpreise (transport_benefit) sind gesperrt.</p>
         </div>
       </section>
 

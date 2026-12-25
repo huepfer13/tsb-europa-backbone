@@ -122,6 +122,156 @@ def pct(vals: list[float], q: float) -> float:
 # ---------------------------------------------------------------------------
 # Deterministisches Modell (identisch zu cost_model.json / paper.js)
 # ---------------------------------------------------------------------------
+def _construction_curve(scen: dict) -> list[float]:
+    curve = scen.get("construction_curve") or [0.20, 0.35, 0.30, 0.15]
+    vals = [max(0.0, float(x)) for x in curve]
+    total = sum(vals)
+    if total <= 0:
+        return [1.0]
+    return [x / total for x in vals]
+
+
+def _annuity(principal: float, rate: float, years: int) -> float:
+    if principal <= 0 or years <= 0:
+        return 0.0
+    if abs(rate) < 1e-12:
+        return principal / years
+    factor = (1.0 + rate) ** years
+    return principal * (rate * factor) / (factor - 1.0)
+
+
+def compute_financial(calc: dict, mu: dict, v: dict, scen: dict, *,
+                      gross: float, net: float, opex: float,
+                      pv_rev: float, fiber_rev: float, base_toll_rev: float) -> dict:
+    """Betriebswirtschaftlicher Cashflow-Wasserfall (identisch zu js/economics.js, 4 % real)."""
+    fin_cfg = calc.get("financial") or {}
+    fleet_cfg = calc.get("fleet_and_recapex") or {}
+    horizon = int(calc["horizon_years"])
+    r_fin = float(fin_cfg.get("discount_rate_fin", 0.04))
+    curve = _construction_curve({"construction_curve": fin_cfg.get("construction_curve")})
+    n_build = len(curve)
+    fleet_capex = float(fleet_cfg.get("fleet_capex_mio_eur",
+                        float(fleet_cfg.get("fleet_units_base", 500)) * float(fleet_cfg.get("fleet_unit_cost_mio_eur", 0.6))))
+    total_capex = net + fleet_capex
+    debt_amount = total_capex * float(fin_cfg.get("debt_share_pct", 40.0)) / 100.0
+    grant_amount = total_capex * float(fin_cfg.get("grant_share_pct", 10.0)) / 100.0
+    r_debt = float(fin_cfg.get("debt_interest_rate", 0.04))
+    tenor = max(0, int(fin_cfg.get("debt_tenor_years", 30)))
+    annuity = _annuity(debt_amount, r_debt, tenor)
+    gross_infra = gross
+    decomm_annual = gross_infra * float(fin_cfg.get("decommissioning_reserve_pct_infra_capex", 0.15)) / 100.0
+    dep_infra = net / horizon if horizon > 0 else 0.0
+    fleet_life = float(fleet_cfg.get("fleet_lifespan_years", 20))
+    dep_fleet = fleet_capex / fleet_life if fleet_life > 0 else 0.0
+    ctrl_share = float(fleet_cfg.get("control_power_electronics_share_infra_capex", 0.10))
+    stator_share = float(fleet_cfg.get("stator_components_share_infra_capex", 0.08))
+    tax_rate = float(fin_cfg.get("corporate_tax_rate", 0.30))
+    lockup = float(fin_cfg.get("lockup_dscr_threshold", 1.0))
+    covenant = float(fin_cfg.get("min_dscr_covenant", 1.2))
+    deduction_pct = float(scen.get("deduction_pct", scen.get("rebound_pct", 0.0)))
+    shift_factor = max(0.0, 1.0 - deduction_pct / 100.0)
+    toll_revenue = base_toll_rev * shift_factor
+    ramp_years = float(scen.get("ramp_up_years", 0) or 0)
+    rows = []
+    for t in range(n_build):
+        rows.append({"t": t, "project_cashflow": -total_capex * curve[t], "capex": total_capex * curve[t], "recapex": 0.0})
+    debt_balance = debt_amount
+    loss_cf = 0.0
+    min_dscr = None
+    any_locked = False
+    debt_shortfall = 0.0
+    pv_capex = sum((total_capex * curve[t]) / ((1.0 + r_fin) ** t) for t in range(n_build))
+    pv_net_rev = 0.0
+    fnpv = sum(-total_capex * curve[t] / ((1.0 + r_fin) ** t) for t in range(n_build))
+    total_fcfe = 0.0
+    for op_y in range(1, horizon + 1):
+        t = n_build + op_y - 1
+        ramp_weight = min(1.0, op_y / ramp_years) if ramp_years > 0 else 1.0
+        revenue = toll_revenue * ramp_weight + pv_rev + fiber_rev
+        ebitda = revenue - opex
+        recapex = 0.0
+        if op_y == 20 or op_y == 40:
+            recapex += fleet_capex + gross_infra * ctrl_share
+        if op_y == 30:
+            recapex += gross_infra * stator_share
+        interest = 0.0
+        principal = 0.0
+        ds = 0.0
+        if op_y <= tenor and debt_balance > 1e-9:
+            interest = debt_balance * r_debt
+            principal = min(debt_balance, annuity - interest)
+            if principal < 0:
+                principal = 0.0
+            ds = interest + principal
+            debt_balance -= principal
+            if debt_balance < 1e-9:
+                debt_balance = 0.0
+        ebt = ebitda - dep_infra - dep_fleet - interest
+        if ebt < 0:
+            loss_cf += -ebt
+            tax = 0.0
+        else:
+            taxable = max(0.0, ebt - loss_cf)
+            loss_cf = max(0.0, loss_cf - ebt)
+            tax = taxable * tax_rate
+        cfads = ebitda - tax
+        reserves = recapex + decomm_annual
+        if ds > 0:
+            dscr = cfads / ds
+            if min_dscr is None or dscr < min_dscr:
+                min_dscr = dscr
+            locked = dscr < lockup
+            shortfall = max(0.0, ds - cfads) if dscr < lockup else 0.0
+        else:
+            dscr = None
+            locked = False
+            shortfall = 0.0
+        if locked:
+            any_locked = True
+        fcfe = 0.0 if locked else max(0.0, cfads - ds - reserves)
+        debt_shortfall += shortfall
+        project_cf = ebitda - tax - recapex - decomm_annual
+        pv_capex += recapex / ((1.0 + r_fin) ** t)
+        pv_net_rev += (ebitda - tax - decomm_annual) / ((1.0 + r_fin) ** t)
+        fnpv += project_cf / ((1.0 + r_fin) ** t)
+        total_fcfe += fcfe
+        if op_y == 1:
+            ebitda_y1 = ebitda
+            fcfe_y1 = fcfe
+    funding_gap = max(0.0, pv_capex - pv_net_rev)
+    funding_gap_pct = max(0.0, min(100.0, (funding_gap / pv_capex * 100.0) if pv_capex > 0 else 0.0))
+    if min_dscr is None:
+        status = "no_debt"
+        bankable = True
+    elif min_dscr < lockup:
+        status = "breach"
+        bankable = False
+    elif min_dscr < covenant:
+        status = "watch_below_covenant"
+        bankable = False
+    else:
+        status = "bankable"
+        bankable = True
+    return {
+        "total_capex_mio_eur": total_capex,
+        "fleet_capex_mio_eur": fleet_capex,
+        "debt_amount_mio_eur": debt_amount,
+        "grant_amount_mio_eur": grant_amount,
+        "annual_debt_service_mio_eur": annuity,
+        "ebitda_year1_mio_eur": ebitda_y1,
+        "fcfe_year1_mio_eur": fcfe_y1,
+        "min_dscr": min_dscr,
+        "dscr_status": status,
+        "bankable": bankable,
+        "distribution_locked": any_locked,
+        "fnpv_4_mio_eur": fnpv,
+        "funding_gap_mio_eur": funding_gap,
+        "funding_gap_pct": funding_gap_pct,
+        "debt_service_shortfall_mio_eur": debt_shortfall,
+        "total_fcfe_mio_eur": total_fcfe,
+    }
+
+
 def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     length = calc["length_km"]
     # Risiko-Puffer einheitlich auf den gesamten Basis-CAPEX inkl. Knoten
@@ -146,13 +296,84 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     pv_benefits = annual_benefit * pv_factor
     pv_costs = net + opex * pv_factor
     nki = pv_benefits - pv_costs
+    bcr = pv_benefits / pv_costs if pv_costs > 0 else None
+
+    # Symmetrisch diskontierter TCO-Vergleich: TSB und Bahnreferenz mit demselben Diskontsatz r.
+    rail_ref = calc["rail_reference"]
+    rail_capex = float(rail_ref.get("capex_base_mio_eur", 6800.0))
+    rail_opex_annual = rail_capex * float(rail_ref.get("opex_pct_capex", 4.5)) / 100.0
+    if rail_ref.get("tco_60_mio_eur"):
+        derived_annual = (float(rail_ref["tco_60_mio_eur"]) - rail_capex) / calc["horizon_years"]
+        if derived_annual > 0:
+            rail_opex_annual = derived_annual
+    tco_tsb_discounted = net + opex * pv_factor - (pv_rev + fiber_rev) * pv_factor
+    tco_rail_discounted = rail_capex + rail_opex_annual * pv_factor
+    tco_rail_60 = rail_capex + rail_opex_annual * calc["horizon_years"]
+    tco_adv_discounted = tco_rail_discounted - tco_tsb_discounted
+
+    honest = scen.get("honest") is True
+    if honest:
+        deduction_pct = float(scen.get("deduction_pct", scen.get("rebound_pct", 0.0)))
+        shift_factor = max(0.0, 1.0 - deduction_pct / 100.0)
+        honest_trips = trips * shift_factor
+        honest_toll_rev = base_rev * shift_factor
+        honest_revenue = honest_toll_rev + pv_rev + fiber_rev
+        honest_surplus = honest_revenue - opex
+        payback = net / honest_surplus if honest_surplus > 0 else None
+        honest_benefit = honest_trips * length * (calc["co2_saved_t_per_truck_km"] * v["co2_price_eur_per_t"] + calc["external_cost_saved_eur_per_truck_km"]) / 1e6
+        curve = _construction_curve(scen)
+        construction = scen.get("construction", True)
+        n_build = len(curve) if construction else 0
+        ramp_years = float(scen.get("ramp_up_years", 0) or 0)
+        if construction:
+            pv_capex_honest = sum(net * curve[t] / ((1 + r) ** t) for t in range(len(curve)))
+        else:
+            pv_capex_honest = net
+        pv_factor_honest = 0.0
+        for year in range(1, calc["horizon_years"] + 1):
+            ramp_weight = min(1.0, year / ramp_years) if ramp_years > 0 else 1.0
+            t_year = n_build + year - 1 if construction else year
+            pv_factor_honest += ramp_weight / ((1 + r) ** t_year)
+        pv_benefits_honest = honest_benefit * pv_factor_honest
+        pv_opex_honest = opex * pv_factor_honest
+        pv_costs_honest = pv_capex_honest + pv_opex_honest
+        nki = pv_benefits_honest - pv_costs_honest
+        bcr = pv_benefits_honest / pv_costs_honest if pv_costs_honest > 0 else None
+        pv_benefits = pv_benefits_honest
+        pv_costs = pv_costs_honest
+        annual_benefit = honest_benefit
+        revenue = honest_revenue
+        surplus = honest_surplus
+        # Symmetrisch diskontierter TCO im ehrlichen Modus: TSB mit Bauzeit-Kurve/OPEX ab Betriebsjahr 1,
+        # Bahnreferenz mit demselben Diskontsatz r.
+        tco_tsb_discounted = pv_capex_honest + opex * pv_factor_honest - (pv_rev + fiber_rev) * pv_factor_honest
+        tco_adv_discounted = tco_rail_discounted - tco_tsb_discounted
+    else:
+        pv_capex_honest = net
+        pv_factor_honest = pv_factor
+
+    financial = compute_financial(
+        calc, mu, v, scen,
+        gross=gross, net=net, opex=opex, pv_rev=pv_rev, fiber_rev=fiber_rev,
+        base_toll_rev=base_rev
+    )
     return {
         "capex_gross_mio_eur": gross, "cofinancing_mio_eur": cofin, "capex_net_mio_eur": net,
         "annual_opex_mio_eur": opex, "pv_revenue_mio_eur": pv_rev, "fiber_revenue_mio_eur": fiber_rev,
         "total_revenue_mio_eur": revenue, "surplus_mio_eur": surplus, "simple_payback_years": payback,
         "tco_tsb_60_mio_eur": tco, "tco_advantage_mio_eur": calc["rail_reference"]["tco_60_mio_eur"] - tco,
-        "co2_saved_t_per_year": co2_t, "annual_benefit_mio_eur": annual_benefit, "pv_factor": pv_factor,
-        "nki_pv_60_mio_eur": nki,
+        "tco_tsb_60_discounted_mio_eur": tco_tsb_discounted,
+        "tco_rail_60_discounted_mio_eur": tco_rail_discounted,
+        "tco_advantage_discounted_mio_eur": tco_adv_discounted,
+        "tco_rail_opex_60_mio_eur": tco_rail_60,
+        "co2_saved_t_per_year": co2_t, "annual_benefit_mio_eur": annual_benefit,
+        "pv_factor": pv_factor, "pv_factor_honest": pv_factor_honest,
+        "pv_capex_honest_mio_eur": pv_capex_honest,
+        "nki_pv_60_mio_eur": nki, "bcr_60": bcr,
+        "honest_deduction_pct": float(scen.get("deduction_pct", scen.get("rebound_pct", 0.0))) if honest else 0.0,
+        "honest_ramp_up_years": float(scen.get("ramp_up_years", 0) or 0) if honest else 0.0,
+        "honest_construction_years": float(scen.get("construction_years", 0.0)) if honest else 0.0,
+        "financial": financial,
     }
 
 
@@ -313,10 +534,21 @@ def main() -> int:
             ref = ref[part]
         case = {"scenario": chk["scenario"], "reference": chk["ref"], "fields": {}}
         ok_all = True
+        flat_got = {**got, **got["financial"]}
         for out_field, ref_field in chk["expected"].items():
-            exp, act = ref[ref_field], round(got[out_field], 3)
+            raw_val = flat_got[out_field]
+            exp, act = ref[ref_field], round(raw_val, 3)
             diff = round(act - exp, 3)
-            tol = 0.11 if out_field in ("simple_payback_years", "tco_tsb_60_mio_eur", "capex_net_mio_eur") else 0.06
+            if out_field in ("simple_payback_years", "tco_tsb_60_mio_eur", "capex_net_mio_eur"):
+                tol = 0.11
+            elif out_field in ("min_dscr",):
+                tol = 0.002
+            elif out_field in ("fnpv_4_mio_eur", "funding_gap_pct", "ebitda_year1_mio_eur", "funding_gap_mio_eur", "total_capex_mio_eur"):
+                tol = 0.11
+            elif out_field in ("bcr_60",):
+                tol = 0.003
+            else:
+                tol = 0.06
             ok = abs(diff) <= tol
             ok_all = ok_all and ok
             case["fields"][out_field] = {"expected": exp, "computed": act, "delta": diff, "ok": ok}
@@ -335,37 +567,86 @@ def main() -> int:
                                "p95": round(pct(vals, 0.95), 4), "mean": round(sum(vals) / n, 4)}
 
     scenarios_out = {}
+    metric_keys = (
+        "capex_net_mio_eur", "simple_payback_years", "tco_tsb_60_mio_eur", "nki_pv_60_mio_eur",
+        "bcr_60", "tco_advantage_mio_eur",
+        "tco_tsb_60_discounted_mio_eur", "tco_rail_60_discounted_mio_eur", "tco_advantage_discounted_mio_eur",
+        "fnpv_4_mio_eur", "min_dscr", "funding_gap_pct", "funding_gap_mio_eur",
+        "ebitda_year1_mio_eur", "fcfe_year1_mio_eur"
+    )
     for sname, scen in cfg["scenarios"].items():
-        metrics = {k: [] for k in ("capex_net_mio_eur", "simple_payback_years", "tco_tsb_60_mio_eur", "nki_pv_60_mio_eur", "tco_advantage_mio_eur")}
+        metrics = {k: [] for k in metric_keys}
         not_amortizable = 0
         payback_le_60 = 0
+        fnpv_pos = 0
+        dscr_bankable = 0
+        dscr_watch = 0
+        dscr_breach = 0
+        locked_count = 0
         for s in samples:
             m = compute_metrics(calc, mu, s, scen)
+            fin = m["financial"]
+            flat = {
+                **m,
+                "fnpv_4_mio_eur": fin["fnpv_4_mio_eur"],
+                "min_dscr": fin["min_dscr"] if fin["min_dscr"] is not None else 0.0,
+                "funding_gap_pct": fin["funding_gap_pct"],
+                "funding_gap_mio_eur": fin["funding_gap_mio_eur"],
+                "ebitda_year1_mio_eur": fin["ebitda_year1_mio_eur"],
+                "fcfe_year1_mio_eur": fin["fcfe_year1_mio_eur"],
+            }
+            if flat["fnpv_4_mio_eur"] > 0:
+                fnpv_pos += 1
+            if fin["dscr_status"] == "bankable":
+                dscr_bankable += 1
+            elif fin["dscr_status"] == "watch_below_covenant":
+                dscr_watch += 1
+            elif fin["dscr_status"] == "breach":
+                dscr_breach += 1
+            if fin["distribution_locked"]:
+                locked_count += 1
             for k in metrics:
                 if k == "simple_payback_years":
-                    if m[k] is None:
+                    if flat[k] is None:
                         not_amortizable += 1
                         metrics[k].append(200.0)
                     else:
-                        metrics[k].append(m[k])
-                        if m[k] <= 60.0:
+                        metrics[k].append(flat[k])
+                        if flat[k] <= 60.0:
                             payback_le_60 += 1
+                elif k == "bcr_60":
+                    metrics[k].append(flat[k] if flat[k] is not None else 0.0)
                 else:
-                    metrics[k].append(m[k])
+                    metrics[k].append(flat[k])
         nki_vals = metrics["nki_pv_60_mio_eur"]
+        fnpv_vals = metrics["fnpv_4_mio_eur"]
+        dscr_vals = metrics["min_dscr"]
         stats = {}
         for k, vals in metrics.items():
             sv = sorted(vals)
-            stats[k] = {"p10": round(pct(sv, 0.10), 1), "p50": round(pct(sv, 0.50), 1), "p90": round(pct(sv, 0.90), 1), "mean": round(sum(vals) / n, 1)}
+            digits = 3 if k in ("min_dscr", "bcr_60") else 1
+            stats[k] = {"p10": round(pct(sv, 0.10), digits), "p50": round(pct(sv, 0.50), digits),
+                        "p90": round(pct(sv, 0.90), digits), "mean": round(sum(vals) / n, digits)}
         stats["simple_payback_years"]["share_not_amortizable"] = round(not_amortizable / n, 4)
         stats["simple_payback_years"]["prob_payback_within_60y"] = round(payback_le_60 / n, 4)
         stats["prob_nki_positive"] = round(sum(1 for x in nki_vals if x > 0) / n, 4)
+        stats["prob_fnpv_positive"] = round(fnpv_pos / n, 4)
+        stats["prob_dscr_ge_1_2"] = round(dscr_bankable / n, 4)
+        stats["prob_dscr_watch_1_0_to_1_2"] = round(dscr_watch / n, 4)
+        stats["prob_dscr_breach_lt_1_0"] = round(dscr_breach / n, 4)
+        stats["share_distribution_locked"] = round(locked_count / n, 4)
         drivers = []
+        drivers_fnpv = []
         for name in names:
             xs = [s[name] for s in samples]
             drivers.append({"driver": name, "spearman_rho_nki": round(spearman(xs, nki_vals), 3)})
+            drivers_fnpv.append({"driver": name, "spearman_rho_fnpv": round(spearman(xs, fnpv_vals), 3)})
         drivers.sort(key=lambda d: abs(d["spearman_rho_nki"]), reverse=True)
-        scenarios_out[sname] = {"label": scen["label"], "options": scen, "metrics": stats, "drivers_nki": drivers}
+        drivers_fnpv.sort(key=lambda d: abs(d["spearman_rho_fnpv"]), reverse=True)
+        scenarios_out[sname] = {
+            "label": scen["label"], "options": scen, "metrics": stats,
+            "drivers_nki": drivers, "drivers_fnpv": drivers_fnpv
+        }
 
     # 3. Break-even
     be = {
@@ -373,6 +654,9 @@ def main() -> int:
         "all_on": break_even(calc, mu, base, cfg["scenarios"]["all_on"]),
         "all_on_risk_buffer": break_even(calc, mu, base, cfg["scenarios"]["all_on_risk_buffer"]),
     }
+    for honest_scen in ("honest_base", "honest_all_on", "honest_all_on_risk_buffer"):
+        if honest_scen in cfg["scenarios"]:
+            be[honest_scen] = break_even(calc, mu, base, cfg["scenarios"][honest_scen])
 
     summary = {
         "schema_version": cfg["schema_version"], "generated_by": "scripts/run_uncertainty.py",
@@ -386,7 +670,8 @@ def main() -> int:
             "Monte-Carlo-Pfade sind bedingte Szenario-Wahrscheinlichkeiten unter Annahmen, keine frequentistische Prognose.",
             "Das Verkehrsmodell ist eine transparente Szenario-Heuristik (kein Wardrop-/Queuing-Gleichgewicht).",
             "PTDF-basierte DC-Netzberechnung, N-1-LODF, EENS/VoLL und die Kopplungsrente sind in M2 umgesetzt (js/power_core.mjs, Tests tests/power_simulation.test.mjs).",
-            "Die Bahnreferenz (CAPEX 6.800 Mio. €, 4,5 % OPEX) bleibt als deterministischer Vergleichspunkt gesetzt."
+            "Die Bahnreferenz (CAPEX 6.800 Mio. €, 4,5 % OPEX) bleibt als deterministischer Vergleichspunkt gesetzt; der diskontierte MC-TCO-Vergleich nutzt für TSB und Bahn denselben Diskontsatz je Pfad.",
+            "Ehrliche MC-Szenarien integrieren Stufe-9-Abzug 13,36 % (Rebound 10 % + Trichter/Backpressure 3,36 %), 4 diskrete Baujahre (3,5 J. S-Kurve) und optional 3 Jahre Ramp-up; FNPV bei 4 % real und P(DSCR >= 1,2) stammen aus demselben Cashflow-Wasserfall wie js/economics.js."
         ]
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -396,7 +681,7 @@ def main() -> int:
         print("  check", c["scenario"], "passed=", c["passed"], {k: (v["computed"], v["expected"]) for k, v in c["fields"].items()})
     for sname, sc in scenarios_out.items():
         m = sc["metrics"]
-        print(f"  {sname:22s} NKI P10/P50/P90 = {m['nki_pv_60_mio_eur']['p10']} / {m['nki_pv_60_mio_eur']['p50']} / {m['nki_pv_60_mio_eur']['p90']} | P(NKI>0)={m['prob_nki_positive']:.1%} | CAPEX P50={m['capex_net_mio_eur']['p50']} | Payback P50={m['simple_payback_years']['p50']}")
+        print(f"  {sname:26s} NKI P10/P50/P90 = {m['nki_pv_60_mio_eur']['p10']} / {m['nki_pv_60_mio_eur']['p50']} / {m['nki_pv_60_mio_eur']['p90']} | P(NKI>0)={m['prob_nki_positive']:.1%} | FNPV P50={m['fnpv_4_mio_eur']['p50']} | P(DSCR>=1.2)={m['prob_dscr_ge_1_2']:.1%} | CAPEX P50={m['capex_net_mio_eur']['p50']} | Payback P50={m['simple_payback_years']['p50']}")
     print("  Break-even base:", be["base"])
     print("  Break-even all_on_risk_buffer:", be["all_on_risk_buffer"])
     return 0 if det_ok else 1

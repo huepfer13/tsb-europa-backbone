@@ -310,7 +310,10 @@
       payback: $('#calcResPayback'), tco: $('#calcResTco'), tcoRail: $('#calcResTcoRail'), tcoAdv: $('#calcResTcoAdv'),
       tcoDisc: $('#calcResTcoDisc'), tcoRailDisc: $('#calcResTcoRailDisc'), tcoAdvDisc: $('#calcResTcoAdvDisc'),
       tcoSym: $('#calcResTcoSym'), co2: $('#calcResCo2'), nki: $('#calcResNki'), bcr: $('#calcResBcr'),
-      honestNki: $('#calcResHonestNki'), honestBcr: $('#calcResHonestBcr'), note: $('#calcNote')
+      honestNki: $('#calcResHonestNki'), honestBcr: $('#calcResHonestBcr'),
+      fnpv: $('#calcResFnpv'), firr: $('#calcResFirr'), minDscr: $('#calcResMinDscr'),
+      dscrStatus: $('#calcResDscrStatus'), fundingGap: $('#calcResFundingGap'), fundingGapPct: $('#calcResFundingGapPct'),
+      note: $('#calcNote')
     };
 
     function update() {
@@ -353,6 +356,21 @@
       res.honestNki.textContent = (r.honest.nki >= 0 ? '+' : '−') + tr('unit_mio_eur', '{value} Mio. €', { value: fmt(Math.abs(r.honest.nki), 1) });
       res.honestNki.classList.toggle('neg', r.honest.nki < 0);
       res.honestBcr.textContent = r.honest.bcr != null ? fmt(r.honest.bcr, 3) : '–';
+      var fin = r.financial && r.financial.honest ? r.financial.honest : null;
+      if (fin && res.fnpv) {
+        res.fnpv.textContent = (fin.fnpvC >= 0 ? '+' : '−') + tr('unit_mio_eur', '{value} Mio. €', { value: fmt(Math.abs(fin.fnpvC), 1) });
+        res.fnpv.classList.toggle('neg', fin.fnpvC < 0);
+        res.firr.textContent = fin.firrPct != null ? fmt(fin.firrPct, 2) + ' %' : '–';
+        res.firr.classList.toggle('neg', fin.firrPct != null && fin.firrPct < 0);
+        res.minDscr.textContent = fin.minDscr != null ? fmt(fin.minDscr, 3) : '–';
+        res.minDscr.classList.toggle('neg', fin.minDscr != null && fin.minDscr < 1.0);
+        var statusText = tr('calc_dscr_status_' + fin.dscrStatus, fin.dscrStatus || '–');
+        res.dscrStatus.textContent = statusText;
+        res.dscrStatus.classList.toggle('neg', fin.dscrStatus === 'breach' || fin.dscrStatus === 'watch_below_covenant');
+        res.dscrStatus.classList.toggle('ok', fin.dscrStatus === 'bankable');
+        res.fundingGap.textContent = tr('unit_mio_eur', '{value} Mio. €', { value: fmt(fin.fundingGapMioEur, 1) });
+        res.fundingGapPct.textContent = fmt(fin.fundingGapPct, 1) + ' %';
+      }
       var noteBase = tr('calc_note_template', '[Modellannahme] P1-Referenz: {trips} Fahrten/Jahr, CAPEX brutto {gross} Mio. €, OPEX {opex} Mio. €/Jahr, jährlicher NKI-Nutzen {benefit} Mio. € (CO₂-Wert + externe Kosten), Barwertfaktor {factor}, PV-Nutzen {pvbenefit} Mio. € vs. PV-Kosten {pvcost} Mio. €.', {
         trips: fmt(r.gross.trips, 0), gross: fmt(r.gross.capex, 1), opex: fmt(r.gross.opex, 1), benefit: fmt(r.gross.annualBenefit, 1), factor: fmt(r.gross.pvFactor, 2), pvbenefit: fmt(r.gross.pvBenefits, 1), pvcost: fmt(r.gross.pvCosts, 1)
       });
@@ -375,7 +393,16 @@
         ].join(', ');
         muText = tr('calc_note_mu_template', ' Multi-Utility [Modellannahme]: {status}.', { status: status });
       }
-      res.note.textContent = noteBase + honestText + tcoText + passengerGap + muText;
+      var finText = '';
+      if (fin) {
+        finText = tr('calc_note_financial_template', ' Betriebswirtschaft (4 %): totalCapex {total} Mio. €, Fremdkapital {debt} Mio. € (40 %, 4 %, 30 J. Annuität {annuity} Mio. €/a), Zuschuss {grant} Mio. €, EBITDA J1 {ebitda} Mio. €, Min-DSCR {dscr} ({status}), FNPV(C) {fnpv} Mio. €, Funding Gap {gap} Mio. € ({gapPct} % des PV-CAPEX). Preisstand: Modellannahmen; Steuern/Rücklagen/Re-CAPEX inklusive.', {
+          total: fmt(fin.totalCapex, 1), debt: fmt(fin.debtAmount, 1), annuity: fmt(fin.annualDebtService, 2),
+          grant: fmt(fin.grantAmount, 1), ebitda: fmt(fin.ebitdaYear1, 1), dscr: fmt(fin.minDscr, 3),
+          status: tr('calc_dscr_status_' + fin.dscrStatus, fin.dscrStatus || '–'),
+          fnpv: fmt(fin.fnpvC, 1), gap: fmt(fin.fundingGapMioEur, 1), gapPct: fmt(fin.fundingGapPct, 1)
+        });
+      }
+      res.note.textContent = noteBase + honestText + tcoText + passengerGap + muText + finText;
     }
     if (!inputs.capex.dataset.bound) {
       Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });

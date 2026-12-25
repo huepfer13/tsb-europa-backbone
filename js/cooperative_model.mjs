@@ -10,7 +10,7 @@
    Open-Access- und Beihilfe-Leitplanken werden deterministisch geprüft.
    ========================================================================== */
 
-const COOPERATIVE_VERSION = '1.1.0';
+const COOPERATIVE_VERSION = '2.0.0';
 const EXPECTED_TRANCHE_IDS = ['T0', 'T1', 'T2'];
 const BASE_TRANCHE_ID = 'T2';
 
@@ -41,22 +41,38 @@ function sumFinite(values) {
   return sum;
 }
 
-const EXPECTED_LEDGER_LINES = [
-  'transport_benefit',
+const EXPECTED_CASHFLOW_LINES = [
+  'toll_revenue',
+  'dark_fiber_revenue',
   'transport_opex',
+  'pv_energy_value',
+  'hvdc_lease_revenue',
+  'senior_debt_service',
+  'reserves_and_decomm'
+];
+
+const EXPECTED_WELFARE_LEDGER_LINES = [
+  'transport_benefit',
   'grid_redispatch_cost',
   'grid_eens_cost',
-  'pv_energy_value',
   'shared_corridor_cost_synergy',
   'tsb_capex'
 ];
 
+const EXPECTED_LEDGER_LINES = EXPECTED_CASHFLOW_LINES.concat(EXPECTED_WELFARE_LEDGER_LINES);
+
+const EXPECTED_GOODS_CASH_LINES = ['toll_revenue', 'dark_fiber_revenue', 'transport_opex'];
+const EXPECTED_ENERGY_CASH_LINES = ['pv_energy_value', 'hvdc_lease_revenue'];
+const EXPECTED_SENIOR_LINES = ['senior_debt_service', 'reserves_and_decomm'];
+
 const ALLOWED_DISPOSITIONS = new Set([
-  'goods_pot_netting',
-  'energy_pot',
-  'financing_reference_only',
+  'goods_pot_cash',
+  'energy_pot_cash',
+  'senior_waterfall_deduction',
+  'excluded_welfare_shadow',
   'excluded_system_cost',
-  'excluded_cost_synergy'
+  'excluded_cost_synergy',
+  'financing_reference_only'
 ]);
 
 export function resolveEarlyBonusMultiplier(schedule, signingMonths) {
@@ -163,26 +179,63 @@ function unwrapCostLedger(input) {
   throw new Error('cooperative_model: Eingabe enthält kein cost_ledger mit runs');
 }
 
-function extractLedgerLines(costLedger, runKey) {
+function extractWelfareLines(costLedger, runKey) {
   const run = costLedger.runs && costLedger.runs[runKey];
   if (!run) throw new Error(`cooperative_model: cost_ledger.run '${runKey}' fehlt`);
   const annual = run.annual_mio_eur_per_year || {};
   const pv = run.pv_mio_eur || {};
   const values = {
     transport_benefit: finiteOr(annual.transport_benefit, NaN),
-    transport_opex: finiteOr(annual.transport_opex, NaN),
     grid_redispatch_cost: finiteOr(annual.grid_redispatch_cost, NaN),
     grid_eens_cost: finiteOr(annual.grid_eens_cost, NaN),
-    pv_energy_value: finiteOr(annual.pv_energy_value, NaN),
     shared_corridor_cost_synergy: finiteOr(annual.shared_corridor_cost_synergy, NaN),
     tsb_capex: finiteOr(pv.tsb_capex !== undefined ? pv.tsb_capex : annual.tsb_capex, NaN)
   };
   for (const [key, value] of Object.entries(values)) {
     if (!Number.isFinite(value)) {
-      throw new Error(`cooperative_model: Ledger-Zeile '${key}' fehlt oder ist nicht endlich`);
+      throw new Error(`cooperative_model: Wohlfahrts-/Referenz-Ledger-Zeile '${key}' fehlt oder ist nicht endlich`);
     }
   }
   return { run, values };
+}
+
+function normalizeCashflowLedger(input) {
+  if (!input || typeof input !== 'object') {
+    throw new Error('cooperative_model: cashflowLedger erforderlich (kein Legacy-Welfare-Payout-Modus)');
+  }
+  const cf = input.cashflow_ledger && typeof input.cashflow_ledger === 'object' ? input.cashflow_ledger : input;
+  const values = {};
+  for (const line of EXPECTED_CASHFLOW_LINES) {
+    const raw = cf[line];
+    const value = Number(raw);
+    if (raw === undefined || raw === null || raw === '' || !Number.isFinite(value)) {
+      throw new Error(`cooperative_model: cashflowLedger-Zeile '${line}' fehlt oder ist nicht endlich`);
+    }
+    values[line] = value;
+  }
+  return {
+    scenario: cf.scenario ? String(cf.scenario) : 'cashflow',
+    operating_year: cf.operating_year !== undefined ? num(cf.operating_year, 1) : 1,
+    values,
+    tax: Math.max(0, finiteOr(cf.tax, 0)),
+    supplied: cf
+  };
+}
+
+function allocatePots({ goodsCash, energyCash, totalDeduction, mode, locked, fcfeDistributable }) {
+  if (locked || fcfeDistributable <= 1e-12) return { goods: 0, energy: 0 };
+  const gCap = Math.max(0, goodsCash);
+  const eCap = Math.max(0, energyCash);
+  if (mode === 'pro_rata') {
+    const sumCaps = gCap + eCap;
+    if (sumCaps <= 1e-12) return { goods: fcfeDistributable, energy: 0 };
+    const goods = Math.max(0, Math.min(fcfeDistributable, fcfeDistributable * (gCap / sumCaps)));
+    return { goods, energy: Math.max(0, fcfeDistributable - goods) };
+  }
+  // goods_first: Vorrangabzug zuerst aus dem Güter-Topf, Rest (inkl. negativem Güter-Cash) aus dem Energie-Topf.
+  const goodsRaw = goodsCash >= totalDeduction ? goodsCash - totalDeduction : 0;
+  const goods = Math.max(0, Math.min(fcfeDistributable, goodsRaw));
+  return { goods, energy: Math.max(0, fcfeDistributable - goods) };
 }
 
 export function validateCooperativeModel(model) {
@@ -191,47 +244,90 @@ export function validateCooperativeModel(model) {
   const bridge = model.ledger_bridge || {};
   const disposition = bridge.line_disposition || {};
   const eligible = bridge.eligible_lines || {};
-  const goodsLines = Array.isArray(eligible.goods_pot) ? eligible.goods_pot : [];
-  const energyLines = Array.isArray(eligible.energy_pot) ? eligible.energy_pot : [];
+  const goodsLines = Array.isArray(eligible.goods_pot_cash) ? eligible.goods_pot_cash : [];
+  const energyLines = Array.isArray(eligible.energy_pot_cash) ? eligible.energy_pot_cash : [];
 
+  if (bridge.source !== 'cashflow_ledger') {
+    errors.push('ledger_bridge.source muss cashflow_ledger sein');
+  }
   for (const line of EXPECTED_LEDGER_LINES) {
-    if (!disposition[line]) errors.push(`Ledger-Zeile ${line} hat keine Disposition`);
+    if (!disposition[line]) errors.push(`Ledger-/Cashflow-Zeile ${line} hat keine Disposition`);
     else if (!ALLOWED_DISPOSITIONS.has(disposition[line].disposition)) {
-      errors.push(`Ledger-Zeile ${line} hat unbekannte Disposition ${disposition[line].disposition}`);
+      errors.push(`Ledger-/Cashflow-Zeile ${line} hat unbekannte Disposition ${disposition[line].disposition}`);
     }
   }
   for (const line of Object.keys(disposition)) {
-    if (!EXPECTED_LEDGER_LINES.includes(line)) errors.push(`Unbekannte Ledger-Zeile in Disposition: ${line}`);
+    if (!EXPECTED_LEDGER_LINES.includes(line)) errors.push(`Unbekannte Ledger-/Cashflow-Zeile in Disposition: ${line}`);
   }
   const occurrences = new Map();
   for (const line of goodsLines.concat(energyLines)) {
     occurrences.set(line, (occurrences.get(line) || 0) + 1);
   }
   for (const [line, count] of occurrences.entries()) {
-    if (count > 1) errors.push(`Ledger-Zeile ${line} mehrfach in Töpfen verwendet`);
+    if (count > 1) errors.push(`Cashflow-Zeile ${line} mehrfach in Töpfen verwendet`);
   }
   for (const line of goodsLines) {
-    if (!disposition[line] || disposition[line].disposition !== 'goods_pot_netting') {
+    if (!disposition[line] || disposition[line].disposition !== 'goods_pot_cash') {
       errors.push(`Güter-Topf-Zeile ${line} hat falsche Disposition`);
     }
   }
   for (const line of energyLines) {
-    if (!disposition[line] || disposition[line].disposition !== 'energy_pot') {
+    if (!disposition[line] || disposition[line].disposition !== 'energy_pot_cash') {
       errors.push(`Energie-Topf-Zeile ${line} hat falsche Disposition`);
     }
   }
+  for (const line of EXPECTED_GOODS_CASH_LINES) {
+    if (!goodsLines.includes(line)) errors.push(`Güter-Topf-Cashflow-Zeile ${line} fehlt in eligible_lines.goods_pot_cash`);
+    if (!disposition[line] || disposition[line].disposition !== 'goods_pot_cash') {
+      errors.push(`Güter-Topf-Cashflow-Zeile ${line} hat falsche Disposition`);
+    }
+  }
+  for (const line of EXPECTED_ENERGY_CASH_LINES) {
+    if (!energyLines.includes(line)) errors.push(`Energie-Topf-Cashflow-Zeile ${line} fehlt in eligible_lines.energy_pot_cash`);
+    if (!disposition[line] || disposition[line].disposition !== 'energy_pot_cash') {
+      errors.push(`Energie-Topf-Cashflow-Zeile ${line} hat falsche Disposition`);
+    }
+  }
+  for (const line of EXPECTED_SENIOR_LINES) {
+    if (!disposition[line] || disposition[line].disposition !== 'senior_waterfall_deduction') {
+      errors.push(`Vorrang-Zeile ${line} muss Disposition senior_waterfall_deduction haben`);
+    }
+  }
+  if (!disposition.transport_benefit || disposition.transport_benefit.disposition !== 'excluded_welfare_shadow') {
+    errors.push('transport_benefit muss Disposition excluded_welfare_shadow haben');
+  }
+  for (const line of ['grid_redispatch_cost', 'grid_eens_cost']) {
+    if (!disposition[line] || disposition[line].disposition !== 'excluded_system_cost') {
+      errors.push(`${line} muss Disposition excluded_system_cost haben`);
+    }
+  }
+  if (!disposition.shared_corridor_cost_synergy || disposition.shared_corridor_cost_synergy.disposition !== 'excluded_cost_synergy') {
+    errors.push('shared_corridor_cost_synergy muss Disposition excluded_cost_synergy haben');
+  }
+  if (!disposition.tsb_capex || disposition.tsb_capex.disposition !== 'financing_reference_only') {
+    errors.push('tsb_capex muss Disposition financing_reference_only haben');
+  }
   for (const line of EXPECTED_LEDGER_LINES) {
-    const d = disposition[line] && disposition[line].disposition;
-    if (d === 'goods_pot_netting' && !goodsLines.includes(line)) {
-      errors.push(`Güter-Topf-Disposition für ${line} nicht in eligible_lines`);
+    if (!disposition[line]) continue;
+    const d = disposition[line].disposition;
+    if ((d === 'goods_pot_cash' || d === 'energy_pot_cash' || d === 'senior_waterfall_deduction' ||
+        d === 'excluded_welfare_shadow' || d === 'excluded_system_cost' || d === 'excluded_cost_synergy' ||
+        d === 'financing_reference_only') && (goodsLines.includes(line) || energyLines.includes(line))) {
+      if (d !== 'goods_pot_cash' && d !== 'energy_pot_cash') {
+        errors.push(`Ausgeschlossene/Vorrang-Zeile ${line} darf nicht in eligible_lines stehen`);
+      }
     }
-    if (d === 'energy_pot' && !energyLines.includes(line)) {
-      errors.push(`Energie-Topf-Disposition für ${line} nicht in eligible_lines`);
-    }
-    if ((d === 'financing_reference_only' || d === 'excluded_system_cost' || d === 'excluded_cost_synergy') &&
-        (goodsLines.includes(line) || energyLines.includes(line))) {
-      errors.push(`Ausgeschlossene Zeile ${line} darf nicht in eligible_lines stehen`);
-    }
+  }
+  const cashflowRules = bridge.cashflow_rules || {};
+  const allocMode = cashflowRules.debt_service_allocation || 'goods_first';
+  if (allocMode !== 'goods_first' && allocMode !== 'pro_rata') {
+    errors.push('ledger_bridge.cashflow_rules.debt_service_allocation muss goods_first oder pro_rata sein');
+  }
+  if (!Number.isFinite(Number(cashflowRules.lockup_dscr_threshold)) || Number(cashflowRules.lockup_dscr_threshold) <= 0) {
+    errors.push('ledger_bridge.cashflow_rules.lockup_dscr_threshold ungültig');
+  }
+  if (!Number.isFinite(Number(cashflowRules.min_dscr_covenant)) || Number(cashflowRules.min_dscr_covenant) <= 0) {
+    errors.push('ledger_bridge.cashflow_rules.min_dscr_covenant ungültig');
   }
 
   const pool = model.two_stage_pool || {};
@@ -378,6 +474,7 @@ export function validateCooperativeModel(model) {
 export function computeCooperativeDistribution({
   model,
   ledger,
+  cashflowLedger,
   segments,
   pillars,
   contributions,
@@ -391,22 +488,64 @@ export function computeCooperativeDistribution({
   const costLedger = unwrapCostLedger(ledger);
   const bridge = model.ledger_bridge;
   const runKey = bridge.source_run || 'joint';
-  const { run: ledgerRun, values: ledgerValues } = extractLedgerLines(costLedger, runKey);
+  const { run: ledgerRun, values: welfareValues } = extractWelfareLines(costLedger, runKey);
+  const cfLedger = normalizeCashflowLedger(cashflowLedger);
+  const cfValues = cfLedger.values;
+  const combinedValues = Object.assign({}, welfareValues, cfValues);
 
-  const goodsLines = bridge.eligible_lines.goods_pot.slice();
-  const energyLines = bridge.eligible_lines.energy_pot.slice();
+  const goodsLines = bridge.eligible_lines.goods_pot_cash.slice();
+  const energyLines = bridge.eligible_lines.energy_pot_cash.slice();
   const goodsLinesUsed = fi === 'ledger_double_count' ? goodsLines.concat(energyLines) : goodsLines.slice();
+  if (fi === 'welfare_in_goods_pot') goodsLinesUsed.push('transport_benefit');
   const energyLinesUsed = energyLines.slice();
   const lineUseCounts = {};
   [...goodsLinesUsed, ...energyLinesUsed].forEach((line) => {
     lineUseCounts[line] = (lineUseCounts[line] || 0) + 1;
   });
 
-  const goodsPotNet = sumFinite(goodsLinesUsed.map((line) => ledgerValues[line]));
-  const energyPotNet = sumFinite(energyLinesUsed.map((line) => ledgerValues[line]));
+  const expectedEligibleTotal = sumFinite(goodsLines.map((line) => cfValues[line])) +
+    sumFinite(energyLines.map((line) => cfValues[line]));
+  const goodsPotCash = sumFinite(goodsLinesUsed.map((line) => combinedValues[line]));
+  const energyPotCash = sumFinite(energyLinesUsed.map((line) => combinedValues[line]));
+  const totalCashAvailable = goodsPotCash + energyPotCash;
+  const cashflowRules = bridge.cashflow_rules || {};
+  const allocationMode = cashflowRules.debt_service_allocation === 'pro_rata' ? 'pro_rata' : 'goods_first';
+  const lockupThreshold = num(cashflowRules.lockup_dscr_threshold, 1.0);
+  const minDscrCovenant = num(cashflowRules.min_dscr_covenant, 1.2);
+  const seniorDebtService = Math.max(0, cfValues.senior_debt_service);
+  const reservesAndDecomm = Math.max(0, cfValues.reserves_and_decomm);
+  const taxAmount = Math.max(0, cfLedger.tax);
+  const totalSeniorDeduction = seniorDebtService + reservesAndDecomm;
+  const netCashAfterTax = totalCashAvailable - taxAmount;
+  const dscrValue = seniorDebtService > 0 ? netCashAfterTax / seniorDebtService : null;
+  const dscrStatus = dscrValue === null
+    ? 'no_debt'
+    : (dscrValue < lockupThreshold
+      ? 'breach'
+      : (dscrValue < minDscrCovenant ? 'watch_below_covenant' : 'bankable'));
+  const distributionLocked = dscrValue !== null && dscrValue < lockupThreshold;
+  const covenantBreach = dscrValue !== null && dscrValue < minDscrCovenant;
+  const bankable = dscrValue === null ? true : dscrValue >= minDscrCovenant;
+  const debtServiceShortfall = dscrStatus === 'breach' ? Math.max(0, seniorDebtService - netCashAfterTax) : 0;
+  const fcfeDistributable = distributionLocked || netCashAfterTax <= totalSeniorDeduction
+    ? 0
+    : netCashAfterTax - totalSeniorDeduction;
+  const breachPayoutFault = fi === 'payout_under_dscr_breach' && distributionLocked;
+  const effectiveLocked = breachPayoutFault ? false : distributionLocked;
+  const effectiveFcfe = breachPayoutFault
+    ? Math.max(1, Math.max(0, totalCashAvailable) * 0.1)
+    : fcfeDistributable;
+  const allocation = allocatePots({
+    goodsCash: goodsPotCash,
+    energyCash: energyPotCash,
+    totalDeduction: totalSeniorDeduction + taxAmount,
+    mode: allocationMode,
+    locked: effectiveLocked,
+    fcfeDistributable: effectiveFcfe
+  });
+  const goodsPotNet = allocation.goods;
+  const energyPotNet = allocation.energy;
   const totalDistributable = goodsPotNet + energyPotNet;
-  const expectedEligibleTotal = sumFinite(goodsLines.map((line) => ledgerValues[line])) +
-    sumFinite(energyLines.map((line) => ledgerValues[line]));
 
   const segmentDefs = segments || (model.worked_example && model.worked_example.segments) || [];
   const pillarDefs = pillars || (model.worked_example && model.worked_example.pillars) || [];
@@ -810,17 +949,19 @@ export function computeCooperativeDistribution({
     a.priority_energy = !!actorClasses[a.actor_type].priority_energy;
   });
 
-  // Ledger-Bridge-Audit und Doppelzählungs-Guard
+  // Ledger-Bridge-Audit und Doppelzählungs-Guard (Cashflow-Töpfe vs. Wohlfahrts-Referenz)
   const lineDispositionAudit = {};
   EXPECTED_LEDGER_LINES.forEach((line) => {
     const disp = bridge.line_disposition[line];
     const count = lineUseCounts[line] || 0;
     const usedIn = [];
-    if (goodsLinesUsed.includes(line)) usedIn.push('goods_pot');
-    if (energyLinesUsed.includes(line)) usedIn.push('energy_pot');
+    if (goodsLinesUsed.includes(line)) usedIn.push('goods_pot_cash');
+    if (energyLinesUsed.includes(line)) usedIn.push('energy_pot_cash');
+    const isCash = EXPECTED_CASHFLOW_LINES.includes(line);
     lineDispositionAudit[line] = {
-      value: round6(ledgerValues[line]),
+      value: round6(isCash ? cfValues[line] : welfareValues[line]),
       disposition: disp.disposition,
+      source: isCash ? 'cashflow_ledger' : 'cost_ledger_reference',
       used_in: usedIn,
       usage_count: count,
       distributed: usedIn.length > 0,
@@ -830,10 +971,16 @@ export function computeCooperativeDistribution({
   const usedLineSet = new Set([...goodsLinesUsed, ...energyLinesUsed]);
   const excludedLines = EXPECTED_LEDGER_LINES.filter((line) => {
     const role = bridge.line_disposition[line].disposition;
-    return role === 'financing_reference_only' || role === 'excluded_system_cost' || role === 'excluded_cost_synergy';
+    return role === 'financing_reference_only' || role === 'excluded_system_cost' ||
+      role === 'excluded_cost_synergy' || role === 'excluded_welfare_shadow';
   });
   const excludedDistributed = excludedLines.filter((line) => usedLineSet.has(line));
   const uniqueUse = Object.values(lineUseCounts).every((count) => count <= 1);
+  const welfareShadowDistributed = usedLineSet.has('transport_benefit')
+    ? Math.abs(finiteOr(welfareValues.transport_benefit, 0)) : 0;
+  const goodsPotCashEligible = sumFinite(goodsLines.map((line) => cfValues[line]));
+  const energyPotCashEligible = sumFinite(energyLines.map((line) => cfValues[line]));
+  const potCashConsumed = goodsPotCash + energyPotCash;
 
   const openChecks = {
     open_access_mandatory: openAccess.mandatory === true,
@@ -848,7 +995,7 @@ export function computeCooperativeDistribution({
   }
   const openAccessCompliant = Object.values(openChecks).every(Boolean);
 
-  const capexReference = Math.abs(finiteOr(ledgerValues.tsb_capex, 0));
+  const capexReference = Math.abs(finiteOr(welfareValues.tsb_capex, 0));
   const financingOut = {
     capex_reference_mio_eur: round6(capexReference),
     capex_disposition: 'financing_reference_only_not_distributed',
@@ -928,15 +1075,24 @@ export function computeCooperativeDistribution({
     cappedTranche === BASE_TRANCHE_ID &&
     Number.isFinite(maxT2Share) && maxT2Share > 0 && maxT2Share <= 1;
 
-  const poolLeakResidual = round6(totalDistributable - distributedTotal);
+  const poolLeakResidual = round6(fcfeDistributable - distributedTotal);
+  const maxAllowedDistribution = distributionLocked
+    ? 0
+    : Math.max(0, netCashAfterTax - totalSeniorDeduction);
+  const seniorDebtPrecedenceOk = distributedTotal <= maxAllowedDistribution + 1e-6 &&
+    (!distributionLocked || distributedTotal <= 1e-9) &&
+    !(fi === 'payout_under_dscr_breach' && distributionLocked);
   const invariants = {
     line_disposition_unique: EXPECTED_LEDGER_LINES.every((line) => !!bridge.line_disposition[line]) &&
       Object.keys(bridge.line_disposition).length === EXPECTED_LEDGER_LINES.length,
     eligible_lines_single_use: uniqueUse &&
-      goodsLines.every((line) => (lineUseCounts[line] || 0) === 1 && lineDispositionAudit[line].disposition === 'goods_pot_netting') &&
-      energyLines.every((line) => (lineUseCounts[line] || 0) === 1 && lineDispositionAudit[line].disposition === 'energy_pot'),
+      goodsLines.every((line) => (lineUseCounts[line] || 0) === 1 && lineDispositionAudit[line].disposition === 'goods_pot_cash') &&
+      energyLines.every((line) => (lineUseCounts[line] || 0) === 1 && lineDispositionAudit[line].disposition === 'energy_pot_cash'),
     excluded_lines_not_distributed: excludedDistributed.length === 0,
-    pot_conservation: Math.abs(totalDistributable - expectedEligibleTotal) < 1e-6,
+    no_welfare_shadow_payout: !usedLineSet.has('transport_benefit') && welfareShadowDistributed <= 1e-9,
+    senior_debt_precedence: seniorDebtPrecedenceOk,
+    fcfe_conservation: Math.abs(fcfeDistributable - distributedTotal) < 1e-6,
+    pot_conservation: Math.abs(potCashConsumed - expectedEligibleTotal) < 1e-6,
     pool_conservation: Math.abs(poolLeakResidual) < 1e-6,
     direct_pool_bounds: Math.abs((directShare + poolShare) - 1) < 1e-9 &&
       directShare >= 0.6 - 1e-9 && directShare <= 0.7 + 1e-9 &&
@@ -965,33 +1121,86 @@ export function computeCooperativeDistribution({
     tolerance_mio_eur: 1e-6
   };
 
+  const cashflowWaterfall = {
+    scenario: cfLedger.scenario,
+    operating_year: cfLedger.operating_year,
+    goods_pot_cash_mio_eur: round6(goodsPotCashEligible),
+    energy_pot_cash_mio_eur: round6(energyPotCashEligible),
+    eligible_cash_total_mio_eur: round6(expectedEligibleTotal),
+    tax_mio_eur: round6(taxAmount),
+    cfads_mio_eur: round6(netCashAfterTax),
+    senior_debt_service_mio_eur: round6(seniorDebtService),
+    reserves_and_decomm_mio_eur: round6(reservesAndDecomm),
+    senior_deductions_mio_eur: round6(totalSeniorDeduction),
+    dscr: dscrValue !== null ? round6(dscrValue) : null,
+    dscr_status: dscrStatus,
+    distribution_locked: distributionLocked,
+    bankable: bankable,
+    covenant_breach: covenantBreach,
+    debt_service_shortfall_mio_eur: round6(debtServiceShortfall),
+    debt_service_allocation: allocationMode,
+    goods_pot_distributable_mio_eur: round6(goodsPotNet),
+    energy_pot_distributable_mio_eur: round6(energyPotNet),
+    fcfe_distributable_mio_eur: round6(fcfeDistributable),
+    distribution_total_mio_eur: round6(distributedTotal),
+    lockup_dscr_threshold: round6(lockupThreshold),
+    min_dscr_covenant: round6(minDscrCovenant)
+  };
+
   return {
     schema_version: '1.0',
     model_version: COOPERATIVE_VERSION,
     title: model.title,
     status: model.status,
+    cashflow_waterfall: cashflowWaterfall,
+    cashflow_ledger: {
+      scenario: cfLedger.scenario,
+      operating_year: cfLedger.operating_year,
+      lines: Object.fromEntries(EXPECTED_CASHFLOW_LINES.map((line) => [line, round6(cfValues[line])])),
+      tax: round6(taxAmount)
+    },
     ledger_bridge: {
       source: bridge.source,
       source_module: bridge.source_module,
       source_run: runKey,
       no_parallel_cost_accounting: bridge.no_parallel_cost_accounting === true,
       eligible_lines: {
-        goods_pot: goodsLines.slice(),
-        energy_pot: energyLines.slice()
+        goods_pot_cash: goodsLines.slice(),
+        energy_pot_cash: energyLines.slice()
       },
       excluded_lines: Object.assign({}, bridge.excluded_lines),
       line_disposition: lineDispositionAudit,
       totals: {
-        goods_pot_net_mio_eur: round6(goodsPotNet),
-        energy_pot_net_mio_eur: round6(energyPotNet),
-        total_distributable_mio_eur: round6(totalDistributable),
+        goods_pot_net_mio_eur: round6(goodsPotCashEligible),
+        energy_pot_net_mio_eur: round6(energyPotCashEligible),
+        goods_pot_cash_mio_eur: round6(goodsPotCashEligible),
+        energy_pot_cash_mio_eur: round6(energyPotCashEligible),
+        eligible_cash_total_mio_eur: round6(expectedEligibleTotal),
+        senior_debt_service_mio_eur: round6(seniorDebtService),
+        reserves_and_decomm_mio_eur: round6(reservesAndDecomm),
+        senior_deductions_mio_eur: round6(totalSeniorDeduction),
+        tax_mio_eur: round6(taxAmount),
+        cfads_mio_eur: round6(netCashAfterTax),
+        dscr: dscrValue !== null ? round6(dscrValue) : null,
+        dscr_status: dscrStatus,
+        distribution_locked: distributionLocked,
+        bankable: bankable,
+        covenant_breach: covenantBreach,
+        debt_service_shortfall_mio_eur: round6(debtServiceShortfall),
+        debt_service_allocation: allocationMode,
+        goods_pot_distributable_mio_eur: round6(goodsPotNet),
+        energy_pot_distributable_mio_eur: round6(energyPotNet),
+        fcfe_distributable_mio_eur: round6(fcfeDistributable),
+        total_distributable_mio_eur: round6(fcfeDistributable),
         expected_eligible_total_mio_eur: round6(expectedEligibleTotal),
+        excluded_welfare_shadow_mio_eur: round6(finiteOr(welfareValues.transport_benefit, 0)),
         excluded_system_cost_mio_eur: round6(
-          finiteOr(ledgerValues.grid_redispatch_cost, 0) + finiteOr(ledgerValues.grid_eens_cost, 0)
+          finiteOr(welfareValues.grid_redispatch_cost, 0) + finiteOr(welfareValues.grid_eens_cost, 0)
         ),
-        excluded_cost_synergy_mio_eur: round6(finiteOr(ledgerValues.shared_corridor_cost_synergy, 0)),
+        excluded_cost_synergy_mio_eur: round6(finiteOr(welfareValues.shared_corridor_cost_synergy, 0)),
         capex_reference_mio_eur: round6(capexReference)
       },
+      cashflow_rules: Object.assign({}, bridge.cashflow_rules || {}),
       rules: (bridge.rules || []).slice()
     },
     pool_split: {
@@ -1009,7 +1218,8 @@ export function computeCooperativeDistribution({
       network_pool_distributed_mio_eur: round6(networkPoolDistributed),
       conservation_residual_meur: poolLeakResidual,
       distributed_total_payouts_mio_eur: round6(distributedTotal),
-      expected_total_distributable_mio_eur: round6(totalDistributable)
+      expected_total_distributable_mio_eur: round6(fcfeDistributable),
+      fcfe_distributable_mio_eur: round6(fcfeDistributable)
     },
     participants: participantsOut,
     actors_summary: actorsSummary,
@@ -1118,6 +1328,10 @@ function summarizeSensitivityResult(res, cap, baselineCap) {
     guard_failures: (res.guard.failures || []).slice(),
     cap_binding: capBinding,
     total_payout_mio_eur: round6(res.pool.distributed_total_payouts_mio_eur),
+    fcfe_distributable_mio_eur: round6(res.cashflow_waterfall ? res.cashflow_waterfall.fcfe_distributable_mio_eur : res.pool.expected_total_distributable_mio_eur),
+    dscr: res.cashflow_waterfall ? res.cashflow_waterfall.dscr : null,
+    dscr_status: res.cashflow_waterfall ? res.cashflow_waterfall.dscr_status : null,
+    distribution_locked: res.cashflow_waterfall ? res.cashflow_waterfall.distribution_locked === true : false,
     pool_mio_eur: round6(res.pool.total_mio_eur),
     conservation_residual_meur: round6(res.pool.conservation_residual_meur),
     t2_energy_payout_mio_eur: trancheEnergy[cappedTranche] || 0,
@@ -1139,6 +1353,7 @@ export function runCoreCapSensitivity(model, caps = [0.05, 0.10, 0.15], options 
   const capList = normalizeCoreCaps(caps);
   const input = options && typeof options === 'object' ? options : {};
   const ledger = input.ledger !== undefined ? input.ledger : options;
+  const cashflowLedger = input.cashflowLedger !== undefined ? input.cashflowLedger : undefined;
   if (!ledger || typeof ledger !== 'object') {
     throw new Error('cooperative_model: ledger für Core-Cap-Sensitivität erforderlich');
   }
@@ -1163,6 +1378,7 @@ export function runCoreCapSensitivity(model, caps = [0.05, 0.10, 0.15], options 
       const res = computeCooperativeDistribution({
         model: variant,
         ledger,
+        cashflowLedger,
         segments: fixture.segments,
         pillars: fixture.pillars,
         contributions: fixture.contributions
@@ -1188,5 +1404,7 @@ export function runCoreCapSensitivity(model, caps = [0.05, 0.10, 0.15], options 
 
 export {
   COOPERATIVE_VERSION,
-  EXPECTED_LEDGER_LINES
+  EXPECTED_LEDGER_LINES,
+  EXPECTED_CASHFLOW_LINES,
+  EXPECTED_WELFARE_LEDGER_LINES
 };

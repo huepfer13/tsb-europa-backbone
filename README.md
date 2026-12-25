@@ -7,7 +7,7 @@ Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbo
 ## Was die Anwendung bietet
 
 - **Portal-Startseite (`index.html`):** 4 Zonen für den schnellen Einstieg – Hero mit Kernbotschaft, Sprachumschalter (7 Sprachen) und Direktlinks zu Karte/Arbeitspapier, Stakeholder-Kacheln (Politik, Bürger, Wirtschaft, Wissenschaft) mit Markdown-Reader für `EXECUTIVE_BRIEF_Baulos0.md`/`BUERGER_FAQ_Baulos0.md`/`REPRODUCIBILITY.md`, Presse-Kit mit kopierbarer Boilerplate und Changelog-basiertem News-Feed sowie Open-Source-Mitmachaufruf. Alte Paper-Anker (`index.html#kapitel-…`, `?doc=…`) leiten rückwärtskompatibel auf `paper.html` um.
-- **Wissenschaftliches Paper (`paper.html`):** 8 Kapitel mit Abstract, Hypothesen, Methodik, Tabellen, Limitationen, Literaturverzeichnis, Dark-/Light-Mode, sticky Inhaltsverzeichnis, **7 lazy-geladenen Embedded-Karten** (`iframe` auf `map.html?embed=1&…`) und interaktivem **TCO-/NKI-/BCR-Rechner** (ehrlicher Modus, diskontierter TCO, symmetrische OPEX-Sensitivität) sowie dem Kapitel **Stand der Forschung & Abgrenzung** (Abschnitt 2.1).
+- **Wissenschaftliches Paper (`paper.html`):** 8 Kapitel mit Abstract, Hypothesen, Methodik, Tabellen, Limitationen, Literaturverzeichnis, Dark-/Light-Mode, sticky Inhaltsverzeichnis, **7 lazy-geladenen Embedded-Karten** (`iframe` auf `map.html?embed=1&…`) und interaktivem **TCO-/NKI-/BCR-Rechner** (ehrlicher Modus, diskontierter TCO, symmetrische OPEX-Sensitivität) sowie dem getrennten Bereich **Betriebswirtschaft & Finanzierbarkeit (4 %)**: FNPV(C), FIRR, Min-DSCR, DSCR-Status und Funding Gap (Mio. € / %), klar getrennt von ENPV/BCR (1,8 %/3,0 %); dazu das Kapitel **Stand der Forschung & Abgrenzung** (Abschnitt 2.1).
 - **Interaktive Karte (`map.html`):**
   - 41 reale Güterumschlagplätze (Seehäfen, KV-Bahnhöfe/GVZ, Binnenhäfen, Super-Knoten Bayernhafen Nürnberg/Feucht) mit eigenen SVG-Icons, skaliertem Druckpuls (14–72 px), TSB-Entlastung (−35 %, grün/cyan) und Backpressure-Magenta.
   - 18 Transit-Autobahnen mit Vergleich „ohne TSB“ vs. „mit TSB“, LKW-Ersparnis, Live-Dämpfung und Trichter-/Rebound-/Backpressure-Ausweis.
@@ -18,15 +18,18 @@ Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbo
   - **Stromverbund & HGÜ (525 kV):** zuschaltbarer Layer mit Baseline-HGÜ (SuedLink, SuedOstLink, A-Nord/Ultranet, NordLink, NorNed, Baltic Cable, ALEGrO, INELFE), 380-kV-Grenzkuppelstellen, TSB-gekoppelten 525-kV-Kanten (2,0 GW/Kante, 1,0 MWp/km Fahrweg-PV) und Multi-Terminal-Konvertern; DC-Leistungsfluss (B-theta), 4 Lastszenarien (`live`, `wind_north`, `solar_south`, `dunkelflaute`), Sektorkopplung (TSB-Traktion, Portalkräne, MCS-Lader ↔ Fahrweg-PV + Terminal-Batterien), ehrliche Konverter-Sättigung/Curtailment (Warn-Magenta) und N-1-Click-to-Fail mit Live-Umverteilung.
   - **Trassenvarianten A/B/C** für P1, P2, P3 (Klick-Popups mit Länge, Steigung, CAPEX, Bauzeit, Planungsrecht, Quellen); Variante B ist als **geologisch-topologische Kontur-Trasse** mit `geology_advantage`, `tunnel_avoided_km` und `min_radius_used_m` ausgeprägt.
   - **Multi-Utility-Korridor:** PV am Fahrweg, HGÜ-Kofinanzierung (525 kV), Dark-Fiber-Pacht, punktuelle lokale Wärme/Anergienetze und neutrales Structural Health Monitoring – im Paper als Unterkapitel 5.1 und als zuschaltbare Rechner-Optionen.
-  - **SCE-Genossenschaftsmodell & Säulen-Punktesystem (Welle 4):** Sacheinlagen (Dienstbarkeit/Erbbaurecht, Kapazitätsabnahmen, Netzanschluss, Trassenrechte, Bau-Liquidität), Zwei-Stufen-Pool gegen Cherry-Picking (65 % direkt / 35 % Netzausgleich), getrennte Energie-/Güter-Töpfe, Schnellausbau-Bonus, risikogerechte Tranchen-Staffel (`T0` 1,50 / `T1` 1,25 / `T2` 1,00) mit Anti-Finanzhai-Schutzregeln (Transfer-Reset, SCE-Stimmrechtsdeckel, Cashflow-Vorrang/Core-Cap), „Eigene-Säule“-Prinzip, Open Access sowie EU-Beihilfe-/SCE-Prüfvorbehalt – deterministisch in `data/cooperative_model.json`, `js/cooperative_model.mjs` und `tests/cooperative_model.test.mjs`, dokumentiert in `docs/03` und `docs/05` (alle 7 Sprachen).
+  - **SCE-Genossenschaftsmodell & Säulen-Punktesystem (Welle 4 / W2):** Sacheinlagen (Dienstbarkeit/Erbbaurecht, Kapazitätsabnahmen, Netzanschluss, Trassenrechte, Bau-Liquidität), Zwei-Stufen-Pool gegen Cherry-Picking (65 % direkt / 35 % Netzausgleich), getrennte Energie-/Güter-Töpfe, Schnellausbau-Bonus, risikogerechte Tranchen-Staffel (`T0` 1,50 / `T1` 1,25 / `T2` 1,00) mit Anti-Finanzhai-Schutzregeln (Transfer-Reset, SCE-Stimmrechtsdeckel, Cashflow-Vorrang/Core-Cap), „Eigene-Säule“-Prinzip, Open Access sowie EU-Beihilfe-/SCE-Prüfvorbehalt. **Cash-basierte Bridge (W2):** Die Verteilung speist sich ausschließlich aus realen Cashflows nach Betriebskosten, vorrangigem Schuldendienst und Rücklagen (`cashflowLedger` aus `js/economics.js#buildCashflowLedger`); `transport_benefit` (Wohlfahrts-Schattenpreis) ist für Ausschüttungen gesperrt, bei DSCR < 1,0 greift die Cash-Trap (alle Ausschüttungen 0), und `no_welfare_shadow_payout`/`senior_debt_precedence`/`fcfe_conservation` werden per Fault-Injection geprüft – deterministisch in `data/cooperative_model.json`, `js/cooperative_model.mjs` und `tests/cooperative_model.test.mjs`, dokumentiert in `docs/03` und `docs/05` (alle 7 Sprachen). Das SCE-Dashboard zeigt DSCR-Status, Cash-Trap und verteilbares FCFE.
   - **Baulos 0 – Nukleus Bayern (Welle 5):** Zentraler Bau-Hub Max Bögl Werk Sengenthal (Werk-Gleisanschluss seit 1992, 860-m-Teststrecke seit 2012, Vor-Kopf-Bau) mit Zwei-Richtungs-Ausbau nach Nordwesten (0a: A6/Südwesttangente → Offline-Loop Gewerbepark Feucht/A6 → bayernhafen Nürnberg/GVZ, sofortiger Container-Pendelverkehr + Extended Gate Rotterdam) und Südosten (0b: A3-Achse → bayernhafen Regensburg, ~65–70 km, wetterunabhängige Umgehung Donau-Oberstrom/Main-Donau-Kanal, gekoppelter Doppel-Hub Nürnberg + Regensburg). Baulogistik strikt `pilot_only` getrennt von den Regel-Kilometerkosten; Topologie in `data/tsb_network.json`, `data/route_variants.json`, `data/cost_model.json`, `data/terminals.json` und als SCE-Referenzsegment in `data/cooperative_model.json`. Additiver Kartenlayer in `map.html`/`js/app.js` mit eigenem Toggle, Bauphasen-Umschaltung 0a/0b/Gesamt und Popups; bestehende 10 Ausbaustufen, 41 Terminals und Paper-Embed-Synchronisation bleiben unverändert.
-  - **Reproduzierbarkeit & Peer-Review-Audit:** `REPRODUCIBILITY.md`, `CHANGELOG.md` und `scripts/check_provenance.py` dokumentieren bzw. prüfen Laufzeitumgebung, deterministische Kennzahlen, Quellen-/Annahmen-Trennung, `pilot_only`-Abgrenzung und MAUP-/Snapshot-Non-Claims in `docs/08` (alle 7 Sprachen).
+  - **Bankability & Finanzkern (W1):** Strikte Trennung von Volkswirtschaft (ENPV/NKI/BCR bei 1,8 %/3,0 %, Schattenpreise) und Betriebswirtschaft (FNPV(C) @ 4 % real, FIRR, Min-DSCR, DSCR-Zonen `breach`/`watch_below_covenant`/`bankable`, Cash-Trap, Funding Gap 0–100 %). Kapitalbasis `totalCapex = netInfraCapex + fleetCapex` (500 Einheiten × 0,60 Mio. € = 300 Mio. €), Fremdkapital 40 % und Zuschuss 10 % auf `totalCapex`, 4 Baujahre S-Kurve `[0,20,0,35,0,30,0,15]` (Betrieb ab t = 4), Re-CAPEX Betriebsjahr 20/40 (Flotte + 10 % Leit-/Leistungselektronik) und 30 (8 % Stator), 30 % Steuer mit Verlustvortrag, 0,15 % Rückbau-Rücklage. P1 deterministisch: Basis ehrlich FNPV −3.396,566 Mio. € / Funding Gap 80,101 % / Min-DSCR 0,516; All-on ehrlich FNPV −2.457,738 Mio. € / 62,124 % / Min-DSCR 0,941 (gesperrt).
+- **Eigener Baulos-0-Business-Case (W4):** `data/cost_model.json#baulos0_business_case` für 112,5 km (38 + 6,5 + 68 km), 8.500 LKW/Tag, Pilot-Baulogistik `[-2,0; -0,5]` Mio. €/km, eigene HGÜ-Mitverlegung/Pacht, PV/Fiber und eigenes Flotten-/Re-CAPEX-Modell; strikt getrennt von P1 (eigene ENPV/BCR- und FNPV/DSCR-Kennzahlen).
+- **Pensionsfonds-Refinanzierungskaskade:** `data/cooperative_model.json#financing_layer.refinancing_cascade` beschreibt die zweiphasige Struktur (Stufe 0 F&E/Zulassung, Phase 1 Bau/T0/T1 mit Zuschüssen, Bürgschaften und Sacheinlagen, Phase 2 T2 Green Infrastructure Bond für Pensionsfonds/Versorgungswerke/Versicherer ab DSCR ≥ 1,25–1,35) inkl. Mandatsgrenzen (u. a. NBIM, BVV 2, BVK) als Strukturkonzept ohne Rechts-/Anlageberatung.
+- **Reproduzierbarkeit & Peer-Review-Audit:** `REPRODUCIBILITY.md`, `CHANGELOG.md` und `scripts/check_provenance.py` dokumentieren bzw. prüfen Laufzeitumgebung, deterministische Kennzahlen, Quellen-/Annahmen-Trennung, `pilot_only`-Abgrenzung und MAUP-/Snapshot-Non-Claims in `docs/08` (alle 7 Sprachen).
   - **NUTS-2-Wohlstandslayer** (279 Regionen, Eurostat GISCO + tgs00006; 226 mit Wert, 53 `no_data`/`unclassified`) mit Umschalter „Ist-Wohlstand (BIP/KKS)“ / „TSB-Pull-Effekt (PPS-Indexpunkte)“ und stetiger 250-km-Rampe.
   - **Konzept-Modal** mit den sieben Dokumenten aus `docs/` (Tabs inkl. Tab 07 „Stromverbund & HGÜ“, Markdown-Rendering, Esc/Tab-Fokusfalle).
   - **GeoJSON-Export** (`tsb_europa_backbone.geojson`) aller aktiven/sichtbaren Layer inkl. Simulations-, Entlastungs- und Stromverbundmetriken (`power_edge`, `power_converter`, `power_kpis`).
   - **Embed-Modus & URL-Parameter:** `map.html?embed=1&stage=9&focus=europe&layers=tsb,nuts2,terminals&routes=p1&nuts2=pull&fail=e_dd_prg`.
 - **Live-Daten-Collector:** `.github/workflows/live-data.yml` startet stündlich `scripts/fetch_live_traffic.py` (Autobahn-API, ohne Key) und `scripts/fetch_live_power.py` (Fraunhofer ISE Energy-Charts API `public_power`/`cbet`, ohne Key), schreibt `data/live_snapshot.json` mit Kapazitäts-Dämpfungsfaktoren (0,70–1,00) sowie `power_snapshot` (Wind/Solar/Nettoexport je Land, Status `ok`/`fallback`) und committet Änderungen; `pages.yml` deployt anschließend automatisch.
-- **Internationalisierung (Batch 1):** `i18n/languages.json` steuert die aktiven Sprachen (`de`, `en`); Overlays unter `i18n/<lang>/` (`ui.json`, `paper.json`, `data_overlay.json`), Glossar `i18n/glossary.json` (7 Zielsprachen), lokalisierte Dokumente unter `docs/de/` und `docs/en/`, zentraler Loader `js/i18n.js` mit `?lang=`, `localStorage`, `Intl.NumberFormat` und Iframe-Sync. `scripts/validate_i18n.py` prüft Key-Parität, Quellen-IDs (`src_01`–`src_22`), 7 Dokumente je Sprache, HTML-Coverage (Textknoten und `data-i18n`-Keys), Glossar und JS-Syntax; in `pages.yml` als CI-Gate vor dem Upload verdrahtet.
+- **Internationalisierung:** `i18n/languages.json` steuert die 7 aktiven Sprachen (`de`, `en`, `cs`, `pl`, `fr`, `it`, `nl`); Overlays unter `i18n/<lang>/` (`ui.json`, `paper.json`, `data_overlay.json`), Glossar `i18n/glossary.json`, lokalisierte Dokumente unter `docs/<lang>/` (01–08), zentraler Loader `js/i18n.js` mit `?lang=`, `localStorage`, `Intl.NumberFormat` und Iframe-Sync. `scripts/validate_i18n.py` prüft Key-Parität, Quellen-IDs, 8 Dokumente je Sprache, HTML-Coverage (Textknoten und `data-i18n`-Keys), Glossar und JS-Syntax; in `pages.yml` als CI-Gate vor dem Upload verdrahtet.
 - **Quellen- und Referenzpflicht:** `data/sources.json` bündelt Primärquellen und Daten-APIs (`src_01`–`src_10`, inkl. `src_04b`, sowie `src_20` Energy-Charts API, `src_21` Bundesnetzagentur/NEP, `src_22` ENTSO-E TYNDP) und ausgewiesene Modellannahmen (`src_11`–`src_19`, `[Modellannahme]`), u. a. Multi-Utility (`src_18`) und Kontur-Trassierung (`src_19`). Paper-Fußnoten, Rechner und Karten-Popups verweisen auf diese IDs.
 
 ## Verzeichnisstruktur
@@ -45,10 +48,10 @@ tsb-europa-backbone/
 │   └── style.css                    # Karten-UI, Leaflet-Anpassungen, Embed-Modus
 ├── js/
 │   ├── simulation.js                # Graph-, Backpressure-, Rebound-, N-1-, Kapazitäts- & Gravitations-Engine
-│   ├── economics.js                 # NKI/BCR, ehrlicher Modus (Rebound/Bauzeit/Ramp-up), diskontierter TCO
+│   ├── economics.js                 # ENPV/NKI/BCR, ehrlicher Modus, TCO + Betriebswirtschaft (FNPV@4 %, FIRR, DSCR, Funding Gap, Cashflow-Ledger)
 │   ├── power_core.mjs               # Reiner ESM-Kern (M2/Welle 2): PTDF/B_red, LODF, EENS, Kosten-Ledger
 │   ├── power_simulation.js          # Autogenerierter UMD-/Browser-Adapter (Quelle: power_core.mjs)
-│   ├── cooperative_model.mjs        # SCE-Verteilungs-/Finanzierungsschicht auf dem Welle-2-Kosten-Ledger
+│   ├── cooperative_model.mjs        # SCE-Cashflow-Bridge (goods_first/pro_rata, Cash-Trap, Core-Cap, Tranchen)
 │   ├── app.js                       # Karten-Engine, URL-Parameter, Layer, Modal, Export
 │   ├── portal.js                    # Portal-Controller: Reader-Modal, Sprachlink-Sync, Legacy-Redirect, News
 │   ├── paper.js                     # Paper-Controller: Live-Werte, Fußnoten, Rechner, Lazy-Iframes
@@ -77,7 +80,8 @@ tsb-europa-backbone/
 │   ├── 04_Simulation_und_Wohlstandsmodell.md
 │   ├── 05_Detailplanung_und_Kostenmodell.md
 │   ├── 06_Multi_Utility_und_Topologie_Trassierung.md
-│   └── 07_Stromverbund_und_HGUE_Simulation.md
+│   ├── 07_Stromverbund_und_HGUE_Simulation.md
+│   └── 08_Wissenschaftliche_Methodik_und_Unsicherheit.md
 ├── .github/ISSUE_TEMPLATE/          # data_source_correction.yml · corridor_model_feedback.yml
 ├── scripts/
 │   ├── fetch_live_traffic.py        # Live-Verkehrs-Collector (nur Python-Standardbibliothek)
@@ -93,13 +97,12 @@ tsb-europa-backbone/
 ├── CITATION.cff                     # CFF-1.2-Zitiermetadaten (Working Paper 2.0)
 ├── GOVERNANCE_SCE_ECKPOINTS.md      # Satzungs-/Governance-Eckpunkte (keine Rechtsberatung)
 ├── REGULATORY_ROADMAP_Baulos0.md    # Rechts- & Genehmigungslandkarte Baulos 0
-├── LOI_MUSTER_Baulos0.md          # Unverbindliche Interessenbekundung (Muster)
-├── LOI_INTERESSENBEKUNDUNG_Baulos0.md # Alias/identische Fassung des LoI-Musters
+├── LOI_MUSTER_Baulos0.md          # Kanonische unverbindliche Interessenbekundung (Muster)
 ├── OUTREACH_ENTWUERFE_Baulos0.md  # Öffentliche Anschreiben-Entwürfe (nicht versendet, Gate gesperrt)
 ├── tests/
-│   ├── simulation.test.mjs          # Welle-B/C-Gates (Kapazität, N-1, NKI/BCR, TCO, NUTS no_data/250 km)
+│   ├── simulation.test.mjs          # W1/W4 + Welle-B/C-Gates (Finanzwasserfall, Re-CAPEX, DSCR, Funding Gap, FIRR, Baulos-0-Business-Case, NUTS)
 │   ├── power_simulation.test.mjs    # M2/Welle-2/Welle-3-Gates (PTDF, LODF, Ledger, UMD-Drift)
-│   └── cooperative_model.test.mjs   # Welle-4-Gates (SCE-Ledger-Bridge, Anti-Double-Counting, Pool, Open Access)
+│   └── cooperative_model.test.mjs   # W2 + Welle-4-Gates (Cashflow-Bridge, Welfare-Sperre, Senior-Wasserfall, FCFE-Konservierung, Faults)
 ├── reference_map.html               # Lokale Referenzkarte (nicht im Deployment, per .gitignore ausgeschlossen)
 ├── .gitignore
 └── README.md
@@ -133,7 +136,13 @@ for f in data/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
 python3 -m json.tool data/nuts2_prosperity.geojson > /dev/null
 
 # 2. JS-Syntax
-for f in js/*.js; do node --check "$f" || exit 1; done
+for f in js/*.js js/*.mjs scripts/build_power_umd.mjs tests/*.mjs; do node --check "$f" || exit 1; done
+node scripts/build_power_umd.mjs --check
+python3 scripts/check_provenance.py
+node --test tests/cooperative_model.test.mjs
+COUPLING_DISCOUNT_RATE=0.018 node --test tests/power_simulation.test.mjs
+COUPLING_DISCOUNT_RATE=0.030 node --test tests/power_simulation.test.mjs
+python3 scripts/validate_i18n.py
 
 # 2b. Verkehrs-/Wirtschaftlichkeits-/NUTS-Testsuite
 node --test tests/simulation.test.mjs
@@ -163,7 +172,7 @@ PY
 python3 -m http.server 8099 >/dev/null 2>&1 &
 SERVER_PID=$!
 sleep 1
-for p in index.html paper.html map.html css/portal.css css/paper.css css/style.css js/i18n.js js/portal.js js/paper.js js/app.js js/simulation.js js/economics.js js/power_simulation.js EXECUTIVE_BRIEF_Baulos0.md BUERGER_FAQ_Baulos0.md REPRODUCIBILITY.md CHANGELOG.md CITATION.cff GOVERNANCE_SCE_ECKPOINTS.md REGULATORY_ROADMAP_Baulos0.md LOI_MUSTER_Baulos0.md LOI_INTERESSENBEKUNDUNG_Baulos0.md OUTREACH_ENTWUERFE_Baulos0.md \
+for p in index.html paper.html map.html css/portal.css css/paper.css css/style.css js/i18n.js js/portal.js js/paper.js js/app.js js/simulation.js js/economics.js js/power_simulation.js EXECUTIVE_BRIEF_Baulos0.md BUERGER_FAQ_Baulos0.md REPRODUCIBILITY.md CHANGELOG.md CITATION.cff GOVERNANCE_SCE_ECKPOINTS.md REGULATORY_ROADMAP_Baulos0.md LOI_MUSTER_Baulos0.md OUTREACH_ENTWUERFE_Baulos0.md \
          data/terminals.json data/highways.json data/baseline_infra.json data/tsb_network.json \
          data/route_variants.json data/cost_model.json data/power_grid.json data/live_snapshot.json data/sources.json \
          data/nuts2_prosperity.geojson docs/01_Konzept_und_Systemarchitektur.md \
@@ -218,7 +227,7 @@ gh run list --workflow=pages.yml --limit 3
 ## Wissenschaftliche Methodik & Unsicherheit (M1)
 
 - **`docs/08_Wissenschaftliche_Methodik_und_Unsicherheit.md`** (Root, `docs/de/08_…`, `docs/en/08_…`): Modell-Taxonomie (observed state / engineering design / scenario heuristics), Diskontsatz-Begründung (1,8 % vs. EC/CINEA 3 %), M2-Umsetzung für PTDF-DC-Netz, LODF/N-1, EENS/VoLL, `cbet`/`cbpf`-Snapshot und Kopplungsrente `ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`; MAUP-/Snapshot-Abgrenzung in Abschnitt 3.6; Reproduktionspfad in `REPRODUCIBILITY.md`.
-- **`config/model_runs.json`** + **`scripts/run_uncertainty.py`**: Monte-Carlo-Pipeline (N = 10.000, Seed 20261225, Latin Hypercube + Gauß-Copula, Python-Standardbibliothek), reproduziert die Punktwerte aus `data/cost_model.json` (inkl. `all_on_with_risk_buffer` NKI −755,1 Mio. €; volle Pufferbasis 4.593,75 Mio. €) und erzeugt `data/uncertainty_summary.json` mit P10/P50/P90, `P(NKI>0)`, Break-even-Schwellen und Spearman-Treibern. Zweiter Lauf ist byte-identisch.
+- **`config/model_runs.json`** + **`scripts/run_uncertainty.py`**: Monte-Carlo-Pipeline (N = 10.000, Seed 20261225, Latin Hypercube + Gauß-Copula, Python-Standardbibliothek), reproduziert die Punktwerte aus `data/cost_model.json` (inkl. `all_on_with_risk_buffer` NKI −755,1 Mio. €; volle Pufferbasis 4.593,75 Mio. €) und erzeugt `data/uncertainty_summary.json` mit P10/P50/P90, `P(NKI>0)`, Break-even-Schwellen und Spearman-Treibern. W3 ergänzt ehrliche MC-Szenarien (`honest_base`, `honest_all_on`, `honest_all_on_risk_buffer`, `honest_all_on_rampup`) mit 13,36 % Abzug, 4 Baujahren S-Kurve, optionalem 3-Jahres-Ramp-up, FNPV @ 4 %, Min-DSCR, `P(DSCR>=1,2)` sowie symmetrisch diskontiertem TCO-Vergleich (TSB und Bahn mit demselben Diskontsatz je Pfad); zweiter Lauf ist byte-identisch.
 - **Quellen `src_23`–`src_26`**: CINEA CEF-T-Leitfaden, EC CBA/Vademecum, ENTSO-E TYNDP 2024 CBA Guidelines & Scenarios Methodology, DfT (2018) Induced Travel Demand; in `data/sources.json` und `i18n/*/data_overlay.json` synchronisiert.
 
 ## Daten- und Modellhinweise

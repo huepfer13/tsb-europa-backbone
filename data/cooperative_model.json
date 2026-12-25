@@ -6,41 +6,71 @@
   "price_base_year": 2026,
   "disclaimer": "Dieses Modell ist ein transparentes Struktur- und Prüfkonzept. SCE-Statut, Dienstbarkeits-/Erbbaurechtsverträge, steuerliche Behandlung, EU-Beihilferecht (Art. 107 AEUV, GBER/DAFI/de-minimis) und CEF-/TEN-T-Förderfähigkeit sind vor Umsetzung durch externe Rechtsberatung, nationale Aufsicht und ein Beihilfereferat zu prüfen.",
   "ledger_bridge": {
-    "source": "cost_ledger",
-    "source_module": "js/power_core.mjs",
+    "source": "cashflow_ledger",
+    "source_module": "js/economics.js",
     "source_run": "joint",
     "no_parallel_cost_accounting": true,
-    "description": "Die Genossenschaft ist ausschließlich eine Verteilungs- und Finanzierungsschicht auf den jährlichen Netto-Erlöszeilen des bestehenden Welle-2-Kosten-Ledgers. Es werden keine zweiten CAPEX-, OPEX-, Redispatch-, EENS-, PV- oder Synergiekosten parallell berechnet.",
+    "description": "Die Genossenschaft verteilt ausschließlich reale Cashflows aus dem Cashflow-Ledger (js/economics.js) nach Abzug von Betriebskosten, vorrangigem Schuldendienst und Rücklagen. Der Welle-2-Kosten-Ledger (js/power_core.mjs) bleibt ausschließlich Wohlfahrts-, PV-/CAPEX-Referenz und Anti-Double-Counting-Audit; transport_benefit (CO₂-/externe Schattenpreise) ist von jeder Ausschüttung gesperrt.",
     "eligible_lines": {
-      "goods_pot": [
-        "transport_benefit",
+      "goods_pot_cash": [
+        "toll_revenue",
+        "dark_fiber_revenue",
         "transport_opex"
       ],
-      "energy_pot": [
-        "pv_energy_value"
+      "energy_pot_cash": [
+        "pv_energy_value",
+        "hvdc_lease_revenue"
       ]
     },
     "excluded_lines": {
-      "tsb_capex": "financing_reference_only",
+      "senior_debt_service": "senior_waterfall_deduction",
+      "reserves_and_decomm": "senior_waterfall_deduction",
+      "transport_benefit": "excluded_welfare_shadow",
       "grid_redispatch_cost": "excluded_system_cost",
       "grid_eens_cost": "excluded_system_cost",
-      "shared_corridor_cost_synergy": "excluded_cost_synergy"
+      "shared_corridor_cost_synergy": "excluded_cost_synergy",
+      "tsb_capex": "financing_reference_only"
     },
     "line_disposition": {
-      "transport_benefit": {
-        "disposition": "goods_pot_netting",
+      "toll_revenue": {
+        "disposition": "goods_pot_cash",
         "direction": "+1",
-        "note": "Einmalig im Güter-Topf; bildet mit transport_opex den Netto-Erlös des Güter-Topfs."
+        "note": "Reale Container-Maut-Einnahmen im Güter-Topf (Cashflow-Ledger, js/economics.js)."
+      },
+      "dark_fiber_revenue": {
+        "disposition": "goods_pot_cash",
+        "direction": "+1",
+        "note": "Reale LWL-/Dark-Fiber-Pachterlöse im Güter-Topf."
       },
       "transport_opex": {
-        "disposition": "goods_pot_netting",
-        "direction": "+1",
-        "note": "Einmalige Netting-Position im Güter-Topf; keine zusätzliche OPEX-Abzugsparallele."
+        "disposition": "goods_pot_cash",
+        "direction": "-1",
+        "note": "Laufende Betriebs- und Wartungskosten (negativer Cashflow) im Güter-Topf."
       },
       "pv_energy_value": {
-        "disposition": "energy_pot",
+        "disposition": "energy_pot_cash",
         "direction": "+1",
-        "note": "Einmalig im Energie-Topf; keine zweite PV-Verteilung über Güter-Topf oder Rückvergütungen."
+        "note": "Realer Eigenstrom-/Einspeisewert der Fahrweg-PV im Energie-Topf."
+      },
+      "hvdc_lease_revenue": {
+        "disposition": "energy_pot_cash",
+        "direction": "+1",
+        "note": "Optionale laufende HGÜ-Mitverlegungspacht (ÜNB) im Energie-Topf."
+      },
+      "senior_debt_service": {
+        "disposition": "senior_waterfall_deduction",
+        "direction": "-1",
+        "note": "Vorrangiger Schuldendienst (Zins + Tilgung) vor jeder SCE-Ausschüttung."
+      },
+      "reserves_and_decomm": {
+        "disposition": "senior_waterfall_deduction",
+        "direction": "-1",
+        "note": "Re-CAPEX- und Rückbau-Rücklagen vor jeder SCE-Ausschüttung."
+      },
+      "transport_benefit": {
+        "disposition": "excluded_welfare_shadow",
+        "direction": "0",
+        "note": "Volkswirtschaftlicher Schattenpreis (CO₂ + externe Kosten) – gesperrt für Ausschüttungen, kein Kontoguthaben."
       },
       "tsb_capex": {
         "disposition": "financing_reference_only",
@@ -50,7 +80,7 @@
       "grid_redispatch_cost": {
         "disposition": "excluded_system_cost",
         "direction": "0",
-        "note": "Wohlfahrtskosten-/Risikozeile des Netzes; wird nicht als Erlös verteilt und nicht doppelt in Rückvergütungen gebucht."
+        "note": "Wohlfahrtskosten-/Risikozeile des Netzes; nicht ausschüttbar und nicht doppelt in Rückvergütungen gebucht."
       },
       "grid_eens_cost": {
         "disposition": "excluded_system_cost",
@@ -64,12 +94,18 @@
       }
     },
     "rules": [
-      "Jede Ledger-Zeile hat genau eine Disposition; keine Zeile wird in mehr als einem Topf, Pool oder Rebate-Mechanismus verwendet.",
-      "Der Güter-Topf nutzt transport_benefit + transport_opex genau einmal; der Energie-Topf nutzt pv_energy_value genau einmal.",
-      "CAPEX ist ausschließlich Finanzierungsreferenz und wird nicht ausgeschüttet.",
-      "Redispatch, EENS und shared_corridor_cost_synergy sind vom Verteilungsvolumen ausgeschlossen.",
-      "Instandhaltung und Rücklage sind im bestehenden OPEX-/Ledger-Ansatz bereits enthalten und werden hier nicht ein zweites Mal abgezogen."
-    ]
+      "Jede der 12 Ledger-/Cashflow-Zeilen hat genau eine Disposition; keine Zeile wird in mehr als einem Topf, Pool oder Rebate-Mechanismus verwendet.",
+      "Der Güter-Topf speist sich ausschließlich aus realen Cashflows toll_revenue + dark_fiber_revenue + transport_opex; der Energie-Topf aus pv_energy_value + hvdc_lease_revenue.",
+      "transport_benefit (CO₂-/externe Schattenpreise) ist eine Wohlfahrtszeile und für jede Ausschüttung gesperrt (excluded_welfare_shadow).",
+      "senior_debt_service und reserves_and_decomm werden vor jeder Verteilung als Vorrangabzug behandelt; bei DSCR < 1,0 greift die Cash-Trap (distribution_locked = true).",
+      "CAPEX ist ausschließlich Finanzierungsreferenz und wird nicht ausgeschüttet; Redispatch, EENS und shared_corridor_cost_synergy sind vom Verteilungsvolumen ausgeschlossen."
+    ],
+    "cashflow_rules": {
+      "debt_service_allocation": "goods_first",
+      "lockup_dscr_threshold": 1.0,
+      "min_dscr_covenant": 1.2,
+      "note": "Vorrangabzug senior_debt_service + reserves_and_decomm wird standardmäßig goods_first vom Güter-Topf bedient; bei DSCR < 1,0 oder CFADS <= Vorrangabzug gilt distribution_locked = true (alle Ausschüttungen 0)."
+    }
   },
   "asset_contribution_matrix": [
     {
@@ -558,7 +594,111 @@
       "Sacheinlagen senken Grunderwerbs-Cashbedarf und beschleunigen Genehmigungsverfahren.",
       "Eingebrachte Land- und Trassenrechte dienen als reale Eigenkapital- und Sicherheitenbasis für EIB/KfW/Projektanleihen.",
       "CapEx bleibt eine Finanzierungs-, keine Ausschüttungsgröße; Bau-Liquidität wird separat als Kapitalstock geführt."
-    ]
+    ],
+    "refinancing_cascade": {
+      "schema_version": "1.1",
+      "note": "[Modellannahme/Strukturkonzept, keine Rechts-, Vergabe- oder Anlageberatung] Dreistufige Kapitalkaskade ohne Rollenkonflikte: Stufe 0 finanziert Technologievalidierung und Zulassung (F&E), Phase 1 (T0/T1) trägt Bau- und Anlaufrisiko und schließt die Funding Gap, Phase 2 (T2) refinanziert nach De-Risking über eine langfristige grüne Infrastruktur-Anleihe. Pensionsfonds, berufsständische Versorgungswerke und Versicherer sind die natürliche T2-Investorenklasse, zeichnen aber erst bei Investment-Grade-Schuldendienst (DSCR >= 1,25–1,35).",
+      "phase_1_construction": {
+        "phase": "Bau & Anlauf (T0/T1)",
+        "instruments": [
+          "CEF-/TEN-T-/Bund-/Land-Zuschüsse",
+          "EIB-/KfW-Baukredite mit öffentlicher Bürgschaft",
+          "Sacheinlagen (Grundstücke, Werk Sengenthal, Autobahn-Bündelung)",
+          "nachrangige öffentliche Ankeranteile"
+        ],
+        "role": "Schließt Funding Gap und trägt Planungs-, Genehmigungs- und Baurisiko; Banken und Pensionsfonds finanzieren diese Phase nicht als Equity.",
+        "tranches": [
+          "T0",
+          "T1"
+        ],
+        "gate": "Baulos-0-Betriebsphase erreicht, stabile Nachfrage/Maut-Abnahme und dokumentierter DSCR-Pfad.",
+        "role_notes": [
+          "Max Bögl: industrieller Anker T0 als nachrangige/gedeckelte Sacheinlage (Werk, Teststrecke, Vor-Kopf-Bau).",
+          "Freistaat Bayern & bayernhafen (100 % Land): öffentlicher Anker T0/T1, Flächen, Hafen-Schnittstellen Nürnberg/Regensburg, Landesbürgschaften, Donau-Niedrigwasser-Resilienz; RMD (mehrheitlich privat/Uniper) nur als Schnittstellenpartner, nicht als großer Eigenkapitalgeber.",
+          "EU-CEF/TEN-V: nicht-rückzahlbare Zuschüsse zur Schließung des Funding Gaps, Kondition diskriminierungsfreier Open Access und sauberer FNPV-/Funding-Gap-Nachweis (W1).",
+          "Speditionen/Verlader: Cashflow-Anker T0 über Vorab-Kapazitätsabnahme (Take-or-Pay) und Terminal-Einbindung; sichert DSCR ab Tag 1.",
+          "DB InfraGO als Schnittstellen-/Infrastruktur-Anker (Gleisanschluss Sengenthal/GVZ); DB Cargo allenfalls als Nutzer im KV, kein freies Startkapital wegen Sanierungs-/Beihilfeverfahren.",
+          "KfW/EIB: Baukredit mit Landes-/Bundesbürgschaft; Autobahn GmbH, Landwirte, bayernhafen und Speditionen bringen Sacheinlagen/Flächen/Abnahmen ein."
+        ]
+      },
+      "phase_2_operation_T2": {
+        "phase": "Regelbetrieb & Refinanzierung (T2)",
+        "target_investor_class": "Pensionsfonds, berufsständische Versorgungswerke, Versicherer (Rentenanleihe-Käufer)",
+        "instrument": "30-jährige grüne Infrastruktur-Anleihe (Green Infrastructure Bond) bzw. preferred_non_voting",
+        "eligibility_gate": "DSCR dauerhaft >= 1,25 (Investment-Grade-Puffer über Covenant 1,20), gestützt durch langfristige Maut-Abnahmeverträge und HGÜ-Pacht.",
+        "target_investors": [
+          {
+            "region": "Norwegen",
+            "examples": [
+              "NBIM (Oljefondet)",
+              "KLP"
+            ],
+            "mandate_note": "NBIM-Mandat (Stand Sept. 2026): nicht-börsennotierte klassische Verkehrsinfrastruktur ausgeschlossen; Zugang über nicht-börsennotierte Erneuerbare-/Stromnetz-Infrastruktur (bis 2 %) oder börsennotierte grüne Anleihen (20–40 %). KLP flexibler."
+          },
+          {
+            "region": "Schweiz",
+            "examples": [
+              "PUBLICA",
+              "BVK Zürich",
+              "SBB-Pensionskasse",
+              "Anlagestiftungen (IST, Swiss Life)"
+            ],
+            "mandate_note": "BVV 2 mit eigener Infrastruktur-Anlageklasse; Fokus Core-Infrastruktur, Inflationsschutz, Investment-Grade-Anleihen."
+          },
+          {
+            "region": "Bayern/Deutschland",
+            "examples": [
+              "Bayerische Versorgungskammer (BVK)",
+              "weitere Versorgungswerke und Lebensversicherer"
+            ],
+            "mandate_note": "BVK München als naheliegendster institutioneller Anker für Baulos 0 (>100 Mrd. € Volumen, Net-Zero Asset Owner Alliance)."
+          },
+          {
+            "region": "Benelux & Nordics",
+            "examples": [
+              "APG (ABP)",
+              "PGGM (PFZW)",
+              "ATP",
+              "PensionDanmark"
+            ],
+            "mandate_note": "Erfahrene Core-Infrastruktur-Direktinvestoren mit langfristigen Konzessions-/Co-Investment-Strukturen."
+          }
+        ],
+        "replaces": "Teurere Baukredite aus Phase 1",
+        "tranche": "T2",
+        "mandate_requirements": [
+          "Investment Grade",
+          "DSCR >= 1,25–1,35",
+          "planbare langfristige Kupons",
+          "keine operative Kontrolle über Slots oder Maut (Art. 59 SCE-VO / Core-Cap)"
+        ],
+        "role_note": "Sobald Baulos 0 im Betrieb stabile Maut- und HGÜ-Cashflows liefert (DSCR >= 1,25), übernehmen europäische Pensionsfonds/Versorgungswerke/Versicherer die 30-jährige T2-Refinanzierung ohne Stimmrechtsdominanz; SPRIND bleibt F&E der Stufe 0, CEF bleibt Funding-Gap-Zuschuss der Phase 1."
+      },
+      "stage_0_technology_validation": {
+        "stage": "Stufe 0 – Technologie & Zulassung (F&E)",
+        "volume_mio_eur_range": [
+          15.0,
+          40.0
+        ],
+        "actors": [
+          {
+            "actor": "Max Bögl (Vorleistung)",
+            "role": "Technologie-/Bauvorleistung, Werk Sengenthal, 860-m-Teststrecke, Vor-Kopf-Bau; nachrangig und gedeckelt strukturieren (kein Vergabe-/Beihilfekonflikt)."
+          },
+          {
+            "actor": "SPRIND (Bundesagentur für Sprunginnovationen)",
+            "role": "F&E-Finanzierung für die technische Validierung der TSB-Cargo-Parameter (Befund H2: Lasten, Dauerbetrieb, Steigung, Radius, Container-Umschlag, Schwerlast-Weichen, Automatisierung) – ergänzend zur grundsätzlichen Betriebsgenehmigung nach § 5 AMbG (EBA, 19.11.2025, TSB Betrieb GmbH). Streckenbezogene Planfeststellung (inkl. UVP, § 9 FStrG, Weichen/Knoten) und die Übertragung der Cargo-Parameter auf lange Fern-/Doppel-Hub-Korridore bleiben im Zulassungs- und Prüfpfad."
+          },
+          {
+            "actor": "Freistaat Bayern",
+            "role": "Landesmittel/Flächen und Vorbereitung der Zulassungs- und Genehmigungsprüfung."
+          }
+        ],
+        "mandate_limit": "SPRIND fördert Sprunginnovationen/F&E im ein- bis niedrigen zweistelligen Mio.-€-Bereich, keine Beton-Infrastruktur im Milliardenmaßstab. Die §-5-AMbG-Betriebsgenehmigung (Nov. 2025) ist keine Blanko-Streckenfreigabe.",
+        "output": "Bestandene TSB-Cargo-Zulassungs-/Validierungshürde (H2) als Stage-Gate für Phase 1."
+      },
+      "governance_note": "Die Grundsatzgenehmigung nach AMbG ist ein starker Startpunkt; im Überland-Güterbetrieb reduziert die Aufständerung Konflikte mit dem Straßenverkehr, ersetzt aber weder die streckenbezogene Planfeststellung noch den Nachweis der Schwerlast-/Cargo-Parameter (Achslasten, Windlast, Brems-/Notstopp-Energie, Störfallfolgen) im Dauerbetrieb. Eine Typ- und Cargo-Erweiterung (inkl. Schwerlast-Weichen/Knoten) liegt im Eigeninteresse des Herstellers Max Bögl, darf aber vergabe- und beihilferechtlich nicht mit der Genossenschafts-Governance vermischt werden; Rollen und Verantwortlichkeiten sind vertraglich zu trennen."
+    }
   },
   "legal_framework": {
     "references": [
@@ -607,7 +747,7 @@
   },
   "worked_example": {
     "name": "Referenzsegment P1 (Rotterdam–Ruhrgebiet–Prag) vs. Alpenquerung (solidarischer Pool)",
-    "note": "[Modellannahme] Deterministisches Rechenbeispiel; die Segmentanteile am Güter-/Energie-Topf werden aus den jährlichen Netto-Erlöszeilen des cost_ledger gespeist.",
+    "note": "[Modellannahme] Deterministisches Rechenbeispiel; die Segmentanteile am Güter-/Energie-Topf werden ausschließlich aus den realen Cashflow-Zeilen des cashflowLedger (js/economics.js) nach Abzug von Betriebskosten, Schuldendienst und Rücklagen gespeist. Der Welle-2-cost_ledger bleibt Wohlfahrts-/CAPEX-Referenz und Anti-Double-Counting-Audit.",
     "segments": [
       {
         "id": "P1",
@@ -713,10 +853,10 @@
       }
     ]
   },
-  "model_version": "1.1.0",
+  "model_version": "2.0.0",
   "baulos0_reference": {
     "name": "Baulos 0 – Nukleus Bayern: Nürnberg ↔ Feucht-Loop ↔ Sengenthal ↔ Regensburg (Zwei-Richtungs-Ausbau)",
-    "note": "[Modellannahme] Deterministisches Referenzsegment für das SCE-Punkte-/Säulenmodell auf dem bestehenden cost_ledger; umfasst den zentralen Bau-Hub Sengenthal mit Nordwest-Ast 0a (Nürnberg/Feucht-Loop) und festem Südost-Ast 0b (Regensburg). Keine zweite oder parallele Kostenrechnung. Beide Häfen (Nürnberg/GVZ und Regensburg) versorgen das Werk mit Schüttgut; das Werk liefert Elemente an Baustellen, z. B. Strecke nach Prag (P2). Die Autobahn GmbH des Bundes ist als Infrastrukturpartner für Randstreifen/Bündelungsflächen und § 9 FStrG-Koordination in der Akteursmatrix verankert.",
+    "note": "[Modellannahme] Deterministisches Referenzsegment für das SCE-Punkte-/Säulenmodell auf dem cashflowLedger (js/economics.js) mit dem bestehenden cost_ledger als Wohlfahrts-/CAPEX-Referenz; umfasst den zentralen Bau-Hub Sengenthal mit Nordwest-Ast 0a (Nürnberg/Feucht-Loop) und festem Südost-Ast 0b (Regensburg). Keine zweite oder parallele Kostenrechnung. Beide Häfen (Nürnberg/GVZ und Regensburg) versorgen das Werk mit Schüttgut; das Werk liefert Elemente an Baustellen, z. B. Strecke nach Prag (P2). Die Autobahn GmbH des Bundes ist als Infrastrukturpartner für Randstreifen/Bündelungsflächen und § 9 FStrG-Koordination in der Akteursmatrix verankert.",
     "topology_ref": "data/tsb_network.json#baulos0",
     "cost_model_ref": "data/cost_model.json#baulos0_logistics",
     "segments": [

@@ -212,7 +212,6 @@ def main() -> int:
         "REGULATORY_ROADMAP_Baulos0.md",
         "GOVERNANCE_SCE_ECKPOINTS.md",
         "LOI_MUSTER_Baulos0.md",
-        "LOI_INTERESSENBEKUNDUNG_Baulos0.md",
         "OUTREACH_ENTWUERFE_Baulos0.md",
         "REPRODUCIBILITY.md",
         "CHANGELOG.md",
@@ -222,7 +221,7 @@ def main() -> int:
         dp = ROOT / rel
         if not dp.exists() or not dp.read_text(encoding="utf-8").strip():
             errors.append(f"Portal-/Outreach-Gate: {rel} fehlt oder ist leer")
-    for rel in [d for d in required_docs if d != "LOI_MUSTER_Baulos0.md"]:
+    for rel in required_docs:
         if f'data-doc="{rel}"' not in index_text:
             errors.append(f"Portal-/Outreach-Gate: {rel} ist in index.html nicht als data-doc verlinkt")
     outreach = ROOT / "OUTREACH_ENTWUERFE_Baulos0.md"
@@ -241,7 +240,7 @@ def main() -> int:
     workflow = ROOT / ".github" / "workflows" / "pages.yml"
     if workflow.exists():
         wt = workflow.read_text(encoding="utf-8")
-        for rel in ["OUTREACH_ENTWUERFE_Baulos0.md", "LOI_MUSTER_Baulos0.md", "LOI_INTERESSENBEKUNDUNG_Baulos0.md", "GOVERNANCE_SCE_ECKPOINTS.md", "REGULATORY_ROADMAP_Baulos0.md"]:
+        for rel in ["OUTREACH_ENTWUERFE_Baulos0.md", "LOI_MUSTER_Baulos0.md", "GOVERNANCE_SCE_ECKPOINTS.md", "REGULATORY_ROADMAP_Baulos0.md"]:
             if rel not in wt:
                 errors.append(f"Portal-/Outreach-Gate: {rel} fehlt im Pages-Copy-Schritt")
     print("=== Provenance-/Annahmen-Check ===")
