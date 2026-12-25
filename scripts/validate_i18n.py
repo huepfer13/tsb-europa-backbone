@@ -18,6 +18,9 @@ Prüft:
  7. HTML-Key-Audit: alle data-i18n*-Keys in map.html/index.html/paper.html sind im
     Master (ui.json bzw. paper.json-Fragmente) vorhanden; Quellen-IDs im kanonischen Schema src_XX bzw. src_<standardwerk>.
  8. node --check auf alle js/*.js (inkl. js/power_simulation.js).
+ 9. Portal-Reader-Dokumente: alle data-doc-Ziele existieren im Root, alle
+    data-doc-title-key sind im Master und in allen 7 Sprachen vorhanden;
+    Governance-, Regulatory-, LoI- und Outreach-Entwürfe sind verlinkt.
 """
 from __future__ import annotations
 
@@ -336,6 +339,45 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             err(f"node --check {js}: {exc}")
 
+    # 4e. Portal-Reader-Dokumente (Punkt 5/7): data-doc-Ziele, Titel-Keys in 7 Sprachen
+    index_path = ROOT / "index.html"
+    if index_path.exists():
+        index_text = index_path.read_text(encoding="utf-8")
+        doc_pairs = re.findall(r'data-doc="([^"]+)"[^>]*data-doc-title-key="([^"]+)"', index_text)
+        doc_pairs += re.findall(r'data-doc-title-key="([^"]+)"[^>]*data-doc="([^"]+)"', index_text)
+        normalized = set()
+        for a, b in doc_pairs:
+            if a.endswith('.md'):
+                normalized.add((a, b))
+            else:
+                normalized.add((b, a))
+        linked_docs = {a for a, _ in normalized}
+        for doc, title_key in sorted(normalized):
+            dp = ROOT / doc
+            if not dp.exists() or not dp.read_text(encoding="utf-8").strip():
+                err(f"index.html: data-doc-Ziel fehlt oder ist leer: {doc}")
+            for lang in active:
+                lang_ui = parsed.get(ROOT / "i18n" / lang / "ui.json", {}) or {}
+                if title_key not in lang_ui:
+                    err(f"Portal-Reader: data-doc-title-key '{title_key}' fehlt in i18n/{lang}/ui.json")
+        required_portal_docs = [
+            "GOVERNANCE_SCE_ECKPOINTS.md",
+            "REGULATORY_ROADMAP_Baulos0.md",
+            "LOI_INTERESSENBEKUNDUNG_Baulos0.md",
+            "OUTREACH_ENTWUERFE_Baulos0.md",
+        ]
+        for doc in required_portal_docs:
+            if doc not in linked_docs:
+                err(f"Portal-Reader: Pflichtdokument '{doc}' ist in index.html nicht per data-doc verlinkt")
+        outreach_path = ROOT / "OUTREACH_ENTWUERFE_Baulos0.md"
+        if outreach_path.exists():
+            ot = outreach_path.read_text(encoding="utf-8")
+            if "ÖFFENTLICHER ENTWURF" not in ot or "NICHT VERSENDET" not in ot:
+                err("OUTREACH_ENTWUERFE_Baulos0.md: Statusbanner 'ÖFFENTLICHER ENTWURF (NICHT VERSENDET)' fehlt")
+            if len(re.findall(r"^##\s+[1-4]\.\s+Entwurf:", ot, flags=re.M)) != 4:
+                err("OUTREACH_ENTWUERFE_Baulos0.md: 4 getrennte Entwürfe erwartet")
+        else:
+            err("OUTREACH_ENTWUERFE_Baulos0.md fehlt im Repository-Root")
     print_summary(len(active), master_src, html_checked, html_violations)
     return 1 if errors else 0
 

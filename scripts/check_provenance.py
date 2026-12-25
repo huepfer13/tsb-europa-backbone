@@ -11,6 +11,10 @@ Prüft:
  6. M1-Uncertainty-Summary ist deterministisch geprüft und enthält keine veralteten
     M2-offen-Marker.
  7. Geometrie-/Koordinaten-Struktur von Baulos 0 ist valide und endlich.
+ 8. Portal-Reader- & Outreach-Gate: Governance-, Regulatory-, LoI- und
+    Outreach-Entwurfsdokumente liegen im Root, sind im Portal verlinkt und
+    tragen den Status „ÖFFENTLICHER ENTWURF (NICHT VERSENDET)“ mit vier
+    getrennten Anschreiben (Politik, Wirtschaft, Landwirte, Presse).
 """
 from __future__ import annotations
 
@@ -201,10 +205,50 @@ def main() -> int:
     if valid_lines != 3:
         errors.append(f"baulos0: {valid_lines}/3 Liniengeometrien valide")
 
+    # 8. Portal-Reader- & Outreach-Gate (Punkt 5/7)
+    required_docs = [
+        "EXECUTIVE_BRIEF_Baulos0.md",
+        "BUERGER_FAQ_Baulos0.md",
+        "REGULATORY_ROADMAP_Baulos0.md",
+        "GOVERNANCE_SCE_ECKPOINTS.md",
+        "LOI_MUSTER_Baulos0.md",
+        "LOI_INTERESSENBEKUNDUNG_Baulos0.md",
+        "OUTREACH_ENTWUERFE_Baulos0.md",
+        "REPRODUCIBILITY.md",
+        "CHANGELOG.md",
+    ]
+    index_text = (ROOT / "index.html").read_text(encoding="utf-8") if (ROOT / "index.html").exists() else ""
+    for rel in required_docs:
+        dp = ROOT / rel
+        if not dp.exists() or not dp.read_text(encoding="utf-8").strip():
+            errors.append(f"Portal-/Outreach-Gate: {rel} fehlt oder ist leer")
+    for rel in [d for d in required_docs if d != "LOI_MUSTER_Baulos0.md"]:
+        if f'data-doc="{rel}"' not in index_text:
+            errors.append(f"Portal-/Outreach-Gate: {rel} ist in index.html nicht als data-doc verlinkt")
+    outreach = ROOT / "OUTREACH_ENTWUERFE_Baulos0.md"
+    if outreach.exists():
+        ot = outreach.read_text(encoding="utf-8")
+        if "ÖFFENTLICHER ENTWURF" not in ot or "NICHT VERSENDET" not in ot:
+            errors.append("Outreach-Gate: Statusbanner 'ÖFFENTLICHER ENTWURF' / 'NICHT VERSENDET' fehlt")
+        drafts = re.findall(r"^##\s+[1-4]\.\s+Entwurf:", ot, flags=re.M)
+        if len(drafts) != 4:
+            errors.append(f"Outreach-Gate: 4 getrennte Entwürfe erwartet, gefunden {len(drafts)}")
+        for kw in ["Politik", "Wirtschaft", "Landwirte", "Presse"]:
+            if kw not in ot:
+                errors.append(f"Outreach-Gate: Zielgruppe/Stichwort '{kw}' fehlt in OUTREACH_ENTWUERFE_Baulos0.md")
+        if "LOI_MUSTER_Baulos0.md" not in ot:
+            errors.append("Outreach-Gate: Verweis auf LOI_MUSTER_Baulos0.md fehlt")
+    workflow = ROOT / ".github" / "workflows" / "pages.yml"
+    if workflow.exists():
+        wt = workflow.read_text(encoding="utf-8")
+        for rel in ["OUTREACH_ENTWUERFE_Baulos0.md", "LOI_MUSTER_Baulos0.md", "LOI_INTERESSENBEKUNDUNG_Baulos0.md", "GOVERNANCE_SCE_ECKPOINTS.md", "REGULATORY_ROADMAP_Baulos0.md"]:
+            if rel not in wt:
+                errors.append(f"Portal-/Outreach-Gate: {rel} fehlt im Pages-Copy-Schritt")
     print("=== Provenance-/Annahmen-Check ===")
     print(f"Quellen: {len(source_ids)} | referenziert: {len(used)} | verwaist: {len(broken)} | ungenutzt: {len(unused)}")
     print(f"Baulos-0-Geometrien valide: {valid_lines}/3 | pilot_only getrennt: {b0_cost.get('pilot_only') is True} | Regel-CAPEX: {reg_capex}")
     print(f"M1-Uncertainty: seed={unc.get('seed')} n={unc.get('n_samples')} deterministic_check={det.get('passed')}")
+    print("Portal-/Outreach-Gate: Dokumente im Root + index.html data-doc + Statusbanner + 4 Entwürfe geprüft")
     if warnings:
         print("Hinweise:")
         for warning in warnings:
@@ -214,7 +258,7 @@ def main() -> int:
         for err in errors:
             print(f"  - {err}")
         return 1
-    print("OK: 0 Fehler – Quellen, Annahmen, Pilot-Trennung, Geometrie und M1-Reproduzierbarkeit valide.")
+    print("OK: 0 Fehler – Quellen, Annahmen, Pilot-Trennung, Geometrie, M1-Reproduzierbarkeit und Portal-/Outreach-Gate valide.")
     return 0
 
 

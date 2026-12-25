@@ -1001,5 +1001,13 @@
   "portal_news_6_title": "Dodano stan badań i CITATION.cff",
   "portal_news_6_text": "Macierz porównawcza wobec Cargo Sous Terrain, NBS Drezno–Praga, BVWP 2030/UBA MK 4.0 i PyPSA-Eur; sześć standardowych źródeł (BVWP, Flyvbjerg, Ostrom, UBA Texte 50/2022, SVR, PyPSA-Eur) i metadane cytowania CFF 1.2 dla Working Paper 2.0.",
   "related_work_title": "Stan badań i pozycjonowanie naukowe",
-  "strategic_title": "Europejska perspektywa rozbudowy i reguła komplementarności"
+  "strategic_title": "Europejska perspektywa rozbudowy i reguła komplementarności",
+  "portal_doc_gov_title": "Założenia governance · SCE/eG",
+  "portal_doc_gov_btn": "Założenia governance (SCE/eG)",
+  "portal_doc_reg_title": "Mapa regulacyjna · Baulos 0",
+  "portal_doc_reg_btn": "Mapa regulacyjna (prawo i pozwolenia)",
+  "portal_doc_loi_title": "Niewiążąca deklaracja zainteresowania (wzór LoI)",
+  "portal_doc_loi_btn": "Wzór LoI (niewiążący)",
+  "portal_doc_outreach_title": "Publiczne szkice wystąpień · Baulos 0 (niewysłane)",
+  "portal_doc_outreach_btn": "Szkice wystąpień (niewysłane)"
 }

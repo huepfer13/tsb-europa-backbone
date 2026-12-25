@@ -1001,5 +1001,13 @@
   "portal_news_6_title": "État de la recherche et CITATION.cff ajoutés",
   "portal_news_6_text": "Matrice comparative face à Cargo Sous Terrain, LGV Dresde–Prague, BVWP 2030/UBA MK 4.0 et PyPSA-Eur ; six références standard (BVWP, Flyvbjerg, Ostrom, UBA Texte 50/2022, SVR, PyPSA-Eur) et métadonnées de citation CFF 1.2 pour le Working Paper 2.0.",
   "related_work_title": "État de la recherche et positionnement scientifique",
-  "strategic_title": "Perspective européenne de déploiement et règle de complémentarité"
+  "strategic_title": "Perspective européenne de déploiement et règle de complémentarité",
+  "portal_doc_gov_title": "Points clés de gouvernance · SCE/eG",
+  "portal_doc_gov_btn": "Points clés gouvernance (SCE/eG)",
+  "portal_doc_reg_title": "Feuille de route réglementaire · lot 0",
+  "portal_doc_reg_btn": "Feuille de route réglementaire (droit & autorisations)",
+  "portal_doc_loi_title": "Déclaration d’intérêt non contraignante (modèle LoI)",
+  "portal_doc_loi_btn": "Modèle LoI (non contraignant)",
+  "portal_doc_outreach_title": "Projets de courriers publics · lot 0 (non envoyés)",
+  "portal_doc_outreach_btn": "Projets de courriers (non envoyés)"
 }

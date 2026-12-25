@@ -1001,5 +1001,13 @@
   "portal_news_6_title": "Doplněn stav výzkumu a CITATION.cff",
   "portal_news_6_text": "Srovnávací matice vůči Cargo Sous Terrain, NBS Drážďany–Praha, BVWP 2030/UBA MK 4.0 a PyPSA-Eur; šest standardních zdrojů (BVWP, Flyvbjerg, Ostrom, UBA Texte 50/2022, SVR, PyPSA-Eur) a citační metadata CFF 1.2 pro Working Paper 2.0.",
   "related_work_title": "Stav výzkumu a vědecké vymezení",
-  "strategic_title": "Evropská perspektiva výstavby a pravidlo komplementarity"
+  "strategic_title": "Evropská perspektiva výstavby a pravidlo komplementarity",
+  "portal_doc_gov_title": "Governance principy · SCE/eG",
+  "portal_doc_gov_btn": "Governance principy (SCE/eG)",
+  "portal_doc_reg_title": "Regulační roadmapa · Baulos 0",
+  "portal_doc_reg_btn": "Regulační roadmapa (právo a povolení)",
+  "portal_doc_loi_title": "Nezávazná deklarace zájmu (vzor LoI)",
+  "portal_doc_loi_btn": "Vzor LoI (nezávazný)",
+  "portal_doc_outreach_title": "Veřejné návrhy oslovení · Baulos 0 (neodesláno)",
+  "portal_doc_outreach_btn": "Návrhy oslovení (neodesláno)"
 }
