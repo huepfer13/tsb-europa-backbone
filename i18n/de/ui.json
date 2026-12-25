@@ -646,5 +646,18 @@
   "map_kpi_avg_ref_initial": "ohne TSB 116 %",
   "map_dash_lkw_initial": "0 LKW/Tag",
   "map_growth_pill_initial": "LKW-Wachstum: +0 %",
-  "map_sim_fail_initial": "Störungsmodus aus · 0 aktive Ausfälle"
+  "map_sim_fail_initial": "Störungsmodus aus · 0 aktive Ausfälle",
+  "paper_doc_title": "TSB Europa-Backbone (Güterverkehr) · Wissenschaftliches Konzeptpapier",
+  "paper_meta_team": "TSB Europa-Backbone Projektteam",
+  "paper_meta_date": "Datenstand: 25.12.2026",
+  "paper_meta_open": "Open-Access-Konzept",
+  "paper_ch1_title": "1. Problemstellung 2026: Sanierungsstau, urbane Fehlversuche und die Binnenland-Lücke",
+  "paper_ch2_title": "2. Methodik und Systemarchitektur: Güter-First und die Unter-250-km-Regel",
+  "paper_ch3_title": "3. Europäische Flussanalyse und Modal-Split-Abgrenzung",
+  "paper_ch4_title": "4. Detail-Linienplanung und Variantenvergleich: P1, P2 und P3",
+  "paper_ch5_title": "5. Kostenhochrechnung, TCO (60 Jahre) und volkswirtschaftlicher Nutzen (NKI)",
+  "paper_ch6_title": "6. Ehrliche Simulationsbefunde: Entlastung, Backpressure und N-1-Resilienz",
+  "paper_ch7_title": "7. Regionalökonomische Wirkung: NUTS-2-Wohlstand und Pull-Faktor",
+  "paper_ch8_title": "8. Governance, Konsortium und Umsetzungsfahrplan",
+  "paper_ch_sources_title": "Quellen- und Literaturverzeichnis"
 }

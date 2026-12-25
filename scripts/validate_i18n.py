@@ -12,6 +12,10 @@ Prüft:
  4. docs/<lang>/ enthält alle 6 Konzeptdokumente, nicht leer.
  5. Glossary enthält alle 7 Zielsprachen je Begriff.
  6. node --check auf js/i18n.js, js/paper.js, js/app.js, js/simulation.js.
+ 7. HTML-Coverage-Audit (html.parser): sichtbare Textknoten > 25 Zeichen in
+    index.html und map.html müssen in einem Element mit data-i18n,
+    data-i18n-html oder data-i18n-ignore liegen (außerhalb von script/style/
+    code/pre/noscript).
 """
 from __future__ import annotations
 
@@ -19,6 +23,7 @@ import json
 import re
 import subprocess
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,8 +38,62 @@ REQUIRED_DOCS = [
 GLOSSARY_LANGS = ["de", "en", "cs", "pl", "fr", "it", "nl"]
 OVERLAYS = ["ui.json", "paper.json", "data_overlay.json"]
 BANNED = ("TODO", "FIXME", "[TODO]", "TBD")
+HTML_COVERAGE_FILES = ("index.html", "map.html")
+HTML_COVERAGE_MIN_CHARS = 25
+HTML_COVERAGE_ATTRS = ("data-i18n", "data-i18n-html", "data-i18n-ignore")
+HTML_COVERAGE_EXCLUDED_TAGS = {"script", "style", "code", "pre", "noscript"}
+HTML_VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+}
 errors: list[str] = []
 warnings: list[str] = []
+
+
+class HtmlCoverageAudit(HTMLParser):
+    """Deterministischer HTML-Coverage-Audit über sichtbare Textknoten."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[dict[str, object]] = []
+        self.violations: list[tuple[int, str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in HTML_VOID_TAGS:
+            return
+        attr_names = {name for name, _ in attrs}
+        parent = self.stack[-1] if self.stack else None
+        excluded = tag in HTML_COVERAGE_EXCLUDED_TAGS or bool(parent and parent["excluded"])
+        covered = any(attr in attr_names for attr in HTML_COVERAGE_ATTRS) or bool(parent and parent["covered"])
+        self.stack.append({"tag": tag, "excluded": excluded, "covered": covered})
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        # Selbstschließende Tags enthalten keinen Textknoten.
+        return
+
+    def handle_endtag(self, tag: str) -> None:
+        for idx in range(len(self.stack) - 1, -1, -1):
+            if self.stack[idx]["tag"] == tag:
+                del self.stack[idx:]
+                break
+
+    def handle_data(self, data: str) -> None:
+        text = " ".join(data.split())
+        if len(text) <= HTML_COVERAGE_MIN_CHARS:
+            return
+        if any(bool(el["excluded"]) or bool(el["covered"]) for el in self.stack):
+            return
+        line, _ = self.getpos()
+        parent_tag = str(self.stack[-1]["tag"]) if self.stack else "root"
+        excerpt = text if len(text) <= 100 else text[:100] + "…"
+        self.violations.append((line, parent_tag, excerpt))
+
+
+def audit_html_coverage(path: Path) -> list[tuple[int, str, str]]:
+    parser = HtmlCoverageAudit()
+    parser.feed(path.read_text(encoding="utf-8"))
+    parser.close()
+    return parser.violations
 
 
 def err(msg: str) -> None:
@@ -209,6 +268,19 @@ def main() -> int:
         if anchors_list != de_anchors_text:
             err(f"{lang}/paper.json: liveKpiAnchors weichen vom Master ab (fehlend: {sorted(set(de_anchors_text)-set(anchors_list))}, extra: {sorted(set(anchors_list)-set(de_anchors_text))})")
 
+    # 4d. HTML-Coverage-Audit: sichtbare Textknoten > 25 Zeichen in index.html und map.html
+    html_checked = 0
+    html_violations = 0
+    for html_name in HTML_COVERAGE_FILES:
+        hp = ROOT / html_name
+        if not hp.exists():
+            err(f"Fehlende HTML-Datei: {html_name}")
+            continue
+        html_checked += 1
+        for line, tag, excerpt in audit_html_coverage(hp):
+            html_violations += 1
+            err(f"{html_name}:{line}: HTML-Coverage fehlt (<{tag}>): \"{excerpt}\"")
+
     # 5. Glossar
     glossary = parsed.get(ROOT / "i18n" / "glossary.json", {})
     terms = glossary.get("terms", []) if isinstance(glossary, dict) else []
@@ -234,14 +306,15 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             err(f"node --check {js}: {exc}")
 
-    print_summary(len(active), master_src)
+    print_summary(len(active), master_src, html_checked, html_violations)
     return 1 if errors else 0
 
 
-def print_summary(active_count: int, master_src: list[str]) -> None:
+def print_summary(active_count: int, master_src: list[str], html_checked: int = 0, html_violations: int = 0) -> None:
     print("=== i18n-Validierung ===")
     print(f"Aktive Sprachen: {active_count}")
     print(f"Geprüfte Quellen-IDs im Master: {len(master_src)}")
+    print(f"HTML-Coverage: {html_checked} Dateien geprüft, {html_violations} Verstöße")
     if warnings:
         print(f"Hinweise ({len(warnings)}):")
         for w in warnings:
@@ -253,7 +326,7 @@ def print_summary(active_count: int, master_src: list[str]) -> None:
         if len(errors) > 80:
             print(f"  … und {len(errors)-80} weitere")
     else:
-        print("OK: 0 Fehler – Key-Parität, Quellen, Dokumente, Glossar und JS-Syntax valide.")
+        print("OK: 0 Fehler – Key-Parität, Quellen, Dokumente, HTML-Coverage, Glossar und JS-Syntax valide.")
 
 
 if __name__ == "__main__":

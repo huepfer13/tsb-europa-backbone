@@ -646,5 +646,18 @@
   "map_kpi_avg_ref_initial": "without TSB 116 %",
   "map_dash_lkw_initial": "0 trucks/day",
   "map_growth_pill_initial": "Truck growth: +0 %",
-  "map_sim_fail_initial": "Disruption mode off · 0 active failures"
+  "map_sim_fail_initial": "Disruption mode off · 0 active failures",
+  "paper_doc_title": "TSB Europe Backbone (freight) · Scientific concept paper",
+  "paper_meta_team": "TSB Europe Backbone project team",
+  "paper_meta_date": "Data as of: 25.12.2026",
+  "paper_meta_open": "Open-access concept",
+  "paper_ch1_title": "1. The 2026 problem: maintenance backlog, failed urban pilots and the inland gap",
+  "paper_ch2_title": "2. Methodology and system architecture: Freight-First and the sub-250 km rule",
+  "paper_ch3_title": "3. European flow analysis and modal-split boundaries",
+  "paper_ch4_title": "4. Detailed route planning and variant comparison: P1, P2 and P3",
+  "paper_ch5_title": "5. Cost estimate, 60-year TCO and socio-economic benefit (BCR)",
+  "paper_ch6_title": "6. Honest simulation findings: relief, backpressure and N-1 resilience",
+  "paper_ch7_title": "7. Regional economic impact: NUTS-2 prosperity and pull factor",
+  "paper_ch8_title": "8. Governance, consortium and implementation roadmap",
+  "paper_ch_sources_title": "Sources and references"
 }

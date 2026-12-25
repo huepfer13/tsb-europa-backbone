@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="TSB Europa-Backbone (Güterverkehr) – interaktives wissenschaftliches Konzeptpapier mit eingebetteten Live-Karten, Variantenvergleich, TCO-/NKI-Rechner, Backpressure-Simulation und NUTS-2-Wohlstandsmodell." />
   <meta name="theme-color" content="#f6f4ef" />
-  <title>TSB Europa-Backbone (Güterverkehr) · Wissenschaftliches Konzeptpapier</title>
+  <title data-i18n="paper_doc_title">TSB Europa-Backbone (Güterverkehr) · Wissenschaftliches Konzeptpapier</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 46h36M19 33h26M25 20h14' stroke='%2314b8a6' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23f43f5e'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/paper.css" />
   <script defer src="js/i18n.js"></script>
@@ -46,7 +46,7 @@
         <li><a href="#abstract">Abstract &amp; Kernaussagen</a></li>
         <li><a href="#kapitel-1"><span>1</span> Problemstellung 2026</a></li>
         <li><a href="#kapitel-2"><span>2</span> Methodik &amp; Architektur</a></li>
-        <li><a href="#kapitel-3"><span>3</span> Flussanalyse &amp; Modal Split</a></li>
+        <li><a href="#kapitel-3"><span>3</span> <span data-i18n="toc_3">Flussanalyse &amp; Modal Split</span></a></li>
         <li><a href="#kapitel-4"><span>4</span> Linienplanung P1–P3</a></li>
         <li><a href="#kapitel-5"><span>5</span> Kosten, TCO &amp; NKI</a></li>
         <li><a href="#multi-utility"><span>5.1</span> Multi-Utility-Korridor</a></li>
@@ -62,7 +62,7 @@
         <div class="toc-live-row"><span data-i18n="live_roadworks">Baustellen</span><strong data-live="live-roadworks-total" data-live-kpi="live-roadworks-total">–</strong></div>
         <div class="toc-live-row"><span data-i18n="live_warnings">Warnmeldungen</span><strong data-live="live-warnings-total" data-live-kpi="live-warnings-total">–</strong></div>
         <div class="toc-live-row"><span data-i18n="live_updated">Stand</span><strong data-live="live-timestamp" data-live-kpi="live-timestamp">–</strong></div>
-        <a class="toc-live-link" href="map.html" target="_blank" rel="noopener">Interaktive Vollbild-Karte ↗</a>
+        <a class="toc-live-link" href="map.html" target="_blank" rel="noopener" data-i18n="live_open_map">Interaktive Vollbild-Karte ↗</a>
       </div>
     </aside>
 
@@ -70,14 +70,14 @@
 
       <!-- Titelblock -->
       <header class="paper-header">
-        <div class="kicker">Interaktives wissenschaftliches Konzept · Stand Dezember 2026</div>
-        <h1>TSB Europa-Backbone: Ein eleviertes Güterverkehrs-Kettenhemd für Europa</h1>
+        <div class="kicker" data-i18n="paper_kicker">Interaktives wissenschaftliches Konzept · Stand Dezember 2026</div>
+        <h1 data-i18n="paper_title">TSB Europa-Backbone: Ein eleviertes Güterverkehrs-Kettenhemd für Europa</h1>
         <p class="subtitle" data-i18n-html="frag.001.g-ter-first-systemarchitektur-variantenver"></p>
         <div class="paper-meta">
           <span>Working Paper 1.0</span>
-          <span>TSB Europa-Backbone Projektteam</span>
-          <span>Datenstand: 25.12.2026</span>
-          <span>Open-Access-Konzept</span>
+          <span data-i18n="paper_meta_team">TSB Europa-Backbone Projektteam</span>
+          <span data-i18n="paper_meta_date">Datenstand: 25.12.2026</span>
+          <span data-i18n="paper_meta_open">Open-Access-Konzept</span>
         </div>
         <div class="paper-actions">
           <a class="btn primary" href="map.html" target="_blank" rel="noopener" data-i18n="paper_btn_map">Interaktive Karte &amp; Simulation öffnen ↗</a>
@@ -105,7 +105,7 @@
       <!-- Kapitel 1 -->
       <section id="kapitel-1" class="chapter">
         <div class="chapter-num">1</div>
-        <h2>Problemstellung 2026: Sanierungsstau, urbane Fehlversuche und die Binnenland-Lücke</h2>
+        <h2 data-i18n="paper_ch1_title">Problemstellung 2026: Sanierungsstau, urbane Fehlversuche und die Binnenland-Lücke</h2>
         <p data-i18n-html="frag.003.die-autobahn-gmbh-des-bundes-plant-im-fina"></p>
         <p data-i18n-html="frag.004.das-schienen-gegenst-ck-zeigt-die-dimensio"></p>
         <div class="callout live-callout">
@@ -129,7 +129,7 @@
       <!-- Kapitel 2 -->
       <section id="kapitel-2" class="chapter">
         <div class="chapter-num">2</div>
-        <h2>Methodik und Systemarchitektur: Güter-First und die Unter-250-km-Regel</h2>
+        <h2 data-i18n="paper_ch2_title">Methodik und Systemarchitektur: Güter-First und die Unter-250-km-Regel</h2>
         <p data-i18n-html="frag.007.das-tsb-europa-backbone-folgt-einem-physic"></p>
         <div class="two-col">
           <div class="method-box">
@@ -162,7 +162,7 @@
       <!-- Kapitel 3 -->
       <section id="kapitel-3" class="chapter">
         <div class="chapter-num">3</div>
-        <h2>Europäische Flussanalyse und Modal-Split-Abgrenzung</h2>
+        <h2 data-i18n="paper_ch3_title">Europäische Flussanalyse und Modal-Split-Abgrenzung</h2>
         <p data-i18n-html="frag.012.das-tsb-backbone-konkurriert-nicht-mit-den"></p>
         <table class="data-table">
           <caption data-i18n-html="frag.144.tab-1-abgrenzung-des-modal-split-welche-re"></caption>
@@ -193,7 +193,7 @@
       <!-- Kapitel 4 -->
       <section id="kapitel-4" class="chapter">
         <div class="chapter-num">4</div>
-        <h2>Detail-Linienplanung und Variantenvergleich: P1, P2 und P3</h2>
+        <h2 data-i18n="paper_ch4_title">Detail-Linienplanung und Variantenvergleich: P1, P2 und P3</h2>
         <p data-i18n-html="frag.014.f-r-die-drei-kernkorridore-werden-jeweils-"></p>
         <table class="data-table compact">
           <caption data-i18n-html="frag.145.tab-2-variantenvergleich-der-kernkorridore"></caption>
@@ -233,7 +233,7 @@
       <!-- Kapitel 5 -->
       <section id="kapitel-5" class="chapter">
         <div class="chapter-num">5</div>
-        <h2>Kostenhochrechnung, TCO (60 Jahre) und volkswirtschaftlicher Nutzen (NKI)</h2>
+        <h2 data-i18n="paper_ch5_title">Kostenhochrechnung, TCO (60 Jahre) und volkswirtschaftlicher Nutzen (NKI)</h2>
         <p data-i18n-html="frag.017.die-capex-hochrechnung-folgt-der-formel-l-"></p>
         <table class="data-table compact">
           <caption data-i18n-html="frag.146.tab-3-capex-opex-und-tco-ber-60-jahre-mio-"></caption>
@@ -350,7 +350,7 @@
       <!-- Kapitel 6 -->
       <section id="kapitel-6" class="chapter">
         <div class="chapter-num">6</div>
-        <h2>Ehrliche Simulationsbefunde: Entlastung, Backpressure und N-1-Resilienz</h2>
+        <h2 data-i18n="paper_ch6_title">Ehrliche Simulationsbefunde: Entlastung, Backpressure und N-1-Resilienz</h2>
         <p data-i18n-html="frag.029.die-karte-nutzt-nicht-nur-lineare-entlastu"></p>
         <div class="stat-strip" data-i18n-html="frag.stat_strip"></div>
         <p data-i18n-html="frag.030.terminal-s-ttigung-jedes-terminal-hat-eine"></p>
@@ -371,7 +371,7 @@
       <!-- Kapitel 7 -->
       <section id="kapitel-7" class="chapter">
         <div class="chapter-num">7</div>
-        <h2>Regionalökonomische Wirkung: NUTS-2-Wohlstand und Pull-Faktor</h2>
+        <h2 data-i18n="paper_ch7_title">Regionalökonomische Wirkung: NUTS-2-Wohlstand und Pull-Faktor</h2>
         <p data-i18n-html="frag.032.das-wohlstandsmodell-nutzt-279-nuts-2-regi"></p>
         <div class="formula-box">
           <div class="formula-title" data-i18n-html="frag.177.gravitations-pull-modell-modellannahme"></div>
@@ -394,7 +394,7 @@
       <!-- Kapitel 8 -->
       <section id="kapitel-8" class="chapter">
         <div class="chapter-num">8</div>
-        <h2>Governance, Konsortium und Umsetzungsfahrplan</h2>
+        <h2 data-i18n="paper_ch8_title">Governance, Konsortium und Umsetzungsfahrplan</h2>
         <p data-i18n-html="frag.035.die-infrastruktur-geh-rt-einer-neutralen-b"></p>
         <table class="data-table compact">
           <caption data-i18n-html="frag.147.tab-4-umsetzungsfahrplan-mit-stage-gates"></caption>
@@ -461,7 +461,7 @@
       <!-- Quellenverzeichnis -->
       <section id="quellen" class="chapter sources">
         <div class="chapter-num">§</div>
-        <h2>Quellen- und Literaturverzeichnis</h2>
+        <h2 data-i18n="paper_ch_sources_title">Quellen- und Literaturverzeichnis</h2>
         <p class="table-note" data-i18n-html="frag.036.zentrale-referenzbasis-data-sources-json-j"></p>
         <ol class="source-list">
           <li id="quelle-src_01" data-i18n-html="frag.052.1-magnetbahn-de-2025-2026-tsb-tsb-cargo-te"></li>
