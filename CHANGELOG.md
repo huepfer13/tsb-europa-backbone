@@ -2,6 +2,18 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [v1.2.0] - 2026-12-26 (Release Candidate – Tag noch nicht gesetzt)
+
+**Runde-3-Überarbeitung `0058046` → `8c17599`:** M1–M8 und m1–m7 technisch geschlossen; vollständige Release Notes mit Kernmetriken und Commit-Pfad in [`RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md).
+
+- **P0-1 `0058046`:** Kapazitätsdeckel `5.760 LKW-Äq./Tag`, Spill `5.090 LKW/Tag`.
+- **P0-2 `03563c6`:** Brutto-OPEX `85,58 Mio. €`, All-on-Gross-CAPEX `3.890 Mio. €`, Stromkosten `160,67 Mio. €/a`, `pv_energy_value` isoliert.
+- **P0-3 `c50c498`:** NKI-Split `−2.917,2 / −4.242,0 Mio. €`, MC-Variation, NBS-Basis `5.600 Mio. €`, MSF `3.720 km`, UMD `f37db625c219`.
+- **Charts `7751a8e`:** `data/chart_series.json` + 4 deterministische SVGs + CI-Drift-Guard.
+- **P0-4 `6f714f9`:** H2 offene Forschungsfrage, Variante B ohne DEM/GIS, N-1 topologische Ring-Konnektivität, NUTS-Pull illustrative Heuristik.
+- **P0-5 `d3b9f4b` / `d093f1a` / `8c17599`:** Quellen-URL-Status, Formel-Negativ-Guard, `LICENSE` (MIT), `CITATION.cff`-Draft-Felder, Outreach-Sync, Impressum-Copy-Gate & Fail-Closed-Impressum-Guard.
+- **Offen vor Tag `v1.2.0`:** unabhängiges Runde-3-Signoff, echte Anbieterdaten in `config/impressum.json` → `impressum.html`.
+
 ## [Unreleased]
 
 ### Added
@@ -28,7 +40,7 @@ Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. D
 ### Added (vorher)
 - **Öffentliche Outreach-Entwürfe (nicht versendet):** `OUTREACH_ENTWUERFE_Baulos0.md` mit vier Anschreiben (Politik/Kommunen, Wirtschaft/Häfen, Landwirte/Eigentümer, Presse) und Statusheader; `LOI_MUSTER_Baulos0.md` als Muster der unverbindlichen Interessenbekundung. Die Punkte 1–8 des Outreach-Gates sind erfüllt; der Versand bleibt gesperrt, bis Punkt 9 (unabhängiges Re-Review gegen den finalen Stand, 0 offene Major-Befunde) bestanden ist.
 
-## [v1.2.0] - 2026-12-25
+## [v1.2.0-baseline] - 2026-12-25
 
 ### Added
 - **Portal-Startseite & Paper-Auslagerung:** Verständliche Portal-Startseite `index.html` mit Stakeholder-Einstiegen, Presse-Kit, Boilerplate, Faktenbox, Changelog-News und Markdown-Reader; Arbeitspapier nach `paper.html` ausgelagert (Legacy-Redirects in `js/portal.js`, `css/portal.css`, 7-Sprachen-Parität, Validator deckt 3 HTML-Dateien).
