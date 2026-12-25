@@ -1,0 +1,159 @@
+# TSB Europa-Backbone – Konsorcium a správa
+
+> **Hlavní zásada:** Otevřená síť pro mnohé – infrastruktura patří neutrální provozní společnosti, technologie pochází od Max Bögl, poptávka od nakladatelů a spedic, veřejný sektor zajišťuje veřejný prospěch, financování a povolení.
+
+## 1. Proč konsorcium?
+
+Evropská nákladní páteř není ani čistě infrastrukturní, ani čistě technologický projekt. Potřebuje současně:
+
+- spolehlivou **technologii** a standardizovaná traťová tělesa,
+- **poptávku** v podobě dlouhodobých objemových a kvalitativních závazků,
+- **napojení** na železnici, vodní cestu, přístavy a silnici,
+- **energii** v dostatečném výkonu a za konkurenceschopné ceny,
+- **povolení, plochy a spolufinancování**,
+- **evropské zakotvení** v TEN-T a CEF a zapojení Švýcarska.
+
+Konsorcium sdružuje tyto role, aniž by přetěžovalo jednotlivé partnery celkovým rizikem. Je koncipováno jako **otevřené partnerství**: noví nakladatelé, operátoři, obce a infrastrukturní partneři se mohou připojit, pokud akceptují pravidla správy a přístupu.
+
+## 2. Architektura konsorcia
+
+| Pilíř | Partneři | Hlavní příspěvek | Role v provozu |
+|---|---|---|---|
+| Technologie & traťové těleso | **Max Bögl** (TSB) a další systémoví dodavatelé | Traťové těleso TSB, vozidla, automatizace, stavební postupy, **open-access licence** pro síť | Technologický partner; žádný výhradní provozovatel sítě |
+| Poptávka & provoz | **Velké spedice**, smluvní logistika, nakladatelé, operátoři KV | Dlouhodobé objemové, servisní a slotové závazky; provoz kyvadel v otevřeném přístupu | Klíčoví zákazníci a povolení operátoři |
+| Železnice | **DB InfraGO**, **DB Cargo** a další železniční dopravci | Napojení na koridory TEN-T, terminály KV, nádražní a překladovou infrastrukturu, železniční přivaděče | Partneři stávající sítě; společné plánování uzlů |
+| Silnice | **Autobahn GmbH des Bundes** a podřízené silniční úřady | Data o vytížení, staveništích a koridorech; rozhraní k odpočívkám a GVZ; monitoring odlehčení | Partnerský pozorovatel a koordinátor, žádná konkurenční trasa |
+| Energie | **Energetické společnosti**, provozovatelé přenosových a distribučních soustav, výrobci | Síťová připojení, trafostanice, PPA obnovitelných zdrojů, úložiště, nabíjecí infrastruktura v terminálech | Dodavatel energie a síťový partner |
+| Veřejný sektor | **Federace, spolkové země, obce**, Bayernhafen, regiony | Stavební právo, plochy, povolení, spolufinancování, rozvoj lokalit, účast občanů | Umožňovatel a spoluvlastník |
+| EU & Švýcarsko | **Evropská unie (TEN-T/CEF)**, **Švýcarská konfederace** | Spolufinancování, správa koridorů, přeshraniční standardy, napojení na NEAT a švýcarské terminály | Strategičtí partneři a spolufinancující |
+| Standardy & věda | TÜV, Spolkový železniční úřad, vysoké školy, normalizační orgány | Bezpečnostní průkazy, interoperabilita, životní cyklus a emisní bilance, doprovodný výzkum | Kontrolní a poradní orgán |
+
+### 2.1 Max Bögl a open access
+
+Max Bögl přináší **Transport System Bögl (TSB)** a poskytuje využití chráněné technologie nediskriminačně. **Open-access licence** zahrnuje:
+
+- využití rozhraní traťového tělesa a vozidel provozní společností,
+- povolení dalších výrobců vozidel a operátorů za spravedlivých a transparentních podmínek,
+- zveřejnění rozhraní nezbytných pro provoz, údržbu a napojení,
+- oddělení dodávky technologie od provozu sítě: Max Bögl může zajišťovat stavební a údržbové služby, ale nerozhoduje o přidělování tras.
+
+Provozní společnost zůstává neutrální. Technologická a provozní společnost jsou organizačně a účetně odděleny, aby nevzniklo křížové dotování nebo zvýhodňování vlastních nabídek.
+
+### 2.2 Velké spedice a nakladatelé
+
+Velké spedice, smluvní logistika a průmysloví nakladatelé zajišťují vytížení. Přinášejí objemy ze stávajících relací, definují úrovně služeb (doba přepravy, takt, velikost zásilky, transparentnost) a mohou provozovat vlastní kyvadlové spoje v otevřené síti. Jako protihodnotu získávají dlouhodobé kapacitní opce a spolurozhodování v plánování nabídky. Pravidlo `<250-km-E-LKW` zůstává konsensem: krátké relace zůstávají elektrickému kamionu, TSB přebírá dlouhé osy.
+
+### 2.3 DB InfraGO, DB Cargo a další železniční podniky
+
+Železnice není konkurentem, ale **přivaděčem a páteří** pro celovlaky a hromadné zboží. DB InfraGO koordinuje napojení na koridory TEN-T, nádraží a křižovatky; DB Cargo a další EVU provozují přivaděče a terminálovou dopravu. Společné standardy zajišťují přechod mezi železnicí a TSB v terminálech KV (přepravní jednotky, překladová okna, předávání dat). Tunel pod Fehmarnbeltem zůstává výhradně železnicí TEN-T.
+
+### 2.4 Autobahn GmbH des Bundes
+
+Autobahn GmbH je ústředním datovým a koordinačním partnerem: její sčítací místa, data o staveništích a prognózy koridorů poskytují základ pro monitoring odlehčení. Trasy TSB nejsou plánovány jako náhrada dálnic, ale jako paralelní zvýšené pozemní mosty, které odlehčují vybraným relacím. Společná pracovní skupina prověřuje konflikty se stavbami, kříženími a odpočívkami.
+
+### 2.5 Energetické společnosti
+
+Provoz je plně elektrifikovaný. Energetické společnosti zajišťují síťová připojení pro trafostanice, dodávají PPA obnovitelných zdrojů a slaďují rozvoj s etapami výstavby. Rekuperace a řízení zatížení zvyšují účinnost systému; síťová úzká místa se včas promítají jako kritérium lokality do plánování tras.
+
+### 2.6 Federace, spolkové země, obce a regiony
+
+Federace rámcuje právní řád, podporu a priority TEN-T. Spolkové země a obce řídí plochy, stavební práva, rozvoj lokalit a účast občanů. **Super-uzel Bayernhafen Nürnberg / GVZ & Gewerbepark Feucht** je společný projekt města a regionu Norimberk, Svobodného státu Bavorsko, Bayernhafen a konsorcia. Obce profitují z menšího tranzitu kamionů, nových logistických ploch a přidané hodnoty – musí však být včas zapojeny do rozhodování o trasách a uzlech.
+
+### 2.7 EU TEN-T/CEF a Švýcarsko
+
+EU zakotvuje záměr v koridorech TEN-T a umožňuje spolufinancování prostřednictvím **Connecting Europe Facility (CEF)** – zejména pro přeshraniční úseky, piloty a uzly. Švýcarsko je nepostradatelné pro koridor Rýn–Alpy, basilejský uzel, přístupy NEAT a spojení Západních Alp (Lyon–Turín). Samostatná **kapitola Švýcarsko** upravuje technické standardy, kompatibilitu rozchodu kolejí/kontejnerů (TSB jede nezávisle na iberském širokém rozchodu), povolovací postupy a zapojení švýcarské terminálové a železniční infrastruktury.
+
+## 3. Struktura správy
+
+```
+Konsorcium / shromáždění nositelů (nakladatelé, operátoři, veřejný sektor, technologie)
+        │
+        ├── Dozorčí rada (nezávislá většina, výbor pro veřejný prospěch, finance a bezpečnost)
+        │
+        ├── TSB Europa Backbone GmbH (neutrální infrastrukturní a síťová společnost)
+        │        ├── Trasy & slotové tržiště (Open Access)
+        │        ├── Provoz sítě, řídicí centrum, údržba, bezpečnost
+        │        └── Terminálové & uzlové společnosti (pro každou lokalitu)
+        │
+        ├── Technologičtí & stavební partneři (mimo jiné Max Bögl, systémoví dodavatelé)
+        ├── Operátoři & nakladatelé (smlouva o přístupu, úroveň služeb)
+        └── Poradní sbor: EU/TEN-T, federace/spolkové země/obce, Švýcarsko, věda, občanská fóra
+```
+
+**Zásady dobré správy**
+
+1. **Nediskriminační přístup:** Jednotné, zveřejněné modely přístupu a cen; žádné zvýhodňování spojených společností.
+2. **Transparentnost:** Výroční zpráva o síti s poptávkou, dostupností, účinkem odlehčení, náklady, bezpečnostními incidenty a stížnostmi.
+3. **Oddělené účetnictví:** Infrastruktura, provoz, energie a dodávka technologie jsou účtovány odděleně.
+4. **Nezávislé řešení sporů:** Regulační orgán nebo rozhodčí řízení pro konflikty o přístup a sloty.
+5. **Bezpečnost na prvním místě:** Vlastní bezpečnostní úřad, resp. uznaná zkušebna, nezávislé vyšetřování nehod, pravidelný audit.
+6. **Subsidiarita a účast občanů:** Včasná veřejná participace na úrovni spolkových zemí a regionů, závazné formáty stížností a dialogu.
+
+## 4. Financování a obchodní model
+
+| Nástroj | Zdroj | Účel |
+|---|---|---|
+| Vlastní kapitál / prostředky konsorcia | Nakladatelé, spedice, provozovatel, technologičtí partneři, spolkové země/obce | Základní financování, pilotní zařízení, náklady na plánování |
+| Veřejné dotace | EU (CEF/TEN-T), federace, spolkové země, případně Švýcarsko | Přeshraniční úseky, uzly, první uvedení do provozu |
+| Půjčky / dluhopisy | EIB, komerční banky, kapitálový trh | Dlouhodobé financování infrastruktury |
+| Uživatelské poplatky | Ceny tras, poplatky terminálů, překladové poplatky | Provoz, údržba, obsluha kapitálu |
+| Další příjmy | Zpeněžování energie/rekuperace, volitelné druhotné využití, rozvoj ploch v uzlech | Snižování rizika, refinancování |
+
+**Jádro logiky financování:** Vysoký počáteční CAPEX nesou veřejné startovací financování a soukromé spoluinvestice; běžný provoz je atraktivní díky nízkým OPEX, automatizaci a energetické účinnosti. Každá etapa výstavby dostává **stage-gate** s kontrolou financování, poptávky a technologie. Maximální odlehčení 75 % v dálničním modelu odpovídá předpokladu, že TSB nepřebírá celou kamionovou dopravu, ale část vhodnou pro dlouhé vzdálenosti.
+
+**Sdílení rizik:** Rizika plánování a povolení nese projektová společnost společně s veřejným sektorem; rizika poptávky a vytížení se sdílejí prostřednictvím minimálních objemů a slotových smluv mezi nakladateli, operátory a společností; technologická rizika jsou omezena zárukami, pilotním provozem a nezávislými zkouškami.
+
+## 5. Právní rámec a standardy
+
+- **Nový dopravní systém:** TSB není klasická železnice ani silniční vozidlo. Pro pravidelný provoz je třeba vytvořit jasné právní zařazení, bezpečnostní rámec a povolovací orgán na federální a úrovni EU.
+- **Plánovací řízení a posouzení vlivů:** Pro každou trasu se posuzuje územní plánování, posouzení vlivů na životní prostředí, ochrana přírody, ochrana proti hluku a klimatická bilance; zvýšená konstrukce snižuje zábor ploch, ale nenahrazuje posouzení.
+- **Soulad s TEN-T/CEF:** Orientace na koridory TEN-T a kritéria financování CEF; přeshraniční úseky jsou řešeny prioritně.
+- **Interoperabilita:** Jednotná rozhraní pro ISO kontejnery a výměnné nástavby BDF, standardizované předávání dat terminálům, železnici, přístavům a celnicím.
+- **Státní podpora a hospodářská soutěž:** Transparentní financování, oddělené účetnictví, otevřený přístup a spravedlivá výběrová řízení zajišťují slučitelnost s právem EU o státní podpoře.
+- **Švýcarsko:** Dvoustranné sladění techniky, bezpečnosti, financování a provozu; uznávání zkoušek a společné odbavování na hranicích.
+
+## 6. Vyvažování zájmů a konfliktní linie
+
+| Pole napětí | Riziko | Vyvážení v konsorciu |
+|---|---|---|
+| Železnice vs. TSB | Narušení soutěže, kanibalizace | TSB jen pro dlouhé koridory kusového zboží/kontejnerů; železnice zůstává pro celovlaky/hromadné zboží; společné uzly; DB InfraGO/DB Cargo ve správě |
+| Silnice vs. TSB | Politické konflikty, staveniště, konkurence ploch | Žádná konkurenční trasa, monitoring odlehčení s Autobahn GmbH, sdružené stavební koridory |
+| Vodní cesta vs. TSB | Vytlačení vnitrozemské plavby | TSB jako pozemní most při nízké vodě, žádný přesun hromadného zboží; přístavy jako partneři |
+| Balt/Fehmarnbelt | Konkurence trajektům a železnici | Žádný okruh TSB přes Belt; přivaděče Lübeck–Hamburk a Gdaňsk–Varšava |
+| Obce vs. trasa | Hluk, vzhled krajiny, zábor ploch | Včasná participace, zvýšená a úzká trasa, vyrovnávací opatření, místní přidaná hodnota |
+| Technologie vs. otevřenost | Lock-in, monopolní postavení | Open-access licence, oddělení sítě a techniky, strategie více dodavatelů |
+| Nakladatelé vs. provozovatel | Ceny, kapacita, zvýhodňování | Zveřejněné ceny tras, pravidla aukcí/rezervací, stížnostní místo |
+
+## 7. Harmonogram a rozhodovací body
+
+| Fáze | Období | Milník | Základ pro rozhodnutí |
+|---|---|---|---|
+| 0 | 2026 | Konsorciální MoU, charta správy, open-access kodex | Prohlášení o záměru, finanční rámec, datová místnost |
+| 1 | 2027–2030 | Piloty P1, P4a, P4b; super-uzel Norimberk/Feucht (P2/P3) | Technické převzetí, bezpečnostní průkaz, měření odlehčení kamionů, náklady na kontejner-km |
+| 2 | 2030–2036 | Český kosočtverec Z1, Přístav–vnitrozemí Z3, Dunaj–Jadran Z10 | Provozní stabilita, poptávka, hodnocení CEF, uzavření financování |
+| 3 | 2036–2048 | Severní osa (P6/P7/B1), Polský/severovýchodní kosočtverec, Rýn–Rhôna, Západní Alpy | Zkušenosti se škálováním, přeshraniční povolení, síťové efekty |
+| 4 | 2048–2055 | Francie, Ibérie, Itálie, Balkán–Egejské moře, Černé moře, příčná spojení | Plná výstavba, dosažení cíle dělby dopravy, dlouhodobé financování |
+
+**Kritéria zastavení a korekce pro každý stage-gate:** Nesplnění cílů odlehčení o více než 25 %, opakované bezpečnostní nedostatky, neplánované růsty nákladů nad stanovené prahové hodnoty, chybějící objemové závazky nebo chybějící povolení vedou k úpravě, zpoždění nebo zastavení příslušné etapy – nikoli automaticky k zastavení celého programu.
+
+## 8. Klíčová rizika a protiopatření
+
+| Riziko | Dopad | Protiopatření |
+|---|---|---|
+| Překročení CAPEX | Mezera ve financování, ztráta důvěry | Modulární prefabrikáty, design-to-cost, nezávislá kontrola nákladů, stage-gates, rizikový buffer |
+| Zdlouhavá povolení | Zpoždění uzavření sítě | Standardizované postupy, včasná účast úřadů a občanů, priorita TEN-T, pilotní plochy |
+| Zralost technologie / provozní poruchy | Nižší dostupnost | Pilotní provoz s jasnými KPI, redundance v řídicím centru, koncept údržby, záruky výrobců |
+| Poptávka zaostává za očekáváním | Riziko vytížení a financování | Minimální objemy velkých spedic, otevřený přístup dalším operátorům, flexibilní taktování |
+| Síťové připojení není včas | Odklad provozu | Energetické společnosti jako partneři konsorcia, včasná kontrola sítě, mezifinanční řešení s úložišti |
+| Konflikty akceptace na místě | Zastavení plánování | Transparentní informace, občanská fóra, ochrana proti hluku, vyrovnávací plochy, místní přidaná hodnota |
+| Právní nejistota | Odpovědnost, narušení soutěže | Jasné zákonné zařazení, oddělené účetnictví, otevřený přístup, kontrola státní podpory |
+| Geopolitické / obchodní šoky | Volatilita toků zboží | Diverzifikované koridory (řetězové pletivo), smíšená klientská základna, odolná koncepce skladů a bufferů |
+
+## 9. Další kroky
+
+1. **Založení konsorciální iniciativy** s podepsáním MoU technologickými partnery, nakladateli, infrastrukturními partnery a veřejnými orgány.
+2. **Ustavení prozatímního řídicího výboru** pro techniku, finance, právo a komunikaci.
+3. **Zveřejnění open-access kodexu a specifikace slotového tržiště** a jejich sladění s operátory.
+4. **Příprava pilotního financování** pro P1, P4a, P4b a super-uzel Norimberk/Feucht; prověření žádosti CEF a národního dotačního rámce.
+5. **Nastavení datové a monitorovací koncepce** s Autobahn GmbH, DB InfraGO, přístavy a spolkovými zeměmi, aby každá etapa výstavby zůstala měřitelná.
+6. **Institucionalizace dialogu se Švýcarskem** a sladění přeshraničních standardů s EU/TEN-T.

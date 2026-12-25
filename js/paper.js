@@ -232,7 +232,7 @@
 
     // Simulation
     var k9 = s9.kpis;
-    setLive('saved-2055', '−' + fmt(k9.savedLkwPerDay) + ' LKW/Tag');
+    setLive('saved-2055', '−' + tr('unit_lkw_day', '{value} LKW/Tag', { value: fmt(k9.savedLkwPerDay) }));
     setLive('saved-2055-rebound0', fmt(s9NoRebound.kpis.savedLkwPerDay));
     setLive('avg-load-2055-without', k9.avgLoadNoTsb + ' %');
     setLive('avg-load-2055-with', k9.avgLoadWithTsb + ' %');
@@ -278,13 +278,13 @@
     var c = cm.calculator;
     var comp = cm.computed_results || {};
     var def = comp.p1_reference_default || {};
-    setCost('p1-capex', fmt(def.capex_mio_eur, 0) + ' Mio. €');
-    setCost('p1-capex-risk', fmt(comp.p1_reference_with_risk_buffer ? comp.p1_reference_with_risk_buffer.capex_mio_eur : def.capex_mio_eur * 1.25, 0) + ' Mio. €');
-    setCost('p1-tco-adv', '+' + fmt(def.tco_advantage_vs_rail_60_mio_eur / 1000, 1) + ' Mrd. €');
-    setCost('p1-nki', signed(def.nki_pv_60_mio_eur, 1) + ' Mio. €');
-    setCost('p1-payback', fmt(def.simple_payback_years, 1) + ' Jahre');
-    setCost('tco-p1', fmt(def.tco_tsb_60_mio_eur, 0) + ' Mio. €');
-    setCost('tco-rail-p1', fmt(def.tco_rail_reference_60_mio_eur, 0) + ' Mio. €');
+    setCost('p1-capex', tr('unit_mio_eur', '{value} Mio. €', { value: fmt(def.capex_mio_eur, 0) }));
+    setCost('p1-capex-risk', tr('unit_mio_eur', '{value} Mio. €', { value: fmt(comp.p1_reference_with_risk_buffer ? comp.p1_reference_with_risk_buffer.capex_mio_eur : def.capex_mio_eur * 1.25, 0) }));
+    setCost('p1-tco-adv', '+' + tr('unit_billion_eur', '{value} Mrd. €', { value: fmt(def.tco_advantage_vs_rail_60_mio_eur / 1000, 1) }));
+    setCost('p1-nki', (def.nki_pv_60_mio_eur >= 0 ? '+' : '−') + tr('unit_mio_eur', '{value} Mio. €', { value: fmt(Math.abs(def.nki_pv_60_mio_eur), 1) }));
+    setCost('p1-payback', fmt(def.simple_payback_years, 1) + ' ' + tr('calc_years', 'Jahre'));
+    setCost('tco-p1', tr('unit_mio_eur', '{value} Mio. €', { value: fmt(def.tco_tsb_60_mio_eur, 0) }));
+    setCost('tco-rail-p1', tr('unit_mio_eur', '{value} Mio. €', { value: fmt(def.tco_rail_reference_60_mio_eur, 0) }));
 
     var inputs = {
       capex: $('#calcCapex'), shift: $('#calcShift'), co2: $('#calcCo2'), price: $('#calcPrice')
@@ -332,22 +332,22 @@
         co2: parseFloat(inputs.co2.value), price: parseFloat(inputs.price.value)
       };
       var opts = { pv: !!(boxes.pv && boxes.pv.checked), hvdc: !!(boxes.hvdc && boxes.hvdc.checked), fiber: !!(boxes.fiber && boxes.fiber.checked) };
-      out.capex.textContent = fmt(vals.capex, 1) + ' Mio. €/km';
+      out.capex.textContent = tr('unit_mio_eur_km', '{value} Mio. €/km', { value: fmt(vals.capex, 1) });
       out.shift.textContent = fmt(vals.shift, 0) + ' %';
       out.co2.textContent = fmt(vals.co2, 0) + ' €/t';
       out.price.textContent = fmt(vals.price, 1) + ' ct/km';
       var r = compute(vals, opts);
-      res.capex.textContent = fmt(r.gross, 1) + ' Mio. €';
-      res.netCapex.textContent = fmt(r.capex, 1) + ' Mio. € · ' + fmt(r.netCapexPerKm, 1) + ' Mio. €/km';
-      res.opex.textContent = fmt(r.opex, 1) + ' Mio. €';
-      res.revenue.textContent = fmt(r.revenue, 1) + ' Mio. €';
-      res.surplus.textContent = fmt(r.surplus, 1) + ' Mio. €';
+      res.capex.textContent = tr('unit_mio_eur', '{value} Mio. €', { value: fmt(r.gross, 1) });
+      res.netCapex.textContent = tr('unit_mio_eur', '{value} Mio. €', { value: fmt(r.capex, 1) }) + ' · ' + tr('unit_mio_eur_km', '{value} Mio. €/km', { value: fmt(r.netCapexPerKm, 1) });
+      res.opex.textContent = tr('unit_mio_eur', '{value} Mio. €', { value: fmt(r.opex, 1) });
+      res.revenue.textContent = tr('unit_mio_eur', '{value} Mio. €', { value: fmt(r.revenue, 1) });
+      res.surplus.textContent = tr('unit_mio_eur', '{value} Mio. €', { value: fmt(r.surplus, 1) });
       res.payback.textContent = r.payback != null ? fmt(r.payback, 1) + ' ' + tr('calc_years', 'Jahre') : tr('calc_not_amortizable', 'nicht amortisierbar');
-      res.tco.textContent = fmt(r.tcoTsb, 1) + ' Mio. €';
-      res.tcoRail.textContent = fmt(r.tcoRail, 1) + ' Mio. €';
-      res.tcoAdv.textContent = (r.tcoAdv >= 0 ? '+' : '−') + fmt(Math.abs(r.tcoAdv), 1) + ' Mio. €';
-      res.co2.textContent = fmt(r.co2T, 0) + ' t CO₂/Jahr';
-      res.nki.textContent = signed(r.nki, 1) + ' Mio. €';
+      res.tco.textContent = tr('unit_mio_eur', '{value} Mio. €', { value: fmt(r.tcoTsb, 1) });
+      res.tcoRail.textContent = tr('unit_mio_eur', '{value} Mio. €', { value: fmt(r.tcoRail, 1) });
+      res.tcoAdv.textContent = (r.tcoAdv >= 0 ? '+' : '−') + tr('unit_mio_eur', '{value} Mio. €', { value: fmt(Math.abs(r.tcoAdv), 1) });
+      res.co2.textContent = tr('unit_t_co2_year', '{value} t CO₂/Jahr', { value: fmt(r.co2T, 0) });
+      res.nki.textContent = (r.nki >= 0 ? '+' : '−') + tr('unit_mio_eur', '{value} Mio. €', { value: fmt(Math.abs(r.nki), 1) });
       res.nki.classList.toggle('neg', r.nki < 0);
       var noteBase = tr('calc_note_template', '[Modellannahme] P1-Referenz: {trips} Fahrten/Jahr, CAPEX brutto {gross} Mio. €, OPEX {opex} Mio. €/Jahr, jährlicher NKI-Nutzen {benefit} Mio. €, Barwertfaktor {factor}, PV-Nutzen {pvbenefit} Mio. € vs. PV-Kosten {pvcost} Mio. €.', {
         trips: fmt(r.trips, 0), gross: fmt(r.gross, 1), opex: fmt(r.opex, 1), benefit: fmt(r.annualBenefit, 1), factor: fmt(r.pvFactor, 2), pvbenefit: fmt(r.pvBenefits, 1), pvcost: fmt(r.pvCosts, 1)

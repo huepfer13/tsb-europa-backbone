@@ -1,0 +1,549 @@
+{
+  "terminalTypes": {
+    "seehafen": {
+      "label": "Námořní terminál"
+    },
+    "kv_bahnhof": {
+      "label": "Terminál kombinované dopravy / GVZ"
+    },
+    "binnenhafen": {
+      "label": "Terminál vnitrozemského přístavu"
+    },
+    "autobahn_hub": {
+      "label": "Super-uzel GVZ / dálniční uzel"
+    }
+  },
+  "stages": {
+    "0": {
+      "title": "Současný stav 2026 (bez páteře TSB)",
+      "desc": "Všech 41 evropských překladišť – od Rotterdam Maasvlakte II po Bayernhafen Nürnberg / GVZ & Feucht – závisí ve vnitrozemí na přetíženém tranzitu kamionů.",
+      "relief": "Zatím není aktivní žádné odlehčení TSB. Mega-uzly pulsují výstražnou červenou při 72 px pod extrémním tlakem zácpy."
+    },
+    "1": {
+      "title": "První piloty: Krušné hory a přístavní mosty Severního moře",
+      "desc": "Uvedení do provozu P1 (DUSS Drážďany-Friedrichstadt – Metrans Praha-Uhříněves), P4a (Hamburk CTA – MegaHub Lehrte) a P4b (Rotterdam Maasvlakte II – Duisburg Logport).",
+      "relief": "A17/D8 v Krušných horách okamžitě ztrácí 70 % tranzitu kamionů; Maasvlakte II, Hamburk CTA a Duisburg Logport přecházejí na zelený puls TSB (−35 % poloměru)."
+    },
+    "2": {
+      "title": "Super-uzel GVZ Norimberk/Feucht: P2 a P3",
+      "desc": "P2 spojuje Bayernhafen Nürnberg / GVZ & Feucht přes Plzeň-Nýřany s Praha-Uhříněves; P3 přímo napojuje DUSS Kornwestheim (Stuttgart).",
+      "relief": "A6/D5 a A6/A81 (Weinsberský uzel) padají z kolapsového vytížení >120 % na plynulých <65 %."
+    },
+    "3": {
+      "title": "Z1: Český kosočtverec (uzavření okruhu N-1)",
+      "desc": "Uzavření okruhu přes Bayernhafen Nürnberg, Drážďany-Friedrichstadt, Praha-Uhříněves, WienCont, Bratislava-ÚNS, Linec-Stadthafen a Mnichov-Riem.",
+      "relief": "A72/A9 a A3/A8/A1 směrem na Vídeň jsou trvale odlehčeny o více než 60 %."
+    },
+    "4": {
+      "title": "Z3 Přístav–vnitrozemí a Z10 Dunaj–Jadran",
+      "desc": "Duisburg Logport, Antverpy Deurganckdok, MegaHub Lehrte a Frankfurt Ost uzavírají Z3; WienCont, BILK Budapešť (P9) a Porto di Trieste Molo VII tvoří Z10.",
+      "relief": "Odlehčení na A2, A7, A4 a M1; hlubokovodní přístav Terst na Jadranu přímo zásobuje středoevropskou síť."
+    },
+    "5": {
+      "title": "Severní přivaděče Skandinavienkai a Baltic Hub Gdaňsk",
+      "desc": "P7 vede ze Skandinavienkai (Lübeck-Travemünde) přes GVZ Berlín Süd (Großbeeren) a Poznaň do Warszawa-Praga; přivaděč TSB spojuje Lübeck-Travemünde s Hamburk CTA – bez okruhu přes Fehmarn. P6 napojuje Baltic Hub Gdańsk přes Łódź-Olechów přímo na Warszawa-Praga.",
+      "relief": "A2 (Berlín–Poznaň–Varšava) a S7/A1 (Gdaňsk–Łódź–Varšava) jsou masivně odlehčeny – Fehmarnbelt zůstává železnicí TEN-T, žádná konkurence baltským trajektům."
+    },
+    "6": {
+      "title": "Z4 Severovýchodní kosočtverec a Z9 Polský kosočtverec",
+      "desc": "GVZ Berlín Süd, Warszawa-Praga, Euroterminal Sławków (Katovice), Brno Heršpice a Praha-Uhříněves napínají dva plynulé východní okruhy.",
+      "relief": "Nejsilnější kamionové koridory Polska (A2, S7/A1, D1) klesají do zeleného pásma."
+    },
+    "7": {
+      "title": "Z2 Rýn–Rhôna a Z5 Západní Alpy (P10 / P8)",
+      "desc": "Frankfurt Ost, DUSS Basilej/Weil, Lyon Vénissieux, Interporto SITO Orbassano (Turín), Milano Melzo, Genova PSA Pra' a Quadrante Europa (Verona) uzavírají západní alpský okruh.",
+      "relief": "A43/A32 (Lyon–Turín) a A5/A35 v údolí Rýna ztrácejí až 70 % tranzitních kamionů."
+    },
+    "8": {
+      "title": "Z6 Francie, Z7 Ibérie (P5) a Z8 Itálie",
+      "desc": "Port de Gennevilliers (Paříž), Marseille-Fos 2XL, Barcelona BEST (P5 pyrenejský most), Valencia CSP, Madrid Vicálvaro, Algeciras a Napoli/Nola vstupují do sítě.",
+      "relief": "AP-7/A9 (Pyreneje) a A1/A4 (Itálie) přecházejí na zelenou; iberský rozdíl rozchodu kolejí v provozu TSB odpadá."
+    },
+    "9": {
+      "title": "Plná výstavba řetězového pletiva: Balkán–Egejské moře a příčná spojení",
+      "desc": "BILK Budapešť, Beograd Makiš, Sofie-West, Port of Piraeus (PCT) a Constanța CSCT napojují jihovýchodní Evropu; všechna diagonální zahušťující příčná spojení jdou do sítě.",
+      "relief": "Všech 41 překladišť je napojeno – v plné výstavbě je z dálnic svedeno více než 280 000 kamionů/den (simulační hodnota včetně rebound a zpětného tlaku; základní model 326 000)."
+    }
+  },
+  "variants": {
+    "P1-A": {
+      "label": "A · Sdružování s dálnicí A17/D8",
+      "name": "Sdružování s dálnicí podél A17/D8",
+      "geology_advantage": "Sdružování podél A17/D8 – nejnižší geologické riziko, ale oklika; poloměr 250 m."
+    },
+    "P1-B": {
+      "label": "B · Geologicko-topologická vrstevnicová trasa (Krušné hory)",
+      "name": "Geologicko-topologická vrstevnicová trasa Krušné hory",
+      "geology_advantage": "Vrstevnicové vedení sleduje únosné vrstevnice a skalní hřbety, lokálně obtéká záplavové zóny údolí Labe, poruchové zóny, svahy náchylné k sesuvům a chráněná území – není nutný Krušnohorský tunel."
+    },
+    "P1-C": {
+      "label": "C · VRT s Krušnohorským tunelem (železnice)",
+      "name": "Konvenční železniční novostavba Drážďany–Praha",
+      "geology_advantage": "Konvenční železniční VRT s 30,4 km dlouhým Krušnohorským tunelem; vynucuje přímé vedení (poloměr 3 000 m)."
+    },
+    "P2-A": {
+      "label": "A · Sdružování s dálnicí A6/D5",
+      "name": "Sdružování s dálnicí podél A6/D5 přes Plzeň",
+      "geology_advantage": "Sdružování podél A6/D5 – robustní vedení, poloměr 220 m; žádné vyhýbání se tunelům oproti C."
+    },
+    "P2-B": {
+      "label": "B · Geologicko-topologická vrstevnicová trasa (Český les)",
+      "name": "Geologicko-topologická vrstevnicová trasa Horní Falc – Český les",
+      "geology_advantage": "Křivková vrstevnicová trasa po hranách terénu a skalních hřebenech; obchází poruchové zóny Českého lesa, svahy náchylné k sesuvům a chráněná území – 35 km tunelů reference C odpadá."
+    },
+    "P2-C": {
+      "label": "C · VRT/úprava trati Norimberk–Praha (železnice)",
+      "name": "Konvenční železniční novostavba/modernizace Norimberk–Praha",
+      "geology_advantage": "Konvenční železniční VRT/úprava trati s 35 km tunelů; poloměr 3 000 m, dlouhá doba výstavby."
+    },
+    "P3-A": {
+      "label": "A · Sdružování s dálnicí A6/A81",
+      "name": "Sdružování s dálnicí podél A6/A81 přes Heilbronn",
+      "geology_advantage": "Sdružování podél A6/A81 – nejnižší riziko zásahu, poloměr 220 m."
+    },
+    "P3-B": {
+      "label": "B · Geologicko-topologická vrstevnicová trasa (Frankenské výšiny)",
+      "name": "Geologicko-topologická vrstevnicová trasa přes Frankenské výšiny",
+      "geology_advantage": "Sleduje hrany terénu Frankenských výšin, lokálně obtéká svahy náchylné k sesuvům, poruchové zóny a chráněná území; žádné tunely a žádná dlouhodobá dálniční staveniště."
+    },
+    "P3-C": {
+      "label": "C · Šestipruhová dostavba dálnice + úprava železnice",
+      "name": "Konvenční reference: dostavba A6/A81 a úprava železnice",
+      "geology_advantage": "Konvenční reference tvořená šestipruhovou dostavbou dálnice a úpravou železnice; poloměr 250 m, žádné tunely."
+    }
+  },
+  "corridors": {
+    "P1": {
+      "title": "P1: Drážďany – Praha",
+      "description": "První přístavní most přes Krušné hory a referenční koridor pro srovnání variant: sdružování s dálnicí, hybridní přímé překonání středohoří nebo konvenční VRT s Krušnohorským tunelem."
+    },
+    "P2": {
+      "title": "P2: Norimberk (Feucht/GVZ) – Plzeň – Praha",
+      "description": "Napojení super-uzlu přes Plzeň do Prahy. Varianta B zkracuje trasu přes Český les, varianta C je konvenční železniční reference."
+    },
+    "P3": {
+      "title": "P3: Norimberk – Heilbronn – Stuttgart (Kornwestheim)",
+      "description": "Jihoněmecké východozápadní spojení mezi super-uzlem Norimberk/Feucht a DUSS Kornwestheim. Varianta B využívá Frankenské výšiny pro přímější vedení."
+    }
+  },
+  "sourceBadges": {
+    "src_01": "DE",
+    "src_02": "DE",
+    "src_03": "DE",
+    "src_04": "DE",
+    "src_04b": "DE",
+    "src_05": "DE",
+    "src_06": "DE",
+    "src_07": "DE",
+    "src_08": "EN",
+    "src_09": "EN",
+    "src_10": "EN",
+    "src_11": "DE",
+    "src_12": "DE",
+    "src_13": "DE",
+    "src_14": "DE",
+    "src_15": "DE",
+    "src_16": "DE",
+    "src_17": "DE",
+    "src_18": "DE",
+    "src_19": "DE",
+    "src_20": "EN",
+    "src_21": "DE",
+    "src_22": "EN",
+    "src_23": "EN",
+    "src_24": "EN",
+    "src_25": "EN",
+    "src_26": "EN"
+  },
+  "sourceContext": {
+    "src_01": "TSB Cargo: až 150 km/h (rekord 181 km/h, Chengdu 2024), sklon až 10 %, minimální poloměr 45 m, až 180 kontejnerů/h a směr ve 20s taktu, energie…",
+    "src_02": "Městská linka TSB Bauernfeindstraße–Klinikum Süd: LOI 2024, ~71,1 mil. € vs. 68,1 mil. € za tramvaj; v dubnu 2026 zrušena kvůli nutnému přestupu…",
+    "src_03": "Kritické hodnocení nákladů v husté zástavbě: pro Spandau senátní správa dopravy (únor 2026) uvádí 592,1 až 888,1 mil. € kvůli absenci neutrální…",
+    "src_04": "VRT Drážďany–Praha (Krušnohorský tunel, 30,4 km tunelu): základní prognóza 5,6 mld. € až rizikové maximum 8,0 mld. €; začátek stavby prosinec 2032, tun…",
+    "src_04b": "Doplňkové zařazení VRT Drážďany–Praha z pohledu nákladní dopravy (začátek stavby prosinec 2032, uvedení do provozu prosinec 2044).",
+    "src_05": "Nové hodnocení BMDV duben 2025: poměr přínosů a nákladů 1,06; realizace s výhradou rozpočtu; ke březnu 2026 nadále žádné souvislé zadání projektové přípravy…",
+    "src_06": "FRP 2025–2029 (s. 13): přibližně 60 % celkové potřeby připadá na pouhou údržbu; potřeba údržby roste oproti FRP 2021–2025 o +69 % (přírů…",
+    "src_07": "Sazba mýtného 2026: 34,8 ct/km pro 40t návěs (5 náprav, Euro 6, třída CO₂ 1): 15,5 ct infrastruktura, 15,8 ct CO₂, 2,3 ct ovzduší, 1,2 ct hluk; elektrické kamiony do…",
+    "src_08": "Klimatické náklady UBA 300 €2024/t ekvivalentu CO₂ (metodická konvence 3.2); metodická konvence 4.0 zveřejněna 11. 12. 2026 a jako aktualizovaná ref…",
+    "src_09": "Otevřené REST API bez API klíče pro staveniště a výstrahy podle dálnice; základ hodinového živého snímku (scripts/fetch_live_traffic.py).",
+    "src_10": "Regiony NUTS-2 (279 filtrovaných v kontinentální Evropě) a HDP na obyvatele v PPP v % průměru EU-27 (tgs00006, hodnoty 2013–2024, nejnovější d…",
+    "src_11": "[Modelový předpoklad] 120–180 mil. € na velký terminál/výhybkový uzel, základní hodnota 150 mil. €; v kalkulačce citlivosti lze měnit.",
+    "src_12": "[Modelový předpoklad] Základní přístup 22,5 mil. €/km pro dvoukolejný pravidelný provoz TSB Cargo (rozpětí 20–25 mil. €/km, +25 % ve středohoří/tunelu). Flank…",
+    "src_13": "[Modelový předpoklad] Paušální rizikový buffer 25 % na základní CAPEX pro rizika povolení, výstavby a inflace.",
+    "src_14": "[Modelový předpoklad] OPEX TSB 2,2 % CAPEX ročně (údržba 0,8 %, energie/provoz 0,9 %, pojištění/režie 0,5 %); konvenční reference 4,5…",
+    "src_15": "[Modelový předpoklad] 1 ekvivalent kamionu = 1,5 TEU; kapacita hrany TSB 15 000 + 52 × km kamionů/den; sazby trychtýře 30 % (list) / 12 % (stupeň 2); výchozí rebound…",
+    "src_16": "[Modelový předpoklad] Pull delta = 22 × stupeň přístupu × místní bonus × faktor dohánění × amplituda hmoty × zralost sítě, minus tranzitní srážka; mimo 250 …",
+    "src_17": "[Modelový předpoklad] Referenční koridor P1: 150 km, 15 500 kamionů/den základ, 350 provozních dnů, 70 % míra přesunu, 0,72 kg úspory CO₂ na kamion-km, 0,12 €/…",
+    "src_18": "[Modelový předpoklad] FV na traťovém tělese: 1,0 MWp/km (rozpětí 0,8–1,2), 950 plných zátěžových hodin, 0,14 €/kWh → cca 19,95 mil. €/rok na 150 km; spolufinancování HVDC 525 kV…",
+    "src_19": "[Modelový předpoklad] Varianta B sleduje jako křivková vrstevnicová trasa únosné vrstevnice a hrany terénu a lokálně obtéká záplavové zóny (např. …",
+    "src_20": "Energy-Charts API bez klíče: public_power?country=de|cz|pl|fr|nl|at|ch (vítr/slunce GW) a cbet?country=de (přeshraniční toky); hodinový power_snapshot se záložním režimem.",
+    "src_21": "Bundesnetzagentur/NEP: zaokrouhlená základní síť HVDC (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) a 380kV spojovací vedení; parametry síťového modelu jsou [Modelový předpoklad].",
+    "src_22": "ENTSO-E TYNDP: evropské propojovací vedení (NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) a hraniční propojení.",
+    "src_23": "CINEA: ENPV a kontrafaktuál",
+    "src_24": "EC CBA: diskontní sazba 3 %",
+    "src_25": "ENTSO-E TYNDP: PTDF, N-1, EENS",
+    "src_26": "DfT: indukovaná poptávka, elasticita ~0,2"
+  },
+  "powerNames": {
+    "hvdc_suedlink": {
+      "name": "SuedLink (Brunsbüttel – Bergrheinfeld/Grainau, Německo)"
+    },
+    "hvdc_suedostlink": {
+      "name": "SuedOstLink (Wolmirstedt – Landshut/Isar, 2–4 GW výkonu)"
+    },
+    "hvdc_anord_ultranet": {
+      "name": "A-Nord / Ultranet (Severní moře – Osterath – Philippsburg)"
+    },
+    "hvdc_nordlink": {
+      "name": "NordLink (Büsum – Tonstad, NO)"
+    },
+    "hvdc_norned": {
+      "name": "NorNed (Eemshaven, NL – Fedafjord, NO)"
+    },
+    "hvdc_baltic_cable": {
+      "name": "Baltic Cable (Lübeck – Arrie, SE)"
+    },
+    "hvdc_alegro": {
+      "name": "ALEGrO (Oberzier – Lixhe, BE)"
+    },
+    "hvdc_inelfe": {
+      "name": "INELFE (Baixas, FR – Santa Llogaia, ES)"
+    },
+    "ac_de_pl": {
+      "name": "380kV hraniční propojení DE–PL (Eisenhüttenstadt – Plewiska)"
+    },
+    "ac_de_cz": {
+      "name": "380kV hraniční propojení DE–CZ (Etzenricht – Hradec)"
+    },
+    "ac_de_at": {
+      "name": "380kV hraniční propojení DE–AT (Simbach – Pocking)"
+    },
+    "ac_de_nl": {
+      "name": "380kV hraniční propojení DE–NL (Emmerich – Meeden)"
+    },
+    "ac_de_fr": {
+      "name": "380kV hraniční propojení DE–FR (Kehl – Strasbourg)"
+    },
+    "ac_de_ch": {
+      "name": "380kV propojení DE–CH (Tiengen – Laufenburg)"
+    },
+    "ac_cz_pl": {
+      "name": "380kV propojení CZ–PL (Nošovice – Wielopole)"
+    },
+    "ac_cz_at": {
+      "name": "380kV propojení CZ–AT (Slavětice – Dürnrohr)"
+    },
+    "ac_at_it": {
+      "name": "380kV propojení AT–IT (Lienz – Soverzene)"
+    },
+    "ac_at_hu": {
+      "name": "380kV propojení AT–HU (Vídeň – Győr)"
+    },
+    "ac_ch_it": {
+      "name": "380kV propojení CH–IT (Airolo – Rondissone)"
+    },
+    "ac_ch_fr": {
+      "name": "380kV propojení CH–FR (Bassecourt – Mambelin)"
+    },
+    "ac_fr_be": {
+      "name": "380kV propojení FR–BE (Avelin – Mouscron)"
+    },
+    "ac_be_nl": {
+      "name": "380kV propojení BE–NL (Zandvliet – Rilland)"
+    },
+    "ac_be_de": {
+      "name": "380kV propojení BE–DE (Lixhe – Oberzier)"
+    },
+    "ac_dk_de": {
+      "name": "380kV propojení DK–DE (Kassø – Flensburg)"
+    },
+    "ac_dk_se": {
+      "name": "380kV propojení DK–SE (Kassø – Malmö)"
+    },
+    "ac_se_no": {
+      "name": "380kV propojení SE–NO (Hasle – Oslo)"
+    },
+    "ac_es_fr": {
+      "name": "380kV propojení ES–FR (Santa Llogaia – Baixas)"
+    },
+    "ac_hu_ro": {
+      "name": "380kV propojení HU–RO (Békéscsaba – Arad)"
+    },
+    "ac_hu_rs": {
+      "name": "380kV propojení HU–RS (Subotica – Sombor)"
+    },
+    "ac_ro_bg": {
+      "name": "380kV propojení RO–BG (Cernavodă – Dobrudja)"
+    },
+    "ac_rs_bg": {
+      "name": "380kV propojení RS–BG (Niš – Sofia)"
+    },
+    "ac_bg_gr": {
+      "name": "380kV propojení BG–GR (Blagoevgrad – Thessaloniki)"
+    },
+    "ac_ro_rs": {
+      "name": "380kV propojení RO–RS (Iron Gates – Đerdap)"
+    },
+    "ac_de_n_e": {
+      "name": "380kV páteřní síť DE sever–East"
+    },
+    "ac_de_n_w": {
+      "name": "380kV páteřní síť DE sever–západ"
+    },
+    "ac_de_w_s": {
+      "name": "380kV páteřní síť DE západ–South"
+    },
+    "ac_de_e_s": {
+      "name": "380kV páteřní síť DE východ–South"
+    },
+    "ac_pl_n_c": {
+      "name": "380kV páteřní síť PL sever–Central"
+    },
+    "ac_it_n_s": {
+      "name": "380kV páteřní síť IT sever–South"
+    },
+    "tsb_p1_drs_prg": {
+      "name": "TSB HVDC P1: Drážďany–Praha (525 kV)"
+    },
+    "tsb_p4b_rtm_dui": {
+      "name": "TSB HVDC P4b: Rotterdam–Duisburg (525 kV)"
+    },
+    "tsb_p2_nue_prg": {
+      "name": "TSB HVDC P2: Norimberk–Plzeň–Praha (525 kV)"
+    },
+    "tsb_p3_nue_str": {
+      "name": "TSB HVDC P3: Norimberk–Stuttgart (525 kV)"
+    },
+    "tsb_z1_nue_drs": {
+      "name": "TSB HVDC Z1: Norimberk–Drážďany (525 kV)"
+    },
+    "tsb_z1_prg_vie": {
+      "name": "TSB HVDC Z1: Praha–Vídeň (525 kV)"
+    },
+    "tsb_z1_vie_nue": {
+      "name": "TSB HVDC Z1: Vídeň–Norimberk (525 kV)"
+    },
+    "tsb_z3_lnz_muc": {
+      "name": "TSB HVDC Z1/Z3: Linz–Mnichov (525 kV)"
+    },
+    "tsb_z3_fra_dui": {
+      "name": "TSB HVDC Z3: Frankfurt–Duisburg (525 kV)"
+    },
+    "tsb_z3_dui_ham": {
+      "name": "TSB HVDC Z3: Duisburg–Hamburg (525 kV)"
+    },
+    "tsb_z10_vie_bud": {
+      "name": "TSB HVDC P9/Z10: Vídeň–Budapest (525 kV)"
+    },
+    "tsb_z10_vie_trs": {
+      "name": "TSB HVDC Z10: Vídeň–Trieste (525 kV)"
+    },
+    "tsb_p7_ham_ber": {
+      "name": "TSB HVDC P7: Hamburg–Berlin (525 kV)"
+    },
+    "tsb_p7_ber_waw": {
+      "name": "TSB HVDC P7: Berlin–Varšava (525 kV)"
+    },
+    "tsb_p6_gdn_waw": {
+      "name": "TSB HVDC P6: Gdańsk–Varšava (525 kV)"
+    },
+    "tsb_z4_ber_brq": {
+      "name": "TSB HVDC Z4: Berlin–Brno (525 kV)"
+    },
+    "tsb_z9_ktw_prg": {
+      "name": "TSB HVDC Z9: Katowice–Praha (525 kV)"
+    },
+    "tsb_z2_fra_bsl": {
+      "name": "TSB HVDC Z2: Frankfurt–Basilej (525 kV)"
+    },
+    "tsb_z2_bsl_lys": {
+      "name": "TSB HVDC Z2: Basilej–Lyon (525 kV)"
+    },
+    "tsb_p10_lys_trn": {
+      "name": "TSB HVDC P10: Lyon–Turín (525 kV)"
+    },
+    "tsb_z5_bsl_mil": {
+      "name": "TSB HVDC Z5: Basilej–Milán (525 kV)"
+    },
+    "tsb_z5_vrn_vie": {
+      "name": "TSB HVDC Z5: Verona–Vídeň (525 kV)"
+    },
+    "tsb_p5_bcn_mrs": {
+      "name": "TSB HVDC P5: Barcelona–Marseille (525 kV)"
+    },
+    "tsb_z6_par_fra": {
+      "name": "TSB HVDC Z6: Paris–Frankfurt (525 kV)"
+    },
+    "tsb_z8_mil_nap": {
+      "name": "TSB HVDC Z8: Milán–Neapol (525 kV)"
+    },
+    "tsb_p9_bud_beg": {
+      "name": "TSB HVDC B3/P9: Budapest–Bělehrad (525 kV)"
+    },
+    "tsb_b3_beg_sof": {
+      "name": "TSB HVDC B3: Bělehrad–Sofia (525 kV)"
+    },
+    "tsb_b3_sof_pir": {
+      "name": "TSB HVDC B3: Sofia–Pireus (525 kV)"
+    },
+    "tsb_b4_bud_cnd": {
+      "name": "TSB HVDC B4: Budapest–Constanța (525 kV)"
+    },
+    "tsb_b4_cnd_sof": {
+      "name": "TSB HVDC B4: Constanța–Sofia (525 kV)"
+    },
+    "tsb_b5_brq_ktw": {
+      "name": "TSB HVDC B5: Brno–Katowice (525 kV)"
+    },
+    "tsb_b6_fra_haj": {
+      "name": "TSB HVDC B6: Frankfurt–Lehrte (525 kV)"
+    },
+    "tsb_b8_par_dui": {
+      "name": "TSB HVDC B8: Paris–Duisburg (525 kV)"
+    },
+    "cv_sl_n": {
+      "name": "SuedLink – Brunsbüttel (DE sever)"
+    },
+    "cv_sl_s": {
+      "name": "SuedLink – Bergrheinfeld/Grainau (DE jih)"
+    },
+    "cv_sol_n": {
+      "name": "SuedOstLink – Wolmirstedt"
+    },
+    "cv_sol_s": {
+      "name": "SuedOstLink – Landshut/Isar"
+    },
+    "cv_anord_n": {
+      "name": "A-Nord/Ultranet – Severní moře/Wilhelmshaven"
+    },
+    "cv_ultranet_s": {
+      "name": "A-Nord/Ultranet – Philippsburg"
+    },
+    "cv_nordlink_de": {
+      "name": "NordLink – Büsum"
+    },
+    "cv_nordlink_no": {
+      "name": "NordLink – Tonstad (NO)"
+    },
+    "cv_norned_nl": {
+      "name": "NorNed – Eemshaven (NL)"
+    },
+    "cv_norned_no": {
+      "name": "NorNed – Fedafjord (NO)"
+    },
+    "cv_baltic_de": {
+      "name": "Baltic Cable – Lübeck-Herrenwyk"
+    },
+    "cv_baltic_se": {
+      "name": "Baltic Cable – Arrie (SE)"
+    },
+    "cv_alegro_de": {
+      "name": "ALEGrO – Oberzier"
+    },
+    "cv_alegro_be": {
+      "name": "ALEGrO – Lixhe (BE)"
+    },
+    "cv_inelfe_fr": {
+      "name": "INELFE – Baixas (FR)"
+    },
+    "cv_inelfe_es": {
+      "name": "INELFE – Santa Llogaia (ES)"
+    },
+    "cv_nue": {
+      "name": "Vícterminálový HVDC měnič Norimberk-Feucht"
+    },
+    "cv_drs": {
+      "name": "Vícterminálový HVDC měnič Drážďany-Friedrichstadt"
+    },
+    "cv_prg": {
+      "name": "Vícterminálový HVDC měnič Praha-Uhříněves"
+    },
+    "cv_ham": {
+      "name": "Vícterminálový HVDC měnič Hamburg CTA"
+    },
+    "cv_rtm": {
+      "name": "Vícterminálový HVDC měnič Rotterdam Maasvlakte II"
+    },
+    "cv_gdn": {
+      "name": "Vícterminálový HVDC měnič Baltic Hub Gdańsk"
+    },
+    "cv_vie": {
+      "name": "Vícterminálový HVDC měnič WienCont / Vídeň-jih"
+    },
+    "cv_lys": {
+      "name": "Vícterminálový HVDC měnič Lyon Vénissieux"
+    },
+    "cv_mil": {
+      "name": "Vícterminálový HVDC měnič Milán Melzo"
+    },
+    "cv_str": {
+      "name": "Vícterminálový HVDC měnič Stuttgart Kornwestheim"
+    },
+    "cv_haj": {
+      "name": "Vícterminálový HVDC měnič MegaHub Lehrte"
+    },
+    "cv_dui": {
+      "name": "Vícterminálový HVDC měnič Duisburg Logport"
+    },
+    "cv_fra": {
+      "name": "Vícterminálový HVDC měnič Frankfurt-východ"
+    },
+    "cv_ber": {
+      "name": "Vícterminálový HVDC měnič Berlín-jih / Großbeeren"
+    },
+    "cv_waw": {
+      "name": "Vícterminálový HVDC měnič Varšava-Praga"
+    },
+    "cv_ktw": {
+      "name": "Vícterminálový HVDC měnič Sławków (Katowice)"
+    },
+    "cv_brq": {
+      "name": "Vícterminálový HVDC měnič Brno-Heršpice"
+    },
+    "cv_lnz": {
+      "name": "Vícterminálový HVDC měnič Linec-Stadthafen"
+    },
+    "cv_muc": {
+      "name": "Vícterminálový HVDC měnič Mnichov-Riem"
+    },
+    "cv_bud": {
+      "name": "Vícterminálový HVDC měnič BILK Budapest"
+    },
+    "cv_bsl": {
+      "name": "Vícterminálový HVDC měnič Basilej / Weil am Rhein"
+    },
+    "cv_trn": {
+      "name": "Vícterminálový HVDC měnič Turín Orbassano"
+    },
+    "cv_trs": {
+      "name": "Vícterminálový HVDC měnič Trieste Molo VII"
+    },
+    "cv_vrn": {
+      "name": "Vícterminálový HVDC měnič Quadrante Europa Verona"
+    },
+    "cv_par": {
+      "name": "Vícterminálový HVDC měnič Gennevilliers Paris"
+    },
+    "cv_mrs": {
+      "name": "Vícterminálový HVDC měnič Marseille-Fos"
+    },
+    "cv_bcn": {
+      "name": "Vícterminálový HVDC měnič Barcelona BEST"
+    },
+    "cv_nap": {
+      "name": "Vícterminálový HVDC měnič Neapol / Nola"
+    },
+    "cv_beg": {
+      "name": "Vícterminálový HVDC měnič Bělehrad Makiš"
+    },
+    "cv_sof": {
+      "name": "Vícterminálový HVDC měnič Sofie-západ"
+    },
+    "cv_pir": {
+      "name": "Vícterminálový HVDC měnič Pireus PCT"
+    },
+    "cv_cnd": {
+      "name": "Vícterminálový HVDC měnič Constanța CSCT"
+    }
+  }
+}

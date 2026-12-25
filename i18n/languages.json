@@ -17,6 +17,24 @@
       "badge": "EN",
       "dir": "ltr",
       "batch": 1
+    },
+    {
+      "code": "cs",
+      "label": "Čeština",
+      "name": "Čeština",
+      "locale": "cs-CZ",
+      "badge": "CS",
+      "dir": "ltr",
+      "batch": 2
+    },
+    {
+      "code": "pl",
+      "label": "Polski",
+      "name": "Polski",
+      "locale": "pl-PL",
+      "badge": "PL",
+      "dir": "ltr",
+      "batch": 2
     }
   ]
 }

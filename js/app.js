@@ -233,6 +233,8 @@
   }
   function powerName(obj) {
     if (!obj) return '';
+    var loc = window.TSBI18n && window.TSBI18n.tData ? window.TSBI18n.tData('powerNames', obj.id, 'name', null) : null;
+    if (loc) return loc;
     var lang = window.TSBI18n && window.TSBI18n.getLang ? window.TSBI18n.getLang() : 'de';
     if (lang === 'en' && obj.name_en) return obj.name_en;
     return obj.name_de || obj.name || obj.id || '';

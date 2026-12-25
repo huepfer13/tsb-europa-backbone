@@ -1,0 +1,105 @@
+# TSB Europa-Backbone – Detailní plánování a nákladový model
+
+> **Účel:** Transparentní detailní plánování tří klíčových koridorů P1, P2 a P3 se srovnáním variant (A: sdružování s dálnicí, B: hybridní zkratka středohořím, C: konvenční reference) a sledovatelný odhad CAPEX, OPEX, TCO a BCR na základě veřejných referenčních dat (stav 2026). Každé číslo je přes `data/sources.json` přiřazeno ke zdroji nebo výslovně označeno jako **[Modelový předpoklad]**.
+
+## 1. Empirická a veřejná referenční základna
+
+| Reference | Hodnota | Source-ID | Význam pro projekt |
+|---|---|---|---|
+| TSB & TSB Cargo (magnetbahn.de) | 150 km/h pravidelný provoz, rekord 181 km/h (Chengdu 2024), sklon 10 %, minimální poloměr 45 m, 180 kontejnerů/h a směr ve 20s taktu, 3,3 vs. 4,2 kWh/km, údržba 0,27 vs. 0,87 €/km | `src_01` | Technická proveditelnost hybridních variant B bez základového tunelu; výhoda OPEX |
+| TSB Norimberk (město Norimberk) | Bauernfeindstraße–Klinikum Süd: ~71,1 mil. € vs. 68,1 mil. € tramvaj, LOI 2024, **zamítnuto v dubnu 2026 kvůli nutnosti přestupu** | `src_02` | Dokazuje: TSB jako městský ostrovní systém selhává – hlavní teze „intermodální dálková nákladní páteř“ |
+| TSB Spandau (senátní správa Berlín, nahlédnutí do spisů únor/říjen 2026) | 592,1–888,1 mil. € odhad nákladů v husté zástavbě, žádná neutrální studie proveditelnosti | `src_03` | Kritický protipól: riziko nákladů v husté zástavbě, 20–30 mil. €/km |
+| VRT Drážďany–Praha (zpráva spolkové vlády 12. 5. 2026; DIE GÜTERBAHNEN 21. 5. 2026) | 5,6 mld. € základ, 8,0 mld. € rizikové maximum; 30,4 km Krušnohorský tunel; začátek stavby prosinec 2032, uvedení tunelu do provozu prosinec 2044 | `src_04`, `src_04b` | Železniční reference pro P1 C: vysoký CAPEX, ~12 let výstavby |
+| Magistrála Franken–Sasko (IHK Oberfranken Bayreuth 07/2025; stav březen 2026) | Nové hodnocení BMDV duben 2025: poměr přínosů a nákladů 1,06; realizace s výhradou rozpočtu; žádné souvislé zadání projektové přípravy; VRT Wendlingen–Ulm ~67 mil. €/km | `src_05` | Strukturální železniční mezera Norimberk–Drážďany–Praha |
+| Autobahn GmbH FRP 2025–2029 (s. 13) | Zhruba **60 %** celkové potřeby připadá na pouhou údržbu; potřeba údržby roste oproti FRP 2021–2025 o **+69 %** | `src_06` | Dluh na údržbě a tlak na OPEX silnic; +69 % je přírůstek, nikoli celkový podíl |
+| Mýto pro kamiony Německo 2026 (BFStrMG příloha 1, Toll Collect) | 34,8 ct/km (5 náprav, Euro 6, třída CO₂ 1): 15,5 infrastruktura, 15,8 CO₂, 2,3 ovzduší, 1,2 hluk; 34 800 €/rok při 100 000 km; elektrické kamiony osvobozeny do 30. 6. 2031 | `src_07` | Ochota platit a měřítko hospodářské soutěže pro cenu trasy TSB |
+| Klimatické náklady UBA | 300 €2024/t ekv. CO₂ (metodická konvence 3.2); metodická konvence 4.0 zveřejněna 11. 12. 2026 | `src_08` | Hodnocení BCR úspory CO₂; citlivost 150–400 €/t |
+| Autobahn Open Data API | `verkehr.autobahn.de` (Roadworks/Warnings, bez klíče) | `src_09` | Živý snímek a útlum kapacity |
+| Eurostat GISCO / `tgs00006` | NUTS-2 2021 (1:20 mil.), HDP/PPP v % EU-27 | `src_10` | Model prosperity a pull |
+
+## 2. Srovnání variant P1, P2 a P3
+
+Všechny varianty jsou uloženy v `data/route_variants.json` se souřadnicemi, rozpětím CAPEX, dobou výstavby, stavem projektové přípravy a ID zdrojů a na mapě je lze zapnout jako vrstvu „Varianty tras A/B/C“.
+
+### P1: Drážďany – Praha
+
+| Varianta | Délka | max. sklon | Poloměr | Tunel | CAPEX základ (rozpětí) | Doba výstavby | Hodnocení z hlediska stavebního práva |
+|---|---|---|---|---|---|---|---|
+| **A · Sdružování s dálnicí A17/D8** | 150 km | 4,0 % | 250 m | 0 km | 3 675 mil. € (3 240–4 110) | 3,5 let | Sdružování, nejnižší riziko zásahu, koordinace DE/CZ |
+| **B · Přímé překonání Krušných hor** | 132 km | 9,8 % | 45 m | 0 km | 4 013 mil. € (3 540–4 485) | 4,5 let | Nová trasa, EIA/ochrana přírody, využívá 10 % sklon |
+| **C · VRT Krušnohorský tunel** | 131 km | 2,5 % | 3 000 m | 30,4 km | 6 800 mil. € (5 600–8 000) | 12 let | Železniční reference, začátek stavby od 2032, stav přípravy otevřený |
+
+Varianty TSB A/B stojí včetně dvou velkých uzlů (základ 150 mil. €/uzel, `src_11`, `[Modelový předpoklad]`) a 22,5 mil. €/km (`src_12`, `[Modelový předpoklad]`, rozpětí 20–25 mil. €/km) zhruba 3,7–4,0 mld. € – výrazně méně než železniční reference C (5,6–8,0 mld. €), ale s jinými rizikovými profily. S 25 % rizikovým bufferem (`src_13`, `[Modelový předpoklad]`) je P1 A na 4 594 mil. €.
+
+### P2: Norimberk (Feucht/GVZ) – Plzeň – Praha
+
+| Varianta | Délka | max. sklon | CAPEX základ (rozpětí) | Doba výstavby | Hodnocení |
+|---|---|---|---|---|---|
+| **A · Sdružování A6/D5** | 282 km | 4,5 % | 6 795 mil. € (6 000–7 590) | 5,0 let | Tři uzly včetně Plzně, robustní sdružování |
+| **B · Zkratka Horní Falc–Český les** | 254 km | 9,9 % | 7 594 mil. € (6 710–8 478) | 5,5 let | ~28 km kratší, ale riziko FFH/ochrany přírody a +25 % CAPEX/km |
+| **C · VRT/úprava trati Norimberk–Praha (železnice)** | 295 km | 2,0 % | 11 000 mil. € (9 500–12 500) | 12 let | Drahé a pomalé; stav přípravy nejistý (`src_05`, `src_04`) |
+
+### P3: Norimberk – Heilbronn – Stuttgart (Kornwestheim)
+
+| Varianta | Délka | max. sklon | CAPEX základ (rozpětí) | Doba výstavby | Hodnocení |
+|---|---|---|---|---|---|
+| **A · Sdružování A6/A81** | 205 km | 4,5 % | 4 913 mil. € (4 340–5 485) | 4,0 let | Nejjednodušší plánování, synergie s dálnicí |
+| **B · Přímá trasa Frankenské výšiny** | 184 km | 9,7 % | 5 475 mil. € (4 840–6 110) | 4,5 let | ~21 km kratší, nová trasa v citlivé krajině |
+| **C · Šestipruhová dostavba dálnice + úprava železnice** | 205 km | 4,5 % | 3 000 mil. € (2 400–3 600) | 9 let | Levnější v CAPEX, ale trvalá staveniště, rebound a vysoké náklady na údržbu |
+
+**Plánovací zařazení:** Varianta A je díky sdružování z hlediska stavebního práva nejrychlejší a nejméně konfliktní, ale kvůli oklikám stojí délku. Varianta B využívá specifických 10 % sklonu TSB a poloměru 45 m pro přímé vedení bez základového tunelu, musí však projít procesy EIA a ochrany přírody v citlivých středohořích. Varianta C je konvenční reference a slouží jako benchmark – nikoli jako alternativa TSB.
+
+## 3. Odhad CAPEX
+
+**Vzorec:** `CAPEX = délka × stavební náklady/km × faktor terénu + uzly × náklady na uzel`.
+
+- Stavební náklady TSB: 22,5 mil. €/km základ, rozpětí 20–25 mil. €/km (`src_12`, `[Modelový předpoklad]`; přístup výrobce/studie, kritický protipól 20–30 mil. €/km v husté zástavbě podle `src_03`).
+- Faktor terénu: 1,0 při sdružování s dálnicí, 1,25 ve středohoří (`src_12`, `[Modelový předpoklad]`).
+- Uzly: 150 mil. € na plně automatizovaný velký terminál/výhybkový uzel, rozpětí 120–180 mil. € (`src_11`, `[Modelový předpoklad]`).
+- Rizikový buffer: 25 % na základní CAPEX (`src_13`, `[Modelový předpoklad]`).
+- Životnost traťového tělesa: 60–80 let, kapitálová služba zhruba o 24 % nižší než u konvenčních systémů (`src_01`, `src_12`).
+
+| Koridor | Délka | Uzly | CAPEX základ | Rozpětí | včetně 25 % rizikového bufferu | OPEX ročně (2,2 %) | TCO 60 let |
+|---|---|---|---|---|---|---|---|
+| P1 Drážďany–Praha (A) | 150 km | 2 | 3 675,0 mil. € | 3 240–4 110 | 4 593,8 mil. € | 80,8 mil. € | 8 526,0 mil. € |
+| P2 Norimberk–Plzeň–Praha (A) | 282 km | 3 | 6 795,0 mil. € | 6 000–7 590 | 8 493,8 mil. € | 149,5 mil. € | 15 764,4 mil. € |
+| P3 Norimberk–Stuttgart (A) | 205 km | 2 | 4 912,5 mil. € | 4 340–5 485 | 6 140,6 mil. € | 108,1 mil. € | 11 397,0 mil. € |
+| Český kosočtverec Z1 | 1 120 km | 5 | 29 730,0 mil. € | 26 360–33 100 | 37 162,5 mil. € | 654,1 mil. € | 68 973,6 mil. € |
+| Plná výstavba EU (horní hranice) | 21 810 km | 41 | 570 483,8 mil. € | 506 550–634 418 | 713 104,7 mil. € | 12 550,6 mil. € | 1 323 522,3 mil. € |
+
+*Poznámka:* Plná výstavba EU sčítá všechny pilotní trasy, obvody kosočtverců a příčná spojení (síťový ukazatel 21 810 km) a je proto **horní hranicí**, nikoli očištěnou délkou jedinečných tras. Český kosočtverec obsahuje překryvy s P1/P2/P3. Všechny hodnoty jsou v `data/cost_model.json` (`source_ids` u každé položky).
+
+## 4. OPEX, TCO (60 let) a citlivost
+
+- **OPEX TSB:** 2,2 % CAPEX ročně (údržba 0,8 %, energie/provoz 0,9 %, pojištění/režie 0,5 %; `src_14`, `[Modelový předpoklad]`). Díky bezkontaktnímu provozu, automatizaci a dlouhé životnosti jsou běžné náklady výrazně nižší než u silničních/železničních referencí (reference 4,5 % ročně, `[Modelový předpoklad]`).
+- **TCO 60 let:** `CAPEX + 60 × OPEX_rok`. Pro P1 A: 3 675 + 60 × 80,85 = **8 526 mil. €**. Konvenční železniční reference P1 C vychází na 6 800 + 60 × 306 = **25 160 mil. €** – výhoda TCO zhruba **16,6 mld. €** ve prospěch páteře TSB při výrazně kratší době výstavby.
+- **Kapitálová služba:** Dlouhá životnost (60–80 let) snižuje roční kapitálovou službu; berlínský odhad nákladů (`src_03`) a neúspěch v Norimberku (`src_02`) však ukazují, že těchto výhod lze dosáhnout jen při vhodné volbě tras (dálkové koridory místo městských ostrovních linek) a spolehlivém řízení nákladů.
+
+**Citlivost (reference P1, kalkulačka v dokumentu):**
+
+| Regulační veličina | Rozpětí | Účinek (příklady) |
+|---|---|---|
+| Stavební náklady TSB | 18–35 mil. €/km | Návratnost 36,5 let (18 €/km) až 213,4 let (35 €/km) při ceně trasy 26 ct/km |
+| Míra přesunu | 20–85 % | Současná hodnota BCR −4 630 mil. € (20 %) až +1 858 mil. € (85 %) |
+| Cena CO₂ | 150–400 €/t | Současná hodnota BCR −1 885 mil. € (150 €/t) až +1 858 mil. € (400 €/t) |
+| Mýto/cena trasy | 15–50 ct/km | Návratnost 800 let (15 ct/km) až 18 let (50 ct/km) |
+
+## 5. Celospolečenské hodnocení – Poměr přínosů a nákladů (BCR)
+
+Kalkulačka v dokumentu hodnotí referenční koridor P1 po dobu 60 let s diskontní sazbou 1,8 % (`src_17`, `[Modelový předpoklad]`):
+
+- **Jízdy/rok:** 15 500 kamionů/den × 350 dní × 70 % přesunu = 3 797 500 jízd.
+- **Úspora CO₂:** 0,72 kg CO₂ na kamion-km × 150 km × 3 797 500 = **410 130 t CO₂/rok**; při 300 €/t (`src_08`) to odpovídá 123,0 mil. €/rok.
+- **Externí náklady (bez CO₂):** 0,12 €/kamion-km za nehody, kongesce, hluk a opotřebení (`src_17`, `[Modelový předpoklad]`) → 68,4 mil. €/rok.
+- **Roční přínos BCR:** 191,4 mil. €; současná hodnota za 60 let (faktor 36,51): 6 986 mil. €.
+- **Současná hodnota nákladů:** CAPEX 3 675 + OPEX 80,85 × 36,51 = 6 626 mil. €.
+- **Současná hodnota BCR:** **+360,6 mil. €** v základním scénáři. S 25 % rizikovým bufferem se hodnota BCR stává zápornou (−1 160,8 mil. €); projekt je tedy citlivý na CAPEX, míru přesunu a cenu CO₂. Právě to činí výpočet citlivosti obhajitelně spolehlivým.
+- **Zařazení FRP:** Autobahn GmbH plánuje v letech 2025–2029 zhruba 60 % své celkové potřeby na pouhou údržbu; potřeba údržby roste o +69 % oproti 2021–2025 (`src_06`). Srovnání se silnicí proto musí zahrnovat dlouhodobé cesty údržby a externalit, nikoli jen první investice.
+
+## 6. Hranice a otevřené body
+
+- Všechny hodnoty CAPEX jsou plánovací předpoklady; výsledky výběrových řízení a průzkumy podloží/ochrany přírody specifické pro lokalitu se mohou výrazně lišit. Rozpětí 20–35 mil. €/km v kalkulačce toto riziko zviditelňuje.
+- Kalkulačka BCR je zjednodušený, transparentní hrubý výpočet nákladů a přínosů, nikoli úplné hodnocení BVWP (žádné efekty doby cestování, dostupnosti nebo indukované efekty, žádné stínové ceny práce/půdy).
+- Efekt rebound není v kalkulačce BCR odečten jako ztráta blahobytu; simulace jej ukazuje samostatně.
+- Plná výstavba EU je třeba číst jako horní hranici (součet všech síťových segmentů), nikoli jako financovatelný jednotlivý program.
+- Městská nákladová kritika (`src_03`) a zastavení projektu v Norimberku (`src_02`) jsou záměrně dokumentovány jako protipozice; posilují soustředění na intermodální dálkové koridory místo městských ostrovních systémů.
