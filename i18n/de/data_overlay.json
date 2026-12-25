@@ -181,7 +181,7 @@
     "src_12": "[Modellannahme] Basisansatz 22,5 Mio. €/km für zweispurigen TSB-Cargo-Regelbetrieb (Bandbreite 20–25 Mio. €/km, +25 % im Mittelgebirge/Tunnel). Flanki…",
     "src_13": "[Modellannahme] Pauschaler Risiko-Puffer von 25 % auf den Basis-CAPEX für Genehmigungs-, Bau- und Inflationsrisiken.",
     "src_14": "[Modellannahme] TSB-OPEX 2,2 % des CAPEX p. a. (Instandhaltung 0,8 %, Energie/Betrieb 0,9 %, Versicherung/Overhead 0,5 %); konventionelle Referenz 4,5…",
-    "src_15": "[Modellannahme] 1 LKW-Äquivalent = 1,5 TEU; TSB-Kantenkapazität 15.000 + 52 × km LKW/Tag; Trichter-Raten 30 % (Leaf) / 12 % (Grad 2); Rebound-Standard…",
+    "src_15": "[Modellannahme] 1 LKW-Äquivalent = 1,5 TEU; TSB-Kantenkapazität 5.760 LKW-Äq./Tag je Doppelspur; Trichter-Raten 30 % (Leaf) / 12 % (Grad 2); Rebound-Standard…",
     "src_16": "[Modellannahme] Pull-Delta = 22 × Zugangsgrad × Local-Bonus × Aufhol-Faktor × Massen-Amplitude × Netzreife, abzüglich Transit-Abschlag; außerhalb 250 …",
     "src_17": "[Modellannahme] P1-Referenzkorridor: 150 km, 15.500 LKW/Tag Basis, 350 Betriebstage, 70 % Verlagerungsquote, 0,72 kg CO₂-Einsparung je LKW-km, 0,12 €/…",
     "src_18": "[Modellannahme] PV am Fahrweg: 1,0 MWp/km (Bandbreite 0,8–1,2), 950 Volllaststunden, 0,14 €/kWh → ca. 19,95 Mio. €/a auf 150 km; HGÜ-525-kV-Kofinanzie…",

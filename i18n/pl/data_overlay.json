@@ -181,7 +181,7 @@
     "src_12": "[Założenie modelowe] Podejście bazowe 22,5 mln €/km dla dwutorowej regularnej eksploatacji TSB Cargo (zakres 20–25 mln €/km, +25 % w górach średnich/tunelu). Flank…",
     "src_13": "[Założenie modelowe] Ryczałtowy bufor ryzyka 25 % na bazowy CAPEX dla ryzyk pozwoleń, budowy i inflacji.",
     "src_14": "[Założenie modelowe] OPEX TSB 2,2 % CAPEX rocznie (utrzymanie 0,8 %, energia/eksploatacja 0,9 %, ubezpieczenie/ogólne koszty 0,5 %); referencja konwencjonalna 4,5…",
-    "src_15": "[Założenie modelowe] 1 ekwiwalent ciężarówki = 1,5 TEU; przepustowość krawędzi TSB 15 000 + 52 × km ciężarówek/dzień; wskaźniki lejka 30 % (liść) / 12 % (stopień 2); domyślny rebound…",
+    "src_15": "[Założenie modelowe] 1 ekwiwalent ciężarówki = 1,5 TEU; przepustowość krawędzi TSB 5 760 ekwiwalentów ciężarówek/dzień na podwójny tor; wskaźniki lejka 30 % (liść) / 12 % (stopień 2); domyślny rebound…",
     "src_16": "[Założenie modelowe] Pull delta = 22 × stopień dostępu × bonus lokalny × współczynnik doganiania × amplituda masy × dojrzałość sieci, minus potrącenie tranzytowe; poza 250 …",
     "src_17": "[Założenie modelowe] Korytarz referencyjny P1: 150 km, 15 500 ciężarówek/dzień baza, 350 dni roboczych, 70 % wskaźnik przeniesienia, 0,72 kg oszczędności CO₂ na ciężarówko-km, 0,12 €/…",
     "src_18": "[Założenie modelowe] PV torowiska: 1,0 MWp/km (zakres 0,8–1,2), 950 pełnych godzin obciążenia, 0,14 €/kWh → ok. 19,95 mln €/rok na 150 km; współfinansowanie HVDC 525 kV…",

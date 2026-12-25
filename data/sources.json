@@ -220,7 +220,7 @@
       "title": "Modellannahme: CAPEX vollautomatisierter TSB-Groß-Terminal/Weichenknoten",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] 120–180 Mio. € je Groß-Terminal/Weichenknoten, Basiswert 150 Mio. €; im Sensitivitätsrechner variierbar.",
       "values": {
@@ -237,7 +237,7 @@
       "title": "Modellannahme: TSB-Infrastruktur-CAPEX 22,5 Mio. €/km (Bandbreite 20–25, +25 % im Mittelgebirge)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] Basisansatz 22,5 Mio. €/km für zweispurigen TSB-Cargo-Regelbetrieb (Bandbreite 20–25 Mio. €/km, +25 % im Mittelgebirge/Tunnel). Flankiert von src_01 (Technik) und src_03 (dichtes Bestandsumfeld ~46–68 Mio. €/km bei rund 13 km in Berlin-Spandau; oberes Risikoband).",
       "values": {
@@ -255,7 +255,7 @@
       "title": "Modellannahme: 25 % Risiko-Puffer auf CAPEX",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] Pauschaler Risiko-Puffer von 25 % auf den Basis-CAPEX für Genehmigungs-, Bau- und Inflationsrisiken.",
       "values": {
@@ -268,7 +268,7 @@
       "title": "Modellannahme: laufende OPEX-Sätze (TSB 2,2 % p. a., Straße/Schiene 4,5 % p. a. des CAPEX)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] TSB-OPEX 2,2 % des CAPEX p. a. (Instandhaltung 0,8 %, Energie/Betrieb 0,9 %, Versicherung/Overhead 0,5 %); konventionelle Referenz 4,5 % p. a. Wegen geringeren Fahrbahnverschleißes und Automatisierung sinkt der Kapitaldienst langfristig.",
       "values": {
@@ -282,9 +282,9 @@
       "title": "Modellannahme: Fluss-, Terminal- und Kapazitätsparameter der Simulation",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md",
       "additional_urls": [],
-      "claims": "[Modellannahme] 1 LKW-Äquivalent = 1,5 TEU; TSB-Kantenkapazität 15.000 + 52 × km LKW/Tag; Trichter-Raten 30 % (Leaf) / 12 % (Grad 2); Rebound-Standard 10 %; Terminal-Baseline und max_teu_day sind Planungsannahmen.",
+      "claims": "[Modellannahme] 1 LKW-Äquivalent = 1,5 TEU; TSB-Kantenkapazität 5.760 LKW-Äq./Tag je Doppelspur; Trichter-Raten 30 % (Leaf) / 12 % (Grad 2); Rebound-Standard 10 %; Terminal-Baseline und max_teu_day sind Planungsannahmen.",
       "values": {
         "teu_per_lkw": 1.5,
         "edge_capacity_base_lkw": 15000,
@@ -300,7 +300,7 @@
       "title": "Modellannahme: Gravitations-/Pull-Modell (250-km-Radius, NUTS-2-BIP/KKS)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] Pull-Delta = 22 × Zugangsgrad × Local-Bonus × Aufhol-Faktor × Massen-Amplitude × Netzreife, abzüglich Transit-Abschlag; außerhalb 250 km linear ansteigender Sog bis −20; Grenzen −25/+25.",
       "values": {
@@ -316,7 +316,7 @@
       "title": "Modellannahme: TCO-/NKI-Rechner (60 Jahre, Diskontierung, externe Kosten)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] P1-Referenzkorridor: 150 km, 15.500 LKW/Tag Basis, 350 Betriebstage, 70 % Verlagerungsquote, 0,72 kg CO₂-Einsparung je LKW-km, 0,12 €/LKW-km externe Kosten (ohne CO₂; eigene Annahme ohne externe Quelle, trägt rund 36 % des jährlichen NKI-Nutzens), Diskontsatz 1,8 %, 60 Jahre; Maut-/Trassenpreis 15–50 ct/km.",
       "values": {
@@ -336,7 +336,7 @@
       "title": "Modellannahme: Multi-Utility-Kofinanzierung (PV, HGÜ, Dark Fiber, lokale Wärme, SHM)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/06_Multi_Utility_und_Topologie_Trassierung.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/blob/main/docs/06_Multi_Utility_und_Topologie_Trassierung.md",
       "additional_urls": [],
       "claims": "[Modellannahme] PV am Fahrweg: 1,0 MWp/km (Bandbreite 0,8–1,2), 950 Volllaststunden, 0,14 €/kWh → ca. 19,95 Mio. €/a auf 150 km; HGÜ-525-kV-Kofinanzierung im Pfeilergraben: 2,0 Mio. €/km (1,0–3,0) → 300 Mio. € auf 150 km; Dark-Fiber-Pacht: 40.000 €/km/a (25.000–70.000) → 6,0 Mio. €/a; lokale kalte Nahwärme nur 5–25 km-Abschnitte (0,8 Mio. €/km/a); SHM-Kosten in OPEX enthalten. Alle Werte sind variierbare Planungsannahmen.",
       "values": {
@@ -372,7 +372,7 @@
       "title": "Modellannahme: Geologisch-topologische Kontur-Trassierung (45 m Radius, 10 % Steigung)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/06_Multi_Utility_und_Topologie_Trassierung.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/blob/main/docs/06_Multi_Utility_und_Topologie_Trassierung.md",
       "additional_urls": [],
       "claims": "[Modellannahme] Variante B folgt als geschwungene Kontur-Trasse tragfähigen Höhenlinien und Geländekanten, umkurrt kleinräumig Hochwasserzonen (z. B. Elbtal), Karst-/Störzonen, Rutschhänge und Schutzgebiete und vermeidet Tunnelbauwerke. Technische Grundlage: 45 m Mindestradius und 10 % Steigung (src_01); vermiedene Tunnel: P1 etwa 30 km, P2 35,0 km, P3 0 km gegenüber der jeweiligen Referenz C.",
       "values": {

@@ -181,7 +181,7 @@
     "src_12": "[Modelaanname] Basisbenadering 22,5 mln. €/km voor reguliere tweesporige TSB Cargo-exploitatie (bandbreedte 20–25 mln. €/km, +25 % in middelgebergte/tunnel). Flanker…",
     "src_13": "[Modelaanname] Forfaitaire risicobuffer van 25 % op de basis-CAPEX voor vergunnings-, bouw- en inflatierisico's.",
     "src_14": "[Modelaanname] TSB-OPEX 2,2 % van de CAPEX per jaar (onderhoud 0,8 %, energie/exploitatie 0,9 %, verzekering/overhead 0,5 %); conventionele referentie 4,5…",
-    "src_15": "[Modelaanname] 1 vrachtwagenequivalent = 1,5 TEU; TSB-randcapaciteit 15.000 + 52 × km vrachtwagens/dag; trechterpercentages 30 % (leaf) / 12 % (graad 2); rebound-standaard…",
+    "src_15": "[Modelaanname] 1 vrachtwagenequivalent = 1,5 TEU; TSB-randcapaciteit 5.760 vrachtwagenequivalenten/dag per dubbele baan; trechterpercentages 30 % (leaf) / 12 % (graad 2); rebound-standaard…",
     "src_16": "[Modelaanname] Pull-delta = 22 × toegangsgraad × local bonus × inhaalfactor × massa-amplitude × netwerkvolwassenheid, minus transitkorting; buiten 250 …",
     "src_17": "[Modelaanname] P1-referentiecorridor: 150 km, 15.500 vrachtwagens/dag basis, 350 exploitatiëdagen, 70 % verschuivingsaandeel, 0,72 kg CO₂-besparing per vrachtwagen-km, 0,12 €/…",
     "src_18": "[Modelaanname] PV langs de rijweg: 1,0 MWp/km (bandbreedte 0,8–1,2), 950 volllasturen, 0,14 €/kWh → ca. 19,95 mln. €/jaar op 150 km; HVDC-525-kV-medefinancie…",

@@ -1,9 +1,9 @@
 # OUTREACH-ENTWÜRFE: TSB EUROPA-BACKBONE – BAULOS 0 (BAYERN)
 
 > **STATUS: ÖFFENTLICHER ENTWURF (NICHT VERSENDET)**  
-> Diese Anschreiben liegen bewusst bereits vor dem ersten Versand öffentlich im Repository. Ein Versand erfolgt **erst nach vollständigem Abschluss der Major Revision (`v1.2.0`), grünem Verifikations-Gate und bestandenem unabhängigem Re-Review** (0 offene Major-Befunde). Korrekturen, Kritik und Verbesserungsvorschläge sind jederzeit über GitHub Issues willkommen.
+> Diese Anschreiben liegen bewusst bereits vor dem ersten Versand öffentlich im Repository. Ein Versand erfolgt **erst nach vollständigem Abschluss der Major Revision, grünem Verifikations-Gate und bestandenem unabhängigem Re-Review** (0 offene Major-Befunde). Korrekturen, Kritik und Verbesserungsvorschläge sind jederzeit über GitHub Issues willkommen.
 >
-> **Outreach-Gate:** Die Punkte 1–7 und das Verifikations-Gate (Punkt 8) sind erfüllt; der Versand bleibt gesperrt, bis Punkt 9 – das unabhängige Re-Review gegen den finalen Stand mit 0 offenen Major-Befunden – bestanden ist. Es wurde keine E-Mail versendet.
+> **Outreach-Gate (Stand 25.12.2026, Review-Runde 2):** Die Punkte 1–7 und das Verifikations-Gate (Punkt 8) sind erfüllt; **Punkt 9 ist nicht bestanden**. Das unabhängige wissenschaftliche Review (Runde 2, gegen `v1.2.0` @ `792af33`) bewertet das Arbeitspapier mit **Major Revision (4/10)** und acht offenen Major-Befunden (M1–M8: Kapazität ↔ Ökonomie, Energie-/OPEX-Bilanz, Kopplungsrente/Ledger, H2/GIS, NKI/TCO, Multi-Utility-Bilanzierung, Simulation/N-1, NUTS-Pull). Der Versand bleibt bis zur Behebung mindestens der P0-Befunde und einem erneuten unabhängigen Re-Review gesperrt. Es wurde keine E-Mail versendet.
 
 **Verlinkte Referenz-Artefakte (Single Source of Truth):**
 * **Portal-Startseite:** [https://huepfer13.github.io/tsb-europa-backbone/](https://huepfer13.github.io/tsb-europa-backbone/)
