@@ -5,6 +5,46 @@
   "currency": "EUR",
   "price_base_year": 2026,
   "disclaimer": "Dieses Modell ist ein transparentes Struktur- und Prüfkonzept. SCE-Statut, Dienstbarkeits-/Erbbaurechtsverträge, steuerliche Behandlung, EU-Beihilferecht (Art. 107 AEUV, GBER/DAFI/de-minimis) und CEF-/TEN-T-Förderfähigkeit sind vor Umsetzung durch externe Rechtsberatung, nationale Aufsicht und ein Beihilfereferat zu prüfen.",
+  "governance_note": {
+    "status": "[Modellannahme] Offene Risiko- und Fairness-Abgrenzung der genossenschaftlichen Beteiligungslogik (SCE); rechtlich counsel-vorbehalten.",
+    "counsel_required": true,
+    "source_review": "Review Runde 2 (W7)",
+    "w7_distribution_and_conflict_rules": {
+      "status": "[Modellannahme] W7-Governance-Note; rechtlich counsel-vorbehalten.",
+      "counsel_required": true,
+      "t0_conflict_of_interest": {
+        "status": "[Modellannahme]",
+        "t0_multiplier": 1.5,
+        "t0_min_hold_years": 10,
+        "loi_non_binding": true,
+        "rule": "Kein vorgezogener T0-Vorteil für Träger hoheitlicher Abwägungs- oder Genehmigungsentscheidungen vor bestandskräftiger Planfeststellung; etwaige kommunale Beteiligungsoptionen zeitlich und compliance-seitig vom Genehmigungsverfahren trennen; ein unverbindliches LOI begründet keinen Zeichnungsanspruch."
+      },
+      "actor_weight_asymmetry": {
+        "status": "[Modellannahme]",
+        "energy_factor_landowners": 2.5,
+        "freight_factor_shippers": 0.5,
+        "public_anchor_factor": 1.0,
+        "pv_share_vs_toll_revenue_note": "[Modellannahme] Fahrweg-PV liefert im P1-Referenzfall rund 19,95 Mio. €/a vs. 148,1 Mio. €/a Maut-Umsatz (~12 %); energy_factor = 2,5 bildet Flächen-/Mitwirkungsbereitschaft ab, nicht den Cashflow-Beitrag.",
+        "distribution_symbolism_note": "[Modellannahme] Die Priorisierung bleibt wirkungslos, solange DSCR < 1,0 (distribution_locked) gilt."
+      },
+      "public_burden_and_clawback": {
+        "status": "[Modellannahme]",
+        "funding_gap_pv_capex_pct_range": [
+          62.1,
+          89.9
+        ],
+        "funding_gap_pv_capex_pct_detail": {
+          "p1_all_on_honest": 62.1,
+          "p1_base_honest": 80.1,
+          "baulos0_honest": 89.9
+        },
+        "regressivity_risk_note": "[Modellannahme] Ohne Gegenregel trägt die Allgemeinheit 62–90 % der Kapitalbasis, während private Überschüsse vorrangig an Grundbesitz und T0/T1 fließen.",
+        "guardrail": "Private Überschussausschüttungen bleiben nachrangig oder gesperrt (distribution_locked), solange öffentliche Zuschüsse oder Bürgschaften offen sind bzw. minDscr < 1,20 gilt; Clawback-/Public-Return-Regel ist Pflicht."
+      },
+      "two_stage_pool_scope": "Der 65/35-Split schützt nur innerhalb der Genossenschaft vor Cherry-Picking, nicht die öffentliche Hand vor einseitiger Verlustübernahme.",
+      "counsel_note": "Rechtliche Ausgestaltung (Satzung, Vergabe-/Beihilferecht, Kommunalbeteiligung) steht unter Counsel-/GVB-Vorbehalt."
+    }
+  },
   "ledger_bridge": {
     "source": "cashflow_ledger",
     "source_module": "js/economics.js",

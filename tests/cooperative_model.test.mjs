@@ -1135,3 +1135,41 @@ test('Welle 4: Determinismus und CI-Gate für cooperative_model.test.mjs', () =>
   const idxI18n = workflow.indexOf('scripts/validate_i18n.py');
   assert.ok(idxRun !== -1 && idxI18n !== -1 && idxRun < idxI18n, 'Cooperative-Test muss vor validate_i18n laufen');
 });
+
+test('w7_governance_note_present', () => {
+  const note = model.governance_note;
+  assert.ok(note, 'governance_note fehlt');
+  assert.equal(note.counsel_required, true);
+  assert.match(note.status, /Modellannahme/);
+  const w7 = note.w7_distribution_and_conflict_rules;
+  assert.ok(w7, 'w7_distribution_and_conflict_rules fehlt');
+  assert.equal(w7.counsel_required, true);
+  assert.match(w7.status, /Modellannahme/);
+
+  const t0 = w7.t0_conflict_of_interest;
+  assert.equal(t0.loi_non_binding, true);
+  assert.equal(t0.t0_multiplier, 1.5);
+  assert.equal(t0.t0_min_hold_years, 10);
+  assert.match(t0.rule, /Planfeststellung/);
+  assert.match(t0.status, /Modellannahme/);
+
+  const asym = w7.actor_weight_asymmetry;
+  const actors = model.point_system.actor_classes;
+  assert.equal(asym.energy_factor_landowners, actors.landowner.energy_factor);
+  assert.equal(asym.freight_factor_shippers, actors.freight_forwarder.energy_factor);
+  assert.equal(asym.public_anchor_factor, actors.public_anchor.energy_factor);
+  assert.equal(asym.energy_factor_landowners, 2.5);
+  assert.equal(asym.freight_factor_shippers, 0.5);
+  assert.equal(asym.public_anchor_factor, 1.0);
+  assert.match(asym.pv_share_vs_toll_revenue_note, /19,95/);
+  assert.match(asym.pv_share_vs_toll_revenue_note, /148,1/);
+  assert.match(asym.distribution_symbolism_note, /DSCR < 1[.,]0/);
+
+  const burden = w7.public_burden_and_clawback;
+  assert.deepEqual(burden.funding_gap_pv_capex_pct_range, [62.1, 89.9]);
+  assert.equal(burden.funding_gap_pv_capex_pct_detail.p1_all_on_honest, 62.1);
+  assert.equal(burden.funding_gap_pv_capex_pct_detail.p1_base_honest, 80.1);
+  assert.equal(burden.funding_gap_pv_capex_pct_detail.baulos0_honest, 89.9);
+  assert.match(burden.guardrail, /minDscr < 1,20/);
+  assert.match(w7.two_stage_pool_scope, /65\/35/);
+});

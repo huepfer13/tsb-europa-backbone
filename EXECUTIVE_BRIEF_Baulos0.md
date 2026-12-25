@@ -45,6 +45,8 @@ Wer frühes Entwicklungs- und Baurisiko trägt, wird im Modell besser gestellt a
 3. **SCE-Stimmrechtsdeckel (Macht-Schutz):** Nach Art. 59 SCE-VO gilt „Ein Mitglied, eine Stimme“ (bzw. streng gedeckelte Mehrstimmrechte bis maximal 5 Stimmen). Selbst hohe T2-Kapitalanteile können weder Satzung noch Maut- oder Open-Access-Regeln kippen.
 4. **Cashflow-Vorrang & 10-%-Core-Cap:** Im stabilen Energie-Topf werden T0 und T1 vorrangig bedient. Spätes T2-Kapital ist auf maximal **10 %** des direkten Energie-Topfs je Segment gedeckelt; Überschüsse fließen anteilig an die Pioniere, Landbesitzer und Kommunen im selben Segment.
 
+> **Governance-Note (W7, counsel-vorbehalten):** (1) Kein `T0`-Vorteil für Träger hoheitlicher Abwägungs- oder Genehmigungsentscheidungen vor bestandskräftiger Planfeststellung; kommunale Beteiligungen strikt vom Verfahren trennen. (2) `energy_factor = 2,5` vs. Speditionen `0,5` bildet Flächen- und Mitwirkungsbereitschaft ab, nicht den Cashflow-Beitrag (Energie-Topf ~12 % des Maut-Umsatzes); die Priorisierung bleibt symbolisch, solange der Verteilungs-Pool gesperrt ist. (3) Bei 62–90 % öffentlichem Finanzierungsanteil gilt: keine privaten Überschussausschüttungen, solange Zuschüsse oder Bürgschaften offen sind oder `minDscr < 1,20` – eine Clawback-/Public-Return-Regel ist Pflicht. Details: `data/cooperative_model.json#governance_note` und `docs/03` Abschnitt 3.2.
+
 ### Wissenschaftliche Transparenz & Nachprüfbarkeit (Release `v1.2.0`)
 Anders als klassische Konzeptpapiere ist das gesamte Rechen- und Finanzierungsmodell öffentlich einsehbar und **vollständig deterministisch reproduzierbar**:
 
