@@ -146,7 +146,10 @@
     "src_16": "DE",
     "src_17": "DE",
     "src_18": "DE",
-    "src_19": "DE"
+    "src_19": "DE",
+    "src_20": "EN",
+    "src_21": "DE",
+    "src_22": "EN"
   },
   "sourceContext": {
     "src_01": "TSB Cargo: bis 150 km/h (Rekord 181 km/h, Chengdu 2024), bis 10 % Steigung, 45 m Mindestradius, bis 180 Container/h und Richtung im 20-s-Takt, Energie…",
@@ -168,6 +171,9 @@
     "src_16": "[Modellannahme] Pull-Delta = 22 × Zugangsgrad × Local-Bonus × Aufhol-Faktor × Massen-Amplitude × Netzreife, abzüglich Transit-Abschlag; außerhalb 250 …",
     "src_17": "[Modellannahme] P1-Referenzkorridor: 150 km, 15.500 LKW/Tag Basis, 350 Betriebstage, 70 % Verlagerungsquote, 0,72 kg CO₂-Einsparung je LKW-km, 0,12 €/…",
     "src_18": "[Modellannahme] PV am Fahrweg: 1,0 MWp/km (Bandbreite 0,8–1,2), 950 Volllaststunden, 0,14 €/kWh → ca. 19,95 Mio. €/a auf 150 km; HGÜ-525-kV-Kofinanzie…",
-    "src_19": "[Modellannahme] Variante B folgt als geschwungene Kontur-Trasse tragfähigen Höhenlinien und Geländekanten, umkurrt kleinräumig Hochwasserzonen (z. B. …"
+    "src_19": "[Modellannahme] Variante B folgt als geschwungene Kontur-Trasse tragfähigen Höhenlinien und Geländekanten, umkurrt kleinräumig Hochwasserzonen (z. B. …",
+    "src_20": "Energy-Charts API ohne Key: public_power?country=de|cz|pl|fr|nl|at|ch (Wind/Solar GW) und cbet?country=de (Grenzflüsse); stündlicher power_snapshot mit Fallback.",
+    "src_21": "Bundesnetzagentur/NEP: gerundete HGÜ-Baseline (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) und 380-kV-Kuppelleitungen; Netzmodellparameter sind [Modellannahme].",
+    "src_22": "ENTSO-E TYNDP: europäische Interkonnektoren (NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) und Grenzkuppelstellen."
   }
 }

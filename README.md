@@ -1,28 +1,29 @@
 # TSB Europa-Backbone (Güterverkehr)
 
-Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbone (Güterverkehr)“**: wissenschaftliches Konzeptpapier (`index.html`), interaktive Vollbild-Karte & Simulation (`map.html`), offene Live-Verkehrsdaten, Varianten- und Kostenmodell sowie NUTS-2-Wohlstandsanalyse. Kein Build-Step, kein Tailwind, keine API-Keys.
+Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbone (Güterverkehr)“**: wissenschaftliches Konzeptpapier (`index.html`), interaktive Vollbild-Karte & Simulation (`map.html`), offene Live-Verkehrs- und Stromdaten, Stromverbund-/HGÜ-Layer mit Sektor-Kopplung, Varianten- und Kostenmodell sowie NUTS-2-Wohlstandsanalyse. Kein Build-Step, kein Tailwind, keine API-Keys.
 
 **Geplante GitHub-Pages-URL:** `https://<DEIN-GITHUB-USERNAME>.github.io/tsb-europa-backbone/`
 
 ## Was die Anwendung bietet
 
-- **Wissenschaftliches Paper (`index.html`):** 8 Kapitel mit Abstract, Hypothesen, Methodik, Tabellen, Limitationen, Literaturverzeichnis, Dark-/Light-Mode, sticky Inhaltsverzeichnis, **6 lazy-geladenen Embedded-Karten** (`iframe` auf `map.html?embed=1&…`) und interaktivem **TCO-/NKI-Rechner**.
+- **Wissenschaftliches Paper (`index.html`):** 8 Kapitel mit Abstract, Hypothesen, Methodik, Tabellen, Limitationen, Literaturverzeichnis, Dark-/Light-Mode, sticky Inhaltsverzeichnis, **7 lazy-geladenen Embedded-Karten** (`iframe` auf `map.html?embed=1&…`) und interaktivem **TCO-/NKI-Rechner**.
 - **Interaktive Karte (`map.html`):**
   - 41 reale Güterumschlagplätze (Seehäfen, KV-Bahnhöfe/GVZ, Binnenhäfen, Super-Knoten Bayernhafen Nürnberg/Feucht) mit eigenen SVG-Icons, skaliertem Druckpuls (14–72 px), TSB-Entlastung (−35 %, grün/cyan) und Backpressure-Magenta.
   - 18 Transit-Autobahnen mit Vergleich „ohne TSB“ vs. „mit TSB“, LKW-Ersparnis, Live-Dämpfung und Trichter-/Rebound-/Backpressure-Ausweis.
   - Bestandsnetze als Tabu-Layer: TEN-T-Schiene (inkl. Fehmarnbelttunnel – kein TSB-Ring), 10 Binnenwasserstraßen/Kanäle (Donau mit Niedrigwasser-Hinweis), 3 Short-Sea-Autobahnen.
   - TSB-Netztopologie: 11 Pilottrassen, 10 ungefüllte Makro-Rauten (Kettenhemd, N-1), 8 Querstreben/Zubringer, 10 Ausbaustufen 2026–2055.
   - Slideshow-Zeitstrahl mit Slider, 10 Meilenstein-Buttons, Play/Pause (6 s + Fortschrittsbalken), Tastatur (`←`, `→`, `Space`) und Auto-Kamera.
-  - **Simulation „besser UND schlechter“:** Güterwachstum, TSB-Verlagerungsquote, Terminal-Umschlagleistung, Rebound-Elastizität, Live-Störungen, N-1-Störungstest per Klick auf TSB-Kante oder Terminal, Reset.
+  - **Simulation „besser UND schlechter“:** Güterwachstum, TSB-Verlagerungsquote, Terminal-Umschlagleistung, Rebound-Elastizität, Live-Störungen, N-1-Störungstest per Klick auf TSB-Kante, Terminal, HGÜ-Kante oder Konverter, Reset.
+  - **Stromverbund & HGÜ (525 kV):** zuschaltbarer Layer mit Baseline-HGÜ (SuedLink, SuedOstLink, A-Nord/Ultranet, NordLink, NorNed, Baltic Cable, ALEGrO, INELFE), 380-kV-Grenzkuppelstellen, TSB-gekoppelten 525-kV-Kanten (2,0 GW/Kante, 1,0 MWp/km Fahrweg-PV) und Multi-Terminal-Konvertern; DC-Leistungsfluss (B-theta), 4 Lastszenarien (`live`, `wind_north`, `solar_south`, `dunkelflaute`), Sektorkopplung (TSB-Traktion, Portalkräne, MCS-Lader ↔ Fahrweg-PV + Terminal-Batterien), ehrliche Konverter-Sättigung/Curtailment (Warn-Magenta) und N-1-Click-to-Fail mit Live-Umverteilung.
   - **Trassenvarianten A/B/C** für P1, P2, P3 (Klick-Popups mit Länge, Steigung, CAPEX, Bauzeit, Planungsrecht, Quellen); Variante B ist als **geologisch-topologische Kontur-Trasse** mit `geology_advantage`, `tunnel_avoided_km` und `min_radius_used_m` ausgeprägt.
   - **Multi-Utility-Korridor:** PV am Fahrweg, HGÜ-Kofinanzierung (525 kV), Dark-Fiber-Pacht, punktuelle lokale Wärme/Anergienetze und neutrales Structural Health Monitoring – im Paper als Unterkapitel 5.1 und als zuschaltbare Rechner-Optionen.
   - **NUTS-2-Wohlstandslayer** (279 Regionen, Eurostat GISCO + tgs00006) mit Umschalter „Ist-Wohlstand (BIP/KKS)“ / „TSB-Pull-Effekt (Delta)“.
-  - **Konzept-Modal** mit den sechs Dokumenten aus `docs/` (Tabs, Markdown-Rendering, Esc/Tab-Fokusfalle).
-  - **GeoJSON-Export** (`tsb_europa_backbone.geojson`) aller aktiven/sichtbaren Layer inkl. Simulations- und Entlastungsmetriken.
+  - **Konzept-Modal** mit den sieben Dokumenten aus `docs/` (Tabs inkl. Tab 07 „Stromverbund & HGÜ“, Markdown-Rendering, Esc/Tab-Fokusfalle).
+  - **GeoJSON-Export** (`tsb_europa_backbone.geojson`) aller aktiven/sichtbaren Layer inkl. Simulations-, Entlastungs- und Stromverbundmetriken (`power_edge`, `power_converter`, `power_kpis`).
   - **Embed-Modus & URL-Parameter:** `map.html?embed=1&stage=9&focus=europe&layers=tsb,nuts2,terminals&routes=p1&nuts2=pull&fail=e_dd_prg`.
-- **Live-Daten-Collector:** `.github/workflows/live-data.yml` startet stündlich `scripts/fetch_live_traffic.py` (Autobahn-API, ohne Key), schreibt `data/live_snapshot.json` mit Kapazitäts-Dämpfungsfaktoren (0,70–1,00) und committet Änderungen; `pages.yml` deployt anschließend automatisch.
-- **Internationalisierung (Batch 1):** `i18n/languages.json` steuert die aktiven Sprachen (`de`, `en`); Overlays unter `i18n/<lang>/` (`ui.json`, `paper.json`, `data_overlay.json`), Glossar `i18n/glossary.json` (7 Zielsprachen), lokalisierte Dokumente unter `docs/de/` und `docs/en/`, zentraler Loader `js/i18n.js` mit `?lang=`, `localStorage`, `Intl.NumberFormat` und Iframe-Sync. `scripts/validate_i18n.py` prüft Key-Parität, Quellen-IDs, Dokumente und JS-Syntax; in `pages.yml` als CI-Gate vor dem Upload verdrahtet.
-- **Quellen- und Referenzpflicht:** `data/sources.json` bündelt Primärquellen (`src_01`–`src_10`, inkl. `src_04b`) und ausgewiesene Modellannahmen (`src_11`–`src_19`, `[Modellannahme]`), u. a. Multi-Utility (`src_18`) und Kontur-Trassierung (`src_19`). Paper-Fußnoten, Rechner und Karten-Popups verweisen auf diese IDs.
+- **Live-Daten-Collector:** `.github/workflows/live-data.yml` startet stündlich `scripts/fetch_live_traffic.py` (Autobahn-API, ohne Key) und `scripts/fetch_live_power.py` (Fraunhofer ISE Energy-Charts API `public_power`/`cbet`, ohne Key), schreibt `data/live_snapshot.json` mit Kapazitäts-Dämpfungsfaktoren (0,70–1,00) sowie `power_snapshot` (Wind/Solar/Nettoexport je Land, Status `ok`/`fallback`) und committet Änderungen; `pages.yml` deployt anschließend automatisch.
+- **Internationalisierung (Batch 1):** `i18n/languages.json` steuert die aktiven Sprachen (`de`, `en`); Overlays unter `i18n/<lang>/` (`ui.json`, `paper.json`, `data_overlay.json`), Glossar `i18n/glossary.json` (7 Zielsprachen), lokalisierte Dokumente unter `docs/de/` und `docs/en/`, zentraler Loader `js/i18n.js` mit `?lang=`, `localStorage`, `Intl.NumberFormat` und Iframe-Sync. `scripts/validate_i18n.py` prüft Key-Parität, Quellen-IDs (`src_01`–`src_22`), 7 Dokumente je Sprache, HTML-Coverage (Textknoten und `data-i18n`-Keys), Glossar und JS-Syntax; in `pages.yml` als CI-Gate vor dem Upload verdrahtet.
+- **Quellen- und Referenzpflicht:** `data/sources.json` bündelt Primärquellen und Daten-APIs (`src_01`–`src_10`, inkl. `src_04b`, sowie `src_20` Energy-Charts API, `src_21` Bundesnetzagentur/NEP, `src_22` ENTSO-E TYNDP) und ausgewiesene Modellannahmen (`src_11`–`src_19`, `[Modellannahme]`), u. a. Multi-Utility (`src_18`) und Kontur-Trassierung (`src_19`). Paper-Fußnoten, Rechner und Karten-Popups verweisen auf diese IDs.
 
 ## Verzeichnisstruktur
 
@@ -31,13 +32,14 @@ tsb-europa-backbone/
 ├── .github/workflows/
 │   ├── pages.yml                    # GitHub-Pages-Deployment (Push main + workflow_dispatch)
 │   └── live-data.yml                # Stündlicher Live-Daten-Collector
-├── index.html                       # Wissenschaftliches Konzeptpapier (8 Kapitel, 6 Embedded Maps)
+├── index.html                       # Wissenschaftliches Konzeptpapier (8 Kapitel, 7 Embedded Maps)
 ├── map.html                         # Interaktive Vollbild-Karte & Simulation (Embed-fähig)
 ├── css/
 │   ├── paper.css                    # Paper-Layout, Light/Dark, Print
 │   └── style.css                    # Karten-UI, Leaflet-Anpassungen, Embed-Modus
 ├── js/
 │   ├── simulation.js                # Graph-, Backpressure-, Rebound-, N-1- & Gravitations-Engine
+│   ├── power_simulation.js          # Stromverbund: DC-Fluss (B-theta), Sektorkopplung, Curtailment, Redispatch
 │   ├── app.js                       # Karten-Engine, URL-Parameter, Layer, Modal, Export
 │   ├── paper.js                     # Paper-Controller: Live-Werte, Fußnoten, Rechner, Lazy-Iframes
 │   └── i18n.js                      # i18n-Loader: Sprachen, Intl, Iframe-Sync
@@ -45,7 +47,7 @@ tsb-europa-backbone/
 │   ├── languages.json               # Aktive Sprachen (Batch 1: de, en; später erweiterbar)
 │   ├── glossary.json                # Verbindliches Fachglossar (7 Zielsprachen)
 │   ├── de/ · en/                    # ui.json, paper.json, data_overlay.json
-├── docs/de/ · docs/en/              # Lokalisierte Fassungen der 6 Konzeptdokumente
+├── docs/de/ · docs/en/              # Lokalisierte Fassungen der 7 Konzeptdokumente
 ├── data/
 │   ├── terminals.json               # 41 reale Güterumschlagplätze inkl. baseline_teu_day/max_teu_day
 │   ├── highways.json                # 18 Transit-Autobahnen mit Entlastungsregeln
@@ -53,19 +55,22 @@ tsb-europa-backbone/
 │   ├── tsb_network.json             # Pilottrassen, 10 ungefüllte Makro-Rauten, Querstreben, 10 Stufen
 │   ├── route_variants.json          # 9 Trassenvarianten (P1/P2/P3 × A/B/C) inkl. source_ids
 │   ├── cost_model.json              # CAPEX/OPEX/TCO/NKI-Modell inkl. Rechner- & Multi-Utility-Parametern
-│   ├── live_snapshot.json           # Live-Baustellen/Warnungen + Dämpfungsfaktoren
+│   ├── power_grid.json              # Stromverbund: Zonen, Konverter, Baseline-HGÜ, 380-kV-Kupplungen, TSB-HGÜ (Stufe 1–9), 4 Lastszenarien
+│   ├── live_snapshot.json           # Live-Baustellen/Warnungen + Dämpfungsfaktoren + power_snapshot (Energy-Charts)
 │   ├── nuts2_prosperity.geojson     # 279 NUTS-2-Regionen mit BIP/KKS und Zentroiden
-│   └── sources.json                 # Zentrale Quellen- und Referenzliste (src_01…src_19)
+│   └── sources.json                 # Zentrale Quellen- und Referenzliste (src_01…src_22)
 ├── docs/
 │   ├── 01_Konzept_und_Systemarchitektur.md
 │   ├── 02_Europa_Netztopologie_und_Ausbaustufen.md
 │   ├── 03_Konsortium_und_Governance.md
 │   ├── 04_Simulation_und_Wohlstandsmodell.md
 │   ├── 05_Detailplanung_und_Kostenmodell.md
-│   └── 06_Multi_Utility_und_Topologie_Trassierung.md
+│   ├── 06_Multi_Utility_und_Topologie_Trassierung.md
+│   └── 07_Stromverbund_und_HGUE_Simulation.md
 ├── .github/ISSUE_TEMPLATE/          # data_source_correction.yml · corridor_model_feedback.yml
 ├── scripts/
-│   ├── fetch_live_traffic.py        # Live-Collector (nur Python-Standardbibliothek)
+│   ├── fetch_live_traffic.py        # Live-Verkehrs-Collector (nur Python-Standardbibliothek)
+│   ├── fetch_live_power.py          # Live-Strom-Collector Energy-Charts (nur Python-Standardbibliothek, Fallback)
 │   ├── build_nuts2_data.py          # GISCO/Eurostat-NUTS-2-Builder (+ Fallback-Grid)
 │   └── validate_i18n.py             # Deterministischer i18n-Validator (CI-Gate)
 ├── reference_map.html               # Lokale Referenzkarte (nicht im Deployment, per .gitignore ausgeschlossen)
@@ -87,7 +92,8 @@ python3 -m http.server 8080
 Live-Daten und NUTS-2-Daten lassen sich jederzeit neu erzeugen:
 
 ```bash
-python3 scripts/fetch_live_traffic.py          # schreibt data/live_snapshot.json (Fallback bei Netzfehlern)
+python3 scripts/fetch_live_traffic.py          # schreibt Autobahn-Daten in data/live_snapshot.json (Fallback bei Netzfehlern)
+python3 scripts/fetch_live_power.py            # ergänzt power_snapshot in data/live_snapshot.json (Energy-Charts, Fallback)
 python3 scripts/build_nuts2_data.py            # lädt GISCO NUTS-2 + Eurostat tgs00006 (Fallback: --force-fallback)
 ```
 
@@ -99,7 +105,7 @@ for f in data/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
 python3 -m json.tool data/nuts2_prosperity.geojson > /dev/null
 
 # 2. JS-Syntax
-node --check js/simulation.js && node --check js/app.js && node --check js/paper.js
+for f in js/*.js; do node --check "$f" || exit 1; done
 
 # 3. Quellenbindung prüfen (jede source_id existiert und hat eine https-URL)
 python3 - <<'PY'
@@ -126,12 +132,12 @@ PY
 python3 -m http.server 8099 >/dev/null 2>&1 &
 SERVER_PID=$!
 sleep 1
-for p in index.html map.html css/paper.css css/style.css js/paper.js js/app.js js/simulation.js \
+for p in index.html map.html css/paper.css css/style.css js/i18n.js js/paper.js js/app.js js/simulation.js js/power_simulation.js \
          data/terminals.json data/highways.json data/baseline_infra.json data/tsb_network.json \
-         data/route_variants.json data/cost_model.json data/live_snapshot.json data/sources.json \
+         data/route_variants.json data/cost_model.json data/power_grid.json data/live_snapshot.json data/sources.json \
          data/nuts2_prosperity.geojson docs/01_Konzept_und_Systemarchitektur.md \
          docs/02_Europa_Netztopologie_und_Ausbaustufen.md docs/03_Konsortium_und_Governance.md \
-         docs/04_Simulation_und_Wohlstandsmodell.md docs/05_Detailplanung_und_Kostenmodell.md docs/06_Multi_Utility_und_Topologie_Trassierung.md; do
+         docs/04_Simulation_und_Wohlstandsmodell.md docs/05_Detailplanung_und_Kostenmodell.md docs/06_Multi_Utility_und_Topologie_Trassierung.md docs/07_Stromverbund_und_HGUE_Simulation.md; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8099/$p")
   printf '%s  %s\n' "$code" "$p"
   test "$code" = "200" || { kill $SERVER_PID; exit 1; }
@@ -176,7 +182,8 @@ gh run list --workflow=pages.yml --limit 3
 - **Referenzkarte:** `reference_map.html` (aus `TSB Europa Backbone Karte.html`) diente als Koordinaten- und Strukturquelle für Terminals, Autobahnen, Rauten und Stufen. Sie bleibt lokal erhalten, wird aber weder versioniert noch deployt.
 - **Kosten- und NKI-Werte:** `data/cost_model.json` trennt Primärquellen (`src_01`–`src_10`) und Modellannahmen (`src_11`–`src_19` inkl. Multi-Utility und Kontur-Trassierung). Die Detailplanung ist eine Planungs- und Sensitivitätsrechnung, keine Ausschreibung oder amtliche Prognose. Das öffentliche Konzept enthält keine personen- oder arbeitgeberbezogenen vertraulichen Angaben.
 - **Terminalkapazitäten:** `baseline_teu_day` und `max_teu_day` sind Planungsannahmen zur Backpressure-Simulation, keine offiziellen Terminalstatistiken.
-- **Live-Daten:** 13 deutsche Transit-Autobahnen (Autobahn-API, ohne Key); Auslandskorridore bleiben bei Dämpfungsfaktor 1,00. Bei API-Fehlern schreibt der Collector `status: "fallback"`.
+- **Live-Daten:** 13 deutsche Transit-Autobahnen (Autobahn-API, ohne Key); Auslandskorridore bleiben bei Dämpfungsfaktor 1,00. Stromdaten für `de`, `cz`, `pl`, `fr`, `nl`, `at`, `ch` kommen von der Energy-Charts API (ohne Key) als `power_snapshot`; bei API-Fehlern schreiben beide Collectoren `status: "fallback"`.
+- **Stromverbund-/HGÜ-Modell:** Alle Netzkapazitäten, Reaktanzen, Zonenbilanzen, Konverterleistungen, Batterien und Sektorlastannahmen (2,0 GW/Kante, 1,0 MWp/km Fahrweg-PV, 3,3 kWh/km Traktion, 1,8 kWh/TEU Kräne, 12 % MCS-Anteil, 120 €/MWh Redispatch-Ansatz) sind `[Modellannahme]` und keine Netznachbildung der Übertragungsnetzbetreiber; Details in `docs/07_Stromverbund_und_HGUE_Simulation.md`.
 - **NUTS-2:** 279 Regionen in Kontinentaleuropa (Eurostat GISCO 2021, 1:20 Mio.) mit BIP/KKS aus `tgs00006` (Datenstand 2024, 226 Regionen mit EU-27-Wert); nicht-EU-Regionen ggf. ohne Vergleichswert.
 - **Basemaps:** ausschließlich Esri ArcGIS MapServer-Tiles (Dark Gray Canvas mit Reference-Labels als Standard, Light Gray Canvas, World Topo Map, World Street Map) – kein Carto, kein OSM-Tile-Server, kein API-Key.
 

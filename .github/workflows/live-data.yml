@@ -29,6 +29,9 @@ jobs:
       - name: Live-Snapshot abrufen (Autobahn-API, ohne Key)
         run: python3 scripts/fetch_live_traffic.py
 
+      - name: Strom-Live-Snapshot abrufen (Energy-Charts API, ohne Key)
+        run: python3 scripts/fetch_live_power.py
+
       - name: Snapshot validieren
         run: python3 -m json.tool data/live_snapshot.json > /dev/null
 

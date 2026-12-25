@@ -199,7 +199,7 @@
       var badge = li.querySelector('.src-lang');
       if (!badge) { badge = document.createElement('span'); badge.className = 'src-lang'; sid.insertAdjacentElement('afterend', badge); }
       badge.textContent = sourceBadge(id);
-      badge.title = sourceTypeLabel(id.indexOf('src_1') === 0 && ['src_11','src_12','src_13','src_14','src_15','src_16','src_17','src_18','src_19'].indexOf(id) !== -1 ? 'model_assumption' : (id === 'src_09' || id === 'src_10' ? 'data_api' : 'primary'));
+      badge.title = sourceTypeLabel(id.indexOf('src_1') === 0 && ['src_11','src_12','src_13','src_14','src_15','src_16','src_17','src_18','src_19'].indexOf(id) !== -1 ? 'model_assumption' : ((id === 'src_09' || id === 'src_10' || id === 'src_20') ? 'data_api' : 'primary'));
     });
   }
 

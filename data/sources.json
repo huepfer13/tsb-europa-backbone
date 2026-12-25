@@ -358,6 +358,73 @@
           "P3-B": 0.0
         }
       }
+    },
+    {
+      "id": "src_20",
+      "type": "data_api",
+      "title": "Fraunhofer ISE Energy-Charts API – öffentliche Stromerzeugung (public_power) und Grenzhandel (cbet)",
+      "publisher": "Fraunhofer ISE / Energy-Charts.info",
+      "date": "laufend (abgerufen 2026-12-25)",
+      "url": "https://api.energy-charts.info/",
+      "additional_urls": [
+        "https://api.energy-charts.info/public_power?country=de",
+        "https://api.energy-charts.info/cbet?country=de"
+      ],
+      "claims": "Offene REST-API ohne API-Key: public_power?country=<cc> liefert die aktuelle Wind- und Solar-Erzeugung je Land, cbet?country=de die grenzüberschreitenden Stromflüsse. Grundlage des stündlichen power_snapshot (scripts/fetch_live_power.py) mit robustem Offline-Fallback [Modellannahme].",
+      "values": {
+        "api_base": "https://api.energy-charts.info/",
+        "endpoints": [
+          "/public_power?country=<cc>",
+          "/cbet?country=de"
+        ],
+        "api_key_required": false,
+        "countries": [
+          "de",
+          "cz",
+          "pl",
+          "fr",
+          "nl",
+          "at",
+          "ch"
+        ]
+      }
+    },
+    {
+      "id": "src_21",
+      "type": "primary",
+      "title": "Bundesnetzagentur – Netzentwicklungsplan (NEP) Strom und Netzausbau-Projekte",
+      "publisher": "Bundesnetzagentur / netzausbau.de",
+      "date": "laufend (NEP-Planung)",
+      "url": "https://www.netzausbau.de/",
+      "additional_urls": [],
+      "claims": "Netzentwicklungsplan und Netzausbau-Projekte: gerundete HGÜ-Ausbaustufen für SuedLink (4 GW), SuedOstLink (2–4 GW), A-Nord/Ultranet (2 GW) sowie Konverter- und Kuppelleitungsstandorte. Grundlage der Baseline-HGÜ- und 380-kV-Kuppelleitungen in data/power_grid.json; Leistungsfluss, Reaktanzen und Sättigung sind eigene [Modellannahme].",
+      "values": {
+        "suedlink_gw": 4.0,
+        "suedostlink_gw": [
+          2.0,
+          4.0
+        ],
+        "anord_ultranet_gw": 2.0,
+        "hvdc_voltage_kv": 525,
+        "ac_coupling_voltage_kv": 380
+      }
+    },
+    {
+      "id": "src_22",
+      "type": "primary",
+      "title": "ENTSO-E Ten-Year Network Development Plan (TYNDP) – europäische Übertragungs- und Interkonnektorplanung",
+      "publisher": "ENTSO-E",
+      "date": "laufend (TYNDP)",
+      "url": "https://tyndp.entsoe.eu/",
+      "additional_urls": [],
+      "claims": "Europäische Netzentwicklungs- und Interkonnektorplanung; Referenz für grenzüberschreitende HGÜ-Verbindungen (u. a. NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) und 380-kV-Grenzkuppelstellen im Stromverbundmodell.",
+      "values": {
+        "nordlink_gw": 1.4,
+        "norned_gw": 0.7,
+        "baltic_cable_gw": 0.6,
+        "alegro_gw": 1.0,
+        "inelfe_gw": 2.0
+      }
     }
   ]
 }

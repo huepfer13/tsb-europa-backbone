@@ -442,5 +442,146 @@
       "damping_factor": 1.0,
       "note": "Kein deutscher Live-Feed zugeordnet (Auslandskorridor); Faktor 1,00."
     }
+  },
+  "power_snapshot": {
+    "schema_version": "1.0",
+    "generated_at": "2026-12-25T16:53:47Z",
+    "source": "Fraunhofer ISE Energy-Charts API (public_power, cbet) – offene Daten ohne API-Key",
+    "api_base": "https://api.energy-charts.info",
+    "attribution": "Fraunhofer ISE / Energy-Charts.info – öffentliche Stromerzeugungs- und Grenzhandelsdaten",
+    "status": "fallback",
+    "method": "Energy-Charts public_power (MW) wird je Land zu Wind- (onshore+offshore) und Solar-GW aufsummiert (letzter gültiger Zeitpunkt); cbet?country=de liefert grenzüberschreitende Flüsse, daraus Nettoexport je Nachbarland. Bei Timeout/Fehler oder --offline werden plausible Fallback-Werte [Modellannahme] mit status=fallback geschrieben.",
+    "countries": {
+      "de": {
+        "code": "DE",
+        "name": "Deutschland",
+        "wind_gw": 18.5,
+        "solar_gw": 9.0,
+        "net_export_gw": 3.2,
+        "status": "fallback",
+        "errors": [
+          "public_power[de]: HTTPError: HTTP Error 503: Service Unavailable"
+        ]
+      },
+      "cz": {
+        "code": "CZ",
+        "name": "Tschechien",
+        "wind_gw": 0.6,
+        "solar_gw": 1.8,
+        "net_export_gw": -1.1,
+        "status": "fallback",
+        "errors": [
+          "public_power[cz]: HTTPError: HTTP Error 503: Service Unavailable"
+        ]
+      },
+      "pl": {
+        "code": "PL",
+        "name": "Polen",
+        "wind_gw": 2.2,
+        "solar_gw": 3.5,
+        "net_export_gw": 0.8,
+        "status": "fallback",
+        "errors": [
+          "public_power[pl]: HTTPError: HTTP Error 503: Service Unavailable"
+        ]
+      },
+      "fr": {
+        "code": "FR",
+        "name": "Frankreich",
+        "wind_gw": 6.5,
+        "solar_gw": 5.0,
+        "net_export_gw": 2.0,
+        "status": "fallback",
+        "errors": [
+          "public_power[fr]: HTTPError: HTTP Error 503: Service Unavailable"
+        ]
+      },
+      "nl": {
+        "code": "NL",
+        "name": "Niederlande",
+        "wind_gw": 4.5,
+        "solar_gw": 2.8,
+        "net_export_gw": 1.2,
+        "status": "fallback",
+        "errors": [
+          "public_power[nl]: HTTPError: HTTP Error 503: Service Unavailable"
+        ]
+      },
+      "at": {
+        "code": "AT",
+        "name": "Österreich",
+        "wind_gw": 1.2,
+        "solar_gw": 1.5,
+        "net_export_gw": -0.4,
+        "status": "fallback",
+        "errors": [
+          "public_power[at]: HTTPError: HTTP Error 503: Service Unavailable"
+        ]
+      },
+      "ch": {
+        "code": "CH",
+        "name": "Schweiz",
+        "wind_gw": 0.2,
+        "solar_gw": 1.2,
+        "net_export_gw": -1.5,
+        "status": "fallback",
+        "errors": [
+          "public_power[ch]: HTTPError: HTTP Error 503: Service Unavailable"
+        ]
+      }
+    },
+    "wind_gw": {
+      "de": 18.5,
+      "cz": 0.6,
+      "pl": 2.2,
+      "fr": 6.5,
+      "nl": 4.5,
+      "at": 1.2,
+      "ch": 0.2
+    },
+    "solar_gw": {
+      "de": 9.0,
+      "cz": 1.8,
+      "pl": 3.5,
+      "fr": 5.0,
+      "nl": 2.8,
+      "at": 1.5,
+      "ch": 1.2
+    },
+    "net_export_gw": {
+      "de": 3.2,
+      "cz": -1.1,
+      "pl": 0.8,
+      "fr": 2.0,
+      "nl": 1.2,
+      "at": -0.4,
+      "ch": -1.5
+    },
+    "cbet": {
+      "status": "fallback",
+      "neighbor_net_from_de_gw": {},
+      "exchanges": [],
+      "errors": [
+        "cbet: HTTPError: HTTP Error 503: Service Unavailable"
+      ]
+    },
+    "summary": {
+      "countries_total": 7,
+      "countries_ok": 0,
+      "countries_fallback": 7,
+      "wind_total_gw": 33.7,
+      "solar_total_gw": 24.8,
+      "net_export_de_gw": 3.2,
+      "offline": false
+    },
+    "errors": [
+      "public_power[de]: HTTPError: HTTP Error 503: Service Unavailable",
+      "public_power[cz]: HTTPError: HTTP Error 503: Service Unavailable",
+      "public_power[pl]: HTTPError: HTTP Error 503: Service Unavailable",
+      "public_power[fr]: HTTPError: HTTP Error 503: Service Unavailable",
+      "public_power[nl]: HTTPError: HTTP Error 503: Service Unavailable",
+      "public_power[at]: HTTPError: HTTP Error 503: Service Unavailable",
+      "public_power[ch]: HTTPError: HTTP Error 503: Service Unavailable"
+    ]
   }
 }

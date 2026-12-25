@@ -146,7 +146,10 @@
     "src_16": "DE",
     "src_17": "DE",
     "src_18": "DE",
-    "src_19": "DE"
+    "src_19": "DE",
+    "src_20": "EN",
+    "src_21": "DE",
+    "src_22": "EN"
   },
   "sourceContext": {
     "src_01": "TSB Cargo technical data: 150 km/h, 10 % gradient, 45 m radius, 180 containers/h, energy and maintenance values.",
@@ -168,6 +171,9 @@
     "src_16": "[Model assumption] Gravity/pull model with 250 km radius on NUTS-2 GDP/PPS.",
     "src_17": "[Model assumption] TCO/BCR calculator assumptions (60 years, 1.8 % discounting, external costs).",
     "src_18": "[Model assumption] Multi-utility co-financing: PV, HVDC, dark fibre, local heat, SHM.",
-    "src_19": "[Model assumption] Geological-topological contour alignment (variant B, 45 m radius, 10 % gradient)."
+    "src_19": "[Model assumption] Geological-topological contour alignment (variant B, 45 m radius, 10 % gradient).",
+    "src_20": "Energy-Charts API without key: public_power?country=de|cz|pl|fr|nl|at|ch (wind/solar GW) and cbet?country=de (cross-border flows); hourly power_snapshot with fallback.",
+    "src_21": "Federal Network Agency/NEP: rounded HVDC baseline (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) and 380 kV couplings; grid model parameters are [model assumption].",
+    "src_22": "ENTSO-E TYNDP: European interconnectors (NordLink 1.4 GW, NorNed 0.7 GW, Baltic Cable 0.6 GW, ALEGrO 1.0 GW, INELFE 2.0 GW) and border couplings."
   }
 }

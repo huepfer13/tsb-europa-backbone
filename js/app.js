@@ -7,6 +7,8 @@
   'use strict';
 
   var SIM = window.TSBSimulation;
+  var PG = window.TSBPowerSimulation;
+  var POWER_PRESETS = ['live', 'wind_north', 'solar_south', 'dunkelflaute'];
   var SLIDE_DURATION_MS = 6000;
   var POPUP_OPTS = { maxWidth: 340, minWidth: 270, autoPanPadding: [22, 22], className: 'tsb-popup' };
   var BASE_PULSE_SIZES = { 1: 14, 2: 24, 3: 36, 4: 52, 5: 72 };
@@ -17,7 +19,8 @@
     { id: 'docTab03', file: '03_Konsortium_und_Governance.md', url: 'docs/03_Konsortium_und_Governance.md', label: 'Konsortium & Governance' },
     { id: 'docTab04', file: '04_Simulation_und_Wohlstandsmodell.md', url: 'docs/04_Simulation_und_Wohlstandsmodell.md', label: 'Simulation & Wohlstand' },
     { id: 'docTab05', file: '05_Detailplanung_und_Kostenmodell.md', url: 'docs/05_Detailplanung_und_Kostenmodell.md', label: 'Detailplanung & Kosten' },
-    { id: 'docTab06', file: '06_Multi_Utility_und_Topologie_Trassierung.md', url: 'docs/06_Multi_Utility_und_Topologie_Trassierung.md', label: 'Multi-Utility & Geologie' }
+    { id: 'docTab06', file: '06_Multi_Utility_und_Topologie_Trassierung.md', url: 'docs/06_Multi_Utility_und_Topologie_Trassierung.md', label: 'Multi-Utility & Geologie' },
+    { id: 'docTab07', file: '07_Stromverbund_und_HGUE_Simulation.md', url: 'docs/07_Stromverbund_und_HGUE_Simulation.md', label: 'Stromverbund & HGÜ' }
   ];
   var DATA_URLS = {
     terminals: 'data/terminals.json',
@@ -28,6 +31,7 @@
     routes: 'data/route_variants.json',
     sources: 'data/sources.json',
     costModel: 'data/cost_model.json',
+    powerGrid: 'data/power_grid.json',
     nuts: 'data/nuts2_prosperity.geojson'
   };
   var TYPE_LABEL = {
@@ -65,14 +69,15 @@
     labelsEnabled: true,
     nutsMode: 'ist',
     activeCorridor: 'P1',
+    powerPreset: POWER_PRESETS.indexOf((params.get('power_preset') || 'live').toLowerCase()) !== -1 ? (params.get('power_preset') || 'live').toLowerCase() : 'live',
     variantFilter: null,
     routeShowAll: false,
     layerVisibility: {
       water: true, rail: true, motorways: true, cells: true, crossBraces: true,
-      pilots: true, hubs: true, nuts: false, routes: false, labels: true
+      pilots: true, hubs: true, nuts: false, routes: false, labels: true, power: false
     },
     simSettings: SIM ? Object.assign({}, SIM.DEFAULT_SETTINGS) : {},
-    failures: { edges: [], terminals: [] },
+    failures: { edges: [], terminals: [], powerEdges: [], powerConverters: [] },
     docCache: new Map(),
     docLoadToken: 0,
     modalOpen: false,
@@ -88,7 +93,7 @@
 
   var map, basemaps, currentBasemapKey = 'esriDark', currentBasemap;
   var layerGroups = {};
-  var data, simResult, catalog;
+  var data, simResult, powerResult, catalog;
   var sourceIndex = new Map();
   var dom = {};
 
@@ -226,6 +231,35 @@
     if (pct >= 70) return tr('load_status_normalized', 'Normalisiert');
     return tr('load_status_smooth', 'Flüssig / entlastet');
   }
+  function powerName(obj) {
+    if (!obj) return '';
+    var lang = window.TSBI18n && window.TSBI18n.getLang ? window.TSBI18n.getLang() : 'de';
+    if (lang === 'en' && obj.name_en) return obj.name_en;
+    return obj.name_de || obj.name || obj.id || '';
+  }
+  function powerStatusLabel(pct, failed) {
+    if (failed) return tr('power_status_failed', 'Ausfall');
+    if (pct > 100.05) return tr('power_status_overloaded', 'Überlastet');
+    if (pct >= 85) return tr('power_status_high', 'Hoch belastet');
+    if (pct >= 60) return tr('power_status_normal', 'Normal');
+    return tr('power_status_low', 'Flüssig');
+  }
+  function unitMw(v) { return tr('unit_mw', '{value} MW', { value: v }); }
+  function unitGw(v) { return tr('unit_gw', '{value} GW', { value: v }); }
+  function unitMwh(v) { return tr('unit_mwh', '{value} MWh', { value: v }); }
+  function unitMwp(v) { return tr('unit_mwp', '{value} MWp', { value: v }); }
+  function powerEdgeColor(e) {
+    if (e.failed) return '#ef4444';
+    if (e.overloaded) return '#ff2d95';
+    if (e.type === 'ac_380kv') return e.loadPct >= 85 ? '#fb923c' : '#f59e0b';
+    return e.loadPct >= 85 ? '#fbbf24' : (e.type === 'tsb_hvdc' ? '#22d3ee' : '#38bdf8');
+  }
+  function powerEdgeTypeLabel(e) {
+    if (e.type === 'tsb_hvdc') return tr('power_badge_tsb', 'TSB-HGÜ 525 kV · Stufe {stage}', { stage: e.stage });
+    if (e.type === 'hvdc') return tr('power_badge_hvdc', 'HGÜ · Bestand/NEP');
+    if (e.role === 'border_coupling') return tr('power_badge_ac_border', '380-kV-Grenzkupplung');
+    return tr('power_badge_ac_backbone', '380-kV-Backbone');
+  }
   function countryLabel(p) {
     var code = p && (p.country_code || p.country);
     if (code && /^[A-Za-z]{2}$/.test(code)) {
@@ -288,7 +322,7 @@
     var layersParam = params.get('layers');
     if (layersParam != null) {
       var tokens = layersParam.toLowerCase().split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-      var keys = ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels'];
+      var keys = ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power'];
       keys.forEach(function (k) { state.layerVisibility[k] = false; });
       tokens.forEach(function (t) {
         if (t === 'highways' || t === 'motorways') state.layerVisibility.motorways = true;
@@ -298,8 +332,14 @@
         else if (t === 'nuts2' || t === 'nuts') state.layerVisibility.nuts = true;
         else if (t === 'routes' || t === 'variants') state.layerVisibility.routes = true;
         else if (t === 'labels') state.layerVisibility.labels = true;
+        else if (t === 'power' || t === 'strom' || t === 'grid' || t === 'hvdc' || t === 'hgv') state.layerVisibility.power = true;
         else if (t === 'all') keys.forEach(function (k) { state.layerVisibility[k] = true; });
       });
+    }
+    var powerPresetParam = (params.get('power_preset') || '').toLowerCase();
+    if (POWER_PRESETS.indexOf(powerPresetParam) !== -1) {
+      state.powerPreset = powerPresetParam;
+      if (layersParam == null) state.layerVisibility.power = true;
     }
     var nutsParam = (params.get('nuts2') || '').toLowerCase();
     if (nutsParam === 'pull' || nutsParam === 'ist') {
@@ -330,6 +370,12 @@
         if (ref.indexOf('terminal:') === 0) {
           var tid = ref.slice(9);
           if (state.failures.terminals.indexOf(tid) === -1) state.failures.terminals.push(tid);
+        } else if (ref.indexOf('power:') === 0) {
+          var peid = ref.slice(6);
+          if (state.failures.powerEdges.indexOf(peid) === -1) state.failures.powerEdges.push(peid);
+        } else if (ref.indexOf('converter:') === 0) {
+          var pcid = ref.slice(10);
+          if (state.failures.powerConverters.indexOf(pcid) === -1) state.failures.powerConverters.push(pcid);
         } else if (state.failures.edges.indexOf(ref) === -1) {
           state.failures.edges.push(ref);
         }
@@ -342,9 +388,18 @@
   function resolveFailToken(raw) {
     var t = FAILURE_ALIASES[raw.toLowerCase()] || raw;
     if (t.indexOf('pilot:') === 0 || t.indexOf('brace:') === 0 || t.indexOf('cell:') === 0 || t.indexOf('terminal:') === 0) return t;
+    if (t.indexOf('power:') === 0) return 'power:' + t.slice(6);
+    if (t.indexOf('hvdc:') === 0) return 'power:' + t.slice(5);
+    if (t.indexOf('converter:') === 0) return 'converter:' + t.slice(10);
     if (/^P\d+[ab]?$/i.test(t)) return 'pilot:' + t.toUpperCase().replace('P4A', 'P4a').replace('P4B', 'P4b');
     if (/^B\d+$/i.test(t)) return 'brace:' + t.toUpperCase();
     if (/^[A-Z]{3}$/.test(t)) return 'terminal:' + t;
+    if (data && data.powerGrid) {
+      var edgeHit = (data.powerGrid.hvdc_edges || []).concat(data.powerGrid.ac_edges || [], data.powerGrid.tsb_hvdc_edges || []).some(function (e) { return e.id === t; });
+      if (edgeHit) return 'power:' + t;
+      var convHit = (data.powerGrid.converters || []).some(function (c) { return c.id === t; });
+      if (convHit) return 'converter:' + t;
+    }
     return null;
   }
 
@@ -378,7 +433,7 @@
       embedTopbar: $('embedTopbar'), embedSubtitle: $('embedSubtitle'), embedStatus: $('embedStatus'), embedFullLink: $('embedFullLink'),
       variantChips: $('variantChips'), nutsLegend: $('nutsLegend'), simSection: $('simSection')
     };
-    if (!window.L || !SIM) { showFatal(tr('leaflet_missing', 'Leaflet oder die Simulations-Engine konnten nicht geladen werden.')); return; }
+    if (!window.L || !SIM || !PG) { showFatal(tr('leaflet_missing', 'Leaflet oder die Simulations-Engine konnten nicht geladen werden.')); return; }
     loadAll().then(function (loaded) {
       data = loaded;
       sourceIndex = new Map();
@@ -417,6 +472,7 @@
       if (!Array.isArray(out.terminals) || out.terminals.length !== 41) throw new Error(tr('load_error_terminals', 'terminals.json: 41 Terminals erwartet'));
       if (!Array.isArray(out.highways) || out.highways.length !== 18) throw new Error(tr('load_error_highways', 'highways.json: 18 Autobahnen erwartet'));
       if (!out.network || !Array.isArray(out.network.stages) || out.network.stages.length !== 10) throw new Error(tr('load_error_stages', 'tsb_network.json: 10 Ausbaustufen erwartet'));
+      if (!out.powerGrid || !Array.isArray(out.powerGrid.zones) || !Array.isArray(out.powerGrid.hvdc_edges)) throw new Error(tr('load_error_power', 'power_grid.json: Stromverbunddaten erwartet'));
       return out;
     });
   }
@@ -439,7 +495,7 @@
     });
     L.control.zoom({ position: 'topright', zoomInTitle: tr('zoom_in', 'Vergrößern'), zoomOutTitle: tr('zoom_out', 'Verkleinern') }).addTo(map);
     map.attributionControl.setPrefix(false);
-    var panes = { nuts: 405, water: 410, rail: 420, motorways: 430, cells: 440, crossBraces: 450, cellLabels: 460, pilots: 470, routes: 480, failures: 485 };
+    var panes = { nuts: 405, water: 410, rail: 420, motorways: 430, cells: 440, crossBraces: 450, cellLabels: 460, pilots: 470, power: 475, routes: 480, failures: 485, powerNodes: 650 };
     Object.keys(panes).forEach(function (name) {
       var pane = map.createPane('pane-' + name);
       pane.style.zIndex = String(panes[name]);
@@ -478,7 +534,7 @@
   }
 
   function initLayerGroups() {
-    ['nuts', 'water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'routes', 'hubs'].forEach(function (key) {
+    ['nuts', 'water', 'rail', 'motorways', 'power', 'cells', 'crossBraces', 'pilots', 'routes', 'hubs'].forEach(function (key) {
       layerGroups[key] = L.layerGroup();
       if (state.layerVisibility[key]) layerGroups[key].addTo(map);
     });
@@ -788,6 +844,7 @@
     simResult = SIM.run(data, state.currentStep, state.simSettings, state.failures, data.liveSnapshot);
     simResult.prosperity = SIM.computeProsperity(data.nuts, simResult, data);
     catalog = SIM.buildCatalog(data, state.currentStep);
+    powerResult = PG ? PG.run(data.powerGrid, simResult, state.currentStep, state.powerPreset, data.liveSnapshot, state.failures) : null;
   }
 
   function renderStep(shouldFly) {
@@ -798,11 +855,13 @@
     renderCells(step);
     renderCrossBraces(step);
     renderPilots(step);
+    renderPower();
     renderFailureOverlay();
     renderTerminals();
     updateKpis(stepInfo);
     updateNutsStyles();
     updateNutsLegend();
+    updatePowerUI();
     updateSimUI();
     updateTimelineUI();
     updateCounts();
@@ -1052,6 +1111,200 @@
       });
       line.addTo(layerGroups.pilots);
     });
+  }
+
+
+  /* ------------------------------------------------------------------------
+     Stromverbund & HGÜ-Layer (Power-Simulation)
+     ------------------------------------------------------------------------ */
+  function buildPowerEdgePopup(e) {
+    var color = powerEdgeColor(e);
+    var status = powerStatusLabel(e.loadPct, e.failed);
+    var typeLabel = powerEdgeTypeLabel(e);
+    var flowText = fmt(e.absFlowGw, 2) + ' / ' + fmt(e.capacityGw, 1) + ' GW';
+    var meta = '<div class="popup-meta-item"><span>' + esc(tr('power_flow_label', 'Fluss / Nennleistung')) + '</span><strong>' + esc(flowText) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('power_load_label', 'Auslastung')) + '</span><strong>' + fmt(e.loadPct, 1) + ' % · ' + esc(status) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('power_length_label', 'Länge')) + '</span><strong>' + esc(unitKm(fmt(e.km))) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('power_status_label', 'Status')) + '</span><strong>' + esc(status) + '</strong></div>';
+    if (e.type === 'tsb_hvdc') {
+      meta += '<div class="popup-meta-item"><span>' + esc(tr('power_pv_label', 'Fahrweg-PV (1,0 MWp/km)')) + '</span><strong>' + esc(unitMwp(fmt(e.pvCapacityMwp, 1))) + '</strong></div>' +
+        '<div class="popup-meta-item"><span>' + esc(tr('power_network_ref_label', 'TSB-Referenz')) + '</span><strong>' + esc((e.networkRef || '–') + ' · ' + tr('stage_word', 'Stufe') + ' ' + e.stage) + '</strong></div>';
+    }
+    if (e.overloaded && e.curtailmentMw > 0) {
+      meta += '<div class="popup-meta-item"><span>' + esc(tr('power_curtailment_label', 'Curtailment-Beitrag')) + '</span><strong>' + esc(unitMw(fmt(e.curtailmentMw, 0))) + '</strong></div>';
+    }
+    var text = e.type === 'tsb_hvdc'
+      ? tr('power_edge_text_tsb', 'TSB-gekoppelte 525-kV-HGÜ-Kante (2,0 GW Nennleistung, 1,0 MWp/km Fahrweg-PV) – aktiv ab Stufe {stage} und mit {ref} gebündelt.', { stage: e.stage, ref: e.networkRef || '–' })
+      : e.type === 'hvdc'
+        ? tr('power_edge_text_hvdc', 'Baseline-HGÜ-Verbindung aus Bestand bzw. NEP-/TYNDP-Planung; dient als Rückgrat für Nord-Süd- und europäischen Ausgleich.')
+        : tr('power_edge_text_ac', '380-kV-Kuppelleitung zur Abbildung von Ringflüssen (Loop Flows) und N-1-Umverteilung; Überschreitung über 100 % wird als Curtailment/Redispatch-Bedarf ausgewiesen.');
+    var bannerClass = (e.failed || e.overloaded) ? ' none' : '';
+    var banner = e.failed
+      ? tr('power_banner_failed', 'N-1-Ausfall aktiv – Kante ist abgeschaltet; der Fluss wird über benachbarte HGÜ-/380-kV-Pfade umverteilt. Erneuter Klick hebt den Ausfall auf.')
+      : e.overloaded
+        ? tr('power_banner_overloaded', 'Überlastet: {mw} MW erzwungene Abregelung/Engpassüberschreitung. Konverter und Kuppelleitungen zeigen die Grenze ehrlich an.', { mw: fmt(e.curtailmentMw, 0) })
+        : tr('power_banner_ok', 'Im thermischen Limit · Auslastung {load} % · Status {status}.', { load: fmt(e.loadPct, 1), status: status });
+    return '<div class="popup-box popup-power"><span class="popup-badge" style="background:' + color + '22;color:' + color + ';border:1px solid ' + color + '88;">' + esc(typeLabel) + (e.failed ? esc(tr('badge_failed_suffix', ' · AUSFALL')) : '') + '</span>' +
+      '<div class="popup-title">' + esc(powerName(e)) + '</div>' +
+      '<div class="popup-meta-grid">' + meta + '</div>' +
+      '<div class="popup-text">' + esc(text) + '</div>' +
+      '<div class="savings-banner' + bannerClass + '">' + esc(banner) + '</div>' +
+      citeHtml(e.sourceIds || ['src_21', 'src_22']) + '</div>';
+  }
+
+  function buildPowerConverterPopup(c) {
+    var color = c.failed ? '#ef4444' : c.overloaded ? '#ff2d95' : (c.kind === 'tsb_multi_terminal' ? '#22d3ee' : '#38bdf8');
+    var status = powerStatusLabel(c.loadPct, c.failed);
+    var typeLabel = c.kind === 'tsb_multi_terminal'
+      ? tr('power_badge_converter_tsb', 'Multi-Terminal-Konverter · Stufe {stage}', { stage: c.stage })
+      : tr('power_badge_converter', 'HGÜ-Konverter');
+    var terminalName = '–';
+    if (c.terminalId) {
+      var t = data.terminals.find(function (x) { return x.id === c.terminalId; });
+      if (t) terminalName = t.name;
+    }
+    var meta = '<div class="popup-meta-item"><span>' + esc(tr('power_throughput_label', 'Konverter-Durchsatz')) + '</span><strong>' + esc(fmt(c.throughputGw, 2) + ' / ' + fmt(c.converterGw, 1) + ' GW') + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('power_load_label', 'Auslastung')) + '</span><strong>' + fmt(c.loadPct, 1) + ' % · ' + esc(status) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('power_zone_label', 'Netzzone')) + '</span><strong>' + esc(c.zone || '–') + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('power_status_label', 'Status')) + '</span><strong>' + esc(status) + '</strong></div>';
+    if (c.terminalId) {
+      meta += '<div class="popup-meta-item"><span>' + esc(tr('power_terminal_label', 'TSB-Terminal')) + '</span><strong>' + esc(terminalName) + '</strong></div>' +
+        '<div class="popup-meta-item"><span>' + esc(tr('power_battery_label', 'Batteriepuffer')) + '</span><strong>' + esc(unitMwh(fmt(c.batteryMwh, 0))) + '</strong></div>';
+    }
+    if (c.overloaded && c.curtailmentMw > 0) {
+      meta += '<div class="popup-meta-item"><span>' + esc(tr('power_curtailment_label', 'Curtailment-Beitrag')) + '</span><strong>' + esc(unitMw(fmt(c.curtailmentMw, 0))) + '</strong></div>';
+    }
+    var text = c.kind === 'tsb_multi_terminal'
+      ? tr('power_converter_text_tsb', 'Multi-Terminal-Konverter am TSB-Terminal: bündelt Fahrweg-PV, Terminal-Batterie und 525-kV-HGÜ. Bei Sättigung über 100 % schlägt der Knoten auf Warn-Magenta um.')
+      : tr('power_converter_text_minor', 'HGÜ-Endpunktkonverter der Baseline-Verbindung; Durchsatz wird über die Konverterkapazität begrenzt und bei Sättigung als Curtailment ausgewiesen.');
+    var banner = c.failed
+      ? tr('power_converter_banner_failed', 'N-1-Ausfall aktiv: Konverter und angrenzende HGÜ-Kanten sind abgeschaltet; die Umverteilung ist live sichtbar. Erneuter Klick hebt den Ausfall auf.')
+      : c.overloaded
+        ? tr('power_converter_banner_overloaded', 'Konverter gesättigt: {mw} MW erzwungene Abregelung/Engpassüberschreitung.', { mw: fmt(c.curtailmentMw, 0) })
+        : tr('power_converter_banner_ok', 'Konverter im Limit · Durchsatz {flow} / {cap} GW · Auslastung {load} %.', { flow: fmt(c.throughputGw, 2), cap: fmt(c.converterGw, 1), load: fmt(c.loadPct, 1) });
+    var bannerClass = (c.failed || c.overloaded) ? ' none' : '';
+    return '<div class="popup-box popup-power"><span class="popup-badge" style="background:' + color + '22;color:' + color + ';border:1px solid ' + color + '88;">' + esc(typeLabel) + (c.failed ? esc(tr('badge_failed_suffix', ' · AUSFALL')) : '') + '</span>' +
+      '<div class="popup-title">' + esc(powerName(c)) + '</div>' +
+      '<div class="popup-meta-grid">' + meta + '</div>' +
+      '<div class="popup-text">' + esc(text) + '</div>' +
+      '<div class="savings-banner' + bannerClass + '">' + esc(banner) + '</div>' +
+      citeHtml(c.sourceIds || ['src_21', 'src_22']) + '</div>';
+  }
+
+  function powerEdgeTooltipHtml(e) {
+    var flowTxt = fmt(e.absFlowGw, 2) + ' / ' + fmt(e.capacityGw, 1) + ' GW';
+    return '<strong>' + esc(powerName(e)) + '</strong><br/>' + esc(powerEdgeTypeLabel(e)) + '<br/>' +
+      esc(tr('power_tooltip_edge', '{flow} · {load} % Auslastung', { flow: flowTxt, load: fmt(e.loadPct, 1) })) +
+      (e.failed ? '<br/><span class="tt-warn">' + esc(tr('power_tooltip_edge_failed_suffix', 'AUSFALL (N-1-Störungstest)')) + '</span>' :
+        e.overloaded ? '<br/><span class="tt-warn">' + esc(tr('power_tooltip_edge_overloaded_suffix', 'ÜBERLASTET – Curtailment/Redispatch')) + '</span>' : '') +
+      (state.failureMode ? '<br/><span class="tt-warn">' + esc(tr('power_tooltip_edge_failure_mode', 'Klick schaltet Ausfall um')) + '</span>' : '');
+  }
+
+  function powerConverterTooltipHtml(c) {
+    return '<strong>' + esc(powerName(c)) + '</strong><br/>' +
+      esc(tr('power_tooltip_converter', '{flow} / {cap} GW · {load} %', { flow: fmt(c.throughputGw, 2), cap: fmt(c.converterGw, 1), load: fmt(c.loadPct, 1) })) +
+      (c.failed ? '<br/><span class="tt-warn">' + esc(tr('power_tooltip_converter_failed_suffix', 'AUSFALL (N-1-Störungstest)')) + '</span>' :
+        c.overloaded ? '<br/><span class="tt-warn">' + esc(tr('power_tooltip_converter_overloaded_suffix', 'GESÄTTIGT – Warn-Magenta')) + '</span>' : '') +
+      (state.failureMode ? '<br/><span class="tt-warn">' + esc(tr('power_tooltip_converter_failure_mode', 'Klick schaltet Konverter-Ausfall um')) + '</span>' : '');
+  }
+
+  function renderPower() {
+    if (!layerGroups.power) return;
+    layerGroups.power.clearLayers();
+    if (!powerResult) return;
+
+    powerResult.edgeList.forEach(function (e) {
+      var col = powerEdgeColor(e);
+      var isTsb = e.type === 'tsb_hvdc';
+      var isAc = e.type === 'ac_380kv';
+      var weight = e.failed ? 3.4 : (e.overloaded ? (isTsb ? 4.8 : 4.2) : (isTsb ? 3.4 : e.type === 'hvdc' ? 3.0 : 2.2));
+      var line = L.polyline(e.coords, {
+        pane: 'pane-power', color: col, weight: weight, opacity: e.failed ? 0.96 : (e.overloaded ? 0.98 : 0.82),
+        dashArray: e.failed ? '3 7' : (isAc ? '6 5' : null), lineCap: 'round', lineJoin: 'round', className: 'power-edge-line'
+      });
+      bindGeneratedTooltip(line, function () { return powerEdgeTooltipHtml(e); }, { sticky: true });
+      line.on('click', function (ev) {
+        if (state.failureMode) { togglePowerEdgeFailure(e.id); return; }
+        popupOpen(line, function () { return buildPowerEdgePopup(e); }, ev.latlng);
+      });
+      line.addTo(layerGroups.power);
+    });
+
+    powerResult.converterList.forEach(function (c) {
+      var isTsb = c.kind === 'tsb_multi_terminal';
+      var size = isTsb ? (c.overloaded ? 21 : 17) : (c.overloaded ? 14 : 10);
+      var cls = 'converter-marker' + (isTsb ? ' is-tsb' : ' is-minor') + (c.overloaded ? ' is-overloaded' : '') + (c.failed ? ' is-failed' : '');
+      var glyph = c.failed ? '×' : c.overloaded ? '!' : '';
+      var html = '<div class="' + cls + '"><span class="converter-glyph">' + glyph + '</span></div>';
+      var icon = L.divIcon({ className: 'converter-div-icon', html: html, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+      var marker = L.marker(c.coords, { icon: icon, pane: 'pane-powerNodes', zIndexOffset: isTsb ? 520 : 180, keyboard: false });
+      bindGeneratedTooltip(marker, function () { return powerConverterTooltipHtml(c); }, { direction: 'top', offset: [0, -size / 2 - 2] });
+      marker.on('click', function () {
+        if (state.failureMode) { togglePowerConverterFailure(c.id); return; }
+        popupOpen(marker, function () { return buildPowerConverterPopup(c); });
+      });
+      marker.addTo(layerGroups.power);
+    });
+  }
+
+  function togglePowerEdgeFailure(id) {
+    var arr = state.failures.powerEdges || (state.failures.powerEdges = []);
+    var i = arr.indexOf(id);
+    if (i === -1) arr.push(id); else arr.splice(i, 1);
+    renderStep(false);
+    showToast(i === -1 ? tr('power_edge_toast_failed', 'HGÜ-/Kuppelleitungs-Ausfall simuliert: {id}', { id: id }) : tr('power_edge_toast_restored', 'HGÜ-/Kuppelleitungs-Ausfall aufgehoben: {id}', { id: id }), i === -1 ? 'error' : '');
+  }
+
+  function togglePowerConverterFailure(id) {
+    var arr = state.failures.powerConverters || (state.failures.powerConverters = []);
+    var i = arr.indexOf(id);
+    if (i === -1) arr.push(id); else arr.splice(i, 1);
+    renderStep(false);
+    showToast(i === -1 ? tr('power_converter_toast_failed', 'Konverter-Ausfall simuliert: {id}', { id: id }) : tr('power_converter_toast_restored', 'Konverter-Ausfall aufgehoben: {id}', { id: id }), i === -1 ? 'error' : '');
+  }
+
+  function updatePowerUI() {
+    Array.prototype.forEach.call(document.querySelectorAll('.power-preset-btn'), function (btn) {
+      var active = btn.dataset.powerPreset === state.powerPreset;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    if (!powerResult) return;
+    var k = powerResult.kpis;
+    if ($('cnt-power')) $('cnt-power').textContent = String(powerResult.edgeList.length);
+    if ($('powerKpiUtil')) $('powerKpiUtil').textContent = fmt(k.avgHvdcUtilizationPct, 1) + ' %';
+    if ($('powerKpiSelf')) $('powerKpiSelf').textContent = fmt(k.selfSupplyPct, 1) + ' %';
+    if ($('powerKpiCurtail')) $('powerKpiCurtail').textContent = fmt(k.curtailmentMw, 0) + ' MW';
+    if ($('powerKpiOverload')) $('powerKpiOverload').textContent = String(k.overloadedCount);
+    if ($('powerDetailInfo')) {
+      $('powerDetailInfo').textContent = tr('power_detail_info',
+        'Last {load} MW (Traktion {traction} · Kräne {crane} · MCS {mcs}) · PV {pv} MW · Batterie {battery} MW · Redispatch-Entlastung {relief} GW / {mio} Mio. €',
+        {
+          load: fmt(k.tsbLoadMw, 0), traction: fmt(k.tractionMw, 0), crane: fmt(k.craneMw, 0), mcs: fmt(k.mcsMw, 0),
+          pv: fmt(k.pvGenerationMw, 0), battery: fmt(k.batterySupportMw, 0),
+          relief: fmt(k.redispatchReliefGw, 2), mio: fmt(k.redispatchReliefMioEur, 0)
+        });
+    }
+    if ($('powerLiveInfo')) {
+      var snap = powerResult.snapshot;
+      if (snap) {
+        var dt = snap.generatedAt ? new Date(snap.generatedAt) : null;
+        var stamp = dt && !isNaN(dt.getTime())
+          ? (window.TSBI18n ? window.TSBI18n.formatDate(dt, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : dt.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))
+          : '–';
+        var statusText = snap.status === 'ok' ? tr('sim_status_ok', 'OK') : tr('sim_status_fallback', 'Fallback');
+        var de = snap.de || {};
+        $('powerLiveInfo').textContent = tr('power_live_info',
+          '{preset} · Energy-Charts-Snapshot {status} ({stamp}) · DE Wind {wind} GW · Solar {solar} GW · Nettoexport {export} GW',
+          {
+            preset: tr('power_preset_' + state.powerPreset, state.powerPreset),
+            status: statusText, stamp: stamp,
+            wind: fmt(de.wind_gw, 1), solar: fmt(de.solar_gw, 1), export: signed(de.net_export_gw, 1)
+          });
+      } else {
+        $('powerLiveInfo').textContent = tr('power_live_missing', 'Kein power_snapshot geladen – Fallback-Modell aktiv');
+      }
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1313,8 +1566,9 @@
     failBtn.classList.toggle('active', state.failureMode);
     failBtn.setAttribute('aria-pressed', String(state.failureMode));
     map.getContainer().classList.toggle('failure-mode', state.failureMode);
-    var activeFailures = k.failedEdges + k.failedTerminals;
-    $('simFailInfo').textContent = (state.failureMode ? tr('sim_fail_mode_on', 'Störungsmodus AN – TSB-Kante oder Terminal anklicken') : tr('sim_fail_mode_off', 'Störungsmodus aus')) + ' · ' + tr('sim_fail_active', '{n} aktive Ausfälle', { n: activeFailures }) + (k.overloadedEdges ? ' · ' + tr('sim_fail_overloaded', '{n} TSB-Kanten überlastet', { n: k.overloadedEdges }) : '');
+    var powerFailures = powerResult ? (powerResult.failures.powerEdges.length + powerResult.failures.powerConverters.length) : 0;
+    var activeFailures = k.failedEdges + k.failedTerminals + powerFailures;
+    $('simFailInfo').textContent = (state.failureMode ? tr('sim_fail_mode_on', 'Störungsmodus AN – TSB-Kante, Terminal, HGÜ-Kante oder Konverter anklicken') : tr('sim_fail_mode_off', 'Störungsmodus aus')) + ' · ' + tr('sim_fail_active', '{n} aktive Ausfälle', { n: activeFailures }) + (k.overloadedEdges ? ' · ' + tr('sim_fail_overloaded', '{n} TSB-Kanten überlastet', { n: k.overloadedEdges }) : '') + (powerResult && powerResult.kpis.overloadedCount ? ' · ' + tr('sim_fail_overloaded_power', '{n} Stromverbund-Engpässe', { n: powerResult.kpis.overloadedCount }) : '');
   }
 
   function updateCounts() {
@@ -1331,6 +1585,7 @@
       $('cnt-cells').textContent = k.activeCells + '/' + data.network.cells.length;
       $('cnt-braces').textContent = k.activeBraces + '/' + data.network.crossBraces.length;
     }
+    if ($('cnt-power') && powerResult) $('cnt-power').textContent = String(powerResult.edgeList.length);
   }
 
   function updateTimelineUI() {
@@ -1359,9 +1614,11 @@
     if (state.layerVisibility.hubs) activeLayers.push('Terminals');
     if (state.layerVisibility.nuts) activeLayers.push(state.nutsMode === 'pull' ? tr('embed_layer_nuts_pull', 'NUTS-2 Pull') : tr('embed_layer_nuts_gdp', 'NUTS-2 BIP'));
     if (state.layerVisibility.routes) activeLayers.push(tr('embed_layer_variants', 'Varianten {ids}', { ids: visibleVariantIds().join('/') }));
+    if (state.layerVisibility.power) activeLayers.push(tr('embed_layer_power', 'Stromverbund'));
     var focusLabel = state.focusKey ? tr('focus_' + state.focusKey, state.focusKey) : tr('focus_europe', 'Europa');
     dom.embedSubtitle.textContent = tr('embed_subtitle', 'Stufe {step} · {year} · {focus}', { step: state.currentStep, year: s.labelYear, focus: focusLabel });
-    dom.embedStatus.textContent = activeLayers.join(' · ') + (simResult && simResult.kpis.failedEdges ? ' · ' + tr('embed_n1_active', 'N-1-Ausfall aktiv') : '');
+    var anyFail = (simResult && simResult.kpis.failedEdges) || (powerResult && (powerResult.failures.powerEdges.length || powerResult.failures.powerConverters.length));
+    dom.embedStatus.textContent = activeLayers.join(' · ') + (anyFail ? ' · ' + tr('embed_n1_active', 'N-1-Ausfall aktiv') : '');
     dom.embedFullLink.href = buildFullUrl();
   }
 
@@ -1382,6 +1639,7 @@
     if (simResult) {
       updateKpis(data.network.stages[state.currentStep]);
       updateNutsLegend();
+      updatePowerUI();
       updateSimUI();
       updateTimelineUI();
       updateCounts();
@@ -1415,13 +1673,19 @@
     if (state.layerVisibility.nuts) tokens.push('nuts2');
     if (state.layerVisibility.routes) tokens.push('routes');
     if (state.layerVisibility.labels) tokens.push('labels');
+    if (state.layerVisibility.power) tokens.push('power');
     p.set('layers', tokens.join(','));
     if (state.layerVisibility.nuts) p.set('nuts2', state.nutsMode);
+    if (state.layerVisibility.power || state.powerPreset !== 'live') p.set('power_preset', state.powerPreset);
     if (state.layerVisibility.routes) {
       var ids = visibleVariantIds();
       p.set('routes', ids.length === data.routes.variants.length ? 'all' : ids.join(','));
     }
-    if (state.failures.edges.length) p.set('fail', state.failures.edges.concat(state.failures.terminals.map(function (t) { return 'terminal:' + t; })).join(','));
+    var failTokens = state.failures.edges
+      .concat(state.failures.terminals.map(function (t) { return 'terminal:' + t; }))
+      .concat((state.failures.powerEdges || []).map(function (id) { return 'power:' + id; }))
+      .concat((state.failures.powerConverters || []).map(function (id) { return 'converter:' + id; }));
+    if (failTokens.length) p.set('fail', failTokens.join(','));
     return 'map.html?' + p.toString();
   }
 
@@ -1512,13 +1776,14 @@
     if (key === 'hubs' && visible && simResult) renderTerminals();
     if (key === 'labels' && simResult) renderTerminals();
     if (key === 'routes' && visible) renderRoutes();
+    if (key === 'power' && visible) renderPower();
     if (key === 'nuts' && visible) { updateNutsStyles(); }
     updateEmbedTopbar();
     updateCounts();
   }
 
   function syncControlsFromState() {
-    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels'].forEach(function (key) {
+    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power'].forEach(function (key) {
       var cb = $('toggle-' + key);
       if (cb) cb.checked = !!state.layerVisibility[key];
     });
@@ -1562,9 +1827,21 @@
       });
     });
 
-    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels'].forEach(function (key) {
+    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power'].forEach(function (key) {
       var cb = $('toggle-' + key);
       if (cb) cb.addEventListener('change', function () { setLayerVisibility(key, cb.checked); });
+    });
+
+    // Power-Presets (Lastszenarien)
+    Array.prototype.forEach.call(document.querySelectorAll('.power-preset-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var preset = btn.dataset.powerPreset;
+        if (POWER_PRESETS.indexOf(preset) === -1) return;
+        state.powerPreset = preset;
+        if (!state.layerVisibility.power) setLayerVisibility('power', true);
+        renderStep(false);
+        showToast(tr('power_preset_toast', 'Lastszenario: {preset}', { preset: tr('power_preset_' + preset, preset) }));
+      });
     });
 
     // Simulation controls
@@ -1590,7 +1867,8 @@
     });
     $('simResetBtn').addEventListener('click', function () {
       state.simSettings = Object.assign({}, SIM.DEFAULT_SETTINGS);
-      state.failures = { edges: [], terminals: [] };
+      state.failures = { edges: [], terminals: [], powerEdges: [], powerConverters: [] };
+      state.powerPreset = 'live';
       state.failureMode = false;
       syncControlsFromState();
       renderStep(false);
@@ -2028,12 +2306,44 @@
       });
     }
 
+    if (lv.power && powerResult) {
+      powerResult.edgeList.forEach(function (e) {
+        features.push({
+          type: 'Feature',
+          properties: {
+            id: e.id, name: powerName(e), layer: 'power_edge', power_type: e.type, role: e.role, stage: e.stage,
+            from: e.from, to: e.to, voltage_kv: e.voltageKv, capacity_gw: e.capacityGw, flow_gw: e.flowGw,
+            abs_flow_gw: e.absFlowGw, load_pct: e.loadPct, overloaded: !!e.overloaded, failed: !!e.failed,
+            curtailment_mw: e.curtailmentMw, km: e.km, network_ref: e.networkRef || null,
+            pv_mwp_per_km: e.pvMwpPerKm, pv_capacity_mwp: e.pvCapacityMwp, power_preset: powerResult.preset,
+            stroke: powerEdgeColor(e), source_ids: e.sourceIds
+          },
+          geometry: { type: 'LineString', coordinates: toLngLat(e.coords) }
+        });
+      });
+      powerResult.converterList.forEach(function (c) {
+        features.push({
+          type: 'Feature',
+          properties: {
+            id: c.id, name: powerName(c), layer: 'power_converter', kind: c.kind, stage: c.stage, zone: c.zone,
+            terminal_id: c.terminalId || null, converter_gw: c.converterGw, battery_mwh: c.batteryMwh,
+            throughput_gw: c.throughputGw, load_pct: c.loadPct, overloaded: !!c.overloaded, failed: !!c.failed,
+            curtailment_mw: c.curtailmentMw, power_preset: powerResult.preset, source_ids: c.sourceIds
+          },
+          geometry: { type: 'Point', coordinates: [c.coords[1], c.coords[0]] }
+        });
+      });
+    }
+
     return {
       type: 'FeatureCollection',
       name: 'tsb_europa_backbone',
       title: tr('geojson_title', 'TSB Europa-Backbone (Güterverkehr) – Simulation & Wohlstandsmodell'),
       stage: step, stage_label: tr('geojson_stage_label', 'Stufe {step} / 9', { step: step }), year: stepInfo.year, period: stepInfo.labelYear, stage_title: stageTitle(stepInfo),
-      exported_at: new Date().toISOString(), generator: 'TSBSimulation v' + SIM.VERSION,
+      exported_at: new Date().toISOString(), generator: 'TSBSimulation v' + SIM.VERSION + (PG ? ' + TSBPowerSimulation v' + PG.VERSION : ''),
+      power_preset: powerResult ? powerResult.preset : null,
+      power_kpis: powerResult ? Object.assign({}, powerResult.kpis) : null,
+      power_sector: powerResult ? Object.assign({}, powerResult.sector) : null,
       settings: Object.assign({}, simResult.settings),
       live: Object.assign({}, simResult.live),
       kpis: {
@@ -2045,7 +2355,10 @@
         spilled_lkw_per_day: k.spilledLkwPerDay
       },
       prosperity_summary: Object.assign({}, simResult.prosperity.summary),
-      failures: { edges: state.failures.edges.slice(), terminals: state.failures.terminals.slice() },
+      failures: {
+        edges: state.failures.edges.slice(), terminals: state.failures.terminals.slice(),
+        power_edges: (state.failures.powerEdges || []).slice(), power_converters: (state.failures.powerConverters || []).slice()
+      },
       features: features
     };
   }

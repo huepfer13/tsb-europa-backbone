@@ -206,6 +206,30 @@
     setLive('a6-damping-pct', a6 ? fmt(Math.round((1 - a6.damping_factor) * 100)) + ' %' : '–');
     setLive('avg-load-2026', s0live.kpis.avgLoadNoTsb + ' %');
 
+    // Stromverbund-Live-KPIs aus power_snapshot (Energy-Charts, Fallback moeglich)
+    var ps = snap.power_snapshot || null;
+    if (ps) {
+      var psCountries = ps.countries || {};
+      var psDe = psCountries.de || {};
+      var psWind = psDe.wind_gw != null ? psDe.wind_gw : (ps.wind_gw ? ps.wind_gw.de : null);
+      var psSolar = psDe.solar_gw != null ? psDe.solar_gw : (ps.solar_gw ? ps.solar_gw.de : null);
+      var psExport = psDe.net_export_gw != null ? psDe.net_export_gw : (ps.net_export_gw ? ps.net_export_gw.de : null);
+      setLive('power-wind-de', psWind != null ? fmt(psWind, 1) + ' GW' : '–');
+      setLive('power-solar-de', psSolar != null ? fmt(psSolar, 1) + ' GW' : '–');
+      setLive('power-net-export-de', psExport != null ? signed(psExport, 1) + ' GW' : '–');
+      var psDt = ps.generated_at ? new Date(ps.generated_at) : null;
+      var psStamp = psDt && !isNaN(psDt.getTime())
+        ? (window.TSBI18n ? window.TSBI18n.formatDate(psDt, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : psDt.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))
+        : '–';
+      var psStatus = ps.status === 'ok' ? tr('sim_status_ok', 'OK') : tr('sim_status_fallback', 'Fallback');
+      setLive('power-live-status', psStatus + ' · ' + psStamp);
+    } else {
+      setLive('power-wind-de', '–');
+      setLive('power-solar-de', '–');
+      setLive('power-net-export-de', '–');
+      setLive('power-live-status', '–');
+    }
+
     // Simulation
     var k9 = s9.kpis;
     setLive('saved-2055', '−' + fmt(k9.savedLkwPerDay) + ' LKW/Tag');

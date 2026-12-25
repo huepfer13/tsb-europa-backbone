@@ -109,6 +109,56 @@
       "fr": "Règle des camions électriques < 250 km",
       "it": "Regola dei camion elettrici sotto i 250 km",
       "nl": "250-km-regel voor elektrische vrachtwagens"
+    },
+    {
+      "key": "redispatch",
+      "de": "Redispatch (Engpass-Management)",
+      "en": "Redispatch (congestion management)",
+      "cs": "Redispečink (řízení přetížení)",
+      "pl": "Redysponowanie (zarządzanie ograniczeniami)",
+      "fr": "Redispatching (gestion des congestions)",
+      "it": "Ridispacciamento (gestione delle congestioni)",
+      "nl": "Redispatch (congestiemanagement)"
+    },
+    {
+      "key": "curtailment",
+      "de": "Curtailment / Abregelung",
+      "en": "Curtailment / generation curtailment",
+      "cs": "Omezování výroby (curtailment)",
+      "pl": "Ograniczanie produkcji (curtailment)",
+      "fr": "Écrêtement de la production (curtailment)",
+      "it": "Riduzione della produzione (curtailment)",
+      "nl": "Productiebeperking (curtailment)"
+    },
+    {
+      "key": "loop_flow",
+      "de": "Ringfluss (Loop Flow)",
+      "en": "Loop flow",
+      "cs": "Smyčkový tok (loop flow)",
+      "pl": "Przepływ pętlowy (loop flow)",
+      "fr": "Flux en boucle (loop flow)",
+      "it": "Flusso ad anello (loop flow)",
+      "nl": "Ringstroom (loop flow)"
+    },
+    {
+      "key": "multi_terminal_hvdc",
+      "de": "Multi-Terminal-HGÜ-Konverter",
+      "en": "Multi-terminal HVDC converter",
+      "cs": "Vícterminálový HVDC měnič",
+      "pl": "Konwerter HVDC z wieloma terminalami",
+      "fr": "Convertisseur CCHT multiterminal",
+      "it": "Convertitore HVDC multi-terminale",
+      "nl": "Multi-terminal HVDC-converter"
+    },
+    {
+      "key": "mcs",
+      "de": "Megawatt Charging System (MCS)",
+      "en": "Megawatt Charging System (MCS)",
+      "cs": "Nabíjecí systém megawattového výkonu (MCS)",
+      "pl": "System ładowania megawatowego (MCS)",
+      "fr": "Système de recharge mégawatt (MCS)",
+      "it": "Sistema di ricarica a megawatt (MCS)",
+      "nl": "Megawatt-laadsysteem (MCS)"
     }
   ],
   "notes": "Verbindliche Terminologie für alle Sprachfassungen. Aktive Sprachen werden über i18n/languages.json gesteuert."

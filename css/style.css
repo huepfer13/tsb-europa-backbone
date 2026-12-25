@@ -2484,3 +2484,86 @@ body.embed-mode .lang-switcher-sidebar { display: none; }
 .sidebar-contact-link:hover { color: #bae6fd; text-decoration: underline; }
 .sidebar-contact-sep { color: #64748b; }
 body.embed-mode .sidebar-contact { display: none !important; }
+
+/* Stromverbund & Sektorkopplung (Power-Layer, Panel, Konverter) */
+.power-box {
+  margin: 8px 0 9px;
+  padding: 9px 9px 8px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(8, 47, 73, 0.62), rgba(8, 13, 25, 0.66));
+  border: 1px solid rgba(34, 211, 238, 0.24);
+}
+.power-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+.power-head .section-label { margin-bottom: 0; color: #67e8f9; }
+.power-badge {
+  padding: 2px 6px; border-radius: 999px; background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.38); color: #a5f3fc; font-size: 7.8px; font-weight: 800;
+  letter-spacing: 0.04em; white-space: nowrap;
+}
+.power-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-bottom: 6px; }
+.power-preset-btn {
+  padding: 5px 6px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(23, 33, 54, 0.72); color: #cbd5e1; font-size: 8.8px; font-weight: 700;
+  cursor: pointer; line-height: 1.25; text-align: center;
+}
+.power-preset-btn:hover { background: rgba(51, 65, 85, 0.9); color: #fff; }
+.power-preset-btn.active {
+  background: rgba(34, 211, 238, 0.2); border-color: rgba(34, 211, 238, 0.62);
+  color: #ecfeff; box-shadow: inset 0 -2px 0 #22d3ee;
+}
+.power-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.power-kpi {
+  padding: 5px 5px 4px; border-radius: 7px; background: rgba(8, 13, 25, 0.62);
+  border: 1px solid rgba(34, 211, 238, 0.22); text-align: center; min-width: 0;
+}
+.power-kpi strong {
+  display: block; color: #67e8f9; font-size: 13px; font-weight: 850; line-height: 1.15;
+  font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.power-kpi span { display: block; margin-top: 2px; color: #8fa0b8; font-size: 7.7px; line-height: 1.25; }
+.power-kpi.is-magenta { border-color: rgba(255, 45, 149, 0.4); }
+.power-kpi.is-magenta strong { color: #ff7ac0; }
+.power-kpi.is-warn { border-color: rgba(251, 146, 60, 0.34); }
+.power-kpi.is-warn strong { color: #fdba74; }
+.power-detail-info, .power-live-info {
+  margin-top: 5px; padding: 5px 7px; border-radius: 7px; background: rgba(8, 13, 25, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.1); color: #94a3b8; font-size: 8.5px; line-height: 1.4;
+}
+.power-live-info { color: #7dd3fc; }
+.power-detail-info:empty, .power-live-info:empty { display: none; }
+.power-note { margin: 5px 0 0; color: #7f90a8; font-size: 8.4px; line-height: 1.4; }
+
+.power-chip-hvdc { background: #0369a1; }
+.power-chip-ac { background: #f59e0b; color: #0f172a; }
+.power-chip-tsb { background: #06b6d4; color: #06222b; }
+.power-chip-conv { background: #0f766e; }
+.power-chip-sat { background: #ff2d95; color: #fff; }
+.power-chip-fail { background: #b91c1c; border: 1px dashed #fecaca; }
+
+/* Konverter-Marker auf der Karte */
+.converter-div-icon { background: transparent; border: none; }
+.converter-marker {
+  position: relative; width: 100%; height: 100%; display: grid; place-items: center;
+  border-radius: 4px; background: #0e7490; border: 1.8px solid #a5f3fc;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.55), 0 2px 6px rgba(0, 0, 0, 0.5);
+  color: #ecfeff; font-size: 8px; font-weight: 850; line-height: 1; cursor: pointer;
+}
+.converter-marker.is-minor {
+  border-radius: 50%; background: #0c4a6e; border-color: #7dd3fc; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  width: 72%; height: 72%; margin: 14%; font-size: 0;
+}
+.converter-marker.is-tsb { transform: rotate(45deg); border-radius: 3px; background: #155e75; }
+.converter-marker.is-tsb .converter-glyph { transform: rotate(-45deg); display: block; }
+.converter-marker.is-overloaded {
+  background: #be185d; border-color: #ffd1ea;
+  box-shadow: 0 0 18px rgba(255, 45, 149, 0.9), 0 2px 8px rgba(0, 0, 0, 0.55);
+  animation: converterAlert 1.25s ease-in-out infinite;
+}
+.converter-marker.is-failed {
+  background: #7f1d1d; border-color: #fca5a5; border-style: dashed;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.55); opacity: 0.92; animation: none;
+}
+@keyframes converterAlert {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 45, 149, 0.65), 0 2px 6px rgba(0, 0, 0, 0.5); }
+  50% { box-shadow: 0 0 22px rgba(255, 45, 149, 0.98), 0 2px 8px rgba(0, 0, 0, 0.55); }
+}

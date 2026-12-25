@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "TSB Europa-Backbone (Güterverkehr) · Wissenschaftliches Konzeptpapier",
-    "description": "TSB Europa-Backbone (Güterverkehr) – interaktives wissenschaftliches Konzeptpapier mit eingebetteten Live-Karten, Variantenvergleich, TCO-/NKI-Rechner, Backpressure-Simulation und NUTS-2-Wohlstandsmodell."
+    "description": "TSB Europa-Backbone (Güterverkehr) – interaktives wissenschaftliches Konzeptpapier mit eingebetteten Live-Karten, Variantenvergleich, TCO-/NKI-Rechner, Backpressure-Simulation, Stromverbund-/HGÜ-Layer und NUTS-2-Wohlstandsmodell."
   },
   "selectors": {
     ".paper-header .kicker": "Interaktives wissenschaftliches Konzept · Stand Dezember 2026",
@@ -75,7 +75,10 @@
     "src_16",
     "src_17",
     "src_18",
-    "src_19"
+    "src_19",
+    "src_20",
+    "src_21",
+    "src_22"
   ],
   "liveKpiAnchors": [
     "a6-damping-pct",
@@ -91,6 +94,9 @@
     "live-timestamp",
     "live-warnings-total",
     "neutral-regions-2055",
+    "power-net-export-de",
+    "power-solar-de",
+    "power-wind-de",
     "pull-regions-2055",
     "rebound-2055",
     "saved-2055",
@@ -306,6 +312,14 @@
     "frag.201.wohlstands-pull-delta-2055-aufhol-impuls-v": "Wohlstands-Pull-Delta 2055: Aufhol-Impuls vs. Strohhalm-Effekt",
     "frag.202.stufe-9-eingesparte-lkw-tag": "Stufe 9 · eingesparte LKW/Tag",
     "frag.key_findings": "\n          <div>P1-Korridor (Basis)<strong data-cost=\"p1-capex\">–</strong>CAPEX Basis, 150 km + 2 Knoten <span class=\"cite\" data-source-id=\"src_11,src_12\"></span></div>\n          <div>TCO-Vorteil 60 Jahre<strong data-cost=\"p1-tco-adv\">–</strong>TSB P1 A vs. NBS Dresden–Prag (Variante C) <span class=\"cite\" data-source-id=\"src_04,src_14\"></span></div>\n          <div>Simulation 2055<strong data-live=\"saved-2055\" data-live-kpi=\"saved-2055\">–</strong>eingesparte LKW/Tag inkl. 10 % Rebound &amp; Backpressure</div>\n          <div>NKI-Barwert P1<strong data-cost=\"p1-nki\">–</strong>Basis-Szenario, 60 Jahre, 1,8 % Diskontierung <span class=\"cite\" data-source-id=\"src_08,src_17\"></span></div>\n        ",
-    "frag.stat_strip": "\n          <div>Stufe 9 · eingesparte LKW/Tag<strong data-live=\"saved-2055\" data-live-kpi=\"saved-2055\">–</strong>inkl. 10 % Rebound, 2 % Backpressure</div>\n          <div><span>Ø Autobahn-Auslastung 2055</span><strong><span data-live=\"avg-load-2055-without\" data-live-kpi=\"avg-load-2055-without\">–</span> → <span data-live=\"avg-load-2055-with\" data-live-kpi=\"avg-load-2055-with\">–</span></strong>ohne TSB → mit TSB (Live-Dämpfung aktiv)</div>\n          <div class=\"warn\"><span>Zusätzlich belastete Autobahnen</span><strong data-live=\"worsened-2055\" data-live-kpi=\"worsened-2055\">–</strong>Stufe 9; in Stufe 1: <span data-live=\"stage1-worsened\" data-live-kpi=\"stage1-worsened\">–</span></div>\n          <div class=\"magenta\"><span>Terminals mit Backpressure</span><strong data-live=\"backpressure-2055\" data-live-kpi=\"backpressure-2055\">–</strong>Dresden und Budapest im Standardszenario</div>\n        "
+    "frag.stat_strip": "\n          <div>Stufe 9 · eingesparte LKW/Tag<strong data-live=\"saved-2055\" data-live-kpi=\"saved-2055\">–</strong>inkl. 10 % Rebound, 2 % Backpressure</div>\n          <div><span>Ø Autobahn-Auslastung 2055</span><strong><span data-live=\"avg-load-2055-without\" data-live-kpi=\"avg-load-2055-without\">–</span> → <span data-live=\"avg-load-2055-with\" data-live-kpi=\"avg-load-2055-with\">–</span></strong>ohne TSB → mit TSB (Live-Dämpfung aktiv)</div>\n          <div class=\"warn\"><span>Zusätzlich belastete Autobahnen</span><strong data-live=\"worsened-2055\" data-live-kpi=\"worsened-2055\">–</strong>Stufe 9; in Stufe 1: <span data-live=\"stage1-worsened\" data-live-kpi=\"stage1-worsened\">–</span></div>\n          <div class=\"magenta\"><span>Terminals mit Backpressure</span><strong data-live=\"backpressure-2055\" data-live-kpi=\"backpressure-2055\">–</strong>Dresden und Budapest im Standardszenario</div>\n        ",
+    "frag.power_51_intro": "Der Stromverbund-Layer koppelt die TSB-Gütertrasse mit dem europäischen Stromnetz: 525-kV-HGÜ-Kanten entlang der Ausbaustufen (2,0 GW je Kante, 1,0 MWp/km Fahrweg-PV) treffen auf Baseline-HGÜ-Verbindungen (SuedLink, SuedOstLink, NordLink, NorNed, Baltic Cable, ALEGrO, INELFE) und 380-kV-Grenzkuppelstellen (DE–PL, DE–CZ, DE–AT, DE–NL, DE–FR). Eine DC-Leistungsfluss-Approximation berechnet Flüsse, Konverter-Sättigung, Ringflüsse und Curtailment; TSB-Traktion, Portalkräne und MCS-Lader werden gegen Fahrweg-PV und Terminal-Batterien saldiert. Alle Netz- und Sektorparameter sind <span class=\"assumption\">[Modellannahme]</span> <span class=\"cite\" data-source-id=\"src_18,src_20,src_21,src_22\"></span>.",
+    "frag.power_live_strip": "\n          <div class=\"power-live-strip\">\n            <div><span>Wind Deutschland (live)</span><strong data-live=\"power-wind-de\" data-live-kpi=\"power-wind-de\">–</strong><small data-live=\"power-live-status\">–</small></div>\n            <div><span>Solar Deutschland (live)</span><strong data-live=\"power-solar-de\" data-live-kpi=\"power-solar-de\">–</strong><small>Energy-Charts API · Fallback bei Ausfall</small></div>\n            <div><span>Nettoexport Deutschland (live)</span><strong data-live=\"power-net-export-de\" data-live-kpi=\"power-net-export-de\">–</strong><small>cbet?country=de</small></div>\n          </div>\n        ",
+    "frag.abb_7": "Abb. 7",
+    "frag.abb_7_title": "Stromverbund &amp; HGÜ in Stufe 5: Lastszenario Starkwind Nord mit TSB-Rauten und Multi-Terminal-Konvertern",
+    "frag.abb_7_caption": "<strong>Abb. 7:</strong> Stufe 5 im Lastszenario Starkwind Nord (<code>power_preset=wind_north</code>). 525-kV-TSB-HGÜ-Kanten, Baseline-HGÜ, 380-kV-Kuppelleitungen und Multi-Terminal-Konverter sind zugeschaltet. Warn-Magenta markiert überlastete Konverter und Kuppelleitungen mit ausgewiesenem Curtailment; der N-1-Störungsmodus erlaubt das Abschalten einzelner HGÜ-Kanten und Konverter. <span class=\"cite\" data-source-id=\"src_18,src_20,src_21,src_22\"></span>",
+    "frag.quelle_src_20": "<span class=\"src-id\">[21]</span> <strong>Fraunhofer ISE / Energy-Charts.info</strong> (laufend, abgerufen 2026-12-25): <em>Energy-Charts API – öffentliche Stromerzeugung (public_power) und Grenzhandel (cbet), ohne API-Key.</em> <a href=\"https://api.energy-charts.info/\" target=\"_blank\" rel=\"noopener noreferrer\">https://api.energy-charts.info/</a>",
+    "frag.quelle_src_21": "<span class=\"src-id\">[22]</span> <strong>Bundesnetzagentur / netzausbau.de</strong> (laufend): <em>Netzentwicklungsplan (NEP) Strom und Netzausbau-Projekte.</em> Gerundete HGÜ-Ausbaustufen (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW); Netzmodellparameter sind [Modellannahme]. <a href=\"https://www.netzausbau.de/\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.netzausbau.de/</a>",
+    "frag.quelle_src_22": "<span class=\"src-id\">[23]</span> <strong>ENTSO-E</strong> (laufend): <em>Ten-Year Network Development Plan (TYNDP) – europäische Übertragungs- und Interkonnektorplanung.</em> Referenz für NordLink, NorNed, Baltic Cable, ALEGrO, INELFE und 380-kV-Grenzkuppelstellen. <a href=\"https://tyndp.entsoe.eu/\" target=\"_blank\" rel=\"noopener noreferrer\">https://tyndp.entsoe.eu/</a>"
   }
 }

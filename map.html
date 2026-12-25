@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta id="mapMetaDescription" name="description" content="Interaktive Karte des TSB Europa-Backbone (Güterverkehr): 41 reale Güterumschlagplätze, 18 Transit-Autobahnen mit Entlastungsmodell, 10 Ausbaustufen 2026–2055, Bestandsnetze und Konzeptdokumentation." />
+  <meta id="mapMetaDescription" name="description" content="Interaktive Karte des TSB Europa-Backbone (Güterverkehr): 41 reale Güterumschlagplätze, 18 Transit-Autobahnen mit Entlastungsmodell, 10 Ausbaustufen 2026–2055, Bestandsnetze, Stromverbund- & HGÜ-Simulation und Konzeptdokumentation." />
   <meta name="theme-color" content="#070b14" />
   <title data-i18n="map_title">TSB Europa-Backbone (Güterverkehr) · Interaktive Karte &amp; Simulation 2026–2055</title>
 
@@ -27,6 +27,7 @@
   <script defer src="js/i18n.js"></script>
   <script defer src="js/contact.js"></script>
   <script defer src="js/simulation.js"></script>
+  <script defer src="js/power_simulation.js"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -80,7 +81,7 @@
       </div>
       <button id="closeSidebarBtn" class="icon-btn" type="button" title="Seitenleiste einklappen" aria-label="Seitenleiste einklappen" data-i18n-title="map_close_sidebar" data-i18n-label="map_close_sidebar">✕</button>
     </div>
-    <p class="sidebar-subtitle" data-i18n="map_sidebar_sub">41 reale Umschlagplätze · 18 Transit-Autobahnen · 10 Ausbaustufen · Bestandsnetze als Tabu-Layer</p>
+    <p class="sidebar-subtitle" data-i18n="map_sidebar_sub">41 reale Umschlagplätze · 18 Transit-Autobahnen · 10 Ausbaustufen · Stromverbund &amp; HGÜ</p>
 
     <div class="sidebar-body">
 
@@ -149,6 +150,29 @@
           <div class="is-warn"><strong id="simWorsened">0</strong><span data-i18n="map_bal_worsened">zusätzlich belastet (Trichter)</span></div>
           <div class="is-magenta"><strong id="simBackpressure">0</strong><span data-i18n="map_bp">Terminals überlastet</span></div>
         </div>
+
+        <!-- Stromverbund & Sektorkopplung -->
+        <div class="power-box" id="powerBox" aria-live="polite" aria-labelledby="powerPanelTitle">
+          <div class="power-head">
+            <span class="section-label" id="powerPanelTitle" data-i18n="map_power_title">Stromverbund &amp; Sektorkopplung</span>
+            <span class="power-badge" data-i18n="map_power_badge">HGÜ 525 kV</span>
+          </div>
+          <div class="power-presets" role="group" aria-label="Lastszenario wählen" data-i18n-label="map_power_preset_aria">
+            <button class="power-preset-btn active" type="button" data-power-preset="live" aria-pressed="true" data-i18n="power_preset_live">Live</button>
+            <button class="power-preset-btn" type="button" data-power-preset="wind_north" aria-pressed="false" data-i18n="power_preset_wind_north">Starkwind Nord</button>
+            <button class="power-preset-btn" type="button" data-power-preset="solar_south" aria-pressed="false" data-i18n="power_preset_solar_south">Sonnenmittag Süd</button>
+            <button class="power-preset-btn" type="button" data-power-preset="dunkelflaute" aria-pressed="false" data-i18n="power_preset_dunkelflaute">Dunkelflaute</button>
+          </div>
+          <div class="power-kpis" aria-live="polite">
+            <div class="power-kpi"><strong id="powerKpiUtil">–</strong><span data-i18n="power_kpi_hvdc_util">HGÜ-Auslastung Ø</span></div>
+            <div class="power-kpi"><strong id="powerKpiSelf">–</strong><span data-i18n="power_kpi_self_supply">Eigenversorgung Fahrweg-PV</span></div>
+            <div class="power-kpi is-magenta"><strong id="powerKpiCurtail">–</strong><span data-i18n="power_kpi_curtailment">Curtailment</span></div>
+            <div class="power-kpi is-warn"><strong id="powerKpiOverload">–</strong><span data-i18n="power_kpi_overloaded">Überlastete Konverter/Kuppelleitungen</span></div>
+          </div>
+          <div id="powerDetailInfo" class="power-detail-info"></div>
+          <div id="powerLiveInfo" class="power-live-info"></div>
+          <p class="power-note" data-i18n="map_power_note">Sektorkopplung: TSB-Traktion, Portalkräne und MCS-Lader gegen 750-V-DC-Fahrweg-PV und Terminal-Batterien. Konverter- und 380-kV-Engpässe zeigen ehrlich Sättigung, Curtailment und Redispatch-Entlastung.</p>
+        </div>
         <p class="sim-note"><span data-i18n="map_sim_note">Trichter-Effekt, Terminal-Backpressure, Rebound und N-1-Umleitungen fließen in alle KPIs, Popups und den GeoJSON-Export ein.</span> <a href="index.html#kapitel-6" target="_blank" rel="noopener" data-i18n="map_sim_note_link">Mehr im Paper ↗</a></p>
         </div>
       </section>
@@ -198,6 +222,19 @@
               <span class="layer-desc" data-i18n="map_layer_motorways_desc">Auslastung 2026–2055 · „ohne TSB“ vs. „mit TSB“ inkl. LKW-Ersparnis</span>
             </span>
             <span class="swatch-line" style="background: linear-gradient(90deg, #ff0055, #f59e0b, #10b981);" aria-hidden="true"></span>
+          </label>
+
+          <label class="layer-card">
+            <input type="checkbox" id="toggle-power" />
+            <span class="layer-switch" aria-hidden="true"></span>
+            <span class="layer-info">
+              <span class="layer-top">
+                <span class="layer-name" data-i18n="map_layer_power_name">Stromverbund &amp; HGÜ (525 kV)</span>
+                <span class="count-badge" id="cnt-power">–</span>
+              </span>
+              <span class="layer-desc" data-i18n="map_layer_power_desc">SuedLink, SuedOstLink, NordLink, 380-kV-Kuppelleitungen &amp; TSB-HGÜ · 4 Lastszenarien · N-1</span>
+            </span>
+            <span class="swatch-line" style="background: linear-gradient(90deg, #22d3ee, #38bdf8, #f59e0b);" aria-hidden="true"></span>
           </label>
 
           <label class="layer-card">
@@ -398,6 +435,19 @@
             </div>
           </div>
 
+          <div>
+            <div class="legend-subhead" data-i18n="map_legend_power_title">Stromverbund &amp; HGÜ</div>
+            <div class="legend-scale" aria-label="Stromverbund-Layer und Zustände" data-i18n-label="map_legend_power_aria">
+              <span class="scale-chip power-chip power-chip-hvdc" data-i18n="map_legend_power_hvdc">HGÜ 525 kV</span>
+              <span class="scale-chip power-chip power-chip-ac" data-i18n="map_legend_power_ac">380-kV-Kuppelleitung</span>
+              <span class="scale-chip power-chip power-chip-tsb" data-i18n="map_legend_power_tsb">TSB-HGÜ 525 kV</span>
+              <span class="scale-chip power-chip power-chip-conv" data-i18n="map_legend_power_converter">Konverter / Multi-Terminal</span>
+              <span class="scale-chip power-chip power-chip-sat" data-i18n="map_legend_power_saturation">Sättigung / Curtailment</span>
+              <span class="scale-chip power-chip power-chip-fail" data-i18n="map_legend_power_fail">N-1-Ausfall</span>
+            </div>
+            <div class="legend-caption" data-i18n="map_legend_power_caption">Fluss über DC-Leistungsfluss-Approximation (B-theta); Warn-Magenta ab &gt; 100 % Konverter- oder Kuppelleitungsauslastung.</div>
+          </div>
+
           <p class="legend-note" data-i18n="map_legend_note">Bestand ist Tabu-Layer: TSB ergänzt TEN-T-Schiene, Wasserstraßen und Short Sea, ohne ihnen Konkurrenz zu machen. Der Fehmarnbelttunnel bleibt strikt TEN-T-Schiene – kein TSB-Ring über den Belt.</p>
         </div>
       </section>
@@ -525,6 +575,9 @@
         </button>
         <button class="modal-tab" type="button" role="tab" id="docTab06" aria-selected="false" aria-controls="docPanel" data-doc-index="5" tabindex="-1">
           <span class="tab-num">06</span><span data-i18n="map_doc_tab_06">Multi-Utility &amp; Geologie</span>
+        </button>
+        <button class="modal-tab" type="button" role="tab" id="docTab07" aria-selected="false" aria-controls="docPanel" data-doc-index="6" tabindex="-1">
+          <span class="tab-num">07</span><span data-i18n="map_doc_tab_07">Stromverbund &amp; HGÜ</span>
         </button>
       </div>
       <div id="docPanel" class="modal-body" role="tabpanel" tabindex="0" aria-labelledby="docTab01">

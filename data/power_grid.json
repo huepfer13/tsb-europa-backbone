@@ -1,0 +1,3489 @@
+{
+  "schema_version": "1.0",
+  "title": "Stromtrassen- & HGÜ-Verbundmodell des TSB Europa-Backbone",
+  "note": "[Modellannahme] Alle Netzkapazitäten, Reaktanzen, Zonenbilanzen, Konverterleistungen, Batterien und Sektorlastparameter sind ein eigenes, deterministisches Planungsmodell (src_18, src_20, src_21, src_22) und keine Netznachbildung der Übertragungsnetzbetreiber. Bestehende HGÜ- und 380-kV-Grenzkuppelkapazitäten sind gerundete Literaturausbaustufen (NEP/TYNDP).",
+  "model_parameters": {
+    "tsb_hvdc_capacity_gw": 2.0,
+    "tsb_pv_mwp_per_km": 1.0,
+    "hvdc_voltage_kv": 525,
+    "ac_coupling_voltage_kv": 380,
+    "traction_kwh_per_km": 3.3,
+    "crane_kwh_per_teu": 1.8,
+    "mcs_share_of_served_trucks": 0.12,
+    "mcs_kwh_per_truck": 180.0,
+    "battery_usable_dod": 0.85,
+    "battery_buffer_hours": 4.0,
+    "sector_pv_grid_share": 1.0,
+    "redispatch_cost_eur_per_mwh": 120.0,
+    "redispatch_hours_per_year": 1200.0,
+    "converter_interface_reactance_pu": 0.02,
+    "note_de": "[Modellannahme] 2,0 GW HGÜ-Leistung je TSB-Kante, 1,0 MWp/km Fahrweg-PV, 3,3 kWh/km TSB-Traktion (src_01), 1,8 kWh/TEU Portalkran, 12 % MCS-Anteil mit 180 kWh je Lkw, 85 % nutzbare Batteriekapazität über 4 h Pufferfenster, 120 €/MWh Redispatch-Kostenansatz über 1.200 Volllaststunden/Jahr.",
+    "note_en": "[Model assumption] 2.0 GW HVDC capacity per TSB edge, 1.0 MWp/km guideway PV, 3.3 kWh/km TSB traction (src_01), 1.8 kWh/TEU gantry crane, 12% MCS share at 180 kWh per truck, 85% usable battery capacity over a 4 h buffer window, €120/MWh redispatch cost basis over 1,200 full-load hours/year.",
+    "source_ids": [
+      "src_01",
+      "src_18",
+      "src_20",
+      "src_21",
+      "src_22"
+    ]
+  },
+  "zones": [
+    {
+      "id": "DE_N",
+      "name_de": "Deutschland Nord",
+      "name_en": "Germany North",
+      "country": "DE"
+    },
+    {
+      "id": "DE_W",
+      "name_de": "Deutschland West",
+      "name_en": "Germany West",
+      "country": "DE"
+    },
+    {
+      "id": "DE_S",
+      "name_de": "Deutschland Süd",
+      "name_en": "Germany South",
+      "country": "DE"
+    },
+    {
+      "id": "DE_E",
+      "name_de": "Deutschland Ost",
+      "name_en": "Germany East",
+      "country": "DE"
+    },
+    {
+      "id": "PL_N",
+      "name_de": "Polen Nord",
+      "name_en": "Poland North",
+      "country": "PL"
+    },
+    {
+      "id": "PL_C",
+      "name_de": "Polen Mitte",
+      "name_en": "Poland Central",
+      "country": "PL"
+    },
+    {
+      "id": "CZ",
+      "name_de": "Tschechien",
+      "name_en": "Czechia",
+      "country": "CZ"
+    },
+    {
+      "id": "AT",
+      "name_de": "Österreich",
+      "name_en": "Austria",
+      "country": "AT"
+    },
+    {
+      "id": "NL",
+      "name_de": "Niederlande",
+      "name_en": "Netherlands",
+      "country": "NL"
+    },
+    {
+      "id": "BE",
+      "name_de": "Belgien",
+      "name_en": "Belgium",
+      "country": "BE"
+    },
+    {
+      "id": "FR",
+      "name_de": "Frankreich",
+      "name_en": "France",
+      "country": "FR"
+    },
+    {
+      "id": "ES",
+      "name_de": "Spanien",
+      "name_en": "Spain",
+      "country": "ES"
+    },
+    {
+      "id": "IT_N",
+      "name_de": "Italien Nord",
+      "name_en": "Italy North",
+      "country": "IT"
+    },
+    {
+      "id": "IT_S",
+      "name_de": "Italien Süd",
+      "name_en": "Italy South",
+      "country": "IT"
+    },
+    {
+      "id": "CH",
+      "name_de": "Schweiz",
+      "name_en": "Switzerland",
+      "country": "CH"
+    },
+    {
+      "id": "NO",
+      "name_de": "Norwegen",
+      "name_en": "Norway",
+      "country": "NO"
+    },
+    {
+      "id": "SE",
+      "name_de": "Schweden",
+      "name_en": "Sweden",
+      "country": "SE"
+    },
+    {
+      "id": "DK",
+      "name_de": "Dänemark",
+      "name_en": "Denmark",
+      "country": "DK"
+    },
+    {
+      "id": "HU",
+      "name_de": "Ungarn",
+      "name_en": "Hungary",
+      "country": "HU"
+    },
+    {
+      "id": "RO",
+      "name_de": "Rumänien",
+      "name_en": "Romania",
+      "country": "RO"
+    },
+    {
+      "id": "RS",
+      "name_de": "Serbien",
+      "name_en": "Serbia",
+      "country": "RS"
+    },
+    {
+      "id": "BG",
+      "name_de": "Bulgarien",
+      "name_en": "Bulgaria",
+      "country": "BG"
+    },
+    {
+      "id": "GR",
+      "name_de": "Griechenland",
+      "name_en": "Greece",
+      "country": "GR"
+    }
+  ],
+  "converters": [
+    {
+      "id": "cv_sl_n",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "DE_N",
+      "name_de": "SuedLink – Brunsbüttel (DE Nord)",
+      "name_en": "SuedLink – Brunsbüttel (DE North)",
+      "coords": [
+        53.92,
+        9.13
+      ],
+      "converter_gw": 4.0,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_sl_s",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "DE_S",
+      "name_de": "SuedLink – Bergrheinfeld/Grainau (DE Süd)",
+      "name_en": "SuedLink – Bergrheinfeld/Grainau (DE South)",
+      "coords": [
+        50.05,
+        10.0
+      ],
+      "converter_gw": 4.0,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_sol_n",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "DE_E",
+      "name_de": "SuedOstLink – Wolmirstedt",
+      "name_en": "SuedOstLink – Wolmirstedt",
+      "coords": [
+        52.2,
+        11.6
+      ],
+      "converter_gw": 4.0,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_sol_s",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "DE_S",
+      "name_de": "SuedOstLink – Landshut/Isar",
+      "name_en": "SuedOstLink – Landshut/Isar",
+      "coords": [
+        48.6,
+        12.2
+      ],
+      "converter_gw": 4.0,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_anord_n",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "DE_N",
+      "name_de": "A-Nord/Ultranet – Nordsee/Wilhelmshaven",
+      "name_en": "A-Nord/Ultranet – North Sea/Wilhelmshaven",
+      "coords": [
+        53.5,
+        8.1
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_ultranet_s",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "DE_S",
+      "name_de": "A-Nord/Ultranet – Philippsburg",
+      "name_en": "A-Nord/Ultranet – Philippsburg",
+      "coords": [
+        49.25,
+        8.45
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_nordlink_de",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "DE_N",
+      "name_de": "NordLink – Büsum",
+      "name_en": "NordLink – Büsum",
+      "coords": [
+        54.13,
+        8.86
+      ],
+      "converter_gw": 1.4,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_nordlink_no",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "NO",
+      "name_de": "NordLink – Tonstad (NO)",
+      "name_en": "NordLink – Tonstad (NO)",
+      "coords": [
+        58.66,
+        6.72
+      ],
+      "converter_gw": 1.4,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_norned_nl",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "NL",
+      "name_de": "NorNed – Eemshaven (NL)",
+      "name_en": "NorNed – Eemshaven (NL)",
+      "coords": [
+        53.44,
+        6.83
+      ],
+      "converter_gw": 0.7,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_norned_no",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "NO",
+      "name_de": "NorNed – Fedafjord (NO)",
+      "name_en": "NorNed – Fedafjord (NO)",
+      "coords": [
+        58.3,
+        6.9
+      ],
+      "converter_gw": 0.7,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_baltic_de",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "DE_N",
+      "name_de": "Baltic Cable – Lübeck-Herrenwyk",
+      "name_en": "Baltic Cable – Lübeck-Herrenwyk",
+      "coords": [
+        53.9,
+        10.78
+      ],
+      "converter_gw": 0.6,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_baltic_se",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "SE",
+      "name_de": "Baltic Cable – Arrie (SE)",
+      "name_en": "Baltic Cable – Arrie (SE)",
+      "coords": [
+        55.48,
+        13.1
+      ],
+      "converter_gw": 0.6,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_alegro_de",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "DE_W",
+      "name_de": "ALEGrO – Oberzier",
+      "name_en": "ALEGrO – Oberzier",
+      "coords": [
+        50.78,
+        6.45
+      ],
+      "converter_gw": 1.0,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_alegro_be",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "BE",
+      "name_de": "ALEGrO – Lixhe (BE)",
+      "name_en": "ALEGrO – Lixhe (BE)",
+      "coords": [
+        50.75,
+        5.65
+      ],
+      "converter_gw": 1.0,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_inelfe_fr",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "FR",
+      "name_de": "INELFE – Baixas (FR)",
+      "name_en": "INELFE – Baixas (FR)",
+      "coords": [
+        42.75,
+        2.75
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_inelfe_es",
+      "kind": "hvdc_endpoint",
+      "stage": 0,
+      "zone": "ES",
+      "name_de": "INELFE – Santa Llogaia (ES)",
+      "name_en": "INELFE – Santa Llogaia (ES)",
+      "coords": [
+        42.35,
+        2.85
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 0
+    },
+    {
+      "id": "cv_nue",
+      "kind": "tsb_multi_terminal",
+      "stage": 2,
+      "zone": "DE_S",
+      "terminal_id": "NUE",
+      "name_de": "Multi-Terminal-Konverter Nürnberg-Feucht",
+      "name_en": "Multi-terminal converter Nuremberg-Feucht",
+      "coords": [
+        49.386,
+        11.115
+      ],
+      "converter_gw": 3.2,
+      "battery_mwh": 600,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_drs",
+      "kind": "tsb_multi_terminal",
+      "stage": 1,
+      "zone": "DE_E",
+      "terminal_id": "DRS",
+      "name_de": "Multi-Terminal-Konverter Dresden-Friedrichstadt",
+      "name_en": "Multi-terminal converter Dresden-Friedrichstadt",
+      "coords": [
+        51.058,
+        13.702
+      ],
+      "converter_gw": 2.4,
+      "battery_mwh": 300,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_prg",
+      "kind": "tsb_multi_terminal",
+      "stage": 1,
+      "zone": "CZ",
+      "terminal_id": "PRG",
+      "name_de": "Multi-Terminal-Konverter Praha-Uhříněves",
+      "name_en": "Multi-terminal converter Prague-Uhříněves",
+      "coords": [
+        50.032,
+        14.6
+      ],
+      "converter_gw": 3.2,
+      "battery_mwh": 350,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_ham",
+      "kind": "tsb_multi_terminal",
+      "stage": 1,
+      "zone": "DE_N",
+      "terminal_id": "HAM",
+      "name_de": "Multi-Terminal-Konverter Hamburg CTA",
+      "name_en": "Multi-terminal converter Hamburg CTA",
+      "coords": [
+        53.524,
+        9.935
+      ],
+      "converter_gw": 2.8,
+      "battery_mwh": 400,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_rtm",
+      "kind": "tsb_multi_terminal",
+      "stage": 1,
+      "zone": "NL",
+      "terminal_id": "RTM",
+      "name_de": "Multi-Terminal-Konverter Rotterdam Maasvlakte II",
+      "name_en": "Multi-terminal converter Rotterdam Maasvlakte II",
+      "coords": [
+        51.957,
+        4.02
+      ],
+      "converter_gw": 2.6,
+      "battery_mwh": 450,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_gdn",
+      "kind": "tsb_multi_terminal",
+      "stage": 5,
+      "zone": "PL_N",
+      "terminal_id": "GDN",
+      "name_de": "Multi-Terminal-Konverter Baltic Hub Gdańsk",
+      "name_en": "Multi-terminal converter Baltic Hub Gdańsk",
+      "coords": [
+        54.396,
+        18.705
+      ],
+      "converter_gw": 2.4,
+      "battery_mwh": 300,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_vie",
+      "kind": "tsb_multi_terminal",
+      "stage": 3,
+      "zone": "AT",
+      "terminal_id": "VIE",
+      "name_de": "Multi-Terminal-Konverter WienCont / Wien Süd",
+      "name_en": "Multi-terminal converter ViennaCont / Vienna South",
+      "coords": [
+        48.165,
+        16.475
+      ],
+      "converter_gw": 3.0,
+      "battery_mwh": 400,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_lys",
+      "kind": "tsb_multi_terminal",
+      "stage": 7,
+      "zone": "FR",
+      "terminal_id": "LYS",
+      "name_de": "Multi-Terminal-Konverter Lyon Vénissieux",
+      "name_en": "Multi-terminal converter Lyon Vénissieux",
+      "coords": [
+        45.712,
+        4.845
+      ],
+      "converter_gw": 2.6,
+      "battery_mwh": 350,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_mil",
+      "kind": "tsb_multi_terminal",
+      "stage": 7,
+      "zone": "IT_N",
+      "terminal_id": "MIL",
+      "name_de": "Multi-Terminal-Konverter Milano Melzo",
+      "name_en": "Multi-terminal converter Milan Melzo",
+      "coords": [
+        45.502,
+        9.423
+      ],
+      "converter_gw": 2.8,
+      "battery_mwh": 350,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_str",
+      "kind": "tsb_multi_terminal",
+      "stage": 2,
+      "zone": "DE_S",
+      "terminal_id": "STR",
+      "name_de": "Multi-Terminal-Konverter Stuttgart Kornwestheim",
+      "name_en": "Multi-terminal converter Stuttgart Kornwestheim",
+      "coords": [
+        48.859,
+        9.185
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 250,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_haj",
+      "kind": "tsb_multi_terminal",
+      "stage": 1,
+      "zone": "DE_N",
+      "terminal_id": "HAJ",
+      "name_de": "Multi-Terminal-Konverter MegaHub Lehrte",
+      "name_en": "Multi-terminal converter MegaHub Lehrte",
+      "coords": [
+        52.374,
+        9.976
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 250,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_dui",
+      "kind": "tsb_multi_terminal",
+      "stage": 1,
+      "zone": "DE_W",
+      "terminal_id": "DUI",
+      "name_de": "Multi-Terminal-Konverter Duisburg Logport",
+      "name_en": "Multi-terminal converter Duisburg Logport",
+      "coords": [
+        51.404,
+        6.723
+      ],
+      "converter_gw": 2.4,
+      "battery_mwh": 320,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_fra",
+      "kind": "tsb_multi_terminal",
+      "stage": 4,
+      "zone": "DE_S",
+      "terminal_id": "FRA",
+      "name_de": "Multi-Terminal-Konverter Frankfurt Ost",
+      "name_en": "Multi-terminal converter Frankfurt East",
+      "coords": [
+        50.112,
+        8.728
+      ],
+      "converter_gw": 2.4,
+      "battery_mwh": 300,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_ber",
+      "kind": "tsb_multi_terminal",
+      "stage": 5,
+      "zone": "DE_E",
+      "terminal_id": "BER",
+      "name_de": "Multi-Terminal-Konverter Berlin Süd / Großbeeren",
+      "name_en": "Multi-terminal converter Berlin South / Großbeeren",
+      "coords": [
+        52.362,
+        13.307
+      ],
+      "converter_gw": 2.4,
+      "battery_mwh": 300,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_waw",
+      "kind": "tsb_multi_terminal",
+      "stage": 5,
+      "zone": "PL_C",
+      "terminal_id": "WAW",
+      "name_de": "Multi-Terminal-Konverter Warszawa-Praga",
+      "name_en": "Multi-terminal converter Warsaw-Praga",
+      "coords": [
+        52.275,
+        21.028
+      ],
+      "converter_gw": 2.4,
+      "battery_mwh": 300,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_ktw",
+      "kind": "tsb_multi_terminal",
+      "stage": 6,
+      "zone": "PL_C",
+      "terminal_id": "KTW",
+      "name_de": "Multi-Terminal-Konverter Sławków (Kattowitz)",
+      "name_en": "Multi-terminal converter Sławków (Katowice)",
+      "coords": [
+        50.292,
+        19.375
+      ],
+      "converter_gw": 2.2,
+      "battery_mwh": 250,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_brq",
+      "kind": "tsb_multi_terminal",
+      "stage": 6,
+      "zone": "CZ",
+      "terminal_id": "BRQ",
+      "name_de": "Multi-Terminal-Konverter Brno-Heršpice",
+      "name_en": "Multi-terminal converter Brno-Heršpice",
+      "coords": [
+        49.162,
+        16.615
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 220,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_lnz",
+      "kind": "tsb_multi_terminal",
+      "stage": 3,
+      "zone": "AT",
+      "terminal_id": "LNZ",
+      "name_de": "Multi-Terminal-Konverter Linz-Stadthafen",
+      "name_en": "Multi-terminal converter Linz city port",
+      "coords": [
+        48.316,
+        14.326
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 220,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_muc",
+      "kind": "tsb_multi_terminal",
+      "stage": 3,
+      "zone": "DE_S",
+      "terminal_id": "MUC",
+      "name_de": "Multi-Terminal-Konverter München-Riem",
+      "name_en": "Multi-terminal converter Munich-Riem",
+      "coords": [
+        48.148,
+        11.685
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 250,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_bud",
+      "kind": "tsb_multi_terminal",
+      "stage": 4,
+      "zone": "HU",
+      "terminal_id": "BUD",
+      "name_de": "Multi-Terminal-Konverter BILK Budapest",
+      "name_en": "Multi-terminal converter BILK Budapest",
+      "coords": [
+        47.375,
+        19.123
+      ],
+      "converter_gw": 2.4,
+      "battery_mwh": 280,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_bsl",
+      "kind": "tsb_multi_terminal",
+      "stage": 7,
+      "zone": "CH",
+      "terminal_id": "BSL",
+      "name_de": "Multi-Terminal-Konverter Basel / Weil am Rhein",
+      "name_en": "Multi-terminal converter Basel / Weil am Rhein",
+      "coords": [
+        47.59,
+        7.6
+      ],
+      "converter_gw": 2.2,
+      "battery_mwh": 250,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_trn",
+      "kind": "tsb_multi_terminal",
+      "stage": 7,
+      "zone": "IT_N",
+      "terminal_id": "TRN",
+      "name_de": "Multi-Terminal-Konverter Torino Orbassano",
+      "name_en": "Multi-terminal converter Turin Orbassano",
+      "coords": [
+        45.016,
+        7.568
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 220,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_trs",
+      "kind": "tsb_multi_terminal",
+      "stage": 4,
+      "zone": "IT_N",
+      "terminal_id": "TRS",
+      "name_de": "Multi-Terminal-Konverter Trieste Molo VII",
+      "name_en": "Multi-terminal converter Trieste Molo VII",
+      "coords": [
+        45.636,
+        13.76
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 220,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_vrn",
+      "kind": "tsb_multi_terminal",
+      "stage": 7,
+      "zone": "IT_N",
+      "terminal_id": "VRN",
+      "name_de": "Multi-Terminal-Konverter Quadrante Europa Verona",
+      "name_en": "Multi-terminal converter Quadrante Europa Verona",
+      "coords": [
+        45.415,
+        10.945
+      ],
+      "converter_gw": 2.2,
+      "battery_mwh": 240,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_par",
+      "kind": "tsb_multi_terminal",
+      "stage": 8,
+      "zone": "FR",
+      "terminal_id": "PAR",
+      "name_de": "Multi-Terminal-Konverter Gennevilliers Paris",
+      "name_en": "Multi-terminal converter Gennevilliers Paris",
+      "coords": [
+        48.94,
+        2.285
+      ],
+      "converter_gw": 2.4,
+      "battery_mwh": 300,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_mrs",
+      "kind": "tsb_multi_terminal",
+      "stage": 8,
+      "zone": "FR",
+      "terminal_id": "MRS",
+      "name_de": "Multi-Terminal-Konverter Marseille-Fos",
+      "name_en": "Multi-terminal converter Marseille-Fos",
+      "coords": [
+        43.418,
+        4.868
+      ],
+      "converter_gw": 2.2,
+      "battery_mwh": 250,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_bcn",
+      "kind": "tsb_multi_terminal",
+      "stage": 8,
+      "zone": "ES",
+      "terminal_id": "BCN",
+      "name_de": "Multi-Terminal-Konverter Barcelona BEST",
+      "name_en": "Multi-terminal converter Barcelona BEST",
+      "coords": [
+        41.325,
+        2.155
+      ],
+      "converter_gw": 2.4,
+      "battery_mwh": 300,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_nap",
+      "kind": "tsb_multi_terminal",
+      "stage": 8,
+      "zone": "IT_S",
+      "terminal_id": "NAP",
+      "name_de": "Multi-Terminal-Konverter Napoli / Nola",
+      "name_en": "Multi-terminal converter Naples / Nola",
+      "coords": [
+        40.84,
+        14.285
+      ],
+      "converter_gw": 2.2,
+      "battery_mwh": 250,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_beg",
+      "kind": "tsb_multi_terminal",
+      "stage": 9,
+      "zone": "RS",
+      "terminal_id": "BEG",
+      "name_de": "Multi-Terminal-Konverter Beograd Makiš",
+      "name_en": "Multi-terminal converter Belgrade Makiš",
+      "coords": [
+        44.756,
+        20.388
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 200,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_sof",
+      "kind": "tsb_multi_terminal",
+      "stage": 9,
+      "zone": "BG",
+      "terminal_id": "SOF",
+      "name_de": "Multi-Terminal-Konverter Sofia-West",
+      "name_en": "Multi-terminal converter Sofia-West",
+      "coords": [
+        42.735,
+        23.225
+      ],
+      "converter_gw": 2.0,
+      "battery_mwh": 200,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_pir",
+      "kind": "tsb_multi_terminal",
+      "stage": 9,
+      "zone": "GR",
+      "terminal_id": "PIR",
+      "name_de": "Multi-Terminal-Konverter Piraeus PCT",
+      "name_en": "Multi-terminal converter Piraeus PCT",
+      "coords": [
+        37.96,
+        23.595
+      ],
+      "converter_gw": 2.2,
+      "battery_mwh": 240,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "cv_cnd",
+      "kind": "tsb_multi_terminal",
+      "stage": 9,
+      "zone": "RO",
+      "terminal_id": "CND",
+      "name_de": "Multi-Terminal-Konverter Constanța CSCT",
+      "name_en": "Multi-terminal converter Constanța CSCT",
+      "coords": [
+        44.105,
+        28.655
+      ],
+      "converter_gw": 2.2,
+      "battery_mwh": 240,
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    }
+  ],
+  "hvdc_edges": [
+    {
+      "id": "hvdc_suedlink",
+      "name_de": "SuedLink (Brunsbüttel – Bergrheinfeld/Grainau)",
+      "name_en": "SuedLink (Brunsbüttel – Bergrheinfeld/Grainau)",
+      "from": "cv_sl_n",
+      "to": "cv_sl_s",
+      "capacity_gw": 4.0,
+      "voltage_kv": 525,
+      "km": 700,
+      "status": "planned_nep",
+      "coords": [
+        [
+          53.92,
+          9.13
+        ],
+        [
+          53.0,
+          9.5
+        ],
+        [
+          51.0,
+          9.8
+        ],
+        [
+          50.05,
+          10.0
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.138
+    },
+    {
+      "id": "hvdc_suedostlink",
+      "name_de": "SuedOstLink (Wolmirstedt – Landshut/Isar, 2–4 GW)",
+      "name_en": "SuedOstLink (Wolmirstedt – Landshut/Isar, 2–4 GW)",
+      "from": "cv_sol_n",
+      "to": "cv_sol_s",
+      "capacity_gw": 4.0,
+      "capacity_range_gw": [
+        2.0,
+        4.0
+      ],
+      "voltage_kv": 525,
+      "km": 580,
+      "status": "planned_nep",
+      "coords": [
+        [
+          52.2,
+          11.6
+        ],
+        [
+          50.8,
+          11.6
+        ],
+        [
+          49.5,
+          12.0
+        ],
+        [
+          48.6,
+          12.2
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.122
+    },
+    {
+      "id": "hvdc_anord_ultranet",
+      "name_de": "A-Nord / Ultranet (Nordsee – Osterath – Philippsburg)",
+      "name_en": "A-Nord / Ultranet (North Sea – Osterath – Philippsburg)",
+      "from": "cv_anord_n",
+      "to": "cv_ultranet_s",
+      "capacity_gw": 2.0,
+      "voltage_kv": 525,
+      "km": 600,
+      "status": "planned_nep",
+      "coords": [
+        [
+          53.5,
+          8.1
+        ],
+        [
+          51.3,
+          6.6
+        ],
+        [
+          49.25,
+          8.45
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.125
+    },
+    {
+      "id": "hvdc_nordlink",
+      "name_de": "NordLink (Büsum – Tonstad, NO)",
+      "name_en": "NordLink (Büsum – Tonstad, NO)",
+      "from": "cv_nordlink_de",
+      "to": "cv_nordlink_no",
+      "capacity_gw": 1.4,
+      "voltage_kv": 525,
+      "km": 516,
+      "status": "existing",
+      "coords": [
+        [
+          54.13,
+          8.86
+        ],
+        [
+          56.5,
+          7.8
+        ],
+        [
+          58.66,
+          6.72
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.115
+    },
+    {
+      "id": "hvdc_norned",
+      "name_de": "NorNed (Eemshaven, NL – Fedafjord, NO)",
+      "name_en": "NorNed (Eemshaven, NL – Fedafjord, NO)",
+      "from": "cv_norned_nl",
+      "to": "cv_norned_no",
+      "capacity_gw": 0.7,
+      "voltage_kv": 450,
+      "km": 580,
+      "status": "existing",
+      "coords": [
+        [
+          53.44,
+          6.83
+        ],
+        [
+          55.8,
+          6.8
+        ],
+        [
+          58.3,
+          6.9
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.122
+    },
+    {
+      "id": "hvdc_baltic_cable",
+      "name_de": "Baltic Cable (Lübeck – Arrie, SE)",
+      "name_en": "Baltic Cable (Lübeck – Arrie, SE)",
+      "from": "cv_baltic_de",
+      "to": "cv_baltic_se",
+      "capacity_gw": 0.6,
+      "voltage_kv": 450,
+      "km": 250,
+      "status": "existing",
+      "coords": [
+        [
+          53.9,
+          10.78
+        ],
+        [
+          54.8,
+          12.0
+        ],
+        [
+          55.48,
+          13.1
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.081
+    },
+    {
+      "id": "hvdc_alegro",
+      "name_de": "ALEGrO (Oberzier – Lixhe, BE)",
+      "name_en": "ALEGrO (Oberzier – Lixhe, BE)",
+      "from": "cv_alegro_de",
+      "to": "cv_alegro_be",
+      "capacity_gw": 1.0,
+      "voltage_kv": 320,
+      "km": 90,
+      "status": "existing",
+      "coords": [
+        [
+          50.78,
+          6.45
+        ],
+        [
+          50.75,
+          5.65
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.061
+    },
+    {
+      "id": "hvdc_inelfe",
+      "name_de": "INELFE (Baixas, FR – Santa Llogaia, ES)",
+      "name_en": "INELFE (Baixas, FR – Santa Llogaia, ES)",
+      "from": "cv_inelfe_fr",
+      "to": "cv_inelfe_es",
+      "capacity_gw": 2.0,
+      "voltage_kv": 320,
+      "km": 65,
+      "status": "existing",
+      "coords": [
+        [
+          42.75,
+          2.75
+        ],
+        [
+          42.35,
+          2.85
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.058
+    }
+  ],
+  "ac_edges": [
+    {
+      "id": "ac_de_pl",
+      "name_de": "380-kV-Grenzkupplung DE–PL (Eisenhüttenstadt – Plewiska)",
+      "name_en": "380 kV border coupling DE–PL (Eisenhüttenstadt – Plewiska)",
+      "from": "DE_E",
+      "to": "PL_C",
+      "capacity_gw": 1.6,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 180,
+      "coords": [
+        [
+          52.15,
+          14.65
+        ],
+        [
+          52.1,
+          15.8
+        ],
+        [
+          52.3,
+          16.5
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.152
+    },
+    {
+      "id": "ac_de_cz",
+      "name_de": "380-kV-Grenzkupplung DE–CZ (Etzenricht – Hradec)",
+      "name_en": "380 kV border coupling DE–CZ (Etzenricht – Hradec)",
+      "from": "DE_E",
+      "to": "CZ",
+      "capacity_gw": 1.4,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 160,
+      "coords": [
+        [
+          49.63,
+          12.25
+        ],
+        [
+          50.03,
+          13.42
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.144
+    },
+    {
+      "id": "ac_de_at",
+      "name_de": "380-kV-Grenzkupplung DE–AT (Simbach – Pocking)",
+      "name_en": "380 kV border coupling DE–AT (Simbach – Pocking)",
+      "from": "DE_S",
+      "to": "AT",
+      "capacity_gw": 2.6,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 190,
+      "coords": [
+        [
+          48.27,
+          12.98
+        ],
+        [
+          48.3,
+          14.3
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.156
+    },
+    {
+      "id": "ac_de_nl",
+      "name_de": "380-kV-Grenzkupplung DE–NL (Emmerich – Meeden)",
+      "name_en": "380 kV border coupling DE–NL (Emmerich – Meeden)",
+      "from": "DE_W",
+      "to": "NL",
+      "capacity_gw": 3.6,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 120,
+      "coords": [
+        [
+          51.83,
+          6.25
+        ],
+        [
+          51.9,
+          5.2
+        ],
+        [
+          53.1,
+          6.9
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.128
+    },
+    {
+      "id": "ac_de_fr",
+      "name_de": "380-kV-Grenzkupplung DE–FR (Kehl – Strasbourg)",
+      "name_en": "380 kV border coupling DE–FR (Kehl – Strasbourg)",
+      "from": "DE_S",
+      "to": "FR",
+      "capacity_gw": 3.0,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 90,
+      "coords": [
+        [
+          48.58,
+          7.75
+        ],
+        [
+          48.58,
+          7.3
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.116
+    },
+    {
+      "id": "ac_de_ch",
+      "name_de": "380-kV-Kupplung DE–CH (Tiengen – Laufenburg)",
+      "name_en": "380 kV coupling DE–CH (Tiengen – Laufenburg)",
+      "from": "DE_S",
+      "to": "CH",
+      "capacity_gw": 2.2,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 80,
+      "coords": [
+        [
+          47.6,
+          8.2
+        ],
+        [
+          47.56,
+          8.05
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.112
+    },
+    {
+      "id": "ac_cz_pl",
+      "name_de": "380-kV-Kupplung CZ–PL (Nošovice – Wielopole)",
+      "name_en": "380 kV coupling CZ–PL (Nošovice – Wielopole)",
+      "from": "CZ",
+      "to": "PL_C",
+      "capacity_gw": 1.1,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 110,
+      "coords": [
+        [
+          49.75,
+          18.3
+        ],
+        [
+          50.1,
+          18.9
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.124
+    },
+    {
+      "id": "ac_cz_at",
+      "name_de": "380-kV-Kupplung CZ–AT (Slavětice – Dürnrohr)",
+      "name_en": "380 kV coupling CZ–AT (Slavětice – Dürnrohr)",
+      "from": "CZ",
+      "to": "AT",
+      "capacity_gw": 1.0,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 120,
+      "coords": [
+        [
+          49.1,
+          16.0
+        ],
+        [
+          48.4,
+          15.9
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.128
+    },
+    {
+      "id": "ac_at_it",
+      "name_de": "380-kV-Kupplung AT–IT (Lienz – Soverzene)",
+      "name_en": "380 kV coupling AT–IT (Lienz – Soverzene)",
+      "from": "AT",
+      "to": "IT_N",
+      "capacity_gw": 1.6,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 150,
+      "coords": [
+        [
+          46.83,
+          12.77
+        ],
+        [
+          46.2,
+          12.3
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.14
+    },
+    {
+      "id": "ac_at_hu",
+      "name_de": "380-kV-Kupplung AT–HU (Wien – Győr)",
+      "name_en": "380 kV coupling AT–HU (Vienna – Győr)",
+      "from": "AT",
+      "to": "HU",
+      "capacity_gw": 1.2,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 90,
+      "coords": [
+        [
+          48.1,
+          16.6
+        ],
+        [
+          47.7,
+          17.6
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.116
+    },
+    {
+      "id": "ac_ch_it",
+      "name_de": "380-kV-Kupplung CH–IT (Airolo – Rondissone)",
+      "name_en": "380 kV coupling CH–IT (Airolo – Rondissone)",
+      "from": "CH",
+      "to": "IT_N",
+      "capacity_gw": 2.0,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 170,
+      "coords": [
+        [
+          46.53,
+          8.61
+        ],
+        [
+          45.6,
+          8.3
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.148
+    },
+    {
+      "id": "ac_ch_fr",
+      "name_de": "380-kV-Kupplung CH–FR (Bassecourt – Mambelin)",
+      "name_en": "380 kV coupling CH–FR (Bassecourt – Mambelin)",
+      "from": "CH",
+      "to": "FR",
+      "capacity_gw": 2.2,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 110,
+      "coords": [
+        [
+          47.35,
+          7.25
+        ],
+        [
+          47.4,
+          6.9
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.124
+    },
+    {
+      "id": "ac_fr_be",
+      "name_de": "380-kV-Kupplung FR–BE (Avelin – Mouscron)",
+      "name_en": "380 kV coupling FR–BE (Avelin – Mouscron)",
+      "from": "FR",
+      "to": "BE",
+      "capacity_gw": 2.4,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 70,
+      "coords": [
+        [
+          50.55,
+          3.2
+        ],
+        [
+          50.75,
+          3.25
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.108
+    },
+    {
+      "id": "ac_be_nl",
+      "name_de": "380-kV-Kupplung BE–NL (Zandvliet – Rilland)",
+      "name_en": "380 kV coupling BE–NL (Zandvliet – Rilland)",
+      "from": "BE",
+      "to": "NL",
+      "capacity_gw": 2.0,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 60,
+      "coords": [
+        [
+          51.35,
+          4.3
+        ],
+        [
+          51.4,
+          4.1
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.104
+    },
+    {
+      "id": "ac_be_de",
+      "name_de": "380-kV-Kupplung BE–DE (Lixhe – Oberzier)",
+      "name_en": "380 kV coupling BE–DE (Lixhe – Oberzier)",
+      "from": "BE",
+      "to": "DE_W",
+      "capacity_gw": 2.0,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 60,
+      "coords": [
+        [
+          50.75,
+          5.65
+        ],
+        [
+          50.78,
+          6.45
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.104
+    },
+    {
+      "id": "ac_dk_de",
+      "name_de": "380-kV-Kupplung DK–DE (Kassø – Flensburg)",
+      "name_en": "380 kV coupling DK–DE (Kassø – Flensburg)",
+      "from": "DK",
+      "to": "DE_N",
+      "capacity_gw": 1.8,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 80,
+      "coords": [
+        [
+          54.9,
+          9.6
+        ],
+        [
+          54.78,
+          9.43
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.112
+    },
+    {
+      "id": "ac_dk_se",
+      "name_de": "380-kV-Kupplung DK–SE (Kassø – Malmö)",
+      "name_en": "380 kV coupling DK–SE (Kassø – Malmö)",
+      "from": "DK",
+      "to": "SE",
+      "capacity_gw": 1.5,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 180,
+      "coords": [
+        [
+          55.3,
+          9.9
+        ],
+        [
+          55.6,
+          13.0
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.152
+    },
+    {
+      "id": "ac_se_no",
+      "name_de": "380-kV-Kupplung SE–NO (Hasle – Oslo)",
+      "name_en": "380 kV coupling SE–NO (Hasle – Oslo)",
+      "from": "SE",
+      "to": "NO",
+      "capacity_gw": 3.0,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 140,
+      "coords": [
+        [
+          59.1,
+          11.2
+        ],
+        [
+          59.9,
+          10.8
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.136
+    },
+    {
+      "id": "ac_es_fr",
+      "name_de": "380-kV-Kupplung ES–FR (Santa Llogaia – Baixas)",
+      "name_en": "380 kV coupling ES–FR (Santa Llogaia – Baixas)",
+      "from": "ES",
+      "to": "FR",
+      "capacity_gw": 2.8,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 65,
+      "coords": [
+        [
+          42.35,
+          2.85
+        ],
+        [
+          42.75,
+          2.75
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.106
+    },
+    {
+      "id": "ac_hu_ro",
+      "name_de": "380-kV-Kupplung HU–RO (Békéscsaba – Arad)",
+      "name_en": "380 kV coupling HU–RO (Békéscsaba – Arad)",
+      "from": "HU",
+      "to": "RO",
+      "capacity_gw": 1.0,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 100,
+      "coords": [
+        [
+          46.68,
+          21.1
+        ],
+        [
+          46.2,
+          21.3
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.12
+    },
+    {
+      "id": "ac_hu_rs",
+      "name_de": "380-kV-Kupplung HU–RS (Subotica – Sombor)",
+      "name_en": "380 kV coupling HU–RS (Subotica – Sombor)",
+      "from": "HU",
+      "to": "RS",
+      "capacity_gw": 0.8,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 90,
+      "coords": [
+        [
+          46.1,
+          19.7
+        ],
+        [
+          45.8,
+          19.4
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.116
+    },
+    {
+      "id": "ac_ro_bg",
+      "name_de": "380-kV-Kupplung RO–BG (Cernavodă – Dobrudja)",
+      "name_en": "380 kV coupling RO–BG (Cernavodă – Dobrudja)",
+      "from": "RO",
+      "to": "BG",
+      "capacity_gw": 0.8,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 120,
+      "coords": [
+        [
+          44.3,
+          28.0
+        ],
+        [
+          43.6,
+          27.7
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.128
+    },
+    {
+      "id": "ac_rs_bg",
+      "name_de": "380-kV-Kupplung RS–BG (Niš – Sofia)",
+      "name_en": "380 kV coupling RS–BG (Niš – Sofia)",
+      "from": "RS",
+      "to": "BG",
+      "capacity_gw": 0.6,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 160,
+      "coords": [
+        [
+          43.3,
+          21.9
+        ],
+        [
+          42.9,
+          23.0
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.144
+    },
+    {
+      "id": "ac_bg_gr",
+      "name_de": "380-kV-Kupplung BG–GR (Blagoevgrad – Thessaloniki)",
+      "name_en": "380 kV coupling BG–GR (Blagoevgrad – Thessaloniki)",
+      "from": "BG",
+      "to": "GR",
+      "capacity_gw": 1.0,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 180,
+      "coords": [
+        [
+          42.0,
+          23.1
+        ],
+        [
+          40.7,
+          22.9
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.152
+    },
+    {
+      "id": "ac_ro_rs",
+      "name_de": "380-kV-Kupplung RO–RS (Porțile de Fier – Đerdap)",
+      "name_en": "380 kV coupling RO–RS (Iron Gates – Đerdap)",
+      "from": "RO",
+      "to": "RS",
+      "capacity_gw": 0.6,
+      "voltage_kv": 380,
+      "role": "border_coupling",
+      "coupling": true,
+      "km": 70,
+      "coords": [
+        [
+          44.6,
+          22.4
+        ],
+        [
+          44.6,
+          22.2
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.108
+    },
+    {
+      "id": "ac_de_n_e",
+      "name_de": "380-kV-Backbone DE Nord–Ost",
+      "name_en": "380 kV backbone DE North–East",
+      "from": "DE_N",
+      "to": "DE_E",
+      "capacity_gw": 4.0,
+      "voltage_kv": 380,
+      "role": "domestic_backbone",
+      "coupling": false,
+      "km": 240,
+      "coords": [
+        [
+          53.2,
+          10.5
+        ],
+        [
+          52.4,
+          12.8
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.176
+    },
+    {
+      "id": "ac_de_n_w",
+      "name_de": "380-kV-Backbone DE Nord–West",
+      "name_en": "380 kV backbone DE North–West",
+      "from": "DE_N",
+      "to": "DE_W",
+      "capacity_gw": 4.2,
+      "voltage_kv": 380,
+      "role": "domestic_backbone",
+      "coupling": false,
+      "km": 260,
+      "coords": [
+        [
+          53.0,
+          9.5
+        ],
+        [
+          51.7,
+          7.6
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.184
+    },
+    {
+      "id": "ac_de_w_s",
+      "name_de": "380-kV-Backbone DE West–Süd",
+      "name_en": "380 kV backbone DE West–South",
+      "from": "DE_W",
+      "to": "DE_S",
+      "capacity_gw": 4.5,
+      "voltage_kv": 380,
+      "role": "domestic_backbone",
+      "coupling": false,
+      "km": 280,
+      "coords": [
+        [
+          50.8,
+          7.6
+        ],
+        [
+          49.8,
+          9.2
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.192
+    },
+    {
+      "id": "ac_de_e_s",
+      "name_de": "380-kV-Backbone DE Ost–Süd",
+      "name_en": "380 kV backbone DE East–South",
+      "from": "DE_E",
+      "to": "DE_S",
+      "capacity_gw": 3.5,
+      "voltage_kv": 380,
+      "role": "domestic_backbone",
+      "coupling": false,
+      "km": 280,
+      "coords": [
+        [
+          51.5,
+          12.2
+        ],
+        [
+          49.6,
+          11.6
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.192
+    },
+    {
+      "id": "ac_pl_n_c",
+      "name_de": "380-kV-Backbone PL Nord–Mitte",
+      "name_en": "380 kV backbone PL North–Central",
+      "from": "PL_N",
+      "to": "PL_C",
+      "capacity_gw": 2.0,
+      "voltage_kv": 380,
+      "role": "domestic_coupling",
+      "coupling": true,
+      "km": 240,
+      "coords": [
+        [
+          54.0,
+          18.6
+        ],
+        [
+          52.6,
+          19.8
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.176
+    },
+    {
+      "id": "ac_it_n_s",
+      "name_de": "380-kV-Backbone IT Nord–Süd",
+      "name_en": "380 kV backbone IT North–South",
+      "from": "IT_N",
+      "to": "IT_S",
+      "capacity_gw": 2.5,
+      "voltage_kv": 380,
+      "role": "domestic_coupling",
+      "coupling": true,
+      "km": 420,
+      "coords": [
+        [
+          44.4,
+          10.6
+        ],
+        [
+          42.5,
+          12.5
+        ]
+      ],
+      "source_ids": [
+        "src_21",
+        "src_22"
+      ],
+      "reactance_pu": 0.248
+    }
+  ],
+  "tsb_hvdc_edges": [
+    {
+      "id": "tsb_p1_drs_prg",
+      "name_de": "TSB-HGÜ P1: Dresden–Prag (525 kV)",
+      "name_en": "TSB HVDC P1: Dresden–Prague (525 kV)",
+      "short": "DRS–PRG",
+      "from": "cv_drs",
+      "to": "cv_prg",
+      "stage": 1,
+      "network_ref": "P1",
+      "km": 150,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.09,
+      "coords": [
+        [
+          51.058,
+          13.702
+        ],
+        [
+          50.8,
+          13.94
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_p4b_rtm_dui",
+      "name_de": "TSB-HGÜ P4b: Rotterdam–Duisburg (525 kV)",
+      "name_en": "TSB HVDC P4b: Rotterdam–Duisburg (525 kV)",
+      "short": "RTM–DUI",
+      "from": "cv_rtm",
+      "to": "cv_dui",
+      "stage": 1,
+      "network_ref": "P4b",
+      "km": 205,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.101,
+      "coords": [
+        [
+          51.957,
+          4.02
+        ],
+        [
+          51.6,
+          5.2
+        ],
+        [
+          51.404,
+          6.723
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_p2_nue_prg",
+      "name_de": "TSB-HGÜ P2: Nürnberg–Pilsen–Prag (525 kV)",
+      "name_en": "TSB HVDC P2: Nuremberg–Pilsen–Prague (525 kV)",
+      "short": "NUE–PRG",
+      "from": "cv_nue",
+      "to": "cv_prg",
+      "stage": 2,
+      "network_ref": "P2",
+      "km": 282,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.116,
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.713,
+          13.215
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_p3_nue_str",
+      "name_de": "TSB-HGÜ P3: Nürnberg–Stuttgart (525 kV)",
+      "name_en": "TSB HVDC P3: Nuremberg–Stuttgart (525 kV)",
+      "short": "NUE–STR",
+      "from": "cv_nue",
+      "to": "cv_str",
+      "stage": 2,
+      "network_ref": "P3",
+      "km": 200,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.1,
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.1,
+          10.1
+        ],
+        [
+          48.859,
+          9.185
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z1_nue_drs",
+      "name_de": "TSB-HGÜ Z1: Nürnberg–Dresden (525 kV)",
+      "name_en": "TSB HVDC Z1: Nuremberg–Dresden (525 kV)",
+      "short": "NUE–DRS",
+      "from": "cv_nue",
+      "to": "cv_drs",
+      "stage": 3,
+      "network_ref": "Z1",
+      "km": 270,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.114,
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          50.2,
+          12.4
+        ],
+        [
+          51.058,
+          13.702
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z1_prg_vie",
+      "name_de": "TSB-HGÜ Z1: Prag–Wien (525 kV)",
+      "name_en": "TSB HVDC Z1: Prague–Vienna (525 kV)",
+      "short": "PRG–VIE",
+      "from": "cv_prg",
+      "to": "cv_vie",
+      "stage": 3,
+      "network_ref": "Z1",
+      "km": 250,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.11,
+      "coords": [
+        [
+          50.032,
+          14.6
+        ],
+        [
+          49.2,
+          15.5
+        ],
+        [
+          48.165,
+          16.475
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z1_vie_nue",
+      "name_de": "TSB-HGÜ Z1: Wien–Nürnberg (525 kV)",
+      "name_en": "TSB HVDC Z1: Vienna–Nuremberg (525 kV)",
+      "short": "VIE–NUE",
+      "from": "cv_vie",
+      "to": "cv_nue",
+      "stage": 3,
+      "network_ref": "Z1",
+      "km": 380,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.136,
+      "coords": [
+        [
+          48.165,
+          16.475
+        ],
+        [
+          48.9,
+          14.0
+        ],
+        [
+          49.386,
+          11.115
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z3_lnz_muc",
+      "name_de": "TSB-HGÜ Z1/Z3: Linz–München (525 kV)",
+      "name_en": "TSB HVDC Z1/Z3: Linz–Munich (525 kV)",
+      "short": "LNZ–MUC",
+      "from": "cv_lnz",
+      "to": "cv_muc",
+      "stage": 3,
+      "network_ref": "Z1/Z3",
+      "km": 180,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.096,
+      "coords": [
+        [
+          48.316,
+          14.326
+        ],
+        [
+          48.2,
+          13.0
+        ],
+        [
+          48.148,
+          11.685
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z3_fra_dui",
+      "name_de": "TSB-HGÜ Z3: Frankfurt–Duisburg (525 kV)",
+      "name_en": "TSB HVDC Z3: Frankfurt–Duisburg (525 kV)",
+      "short": "FRA–DUI",
+      "from": "cv_fra",
+      "to": "cv_dui",
+      "stage": 4,
+      "network_ref": "Z3",
+      "km": 260,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.112,
+      "coords": [
+        [
+          50.112,
+          8.728
+        ],
+        [
+          50.7,
+          7.7
+        ],
+        [
+          51.404,
+          6.723
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z3_dui_ham",
+      "name_de": "TSB-HGÜ Z3: Duisburg–Hamburg (525 kV)",
+      "name_en": "TSB HVDC Z3: Duisburg–Hamburg (525 kV)",
+      "short": "DUI–HAM",
+      "from": "cv_dui",
+      "to": "cv_ham",
+      "stage": 4,
+      "network_ref": "Z3",
+      "km": 320,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.124,
+      "coords": [
+        [
+          51.404,
+          6.723
+        ],
+        [
+          52.0,
+          8.2
+        ],
+        [
+          53.524,
+          9.935
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z10_vie_bud",
+      "name_de": "TSB-HGÜ P9/Z10: Wien–Budapest (525 kV)",
+      "name_en": "TSB HVDC P9/Z10: Vienna–Budapest (525 kV)",
+      "short": "VIE–BUD",
+      "from": "cv_vie",
+      "to": "cv_bud",
+      "stage": 4,
+      "network_ref": "P9/Z10",
+      "km": 245,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.109,
+      "coords": [
+        [
+          48.165,
+          16.475
+        ],
+        [
+          47.7,
+          17.8
+        ],
+        [
+          47.375,
+          19.123
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z10_vie_trs",
+      "name_de": "TSB-HGÜ Z10: Wien–Triest (525 kV)",
+      "name_en": "TSB HVDC Z10: Vienna–Trieste (525 kV)",
+      "short": "VIE–TRS",
+      "from": "cv_vie",
+      "to": "cv_trs",
+      "stage": 4,
+      "network_ref": "Z10",
+      "km": 420,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.144,
+      "coords": [
+        [
+          48.165,
+          16.475
+        ],
+        [
+          47.2,
+          14.7
+        ],
+        [
+          45.636,
+          13.76
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_p7_ham_ber",
+      "name_de": "TSB-HGÜ P7: Hamburg–Berlin (525 kV)",
+      "name_en": "TSB HVDC P7: Hamburg–Berlin (525 kV)",
+      "short": "HAM–BER",
+      "from": "cv_ham",
+      "to": "cv_ber",
+      "stage": 5,
+      "network_ref": "P7",
+      "km": 300,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.12,
+      "coords": [
+        [
+          53.524,
+          9.935
+        ],
+        [
+          53.0,
+          11.5
+        ],
+        [
+          52.362,
+          13.307
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_p7_ber_waw",
+      "name_de": "TSB-HGÜ P7: Berlin–Warschau (525 kV)",
+      "name_en": "TSB HVDC P7: Berlin–Warsaw (525 kV)",
+      "short": "BER–WAW",
+      "from": "cv_ber",
+      "to": "cv_waw",
+      "stage": 5,
+      "network_ref": "P7",
+      "km": 580,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.176,
+      "coords": [
+        [
+          52.362,
+          13.307
+        ],
+        [
+          52.3,
+          17.0
+        ],
+        [
+          52.275,
+          21.028
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_p6_gdn_waw",
+      "name_de": "TSB-HGÜ P6: Danzig–Warschau (525 kV)",
+      "name_en": "TSB HVDC P6: Gdańsk–Warsaw (525 kV)",
+      "short": "GDN–WAW",
+      "from": "cv_gdn",
+      "to": "cv_waw",
+      "stage": 5,
+      "network_ref": "P6",
+      "km": 340,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.128,
+      "coords": [
+        [
+          54.396,
+          18.705
+        ],
+        [
+          53.4,
+          19.9
+        ],
+        [
+          52.275,
+          21.028
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z4_ber_brq",
+      "name_de": "TSB-HGÜ Z4: Berlin–Brünn (525 kV)",
+      "name_en": "TSB HVDC Z4: Berlin–Brno (525 kV)",
+      "short": "BER–BRQ",
+      "from": "cv_ber",
+      "to": "cv_brq",
+      "stage": 6,
+      "network_ref": "Z4",
+      "km": 350,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.13,
+      "coords": [
+        [
+          52.362,
+          13.307
+        ],
+        [
+          50.7,
+          14.8
+        ],
+        [
+          49.162,
+          16.615
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z9_ktw_prg",
+      "name_de": "TSB-HGÜ Z9: Kattowitz–Prag (525 kV)",
+      "name_en": "TSB HVDC Z9: Katowice–Prague (525 kV)",
+      "short": "KTW–PRG",
+      "from": "cv_ktw",
+      "to": "cv_prg",
+      "stage": 6,
+      "network_ref": "Z9",
+      "km": 420,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.144,
+      "coords": [
+        [
+          50.292,
+          19.375
+        ],
+        [
+          49.7,
+          17.0
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z2_fra_bsl",
+      "name_de": "TSB-HGÜ Z2: Frankfurt–Basel (525 kV)",
+      "name_en": "TSB HVDC Z2: Frankfurt–Basel (525 kV)",
+      "short": "FRA–BSL",
+      "from": "cv_fra",
+      "to": "cv_bsl",
+      "stage": 7,
+      "network_ref": "Z2",
+      "km": 300,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.12,
+      "coords": [
+        [
+          50.112,
+          8.728
+        ],
+        [
+          49.0,
+          8.2
+        ],
+        [
+          47.59,
+          7.6
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z2_bsl_lys",
+      "name_de": "TSB-HGÜ Z2: Basel–Lyon (525 kV)",
+      "name_en": "TSB HVDC Z2: Basel–Lyon (525 kV)",
+      "short": "BSL–LYS",
+      "from": "cv_bsl",
+      "to": "cv_lys",
+      "stage": 7,
+      "network_ref": "Z2",
+      "km": 380,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.136,
+      "coords": [
+        [
+          47.59,
+          7.6
+        ],
+        [
+          46.6,
+          6.2
+        ],
+        [
+          45.712,
+          4.845
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_p10_lys_trn",
+      "name_de": "TSB-HGÜ P10: Lyon–Turin (525 kV)",
+      "name_en": "TSB HVDC P10: Lyon–Turin (525 kV)",
+      "short": "LYS–TRN",
+      "from": "cv_lys",
+      "to": "cv_trn",
+      "stage": 7,
+      "network_ref": "P10",
+      "km": 310,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.122,
+      "coords": [
+        [
+          45.712,
+          4.845
+        ],
+        [
+          45.3,
+          6.2
+        ],
+        [
+          45.016,
+          7.568
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z5_bsl_mil",
+      "name_de": "TSB-HGÜ Z5: Basel–Mailand (525 kV)",
+      "name_en": "TSB HVDC Z5: Basel–Milan (525 kV)",
+      "short": "BSL–MIL",
+      "from": "cv_bsl",
+      "to": "cv_mil",
+      "stage": 7,
+      "network_ref": "Z5",
+      "km": 320,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.124,
+      "coords": [
+        [
+          47.59,
+          7.6
+        ],
+        [
+          46.5,
+          8.5
+        ],
+        [
+          45.502,
+          9.423
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z5_vrn_vie",
+      "name_de": "TSB-HGÜ Z5: Verona–Wien (525 kV)",
+      "name_en": "TSB HVDC Z5: Verona–Vienna (525 kV)",
+      "short": "VRN–VIE",
+      "from": "cv_vrn",
+      "to": "cv_vie",
+      "stage": 7,
+      "network_ref": "Z5",
+      "km": 430,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.146,
+      "coords": [
+        [
+          45.415,
+          10.945
+        ],
+        [
+          46.7,
+          12.8
+        ],
+        [
+          48.165,
+          16.475
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_p5_bcn_mrs",
+      "name_de": "TSB-HGÜ P5: Barcelona–Marseille (525 kV)",
+      "name_en": "TSB HVDC P5: Barcelona–Marseille (525 kV)",
+      "short": "BCN–MRS",
+      "from": "cv_bcn",
+      "to": "cv_mrs",
+      "stage": 8,
+      "network_ref": "P5",
+      "km": 420,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.144,
+      "coords": [
+        [
+          41.325,
+          2.155
+        ],
+        [
+          42.4,
+          3.5
+        ],
+        [
+          43.418,
+          4.868
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z6_par_fra",
+      "name_de": "TSB-HGÜ Z6: Paris–Frankfurt (525 kV)",
+      "name_en": "TSB HVDC Z6: Paris–Frankfurt (525 kV)",
+      "short": "PAR–FRA",
+      "from": "cv_par",
+      "to": "cv_fra",
+      "stage": 8,
+      "network_ref": "Z6",
+      "km": 560,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.172,
+      "coords": [
+        [
+          48.94,
+          2.285
+        ],
+        [
+          49.5,
+          5.5
+        ],
+        [
+          50.112,
+          8.728
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_z8_mil_nap",
+      "name_de": "TSB-HGÜ Z8: Mailand–Neapel (525 kV)",
+      "name_en": "TSB HVDC Z8: Milan–Naples (525 kV)",
+      "short": "MIL–NAP",
+      "from": "cv_mil",
+      "to": "cv_nap",
+      "stage": 8,
+      "network_ref": "Z8",
+      "km": 780,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.216,
+      "coords": [
+        [
+          45.502,
+          9.423
+        ],
+        [
+          43.5,
+          11.5
+        ],
+        [
+          40.84,
+          14.285
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_p9_bud_beg",
+      "name_de": "TSB-HGÜ B3/P9: Budapest–Belgrad (525 kV)",
+      "name_en": "TSB HVDC B3/P9: Budapest–Belgrade (525 kV)",
+      "short": "BUD–BEG",
+      "from": "cv_bud",
+      "to": "cv_beg",
+      "stage": 9,
+      "network_ref": "B3/P9",
+      "km": 380,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.136,
+      "coords": [
+        [
+          47.375,
+          19.123
+        ],
+        [
+          46.0,
+          19.8
+        ],
+        [
+          44.756,
+          20.388
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_b3_beg_sof",
+      "name_de": "TSB-HGÜ B3: Belgrad–Sofia (525 kV)",
+      "name_en": "TSB HVDC B3: Belgrade–Sofia (525 kV)",
+      "short": "BEG–SOF",
+      "from": "cv_beg",
+      "to": "cv_sof",
+      "stage": 9,
+      "network_ref": "B3",
+      "km": 330,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.126,
+      "coords": [
+        [
+          44.756,
+          20.388
+        ],
+        [
+          43.7,
+          22.0
+        ],
+        [
+          42.735,
+          23.225
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_b3_sof_pir",
+      "name_de": "TSB-HGÜ B3: Sofia–Piräus (525 kV)",
+      "name_en": "TSB HVDC B3: Sofia–Piraeus (525 kV)",
+      "short": "SOF–PIR",
+      "from": "cv_sof",
+      "to": "cv_pir",
+      "stage": 9,
+      "network_ref": "B3",
+      "km": 550,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.17,
+      "coords": [
+        [
+          42.735,
+          23.225
+        ],
+        [
+          40.5,
+          23.0
+        ],
+        [
+          37.96,
+          23.595
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_b4_bud_cnd",
+      "name_de": "TSB-HGÜ B4: Budapest–Constanța (525 kV)",
+      "name_en": "TSB HVDC B4: Budapest–Constanța (525 kV)",
+      "short": "BUD–CND",
+      "from": "cv_bud",
+      "to": "cv_cnd",
+      "stage": 9,
+      "network_ref": "B4",
+      "km": 650,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.19,
+      "coords": [
+        [
+          47.375,
+          19.123
+        ],
+        [
+          46.2,
+          23.0
+        ],
+        [
+          44.105,
+          28.655
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_b4_cnd_sof",
+      "name_de": "TSB-HGÜ B4: Constanța–Sofia (525 kV)",
+      "name_en": "TSB HVDC B4: Constanța–Sofia (525 kV)",
+      "short": "CND–SOF",
+      "from": "cv_cnd",
+      "to": "cv_sof",
+      "stage": 9,
+      "network_ref": "B4",
+      "km": 400,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.14,
+      "coords": [
+        [
+          44.105,
+          28.655
+        ],
+        [
+          43.2,
+          25.5
+        ],
+        [
+          42.735,
+          23.225
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_b5_brq_ktw",
+      "name_de": "TSB-HGÜ B5: Brünn–Kattowitz (525 kV)",
+      "name_en": "TSB HVDC B5: Brno–Katowice (525 kV)",
+      "short": "BRQ–KTW",
+      "from": "cv_brq",
+      "to": "cv_ktw",
+      "stage": 9,
+      "network_ref": "B5",
+      "km": 300,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.12,
+      "coords": [
+        [
+          49.162,
+          16.615
+        ],
+        [
+          49.8,
+          18.0
+        ],
+        [
+          50.292,
+          19.375
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_b6_fra_haj",
+      "name_de": "TSB-HGÜ B6: Frankfurt–Lehrte (525 kV)",
+      "name_en": "TSB HVDC B6: Frankfurt–Lehrte (525 kV)",
+      "short": "FRA–HAJ",
+      "from": "cv_fra",
+      "to": "cv_haj",
+      "stage": 9,
+      "network_ref": "B6",
+      "km": 350,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.13,
+      "coords": [
+        [
+          50.112,
+          8.728
+        ],
+        [
+          51.2,
+          9.3
+        ],
+        [
+          52.374,
+          9.976
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    },
+    {
+      "id": "tsb_b8_par_dui",
+      "name_de": "TSB-HGÜ B8: Paris–Duisburg (525 kV)",
+      "name_en": "TSB HVDC B8: Paris–Duisburg (525 kV)",
+      "short": "PAR–DUI",
+      "from": "cv_par",
+      "to": "cv_dui",
+      "stage": 9,
+      "network_ref": "B8",
+      "km": 560,
+      "hvdc_capacity_gw": 2.0,
+      "pv_mwp_per_km": 1.0,
+      "voltage_kv": 525,
+      "reactance_pu": 0.172,
+      "coords": [
+        [
+          48.94,
+          2.285
+        ],
+        [
+          50.2,
+          4.5
+        ],
+        [
+          51.404,
+          6.723
+        ]
+      ],
+      "source_ids": [
+        "src_18",
+        "src_21",
+        "src_22"
+      ]
+    }
+  ],
+  "scenarios": {
+    "wind_north": {
+      "label_key": "power_preset_wind_north",
+      "pv_capacity_factor": 0.1,
+      "zone_net_gw": {
+        "DE_N": 12.76,
+        "DE_W": -4.0,
+        "DE_S": -9.0,
+        "DE_E": 3.4,
+        "PL_N": 1.28,
+        "PL_C": -2.5,
+        "CZ": -1.5,
+        "AT": -1.5,
+        "NL": 2.55,
+        "BE": -1.0,
+        "FR": -1.5,
+        "ES": 0.68,
+        "IT_N": -1.2,
+        "IT_S": -0.8,
+        "CH": 0.26,
+        "NO": 0.85,
+        "SE": 0.85,
+        "DK": 1.02,
+        "HU": -0.5,
+        "RO": 0.17,
+        "RS": -0.15,
+        "BG": 0.09,
+        "GR": -0.25
+      },
+      "source_ids": [
+        "src_21",
+        "src_22",
+        "src_18"
+      ]
+    },
+    "solar_south": {
+      "label_key": "power_preset_solar_south",
+      "pv_capacity_factor": 0.72,
+      "zone_net_gw": {
+        "DE_N": -3.0,
+        "DE_W": -3.5,
+        "DE_S": 2.55,
+        "DE_E": 0.28,
+        "PL_N": 0.11,
+        "PL_C": -0.8,
+        "CZ": 0.34,
+        "AT": 1.02,
+        "NL": -1.5,
+        "BE": -1.0,
+        "FR": 1.99,
+        "ES": 1.7,
+        "IT_N": 1.25,
+        "IT_S": 1.14,
+        "CH": 0.85,
+        "NO": -1.0,
+        "SE": -1.0,
+        "DK": -0.8,
+        "HU": 0.45,
+        "RO": 0.28,
+        "RS": 0.06,
+        "BG": 0.17,
+        "GR": 0.4
+      },
+      "source_ids": [
+        "src_20",
+        "src_21",
+        "src_22",
+        "src_18"
+      ]
+    },
+    "dunkelflaute": {
+      "label_key": "power_preset_dunkelflaute",
+      "pv_capacity_factor": 0.03,
+      "zone_net_gw": {
+        "DE_N": -1.25,
+        "DE_W": -1.6,
+        "DE_S": -1.6,
+        "DE_E": -0.71,
+        "PL_N": -0.18,
+        "PL_C": -0.53,
+        "CZ": -0.43,
+        "AT": -0.46,
+        "NL": -0.64,
+        "BE": -0.43,
+        "FR": 2.2,
+        "ES": 1.0,
+        "IT_N": -0.64,
+        "IT_S": -0.43,
+        "CH": 1.4,
+        "NO": 3.0,
+        "SE": 2.0,
+        "DK": -0.36,
+        "HU": -0.28,
+        "RO": 0.2,
+        "RS": -0.14,
+        "BG": 0.1,
+        "GR": -0.21
+      },
+      "source_ids": [
+        "src_21",
+        "src_22",
+        "src_18"
+      ]
+    }
+  },
+  "live_model": {
+    "description_de": "[Modellannahme] Live-Zonenbilanz aus Energy-Charts public_power/cbet: Länder-Nettoexporte werden nach Lastgewichten auf Zonen verteilt; Wind-/Solarüberschuss verschiebt die Verteilung leicht in Wind-/Solarregionen. Nicht abgedeckte Zonen werden über live_model.rest_zone_base_gw ausgeglichen.",
+    "description_en": "[Model assumption] Live zone balance from Energy-Charts public_power/cbet: country net exports are distributed across zones by load weights; wind/solar surplus slightly shifts distribution towards wind/solar regions. Zones not covered are balanced via live_model.rest_zone_base_gw.",
+    "pv_capacity_factor_base": 0.1,
+    "pv_capacity_factor_divisor_gw": 45.0,
+    "distribution_bias": 0.18,
+    "countries": {
+      "de": {
+        "zones": {
+          "DE_N": 0.3,
+          "DE_W": 0.24,
+          "DE_S": 0.28,
+          "DE_E": 0.18
+        },
+        "wind_weights": {
+          "DE_N": 0.55,
+          "DE_W": 0.12,
+          "DE_S": 0.1,
+          "DE_E": 0.23
+        },
+        "solar_weights": {
+          "DE_N": 0.15,
+          "DE_W": 0.18,
+          "DE_S": 0.45,
+          "DE_E": 0.22
+        }
+      },
+      "pl": {
+        "zones": {
+          "PL_N": 0.35,
+          "PL_C": 0.65
+        },
+        "wind_weights": {
+          "PL_N": 0.55,
+          "PL_C": 0.45
+        },
+        "solar_weights": {
+          "PL_N": 0.4,
+          "PL_C": 0.6
+        }
+      },
+      "cz": {
+        "zones": {
+          "CZ": 1.0
+        }
+      },
+      "fr": {
+        "zones": {
+          "FR": 1.0
+        }
+      },
+      "nl": {
+        "zones": {
+          "NL": 1.0
+        }
+      },
+      "at": {
+        "zones": {
+          "AT": 1.0
+        }
+      },
+      "ch": {
+        "zones": {
+          "CH": 1.0
+        }
+      }
+    },
+    "rest_zone_base_gw": {
+      "BE": -1.5,
+      "ES": 1.2,
+      "IT_N": -1.5,
+      "IT_S": -0.8,
+      "NO": 1.6,
+      "SE": 1.3,
+      "DK": 0.3,
+      "HU": -0.8,
+      "RO": 0.5,
+      "RS": -0.2,
+      "BG": 0.2,
+      "GR": -0.3
+    },
+    "fallback_countries": {
+      "de": {
+        "wind_gw": 18.5,
+        "solar_gw": 9.0,
+        "net_export_gw": 3.2
+      },
+      "cz": {
+        "wind_gw": 0.6,
+        "solar_gw": 1.8,
+        "net_export_gw": -1.1
+      },
+      "pl": {
+        "wind_gw": 2.2,
+        "solar_gw": 3.5,
+        "net_export_gw": 0.8
+      },
+      "fr": {
+        "wind_gw": 6.5,
+        "solar_gw": 5.0,
+        "net_export_gw": 2.0
+      },
+      "nl": {
+        "wind_gw": 4.5,
+        "solar_gw": 2.8,
+        "net_export_gw": 1.2
+      },
+      "at": {
+        "wind_gw": 1.2,
+        "solar_gw": 1.5,
+        "net_export_gw": -0.4
+      },
+      "ch": {
+        "wind_gw": 0.2,
+        "solar_gw": 1.2,
+        "net_export_gw": -1.5
+      }
+    },
+    "source_ids": [
+      "src_20",
+      "src_21",
+      "src_22"
+    ]
+  },
+  "source_ids": [
+    "src_01",
+    "src_18",
+    "src_20",
+    "src_21",
+    "src_22"
+  ]
+}

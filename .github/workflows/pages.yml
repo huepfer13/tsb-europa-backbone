@@ -30,6 +30,7 @@ jobs:
           for f in data/*.json; do python3 -m json.tool "$f" > /dev/null; done
           python3 -m json.tool data/nuts2_prosperity.geojson > /dev/null
           node --check js/simulation.js
+          node --check js/power_simulation.js
           node --check js/app.js
           node --check js/paper.js
 

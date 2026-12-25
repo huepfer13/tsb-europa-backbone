@@ -9,13 +9,15 @@ Prüft:
  3. Quellen-Integrität: alle src_XX-Referenzen aus dem deutschen paper.json
     sind in jeder aktiven Sprache identisch vorhanden; data-source-id im
     Paper und in den Dokumenten verweist auf existierende sources.json-IDs.
- 4. docs/<lang>/ enthält alle 6 Konzeptdokumente, nicht leer.
+ 4. docs/<lang>/ enthält alle 7 Konzeptdokumente, nicht leer.
  5. Glossary enthält alle 7 Zielsprachen je Begriff.
- 6. node --check auf js/i18n.js, js/paper.js, js/app.js, js/simulation.js.
- 7. HTML-Coverage-Audit (html.parser): sichtbare Textknoten > 25 Zeichen in
+ 6. HTML-Coverage-Audit (html.parser): sichtbare Textknoten > 25 Zeichen in
     index.html und map.html müssen in einem Element mit data-i18n,
     data-i18n-html oder data-i18n-ignore liegen (außerhalb von script/style/
     code/pre/noscript).
+ 7. HTML-Key-Audit: alle data-i18n*-Keys in map.html/index.html sind im
+    Master (ui.json bzw. paper.json-Fragmente) vorhanden; Quellen-IDs src_01–src_22.
+ 8. node --check auf alle js/*.js (inkl. js/power_simulation.js).
 """
 from __future__ import annotations
 
@@ -34,7 +36,9 @@ REQUIRED_DOCS = [
     "04_Simulation_und_Wohlstandsmodell.md",
     "05_Detailplanung_und_Kostenmodell.md",
     "06_Multi_Utility_und_Topologie_Trassierung.md",
+    "07_Stromverbund_und_HGUE_Simulation.md",
 ]
+REQUIRED_POWER_SOURCE_IDS = ["src_20", "src_21", "src_22"]
 GLOSSARY_LANGS = ["de", "en", "cs", "pl", "fr", "it", "nl"]
 OVERLAYS = ["ui.json", "paper.json", "data_overlay.json"]
 BANNED = ("TODO", "FIXME", "[TODO]", "TBD")
@@ -223,6 +227,27 @@ def main() -> int:
     missing_html = sorted(html_refs - source_ids)
     if missing_html:
         err(f"index.html referenziert unbekannte Quellen: {missing_html}")
+    missing_power_sources = sorted(set(REQUIRED_POWER_SOURCE_IDS) - source_ids)
+    if missing_power_sources:
+        err(f"data/sources.json: Pflichtquellen fehlen: {missing_power_sources}")
+
+    # 3b. HTML-Coverage-Audit: jeder data-i18n*-Key muss im Master existieren
+    master_ui = parsed.get(ROOT / "i18n" / default_lang / "ui.json", {}) or {}
+    master_paper_frags = (parsed.get(ROOT / "i18n" / default_lang / "paper.json", {}) or {}).get("fragments", {}) or {}
+    for html_name in ("map.html", "index.html"):
+        hp = ROOT / html_name
+        if not hp.exists():
+            err(f"Fehlende HTML-Datei: {html_name}")
+            continue
+        htext = hp.read_text(encoding="utf-8")
+        key_attrs = re.findall(r'data-i18n(?:-title|-label)?="([^"]+)"', htext)
+        html_attrs = re.findall(r'data-i18n-html="([^"]+)"', htext)
+        missing_keys = sorted({k for k in key_attrs if k not in master_ui})
+        missing_html_keys = sorted({k for k in html_attrs if k not in master_ui and k not in master_paper_frags})
+        if missing_keys:
+            err(f"{html_name}: data-i18n-Keys fehlen im {default_lang}-Master: {missing_keys[:8]}")
+        if missing_html_keys:
+            err(f"{html_name}: data-i18n-html-Keys fehlen im {default_lang}-Master: {missing_html_keys[:8]}")
 
     # 4. docs/<lang>/ Vollständigkeit
     for lang in active:
@@ -291,18 +316,19 @@ def main() -> int:
             if not str(term.get(lang, "")).strip():
                 err(f"glossary.json: Begriff '{term.get('key')}' fehlt in Sprache '{lang}'")
 
-    # 6. JS-Syntax
-    for js in ["js/i18n.js", "js/paper.js", "js/app.js", "js/simulation.js"]:
-        jp = ROOT / js
-        if not jp.exists():
-            err(f"Fehlende JS-Datei: {js}")
-            continue
+    # 6. JS-Syntax (alle js/*.js inkl. power_simulation.js)
+    js_files = sorted(ROOT.glob("js/*.js"))
+    if not js_files:
+        err("Keine JS-Dateien unter js/ gefunden")
+    for jp in js_files:
+        js = jp.relative_to(ROOT).as_posix()
         try:
             res = subprocess.run(["node", "--check", str(jp)], capture_output=True, text=True, timeout=30)
             if res.returncode != 0:
                 err(f"node --check {js}: {res.stderr.strip()[:300]}")
         except FileNotFoundError:
             warnings.append("node nicht gefunden – JS-Syntaxprüfung übersprungen")
+            break
         except Exception as exc:  # noqa: BLE001
             err(f"node --check {js}: {exc}")
 

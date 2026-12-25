@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "TSB Europe Backbone (freight) · Scientific concept paper",
-    "description": "TSB Europe Backbone (freight) – interactive scientific concept paper with embedded live maps, variant comparison, TCO/BCR calculator, backpressure simulation and NUTS-2 prosperity model."
+    "description": "TSB Europe Backbone (freight) – interactive scientific concept paper with embedded live maps, variant comparison, TCO/BCR calculator, backpressure simulation, power-grid/HVDC layer and NUTS-2 prosperity model."
   },
   "selectors": {
     ".paper-header .kicker": "Interactive scientific concept · As of December 2026",
@@ -75,7 +75,10 @@
     "src_16",
     "src_17",
     "src_18",
-    "src_19"
+    "src_19",
+    "src_20",
+    "src_21",
+    "src_22"
   ],
   "liveKpiAnchors": [
     "a6-damping-pct",
@@ -91,6 +94,9 @@
     "live-timestamp",
     "live-warnings-total",
     "neutral-regions-2055",
+    "power-net-export-de",
+    "power-solar-de",
+    "power-wind-de",
     "pull-regions-2055",
     "rebound-2055",
     "saved-2055",
@@ -306,6 +312,14 @@
     "frag.201.wohlstands-pull-delta-2055-aufhol-impuls-v": "Prosperity Pull Delta 2055: Catch-up impulse vs. straw effect",
     "frag.202.stufe-9-eingesparte-lkw-tag": "Level 9 · trucks saved/day",
     "frag.key_findings": "\n          <div>P1 corridor (base)<strong data-cost=\"p1-capex\">–</strong>CAPEX base, 150 km + 2 knots <span class=\"cite\" data-source-id=\"src_11,src_12\"></span></div>\n          <div>TCO advantage 60 years<strong data-cost=\"p1-tco-adv\">–</strong>TSB P1 A vs. NBS Dresden–Prague (Variant C) <span class=\"cite\" data-source-id=\"src_04,src_14\"></span></div>\n          <div>Simulation 2055<strong data-live=\"saved-2055\" data-live-kpi=\"saved-2055\">–</strong>saved trucks/day including 10% rebound &amp; backpressure</div>\n          <div>NKI present value P1<strong data-cost=\"p1-nki\">–</strong>Base scenario, 60 years, 1.8% discounting <span class=\"cite\" data-source-id=\"src_08,src_17\"></span></div>\n        ",
-    "frag.stat_strip": "\n          <div>Level 9 · trucks saved/day<strong data-live=\"saved-2055\" data-live-kpi=\"saved-2055\">–</strong>including 10% rebound, 2% back pressure</div>\n          <div><span>Ø Motorway utilization in 2055</span><strong><span data-live=\"avg-load-2055-without\" data-live-kpi=\"avg-load-2055-without\">–</span> → <span data-live=\"avg-load-2055-with\" data-live-kpi=\"avg-load-2055-with\">–</span></strong>without TSB → with TSB (live damping active)</div>\n          <div class=\"warn\"><span>Additional burden on highways</span><strong data-live=\"worsened-2055\" data-live-kpi=\"worsened-2055\">–</strong>level 9; in stage 1: <span data-live=\"stage1-worsened\" data-live-kpi=\"stage1-worsened\">–</span></div>\n          <div class=\"magenta\"><span>Terminals with back pressure</span><strong data-live=\"backpressure-2055\" data-live-kpi=\"backpressure-2055\">–</strong>Dresden and Budapest in the standard scenario</div>\n        "
+    "frag.stat_strip": "\n          <div>Level 9 · trucks saved/day<strong data-live=\"saved-2055\" data-live-kpi=\"saved-2055\">–</strong>including 10% rebound, 2% back pressure</div>\n          <div><span>Ø Motorway utilization in 2055</span><strong><span data-live=\"avg-load-2055-without\" data-live-kpi=\"avg-load-2055-without\">–</span> → <span data-live=\"avg-load-2055-with\" data-live-kpi=\"avg-load-2055-with\">–</span></strong>without TSB → with TSB (live damping active)</div>\n          <div class=\"warn\"><span>Additional burden on highways</span><strong data-live=\"worsened-2055\" data-live-kpi=\"worsened-2055\">–</strong>level 9; in stage 1: <span data-live=\"stage1-worsened\" data-live-kpi=\"stage1-worsened\">–</span></div>\n          <div class=\"magenta\"><span>Terminals with back pressure</span><strong data-live=\"backpressure-2055\" data-live-kpi=\"backpressure-2055\">–</strong>Dresden and Budapest in the standard scenario</div>\n        ",
+    "frag.power_51_intro": "The power-grid layer couples the TSB freight corridor with the European electricity grid: 525 kV HVDC edges along the build-out stages (2.0 GW per edge, 1.0 MWp/km guideway PV) meet baseline HVDC links (SuedLink, SuedOstLink, NordLink, NorNed, Baltic Cable, ALEGrO, INELFE) and 380 kV border couplings (DE–PL, DE–CZ, DE–AT, DE–NL, DE–FR). A DC power-flow approximation calculates flows, converter saturation, loop flows and curtailment; TSB traction, gantry cranes and MCS chargers are offset against guideway PV and terminal batteries. All grid and sector parameters are <span class=\"assumption\">[model assumption]</span> <span class=\"cite\" data-source-id=\"src_18,src_20,src_21,src_22\"></span>.",
+    "frag.power_live_strip": "\n          <div class=\"power-live-strip\">\n            <div><span>Wind Germany (live)</span><strong data-live=\"power-wind-de\" data-live-kpi=\"power-wind-de\">–</strong><small data-live=\"power-live-status\">–</small></div>\n            <div><span>Solar Germany (live)</span><strong data-live=\"power-solar-de\" data-live-kpi=\"power-solar-de\">–</strong><small>Energy-Charts API · fallback on outage</small></div>\n            <div><span>Net export Germany (live)</span><strong data-live=\"power-net-export-de\" data-live-kpi=\"power-net-export-de\">–</strong><small>cbet?country=de</small></div>\n          </div>\n        ",
+    "frag.abb_7": "Fig. 7",
+    "frag.abb_7_title": "Power grid &amp; HVDC in stage 5: strong-wind-north load scenario with TSB diamonds and multi-terminal converters",
+    "frag.abb_7_caption": "<strong>Fig. 7:</strong> Stage 5 in the strong-wind-north load scenario (<code>power_preset=wind_north</code>). 525 kV TSB HVDC edges, baseline HVDC, 380 kV coupling lines and multi-terminal converters are enabled. Warning magenta marks overloaded converters and coupling lines with reported curtailment; disruption mode lets individual HVDC edges and converters be switched off for N-1 testing. <span class=\"cite\" data-source-id=\"src_18,src_20,src_21,src_22\"></span>",
+    "frag.quelle_src_20": "<span class=\"src-id\">[21]</span> <strong>Fraunhofer ISE / Energy-Charts.info</strong> (ongoing, retrieved 2026-12-25): <em>Energy-Charts API – public power generation (public_power) and cross-border trading (cbet), no API key.</em> <a href=\"https://api.energy-charts.info/\" target=\"_blank\" rel=\"noopener noreferrer\">https://api.energy-charts.info/</a>",
+    "frag.quelle_src_21": "<span class=\"src-id\">[22]</span> <strong>Federal Network Agency / netzausbau.de</strong> (ongoing): <em>Grid Development Plan (NEP) electricity and grid expansion projects.</em> Rounded HVDC build-out levels (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW); grid model parameters are [model assumption]. <a href=\"https://www.netzausbau.de/\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.netzausbau.de/</a>",
+    "frag.quelle_src_22": "<span class=\"src-id\">[23]</span> <strong>ENTSO-E</strong> (ongoing): <em>Ten-Year Network Development Plan (TYNDP) – European transmission and interconnector planning.</em> Reference for NordLink, NorNed, Baltic Cable, ALEGrO, INELFE and 380 kV border couplings. <a href=\"https://tyndp.entsoe.eu/\" target=\"_blank\" rel=\"noopener noreferrer\">https://tyndp.entsoe.eu/</a>"
   }
 }
