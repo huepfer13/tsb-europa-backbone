@@ -133,7 +133,10 @@
         "src_11",
         "src_12",
         "src_14"
-      ]
+      ],
+      "geology_advantage": "Bündelung entlang A17/D8 – geringstes geologisches Risiko, aber Umweg; 250 m Radius.",
+      "tunnel_avoided_km": 0.0,
+      "min_radius_used_m": 250
     },
     {
       "id": "P1-B",
@@ -141,24 +144,25 @@
       "corridor_title": "P1: Dresden – Prag",
       "stage": 1,
       "variant": "B",
-      "label": "B · Erzgebirgs-Direktquerung",
-      "name": "Hybride Mittelgebirgs-Abkürzung (Erzgebirge)",
+      "label": "B · Geologisch-topologische Kontur-Trasse (Erzgebirge)",
+      "name": "Geologisch-topologische Kontur-Trasse Erzgebirge",
       "mode": "tsb",
       "length_km": 132.0,
       "max_gradient_pct": 9.8,
       "min_radius_m": 45,
       "tunnel_km": 0.0,
       "construction_years": 4.5,
-      "planning_status": "Neue Trasse durch das Erzgebirge; Raumordnung, UVP und grenzüberschreitende Abstimmung erforderlich, keine Bündelung mit Autobahn.",
-      "planning_assessment": "Nutzt die 10-%-Steigungsfähigkeit und den 45-m-Radius für eine direkte Linienführung ohne Basistunnel; höhere Eingriffs- und Genehmigungsrisiken.",
+      "planning_status": "Neue Trasse als Kontur-Trasse entlang tragfähiger Höhenlinien und Felsrücken des Erzgebirges; umkurrt kleinräumig Hochwasserzonen des Elbtals, Karst-/Störzonen, Rutschhänge und Naturschutzflächen. UVP und DE/CZ-Abstimmung erforderlich.",
+      "planning_assessment": "Nutzt 45 m Mindestradius und bis zu 10 % Steigung für eine geschwungene Linienführung ohne Basistunnel; vermeidet 30,4 km Tunnel der Schienenreferenz C und senkt das geologische Kostenrisiko deutlich.",
       "pros": [
         "Kürzeste TSB-Verbindung (~132 km)",
-        "Kein Basistunnel nötig (10 % Steigung, 45 m Radius)",
-        "Starke Entlastung des Erzgebirgs-Transits"
+        "Kein 30,4-km-Basistunnel – 45 m Radius, bis 10 % Steigung",
+        "Geringeres geologisches Kostenrisiko als Variante C"
       ],
       "cons": [
         "Neue Trasse im Mittelgebirge (UVP, Naturschutz)",
-        "Höhere CAPEX pro km (+25 %)"
+        "CAPEX +25 % pro km gegenüber Bündelung",
+        "Aufwendigere Trassenoptimierung und Baugrundaufklärung"
       ],
       "color": "#f59e0b",
       "dash_array": "10 5",
@@ -178,24 +182,72 @@
           13.702
         ],
         [
+          50.974,
+          13.7078
+        ],
+        [
+          51.0241,
+          13.7328
+        ],
+        [
           50.95,
           13.74
+        ],
+        [
+          50.9391,
+          13.7923
+        ],
+        [
+          50.8002,
+          13.8103
         ],
         [
           50.78,
           13.86
         ],
         [
+          50.6814,
+          13.8815
+        ],
+        [
+          50.7092,
+          13.9361
+        ],
+        [
           50.62,
           13.96
+        ],
+        [
+          50.6074,
+          14.0207
+        ],
+        [
+          50.4715,
+          14.0423
         ],
         [
           50.45,
           14.1
         ],
         [
+          50.3345,
+          14.1675
+        ],
+        [
+          50.3274,
+          14.2887
+        ],
+        [
           50.22,
           14.36
+        ],
+        [
+          50.1956,
+          14.459
+        ],
+        [
+          50.0641,
+          14.5051
         ],
         [
           50.032,
@@ -206,13 +258,20 @@
         "src_01",
         "src_11",
         "src_12",
-        "src_14"
+        "src_14",
+        "src_19"
       ],
       "model_assumptions": [
         "src_11",
         "src_12",
-        "src_14"
-      ]
+        "src_14",
+        "src_19"
+      ],
+      "geology_advantage": "Konturführung folgt tragfähigen Höhenlinien/Felsrücken, umkurrt Elbtal-Hochwasserzonen, Störzonen, Rutschhänge und Schutzgebiete kleinräumig – kein Erzgebirgsbasistunnel nötig.",
+      "tunnel_avoided_km": 30.4,
+      "min_radius_used_m": 45,
+      "geometry_length_km": 163.0,
+      "gradient_uses_10pct": true
     },
     {
       "id": "P1-C",
@@ -283,7 +342,10 @@
         "src_04b",
         "src_05"
       ],
-      "model_assumptions": []
+      "model_assumptions": [],
+      "geology_advantage": "Konventionelle Schienen-NBS mit 30,4 km Erzgebirgsbasistunnel; erzwingt gerade Linienführung (3.000 m Radius).",
+      "tunnel_avoided_km": 0.0,
+      "min_radius_used_m": 3000
     },
     {
       "id": "P2-A",
@@ -362,7 +424,10 @@
         "src_11",
         "src_12",
         "src_14"
-      ]
+      ],
+      "geology_advantage": "Bündelung entlang A6/D5 – robuste Linienführung, 220 m Radius; keine Tunnelvermeidung gegenüber C.",
+      "tunnel_avoided_km": 0.0,
+      "min_radius_used_m": 220
     },
     {
       "id": "P2-B",
@@ -370,20 +435,20 @@
       "corridor_title": "P2: Nürnberg (Feucht/GVZ) – Pilsen – Prag",
       "stage": 2,
       "variant": "B",
-      "label": "B · Oberpfalz-Böhmerwald-Abkürzung",
-      "name": "Hybride Direkttrasse Oberpfalz – Böhmerwald",
+      "label": "B · Geologisch-topologische Kontur-Trasse (Böhmerwald)",
+      "name": "Geologisch-topologische Kontur-Trasse Oberpfalz – Böhmerwald",
       "mode": "tsb",
       "length_km": 254.0,
       "max_gradient_pct": 9.9,
       "min_radius_m": 45,
       "tunnel_km": 0.0,
       "construction_years": 5.5,
-      "planning_status": "Neue Trasse durch Oberpfalz und Böhmerwald; UVP, FFH-Prüfung und Raumordnung notwendig.",
-      "planning_assessment": "Kürzeste Verbindung, technisch durch 10 % Steigung und 45 m Radius ohne Basistunnel machbar; ökologisch sensibler Korridor.",
+      "planning_status": "Neue Trasse als Kontur-Trasse durch Oberpfalz und Böhmerwald; umkurrt Karst-/Störzonen, Rutschhänge, Hochwasserzonen und FFH-/Naturschutzflächen kleinräumig. UVP und Raumordnung erforderlich.",
+      "planning_assessment": "Ersetzt die gerade Linienführung der Schienenreferenz C durch eine topografieangepasste Kurvenführung mit 45 m Radius und bis 10 % Steigung; vermeidet 35 km Tunnel und verteilt das geologische Risiko auf kurze Kunstbauwerke.",
       "pros": [
         "~28 km kürzer als Variante A",
-        "Schnellere Reisezeit Nürnberg–Prag",
-        "Kein Basistunnel erforderlich"
+        "Vermeidet 35 km Tunnel der Schienenreferenz C",
+        "45 m Radius und 10 % Steigung ermöglichen direkte Konturführung"
       ],
       "cons": [
         "Neue Trasse im Böhmerwald (Naturschutz/FFH)",
@@ -408,28 +473,84 @@
           11.115
         ],
         [
+          49.4089,
+          11.1583
+        ],
+        [
+          49.3995,
+          11.2997
+        ],
+        [
           49.42,
           11.35
+        ],
+        [
+          49.4371,
+          11.5485
+        ],
+        [
+          49.4996,
+          11.6583
         ],
         [
           49.52,
           11.85
         ],
         [
+          49.5784,
+          11.9821
+        ],
+        [
+          49.5855,
+          12.2112
+        ],
+        [
           49.64,
           12.35
+        ],
+        [
+          49.6607,
+          12.5479
+        ],
+        [
+          49.7354,
+          12.6588
         ],
         [
           49.76,
           12.85
         ],
         [
+          49.7946,
+          12.9807
+        ],
+        [
+          49.7977,
+          13.2123
+        ],
+        [
           49.83,
           13.35
         ],
         [
+          49.8534,
+          13.5815
+        ],
+        [
+          49.9232,
+          13.7254
+        ],
+        [
           49.95,
           13.95
+        ],
+        [
+          49.9876,
+          14.1301
+        ],
+        [
+          49.9966,
+          14.4129
         ],
         [
           50.032,
@@ -440,13 +561,20 @@
         "src_01",
         "src_11",
         "src_12",
-        "src_14"
+        "src_14",
+        "src_19"
       ],
       "model_assumptions": [
         "src_11",
         "src_12",
-        "src_14"
-      ]
+        "src_14",
+        "src_19"
+      ],
+      "geology_advantage": "Geschwungene Kontur-Trasse an Geländekanten und Felsrücken; umgeht Böhmerwald-Störzonen, Rutschhänge und Schutzgebiete – 35 km Tunnel der Referenz C entfallen.",
+      "tunnel_avoided_km": 35.0,
+      "min_radius_used_m": 45,
+      "geometry_length_km": 268.4,
+      "gradient_uses_10pct": true
     },
     {
       "id": "P2-C",
@@ -519,7 +647,10 @@
       ],
       "model_assumptions": [
         "src_12"
-      ]
+      ],
+      "geology_advantage": "Konventionelle Schienen-NBS/ABS mit 35 km Tunnel; 3.000 m Radius, lange Bauzeit.",
+      "tunnel_avoided_km": 0.0,
+      "min_radius_used_m": 3000
     },
     {
       "id": "P3-A",
@@ -594,7 +725,10 @@
         "src_11",
         "src_12",
         "src_14"
-      ]
+      ],
+      "geology_advantage": "Bündelung entlang A6/A81 – geringstes Eingriffsrisiko, 220 m Radius.",
+      "tunnel_avoided_km": 0.0,
+      "min_radius_used_m": 220
     },
     {
       "id": "P3-B",
@@ -602,20 +736,20 @@
       "corridor_title": "P3: Nürnberg – Heilbronn – Stuttgart (Kornwestheim)",
       "stage": 2,
       "variant": "B",
-      "label": "B · Frankenhöhe-Direkttrasse",
-      "name": "Hybride Direkttrasse über die Frankenhöhe",
+      "label": "B · Geologisch-topologische Kontur-Trasse (Frankenhöhe)",
+      "name": "Geologisch-topologische Kontur-Trasse über die Frankenhöhe",
       "mode": "tsb",
       "length_km": 184.0,
       "max_gradient_pct": 9.7,
       "min_radius_m": 45,
       "tunnel_km": 0.0,
       "construction_years": 4.5,
-      "planning_status": "Neue Trasse über die Frankenhöhe; Raumordnung und UVP erforderlich, keine Autobahnbündelung.",
-      "planning_assessment": "Kürzeste und technisch anspruchsvolle Variante; 10 % Steigung und 45 m Radius ermöglichen direkte Linienführung ohne Tunnel.",
+      "planning_status": "Neue Trasse als Kontur-Trasse über die Frankenhöhe; umkurrt Rutschhänge, Störzonen, Hochwasserzonen und Schutzgebiete kleinräumig. Raumordnung und UVP erforderlich, keine Autobahnbündelung.",
+      "planning_assessment": "Kürzeste und geologisch angepasste Variante: 45 m Radius und bis 9,7 % Steigung erlauben eine geschwungene Linienführung ohne Tunnel; vermeidet die langen Baustellen und Rebound-Effekte der Referenz C.",
       "pros": [
         "~21 km kürzer als Variante A",
-        "Entlastung des Weinsberger Kreuzes",
-        "Kein Tunnel nötig"
+        "Keine Tunnel und keine langjährigen Autobahn-Baustellen",
+        "Entlastung des Weinsberger Kreuzes"
       ],
       "cons": [
         "Neue Trasse in sensibler Landschaft",
@@ -640,24 +774,72 @@
           11.115
         ],
         [
+          49.3604,
+          11.0872
+        ],
+        [
+          49.3728,
+          10.9833
+        ],
+        [
           49.35,
           10.95
+        ],
+        [
+          49.3324,
+          10.7918
+        ],
+        [
+          49.2707,
+          10.7028
         ],
         [
           49.25,
           10.55
         ],
         [
+          49.2134,
+          10.4123
+        ],
+        [
+          49.2045,
+          10.1933
+        ],
+        [
           49.17,
           10.05
+        ],
+        [
+          49.1466,
+          9.8755
+        ],
+        [
+          49.0767,
+          9.7692
         ],
         [
           49.05,
           9.6
         ],
         [
+          48.9899,
+          9.5408
+        ],
+        [
+          48.9952,
+          9.414
+        ],
+        [
           48.94,
           9.35
+        ],
+        [
+          48.9388,
+          9.2731
+        ],
+        [
+          48.8654,
+          9.2573
         ],
         [
           48.859,
@@ -668,13 +850,20 @@
         "src_01",
         "src_11",
         "src_12",
-        "src_14"
+        "src_14",
+        "src_19"
       ],
       "model_assumptions": [
         "src_11",
         "src_12",
-        "src_14"
-      ]
+        "src_14",
+        "src_19"
+      ],
+      "geology_advantage": "Folgt Geländekanten der Frankenhöhe, umkurrt Rutschhänge, Störzonen und Schutzgebiete; keine Tunnel, keine langwierigen Autobahnausbau-Baustellen.",
+      "tunnel_avoided_km": 0.0,
+      "min_radius_used_m": 45,
+      "geometry_length_km": 165.6,
+      "gradient_uses_10pct": true
     },
     {
       "id": "P3-C",
@@ -747,7 +936,10 @@
       ],
       "model_assumptions": [
         "src_14"
-      ]
+      ],
+      "geology_advantage": "Konventionelle Referenz aus 6-streifigem Autobahnausbau und Schienenausbau; 250 m Radius, keine Tunnel.",
+      "tunnel_avoided_km": 0.0,
+      "min_radius_used_m": 250
     }
   ],
   "source_ids": [
@@ -758,7 +950,8 @@
     "src_06",
     "src_11",
     "src_12",
-    "src_14"
+    "src_14",
+    "src_19"
   ],
   "sources_file": "data/sources.json"
 }

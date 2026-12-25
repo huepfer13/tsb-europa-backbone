@@ -45,6 +45,7 @@
         <li><a href="#kapitel-3"><span>3</span> Flussanalyse &amp; Modal Split</a></li>
         <li><a href="#kapitel-4"><span>4</span> Linienplanung P1–P3</a></li>
         <li><a href="#kapitel-5"><span>5</span> Kosten, TCO &amp; NKI</a></li>
+        <li><a href="#multi-utility"><span>5.1</span> Multi-Utility-Korridor</a></li>
         <li><a href="#kapitel-6"><span>6</span> Simulation &amp; N-1</a></li>
         <li><a href="#kapitel-7"><span>7</span> Wohlstand &amp; Pull-Faktor</a></li>
         <li><a href="#kapitel-8"><span>8</span> Governance &amp; Fahrplan</a></li>
@@ -193,23 +194,24 @@
       <section id="kapitel-4" class="chapter">
         <div class="chapter-num">4</div>
         <h2>Detail-Linienplanung und Variantenvergleich: P1, P2 und P3</h2>
-        <p>Für die drei Kernkorridore werden jeweils drei Varianten verglichen: <strong>A</strong> als Bündelung mit der Autobahn, <strong>B</strong> als hybride Mittelgebirgs-Direktquerung, die die TSB-spezifischen 10 % Steigung und den 45-m-Radius für eine Linienführung ohne Basistunnel nutzt <span class="cite" data-source-id="src_01"></span>, und <strong>C</strong> als konventionelle Referenz (Schiene bzw. bei P3 sechsstreifiger Autobahnausbau plus Schienenausbau). Die CAPEX-Werte für TSB-Varianten folgen dem Basisansatz von 22,5 Mio. €/km (Bandbreite 20–25 Mio. €/km, +25 % im Mittelgebirge) zuzüglich 150 Mio. € je Großknoten (Bandbreite 120–180 Mio. €) <span class="cite" data-source-id="src_11,src_12,src_13"></span>. Der kritische Gegenpol aus dem dichten Bestand (20–30 Mio. €/km, Berlin-Spandau 592,1–888,1 Mio. €) ist im Rechner als Sensitivität bis 35 Mio. €/km abbildbar <span class="cite" data-source-id="src_03"></span>.</p>
+        <p>Für die drei Kernkorridore werden jeweils drei Varianten verglichen: <strong>A</strong> als Bündelung mit der Autobahn, <strong>B</strong> als <strong>geologisch-topologische Kontur-Trasse</strong>, die die TSB-spezifischen 10 % Steigung und den 45-m-Radius für eine geschwungene Linienführung entlang tragfähiger Höhenlinien und Geländekanten ohne Basistunnel nutzt <span class="cite" data-source-id="src_01,src_19"></span>, und <strong>C</strong> als konventionelle Referenz (Schiene bzw. bei P3 sechsstreifiger Autobahnausbau plus Schienenausbau). Die CAPEX-Werte für TSB-Varianten folgen dem Basisansatz von 22,5 Mio. €/km (Bandbreite 20–25 Mio. €/km, +25 % im Mittelgebirge) zuzüglich 150 Mio. € je Großknoten (Bandbreite 120–180 Mio. €) <span class="cite" data-source-id="src_11,src_12,src_13"></span>. Der kritische Gegenpol aus dem dichten Bestand (20–30 Mio. €/km, Berlin-Spandau 592,1–888,1 Mio. €) ist im Rechner als Sensitivität bis 35 Mio. €/km abbildbar <span class="cite" data-source-id="src_03"></span>.</p>
         <table class="data-table compact">
           <caption>Tab. 2: Variantenvergleich der Kernkorridore (CAPEX in Mio. €, Bandbreite in Klammern)</caption>
           <thead><tr><th>Korridor</th><th>Var.</th><th>Länge</th><th>max. Steigung</th><th>CAPEX Basis (Bandbreite)</th><th>Bauzeit</th><th>Quellen</th></tr></thead>
           <tbody>
             <tr><td rowspan="3"><strong>P1 Dresden–Prag</strong></td><td>A · Bündelung A17/D8</td><td>150 km</td><td>4,0 %</td><td>3.675 (3.240–4.110)</td><td>3,5 J.</td><td><span class="cite" data-source-id="src_11,src_12"></span></td></tr>
-            <tr><td>B · Erzgebirgs-Direktquerung</td><td>132 km</td><td>9,8 %</td><td>4.013 (3.540–4.485)</td><td>4,5 J.</td><td><span class="cite" data-source-id="src_01,src_12"></span></td></tr>
+            <tr><td>B · Geologisch-topologische Kontur-Trasse</td><td>132 km</td><td>9,8 %</td><td>4.013 (3.540–4.485)</td><td>4,5 J.</td><td><span class="cite" data-source-id="src_01,src_12,src_19"></span></td></tr>
             <tr><td>C · NBS Erzgebirgsbasistunnel</td><td>131 km</td><td>2,5 %</td><td>6.800 (5.600–8.000)</td><td>12 J.</td><td><span class="cite" data-source-id="src_04,src_04b"></span></td></tr>
             <tr><td rowspan="3"><strong>P2 Nürnberg–Pilsen–Prag</strong></td><td>A · Bündelung A6/D5</td><td>282 km</td><td>4,5 %</td><td>6.795 (6.000–7.590)</td><td>5,0 J.</td><td><span class="cite" data-source-id="src_11,src_12"></span></td></tr>
-            <tr><td>B · Oberpfalz-Böhmerwald</td><td>254 km</td><td>9,9 %</td><td>7.594 (6.710–8.478)</td><td>5,5 J.</td><td><span class="cite" data-source-id="src_01,src_12"></span></td></tr>
+            <tr><td>B · Geologisch-topologische Kontur-Trasse</td><td>254 km</td><td>9,9 %</td><td>7.594 (6.710–8.478)</td><td>5,5 J.</td><td><span class="cite" data-source-id="src_01,src_12,src_19"></span></td></tr>
             <tr><td>C · NBS/ABS Nürnberg–Prag</td><td>295 km</td><td>2,0 %</td><td>11.000 (9.500–12.500)</td><td>12 J.</td><td><span class="cite" data-source-id="src_04,src_05"></span></td></tr>
             <tr><td rowspan="3"><strong>P3 Nürnberg–Stuttgart</strong></td><td>A · Bündelung A6/A81</td><td>205 km</td><td>4,5 %</td><td>4.913 (4.340–5.485)</td><td>4,0 J.</td><td><span class="cite" data-source-id="src_11,src_12"></span></td></tr>
-            <tr><td>B · Frankenhöhe-Direkttrasse</td><td>184 km</td><td>9,7 %</td><td>5.475 (4.840–6.110)</td><td>4,5 J.</td><td><span class="cite" data-source-id="src_01,src_12"></span></td></tr>
+            <tr><td>B · Geologisch-topologische Kontur-Trasse</td><td>184 km</td><td>9,7 %</td><td>5.475 (4.840–6.110)</td><td>4,5 J.</td><td><span class="cite" data-source-id="src_01,src_12,src_19"></span></td></tr>
             <tr><td>C · A6/A81-Ausbau + Schiene</td><td>205 km</td><td>4,5 %</td><td>3.000 (2.400–3.600)</td><td>9 J.</td><td><span class="cite" data-source-id="src_05,src_06"></span></td></tr>
           </tbody>
         </table>
-        <p><strong>Planungsrechtliche Abwägung:</strong> Variante A ist wegen der Bündelung mit bestehenden Autobahntrassen planungsrechtlich am schnellsten und konfliktärmsten, erkauft sich diesen Vorteil aber mit längeren Strecken. Variante B ist kürzer und kommt ohne Basistunnel aus, löst jedoch UVP- und Naturschutzverfahren in sensiblen Mittelgebirgen (Erzgebirge, Böhmerwald, Frankenhöhe) aus. Variante C ist die konventionelle Referenz: Bei P1 und P2 Schienen-Neubaustrecken mit sehr hohem CAPEX und ~12 Jahren Bauzeit, bei P3 ein Straßen-/Schienenausbau, der günstiger im CAPEX ist, aber jahrelange Baustellen und Rebound-Effekte mit sich bringt. Die Karte stellt alle neun Varianten als eigenen Layer dar; Klick auf eine Linie öffnet Länge, Steigung, CAPEX, Bauzeit, Planungsstatus und Quellen.</p>
+        <p><strong>Geologisch-topologische Kontur-Trassierung (Variante B):</strong> Konventionelle Schienen-Neubaustrecken erzwingen wegen Rad-Schiene-Führung und Geschwindigkeit Kurvenradien von 1.500–4.000 m und meist nur 1,25–4 % Steigung. Trifft die fast gerade Linie auf Karst, Grundwasserleiter, Rutschhänge, Hochwasserzonen oder teures Bauland, bleiben oft nur Milliarden-Tunnel. TSB kann mit 45 m Mindestradius und bis zu 10 % Steigung der Geologie folgen <span class="cite" data-source-id="src_01,src_19"></span>: Die Kontur-Trasse umkurrt das Elbtal-Hochwassergebiet, Störzonen, Rutschhänge und Naturschutzflächen kleinräumig, verläuft entlang tragfähiger Höhenlinien und vermeidet bei P1 den 30,4 km langen Erzgebirgsbasistunnel sowie bei P2 35 km Tunnel der Schienenreferenz C. Der Preis sind längere Kurven, aufwendigere Trassenoptimierung und +25 % CAPEX pro km im Mittelgebirge <span class="cite" data-source-id="src_12,src_19"></span>.</p>
+        <p><strong>Planungsrechtliche Abwägung:</strong> Variante A ist wegen der Bündelung mit bestehenden Autobahntrassen planungsrechtlich am schnellsten und konfliktärmsten, erkauft sich diesen Vorteil aber mit längeren Strecken. Variante B ist kürzer und kommt ohne Basistunnel aus, löst jedoch UVP- und Naturschutzverfahren in sensiblen Mittelgebirgen (Erzgebirge, Böhmerwald, Frankenhöhe) aus. Variante C ist die konventionelle Referenz: Bei P1 und P2 Schienen-Neubaustrecken mit sehr hohem CAPEX und ~12 Jahren Bauzeit, bei P3 ein Straßen-/Schienenausbau, der günstiger im CAPEX ist, aber jahrelange Baustellen und Rebound-Effekte mit sich bringt. Die Karte stellt alle neun Varianten als eigenen Layer dar; Klick auf eine Linie öffnet Länge, Steigung, CAPEX, Bauzeit, Planungsstatus, Geologie-Vorteil, vermiedene Tunnelkilometer, genutzten Mindestradius und Quellen.</p>
 
         <figure class="interactive-map-figure" id="figur-4">
           <div class="figure-head">
@@ -224,7 +226,7 @@
           <div class="map-shell">
             <iframe id="fig4Map" class="map-frame" title="Abbildung 4: Variantenvergleich der Korridore P1, P2 und P3 mit Alternativrouten A, B und C" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=1&amp;focus=p1&amp;layers=tsb,highways,terminals,routes&amp;routes=p1"></iframe>
           </div>
-          <figcaption><strong>Abb. 4:</strong> Variantenumschalter direkt über der Karte: A = Autobahn-Bündelung (cyan), B = hybride Direktquerung (amber, gestrichelt), C = konventionelle Referenz (violett, gepunktet). Die Karte zeigt zusätzlich die in der Stufe aktiven TSB-Piloten, Autobahnen und Terminals. <span class="cite" data-source-id="src_01,src_04,src_05"></span></figcaption>
+          <figcaption><strong>Abb. 4:</strong> Variantenumschalter direkt über der Karte: A = Autobahn-Bündelung (cyan), B = geologisch-topologische Kontur-Trasse (amber, geschwungen/gestrichelt), C = konventionelle Referenz (violett, gepunktet). Die Karte zeigt zusätzlich die in der Stufe aktiven TSB-Piloten, Autobahnen und Terminals. <span class="cite" data-source-id="src_01,src_04,src_05,src_19"></span></figcaption>
         </figure>
       </section>
 
@@ -278,9 +280,16 @@
                 <input id="calcPrice" type="range" min="15" max="50" step="0.5" value="26" />
                 <small>Vergleichsmaßstab LKW-Maut 34,8 ct/km (2026) <span class="cite" data-source-id="src_07"></span></small>
               </label>
+              <fieldset class="calc-options">
+                <legend>Multi-Utility-Optionen <span class="assumption">[Modellannahme]</span> <span class="cite" data-source-id="src_18"></span></legend>
+                <label><input type="checkbox" id="muPv" /> PV-Erträge <small>+19,95 Mio. €/a</small></label>
+                <label><input type="checkbox" id="muHgv" /> HGÜ-Kofinanzierung <small>−300 Mio. € CAPEX</small></label>
+                <label><input type="checkbox" id="muFiber" /> Dark-Fiber-Pacht <small>+6,0 Mio. €/a</small></label>
+              </fieldset>
             </div>
             <div class="calc-results" aria-live="polite">
-              <div class="calc-result"><span>CAPEX P1</span><strong id="calcResCapex">–</strong></div>
+              <div class="calc-result"><span>CAPEX P1 (brutto)</span><strong id="calcResCapex">–</strong></div>
+              <div class="calc-result"><span>Effektiver Netto-CAPEX</span><strong id="calcResNetCapex">–</strong></div>
               <div class="calc-result"><span>OPEX p. a. (2,2 %)</span><strong id="calcResOpex">–</strong></div>
               <div class="calc-result"><span>Erlös p. a. (Trassenpreis)</span><strong id="calcResRevenue">–</strong></div>
               <div class="calc-result"><span>Betriebsüberschuss p. a.</span><strong id="calcResSurplus">–</strong></div>
@@ -294,6 +303,44 @@
           </div>
           <p class="calc-note" id="calcNote">–</p>
         </div>
+        <div class="subchapter" id="multi-utility">
+          <span class="fig-label">Unterkapitel 5.1</span>
+          <h3>Multi-Utility-Infrastrukturkorridor</h3>
+          <p>Die elevierte Trasse wird zur <strong>refinanzierbaren Infrastruktur-Plattform</strong>: Güterverkehr, Übertragungsnetzbetreiber, Telekommunikationsanbieter und kommunale Versorger teilen Tiefbau, Genehmigung und Grundeigentum. Alle Kennzahlen in diesem Unterkapitel sind <span class="cite" data-source-id="src_18"></span> und im Rechner oben über die drei Checkboxen live zuschaltbar; sie sind keine Zusagen Dritter.</p>
+          <div class="mu-grid">
+            <div class="mu-card">
+              <span class="mu-tag">PV · 750 V DC</span>
+              <h4>Photovoltaik am Fahrweg</h4>
+              <p><strong>0,8–1,2 MWp/km</strong> bifaziale Module an den Fahrwegflanken bzw. als leichte Teilüberdachung, DC/DC-gekoppelt an die 750-V-Unterwerke. Für P1 (150 km) rund <strong>120–180 GWh/Jahr</strong>, Eigenstromdeckung und Witterungsschutz (Schnee, Eis, Laub). Windlast in der Pfeilerstatik und blendfreies Glas entlang von Autobahnen sind Pflicht.</p>
+            </div>
+            <div class="mu-card">
+              <span class="mu-tag">HGÜ · 525 kV</span>
+              <h4>Stromtrassen-Kopplung</h4>
+              <p>Bevorzugt im gemeinsamen <strong>Pfeiler-Trassengraben</strong>, alternativ im Hohlkastenträger. Ein Genehmigungsverfahren, eine Schneise, zwei Engpässe – Kofinanzierung durch <strong>50Hertz, TenneT, Amprion und TransnetBW</strong>. Modellannahme: <strong>2,0 Mio. €/km</strong> (Bandbreite 1,0–3,0) bzw. 300 Mio. € für P1. Statische HGÜ-Magnetfelder sind für die TSB-Leittechnik besser beherrschbar als 50-Hz-Wechselfelder; Wartungszugänge bleiben getrennt.</p>
+            </div>
+            <div class="mu-card">
+              <span class="mu-tag">Dark Fiber</span>
+              <h4>Hochgeschwindigkeits-LWL</h4>
+              <p>Zusätzliche Leerrohrverbände im Hohlkastenträger parallel zur TSB-Steuerungsfaser: baggersicheres Ultra-Low-Latency-Backbone zwischen Wirtschaftsräumen. Modellannahme: <strong>40.000 €/km/Jahr</strong> Pacht (25.000–70.000) → <strong>6,0 Mio. €/Jahr</strong> für P1.</p>
+            </div>
+            <div class="mu-card">
+              <span class="mu-tag">Wärme · punktuell</span>
+              <h4>Lokale Wärmenetze / Anergienetze</h4>
+              <p>Nur auf <strong>5–25 km</strong> langen Ballungsraum- und Gewerbepark-Abschnitten (Abwärme, Müllheizkraftwerke, Rechenzentren, Geothermie), z. B. Richtung Nürnberg/Feucht – als kalte Nahwärme mit geringen Verlusten. <strong>Keine</strong> klassische Fernwärme über 300-km-Fernstrecken; im P1-Standardrechner daher nicht angesetzt.</p>
+            </div>
+            <div class="mu-card">
+              <span class="mu-tag">SHM · Lebensdauer</span>
+              <h4>Structural Health Monitoring</h4>
+              <p>Neutrale, integrierte Pfeiler-Sensorik (Schwingung, Neigung, Setzung) erkennt Fundamentsetzungen, Eigenfrequenzverschiebungen und Temperaturspannungen prädiktiv – zur Absicherung der <strong>60–80-jährigen Lebensdauer</strong>. Kosten sind in der OPEX-Annahme enthalten <span class="cite" data-source-id="src_18"></span>.</p>
+            </div>
+            <div class="mu-card mu-highlight">
+              <span class="mu-tag">Kombiniert · P1</span>
+              <h4>Wirkung im Rechner</h4>
+              <p>Alle drei Optionen zusammen senken den effektiven Netto-CAPEX von <strong>24,5 auf 22,5 Mio. €/km</strong> (inkl. Knoten), erhöhen die Erlöse auf 174,1 Mio. €/Jahr und verkürzen die Amortisation von <strong>54,6 auf 33,8 Jahre</strong>; der TCO-Vorteil gegenüber der Schienenreferenz steigt auf 18,9 Mrd. €. Der gesellschaftliche NKI-Barwert verbessert sich durch die HGÜ-Kofinanzierung auf +901,6 Mio. € (PV-/Fiber-Erlöse sind private Erlöse und werden nicht doppelt als NKI-Nutzen verbucht).</p>
+            </div>
+          </div>
+        </div>
+
         <div class="callout">
           <div class="callout-title">Wohlfahrtsökonomische Einordnung</div>
           <p>Der NKI-Barwert im Basis-Szenario liegt bei <strong data-cost="p1-nki">–</strong> (CAPEX 3.675 Mio. €; jährlicher Nutzen 191,4 Mio. € aus 410.130 t CO₂-Einsparung zu 300 €/t und 0,12 €/LKW-km externen Kosten; Barwertfaktor 36,51) <span class="cite" data-source-id="src_08,src_17"></span>. Mit 25 % Risiko-Puffer wird er negativ. Die wichtigsten Stellschrauben sind Baukosten, Verlagerungsquote und CO₂-Preis – genau deshalb ist eine offene Sensitivitätsrechnung einer einzelnen „Schönwetter-Zahl“ vorzuziehen. Die Autobahn-Erhaltung (60 % Anteil, +69 % Zuwachs) und externe Kosten sind langfristig in jede Alternativenprüfung einzubeziehen <span class="cite" data-source-id="src_06"></span>.</p>
@@ -412,11 +459,13 @@
           <li id="quelle-src_15"><span class="src-id">[16]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>Fluss-, Terminal- und Kapazitätsparameter der Simulation.</em> 1 LKW-Äquivalent = 1,5 TEU; Kantenkapazität 15.000 + 52 × km; Trichter-Raten 30 % / 12 %; Rebound-Standard 10 %; Terminalkapazitäten als Planungsannahmen. <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md" target="_blank" rel="noopener noreferrer">docs/04_Simulation_und_Wohlstandsmodell.md</a></li>
           <li id="quelle-src_16"><span class="src-id">[17]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>Gravitations-/Pull-Modell (250-km-Radius, NUTS-2-BIP/KKS).</em> <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md" target="_blank" rel="noopener noreferrer">docs/04_Simulation_und_Wohlstandsmodell.md</a></li>
           <li id="quelle-src_17"><span class="src-id">[18]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>TCO-/NKI-Rechner (60 Jahre, 1,8 % Diskontierung, 0,72 kg CO₂/LKW-km, 0,12 €/LKW-km externe Kosten, 350 Betriebstage).</em> <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md" target="_blank" rel="noopener noreferrer">docs/05_Detailplanung_und_Kostenmodell.md</a></li>
+          <li id="quelle-src_18"><span class="src-id">[19]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>Multi-Utility-Kofinanzierung: PV 1,0 MWp/km (0,8–1,2), 950 Volllaststunden, 0,14 €/kWh; HGÜ 525 kV 2,0 Mio. €/km (1,0–3,0); Dark Fiber 40.000 €/km/Jahr (25.000–70.000); lokale Wärme 5–25 km, 0,8 Mio. €/km/Jahr; SHM in OPEX.</em> <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/06_Multi_Utility_und_Topologie_Trassierung.md" target="_blank" rel="noopener noreferrer">docs/06_Multi_Utility_und_Topologie_Trassierung.md</a></li>
+          <li id="quelle-src_19"><span class="src-id">[20]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>Geologisch-topologische Kontur-Trassierung (Variante B): 45 m Mindestradius, 10 % Steigung, vermiedene Tunnel P1 30,4 km / P2 35,0 km / P3 0 km.</em> <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/06_Multi_Utility_und_Topologie_Trassierung.md" target="_blank" rel="noopener noreferrer">docs/06_Multi_Utility_und_Topologie_Trassierung.md</a></li>
         </ol>
       </section>
 
       <footer class="paper-footer">
-        <p><strong>TSB Europa-Backbone (Güterverkehr)</strong> · Working Paper 1.0 · Interaktives Konzept mit Live-Daten, Simulation und offenem Quellenmodell. Die Karte ist als eigenständige Engine unter <a href="map.html">map.html</a> verfügbar; die Konzeptdokumente 01–05 liegen in <code>docs/</code> und sind über „Konzept &amp; Konsortium“ in der Vollbildkarte abrufbar.</p>
+        <p><strong>TSB Europa-Backbone (Güterverkehr)</strong> · Working Paper 1.0 · Interaktives Konzept mit Live-Daten, Simulation und offenem Quellenmodell. Die Karte ist als eigenständige Engine unter <a href="map.html">map.html</a> verfügbar; die Konzeptdokumente 01–06 liegen in <code>docs/</code> und sind über „Konzept &amp; Konsortium“ in der Vollbildkarte abrufbar.</p>
         <p class="footer-note">Hinweis: Dieses Papier ist ein Planungs- und Diskussionsbeitrag. Kosten, Wirkungen und regionale Indizes sind Modellrechnungen mit offengelegten Annahmen, keine amtlichen Prognosen oder Ausschreibungsergebnisse.</p>
       </footer>
     </main>

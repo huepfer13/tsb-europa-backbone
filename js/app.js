@@ -16,7 +16,8 @@
     { id: 'docTab02', url: 'docs/02_Europa_Netztopologie_und_Ausbaustufen.md', label: 'Netztopologie & Ausbaustufen' },
     { id: 'docTab03', url: 'docs/03_Konsortium_und_Governance.md', label: 'Konsortium & Governance' },
     { id: 'docTab04', url: 'docs/04_Simulation_und_Wohlstandsmodell.md', label: 'Simulation & Wohlstand' },
-    { id: 'docTab05', url: 'docs/05_Detailplanung_und_Kostenmodell.md', label: 'Detailplanung & Kosten' }
+    { id: 'docTab05', url: 'docs/05_Detailplanung_und_Kostenmodell.md', label: 'Detailplanung & Kosten' },
+    { id: 'docTab06', url: 'docs/06_Multi_Utility_und_Topologie_Trassierung.md', label: 'Multi-Utility & Geologie' }
   ];
   var DATA_URLS = {
     terminals: 'data/terminals.json',
@@ -517,7 +518,10 @@
       '<div class="popup-meta-item"><span>max. Steigung / Radius</span><strong>' + fmt(v.max_gradient_pct, 1) + ' % · ' + fmt(v.min_radius_m) + ' m</strong></div>' +
       '<div class="popup-meta-item"><span>CAPEX Basis (Bandbreite)</span><strong>' + fmt(v.capex_base_mio_eur) + ' Mio. € (' + fmt(v.capex_low_mio_eur) + '–' + fmt(v.capex_high_mio_eur) + ')</strong></div>' +
       '<div class="popup-meta-item"><span>Bauzeit / Tunnel</span><strong>' + fmt(v.construction_years, 1) + ' Jahre · ' + fmt(v.tunnel_km, 1) + ' km Tunnel</strong></div>' +
+      '<div class="popup-meta-item"><span>Genutzter Mindestradius</span><strong>' + fmt(v.min_radius_used_m != null ? v.min_radius_used_m : v.min_radius_m) + ' m</strong></div>' +
+      '<div class="popup-meta-item"><span>Vermiedener Tunnel (ggü. C)</span><strong>' + fmt(v.tunnel_avoided_km || 0, 1) + ' km</strong></div>' +
       '</div>' +
+      '<div class="popup-text"><strong>Geologie-Vorteil:</strong> ' + esc(v.geology_advantage || 'Keine besondere Kontur-Trassierung.') + '</div>' +
       '<div class="popup-text"><strong>Planungsrecht:</strong> ' + esc(v.planning_status) + ' <em>' + esc(v.planning_assessment) + '</em></div>' +
       '<div class="route-procon"><div><span>Chancen</span><ul>' + pros + '</ul></div><div><span>Risiken</span><ul>' + cons + '</ul></div></div>' +
       '<div class="savings-banner">CAPEX inkl. 25 % Risiko-Puffer: ' + fmt(v.capex_with_risk_buffer_mio_eur) + ' Mio. €</div>' +
@@ -539,7 +543,7 @@
       btn.className = 'variant-chip' + ((!state.variantFilter || state.variantFilter.has(v.id)) ? ' active' : '');
       btn.style.setProperty('--chip-color', v.color);
       btn.dataset.variantId = v.id;
-      btn.textContent = v.variant + ' · ' + (v.variant === 'A' ? 'Bündelung' : v.variant === 'B' ? 'Direktquerung' : v.mode === 'rail' ? 'NBS-Schiene' : 'Straßen-/Schienenausbau');
+      btn.textContent = v.variant + ' · ' + (v.variant === 'A' ? 'Bündelung' : v.variant === 'B' ? 'Kontur-Trasse' : v.mode === 'rail' ? 'NBS-Schiene' : 'Straßen-/Schienenausbau');
       btn.title = v.name + ' (' + fmt(v.length_km) + ' km, ' + fmt(v.capex_base_mio_eur) + ' Mio. €)';
       btn.addEventListener('click', function () {
         if (state.variantFilter && state.variantFilter.size === 1 && state.variantFilter.has(v.id)) {

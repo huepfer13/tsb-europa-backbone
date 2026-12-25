@@ -260,24 +260,31 @@
       capex: $('#calcCapex'), shift: $('#calcShift'), co2: $('#calcCo2'), price: $('#calcPrice')
     };
     if (!inputs.capex || !inputs.shift || !inputs.co2 || !inputs.price) return;
+    var boxes = { pv: $('#muPv'), hvdc: $('#muHgv'), fiber: $('#muFiber') };
+    var mu = cm.multi_utility || null;
     var out = {
       capex: $('#calcCapexOut'), shift: $('#calcShiftOut'), co2: $('#calcCo2Out'), price: $('#calcPriceOut')
     };
     var res = {
-      capex: $('#calcResCapex'), opex: $('#calcResOpex'), revenue: $('#calcResRevenue'), surplus: $('#calcResSurplus'),
+      capex: $('#calcResCapex'), netCapex: $('#calcResNetCapex'), opex: $('#calcResOpex'), revenue: $('#calcResRevenue'), surplus: $('#calcResSurplus'),
       payback: $('#calcResPayback'), tco: $('#calcResTco'), tcoRail: $('#calcResTcoRail'), tcoAdv: $('#calcResTcoAdv'),
       co2: $('#calcResCo2'), nki: $('#calcResNki'), note: $('#calcNote')
     };
 
-    function compute(vals) {
+    function compute(vals, opts) {
       var length = c.length_km;
-      var capex = length * vals.capex + c.nodes * c.node_cost_mio_eur;
+      var gross = length * vals.capex + c.nodes * c.node_cost_mio_eur;
+      var cofin = (opts.hvdc && mu) ? length * mu.hvdc.cofinancing_mio_per_km : 0;
+      var capex = gross - cofin;
       var opex = capex * (c.tsb_opex_pct_capex / 100);
       var trips = c.trucks_per_day_2026 * c.operating_days_per_year * (vals.shift / 100);
-      var revenue = trips * length * (vals.price / 100) / 1e6;
+      var pvRev = (opts.pv && mu) ? length * mu.pv.mwp_per_km * mu.pv.full_load_hours * mu.pv.value_eur_per_kwh / 1000 : 0;
+      var fiberRev = (opts.fiber && mu) ? length * mu.dark_fiber.lease_eur_per_km_year / 1e6 : 0;
+      var baseRev = trips * length * (vals.price / 100) / 1e6;
+      var revenue = baseRev + pvRev + fiberRev;
       var surplus = revenue - opex;
       var payback = surplus > 0 ? capex / surplus : null;
-      var tcoTsb = capex + c.horizon_years * opex;
+      var tcoTsb = capex + c.horizon_years * opex - c.horizon_years * (pvRev + fiberRev);
       var tcoRail = c.rail_reference.tco_60_mio_eur;
       var tcoAdv = tcoRail - tcoTsb;
       var co2T = trips * length * c.co2_saved_t_per_truck_km;
@@ -286,7 +293,7 @@
       var pvBenefits = annualBenefit * pvFactor;
       var pvCosts = capex + opex * pvFactor;
       var nki = pvBenefits - pvCosts;
-      return { capex: capex, opex: opex, trips: trips, revenue: revenue, surplus: surplus, payback: payback, tcoTsb: tcoTsb, tcoRail: tcoRail, tcoAdv: tcoAdv, co2T: co2T, annualBenefit: annualBenefit, pvFactor: pvFactor, pvBenefits: pvBenefits, pvCosts: pvCosts, nki: nki };
+      return { gross: gross, cofin: cofin, capex: capex, netCapexPerKm: capex / length, opex: opex, trips: trips, pvRev: pvRev, fiberRev: fiberRev, revenue: revenue, surplus: surplus, payback: payback, tcoTsb: tcoTsb, tcoRail: tcoRail, tcoAdv: tcoAdv, co2T: co2T, annualBenefit: annualBenefit, pvFactor: pvFactor, pvBenefits: pvBenefits, pvCosts: pvCosts, nki: nki };
     }
 
     function update() {
@@ -294,12 +301,14 @@
         capex: parseFloat(inputs.capex.value), shift: parseFloat(inputs.shift.value),
         co2: parseFloat(inputs.co2.value), price: parseFloat(inputs.price.value)
       };
+      var opts = { pv: !!(boxes.pv && boxes.pv.checked), hvdc: !!(boxes.hvdc && boxes.hvdc.checked), fiber: !!(boxes.fiber && boxes.fiber.checked) };
       out.capex.textContent = fmt(vals.capex, 1) + ' Mio. €/km';
       out.shift.textContent = fmt(vals.shift, 0) + ' %';
       out.co2.textContent = fmt(vals.co2, 0) + ' €/t';
       out.price.textContent = fmt(vals.price, 1) + ' ct/km';
-      var r = compute(vals);
-      res.capex.textContent = fmt(r.capex, 1) + ' Mio. €';
+      var r = compute(vals, opts);
+      res.capex.textContent = fmt(r.gross, 1) + ' Mio. €';
+      res.netCapex.textContent = fmt(r.capex, 1) + ' Mio. € · ' + fmt(r.netCapexPerKm, 1) + ' Mio. €/km';
       res.opex.textContent = fmt(r.opex, 1) + ' Mio. €';
       res.revenue.textContent = fmt(r.revenue, 1) + ' Mio. €';
       res.surplus.textContent = fmt(r.surplus, 1) + ' Mio. €';
@@ -310,9 +319,16 @@
       res.co2.textContent = fmt(r.co2T, 0) + ' t CO₂/Jahr';
       res.nki.textContent = signed(r.nki, 1) + ' Mio. €';
       res.nki.classList.toggle('neg', r.nki < 0);
-      res.note.innerHTML = '<strong>[Modellannahme]</strong> P1-Referenz: ' + fmt(r.trips, 0) + ' Fahrten/Jahr, CAPEX ' + fmt(r.capex, 1) + ' Mio. €, OPEX ' + fmt(r.opex, 1) + ' Mio. €/Jahr, jährlicher NKI-Nutzen ' + fmt(r.annualBenefit, 1) + ' Mio. € (CO₂-Wert + externe Kosten), Barwertfaktor ' + fmt(r.pvFactor, 2) + ', PV-Nutzen ' + fmt(r.pvBenefits, 1) + ' Mio. € vs. PV-Kosten ' + fmt(r.pvCosts, 1) + ' Mio. €. TCO-Vergleich gegen Schienenreferenz NBS Dresden–Prag (6.800 Mio. € CAPEX, 4,5 % OPEX).';
+      var muText = '';
+      if (mu) {
+        muText = ' Multi-Utility [Modellannahme]: ' + (opts.hvdc ? 'HGÜ-Kofinanzierung −' + fmt(r.cofin, 1) + ' Mio. € (Netto-CAPEX ' + fmt(r.capex, 1) + ' Mio. €)' : 'HGÜ-Kofinanzierung aus') + ', ' +
+          (opts.pv ? 'PV-Erträge +' + fmt(r.pvRev, 2) + ' Mio. €/a' : 'PV-Erträge aus') + ', ' +
+          (opts.fiber ? 'Dark-Fiber-Pacht +' + fmt(r.fiberRev, 2) + ' Mio. €/a' : 'Dark-Fiber-Pacht aus') + '. TCO_TSB = Netto-CAPEX + 60 × OPEX − 60 × (PV- + Fiber-Erlöse); NKI enthält keine privaten PV-/Fiber-Erlöse.';
+      }
+      res.note.innerHTML = '<strong>[Modellannahme]</strong> P1-Referenz: ' + fmt(r.trips, 0) + ' Fahrten/Jahr, CAPEX brutto ' + fmt(r.gross, 1) + ' Mio. €, OPEX ' + fmt(r.opex, 1) + ' Mio. €/Jahr, jährlicher NKI-Nutzen ' + fmt(r.annualBenefit, 1) + ' Mio. € (CO₂-Wert + externe Kosten), Barwertfaktor ' + fmt(r.pvFactor, 2) + ', PV-Nutzen ' + fmt(r.pvBenefits, 1) + ' Mio. € vs. PV-Kosten ' + fmt(r.pvCosts, 1) + ' Mio. €. TCO-Vergleich gegen Schienenreferenz NBS Dresden–Prag (6.800 Mio. € CAPEX, 4,5 % OPEX).' + muText;
     }
     Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });
+    Object.keys(boxes).forEach(function (k) { if (boxes[k]) boxes[k].addEventListener('change', update); });
     update();
   }
 

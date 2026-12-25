@@ -14,13 +14,14 @@ Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbo
   - TSB-Netztopologie: 11 Pilottrassen, 10 ungefüllte Makro-Rauten (Kettenhemd, N-1), 8 Querstreben/Zubringer, 10 Ausbaustufen 2026–2055.
   - Slideshow-Zeitstrahl mit Slider, 10 Meilenstein-Buttons, Play/Pause (6 s + Fortschrittsbalken), Tastatur (`←`, `→`, `Space`) und Auto-Kamera.
   - **Simulation „besser UND schlechter“:** Güterwachstum, TSB-Verlagerungsquote, Terminal-Umschlagleistung, Rebound-Elastizität, Live-Störungen, N-1-Störungstest per Klick auf TSB-Kante oder Terminal, Reset.
-  - **Trassenvarianten A/B/C** für P1, P2, P3 (Klick-Popups mit Länge, Steigung, CAPEX, Bauzeit, Planungsrecht, Quellen).
+  - **Trassenvarianten A/B/C** für P1, P2, P3 (Klick-Popups mit Länge, Steigung, CAPEX, Bauzeit, Planungsrecht, Quellen); Variante B ist als **geologisch-topologische Kontur-Trasse** mit `geology_advantage`, `tunnel_avoided_km` und `min_radius_used_m` ausgeprägt.
+  - **Multi-Utility-Korridor:** PV am Fahrweg, HGÜ-Kofinanzierung (525 kV), Dark-Fiber-Pacht, punktuelle lokale Wärme/Anergienetze und neutrales Structural Health Monitoring – im Paper als Unterkapitel 5.1 und als zuschaltbare Rechner-Optionen.
   - **NUTS-2-Wohlstandslayer** (279 Regionen, Eurostat GISCO + tgs00006) mit Umschalter „Ist-Wohlstand (BIP/KKS)“ / „TSB-Pull-Effekt (Delta)“.
-  - **Konzept-Modal** mit den fünf Dokumenten aus `docs/` (Tabs, Markdown-Rendering, Esc/Tab-Fokusfalle).
+  - **Konzept-Modal** mit den sechs Dokumenten aus `docs/` (Tabs, Markdown-Rendering, Esc/Tab-Fokusfalle).
   - **GeoJSON-Export** (`tsb_europa_backbone.geojson`) aller aktiven/sichtbaren Layer inkl. Simulations- und Entlastungsmetriken.
   - **Embed-Modus & URL-Parameter:** `map.html?embed=1&stage=9&focus=europe&layers=tsb,nuts2,terminals&routes=p1&nuts2=pull&fail=e_dd_prg`.
 - **Live-Daten-Collector:** `.github/workflows/live-data.yml` startet stündlich `scripts/fetch_live_traffic.py` (Autobahn-API, ohne Key), schreibt `data/live_snapshot.json` mit Kapazitäts-Dämpfungsfaktoren (0,70–1,00) und committet Änderungen; `pages.yml` deployt anschließend automatisch.
-- **Quellen- und Referenzpflicht:** `data/sources.json` bündelt Primärquellen (`src_01`–`src_10`) und ausgewiesene Modellannahmen (`src_11`–`src_17`, `[Modellannahme]`). Paper-Fußnoten, Rechner und Karten-Popups verweisen auf diese IDs.
+- **Quellen- und Referenzpflicht:** `data/sources.json` bündelt Primärquellen (`src_01`–`src_10`, inkl. `src_04b`) und ausgewiesene Modellannahmen (`src_11`–`src_19`, `[Modellannahme]`), u. a. Multi-Utility (`src_18`) und Kontur-Trassierung (`src_19`). Paper-Fußnoten, Rechner und Karten-Popups verweisen auf diese IDs.
 
 ## Verzeichnisstruktur
 
@@ -44,16 +45,17 @@ tsb-europa-backbone/
 │   ├── baseline_infra.json          # TEN-T-Schiene, 10 Wasserstraßen/Kanäle, Short Sea
 │   ├── tsb_network.json             # Pilottrassen, 10 ungefüllte Makro-Rauten, Querstreben, 10 Stufen
 │   ├── route_variants.json          # 9 Trassenvarianten (P1/P2/P3 × A/B/C) inkl. source_ids
-│   ├── cost_model.json              # CAPEX/OPEX/TCO/NKI-Modell inkl. Rechner-Parametern
+│   ├── cost_model.json              # CAPEX/OPEX/TCO/NKI-Modell inkl. Rechner- & Multi-Utility-Parametern
 │   ├── live_snapshot.json           # Live-Baustellen/Warnungen + Dämpfungsfaktoren
 │   ├── nuts2_prosperity.geojson     # 279 NUTS-2-Regionen mit BIP/KKS und Zentroiden
-│   └── sources.json                 # Zentrale Quellen- und Referenzliste (src_01…src_17)
+│   └── sources.json                 # Zentrale Quellen- und Referenzliste (src_01…src_19)
 ├── docs/
 │   ├── 01_Konzept_und_Systemarchitektur.md
 │   ├── 02_Europa_Netztopologie_und_Ausbaustufen.md
 │   ├── 03_Konsortium_und_Governance.md
 │   ├── 04_Simulation_und_Wohlstandsmodell.md
-│   └── 05_Detailplanung_und_Kostenmodell.md
+│   ├── 05_Detailplanung_und_Kostenmodell.md
+│   └── 06_Multi_Utility_und_Topologie_Trassierung.md
 ├── scripts/
 │   ├── fetch_live_traffic.py        # Live-Collector (nur Python-Standardbibliothek)
 │   └── build_nuts2_data.py          # GISCO/Eurostat-NUTS-2-Builder (+ Fallback-Grid)
@@ -120,7 +122,7 @@ for p in index.html map.html css/paper.css css/style.css js/paper.js js/app.js j
          data/route_variants.json data/cost_model.json data/live_snapshot.json data/sources.json \
          data/nuts2_prosperity.geojson docs/01_Konzept_und_Systemarchitektur.md \
          docs/02_Europa_Netztopologie_und_Ausbaustufen.md docs/03_Konsortium_und_Governance.md \
-         docs/04_Simulation_und_Wohlstandsmodell.md docs/05_Detailplanung_und_Kostenmodell.md; do
+         docs/04_Simulation_und_Wohlstandsmodell.md docs/05_Detailplanung_und_Kostenmodell.md docs/06_Multi_Utility_und_Topologie_Trassierung.md; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8099/$p")
   printf '%s  %s\n' "$code" "$p"
   test "$code" = "200" || { kill $SERVER_PID; exit 1; }
@@ -154,7 +156,7 @@ gh run list --workflow=pages.yml --limit 3
 ## Daten- und Modellhinweise
 
 - **Referenzkarte:** `reference_map.html` (aus `TSB Europa Backbone Karte.html`) diente als Koordinaten- und Strukturquelle für Terminals, Autobahnen, Rauten und Stufen. Sie bleibt lokal erhalten, wird aber weder versioniert noch deployt.
-- **Kosten- und NKI-Werte:** `data/cost_model.json` trennt Primärquellen (`src_01`–`src_10`) und Modellannahmen (`src_11`–`src_17`). Die Detailplanung ist eine Planungs- und Sensitivitätsrechnung, keine Ausschreibung oder amtliche Prognose.
+- **Kosten- und NKI-Werte:** `data/cost_model.json` trennt Primärquellen (`src_01`–`src_10`) und Modellannahmen (`src_11`–`src_19` inkl. Multi-Utility und Kontur-Trassierung). Die Detailplanung ist eine Planungs- und Sensitivitätsrechnung, keine Ausschreibung oder amtliche Prognose. Das öffentliche Konzept enthält keine personen- oder arbeitgeberbezogenen vertraulichen Angaben.
 - **Terminalkapazitäten:** `baseline_teu_day` und `max_teu_day` sind Planungsannahmen zur Backpressure-Simulation, keine offiziellen Terminalstatistiken.
 - **Live-Daten:** 13 deutsche Transit-Autobahnen (Autobahn-API, ohne Key); Auslandskorridore bleiben bei Dämpfungsfaktor 1,00. Bei API-Fehlern schreibt der Collector `status: "fallback"`.
 - **NUTS-2:** 279 Regionen in Kontinentaleuropa (Eurostat GISCO 2021, 1:20 Mio.) mit BIP/KKS aus `tgs00006` (Datenstand 2024, 226 Regionen mit EU-27-Wert); nicht-EU-Regionen ggf. ohne Vergleichswert.
