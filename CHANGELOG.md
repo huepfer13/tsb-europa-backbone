@@ -5,7 +5,7 @@ Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. D
 ## [Unreleased]
 
 ### Added
-- **Öffentliche Outreach-Entwürfe (nicht versendet):** `OUTREACH_ENTWUERFE_Baulos0.md` mit vier Anschreiben (Politik/Kommunen, Wirtschaft/Häfen, Landwirte/Eigentümer, Presse) und Statusheader; `LOI_MUSTER_Baulos0.md` als Muster der unverbindlichen Interessenbekundung. Der Versand bleibt gesperrt, bis die verbindliche 8-Punkte-Outreach-Gate-Liste abgearbeitet und das unabhängige Re-Review gegen `v1.2.0` mit 0 Major-Befunden abgeschlossen ist.
+- **Öffentliche Outreach-Entwürfe (nicht versendet):** `OUTREACH_ENTWUERFE_Baulos0.md` mit vier Anschreiben (Politik/Kommunen, Wirtschaft/Häfen, Landwirte/Eigentümer, Presse) und Statusheader; `LOI_MUSTER_Baulos0.md` als Muster der unverbindlichen Interessenbekundung. Die Punkte 1–8 des Outreach-Gates sind erfüllt; der Versand bleibt gesperrt, bis Punkt 9 (unabhängiges Re-Review gegen den finalen Stand, 0 offene Major-Befunde) bestanden ist.
 
 ## [v1.2.0] - 2026-12-25
 

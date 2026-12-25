@@ -212,7 +212,7 @@ gh run list --workflow=pages.yml --limit 3
 ## Kommunikationsartefakte
 
 - **`EXECUTIVE_BRIEF_Baulos0.md`:** Kompakter 2-Seiten-Executive-Brief für Politik, Kommunen, Kammern und Verbände (Baulos 0 / Nukleus Bayern, SCE-Finanzierung, Tranchen-Staffel, Anti-Finanzhai-Schutzregeln, ehrliche NKI-Einordnung, Reproduzierbarkeit Release `v1.2.0`).
-- **`GOVERNANCE_SCE_ECKPOINTS.md` / `REGULATORY_ROADMAP_Baulos0.md` / `LOI_MUSTER_Baulos0.md` / `OUTREACH_ENTWUERFE_Baulos0.md`:** Governance-, Rechts-, Interessenbekundungs- und öffentliche Outreach-Entwurfs-Arbeitsgrundlagen (keine Rechtsberatung; Versand gesperrt bis 8-Punkte-Gate + Re-Review mit 0 Major-Befunden).
+- **`GOVERNANCE_SCE_ECKPOINTS.md` / `REGULATORY_ROADMAP_Baulos0.md` / `LOI_MUSTER_Baulos0.md` / `OUTREACH_ENTWUERFE_Baulos0.md`:** Governance-, Rechts-, Interessenbekundungs- und öffentliche Outreach-Entwurfs-Arbeitsgrundlagen (keine Rechtsberatung; Versand gesperrt bis Punkt 9: unabhängiges Re-Review mit 0 Major-Befunden).
 - **`BUERGER_FAQ_Baulos0.md`:** 1-Seiten-Bürger- und Landwirte-FAQ mit den 8 häufigsten Fragen zu Lärm, Land, Haftung, Baustellenverkehr, Dividende, Anti-Finanzhai-Schutz, Umwelt und Mitsprache.
 
 ## Wissenschaftliche Methodik & Unsicherheit (M1)

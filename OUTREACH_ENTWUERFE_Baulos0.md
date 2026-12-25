@@ -3,7 +3,7 @@
 > **STATUS: ÖFFENTLICHER ENTWURF (NICHT VERSENDET)**  
 > Diese Anschreiben liegen bewusst bereits vor dem ersten Versand öffentlich im Repository. Ein Versand erfolgt **erst nach vollständigem Abschluss der Major Revision (`v1.2.0`), grünem Verifikations-Gate und bestandenem unabhängigem Re-Review** (0 offene Major-Befunde). Korrekturen, Kritik und Verbesserungsvorschläge sind jederzeit über GitHub Issues willkommen.
 >
-> **Outreach-Gate:** Die verbindliche 8-Punkte-Gate-Liste ist noch nicht spezifiziert; bis zu deren vollständiger Abarbeitung und dem Re-Review mit 0 Major-Befunden bleibt der Versand gesperrt. Es wurde keine E-Mail versendet.
+> **Outreach-Gate:** Die Punkte 1–7 und das Verifikations-Gate (Punkt 8) sind erfüllt; der Versand bleibt gesperrt, bis Punkt 9 – das unabhängige Re-Review gegen den finalen Stand mit 0 offenen Major-Befunden – bestanden ist. Es wurde keine E-Mail versendet.
 
 **Verlinkte Referenz-Artefakte (Single Source of Truth):**
 * **Portal-Startseite:** [https://huepfer13.github.io/tsb-europa-backbone/](https://huepfer13.github.io/tsb-europa-backbone/)
