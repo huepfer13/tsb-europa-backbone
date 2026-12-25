@@ -324,6 +324,14 @@
         co2: parseFloat(inputs.co2.value), price: parseFloat(inputs.price.value)
       };
       var opts = { pv: !!(boxes.pv && boxes.pv.checked), hvdc: !!(boxes.hvdc && boxes.hvdc.checked), fiber: !!(boxes.fiber && boxes.fiber.checked) };
+      ['pv', 'hvdc', 'fiber'].forEach(function (k) {
+        var cb = boxes[k];
+        if (!cb) return;
+        var label = cb.closest ? cb.closest('label') : null;
+        if (label) label.classList.toggle('is-active', cb.checked);
+        var stateEl = label ? label.querySelector('.mu-state') : null;
+        if (stateEl) stateEl.textContent = tr(cb.checked ? 'calc_mu_state_on' : 'calc_mu_state_off', cb.checked ? 'aktiv' : 'aus');
+      });
       var honestOn = !!(boxes.honest && boxes.honest.checked);
       var honestDed = honestOn && !!(boxes.deduction && boxes.deduction.checked);
       var honestConstr = honestOn && !!(boxes.construction && boxes.construction.checked);
