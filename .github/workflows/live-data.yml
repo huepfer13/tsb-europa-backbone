@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: live-data-collector
@@ -31,11 +32,13 @@ jobs:
       - name: Snapshot validieren
         run: python3 -m json.tool data/live_snapshot.json > /dev/null
 
-      - name: Änderungen committen (löst pages.yml aus)
+      - name: Änderungen committen und Pages-Deploy auslösen
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if git diff --quiet -- data/live_snapshot.json; then
-            echo "Keine Änderungen am Live-Snapshot – kein Commit."
+            echo "Keine Änderungen am Live-Snapshot – kein Commit, kein Deploy."
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -43,3 +46,7 @@ jobs:
           git add data/live_snapshot.json
           git commit -m "chore(live-data): Live-Verkehrssnapshot aktualisiert"
           git push
+          # Wichtig: Commits mit dem Standard-GITHUB_TOKEN lösen pages.yml NICHT aus.
+          # workflow_dispatch ist die dokumentierte Ausnahme und startet das Pages-Deployment.
+          gh workflow run pages.yml --ref "${GITHUB_REF_NAME:-main}"
+          echo "pages.yml per workflow_dispatch gestartet."

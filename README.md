@@ -134,7 +134,7 @@ kill $SERVER_PID
 
 1. Neues Repository anlegen und Code pushen (siehe unten).
 2. Einmalig im Repository unter **Settings → Pages → Source** die Option **GitHub Actions** wählen.
-3. Für den stündlichen Live-Collector unter **Settings → Actions → General → Workflow permissions** „Read and write permissions“ erlauben (damit `live-data.yml` `data/live_snapshot.json` committen darf). Der Commit löst `pages.yml` aus; eine Endlosschleife entsteht nicht, weil `live-data.yml` nur auf `schedule` und `workflow_dispatch` reagiert.
+3. Für den stündlichen Live-Collector unter **Settings → Actions → General → Workflow permissions** „Read and write permissions“ erlauben (damit `live-data.yml` `data/live_snapshot.json` committen und per `gh workflow run pages.yml` das Deployment starten darf). Wichtig: Commits mit dem Standard-`GITHUB_TOKEN` lösen `pages.yml` **nicht** automatisch aus; `live-data.yml` nutzt deshalb `actions: write` und startet `pages.yml` explizit per `workflow_dispatch` (dokumentierte Ausnahme von der Rekursionssperre). Eine Endlosschleife entsteht nicht, weil `live-data.yml` nur auf `schedule` und `workflow_dispatch` reagiert.
 4. `reference_map.html` ist in `.gitignore` eingetragen und wird im Workflow `pages.yml` explizit nicht nach `_site/` kopiert.
 
 ```bash
