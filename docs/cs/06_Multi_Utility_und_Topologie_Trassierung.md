@@ -46,7 +46,7 @@ Integrovaná senzorika pilířů (kmitání, náklon, sedání) prediktivně zaj
 
 ### 1.6 Souhra v kalkulačce nákladů a BCR
 
-Kalkulačka v `index.html` nabízí tři zaškrtávací pole: **Výnosy z FV**, **Spolufinancování HVDC** a **Pronájem tmavého vlákna**. Pro referenční koridor P1 (150 km, 15 500 kamionů/den, 70 % přesun, cena trasy 26 ct/km, 300 €/t CO₂) vycházejí v základním scénáři (`src_17`, `src_18`):
+Kalkulačka v `paper.html` nabízí tři zaškrtávací pole: **Výnosy z FV**, **Spolufinancování HVDC** a **Pronájem tmavého vlákna**. Pro referenční koridor P1 (150 km, 15 500 kamionů/den, 70 % přesun, cena trasy 26 ct/km, 300 €/t CO₂) vycházejí v základním scénáři (`src_17`, `src_18`):
 
 | Scénář | Čistý CAPEX | Čistý CAPEX/km včetně uzlů | Příjmy ročně (mýto + multi-utility) | Návratnost | TCO 60 let | Současná hodnota BCR 60 let |
 |---|---|---|---|---|---|---|
@@ -92,5 +92,5 @@ Geometrie v `data/route_variants.json` jsou zvlněné, topografii přizpůsoben�
 | `data/route_variants.json` | 9 variant; B s vrstevnicovou geometrií, `geology_advantage`, `tunnel_avoided_km`, `min_radius_used_m`, `geometry_length_km` | `src_01`, `src_19` |
 | `data/cost_model.json` → `multi_utility` | Parametry FV, HVDC, tmavého vlákna, tepla, SHM a geologie včetně `source_ids` | `src_18`, `src_19` |
 | `data/cost_model.json` → `computed_results.multi_utility` | Scénáře (FV, HVDC, vlákno, všechny tři, s rizikovým bufferem) | `src_17`, `src_18` |
-| `index.html` | Podkapitola „Multi-utility infrastrukturní koridor“ a zaškrtávací pole kalkulačky | `src_18`, `src_19` |
+| `paper.html` | Podkapitola „Multi-utility infrastrukturní koridor“ a zaškrtávací pole kalkulačky | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | Tento dokument | – |

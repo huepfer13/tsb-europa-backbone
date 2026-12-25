@@ -1,7 +1,7 @@
 /* ==========================================================================
    TSB Europa-Backbone – Bot-geschützte Kontaktaktionen
    Die Projekt-E-Mail wird erst zur Laufzeit aus getrennten Teilen zusammengesetzt
-   und taucht nicht als Klartext in index.html / map.html auf.
+   und taucht nicht als Klartext in paper.html / map.html auf.
    ========================================================================== */
 (function () {
   'use strict';

@@ -12,10 +12,10 @@ Prüft:
  4. docs/<lang>/ enthält alle 7 Konzeptdokumente, nicht leer.
  5. Glossary enthält alle 7 Zielsprachen je Begriff.
  6. HTML-Coverage-Audit (html.parser): sichtbare Textknoten > 25 Zeichen in
-    index.html und map.html müssen in einem Element mit data-i18n,
+    index.html, paper.html und map.html müssen in einem Element mit data-i18n,
     data-i18n-html oder data-i18n-ignore liegen (außerhalb von script/style/
     code/pre/noscript).
- 7. HTML-Key-Audit: alle data-i18n*-Keys in map.html/index.html sind im
+ 7. HTML-Key-Audit: alle data-i18n*-Keys in map.html/index.html/paper.html sind im
     Master (ui.json bzw. paper.json-Fragmente) vorhanden; Quellen-IDs src_01–src_22.
  8. node --check auf alle js/*.js (inkl. js/power_simulation.js).
 """
@@ -43,7 +43,7 @@ REQUIRED_METHOD_SOURCE_IDS = ["src_23", "src_24", "src_25", "src_26"]
 GLOSSARY_LANGS = ["de", "en", "cs", "pl", "fr", "it", "nl"]
 OVERLAYS = ["ui.json", "paper.json", "data_overlay.json"]
 BANNED = ("TODO", "FIXME", "[TODO]", "TBD")
-HTML_COVERAGE_FILES = ("index.html", "map.html")
+HTML_COVERAGE_FILES = ("index.html", "paper.html", "map.html")
 HTML_COVERAGE_MIN_CHARS = 25
 HTML_COVERAGE_ATTRS = ("data-i18n", "data-i18n-html", "data-i18n-ignore")
 HTML_COVERAGE_EXCLUDED_TAGS = {"script", "style", "code", "pre", "noscript"}
@@ -221,13 +221,13 @@ def main() -> int:
         got = extract_src_ids(parsed.get(lp, {}))
         if got != master_src:
             err(f"{lang}/paper.json: Quellen-IDs weichen vom Master ab (fehlend: {sorted(set(master_src)-set(got))}, extra: {sorted(set(got)-set(master_src))})")
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = (ROOT / "paper.html").read_text(encoding="utf-8")
     html_refs = set()
     for grp in re.findall(r'data-source-id="([^"]+)"', html):
         html_refs |= {x.strip() for x in grp.split(",") if x.strip()}
     missing_html = sorted(html_refs - source_ids)
     if missing_html:
-        err(f"index.html referenziert unbekannte Quellen: {missing_html}")
+        err(f"paper.html referenziert unbekannte Quellen: {missing_html}")
     missing_method_sources = sorted(set(REQUIRED_METHOD_SOURCE_IDS) - source_ids)
     if missing_method_sources:
         err(f"Methodik-Quellen fehlen in data/sources.json: {missing_method_sources}")
@@ -238,7 +238,7 @@ def main() -> int:
     # 3b. HTML-Coverage-Audit: jeder data-i18n*-Key muss im Master existieren
     master_ui = parsed.get(ROOT / "i18n" / default_lang / "ui.json", {}) or {}
     master_paper_frags = (parsed.get(ROOT / "i18n" / default_lang / "paper.json", {}) or {}).get("fragments", {}) or {}
-    for html_name in ("map.html", "index.html"):
+    for html_name in HTML_COVERAGE_FILES:
         hp = ROOT / html_name
         if not hp.exists():
             err(f"Fehlende HTML-Datei: {html_name}")
@@ -264,8 +264,8 @@ def main() -> int:
             elif any(m in dp.read_text(encoding="utf-8") for m in BANNED):
                 err(f"Platzhaltermarker in docs/{lang}/{name}")
 
-    # 4b. Klartext-Mail-Check (Adresse darf nicht in index.html / map.html stehen)
-    for html_name in ("index.html", "map.html"):
+    # 4b. Klartext-Mail-Check (Adresse darf nicht in index.html / paper.html / map.html stehen)
+    for html_name in ("index.html", "paper.html", "map.html"):
         hp = ROOT / html_name
         if hp.exists() and "tsbeuropabackboneproject@gmail.com" in hp.read_text(encoding="utf-8"):
             err(f"{html_name}: Projekt-E-Mail steht im Klartext (muss per JS zusammengesetzt werden)")
@@ -284,7 +284,7 @@ def main() -> int:
         err(f"{default_lang}/paper.json: liveKpiAnchors-Liste weicht von den data-live-kpi-Ankern in den Fragmenten ab (fehlend: {sorted(set(de_anchors_text)-set(declared))}, extra: {sorted(set(declared)-set(de_anchors_text))})")
     html_live = set(re.findall(r'data-live-kpi="([^"]+)"', html))
     if html_live - set(de_anchors_text):
-        err(f"index.html: data-live-kpi-Anker ohne Gegenstück in paper.json: {sorted(html_live-set(de_anchors_text))}")
+        err(f"paper.html: data-live-kpi-Anker ohne Gegenstück in paper.json: {sorted(html_live-set(de_anchors_text))}")
     for lang in active:
         lp = ROOT / "i18n" / lang / "paper.json"
         if not lp.exists():
@@ -297,7 +297,7 @@ def main() -> int:
         if anchors_list != de_anchors_text:
             err(f"{lang}/paper.json: liveKpiAnchors weichen vom Master ab (fehlend: {sorted(set(de_anchors_text)-set(anchors_list))}, extra: {sorted(set(anchors_list)-set(de_anchors_text))})")
 
-    # 4d. HTML-Coverage-Audit: sichtbare Textknoten > 25 Zeichen in index.html und map.html
+    # 4d. HTML-Coverage-Audit: sichtbare Textknoten > 25 Zeichen in index.html, paper.html und map.html
     html_checked = 0
     html_violations = 0
     for html_name in HTML_COVERAGE_FILES:

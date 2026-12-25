@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Sieć elektroenergetyczna, warstwa HVDC i sprzężona symulacja sektorowa
 
-> **Publiczna część planistyczna:** Niniejszy dokument opisuje deterministyczny model sieci elektroenergetycznej i sprzężenia sektorowego mapy (`map.html`) oraz dokumentu (`index.html`). Wszystkie parametry sieci, reaktancje, bilanse stref, moce konwerterów, baterie i założenia obciążeń sektorowych są **założeniami modelowymi `[Założenie modelowe]`** (`src_18`, `src_20`, `src_21`, `src_22`) i nie stanowią repliki modeli sieci operatorów systemów przesyłowych.
+> **Publiczna część planistyczna:** Niniejszy dokument opisuje deterministyczny model sieci elektroenergetycznej i sprzężenia sektorowego mapy (`map.html`) oraz dokumentu (`paper.html`). Wszystkie parametry sieci, reaktancje, bilanse stref, moce konwerterów, baterie i założenia obciążeń sektorowych są **założeniami modelowymi `[Założenie modelowe]`** (`src_18`, `src_20`, `src_21`, `src_22`) i nie stanowią repliki modeli sieci operatorów systemów przesyłowych.
 
 ## 1. Cel i architektura
 
@@ -14,7 +14,7 @@ Implementacja pozostaje w pełni statyczna i bez build-stepu:
 | Silnik symulacji | `js/power_simulation.js` | Przepływ DC (B-theta), sprzężenie sektorowe, nasycenie/curtailment, odciążenie przez redysponowanie, redystrybucja N-1 |
 | Kolektor na żywo | `scripts/fetch_live_power.py` | Energy-Charts `public_power` i `cbet`, zapisuje `power_snapshot` do `data/live_snapshot.json` |
 | UI mapy | `map.html`, `js/app.js`, `css/style.css` | Warstwa, 4 presety, 4 KPI, popupy, klik N-1, eksport GeoJSON, zakładka 07 |
-| Dokument | `index.html`, `i18n/*/paper.json`, `js/paper.js` | Rys. 7 w podrozdziale 5.1, 3 wbudowane KPI na żywo z `power_snapshot` |
+| Dokument | `paper.html`, `i18n/*/paper.json`, `js/paper.js` | Rys. 7 w podrozdziale 5.1, 3 wbudowane KPI na żywo z `power_snapshot` |
 | Teksty | `i18n/de/ui.json`, `i18n/en/ui.json`, `i18n/glossary.json` | Wszystkie nowe teksty UI, popupów, legend i presetów dwujęzycznie |
 
 ## 2. Model danych `data/power_grid.json`

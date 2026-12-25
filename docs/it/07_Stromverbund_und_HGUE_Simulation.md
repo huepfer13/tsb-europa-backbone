@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Rete elettrica integrata, strato HVDC e simulazione accoppiata dei settori
 
-> **Parte di pianificazione pubblica:** questo documento descrive il modello deterministico di rete elettrica integrata e di accoppiamento settoriale della mappa (`map.html`) e del paper (`index.html`). Tutti i parametri di rete, le reattanze, i bilanci di zona, le potenze dei convertitori, le batterie e le ipotesi di carico settoriale sono **ipotesi di modello [Ipotesi di modello]** (`src_18`, `src_20`, `src_21`, `src_22`) e non una riproduzione della rete dei gestori del sistema di trasmissione.
+> **Parte di pianificazione pubblica:** questo documento descrive il modello deterministico di rete elettrica integrata e di accoppiamento settoriale della mappa (`map.html`) e del paper (`paper.html`). Tutti i parametri di rete, le reattanze, i bilanci di zona, le potenze dei convertitori, le batterie e le ipotesi di carico settoriale sono **ipotesi di modello [Ipotesi di modello]** (`src_18`, `src_20`, `src_21`, `src_22`) e non una riproduzione della rete dei gestori del sistema di trasmissione.
 
 ## 1. Scopo e architettura
 
@@ -14,7 +14,7 @@ L'implementazione resta completamente statica e senza build-step:
 | Motore di simulazione | `js/power_simulation.js` | Flusso di potenza DC (B-theta), accoppiamento settoriale, saturazione/curtailment, alleggerimento da ridispacciamento, ridistribuzione N-1 |
 | Collector live | `scripts/fetch_live_power.py` | Energy-Charts `public_power` e `cbet`, scrive `power_snapshot` in `data/live_snapshot.json` |
 | UI della mappa | `map.html`, `js/app.js`, `css/style.css` | Layer, 4 preset, 4 KPI, popup, clic N-1, export GeoJSON, scheda 07 |
-| Paper | `index.html`, `i18n/*/paper.json`, `js/paper.js` | Fig. 7 nel sottocapitolo 5.1, 3 KPI live inline da `power_snapshot` |
+| Paper | `paper.html`, `i18n/*/paper.json`, `js/paper.js` | Fig. 7 nel sottocapitolo 5.1, 3 KPI live inline da `power_snapshot` |
 | Testi | `i18n/de/ui.json`, `i18n/en/ui.json`, `i18n/glossary.json` | Tutti i nuovi testi di UI, popup, legende e preset in due lingue |
 
 ## 2. Modello dei dati `data/power_grid.json`

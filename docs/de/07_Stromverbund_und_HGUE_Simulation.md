@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Stromverbund, HGÜ-Layer und gekoppelte Sektorkopplungs-Simulation
 
-> **Öffentlicher Planungsteil:** Dieses Dokument beschreibt das deterministische Stromverbund- und Sektorkopplungsmodell der Karte (`map.html`) und des Papers (`index.html`). Alle Netzparameter, Reaktanzen, Zonenbilanzen, Konverterleistungen, Batterien und Sektorlastannahmen sind **Modellannahmen `[Modellannahme]`** (`src_18`, `src_20`, `src_21`, `src_22`) und keine Netznachbildung der Übertragungsnetzbetreiber.
+> **Öffentlicher Planungsteil:** Dieses Dokument beschreibt das deterministische Stromverbund- und Sektorkopplungsmodell der Karte (`map.html`) und des Papers (`paper.html`). Alle Netzparameter, Reaktanzen, Zonenbilanzen, Konverterleistungen, Batterien und Sektorlastannahmen sind **Modellannahmen `[Modellannahme]`** (`src_18`, `src_20`, `src_21`, `src_22`) und keine Netznachbildung der Übertragungsnetzbetreiber.
 
 ## 1. Zweck und Architektur
 
@@ -14,7 +14,7 @@ Die Umsetzung bleibt vollständig statisch und ohne Build-Step:
 | Simulations-Engine | `js/power_simulation.js` | DC-Leistungsfluss (B-theta), Sektorkopplung, Sättigung/Curtailment, Redispatch-Entlastung, N-1-Umverteilung |
 | Live-Collector | `scripts/fetch_live_power.py` | Energy-Charts `public_power` und `cbet`, schreibt `power_snapshot` in `data/live_snapshot.json` |
 | Karten-UI | `map.html`, `js/app.js`, `css/style.css` | Layer, 4 Presets, 4 KPIs, Popups, N-1-Klick, GeoJSON-Export, Tab 07 |
-| Paper | `index.html`, `i18n/*/paper.json`, `js/paper.js` | Abb. 7 in Unterkapitel 5.1, 3 Inline-Live-KPIs aus `power_snapshot` |
+| Paper | `paper.html`, `i18n/*/paper.json`, `js/paper.js` | Abb. 7 in Unterkapitel 5.1, 3 Inline-Live-KPIs aus `power_snapshot` |
 | Texte | `i18n/de/ui.json`, `i18n/en/ui.json`, `i18n/glossary.json` | Sämtliche neuen UI-, Popup-, Legenden- und Preset-Texte zweisprachig |
 
 ## 2. Datenmodell `data/power_grid.json`

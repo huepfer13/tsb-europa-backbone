@@ -1,12 +1,13 @@
 # TSB Europa-Backbone (Güterverkehr)
 
-Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbone (Güterverkehr)“**: wissenschaftliches Konzeptpapier (`index.html`), interaktive Vollbild-Karte & Simulation (`map.html`), offene Live-Verkehrs- und Stromdaten, Stromverbund-/HGÜ-Layer mit Sektor-Kopplung, Varianten- und Kostenmodell sowie NUTS-2-Wohlstandsanalyse. Kein Build-Step, kein Tailwind, keine API-Keys.
+Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbone (Güterverkehr)“**: Portal-Startseite (`index.html`), wissenschaftliches Konzeptpapier (`paper.html`), interaktive Vollbild-Karte & Simulation (`map.html`), offene Live-Verkehrs- und Stromdaten, Stromverbund-/HGÜ-Layer mit Sektor-Kopplung, Varianten- und Kostenmodell sowie NUTS-2-Wohlstandsanalyse. Kein Build-Step, kein Tailwind, keine API-Keys.
 
 **Geplante GitHub-Pages-URL:** `https://<DEIN-GITHUB-USERNAME>.github.io/tsb-europa-backbone/`
 
 ## Was die Anwendung bietet
 
-- **Wissenschaftliches Paper (`index.html`):** 8 Kapitel mit Abstract, Hypothesen, Methodik, Tabellen, Limitationen, Literaturverzeichnis, Dark-/Light-Mode, sticky Inhaltsverzeichnis, **7 lazy-geladenen Embedded-Karten** (`iframe` auf `map.html?embed=1&…`) und interaktivem **TCO-/NKI-Rechner**.
+- **Portal-Startseite (`index.html`):** 4 Zonen für den schnellen Einstieg – Hero mit Kernbotschaft, Sprachumschalter (7 Sprachen) und Direktlinks zu Karte/Arbeitspapier, Stakeholder-Kacheln (Politik, Bürger, Wirtschaft, Wissenschaft) mit Markdown-Reader für `EXECUTIVE_BRIEF_Baulos0.md`/`BUERGER_FAQ_Baulos0.md`/`REPRODUCIBILITY.md`, Presse-Kit mit kopierbarer Boilerplate und Changelog-basiertem News-Feed sowie Open-Source-Mitmachaufruf. Alte Paper-Anker (`index.html#kapitel-…`, `?doc=…`) leiten rückwärtskompatibel auf `paper.html` um.
+- **Wissenschaftliches Paper (`paper.html`):** 8 Kapitel mit Abstract, Hypothesen, Methodik, Tabellen, Limitationen, Literaturverzeichnis, Dark-/Light-Mode, sticky Inhaltsverzeichnis, **7 lazy-geladenen Embedded-Karten** (`iframe` auf `map.html?embed=1&…`) und interaktivem **TCO-/NKI-Rechner**.
 - **Interaktive Karte (`map.html`):**
   - 41 reale Güterumschlagplätze (Seehäfen, KV-Bahnhöfe/GVZ, Binnenhäfen, Super-Knoten Bayernhafen Nürnberg/Feucht) mit eigenen SVG-Icons, skaliertem Druckpuls (14–72 px), TSB-Entlastung (−35 %, grün/cyan) und Backpressure-Magenta.
   - 18 Transit-Autobahnen mit Vergleich „ohne TSB“ vs. „mit TSB“, LKW-Ersparnis, Live-Dämpfung und Trichter-/Rebound-/Backpressure-Ausweis.
@@ -35,9 +36,11 @@ tsb-europa-backbone/
 ├── .github/workflows/
 │   ├── pages.yml                    # GitHub-Pages-Deployment (Push main + workflow_dispatch)
 │   └── live-data.yml                # Stündlicher Live-Daten-Collector
-├── index.html                       # Wissenschaftliches Konzeptpapier (8 Kapitel, 7 Embedded Maps)
+├── index.html                       # Portal-Startseite (Hero, Stakeholder, Presse/News, Open Source)
+├── paper.html                       # Wissenschaftliches Konzeptpapier (8 Kapitel, 7 Embedded Maps)
 ├── map.html                         # Interaktive Vollbild-Karte & Simulation (Embed-fähig)
 ├── css/
+│   ├── portal.css                   # Portal-Layout, Stakeholder-Karten, Presse/News, Modal
 │   ├── paper.css                    # Paper-Layout, Light/Dark, Print
 │   └── style.css                    # Karten-UI, Leaflet-Anpassungen, Embed-Modus
 ├── js/
@@ -46,6 +49,7 @@ tsb-europa-backbone/
 │   ├── power_simulation.js          # Autogenerierter UMD-/Browser-Adapter (Quelle: power_core.mjs)
 │   ├── cooperative_model.mjs        # SCE-Verteilungs-/Finanzierungsschicht auf dem Welle-2-Kosten-Ledger
 │   ├── app.js                       # Karten-Engine, URL-Parameter, Layer, Modal, Export
+│   ├── portal.js                    # Portal-Controller: Reader-Modal, Sprachlink-Sync, Legacy-Redirect, News
 │   ├── paper.js                     # Paper-Controller: Live-Werte, Fußnoten, Rechner, Lazy-Iframes
 │   └── i18n.js                      # i18n-Loader: Sprachen, Intl, Iframe-Sync
 ├── i18n/
@@ -81,6 +85,8 @@ tsb-europa-backbone/
 │   ├── build_power_umd.mjs          # Deterministischer Core->UMD-Generator inkl. --check (CI-Drift-Gate)
 │   ├── check_provenance.py          # Quellen-, Annahmen-, Pilot-Trennungs- und Geometrie-Check (CI-Gate)
 │   └── validate_i18n.py             # Deterministischer i18n-Validator (CI-Gate)
+├── EXECUTIVE_BRIEF_Baulos0.md       # 2-Seiten-Executive-Brief (Politik, Kommunen, Verbände)
+├── BUERGER_FAQ_Baulos0.md           # 1-Seiten-Bürger- und Landwirte-FAQ (8 Fragen)
 ├── REPRODUCIBILITY.md               # Reproduktionspfad, Laufzeitumgebung, erwartete Kennzahlen, Non-Claims
 ├── CHANGELOG.md                     # Versionshistorie (v1.1.0)
 ├── tests/
@@ -98,7 +104,8 @@ tsb-europa-backbone/
 ```bash
 cd tsb-europa-backbone
 python3 -m http.server 8080
-# Paper:  http://localhost:8080/index.html
+# Portal: http://localhost:8080/index.html
+# Paper:  http://localhost:8080/paper.html
 # Karte:  http://localhost:8080/map.html
 ```
 
@@ -133,7 +140,7 @@ for f in ['data/cost_model.json', 'data/route_variants.json', 'data/tsb_network.
     used |= set(re.findall(r'src_[0-9]{2}[a-z]?', text))
 for f in sorted((root/'docs').glob('*.md')):
     used |= set(re.findall(r'src_[0-9]{2}[a-z]?', f.read_text()))
-html = (root/'index.html').read_text()
+html = (root/'paper.html').read_text()
 used |= set(re.findall(r'data-source-id="([^"]+)"', html))
 used = {x for group in used for x in group.split(',')}
 missing = sorted(used - ids)
@@ -145,7 +152,7 @@ PY
 python3 -m http.server 8099 >/dev/null 2>&1 &
 SERVER_PID=$!
 sleep 1
-for p in index.html map.html css/paper.css css/style.css js/i18n.js js/paper.js js/app.js js/simulation.js js/power_simulation.js \
+for p in index.html paper.html map.html css/portal.css css/paper.css css/style.css js/i18n.js js/portal.js js/paper.js js/app.js js/simulation.js js/power_simulation.js EXECUTIVE_BRIEF_Baulos0.md BUERGER_FAQ_Baulos0.md REPRODUCIBILITY.md CHANGELOG.md \
          data/terminals.json data/highways.json data/baseline_infra.json data/tsb_network.json \
          data/route_variants.json data/cost_model.json data/power_grid.json data/live_snapshot.json data/sources.json \
          data/nuts2_prosperity.geojson docs/01_Konzept_und_Systemarchitektur.md \
@@ -184,9 +191,9 @@ gh run list --workflow=pages.yml --limit 3
 
 ## Kontakt & Mitwirkung
 
-- **Projekt-E-Mail (institutionelle & vertrauliche Anfragen):** `tsbeuropabackboneproject@gmail.com` – im Browser wird die Adresse erst zur Laufzeit aus getrennten Teilen zusammengesetzt; in `index.html`/`map.html` steht sie nicht im Klartext. Im Paper gibt es „E-Mail öffnen“ (mit sprachabhängigem Betreff) und „Adresse kopieren“.
+- **Projekt-E-Mail (institutionelle & vertrauliche Anfragen):** `tsbeuropabackboneproject@gmail.com` – im Browser wird die Adresse erst zur Laufzeit aus getrennten Teilen zusammengesetzt; in `paper.html`/`map.html` steht sie nicht im Klartext. Im Paper gibt es „E-Mail öffnen“ (mit sprachabhängigem Betreff) und „Adresse kopieren“.
 - **Quellen, Datenkorrekturen & Modellkritik:** [GitHub Issues](https://github.com/huepfer13/tsb-europa-backbone/issues/new/choose) mit den zweisprachigen Vorlagen `data_source_correction.yml` und `corridor_model_feedback.yml` im Ordner `.github/ISSUE_TEMPLATE/`. Bitte keine personenbezogenen oder vertraulichen Daten in öffentliche Issues schreiben.
-- **Paper-Abschnitt:** `index.html#contact` („Mitwirkung & Kontakt“) mit institutioneller E-Mail-Karte und Peer-Review-/Quellen-Karte; in `map.html` führt der kompakte Link am unteren Sidebar-Rand zu Kontakt & Datenschutz (im `embed=1`-Modus ausgeblendet).
+- **Paper-Abschnitt:** `paper.html#contact` („Mitwirkung & Kontakt“) mit institutioneller E-Mail-Karte und Peer-Review-/Quellen-Karte; in `map.html` führt der kompakte Link am unteren Sidebar-Rand zu Kontakt & Datenschutz (im `embed=1`-Modus ausgeblendet).
 - **Datenschutz-Kurzhinweis:** Keine Cookies, kein Tracking, keine externen Kontaktformular-Drittanbieter. Hosting über GitHub Pages (Server-Logs), Kartenkacheln über Esri ArcGIS. Bei Kontaktaufnahme per E-Mail oder GitHub gelten die Bedingungen des jeweiligen Anbieters.
 - **Einordnung:** Unabhängiges, nicht-kommerzielles Open-Source-Forschungs- und Planungskonzept; keine offizielle Publikation von Max Bögl, DB InfraGO, der Autobahn GmbH des Bundes oder der Europäischen Union.
 
@@ -214,4 +221,4 @@ gh run list --workflow=pages.yml --limit 3
 
 ## Lizenz / Haftung
 
-Konzept- und Planungsarbeit für Diskussionszwecke. Externe Daten und Karten unterliegen den Bedingungen der jeweiligen Anbieter (Esri, Autobahn GmbH, Eurostat); Quellen siehe `data/sources.json` und Literaturverzeichnis in `index.html`.
+Konzept- und Planungsarbeit für Diskussionszwecke. Externe Daten und Karten unterliegen den Bedingungen der jeweiligen Anbieter (Esri, Autobahn GmbH, Eurostat); Quellen siehe `data/sources.json` und Literaturverzeichnis in `paper.html`.

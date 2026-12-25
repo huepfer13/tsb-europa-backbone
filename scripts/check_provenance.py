@@ -69,7 +69,7 @@ def main() -> int:
             errors.append(f"sources.json: {src.get('id')} hat keine https-URL")
     used: set[str] = set()
     scan_globs = [
-        "README.md", "REPRODUCIBILITY.md", "index.html", "map.html",
+        "README.md", "REPRODUCIBILITY.md", "CHANGELOG.md", "EXECUTIVE_BRIEF_Baulos0.md", "BUERGER_FAQ_Baulos0.md", "index.html", "paper.html", "map.html",
         "data/*.json", "docs/*.md", "docs/*/*.md", "i18n/*/*.json",
         "js/*.js", "js/*.mjs",
     ]

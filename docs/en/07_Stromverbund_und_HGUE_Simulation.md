@@ -1,6 +1,6 @@
 # TSB Europe Backbone – Power Grid, HVDC Layer and Coupled Sector-Coupling Simulation
 
-> **Public planning note:** This document describes the deterministic power-grid and sector-coupling model of the map (`map.html`) and the paper (`index.html`). All grid parameters, reactances, zone balances, converter ratings, batteries and sector-load assumptions are **model assumptions `[Model assumption]`** (`src_18`, `src_20`, `src_21`, `src_22`) and do not replicate the transmission system operators' grid models.
+> **Public planning note:** This document describes the deterministic power-grid and sector-coupling model of the map (`map.html`) and the paper (`paper.html`). All grid parameters, reactances, zone balances, converter ratings, batteries and sector-load assumptions are **model assumptions `[Model assumption]`** (`src_18`, `src_20`, `src_21`, `src_22`) and do not replicate the transmission system operators' grid models.
 
 ## 1. Purpose and Architecture
 
@@ -14,7 +14,7 @@ The implementation stays fully static and build-free:
 | Simulation engine | `js/power_simulation.js` | DC power flow (B-theta), sector coupling, saturation/curtailment, redispatch relief, N-1 redistribution |
 | Live collector | `scripts/fetch_live_power.py` | Energy-Charts `public_power` and `cbet`, writes `power_snapshot` to `data/live_snapshot.json` |
 | Map UI | `map.html`, `js/app.js`, `css/style.css` | Layer, 4 presets, 4 KPIs, popups, N-1 click, GeoJSON export, tab 07 |
-| Paper | `index.html`, `i18n/*/paper.json`, `js/paper.js` | Fig. 7 in subsection 5.1, 3 inline live KPIs from `power_snapshot` |
+| Paper | `paper.html`, `i18n/*/paper.json`, `js/paper.js` | Fig. 7 in subsection 5.1, 3 inline live KPIs from `power_snapshot` |
 | Texts | `i18n/de/ui.json`, `i18n/en/ui.json`, `i18n/glossary.json` | All new UI, popup, legend and preset texts in both languages |
 
 ## 2. Data Model `data/power_grid.json`

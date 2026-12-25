@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Propojení elektrických sítí, HVDC vrstva a propojená simulace sektorového propojení
 
-> **Veřejná plánovací část:** Tento dokument popisuje deterministický model propojení elektrických sítí a sektorového propojení mapy (`map.html`) a dokumentu (`index.html`). Všechny síťové parametry, reaktance, bilance zón, výkony měničů, baterie a předpoklady sektorové zátěže jsou **modelové předpoklady `[Modelový předpoklad]`** (`src_18`, `src_20`, `src_21`, `src_22`) a nejde o repliku modelů sítí provozovatelů přenosových soustav.
+> **Veřejná plánovací část:** Tento dokument popisuje deterministický model propojení elektrických sítí a sektorového propojení mapy (`map.html`) a dokumentu (`paper.html`). Všechny síťové parametry, reaktance, bilance zón, výkony měničů, baterie a předpoklady sektorové zátěže jsou **modelové předpoklady `[Modelový předpoklad]`** (`src_18`, `src_20`, `src_21`, `src_22`) a nejde o repliku modelů sítí provozovatelů přenosových soustav.
 
 ## 1. Účel a architektura
 
@@ -14,7 +14,7 @@ Implementace zůstává plně statická a bez build-stepu:
 | Simulační engine | `js/power_simulation.js` | DC tok (B-theta), sektorové propojení, saturace/curtailment, odlehčení redispečinkem, přerozdělení N-1 |
 | Živý kolektor | `scripts/fetch_live_power.py` | Energy-Charts `public_power` a `cbet`, zapisuje `power_snapshot` do `data/live_snapshot.json` |
 | UI mapy | `map.html`, `js/app.js`, `css/style.css` | Vrstva, 4 presety, 4 KPI, popupy, klik N-1, export GeoJSON, záložka 07 |
-| Dokument | `index.html`, `i18n/*/paper.json`, `js/paper.js` | Obr. 7 v podkapitole 5.1, 3 vložené živé KPI z `power_snapshot` |
+| Dokument | `paper.html`, `i18n/*/paper.json`, `js/paper.js` | Obr. 7 v podkapitole 5.1, 3 vložené živé KPI z `power_snapshot` |
 | Texty | `i18n/de/ui.json`, `i18n/en/ui.json`, `i18n/glossary.json` | Všechny nové UI, popup, legendy a texty presetů dvojjazyčně |
 
 ## 2. Datový model `data/power_grid.json`

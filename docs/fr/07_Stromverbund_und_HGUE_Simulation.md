@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Interconnexion électrique, couche CCHT/HVDC et simulation couplée de couplage sectoriel
 
-> **Partie de planification publique :** ce document décrit le modèle déterministe d'interconnexion électrique et de couplage sectoriel de la carte (`map.html`) et du paper (`index.html`). Tous les paramètres de réseau, réactances, bilans de zones, puissances de convertisseurs, batteries et hypothèses de charges sectorielles sont des **hypothèses de modèle [Hypothèse de modèle]** (`src_18`, `src_20`, `src_21`, `src_22`) et ne constituent pas une reproduction du réseau des gestionnaires de transport.
+> **Partie de planification publique :** ce document décrit le modèle déterministe d'interconnexion électrique et de couplage sectoriel de la carte (`map.html`) et du paper (`paper.html`). Tous les paramètres de réseau, réactances, bilans de zones, puissances de convertisseurs, batteries et hypothèses de charges sectorielles sont des **hypothèses de modèle [Hypothèse de modèle]** (`src_18`, `src_20`, `src_21`, `src_22`) et ne constituent pas une reproduction du réseau des gestionnaires de transport.
 
 ## 1. Objet et architecture
 
@@ -14,7 +14,7 @@ La mise en œuvre reste entièrement statique et sans étape de build :
 | Moteur de simulation | `js/power_simulation.js` | Flux de puissance DC (B-theta), couplage sectoriel, saturation/curtailment, allègement par Redispatching (gestion des congestions), redistribution N-1 |
 | Collecteur en direct | `scripts/fetch_live_power.py` | Energy-Charts `public_power` et `cbet`, écrit `power_snapshot` dans `data/live_snapshot.json` |
 | UI cartographique | `map.html`, `js/app.js`, `css/style.css` | Couches, 4 préréglages, 4 KPI, popups, clic N-1, export GeoJSON, onglet 07 |
-| Paper | `index.html`, `i18n/*/paper.json`, `js/paper.js` | fig. 7 au sous-chapitre 5.1, 3 KPI en direct intégrés issus de `power_snapshot` |
+| Paper | `paper.html`, `i18n/*/paper.json`, `js/paper.js` | fig. 7 au sous-chapitre 5.1, 3 KPI en direct intégrés issus de `power_snapshot` |
 | Textes | `i18n/de/ui.json`, `i18n/en/ui.json`, `i18n/glossary.json` | tous les nouveaux textes d'interface, de popups, de légendes et de préréglages en deux langues |
 
 ## 2. Modèle de données `data/power_grid.json`

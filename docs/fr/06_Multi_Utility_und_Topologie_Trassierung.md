@@ -46,7 +46,7 @@ Une capteurique intégrée aux piliers (vibration, inclinaison, tassement) sécu
 
 ### 1.6 Interaction dans le calculateur de coûts et de BCR
 
-Le calculateur dans `index.html` propose trois cases à cocher : **recettes PV**, **cofinancement CCHT** et **loyer dark fiber**. Pour le corridor de référence P1 (150 km, 15 500 poids lourds/jour, 70 % de report, prix du tracé 26 ct/km, 300 €/t CO₂), on obtient dans le scénario de base (`src_17`, `src_18`) :
+Le calculateur dans `paper.html` propose trois cases à cocher : **recettes PV**, **cofinancement CCHT** et **loyer dark fiber**. Pour le corridor de référence P1 (150 km, 15 500 poids lourds/jour, 70 % de report, prix du tracé 26 ct/km, 300 €/t CO₂), on obtient dans le scénario de base (`src_17`, `src_18`) :
 
 | Scénario | CAPEX net | CAPEX net/km incl. nœuds | Recettes p. a. (péage + multi-utility) | Amortissement | TCO 60 ans | Valeur actualisée BCR 60 ans |
 |---|---|---|---|---|---|---|
@@ -92,5 +92,5 @@ Les géométries dans `data/route_variants.json` sont des approximations courbes
 | `data/route_variants.json` | 9 variantes ; B avec géométrie de contour, `geology_advantage`, `tunnel_avoided_km`, `min_radius_used_m`, `geometry_length_km` | `src_01`, `src_19` |
 | `data/cost_model.json` → `multi_utility` | paramètres PV, CCHT, dark fiber, chaleur, SHM et géologie incl. `source_ids` | `src_18`, `src_19` |
 | `data/cost_model.json` → `computed_results.multi_utility` | scénarios (PV, CCHT, fibre, les trois, avec réserve de risque) | `src_17`, `src_18` |
-| `index.html` | sous-chapitre « Corridor d'infrastructure multi-utility » et cases à cocher du calculateur | `src_18`, `src_19` |
+| `paper.html` | sous-chapitre « Corridor d'infrastructure multi-utility » et cases à cocher du calculateur | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | ce document | – |

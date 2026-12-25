@@ -77,5 +77,5 @@ Geometries in `data/route_variants.json` are curved, terrain-adapted approximati
 | `data/route_variants.json` | 9 variants; B with contour geometry, `geology_advantage`, `tunnel_avoided_km`, `min_radius_used_m`, `geometry_length_km` | `src_01`, `src_19` |
 | `data/cost_model.json` → `multi_utility` | PV, HVDC, dark fibre, heat, SHM and geology parameters incl. `source_ids` | `src_18`, `src_19` |
 | `data/cost_model.json` → `computed_results.multi_utility` | Scenarios (PV, HVDC, fibre, all three, with risk buffer) | `src_17`, `src_18` |
-| `index.html` | Subchapter “Multi-Utility Infrastructure Corridor” and calculator checkboxes | `src_18`, `src_19` |
+| `paper.html` | Subchapter “Multi-Utility Infrastructure Corridor” and calculator checkboxes | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | This document | – |

@@ -181,10 +181,15 @@
         });
       });
     }
+    var page = document.documentElement.dataset.page || '';
     if (isPaper && bundle.paper && bundle.paper.meta) {
       if (bundle.paper.meta.title) document.title = bundle.paper.meta.title;
       var md = document.querySelector('meta[name="description"]');
       if (md && bundle.paper.meta.description) md.setAttribute('content', bundle.paper.meta.description);
+    } else if (page === 'portal') {
+      if (ui.portal_doc_title) document.title = ui.portal_doc_title;
+      var mdPortal = document.querySelector('meta[name="description"]');
+      if (mdPortal && ui.portal_meta_desc) mdPortal.setAttribute('content', ui.portal_meta_desc);
     } else if (!isPaper && ui.map_title) {
       document.title = ui.map_title;
     }

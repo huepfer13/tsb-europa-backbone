@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Stroomnetkoppeling, HVDC-laag en gekoppelde sectorkoppelingssimulatie
 
-> **Openbaar planningsdeel:** Dit document beschrijft het deterministische stroomnetkoppelings- en sectorkoppelingsmodel van de kaart (`map.html`) en van het paper (`index.html`). Alle netparameters, reactanties, zonebalansen, convertervermogens, batterijen en sectorbelastingsaannames zijn **modelaannames [Modelaanname]** (`src_18`, `src_20`, `src_21`, `src_22`) en geen netwerksimulatie van de transmissienetbeheerders.
+> **Openbaar planningsdeel:** Dit document beschrijft het deterministische stroomnetkoppelings- en sectorkoppelingsmodel van de kaart (`map.html`) en van het paper (`paper.html`). Alle netparameters, reactanties, zonebalansen, convertervermogens, batterijen en sectorbelastingsaannames zijn **modelaannames [Modelaanname]** (`src_18`, `src_20`, `src_21`, `src_22`) en geen netwerksimulatie van de transmissienetbeheerders.
 
 ## 1. Doel en architectuur
 
@@ -14,7 +14,7 @@ De implementatie blijft volledig statisch en zonder build-stap:
 | Simulatie-engine | `js/power_simulation.js` | DC-vermogensstroom (B-theta), sectorkoppeling, saturatie/curtailment, Redispatch-ontlasting, N-1-herverdeling |
 | Live-collector | `scripts/fetch_live_power.py` | Energy-Charts `public_power` en `cbet`, schrijft `power_snapshot` in `data/live_snapshot.json` |
 | Kaart-UI | `map.html`, `js/app.js`, `css/style.css` | Lagen, 4 presets, 4 KPI's, popups, N-1-klik, GeoJSON-export, tab 07 |
-| Paper | `index.html`, `i18n/*/paper.json`, `js/paper.js` | Afb. 7 in subhoofdstuk 5.1, 3 inline live-KPI's uit `power_snapshot` |
+| Paper | `paper.html`, `i18n/*/paper.json`, `js/paper.js` | Afb. 7 in subhoofdstuk 5.1, 3 inline live-KPI's uit `power_snapshot` |
 | Teksten | `i18n/de/ui.json`, `i18n/en/ui.json`, `i18n/glossary.json` | Alle nieuwe UI-, popup-, legenda- en presetteksten tweetalig |
 
 ## 2. Datamodel `data/power_grid.json`

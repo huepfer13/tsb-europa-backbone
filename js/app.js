@@ -149,7 +149,7 @@
       if (src.type === 'model_assumption') html += '<span class="cite-assumption">[' + esc(tr('source_type_model_assumption', 'Modellannahme')) + ']</span> ';
       var badge = window.TSBI18n ? window.TSBI18n.sourceBadge(id) : '';
       var ctx = window.TSBI18n ? window.TSBI18n.sourceContext(id) : '';
-      html += '<a class="cite" href="index.html#quelle-' + id + '" target="_top" title="' + esc(badge + ' ' + (src.publisher || '') + ' – ' + (src.title || '') + (ctx ? ' — ' + ctx : '')) + '">[' + src.index + ']</a> ';
+      html += '<a class="cite" href="paper.html#quelle-' + id + '" target="_top" title="' + esc(badge + ' ' + (src.publisher || '') + ' – ' + (src.title || '') + (ctx ? ' — ' + ctx : '')) + '">[' + src.index + ']</a> ';
     });
     return html ? '<div class="popup-sources"><span>' + esc(tr('popup_quellen_prefix', 'Quellen:')) + '</span> ' + html + '</div>' : '';
   }

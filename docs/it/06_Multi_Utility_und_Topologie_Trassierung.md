@@ -46,7 +46,7 @@ Sensoristica integrata nei piloni (vibrazione, inclinazione, cedimento) garantis
 
 ### 1.6 Interazione nel calcolatore dei costi e BCR
 
-Il calcolatore in `index.html` offre tre caselle di controllo: **ricavi FV**, **co-finanziamento HVDC** e **canone dark fiber**. Per il corridoio di riferimento P1 (150 km, 15.500 camion/giorno, 70 % di trasferimento, prezzo di tratta 26 ct/km, 300 €/t CO₂) nello scenario base (`src_17`, `src_18`) si ottiene:
+Il calcolatore in `paper.html` offre tre caselle di controllo: **ricavi FV**, **co-finanziamento HVDC** e **canone dark fiber**. Per il corridoio di riferimento P1 (150 km, 15.500 camion/giorno, 70 % di trasferimento, prezzo di tratta 26 ct/km, 300 €/t CO₂) nello scenario base (`src_17`, `src_18`) si ottiene:
 
 | Scenario | CAPEX netto | CAPEX netto/km incl. nodi | Ricavi p. a. (pedaggio + multi-utility) | Ammortamento | TCO 60 anni | Valore attuale netto (BCR) 60 anni |
 |---|---|---|---|---|---|---|
@@ -92,5 +92,5 @@ Le geometrie in `data/route_variants.json` sono approssimazioni curve adattate a
 | `data/route_variants.json` | 9 varianti; B con geometria di contorno, `geology_advantage`, `tunnel_avoided_km`, `min_radius_used_m`, `geometry_length_km` | `src_01`, `src_19` |
 | `data/cost_model.json` → `multi_utility` | parametri FV, HVDC, dark fiber, calore, SHM e geologia incl. `source_ids` | `src_18`, `src_19` |
 | `data/cost_model.json` → `computed_results.multi_utility` | scenari (FV, HVDC, fiber, tutti e tre, con buffer di rischio) | `src_17`, `src_18` |
-| `index.html` | sottocapitolo «Corridoio infrastrutturale multi-utility» e caselle del calcolatore | `src_18`, `src_19` |
+| `paper.html` | sottocapitolo «Corridoio infrastrutturale multi-utility» e caselle del calcolatore | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | questo documento | – |

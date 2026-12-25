@@ -46,7 +46,7 @@ Zintegrowana sensoryka filarów (drgania, przechył, osiadanie) predykcyjnie zab
 
 ### 1.6 Współdziałanie w kalkulatorze kosztów i BCR
 
-Kalkulator w `index.html` oferuje trzy pola wyboru: **Przychody z PV**, **Współfinansowanie HVDC** i **Dzierżawa ciemnego światłowodu**. Dla korytarza referencyjnego P1 (150 km, 15 500 ciężarówek/dzień, 70 % przeniesienia, cena trasy 26 ct/km, 300 €/t CO₂) w scenariuszu bazowym (`src_17`, `src_18`) otrzymuje się:
+Kalkulator w `paper.html` oferuje trzy pola wyboru: **Przychody z PV**, **Współfinansowanie HVDC** i **Dzierżawa ciemnego światłowodu**. Dla korytarza referencyjnego P1 (150 km, 15 500 ciężarówek/dzień, 70 % przeniesienia, cena trasy 26 ct/km, 300 €/t CO₂) w scenariuszu bazowym (`src_17`, `src_18`) otrzymuje się:
 
 | Scenariusz | CAPEX netto | CAPEX netto/km wraz z węzłami | Przychody rocznie (myto + multi-utility) | Zwrot | TCO 60 lat | Wartość bieżąca BCR 60 lat |
 |---|---|---|---|---|---|---|
@@ -92,5 +92,5 @@ Geometrie w `data/route_variants.json` są falującymi, dostosowanymi do topogra
 | `data/route_variants.json` | 9 wariantów; B z geometrią konturową, `geology_advantage`, `tunnel_avoided_km`, `min_radius_used_m`, `geometry_length_km` | `src_01`, `src_19` |
 | `data/cost_model.json` → `multi_utility` | Parametry PV, HVDC, ciemnego światłowodu, ciepła, SHM i geologii wraz z `source_ids` | `src_18`, `src_19` |
 | `data/cost_model.json` → `computed_results.multi_utility` | Scenariusze (PV, HVDC, światłowód, wszystkie trzy, z buforem ryzyka) | `src_17`, `src_18` |
-| `index.html` | Podrozdział „Korytarz infrastrukturalny multi-utility” i pola wyboru kalkulatora | `src_18`, `src_19` |
+| `paper.html` | Podrozdział „Korytarz infrastrukturalny multi-utility” i pola wyboru kalkulatora | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | Niniejszy dokument | – |

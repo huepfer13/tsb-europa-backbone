@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light" data-page="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TSB Europa-Backbone (Güterverkehr) – interaktives wissenschaftliches Konzeptpapier mit eingebetteten Live-Karten, Variantenvergleich, TCO-/NKI-Rechner, Backpressure-Simulation, Stromverbund-/HGÜ-Layer und NUTS-2-Wohlstandsmodell." />
+  <meta name="theme-color" content="#f6f4ef" />
+  <title data-i18n="paper_doc_title">TSB Europa-Backbone (Güterverkehr) · Wissenschaftliches Konzeptpapier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 46h36M19 33h26M25 20h14' stroke='%2314b8a6' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23f43f5e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/paper.css" />
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/contact.js"></script>
+  <script defer src="js/simulation.js"></script>
+  <script defer src="js/paper.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Zum Seitenanfang">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6.5 13.5h11M9 8h6"/><circle cx="12" cy="19" r="2" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span>TSB Europa-Backbone <small>· Working Paper 1.0</small></span>
+      </a>
+      <nav class="top-actions" aria-label="Schnellzugriff">
+        <a href="index.html" class="top-link" data-i18n="top_portal">Startseite</a>
+        <a href="#rechner" class="top-link" data-i18n="top_rechner">Kostenrechner</a>
+        <a href="#contact" class="top-link" data-i18n="top_contact">Kontakt</a>
+        <a href="#quellen" class="top-link" data-i18n="top_quellen">Quellen</a>
+        <a href="map.html" class="top-cta" target="_blank" rel="noopener" data-i18n="top_map">Karte öffnen ↗</a>
+        <div class="lang-switcher" data-lang-switcher aria-label="Sprache / Language"></div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Dark-/Light-Mode umschalten" title="Dark-/Light-Mode umschalten">◐ Theme</button>
+      </nav>
+    </div>
+    <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  </header>
+
+  <div class="layout" id="top">
+
+    <!-- Sticky Inhaltsverzeichnis -->
+    <aside class="toc" aria-label="Inhaltsverzeichnis">
+      <div class="toc-title">Inhalt</div>
+      <ol>
+        <li><a href="#abstract">Abstract &amp; Kernaussagen</a></li>
+        <li><a href="#kapitel-1"><span>1</span> Problemstellung 2026</a></li>
+        <li><a href="#kapitel-2"><span>2</span> Methodik &amp; Architektur</a></li>
+        <li><a href="#kapitel-3"><span>3</span> <span data-i18n="toc_3">Flussanalyse &amp; Modal Split</span></a></li>
+        <li><a href="#kapitel-4"><span>4</span> Linienplanung P1–P3</a></li>
+        <li><a href="#kapitel-5"><span>5</span> Kosten, TCO &amp; NKI</a></li>
+        <li><a href="#multi-utility"><span>5.1</span> Multi-Utility-Korridor</a></li>
+        <li><a href="#kapitel-6"><span>6</span> Simulation &amp; N-1</a></li>
+        <li><a href="#kapitel-7"><span>7</span> Wohlstand &amp; Pull-Faktor</a></li>
+        <li><a href="#kapitel-8"><span>8</span> Governance &amp; Fahrplan</a></li>
+        <li><a href="#contact"><span>§</span> <span data-i18n="toc_contact"></span></a></li>
+        <li><a href="#quellen">Quellenverzeichnis</a></li>
+      </ol>
+      <div class="toc-live">
+        <div class="toc-live-title"><span class="pulse-dot" aria-hidden="true"></span> <span data-i18n="toc_live">Live-Daten</span></div>
+        <div class="toc-live-row"><span data-i18n="live_api">Autobahn-API</span><strong data-live="live-roads-ok" data-live-kpi="live-roads-ok">–</strong></div>
+        <div class="toc-live-row"><span data-i18n="live_roadworks">Baustellen</span><strong data-live="live-roadworks-total" data-live-kpi="live-roadworks-total">–</strong></div>
+        <div class="toc-live-row"><span data-i18n="live_warnings">Warnmeldungen</span><strong data-live="live-warnings-total" data-live-kpi="live-warnings-total">–</strong></div>
+        <div class="toc-live-row"><span data-i18n="live_updated">Stand</span><strong data-live="live-timestamp" data-live-kpi="live-timestamp">–</strong></div>
+        <a class="toc-live-link" href="map.html" target="_blank" rel="noopener" data-i18n="live_open_map">Interaktive Vollbild-Karte ↗</a>
+      </div>
+    </aside>
+
+    <main id="hauptinhalt" class="paper">
+
+      <!-- Titelblock -->
+      <header class="paper-header">
+        <div class="kicker" data-i18n="paper_kicker">Interaktives wissenschaftliches Konzept · Stand Dezember 2026</div>
+        <h1 data-i18n="paper_title">TSB Europa-Backbone: Ein eleviertes Güterverkehrs-Kettenhemd für Europa</h1>
+        <p class="subtitle" data-i18n-html="frag.001.g-ter-first-systemarchitektur-variantenver"></p>
+        <div class="paper-meta">
+          <span>Working Paper 1.0</span>
+          <span data-i18n="paper_meta_team">TSB Europa-Backbone Projektteam</span>
+          <span data-i18n="paper_meta_date">Datenstand: 25.12.2026</span>
+          <span data-i18n="paper_meta_open">Open-Access-Konzept</span>
+        </div>
+        <div class="paper-actions">
+          <a class="btn primary" href="map.html" target="_blank" rel="noopener" data-i18n="paper_btn_map">Interaktive Karte &amp; Simulation öffnen ↗</a>
+          <a class="btn" href="#rechner" data-i18n="paper_btn_calc">Kosten- &amp; NKI-Rechner</a>
+          <a class="btn" href="#kapitel-4" data-i18n="paper_btn_variants">Variantenvergleich P1–P3</a>
+        </div>
+      </header>
+
+      <!-- Abstract -->
+      <section id="abstract" class="abstract">
+        <h2>Abstract</h2>
+        <p data-i18n-html="frag.002.der-europ-ische-stra-eng-terverkehr-steht-"></p>
+        <div class="key-findings" data-i18n-html="frag.key_findings"></div>
+        <div class="hypotheses">
+          <h3 data-i18n-html="frag.148.pr-fbare-hypothesen"></h3>
+          <ul>
+            <li data-i18n-html="frag.039.h1-kein-urbanes-inselsystem-tsb-entfaltet-"></li>
+            <li data-i18n-html="frag.040.h2-hybrid-statt-basistunnel-die-technische"></li>
+            <li data-i18n-html="frag.041.h3-ehrliche-bilanz-jeder-teilausbau-erzeug"></li>
+            <li data-i18n-html="frag.042.h4-wohlstand-nur-mit-anschluss-der-pull-ef"></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Kapitel 1 -->
+      <section id="kapitel-1" class="chapter">
+        <div class="chapter-num">1</div>
+        <h2 data-i18n="paper_ch1_title">Problemstellung 2026: Sanierungsstau, urbane Fehlversuche und die Binnenland-Lücke</h2>
+        <p data-i18n-html="frag.003.die-autobahn-gmbh-des-bundes-plant-im-fina"></p>
+        <p data-i18n-html="frag.004.das-schienen-gegenst-ck-zeigt-die-dimensio"></p>
+        <div class="callout live-callout">
+          <div class="callout-title" data-i18n-html="frag.173.live-befund-aus-der-autobahn-api"></div>
+          <p data-i18n-html="frag.005.zum-abrufzeitpunkt-meldet-die-offene-autob"></p>
+        </div>
+        <p data-i18n-html="frag.006.trotz-dieser-ausgangslage-darf-eine-ehrlic"></p>
+
+        <figure class="interactive-map-figure">
+          <div class="figure-head">
+            <div><span class="fig-label" data-i18n-html="frag.182.abb-1"></span><strong data-i18n-html="frag.196.ist-zustand-2026-41-umschlagpl-tze-18-tran"></strong></div>
+            <a class="fig-open" href="map.html?stage=0&amp;focus=europe&amp;layers=highways,baseline,terminals" target="_blank" rel="noopener"><span data-i18n="fig_open"></span></a>
+          </div>
+          <div class="map-shell">
+            <iframe class="map-frame" title="Abbildung 1: Ist-Zustand 2026 mit Autobahnauslastung, Terminals und Bestandsnetzen" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=0&amp;focus=europe&amp;layers=highways,baseline,terminals"></iframe>
+          </div>
+          <figcaption data-i18n-html="frag.072.abb-1-europa-2026-ohne-tsb-magenta-rot-mar"></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 2 -->
+      <section id="kapitel-2" class="chapter">
+        <div class="chapter-num">2</div>
+        <h2 data-i18n="paper_ch2_title">Methodik und Systemarchitektur: Güter-First und die Unter-250-km-Regel</h2>
+        <p data-i18n-html="frag.007.das-tsb-europa-backbone-folgt-einem-physic"></p>
+        <div class="two-col">
+          <div class="method-box">
+            <h3 data-i18n-html="frag.149.die-250-km-e-lkw-regel"></h3>
+            <p data-i18n-html="frag.008.batterieelektrische-lkw-sind-auf-kurzen-to"></p>
+          </div>
+          <div class="method-box">
+            <h3 data-i18n-html="frag.150.verschlei-physik-vierte-potenz-vs-kontakt"></h3>
+            <p data-i18n-html="frag.009.stra-enverschlei-w-chst-bekanntlich-berpro"></p>
+          </div>
+        </div>
+        <p data-i18n-html="frag.010.ladeeinheiten-und-weichen-der-universelle-"></p>
+        <div class="callout warning">
+          <div class="callout-title" data-i18n-html="frag.174.kritische-einordnung-kein-technologie-opti"></div>
+          <p data-i18n-html="frag.011.die-berliner-kosteneinsch-tzung-von-592-1-"></p>
+        </div>
+
+        <figure class="interactive-map-figure">
+          <div class="figure-head">
+            <div><span class="fig-label" data-i18n-html="frag.183.abb-2"></span><strong data-i18n-html="frag.197.super-knoten-n-rnberg-feucht-und-die-pilot"></strong></div>
+            <a class="fig-open" href="map.html?stage=2&amp;focus=nuernberg&amp;layers=tsb,highways,terminals" target="_blank" rel="noopener"><span data-i18n="fig_open"></span></a>
+          </div>
+          <div class="map-shell">
+            <iframe class="map-frame" title="Abbildung 2: Super-Knoten Nürnberg-Feucht mit den Pilotachsen P2 und P3 in Stufe 2" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=2&amp;focus=nuernberg&amp;layers=tsb,highways,terminals"></iframe>
+          </div>
+          <figcaption data-i18n-html="frag.073.abb-2-stufe-2-2030-2033-p2-verbindet-n-rnb"></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 3 -->
+      <section id="kapitel-3" class="chapter">
+        <div class="chapter-num">3</div>
+        <h2 data-i18n="paper_ch3_title">Europäische Flussanalyse und Modal-Split-Abgrenzung</h2>
+        <p data-i18n-html="frag.012.das-tsb-backbone-konkurriert-nicht-mit-den"></p>
+        <table class="data-table">
+          <caption data-i18n-html="frag.144.tab-1-abgrenzung-des-modal-split-welche-re"></caption>
+          <thead><tr><th data-i18n-html="frag.123.verkehr-relation"></th><th data-i18n-html="frag.124.prim-res-netz"></th><th data-i18n-html="frag.125.rolle-des-tsb-backbones"></th></tr></thead>
+          <tbody>
+            <tr><td data-i18n-html="frag.078.kurzstrecke-250-km"></td><td data-i18n-html="frag.079.e-lkw-depot-terminalladung"></td><td data-i18n-html="frag.080.keine-verlagerung-vor-nachlauf-zum-termina"></td></tr>
+            <tr><td data-i18n-html="frag.081.langstrecke-st-ckgut-container-250-km"></td><td data-i18n-html="frag.082.tsb-backbone-e-lkw-vor-nachlauf"></td><td data-i18n-html="frag.083.kernrolle-automatisierte-landbr-cke-zwisch"></td></tr>
+            <tr><td data-i18n-html="frag.084.ganzz-ge-massengut"></td><td data-i18n-html="frag.085.ten-t-schiene-u-a-db-cargo"></td><td data-i18n-html="frag.086.zubringer-und-entlastung-keine-konkurrenz"></td></tr>
+            <tr><td data-i18n-html="frag.087.binnenwasserstra-e"></td><td data-i18n-html="frag.088.rhein-donau-kan-le"></td><td data-i18n-html="frag.089.landbr-cke-bei-niedrigwasser-st-rungen-kei"></td></tr>
+            <tr><td data-i18n-html="frag.090.see-kurzstreckenseeverkehr"></td><td data-i18n-html="frag.091.short-sea-und-h-fen"></td><td data-i18n-html="frag.092.hafen-hinterlandverkehr-keine-konkurrenz-z"></td></tr>
+            <tr><td data-i18n-html="frag.093.fehmarnbelt-transit"></td><td data-i18n-html="frag.094.ten-t-schiene-basistunnel"></td><td data-i18n-html="frag.095.kein-tsb-ring-nur-zubringer-l-beck-hamburg"></td></tr>
+          </tbody>
+        </table>
+        <p data-i18n-html="frag.013.die-topologie-folgt-einem-kettenhemd-aus-z"></p>
+
+        <figure class="interactive-map-figure">
+          <div class="figure-head">
+            <div><span class="fig-label" data-i18n-html="frag.184.abb-3"></span><strong data-i18n-html="frag.198.nordarchitektur-und-fehmarn-abgrenzung-in-"></strong></div>
+            <a class="fig-open" href="map.html?stage=6&amp;focus=north&amp;layers=tsb,baseline,terminals" target="_blank" rel="noopener"><span data-i18n="fig_open"></span></a>
+          </div>
+          <div class="map-shell">
+            <iframe class="map-frame" title="Abbildung 3: Nordarchitektur mit P6, P7, Zubringer Lübeck-Hamburg und Fehmarnbelttunnel als TEN-T-Bestand" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=6&amp;focus=north&amp;layers=tsb,baseline,terminals"></iframe>
+          </div>
+          <figcaption data-i18n-html="frag.074.abb-3-stufe-6-p7-f-hrt-von-l-beck-ber-berl"></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 4 -->
+      <section id="kapitel-4" class="chapter">
+        <div class="chapter-num">4</div>
+        <h2 data-i18n="paper_ch4_title">Detail-Linienplanung und Variantenvergleich: P1, P2 und P3</h2>
+        <p data-i18n-html="frag.014.f-r-die-drei-kernkorridore-werden-jeweils-"></p>
+        <table class="data-table compact">
+          <caption data-i18n-html="frag.145.tab-2-variantenvergleich-der-kernkorridore"></caption>
+          <thead><tr><th data-i18n-html="frag.126.korridor"></th><th data-i18n-html="frag.127.var"></th><th data-i18n-html="frag.128.l-nge"></th><th data-i18n-html="frag.129.max-steigung"></th><th data-i18n-html="frag.130.capex-basis-bandbreite"></th><th data-i18n-html="frag.131.bauzeit"></th><th data-i18n-html="frag.132.quellen"></th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3" data-i18n-html="frag.096.p1-dresden-prag"></td><td data-i18n-html="frag.097.a-b-ndelung-a17-d8"></td><td>150 km</td><td>4,0 %</td><td>3.675 (3.240–4.110)</td><td>3,5 J.</td><td><span class="cite" data-source-id="src_11,src_12"></span></td></tr>
+            <tr><td data-i18n-html="frag.098.b-geologisch-topologische-kontur-trasse"></td><td>132 km</td><td>9,8 %</td><td>4.013 (3.540–4.485)</td><td>4,5 J.</td><td><span class="cite" data-source-id="src_01,src_12,src_19"></span></td></tr>
+            <tr><td data-i18n-html="frag.099.c-nbs-erzgebirgsbasistunnel"></td><td>131 km</td><td>2,5 %</td><td>6.800 (5.600–8.000)</td><td>12 J.</td><td><span class="cite" data-source-id="src_04,src_04b"></span></td></tr>
+            <tr><td rowspan="3" data-i18n-html="frag.100.p2-n-rnberg-pilsen-prag"></td><td data-i18n-html="frag.101.a-b-ndelung-a6-d5"></td><td>282 km</td><td>4,5 %</td><td>6.795 (6.000–7.590)</td><td>5,0 J.</td><td><span class="cite" data-source-id="src_11,src_12"></span></td></tr>
+            <tr><td data-i18n-html="frag.102.b-geologisch-topologische-kontur-trasse"></td><td>254 km</td><td>9,9 %</td><td>7.594 (6.710–8.478)</td><td>5,5 J.</td><td><span class="cite" data-source-id="src_01,src_12,src_19"></span></td></tr>
+            <tr><td data-i18n-html="frag.103.c-nbs-abs-n-rnberg-prag"></td><td>295 km</td><td>2,0 %</td><td>11.000 (9.500–12.500)</td><td>12 J.</td><td><span class="cite" data-source-id="src_04,src_05"></span></td></tr>
+            <tr><td rowspan="3" data-i18n-html="frag.104.p3-n-rnberg-stuttgart"></td><td data-i18n-html="frag.105.a-b-ndelung-a6-a81"></td><td>205 km</td><td>4,5 %</td><td>4.913 (4.340–5.485)</td><td>4,0 J.</td><td><span class="cite" data-source-id="src_11,src_12"></span></td></tr>
+            <tr><td data-i18n-html="frag.106.b-geologisch-topologische-kontur-trasse"></td><td>184 km</td><td>9,7 %</td><td>5.475 (4.840–6.110)</td><td>4,5 J.</td><td><span class="cite" data-source-id="src_01,src_12,src_19"></span></td></tr>
+            <tr><td data-i18n-html="frag.107.c-a6-a81-ausbau-schiene"></td><td>205 km</td><td>4,5 %</td><td>3.000 (2.400–3.600)</td><td>9 J.</td><td><span class="cite" data-source-id="src_05,src_06"></span></td></tr>
+          </tbody>
+        </table>
+        <p data-i18n-html="frag.015.geologisch-topologische-kontur-trassierung"></p>
+        <p data-i18n-html="frag.016.planungsrechtliche-abw-gung-variante-a-ist"></p>
+
+        <figure class="interactive-map-figure" id="figur-4">
+          <div class="figure-head">
+            <div><span class="fig-label" data-i18n-html="frag.185.abb-4"></span><strong data-i18n-html="frag.199.interaktiver-variantenvergleich-p1-p2-p3-m"></strong></div>
+            <a id="fig4FullLink" class="fig-open" href="map.html?stage=1&amp;focus=p1&amp;layers=tsb,highways,terminals,routes&amp;routes=p1" target="_blank" rel="noopener"><span data-i18n="fig_open"></span></a>
+          </div>
+          <div class="figure-controls" role="group" aria-label="Korridor für die Kartenansicht wählen">
+            <button class="fig-route-btn active" type="button" data-corridor="p1" data-stage="1" data-focus="p1" aria-pressed="true">P1 · Dresden–Prag</button>
+            <button class="fig-route-btn" type="button" data-corridor="p2" data-stage="2" data-focus="p2" aria-pressed="false">P2 · Nürnberg–Pilsen–Prag</button>
+            <button class="fig-route-btn" type="button" data-corridor="p3" data-stage="2" data-focus="p3" aria-pressed="false">P3 · Nürnberg–Stuttgart</button>
+          </div>
+          <div class="map-shell">
+            <iframe id="fig4Map" class="map-frame" title="Abbildung 4: Variantenvergleich der Korridore P1, P2 und P3 mit Alternativrouten A, B und C" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=1&amp;focus=p1&amp;layers=tsb,highways,terminals,routes&amp;routes=p1"></iframe>
+          </div>
+          <figcaption data-i18n-html="frag.075.abb-4-variantenumschalter-direkt-ber-der-k"></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 5 -->
+      <section id="kapitel-5" class="chapter">
+        <div class="chapter-num">5</div>
+        <h2 data-i18n="paper_ch5_title">Kostenhochrechnung, TCO (60 Jahre) und volkswirtschaftlicher Nutzen (NKI)</h2>
+        <p data-i18n-html="frag.017.die-capex-hochrechnung-folgt-der-formel-l-"></p>
+        <table class="data-table compact">
+          <caption data-i18n-html="frag.146.tab-3-capex-opex-und-tco-ber-60-jahre-mio-"></caption>
+          <thead><tr><th data-i18n-html="frag.133.korridor"></th><th data-i18n-html="frag.134.l-nge"></th><th data-i18n-html="frag.135.capex-basis"></th><th data-i18n-html="frag.136.bandbreite"></th><th data-i18n-html="frag.137.inkl-25-risiko"></th><th data-i18n-html="frag.138.opex-p-a"></th><th data-i18n-html="frag.139.tco-60-j"></th></tr></thead>
+          <tbody>
+            <tr><td data-i18n-html="frag.108.p1-dresden-prag-a"></td><td>150 km</td><td>3.675,0</td><td>3.240–4.110</td><td>4.593,8</td><td>80,8</td><td>8.526,0</td></tr>
+            <tr><td data-i18n-html="frag.109.p2-n-rnberg-pilsen-prag-a"></td><td>282 km</td><td>6.795,0</td><td>6.000–7.590</td><td>8.493,8</td><td>149,5</td><td>15.764,4</td></tr>
+            <tr><td data-i18n-html="frag.110.p3-n-rnberg-stuttgart-a"></td><td>205 km</td><td>4.912,5</td><td>4.340–5.485</td><td>6.140,6</td><td>108,1</td><td>11.397,0</td></tr>
+            <tr><td data-i18n-html="frag.111.b-hmische-raute-z1"></td><td>1.120 km</td><td>29.730,0</td><td>26.360–33.100</td><td>37.162,5</td><td>654,1</td><td>68.973,6</td></tr>
+            <tr><td data-i18n-html="frag.112.eu-vollausbau-obergrenze"></td><td>21.810 km</td><td>570.483,8</td><td>506.550–634.418</td><td>713.104,7</td><td>12.550,6</td><td>1.323.522,3</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note" data-i18n-html="frag.018.quellen-methodik-der-eu-vollausbau-summier"></p>
+        <p data-i18n-html="frag.019.ergebnis-im-basis-szenario-p1-capex-3-675-"></p>
+
+        <div class="calculator" id="rechner">
+          <div class="calculator-head">
+            <div>
+              <span class="fig-label" data-i18n-html="frag.186.interaktiver-rechner"></span>
+              <h3 data-i18n-html="frag.151.sensitivit-ts-nki-rechner-p1-referenzkorri"></h3>
+              <p data-i18n-html="frag.020.dresden-prag-variante-a-150-km-2-knoten-15"></p>
+            </div>
+            <div class="calc-legend" data-i18n-html="frag.175.modellannahme-regler-sind-variabel-empiris"></div>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-controls">
+              <label class="calc-control">
+                <span><span data-i18n="calc_capex">Baukosten TSB</span> <output id="calcCapexOut">22,5 Mio. €/km</output></span>
+                <input id="calcCapex" type="range" min="18" max="35" step="0.5" value="22.5" />
+                <small data-i18n-html="frag.165.18-35-mio-km-basisansatz-22-5-kritischer-b"></small>
+              </label>
+              <label class="calc-control">
+                <span><span data-i18n="calc_shift">Verlagerungsquote</span> <output id="calcShiftOut">70 %</output></span>
+                <input id="calcShift" type="range" min="20" max="85" step="1" value="70" />
+                <small data-i18n-html="frag.166.anteil-der-15-500-lkw-tag-der-auf-tsb-verl"></small>
+              </label>
+              <label class="calc-control">
+                <span><span data-i18n="calc_co2">CO₂-Preis</span> <output id="calcCo2Out">300 €/t</output></span>
+                <input id="calcCo2" type="range" min="150" max="400" step="5" value="300" />
+                <small data-i18n-html="frag.167.uba-methodenkonvention-3-2-300-t-4-0-vom-1"></small>
+              </label>
+              <label class="calc-control">
+                <span><span data-i18n="calc_price">Maut-/Trassenpreis</span> <output id="calcPriceOut">26,0 ct/km</output></span>
+                <input id="calcPrice" type="range" min="15" max="50" step="0.5" value="26" />
+                <small data-i18n-html="frag.168.vergleichsma-stab-lkw-maut-34-8-ct-km-2026"></small>
+              </label>
+              <fieldset class="calc-options">
+                <legend><span data-i18n="calc_mu_legend">Multi-Utility-Optionen</span> <span class="assumption">[Modellannahme]</span> <span class="cite" data-source-id="src_18"></span></legend>
+                <label><input type="checkbox" id="muPv" /> <span data-i18n="calc_pv">PV-Erträge</span> <small data-i18n="calc_pv_hint">+19,95 Mio. €/a</small></label>
+                <label><input type="checkbox" id="muHgv" /> <span data-i18n="calc_hvdc">HGÜ-Kofinanzierung</span> <small data-i18n="calc_hvdc_hint">−300 Mio. € CAPEX</small></label>
+                <label><input type="checkbox" id="muFiber" /> <span data-i18n="calc_fiber">Dark-Fiber-Pacht</span> <small data-i18n="calc_fiber_hint">+6,0 Mio. €/a</small></label>
+              </fieldset>
+            </div>
+            <div class="calc-results" aria-live="polite">
+              <div class="calc-result"><span data-i18n="calc_res_gross">CAPEX P1 (brutto)</span><strong id="calcResCapex">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_net">Effektiver Netto-CAPEX</span><strong id="calcResNetCapex">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_opex">OPEX p. a. (2,2 %)</span><strong id="calcResOpex">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_rev">Erlös p. a. (Trassenpreis)</span><strong id="calcResRevenue">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_surplus">Betriebsüberschuss p. a.</span><strong id="calcResSurplus">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_payback">Einfache Amortisation</span><strong id="calcResPayback">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco">TCO 60 J. TSB</span><strong id="calcResTco">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco_rail">TCO 60 J. Schienen-Referenz</span><strong id="calcResTcoRail">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco_adv">TCO-Vorteil 60 J.</span><strong id="calcResTcoAdv">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_co2">CO₂-Einsparung p. a.</span><strong id="calcResCo2">–</strong></div>
+              <div class="calc-result highlight"><span data-i18n="calc_res_nki">NKI-Barwert 60 J.</span><strong id="calcResNki">–</strong></div>
+            </div>
+          </div>
+          <p class="calc-note" id="calcNote">–</p>
+        </div>
+        <div class="subchapter" id="multi-utility">
+          <span class="fig-label" data-i18n-html="frag.187.unterkapitel-5-1"></span>
+          <h3 data-i18n-html="frag.152.multi-utility-infrastrukturkorridor"></h3>
+          <p data-i18n-html="frag.021.die-elevierte-trasse-wird-zur-refinanzierb"></p>
+          <div class="mu-grid">
+            <div class="mu-card">
+              <span class="mu-tag" data-i18n-html="frag.188.pv-750-v-dc"></span>
+              <h4 data-i18n-html="frag.155.photovoltaik-am-fahrweg"></h4>
+              <p data-i18n-html="frag.022.0-8-1-2-mwp-km-bifaziale-module-an-den-fah"></p>
+            </div>
+            <div class="mu-card">
+              <span class="mu-tag" data-i18n-html="frag.189.hg-525-kv"></span>
+              <h4 data-i18n-html="frag.156.stromtrassen-kopplung"></h4>
+              <p data-i18n-html="frag.023.bevorzugt-im-gemeinsamen-pfeiler-trassengr"></p>
+            </div>
+            <div class="mu-card">
+              <span class="mu-tag" data-i18n-html="frag.190.dark-fiber"></span>
+              <h4 data-i18n-html="frag.157.hochgeschwindigkeits-lwl"></h4>
+              <p data-i18n-html="frag.024.zus-tzliche-leerrohrverb-nde-im-hohlkasten"></p>
+            </div>
+            <div class="mu-card">
+              <span class="mu-tag" data-i18n-html="frag.191.w-rme-punktuell"></span>
+              <h4 data-i18n-html="frag.158.lokale-w-rmenetze-anergienetze"></h4>
+              <p data-i18n-html="frag.025.nur-auf-5-25-km-langen-ballungsraum-und-ge"></p>
+            </div>
+            <div class="mu-card">
+              <span class="mu-tag" data-i18n-html="frag.192.shm-lebensdauer"></span>
+              <h4 data-i18n-html="frag.159.structural-health-monitoring"></h4>
+              <p data-i18n-html="frag.026.neutrale-integrierte-pfeiler-sensorik-schw"></p>
+            </div>
+            <div class="mu-card mu-highlight">
+              <span class="mu-tag" data-i18n-html="frag.193.kombiniert-p1"></span>
+              <h4 data-i18n-html="frag.160.wirkung-im-rechner"></h4>
+              <p data-i18n-html="frag.027.alle-drei-optionen-zusammen-senken-den-eff"></p>
+            </div>
+          </div>
+          <p data-i18n-html="frag.power_51_intro"></p>
+          <div data-i18n-html="frag.power_live_strip"></div>
+          <figure class="interactive-map-figure" id="figur-7">
+            <div class="figure-head">
+              <div><span class="fig-label" data-i18n-html="frag.abb_7"></span><strong data-i18n-html="frag.abb_7_title"></strong></div>
+              <a class="fig-open" href="map.html?stage=5&amp;focus=europe&amp;layers=tsb,power,terminals&amp;power_preset=wind_north" target="_blank" rel="noopener"><span data-i18n="fig_open"></span></a>
+            </div>
+            <div class="map-shell">
+              <iframe class="map-frame" id="fig7Map" title="Abbildung 7: Stromverbund und HGÜ in Stufe 5 im Lastszenario Starkwind Nord" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=5&amp;focus=europe&amp;layers=tsb,power,terminals&amp;power_preset=wind_north"></iframe>
+            </div>
+            <figcaption data-i18n-html="frag.abb_7_caption"></figcaption>
+          </figure>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title" data-i18n-html="frag.176.wohlfahrts-konomische-einordnung"></div>
+          <p data-i18n-html="frag.028.der-nki-barwert-im-basis-szenario-liegt-be"></p>
+        </div>
+      </section>
+
+      <!-- Kapitel 6 -->
+      <section id="kapitel-6" class="chapter">
+        <div class="chapter-num">6</div>
+        <h2 data-i18n="paper_ch6_title">Ehrliche Simulationsbefunde: Entlastung, Backpressure und N-1-Resilienz</h2>
+        <p data-i18n-html="frag.029.die-karte-nutzt-nicht-nur-lineare-entlastu"></p>
+        <div class="stat-strip" data-i18n-html="frag.stat_strip"></div>
+        <p data-i18n-html="frag.030.terminal-s-ttigung-jedes-terminal-hat-eine"></p>
+        <p data-i18n-html="frag.031.n-1-st-rungstest-die-abbildung-5-zeigt-stu"></p>
+
+        <figure class="interactive-map-figure">
+          <div class="figure-head">
+            <div><span class="fig-label" data-i18n-html="frag.194.abb-5"></span><strong data-i18n-html="frag.200.n-1-ausfalltest-in-der-b-hmischen-raute-st"></strong></div>
+            <a class="fig-open" href="map.html?stage=5&amp;focus=bohemian&amp;fail=e_dd_prg&amp;layers=tsb,highways,terminals" target="_blank" rel="noopener"><span data-i18n="fig_open"></span></a>
+          </div>
+          <div class="map-shell">
+            <iframe class="map-frame" title="Abbildung 5: N-1-Ausfalltest der Kante Dresden-Prag in der Böhmischen Raute, Stufe 5" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=5&amp;focus=bohemian&amp;fail=e_dd_prg&amp;layers=tsb,highways,terminals"></iframe>
+          </div>
+          <figcaption data-i18n-html="frag.076.abb-5-stufe-5-mit-vorbelegtem-ausfall-fail"></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 7 -->
+      <section id="kapitel-7" class="chapter">
+        <div class="chapter-num">7</div>
+        <h2 data-i18n="paper_ch7_title">Regionalökonomische Wirkung: NUTS-2-Wohlstand und Pull-Faktor</h2>
+        <p data-i18n-html="frag.032.das-wohlstandsmodell-nutzt-279-nuts-2-regi"></p>
+        <div class="formula-box">
+          <div class="formula-title" data-i18n-html="frag.177.gravitations-pull-modell-modellannahme"></div>
+          <p data-i18n-html="frag.033.zugang-1-0-5-d-250-f-r-d-250-km-pull-22-zu"></p>
+        </div>
+        <p data-i18n-html="frag.034.im-vollausbau-stufe-9-zeigt-das-modell-reg"></p>
+
+        <figure class="interactive-map-figure">
+          <div class="figure-head">
+            <div><span class="fig-label" data-i18n-html="frag.195.abb-6"></span><strong data-i18n-html="frag.201.wohlstands-pull-delta-2055-aufhol-impuls-v"></strong></div>
+            <a class="fig-open" href="map.html?stage=9&amp;focus=europe&amp;nuts2=pull&amp;layers=tsb,nuts2,terminals" target="_blank" rel="noopener"><span data-i18n="fig_open"></span></a>
+          </div>
+          <div class="map-shell">
+            <iframe class="map-frame" title="Abbildung 6: NUTS-2-Wohlstand und TSB-Pull-Delta im Vollausbau 2055" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=9&amp;focus=europe&amp;nuts2=pull&amp;layers=tsb,nuts2,terminals"></iframe>
+          </div>
+          <figcaption data-i18n-html="frag.077.abb-6-stufe-9-2052-2055-mit-nuts-2-pull-ef"></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 8 -->
+      <section id="kapitel-8" class="chapter">
+        <div class="chapter-num">8</div>
+        <h2 data-i18n="paper_ch8_title">Governance, Konsortium und Umsetzungsfahrplan</h2>
+        <p data-i18n-html="frag.035.die-infrastruktur-geh-rt-einer-neutralen-b"></p>
+        <table class="data-table compact">
+          <caption data-i18n-html="frag.147.tab-4-umsetzungsfahrplan-mit-stage-gates"></caption>
+          <thead><tr><th data-i18n-html="frag.140.phase"></th><th data-i18n-html="frag.141.zeitraum"></th><th data-i18n-html="frag.142.meilenstein"></th><th data-i18n-html="frag.143.entscheidungsgrundlage"></th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>2026</td><td data-i18n-html="frag.113.konsortiums-mou-governance-charta-open-acc"></td><td data-i18n-html="frag.114.absichtserkl-rungen-finanzierungsrahmen-da"></td></tr>
+            <tr><td>1</td><td>2027–2030</td><td data-i18n-html="frag.115.piloten-p1-p4a-p4b-super-knoten-n-rnberg-f"></td><td data-i18n-html="frag.116.sicherheitsnachweis-lkw-entlastungsmessung"></td></tr>
+            <tr><td>2</td><td>2030–2036</td><td data-i18n-html="frag.117.b-hmische-raute-z1-hafen-binnenland-z3-don"></td><td data-i18n-html="frag.118.betriebsstabilit-t-nachfrage-cef-bewertung"></td></tr>
+            <tr><td>3</td><td>2036–2048</td><td data-i18n-html="frag.119.nordachse-p6-p7-b1-polen-nordost-raute-rhe"></td><td data-i18n-html="frag.120.skalierungserfahrung-grenz-berschreitende-"></td></tr>
+            <tr><td>4</td><td>2048–2055</td><td data-i18n-html="frag.121.frankreich-iberien-italien-balkan-g-is-sch"></td><td data-i18n-html="frag.122.vollausbau-zielerreichung-modal-split-lang"></td></tr>
+          </tbody>
+        </table>
+        <div class="two-col">
+          <div class="method-box">
+            <h3 data-i18n-html="frag.153.risiken-und-limitationen"></h3>
+            <ul>
+              <li data-i18n-html="frag.043.capex-und-genehmigungsrisiko-die-spannweit"></li>
+              <li data-i18n-html="frag.044.modellgrenzen-die-graphen-simulation-ist-e"></li>
+              <li data-i18n-html="frag.045.regionale-effekte-das-nuts-2-pull-modell-i"></li>
+              <li data-i18n-html="frag.046.technologiereife-der-urbane-n-rnberger-r-c"></li>
+            </ul>
+          </div>
+          <div class="method-box">
+            <h3 data-i18n-html="frag.154.n-chste-schritte"></h3>
+            <ol>
+              <li data-i18n-html="frag.047.unterzeichnung-eines-konsortial-mou-durch-"></li>
+              <li data-i18n-html="frag.048.open-access-kodex-und-slot-marktplatz-spez"></li>
+              <li data-i18n-html="frag.049.pilotfinanzierung-f-r-p1-p4a-p4b-und-den-s"></li>
+              <li data-i18n-html="frag.050.monitoringkonzept-mit-autobahn-gmbh-db-inf"></li>
+              <li data-i18n-html="frag.051.schweiz-dialog-und-grenz-berschreitende-st"></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mitwirkung & Kontakt -->
+      <section id="contact" class="chapter contact-section" aria-labelledby="contactHeading">
+        <div class="chapter-num">@</div>
+        <h2 id="contactHeading" data-i18n="contact_title"></h2>
+        <p data-i18n="contact_intro"></p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 data-i18n="contact_card_institution_title"></h3>
+            <p data-i18n="contact_card_institution_text"></p>
+            <div class="contact-email-row"><span class="contact-email-label" data-i18n="contact_email_label"></span> <code id="contactEmailDisplay" class="contact-email"></code></div>
+            <div class="contact-actions">
+              <a id="contactMailBtn" class="btn primary" data-contact-action="mail" data-i18n="contact_mail_open"></a>
+              <button id="contactCopyBtn" class="btn contact-copy-btn" type="button" data-contact-action="copy" aria-live="polite"><span data-i18n="contact_copy"></span></button>
+            </div>
+            <p class="contact-small" data-i18n="contact_no_form_note"></p>
+          </div>
+          <div class="contact-card">
+            <h3 data-i18n="contact_card_science_title"></h3>
+            <p data-i18n="contact_card_science_text"></p>
+            <div class="contact-actions">
+              <a class="btn primary" href="https://github.com/huepfer13/tsb-europa-backbone/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="contact_issue_open"></a>
+              <a class="btn" href="https://github.com/huepfer13/tsb-europa-backbone" target="_blank" rel="noopener noreferrer" data-i18n="contact_repo_open"></a>
+            </div>
+            <p class="contact-small" data-i18n="contact_github_note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quellenverzeichnis -->
+      <section id="quellen" class="chapter sources">
+        <div class="chapter-num">§</div>
+        <h2 data-i18n="paper_ch_sources_title">Quellen- und Literaturverzeichnis</h2>
+        <p class="table-note" data-i18n-html="frag.036.zentrale-referenzbasis-data-sources-json-j"></p>
+        <ol class="source-list">
+          <li id="quelle-src_01" data-i18n-html="frag.052.1-magnetbahn-de-2025-2026-tsb-tsb-cargo-te"></li>
+          <li id="quelle-src_02" data-i18n-html="frag.053.2-stadt-n-rnberg-2024-april-2026-machbarke"></li>
+          <li id="quelle-src_03" data-i18n-html="frag.054.3-umweltzoneberlin-de-21-10-2026-akteneins"></li>
+          <li id="quelle-src_04" data-i18n-html="frag.055.4-wirtschaft-in-sachsen-bericht-der-bundes"></li>
+          <li id="quelle-src_04b" data-i18n-html="frag.056.5-die-g-terbahnen-21-05-2026-dresden-prag-"></li>
+          <li id="quelle-src_05" data-i18n-html="frag.057.6-ihk-f-r-oberfranken-bayreuth-logistik-ag"></li>
+          <li id="quelle-src_06" data-i18n-html="frag.058.7-autobahn-gmbh-des-bundes-09-2025-finanzi"></li>
+          <li id="quelle-src_07" data-i18n-html="frag.059.8-wko-bfstrmg-anlage-1-toll-collect-g-ltig"></li>
+          <li id="quelle-src_08" data-i18n-html="frag.060.9-umweltbundesamt-2024-11-12-2026-methoden"></li>
+          <li id="quelle-src_09" data-i18n-html="frag.061.10-autobahn-gmbh-des-bundes-laufend-abgeru"></li>
+          <li id="quelle-src_10" data-i18n-html="frag.062.11-eurostat-nuts-2021-1-20-mio-datenstand-"></li>
+          <li id="quelle-src_11" data-i18n-html="frag.063.12-modellannahme-tsb-europa-backbone-proje"></li>
+          <li id="quelle-src_12" data-i18n-html="frag.064.13-modellannahme-tsb-europa-backbone-proje"></li>
+          <li id="quelle-src_13" data-i18n-html="frag.065.14-modellannahme-tsb-europa-backbone-proje"></li>
+          <li id="quelle-src_14" data-i18n-html="frag.066.15-modellannahme-tsb-europa-backbone-proje"></li>
+          <li id="quelle-src_15" data-i18n-html="frag.067.16-modellannahme-tsb-europa-backbone-proje"></li>
+          <li id="quelle-src_16" data-i18n-html="frag.068.17-modellannahme-tsb-europa-backbone-proje"></li>
+          <li id="quelle-src_17" data-i18n-html="frag.069.18-modellannahme-tsb-europa-backbone-proje"></li>
+          <li id="quelle-src_18" data-i18n-html="frag.070.19-modellannahme-tsb-europa-backbone-proje"></li>
+          <li id="quelle-src_19" data-i18n-html="frag.071.20-modellannahme-tsb-europa-backbone-proje"></li>
+          <li id="quelle-src_20" data-i18n-html="frag.quelle_src_20"></li>
+          <li id="quelle-src_21" data-i18n-html="frag.quelle_src_21"></li>
+          <li id="quelle-src_22" data-i18n-html="frag.quelle_src_22"></li>
+        </ol>
+      </section>
+
+      <footer class="paper-footer">
+        <p data-i18n-html="frag.037.tsb-europa-backbone-g-terverkehr-working-p"></p>
+        <p class="footer-note" data-i18n-html="frag.038.hinweis-dieses-papier-ist-ein-planungs-und"></p>
+        <div class="footer-legal">
+          <p data-i18n-html="contact_disclaimer"></p>
+          <p data-i18n-html="contact_privacy"></p>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

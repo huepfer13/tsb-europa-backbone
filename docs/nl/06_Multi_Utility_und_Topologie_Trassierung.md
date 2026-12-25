@@ -46,7 +46,7 @@ Geïntegreerde pijlersensortechniek (trilling, helling, zetting) waarborgt de aa
 
 ### 1.6 Samenspel in de kosten- en BCR-rekenmachine
 
-De rekenmachine in `index.html` biedt drie selectievakjes: **PV-opbrengsten**, **HVDC-cofinanciering** en **dark-fiber-pacht**. Voor de P1-referentiecorridor (150 km, 15.500 vrachtwagens/dag, 70 % verlegging, 26 ct/km tracéprijs, 300 €/t CO₂) resulteren in het basisscenario (`src_17`, `src_18`):
+De rekenmachine in `paper.html` biedt drie selectievakjes: **PV-opbrengsten**, **HVDC-cofinanciering** en **dark-fiber-pacht**. Voor de P1-referentiecorridor (150 km, 15.500 vrachtwagens/dag, 70 % verlegging, 26 ct/km tracéprijs, 300 €/t CO₂) resulteren in het basisscenario (`src_17`, `src_18`):
 
 | Scenario | Netto-CAPEX | Netto-CAPEX/km incl. knooppunten | Opbrengsten p.j. (tol + multi-utility) | Terugverdientijd | TCO 60 jr. | Netto contante waarde (BCR) 60 jr. |
 |---|---|---|---|---|---|---|
@@ -92,5 +92,5 @@ De geometrieën in `data/route_variants.json` zijn gebogen, aan de topografie aa
 | `data/route_variants.json` | 9 varianten; B met contourgeometrie, `geology_advantage`, `tunnel_avoided_km`, `min_radius_used_m`, `geometry_length_km` | `src_01`, `src_19` |
 | `data/cost_model.json` → `multi_utility` | PV-, HVDC-, dark-fiber-, warmte-, SHM- en geologieparameters incl. `source_ids` | `src_18`, `src_19` |
 | `data/cost_model.json` → `computed_results.multi_utility` | scenario's (PV, HVDC, fiber, alle drie, met risicobuffer) | `src_17`, `src_18` |
-| `index.html` | subhoofdstuk „Multi-utility-infrastructuurcorridor" en rekenmachine-selectievakjes | `src_18`, `src_19` |
+| `paper.html` | subhoofdstuk „Multi-utility-infrastructuurcorridor" en rekenmachine-selectievakjes | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | Dit document | – |

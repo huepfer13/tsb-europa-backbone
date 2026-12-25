@@ -46,7 +46,7 @@ Integrierte Pfeiler-Sensorik (Schwingung, Neigung, Setzung) sichert die angenomm
 
 ### 1.6 Zusammenspiel im Kosten- und NKI-Rechner
 
-Der Rechner in `index.html` bietet drei Checkboxen: **PV-Erträge**, **HGÜ-Kofinanzierung** und **Dark-Fiber-Pacht**. Für den P1-Referenzkorridor (150 km, 15.500 LKW/Tag, 70 % Verlagerung, 26 ct/km Trassenpreis, 300 €/t CO₂) ergeben sich im Basisszenario (`src_17`, `src_18`):
+Der Rechner in `paper.html` bietet drei Checkboxen: **PV-Erträge**, **HGÜ-Kofinanzierung** und **Dark-Fiber-Pacht**. Für den P1-Referenzkorridor (150 km, 15.500 LKW/Tag, 70 % Verlagerung, 26 ct/km Trassenpreis, 300 €/t CO₂) ergeben sich im Basisszenario (`src_17`, `src_18`):
 
 | Szenario | Netto-CAPEX | Netto-CAPEX/km inkl. Knoten | Erlöse p. a. (Maut + Multi-Utility) | Amortisation | TCO 60 J. | NKI-Barwert 60 J. |
 |---|---|---|---|---|---|---|
@@ -92,5 +92,5 @@ Die Geometrien in `data/route_variants.json` sind geschwungene, topografieangepa
 | `data/route_variants.json` | 9 Varianten; B mit Kontur-Geometrie, `geology_advantage`, `tunnel_avoided_km`, `min_radius_used_m`, `geometry_length_km` | `src_01`, `src_19` |
 | `data/cost_model.json` → `multi_utility` | PV-, HGÜ-, Dark-Fiber-, Wärme-, SHM- und Geologie-Parameter inkl. `source_ids` | `src_18`, `src_19` |
 | `data/cost_model.json` → `computed_results.multi_utility` | Szenarien (PV, HGÜ, Fiber, alle drei, mit Risiko-Puffer) | `src_17`, `src_18` |
-| `index.html` | Unterkapitel „Multi-Utility-Infrastrukturkorridor“ und Rechner-Checkboxen | `src_18`, `src_19` |
+| `paper.html` | Unterkapitel „Multi-Utility-Infrastrukturkorridor“ und Rechner-Checkboxen | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | Dieses Dokument | – |

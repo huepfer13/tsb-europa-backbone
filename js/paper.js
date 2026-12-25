@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TSB Europa-Backbone – Paper-Controller (index.html)
+   TSB Europa-Backbone – Paper-Controller (paper.html)
    Lädt Quellen, Live-Snapshot, Kostenmodell und Simulationsdaten; befüllt
    Inline-KPIs, Fußnoten, Rechner, Theme-Umschalter und Lazy-Iframes.
    ========================================================================== */

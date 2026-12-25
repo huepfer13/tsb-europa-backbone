@@ -15,8 +15,8 @@ alle Skripte verwenden ausschließlich Node-Standardbibliothek bzw. Python-Stand
 | Browser (optional für Smoke-Test) | Chromium/Chrome mit CDP | Headless Chromium |
 | Externe Dienste | **keine** für Tests/CI | – |
 
-Die Website ist rein statisch (`index.html`, `map.html`, `css/`, `js/`, `data/`, `docs/`,
-`i18n/`). `js/power_simulation.js` ist ein generierter, synchroner UMD-Adapter gegen
+Die Website ist rein statisch (`index.html` als Portal, `paper.html` als Arbeitspapier,
+`map.html`, `css/`, `js/`, `data/`, `docs/`, `i18n/`). `js/power_simulation.js` ist ein generierter, synchroner UMD-Adapter gegen
 `js/power_core.mjs`; die Quelle der Wahrheit ist ausschließlich `js/power_core.mjs`.
 
 ## 2. Deterministische Verifikation (alle Gates)
