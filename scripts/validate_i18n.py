@@ -46,7 +46,7 @@ REQUIRED_METHOD_SOURCE_IDS = ["src_23", "src_24", "src_25", "src_26"]
 GLOSSARY_LANGS = ["de", "en", "cs", "pl", "fr", "it", "nl"]
 OVERLAYS = ["ui.json", "paper.json", "data_overlay.json"]
 BANNED = ("TODO", "FIXME", "[TODO]", "TBD")
-HTML_COVERAGE_FILES = ("index.html", "paper.html", "map.html")
+HTML_COVERAGE_FILES = ("index.html", "paper.html", "map.html", "impressum.html")
 HTML_COVERAGE_MIN_CHARS = 25
 HTML_COVERAGE_ATTRS = ("data-i18n", "data-i18n-html", "data-i18n-ignore")
 HTML_COVERAGE_EXCLUDED_TAGS = {"script", "style", "code", "pre", "noscript"}
@@ -268,7 +268,7 @@ def main() -> int:
                 err(f"Platzhaltermarker in docs/{lang}/{name}")
 
     # 4b. Klartext-Mail-Check (Adresse darf nicht in index.html / paper.html / map.html stehen)
-    for html_name in ("index.html", "paper.html", "map.html"):
+    for html_name in ("index.html", "paper.html", "map.html", "impressum.html"):
         hp = ROOT / html_name
         if hp.exists() and "tsbeuropabackboneproject@gmail.com" in hp.read_text(encoding="utf-8"):
             err(f"{html_name}: Projekt-E-Mail steht im Klartext (muss per JS zusammengesetzt werden)")

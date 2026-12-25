@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de" data-page="impressum">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Impressum und Anbieterkennzeichnung des TSB Europa-Backbone Projekts (§ 5 DDG, § 18 Abs. 2 MStV)." />
+  <meta name="theme-color" content="#071b18" />
+  <title data-i18n="imprint_page_title">Impressum &amp; Anbieterkennzeichnung · TSB Europa-Backbone</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 46h36M19 33h26M25 20h14' stroke='%2314b8a6' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23f43f5e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/portal.css" />
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/contact.js"></script>
+  <style>
+    .imprint-card { max-width: 880px; padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .imprint-card h2 { margin: 10px 0 0; font-family: var(--p-sans); font-size: 17px; letter-spacing: 0; }
+    .imprint-card h3 { margin: 14px 0 0; font-size: 15px; }
+    .imprint-card p, .imprint-card address { margin: 0; color: var(--p-ink-soft); font-size: 14px; line-height: 1.65; font-style: normal; }
+    .imprint-card a { color: var(--p-teal); font-weight: 700; text-decoration: none; }
+    .imprint-card a:hover { text-decoration: underline; }
+    .imprint-draft { border: 1px solid var(--p-amber); background: var(--p-amber-soft); border-radius: 10px; padding: 12px 14px; color: var(--p-ink); font-weight: 700; font-size: 13px; }
+    .imprint-placeholder { display: inline-block; padding: 1px 6px; border: 1px dashed var(--p-amber); border-radius: 5px; background: rgba(245, 158, 11, 0.12); color: var(--p-amber); font-family: var(--p-mono); font-size: 12px; font-weight: 700; }
+    .imprint-nav-inline { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#hauptinhalt" data-i18n="portal_skip">Zum Inhalt springen</a>
+
+  <header class="portal-topbar">
+    <div class="portal-topbar-inner">
+      <a class="portal-brand" href="index.html" aria-label="TSB Europa-Backbone Startseite" data-i18n-label="portal_brand_aria">
+        <span class="portal-brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6.5 13.5h11M9 8h6"/><circle cx="12" cy="19" r="2" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span data-i18n="portal_brand">TSB Europa-Backbone</span>
+      </a>
+      <nav class="portal-nav" aria-label="Hauptnavigation" data-i18n-label="portal_nav_aria">
+        <a href="index.html" data-i18n="imprint_back_portal">Zurück zum Portal</a>
+        <a href="paper.html" data-i18n="imprint_back_paper">Zum Arbeitspapier</a>
+        <a href="map.html" data-i18n="imprint_back_map">Zur Karte</a>
+        <div class="lang-switcher" data-lang-switcher aria-label="Sprache / Language" data-i18n-label="portal_lang_aria"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="hauptinhalt">
+    <section class="portal-section" aria-labelledby="imprintTitle">
+      <div class="portal-section-head">
+        <p class="portal-kicker" data-i18n="imprint_kicker">Rechtliche Angaben</p>
+        <h1 id="imprintTitle" data-i18n="imprint_title">Impressum &amp; Anbieterkennzeichnung</h1>
+        <p class="portal-section-sub" data-i18n="imprint_legal_ref">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) sowie – soweit anwendbar – § 18 Abs. 2 Medienstaatsvertrag (MStV).</p>
+      </div>
+
+      <div class="portal-panel imprint-card">
+        <div class="imprint-draft" role="note" data-i18n="imprint_draft_notice">Entwurf mit Platzhaltern: Die echten Anbieterangaben müssen vor externer Bewerbung oder Veröffentlichung eingetragen werden.</div>
+
+        <h2 data-i18n="imprint_provider_heading">Verantwortliche Stelle / Diensteanbieter</h2>
+        <address>
+          <span class="imprint-placeholder" data-i18n="imprint_provider_name">[NAME / RECHTSFORM]</span><br />
+          <span class="imprint-placeholder" data-i18n="imprint_provider_street">[STRASSE NR.]</span><br />
+          <span class="imprint-placeholder" data-i18n="imprint_provider_city">[PLZ ORT]</span><br />
+          <span class="imprint-placeholder" data-i18n="imprint_provider_country">[LAND]</span>
+        </address>
+        <p data-i18n="imprint_provider_optional">Optional bei juristischen Personen: Vertretung, Registergericht/Registernummer und USt-IdNr. vor Veröffentlichung ergänzen.</p>
+
+        <h2 data-i18n="imprint_contact_heading">Kontakt</h2>
+        <p>
+          <span data-i18n="imprint_contact_email_label">E-Mail:</span>
+          <code id="contactEmailDisplay" class="contact-email"></code>
+          · <a data-contact-action="mail" data-i18n="contact_mail_open">E-Mail öffnen</a>
+        </p>
+        <p>
+          <span data-i18n="imprint_contact_phone_label">Telefon:</span>
+          <span class="imprint-placeholder" data-i18n="imprint_contact_phone_value">[OPTIONAL]</span>
+        </p>
+        <p>
+          <span data-i18n="imprint_contact_repo_label">Repository / Projektseite:</span>
+          <a href="https://github.com/huepfer13/tsb-europa-backbone" target="_blank" rel="noopener noreferrer" data-i18n-ignore>github.com/huepfer13/tsb-europa-backbone</a>
+        </p>
+
+        <h2 data-i18n="imprint_responsible_heading">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+        <address>
+          <span class="imprint-placeholder" data-i18n="imprint_responsible_name">[NAME]</span><br />
+          <span class="imprint-placeholder" data-i18n="imprint_responsible_address">[LADUNGSFÄHIGE ANSCHRIFT]</span>
+        </address>
+
+        <h2 data-i18n="imprint_character_heading">Charakter des Angebots (kein Beteiligungs- oder Anlageangebot)</h2>
+        <p data-i18n="imprint_character_text">Dieses Webportal dokumentiert ein offenes Forschungs- und Konzeptmodell (TSB Europa-Backbone). Die dargestellten Kennzahlen, Szenarien und Genossenschafts-Simulationen beruhen auf dokumentierten Quellen und explizit gekennzeichneten [Modellannahme]-Parametern. Sie stellen keine Rechts-, Steuer- oder Anlageberatung und kein öffentliches Angebot zum Erwerb von Genossenschaftsanteilen, Wertpapieren oder sonstigen Vermögensanlagen dar.</p>
+
+        <h2 data-i18n="imprint_liability_heading">Haftung für Inhalte &amp; externe Links</h2>
+        <p data-i18n="imprint_liability_text">Die Inhalte und Berechnungsmodelle wurden nach bestem Wissen erstellt; für die Richtigkeit, Vollständigkeit und Aktualität der Daten kann keine Gewähr übernommen werden. Für Inhalte externer Links sind ausschließlich deren Betreiber verantwortlich.</p>
+
+        <h2 data-i18n="imprint_copyright_heading">Urheberrecht &amp; Open Source</h2>
+        <p data-i18n="imprint_copyright_text">Quellcode und Dokumentation stehen unter der im Repository angegebenen Lizenz (MIT). Verwendete Datenquellen Dritter sind im Quellenverzeichnis ausgewiesen.</p>
+
+        <nav class="imprint-nav-inline" aria-label="Weiterführende Links" data-i18n-label="imprint_nav_aria">
+          <a href="index.html" data-i18n="imprint_back_portal">Zurück zum Portal</a>
+          <a href="paper.html" data-i18n="imprint_back_paper">Zum Arbeitspapier</a>
+          <a href="map.html" data-i18n="imprint_back_map">Zur Karte</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="portal-footer-inner">
+      <div>
+        <strong data-i18n="portal_brand">TSB Europa-Backbone</strong> ·
+        <span data-i18n="portal_footer_note">Offenes Konzept- und Simulationsprojekt (Open Source); keine offizielle Publikation von Max Bögl, DB InfraGO, Autobahn GmbH oder EU.</span>
+      </div>
+      <nav class="portal-footer-links" aria-label="Fußzeile" data-i18n-label="portal_footer_aria">
+        <a href="index.html" data-i18n="portal_footer_contact">Kontakt &amp; Mitwirkung</a>
+        <a href="paper.html" data-i18n="portal_footer_sources">Quellen</a>
+        <a href="map.html" data-i18n="portal_footer_map">Karte</a>
+        <a href="https://github.com/huepfer13/tsb-europa-backbone" target="_blank" rel="noopener noreferrer" data-i18n="portal_footer_github">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
