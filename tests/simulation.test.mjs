@@ -1053,10 +1053,18 @@ test('route_variants_flag_unverified_h2_and_length_delta', () => {
   for (const id of ['P1-B', 'P2-B', 'P3-B']) {
     const v = rv.variants.find((x) => x.id === id);
     assert.ok(v, id);
-    assert.equal(v.geometry_status, 'illustrative_contour_sketch_without_dem_gis');
-    assert.equal(v.dem_gis_validated, false);
-    const delta = v.geometry_length_km - v.length_km;
-    assert.ok(Math.abs(delta) > 0.05, `${id}: Längendelta muss offen ausgewiesen bleiben`);
+    // v1.3.0 B1: DEM/GIS-Profil verifiziert (EU-DEM 25 m); H2 bleibt dennoch offene Forschungsfrage.
+    assert.equal(v.dem_gis_validated, true);
+    assert.equal(v.geometry_status, 'dem_gis_validated_profile');
+    assert.ok(typeof v.dem_profile_length_km === 'number');
+    assert.ok(typeof v.max_gradient_pct === 'number');
+    assert.ok(v.dem_profile_provenance && /EU-DEM/.test(v.dem_profile_provenance.source));
+    const delta = v.dem_profile_length_km - v.nominal_length_km;
+    assert.ok(Math.abs(delta) > 0.05, `${id}: DEM-Laengendelta muss offen ausgewiesen bleiben`);
+    const prof = readJson(`data/dem_profiles/${id}.json`);
+    assert.equal(prof.validated, true);
+    assert.equal(prof._fixture.is_test_stub, false);
+    assert.ok(prof.points.length > 50);
   }
 });
 
@@ -1118,8 +1126,8 @@ test('dem_profile_importer_fail_closed_and_fixture_guard', () => {
   assert.equal(p1b.min_radius_m, 450);
   const prod = readJson('data/route_variants.json');
   const prodP1b = prod.variants.find((v) => v.id === 'P1-B');
-  assert.equal(prodP1b.dem_gis_validated, false);
-  assert.equal(prodP1b.dem_profile_length_km, null);
+  assert.equal(prodP1b.dem_gis_validated, true);
+  assert.ok(prodP1b.dem_profile_length_km > 150 && prodP1b.dem_profile_length_km < 180, 'Produktionsprofil P1-B bleibt unveraendert');
   // 3) Negativfall validated=false -> Exit 1
   const badPath = '/tmp/opencode/bad_profile.json';
   const bad = JSON.parse(fs.readFileSync(fixture, 'utf8'));

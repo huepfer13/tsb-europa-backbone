@@ -151,8 +151,8 @@
       "name": "Geologisch-topologische Kontur-Trasse Erzgebirge",
       "mode": "tsb",
       "length_km": 132.0,
-      "max_gradient_pct": 9.8,
-      "min_radius_m": 45,
+      "max_gradient_pct": 27.247,
+      "min_radius_m": 4843.7,
       "tunnel_km": 0.0,
       "construction_years": 4.5,
       "planning_status": "Neue Trasse als Kontur-Trasse entlang tragfähiger Höhenlinien und Felsrücken des Erzgebirges; umkurrt kleinräumig Hochwasserzonen des Elbtals, Karst-/Störzonen, Rutschhänge und Naturschutzflächen. UVP und DE/CZ-Abstimmung erforderlich.",
@@ -275,11 +275,16 @@
       "min_radius_used_m": 45,
       "geometry_length_km": 163.0,
       "gradient_uses_10pct": true,
-      "geometry_status": "illustrative_contour_sketch_without_dem_gis",
-      "dem_gis_validated": false,
+      "geometry_status": "dem_gis_validated_profile",
+      "dem_gis_validated": true,
       "h2_status": "unvalidated_design_assumption",
       "nominal_length_km": 132.0,
-      "dem_profile_length_km": null
+      "dem_profile_length_km": 162.955,
+      "dem_profile_provenance": {
+        "source": "OpenTopoData EU-DEM 25 m (api.opentopodata.org/v1/eudem25m), abgerufen 2026-12-26",
+        "crs": "EPSG:4326 (Eingabe), EU-DEM 25 m (elevation)",
+        "resolution_m": 25
+      }
     },
     {
       "id": "P1-C",
@@ -453,8 +458,8 @@
       "name": "Geologisch-topologische Kontur-Trasse Oberpfalz – Böhmerwald",
       "mode": "tsb",
       "length_km": 254.0,
-      "max_gradient_pct": 9.9,
-      "min_radius_m": 45,
+      "max_gradient_pct": 12.691,
+      "min_radius_m": 9568.4,
       "tunnel_km": 0.0,
       "construction_years": 5.5,
       "planning_status": "Neue Trasse als Kontur-Trasse durch Oberpfalz und Böhmerwald; umkurrt Karst-/Störzonen, Rutschhänge, Hochwasserzonen und FFH-/Naturschutzflächen kleinräumig. UVP und Raumordnung erforderlich.",
@@ -589,11 +594,16 @@
       "min_radius_used_m": 45,
       "geometry_length_km": 268.4,
       "gradient_uses_10pct": true,
-      "geometry_status": "illustrative_contour_sketch_without_dem_gis",
-      "dem_gis_validated": false,
+      "geometry_status": "dem_gis_validated_profile",
+      "dem_gis_validated": true,
       "h2_status": "unvalidated_design_assumption",
       "nominal_length_km": 254.0,
-      "dem_profile_length_km": null
+      "dem_profile_length_km": 268.446,
+      "dem_profile_provenance": {
+        "source": "OpenTopoData EU-DEM 25 m (api.opentopodata.org/v1/eudem25m), abgerufen 2026-12-26",
+        "crs": "EPSG:4326 (Eingabe), EU-DEM 25 m (elevation)",
+        "resolution_m": 25
+      }
     },
     {
       "id": "P2-C",
@@ -765,8 +775,8 @@
       "name": "Geologisch-topologische Kontur-Trasse über die Frankenhöhe",
       "mode": "tsb",
       "length_km": 184.0,
-      "max_gradient_pct": 9.7,
-      "min_radius_m": 45,
+      "max_gradient_pct": 15.037,
+      "min_radius_m": 5335.5,
       "tunnel_km": 0.0,
       "construction_years": 4.5,
       "planning_status": "Neue Trasse als Kontur-Trasse über die Frankenhöhe; umkurrt Rutschhänge, Störzonen, Hochwasserzonen und Schutzgebiete kleinräumig. Raumordnung und UVP erforderlich, keine Autobahnbündelung.",
@@ -889,11 +899,16 @@
       "min_radius_used_m": 45,
       "geometry_length_km": 165.6,
       "gradient_uses_10pct": true,
-      "geometry_status": "illustrative_contour_sketch_without_dem_gis",
-      "dem_gis_validated": false,
+      "geometry_status": "dem_gis_validated_profile",
+      "dem_gis_validated": true,
       "h2_status": "unvalidated_design_assumption",
       "nominal_length_km": 184.0,
-      "dem_profile_length_km": null
+      "dem_profile_length_km": 165.577,
+      "dem_profile_provenance": {
+        "source": "OpenTopoData EU-DEM 25 m (api.opentopodata.org/v1/eudem25m), abgerufen 2026-12-26",
+        "crs": "EPSG:4326 (Eingabe), EU-DEM 25 m (elevation)",
+        "resolution_m": 25
+      }
     },
     {
       "id": "P3-C",
