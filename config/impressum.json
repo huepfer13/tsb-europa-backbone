@@ -1,0 +1,27 @@
+{
+  "status": "draft_incomplete",
+  "legal_basis_note": "TODO: Rechtsgrundlage prüfen (z. B. § 5 DDG / § 18 Abs. 2 MStV je nach Anbieterform)",
+  "provider": {
+    "legal_name": "TODO",
+    "legal_form": "TODO",
+    "represented_by": "TODO",
+    "street_address": "TODO",
+    "postal_code": "TODO",
+    "city": "TODO",
+    "country": "TODO"
+  },
+  "contact": {
+    "email": "TODO",
+    "phone": "TODO",
+    "website": "TODO"
+  },
+  "registry": {
+    "register_court": "TODO",
+    "register_number": "TODO",
+    "vat_id": "TODO"
+  },
+  "editorial_responsibility": {
+    "name": "TODO",
+    "address": "TODO"
+  }
+}
