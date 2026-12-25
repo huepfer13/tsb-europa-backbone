@@ -694,6 +694,561 @@
       "loss_carryforward": true,
       "decommissioning_reserve_pct_infra_capex": 0.15,
       "note": "[Modellannahme] Finanzanalyse nach EC CBA Guide (4 % realer Finanzdiskontsatz, src_24); 4 diskrete Baujahre (S-Kurve), OPEX, Erlöse, Steuern, Rücklagen und Schuldendienst starten erst ab Betriebsjahr 1 (t = 4). contract_base: debtAmount = totalCapex × debt_share_pct/100 (Default 40 % = 1.590 Mio. € bei P1 inkl. Flotte); grantAmount = totalCapex × grant_share_pct/100 (Default 10 %, inkl. Flotte und nach HGÜ-Kofinanzierung); equityAndAnchorAmount = totalCapex − debtAmount − grantAmount. fundingGapPct ist als Prozentwert 0–100 definiert. W5: debt_reducing_grant (Alias grant_reduces_debt) nutzt debtBase = max(0, totalCapex − grantAmount) und debtAmount = debtBase × debt_share_pct/100; hvdcLeaseRevenueMioEur und takeOrPayUpliftPct ergänzen Sektorkopplungs-/Abnahme-Szenarien; t2_bond_eligible = minDscr >= 1,20 && !distributionLocked; pension_fund_core_band = minDscr >= 1,25."
+    },
+    "shipper_tariff": {
+      "schema_version": "1.0",
+      "currency": "EUR",
+      "unit": "per_container_km",
+      "status": "[Modellannahme] Speditions-Kalkulationsschema; trennt Infrastruktur-Slot von Traktion/Handling und Rückvergütung.",
+      "slot_ct_per_km": {
+        "default": 26.0,
+        "range": [
+          20.0,
+          35.0
+        ],
+        "pot": "goods_pot_cash",
+        "maps_to": "calculator.sliders.route_price_ct_per_km.default",
+        "note": "Reiner Fahrweg-Slot an die SCE (Basis für Güter-Cashflow)."
+      },
+      "traction_and_control_ct_per_km": {
+        "default": 18.0,
+        "range": [
+          14.0,
+          28.0
+        ],
+        "pot": "operating_energy_and_fleet",
+        "note": "Traktion, Shuttle-Bereitstellung und Leit-/Sicherungsbetrieb (ohne Fahrerlohn)."
+      },
+      "terminal_handling_eur_per_container": {
+        "default": 35.0,
+        "range": [
+          25.0,
+          55.0
+        ],
+        "pot": "terminal_operator",
+        "note": "Automatisierter Umschlag am Hub; wird im All-in-Vergleich durch Korridorlänge geteilt."
+      },
+      "rebate_and_commitment": {
+        "channel": "goods_pot_points",
+        "no_parallel_rebate_expense": true,
+        "take_or_pay_tiers": [
+          {
+            "id": "spot",
+            "min_share_pct": 0,
+            "slot_discount_pct": 0.0
+          },
+          {
+            "id": "anchor_commit",
+            "min_share_pct": 30,
+            "slot_discount_pct": 5.0
+          },
+          {
+            "id": "multi_year_take_or_pay",
+            "min_share_pct": 60,
+            "slot_discount_pct": 10.0
+          }
+        ]
+      },
+      "road_benchmark_2026": {
+        "toll_euro6_5ax_co2_class1_ct_per_km": 34.8,
+        "toll_euro6_co2_class4_ct_per_km": 26.9,
+        "e_truck_toll_until": "2031-06-30",
+        "e_truck_toll_ct_per_km": 0.0,
+        "all_in_truck_indicative_eur_per_km": [
+          1.35,
+          1.4
+        ],
+        "note": "E-LKW-Mautbefreiung bis 2031 verkürzt den Kostenvorteil im reinen Mautvergleich."
+      },
+      "computed": {
+        "version": "2.2.0",
+        "currency": "EUR",
+        "unit": "per_container_km",
+        "status": "[Modellannahme] Speditions-Kalkulationsschema; trennt Infrastruktur-Slot von Traktion/Handling und Rückvergütung.",
+        "lengthKm": 150,
+        "slotNetCtPerKm": 26,
+        "tractionCtPerKm": 18,
+        "terminalHandlingEur": 35,
+        "handlingCtPerKm": 23.333333,
+        "handlingEurPerKm": 0.233333,
+        "allInCtPerKm": 67.333333,
+        "allInEurPerKm": 0.673333,
+        "all_in_spot_ct_per_km": 67.333333,
+        "all_in_spot_eur_per_km": 0.673333,
+        "effective_slot_ct_per_km": 26,
+        "terminal_handling_per_km_ct": 23.333333,
+        "deltaVsRoadToll2026CtPerKm": -8.8,
+        "deltaVsRoadToll2026Class4CtPerKm": -0.9,
+        "deltaVsETruckTollCtPerKm": 26,
+        "eTruckTollAdvantageActive": true,
+        "eTruckTollUntil": "2031-06-30",
+        "asOfDate": "2026-12-25",
+        "tiers": [
+          {
+            "tier": "spot",
+            "id": "spot",
+            "min_share_pct": 0,
+            "slot_discount_pct": 0,
+            "effective_slot_ct_per_km": 26,
+            "slotNetCtPerKm": 26,
+            "tractionCtPerKm": 18,
+            "terminalHandlingEur": 35,
+            "handlingCtPerKm": 23.333333,
+            "all_in_ct_per_km": 67.333333,
+            "allInCtPerKm": 67.333333,
+            "all_in_eur_per_km": 0.673333,
+            "allInEurPerKm": 0.673333,
+            "deltaVsRoadToll2026CtPerKm": -8.8,
+            "deltaVsRoadToll2026Class4CtPerKm": -0.9,
+            "deltaVsETruckTollCtPerKm": 26,
+            "eTruckTollAdvantageActive": true,
+            "line_haul_eur_per_container": 66,
+            "terminal_handling_eur_per_container": 35,
+            "total_eur_per_container": 101,
+            "totalEurPerContainer": 101,
+            "savings_vs_diesel_mid_pct": 51.030303,
+            "savings_vs_e_truck_toll_exempt_mid_pct": 34.436871,
+            "break_even_distance_km": {
+              "diesel": {
+                "low": 38.461538,
+                "mid": 37.433155,
+                "high": 36.458333
+              },
+              "e_truck_toll_exempt": {
+                "low": 62.27758,
+                "mid": 59.625213,
+                "high": 57.189542
+              }
+            }
+          },
+          {
+            "tier": "anchor_commit",
+            "id": "anchor_commit",
+            "min_share_pct": 30,
+            "slot_discount_pct": 5,
+            "effective_slot_ct_per_km": 24.7,
+            "slotNetCtPerKm": 24.7,
+            "tractionCtPerKm": 18,
+            "terminalHandlingEur": 35,
+            "handlingCtPerKm": 23.333333,
+            "all_in_ct_per_km": 66.033333,
+            "allInCtPerKm": 66.033333,
+            "all_in_eur_per_km": 0.660333,
+            "allInEurPerKm": 0.660333,
+            "deltaVsRoadToll2026CtPerKm": -10.1,
+            "deltaVsRoadToll2026Class4CtPerKm": -2.2,
+            "deltaVsETruckTollCtPerKm": 24.7,
+            "eTruckTollAdvantageActive": true,
+            "line_haul_eur_per_container": 64.05,
+            "terminal_handling_eur_per_container": 35,
+            "total_eur_per_container": 99.05,
+            "totalEurPerContainer": 99.05,
+            "savings_vs_diesel_mid_pct": 51.975758,
+            "savings_vs_e_truck_toll_exempt_mid_pct": 35.702694,
+            "break_even_distance_km": {
+              "diesel": {
+                "low": 37.919827,
+                "mid": 36.919831,
+                "high": 35.971223
+              },
+              "e_truck_toll_exempt": {
+                "low": 60.869565,
+                "mid": 58.333333,
+                "high": 56
+              }
+            }
+          },
+          {
+            "tier": "multi_year_take_or_pay",
+            "id": "multi_year_take_or_pay",
+            "min_share_pct": 60,
+            "slot_discount_pct": 10,
+            "effective_slot_ct_per_km": 23.4,
+            "slotNetCtPerKm": 23.4,
+            "tractionCtPerKm": 18,
+            "terminalHandlingEur": 35,
+            "handlingCtPerKm": 23.333333,
+            "all_in_ct_per_km": 64.733333,
+            "allInCtPerKm": 64.733333,
+            "all_in_eur_per_km": 0.647333,
+            "allInEurPerKm": 0.647333,
+            "deltaVsRoadToll2026CtPerKm": -11.4,
+            "deltaVsRoadToll2026Class4CtPerKm": -3.5,
+            "deltaVsETruckTollCtPerKm": 23.4,
+            "eTruckTollAdvantageActive": true,
+            "line_haul_eur_per_container": 62.1,
+            "terminal_handling_eur_per_container": 35,
+            "total_eur_per_container": 97.1,
+            "totalEurPerContainer": 97.1,
+            "savings_vs_diesel_mid_pct": 52.921212,
+            "savings_vs_e_truck_toll_exempt_mid_pct": 36.968517,
+            "break_even_distance_km": {
+              "diesel": {
+                "low": 37.393162,
+                "mid": 36.420395,
+                "high": 35.496957
+              },
+              "e_truck_toll_exempt": {
+                "low": 59.52381,
+                "mid": 57.096248,
+                "high": 54.858934
+              }
+            }
+          }
+        ],
+        "components_default": {
+          "slot_toll_ct_per_km": 26,
+          "slot_range_ct_per_km": [
+            20,
+            35
+          ],
+          "traction_and_control_ct_per_km": 18,
+          "traction_range_ct_per_km": [
+            14,
+            28
+          ],
+          "terminal_handling_eur_per_container": 35,
+          "terminal_handling_range_eur": [
+            25,
+            55
+          ]
+        },
+        "rebate_and_commitment": {
+          "channel": "goods_pot_points",
+          "no_parallel_rebate_expense": true,
+          "take_or_pay_tiers": [
+            {
+              "id": "spot",
+              "min_share_pct": 0,
+              "slot_discount_pct": 0
+            },
+            {
+              "id": "anchor_commit",
+              "min_share_pct": 30,
+              "slot_discount_pct": 5
+            },
+            {
+              "id": "multi_year_take_or_pay",
+              "min_share_pct": 60,
+              "slot_discount_pct": 10
+            }
+          ]
+        },
+        "corridors": {
+          "p1_150_km": {
+            "length_km": 150,
+            "lengthKm": 150,
+            "components_ct_per_km": {
+              "slot_toll_ct_per_km": 26,
+              "traction_and_control_ct_per_km": 18,
+              "terminal_handling_per_km_ct": 23.333333
+            },
+            "slotNetCtPerKm": 26,
+            "tractionCtPerKm": 18,
+            "terminalHandlingEur": 35,
+            "handlingCtPerKm": 23.333333,
+            "allInCtPerKm": 67.333333,
+            "allInEurPerKm": 0.673333,
+            "deltaVsRoadToll2026CtPerKm": -8.8,
+            "deltaVsRoadToll2026Class4CtPerKm": -0.9,
+            "deltaVsETruckTollCtPerKm": 26,
+            "eTruckTollAdvantageActive": true,
+            "all_in_spot_ct_per_km": 67.333333,
+            "all_in_spot_eur_per_km": 0.673333,
+            "tiers": [
+              {
+                "tier": "spot",
+                "id": "spot",
+                "min_share_pct": 0,
+                "slot_discount_pct": 0,
+                "effective_slot_ct_per_km": 26,
+                "slotNetCtPerKm": 26,
+                "tractionCtPerKm": 18,
+                "terminalHandlingEur": 35,
+                "handlingCtPerKm": 23.333333,
+                "all_in_ct_per_km": 67.333333,
+                "allInCtPerKm": 67.333333,
+                "all_in_eur_per_km": 0.673333,
+                "allInEurPerKm": 0.673333,
+                "deltaVsRoadToll2026CtPerKm": -8.8,
+                "deltaVsRoadToll2026Class4CtPerKm": -0.9,
+                "deltaVsETruckTollCtPerKm": 26,
+                "eTruckTollAdvantageActive": true,
+                "line_haul_eur_per_container": 66,
+                "terminal_handling_eur_per_container": 35,
+                "total_eur_per_container": 101,
+                "totalEurPerContainer": 101,
+                "savings_vs_diesel_mid_pct": 51.030303,
+                "savings_vs_e_truck_toll_exempt_mid_pct": 34.436871,
+                "break_even_distance_km": {
+                  "diesel": {
+                    "low": 38.461538,
+                    "mid": 37.433155,
+                    "high": 36.458333
+                  },
+                  "e_truck_toll_exempt": {
+                    "low": 62.27758,
+                    "mid": 59.625213,
+                    "high": 57.189542
+                  }
+                }
+              },
+              {
+                "tier": "anchor_commit",
+                "id": "anchor_commit",
+                "min_share_pct": 30,
+                "slot_discount_pct": 5,
+                "effective_slot_ct_per_km": 24.7,
+                "slotNetCtPerKm": 24.7,
+                "tractionCtPerKm": 18,
+                "terminalHandlingEur": 35,
+                "handlingCtPerKm": 23.333333,
+                "all_in_ct_per_km": 66.033333,
+                "allInCtPerKm": 66.033333,
+                "all_in_eur_per_km": 0.660333,
+                "allInEurPerKm": 0.660333,
+                "deltaVsRoadToll2026CtPerKm": -10.1,
+                "deltaVsRoadToll2026Class4CtPerKm": -2.2,
+                "deltaVsETruckTollCtPerKm": 24.7,
+                "eTruckTollAdvantageActive": true,
+                "line_haul_eur_per_container": 64.05,
+                "terminal_handling_eur_per_container": 35,
+                "total_eur_per_container": 99.05,
+                "totalEurPerContainer": 99.05,
+                "savings_vs_diesel_mid_pct": 51.975758,
+                "savings_vs_e_truck_toll_exempt_mid_pct": 35.702694,
+                "break_even_distance_km": {
+                  "diesel": {
+                    "low": 37.919827,
+                    "mid": 36.919831,
+                    "high": 35.971223
+                  },
+                  "e_truck_toll_exempt": {
+                    "low": 60.869565,
+                    "mid": 58.333333,
+                    "high": 56
+                  }
+                }
+              },
+              {
+                "tier": "multi_year_take_or_pay",
+                "id": "multi_year_take_or_pay",
+                "min_share_pct": 60,
+                "slot_discount_pct": 10,
+                "effective_slot_ct_per_km": 23.4,
+                "slotNetCtPerKm": 23.4,
+                "tractionCtPerKm": 18,
+                "terminalHandlingEur": 35,
+                "handlingCtPerKm": 23.333333,
+                "all_in_ct_per_km": 64.733333,
+                "allInCtPerKm": 64.733333,
+                "all_in_eur_per_km": 0.647333,
+                "allInEurPerKm": 0.647333,
+                "deltaVsRoadToll2026CtPerKm": -11.4,
+                "deltaVsRoadToll2026Class4CtPerKm": -3.5,
+                "deltaVsETruckTollCtPerKm": 23.4,
+                "eTruckTollAdvantageActive": true,
+                "line_haul_eur_per_container": 62.1,
+                "terminal_handling_eur_per_container": 35,
+                "total_eur_per_container": 97.1,
+                "totalEurPerContainer": 97.1,
+                "savings_vs_diesel_mid_pct": 52.921212,
+                "savings_vs_e_truck_toll_exempt_mid_pct": 36.968517,
+                "break_even_distance_km": {
+                  "diesel": {
+                    "low": 37.393162,
+                    "mid": 36.420395,
+                    "high": 35.496957
+                  },
+                  "e_truck_toll_exempt": {
+                    "low": 59.52381,
+                    "mid": 57.096248,
+                    "high": 54.858934
+                  }
+                }
+              }
+            ]
+          },
+          "baulos0_112_5_km": {
+            "length_km": 112.5,
+            "lengthKm": 112.5,
+            "components_ct_per_km": {
+              "slot_toll_ct_per_km": 26,
+              "traction_and_control_ct_per_km": 18,
+              "terminal_handling_per_km_ct": 31.111111
+            },
+            "slotNetCtPerKm": 26,
+            "tractionCtPerKm": 18,
+            "terminalHandlingEur": 35,
+            "handlingCtPerKm": 31.111111,
+            "allInCtPerKm": 75.111111,
+            "allInEurPerKm": 0.751111,
+            "deltaVsRoadToll2026CtPerKm": -8.8,
+            "deltaVsRoadToll2026Class4CtPerKm": -0.9,
+            "deltaVsETruckTollCtPerKm": 26,
+            "eTruckTollAdvantageActive": true,
+            "all_in_spot_ct_per_km": 75.111111,
+            "all_in_spot_eur_per_km": 0.751111,
+            "tiers": [
+              {
+                "tier": "spot",
+                "id": "spot",
+                "min_share_pct": 0,
+                "slot_discount_pct": 0,
+                "effective_slot_ct_per_km": 26,
+                "slotNetCtPerKm": 26,
+                "tractionCtPerKm": 18,
+                "terminalHandlingEur": 35,
+                "handlingCtPerKm": 31.111111,
+                "all_in_ct_per_km": 75.111111,
+                "allInCtPerKm": 75.111111,
+                "all_in_eur_per_km": 0.751111,
+                "allInEurPerKm": 0.751111,
+                "deltaVsRoadToll2026CtPerKm": -8.8,
+                "deltaVsRoadToll2026Class4CtPerKm": -0.9,
+                "deltaVsETruckTollCtPerKm": 26,
+                "eTruckTollAdvantageActive": true,
+                "line_haul_eur_per_container": 49.5,
+                "terminal_handling_eur_per_container": 35,
+                "total_eur_per_container": 84.5,
+                "totalEurPerContainer": 84.5,
+                "savings_vs_diesel_mid_pct": 45.373737,
+                "savings_vs_e_truck_toll_exempt_mid_pct": 26.863572,
+                "break_even_distance_km": {
+                  "diesel": {
+                    "low": 38.461538,
+                    "mid": 37.433155,
+                    "high": 36.458333
+                  },
+                  "e_truck_toll_exempt": {
+                    "low": 62.27758,
+                    "mid": 59.625213,
+                    "high": 57.189542
+                  }
+                }
+              },
+              {
+                "tier": "anchor_commit",
+                "id": "anchor_commit",
+                "min_share_pct": 30,
+                "slot_discount_pct": 5,
+                "effective_slot_ct_per_km": 24.7,
+                "slotNetCtPerKm": 24.7,
+                "tractionCtPerKm": 18,
+                "terminalHandlingEur": 35,
+                "handlingCtPerKm": 31.111111,
+                "all_in_ct_per_km": 73.811111,
+                "allInCtPerKm": 73.811111,
+                "all_in_eur_per_km": 0.738111,
+                "allInEurPerKm": 0.738111,
+                "deltaVsRoadToll2026CtPerKm": -10.1,
+                "deltaVsRoadToll2026Class4CtPerKm": -2.2,
+                "deltaVsETruckTollCtPerKm": 24.7,
+                "eTruckTollAdvantageActive": true,
+                "line_haul_eur_per_container": 48.0375,
+                "terminal_handling_eur_per_container": 35,
+                "total_eur_per_container": 83.0375,
+                "totalEurPerContainer": 83.0375,
+                "savings_vs_diesel_mid_pct": 46.319192,
+                "savings_vs_e_truck_toll_exempt_mid_pct": 28.129395,
+                "break_even_distance_km": {
+                  "diesel": {
+                    "low": 37.919827,
+                    "mid": 36.919831,
+                    "high": 35.971223
+                  },
+                  "e_truck_toll_exempt": {
+                    "low": 60.869565,
+                    "mid": 58.333333,
+                    "high": 56
+                  }
+                }
+              },
+              {
+                "tier": "multi_year_take_or_pay",
+                "id": "multi_year_take_or_pay",
+                "min_share_pct": 60,
+                "slot_discount_pct": 10,
+                "effective_slot_ct_per_km": 23.4,
+                "slotNetCtPerKm": 23.4,
+                "tractionCtPerKm": 18,
+                "terminalHandlingEur": 35,
+                "handlingCtPerKm": 31.111111,
+                "all_in_ct_per_km": 72.511111,
+                "allInCtPerKm": 72.511111,
+                "all_in_eur_per_km": 0.725111,
+                "allInEurPerKm": 0.725111,
+                "deltaVsRoadToll2026CtPerKm": -11.4,
+                "deltaVsRoadToll2026Class4CtPerKm": -3.5,
+                "deltaVsETruckTollCtPerKm": 23.4,
+                "eTruckTollAdvantageActive": true,
+                "line_haul_eur_per_container": 46.575,
+                "terminal_handling_eur_per_container": 35,
+                "total_eur_per_container": 81.575,
+                "totalEurPerContainer": 81.575,
+                "savings_vs_diesel_mid_pct": 47.264646,
+                "savings_vs_e_truck_toll_exempt_mid_pct": 29.395218,
+                "break_even_distance_km": {
+                  "diesel": {
+                    "low": 37.393162,
+                    "mid": 36.420395,
+                    "high": 35.496957
+                  },
+                  "e_truck_toll_exempt": {
+                    "low": 59.52381,
+                    "mid": 57.096248,
+                    "high": 54.858934
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "road_benchmark": {
+          "toll_euro6_5ax_co2_class1_ct_per_km": 34.8,
+          "toll_euro6_co2_class4_ct_per_km": 26.9,
+          "e_truck_toll_until": "2031-06-30",
+          "e_truck_toll_ct_per_km": 0,
+          "eTruckTollAdvantageActive": true,
+          "eTruckTollAdvantageCtPerKm": 34.8,
+          "all_in_truck_indicative_eur_per_km": [
+            1.35,
+            1.4
+          ],
+          "e_truck_toll_exempt_all_in_derived_eur_per_km": [
+            1.002,
+            1.052
+          ],
+          "note": "E-LKW-Mautbefreiung bis 2031 verkürzt den Kostenvorteil im reinen Mautvergleich."
+        },
+        "e_truck_counter_check": {
+          "e_truck_toll_exempt_until": "2031-06-30",
+          "eTruckTollAdvantageActive": true,
+          "tsb_slot_default_ct_per_km": 26,
+          "slot_minus_diesel_toll_class1_ct_per_km": -8.8,
+          "slot_minus_diesel_toll_class4_ct_per_km": -0.9,
+          "slot_minus_e_truck_toll_ct_per_km": 26,
+          "derived_e_truck_all_in_eur_per_km_range": [
+            1.002,
+            1.052
+          ],
+          "assumption": "[Modellannahme] E-Lkw-All-in = Lkw-All-in − Diesel-Maut Klasse 1 (Mautbefreiung wirkt 1:1 auf die Gesamtkosten); kein separates E-Lkw-Gesamtkostenmodell."
+        },
+        "break_even_distance_km": {
+          "formula": "d = terminal_handling_eur_per_container / (road_all_in_eur_per_km − (effective_slot_ct + traction_ct) / 100)",
+          "note": "[Modellannahme] Korridor-Distanz, ab der der TSB-All-in-Tarif je Container-km unter dem Lkw-All-in liegt; ohne Vor-/Nachlauf, externe Effekte und Slot-Garantiebewertung.",
+          "sensitivity_envelope_all_tiers": {
+            "diesel": {
+              "min": 24.366472,
+              "max": 67.901235
+            },
+            "e_truck_toll_exempt": {
+              "min": 36.873156,
+              "max": 119.047619
+            }
+          }
+        }
+      }
     }
   },
   "computed_results": {

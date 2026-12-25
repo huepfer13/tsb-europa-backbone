@@ -655,6 +655,109 @@ test('W5: Bankability-Szenarien – grant_reduces_debt, HGÜ-Pacht, Take-or-Pay 
   assert.equal(unc.w5_sensitivity.reference.pension_fund_core_band, false);
 });
 
+
+test('shipper_tariff_and_etruck_toll_exemption', () => {
+  const st = costModel.calculator.shipper_tariff;
+  assert.ok(st, 'calculator.shipper_tariff fehlt');
+  assert.equal(st.schema_version, '1.0');
+  assert.equal(st.unit, 'per_container_km');
+  assert.equal(st.status.includes('Modellannahme'), true);
+  assert.equal(st.slot_ct_per_km.default, 26.0);
+  assert.deepEqual(st.slot_ct_per_km.range, [20.0, 35.0]);
+  assert.equal(st.slot_ct_per_km.pot, 'goods_pot_cash');
+  assert.equal(st.slot_ct_per_km.maps_to, 'calculator.sliders.route_price_ct_per_km.default');
+  assert.equal(st.traction_and_control_ct_per_km.default, 18.0);
+  assert.deepEqual(st.traction_and_control_ct_per_km.range, [14.0, 28.0]);
+  assert.equal(st.traction_and_control_ct_per_km.pot, 'operating_energy_and_fleet');
+  assert.equal(st.terminal_handling_eur_per_container.default, 35.0);
+  assert.deepEqual(st.terminal_handling_eur_per_container.range, [25.0, 55.0]);
+  assert.equal(st.terminal_handling_eur_per_container.pot, 'terminal_operator');
+  assert.equal(st.rebate_and_commitment.channel, 'goods_pot_points');
+  assert.equal(st.rebate_and_commitment.no_parallel_rebate_expense, true);
+  assert.deepEqual(st.rebate_and_commitment.take_or_pay_tiers.map((t) => [t.id, t.min_share_pct, t.slot_discount_pct]), [
+    ['spot', 0, 0], ['anchor_commit', 30, 5], ['multi_year_take_or_pay', 60, 10]
+  ]);
+  assert.equal(st.slot_ct_per_km.default, costModel.calculator.sliders.route_price_ct_per_km.default);
+  assert.equal(st.computed.rebate_and_commitment.no_parallel_rebate_expense, true);
+
+  const fresh = ECON.computeShipperTariff(costModel);
+  assert.deepEqual(fresh, st.computed, 'Tarif-Fixture synchron zu computeShipperTariff');
+  assert.equal(fresh.corridors.p1_150_km.length_km, 150);
+  approx(fresh.corridors.p1_150_km.all_in_spot_ct_per_km, 67.333333, 1e-5);
+  approx(fresh.corridors.p1_150_km.components_ct_per_km.terminal_handling_per_km_ct, 23.333333, 1e-5);
+  approx(fresh.corridors.baulos0_112_5_km.all_in_spot_ct_per_km, 75.111111, 1e-5);
+  approx(fresh.corridors.baulos0_112_5_km.components_ct_per_km.terminal_handling_per_km_ct, 31.111111, 1e-5);
+  const p1Tiers = fresh.corridors.p1_150_km.tiers;
+  assert.deepEqual(p1Tiers.map((r) => r.tier), ['spot', 'anchor_commit', 'multi_year_take_or_pay']);
+  approx(p1Tiers[0].effective_slot_ct_per_km, 26.0, 1e-9);
+  approx(p1Tiers[1].effective_slot_ct_per_km, 24.7, 1e-9);
+  approx(p1Tiers[2].effective_slot_ct_per_km, 23.4, 1e-9);
+  approx(p1Tiers[0].all_in_ct_per_km, 67.333333, 1e-5);
+  approx(p1Tiers[1].all_in_ct_per_km, 66.033333, 1e-5);
+  approx(p1Tiers[2].all_in_ct_per_km, 64.733333, 1e-5);
+  approx(p1Tiers[0].total_eur_per_container, 101.0, 1e-6);
+  approx(p1Tiers[2].total_eur_per_container, 97.1, 1e-6);
+  assert.ok(p1Tiers[0].savings_vs_diesel_mid_pct > 50);
+  assert.ok(p1Tiers[0].savings_vs_e_truck_toll_exempt_mid_pct > 30);
+
+  // Work-Order-Felder (camelCase) und Identität allInCtPerKm = slotNet + traction + handlingCtPerKm.
+  assert.equal(fresh.lengthKm, 150);
+  approx(fresh.slotNetCtPerKm, 26.0, 1e-9);
+  approx(fresh.tractionCtPerKm, 18.0, 1e-9);
+  approx(fresh.terminalHandlingEur, 35.0, 1e-9);
+  approx(fresh.handlingCtPerKm, fresh.terminalHandlingEur * 100 / fresh.lengthKm, 1e-6);
+  approx(fresh.allInCtPerKm, fresh.slotNetCtPerKm + fresh.tractionCtPerKm + fresh.handlingCtPerKm, 1e-6);
+  approx(fresh.all_in_spot_ct_per_km, fresh.slotNetCtPerKm + fresh.tractionCtPerKm + fresh.handlingCtPerKm, 1e-6);
+  approx(fresh.deltaVsRoadToll2026CtPerKm, 26.0 - 34.8, 1e-9);
+  assert.equal(fresh.eTruckTollAdvantageActive, true);
+  assert.equal(fresh.eTruckTollUntil, '2031-06-30');
+  assert.equal(fresh.asOfDate, '2026-12-25');
+  for (const row of fresh.tiers) {
+    approx(row.slotNetCtPerKm, row.effective_slot_ct_per_km, 1e-9);
+    approx(row.allInCtPerKm, row.slotNetCtPerKm + row.tractionCtPerKm + row.handlingCtPerKm, 1e-6);
+    assert.equal(row.id, row.tier);
+    assert.equal(row.eTruckTollAdvantageActive, true);
+  }
+  const afterWindow = ECON.computeShipperTariff(costModel, { asOfDate: '2031-07-01' });
+  assert.equal(afterWindow.eTruckTollAdvantageActive, false);
+  assert.equal(afterWindow.tiers[0].eTruckTollAdvantageActive, false);
+
+  // E-Lkw-Gegenprobe: Mautbefreiung bis 30.06.2031.
+  assert.equal(fresh.road_benchmark.e_truck_toll_until, '2031-06-30');
+  assert.equal(fresh.road_benchmark.toll_euro6_5ax_co2_class1_ct_per_km, 34.8);
+  assert.equal(fresh.road_benchmark.toll_euro6_co2_class4_ct_per_km, 26.9);
+  assert.equal(fresh.road_benchmark.e_truck_toll_ct_per_km, 0);
+  assert.deepEqual(fresh.road_benchmark.e_truck_toll_exempt_all_in_derived_eur_per_km, [1.002, 1.052]);
+  approx(fresh.e_truck_counter_check.slot_minus_diesel_toll_class1_ct_per_km, -8.8, 1e-9);
+  approx(fresh.e_truck_counter_check.slot_minus_diesel_toll_class4_ct_per_km, -0.9, 1e-9);
+  approx(fresh.e_truck_counter_check.slot_minus_e_truck_toll_ct_per_km, 26.0, 1e-9);
+  assert.match(fresh.e_truck_counter_check.assumption, /Modellannahme/);
+
+  // Break-even-Entfernung: Spot P1 37,4 km (Diesel-Mitte) bzw. 59,6 km (mautfreier E-Lkw).
+  const spot = p1Tiers[0].break_even_distance_km;
+  approx(spot.diesel.mid, 37.433155, 0.01);
+  approx(spot.diesel.low, 38.461538, 0.01);
+  approx(spot.diesel.high, 36.458333, 0.01);
+  approx(spot.e_truck_toll_exempt.mid, 59.625213, 0.01);
+  approx(spot.e_truck_toll_exempt.low, 62.27758, 0.01);
+  approx(spot.e_truck_toll_exempt.high, 57.189542, 0.01);
+  // Break-even ist eine Korridorlängenschwelle und damit für P1 und Baulos 0 identisch.
+  assert.deepEqual(fresh.corridors.baulos0_112_5_km.tiers[0].break_even_distance_km, spot);
+  const envelope = fresh.break_even_distance_km.sensitivity_envelope_all_tiers;
+  approx(envelope.diesel.min, 24.366472, 0.01);
+  approx(envelope.diesel.max, 67.901235, 0.01);
+  approx(envelope.e_truck_toll_exempt.min, 36.873156, 0.01);
+  approx(envelope.e_truck_toll_exempt.max, 119.047619, 0.01);
+  // Overrides funktionieren deterministisch.
+  const custom = ECON.computeShipperTariff(costModel, { slotCtPerKm: 30, tractionCtPerKm: 20, handlingEurPerContainer: 55 });
+  approx(custom.corridors.p1_150_km.all_in_spot_ct_per_km, 30 + 20 + 55 * 100 / 150, 1e-6);
+  const outreach = fs.readFileSync(path.join(ROOT, 'OUTREACH_ENTWUERFE_Baulos0.md'), 'utf8');
+  assert.match(outreach, /Was kostet der Container-Kilometer\?/);
+  assert.match(outreach, /Infrastruktur-Slot/);
+  assert.match(outreach, /Take-or-Pay-Staffeln/);
+  assert.match(outreach, /E-LKW-Mautbefreiung bis 2031/);
+});
+
 test('Wave C: 250-km-Übergangsfunktion ist stetig (Cosinus-Rampe, kein Modellbruch)', () => {
   assert.equal(SIM.smoothProximityWeight(200), 1);
   assert.equal(SIM.smoothProximityWeight(199), 1);

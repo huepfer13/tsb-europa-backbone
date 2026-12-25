@@ -19,7 +19,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '2.1.0';
+  var VERSION = '2.2.0';
 
   function num(value, fallback) {
     var n = Number(value);
@@ -910,11 +910,230 @@
     };
   }
 
+  function computeShipperTariff(costModel, input) {
+    if (!costModel || !costModel.calculator || !costModel.calculator.shipper_tariff) {
+      throw new Error('economics: costModel.calculator.shipper_tariff erforderlich');
+    }
+    var tariff = costModel.calculator.shipper_tariff;
+    var comp = tariff.components || {};
+    var slotCfg = tariff.slot_ct_per_km || comp.slot_toll_ct_per_km || comp.slot_ct_per_km || {};
+    var tracCfg = tariff.traction_and_control_ct_per_km || comp.traction_and_control_ct_per_km || {};
+    var handCfg = tariff.terminal_handling_eur_per_container || comp.terminal_handling_eur_per_container || {};
+    var o = input || {};
+    var slotDefault = o.slotCtPerKm !== undefined ? num(o.slotCtPerKm, 26) : num(slotCfg.default, 26);
+    var slotRangeRaw = slotCfg.range || slotCfg.range_ct_per_km;
+    var slotRange = Array.isArray(slotRangeRaw) ? slotRangeRaw.map(function (v) { return num(v, 0); }) : [20, 35];
+    var tractionDefault = o.tractionCtPerKm !== undefined ? num(o.tractionCtPerKm, 18) : num(tracCfg.default, 18);
+    var tractionRangeRaw = tracCfg.range || tracCfg.range_ct_per_km;
+    var tractionRange = Array.isArray(tractionRangeRaw) ? tractionRangeRaw.map(function (v) { return num(v, 0); }) : [14, 28];
+    var handlingDefault = o.handlingEurPerContainer !== undefined ? num(o.handlingEurPerContainer, 35) : num(handCfg.default, 35);
+    var handlingRangeRaw = handCfg.range || handCfg.range_eur;
+    var handlingRange = Array.isArray(handlingRangeRaw) ? handlingRangeRaw.map(function (v) { return num(v, 0); }) : [25, 55];
+    var tiers = (tariff.rebate_and_commitment && Array.isArray(tariff.rebate_and_commitment.take_or_pay_tiers))
+      ? tariff.rebate_and_commitment.take_or_pay_tiers
+      : [{ tier: 'spot', min_share_pct: 0, slot_discount_pct: 0 }];
+    var road = tariff.road_benchmark_2026 || {};
+    var roadRange = Array.isArray(road.all_in_truck_indicative_eur_per_km) ? road.all_in_truck_indicative_eur_per_km.map(function (v) { return num(v, 0); }) : [1.35, 1.40];
+    var roadLow = roadRange[0];
+    var roadHigh = roadRange[1];
+    var roadMid = (roadLow + roadHigh) / 2;
+    var dieselTollClass1 = num(road.toll_euro6_5ax_co2_class1_ct_per_km, 34.8);
+    var dieselTollClass4 = num(road.toll_euro6_co2_class4_ct_per_km, 26.9);
+    var eTruckToll = num(road.e_truck_toll_ct_per_km, 0);
+    var eTruckTollUntil = road.e_truck_toll_until || '2031-06-30';
+    var asOfDate = o.asOfDate !== undefined ? String(o.asOfDate) : '2026-12-25';
+    var eTruckTollAdvantageActive = eTruckToll < dieselTollClass1 && asOfDate <= eTruckTollUntil;
+    var eTruckLow = roadLow - dieselTollClass1 / 100;
+    var eTruckHigh = roadHigh - dieselTollClass1 / 100;
+    var eTruckMid = (eTruckLow + eTruckHigh) / 2;
+    var p1Length = num(costModel.calculator && costModel.calculator.length_km, 150);
+    var b0Length = num(costModel.baulos0_business_case && costModel.baulos0_business_case.length_km, 112.5);
+
+    function breakEven(roadEurPerKm, effectiveSlotCt, tractionCt, handlingEur) {
+      var denominator = roadEurPerKm - (effectiveSlotCt + tractionCt) / 100;
+      if (denominator <= 0) return null;
+      return round6(handlingEur / denominator);
+    }
+
+    function corridorFor(lengthKm) {
+      var tierRows = [];
+      for (var i = 0; i < tiers.length; i++) {
+        var tier = tiers[i] || {};
+        var tierId = tier.tier || tier.id || ('tier_' + i);
+        var discount = Math.max(0, Math.min(100, num(tier.slot_discount_pct, 0)));
+        var effectiveSlot = slotDefault * (1 - discount / 100);
+        var handlingPerKmCt = lengthKm > 0 ? handlingDefault * 100 / lengthKm : 0;
+        var allInCt = effectiveSlot + tractionDefault + handlingPerKmCt;
+        var lineHaulEur = (effectiveSlot + tractionDefault) * lengthKm / 100;
+        var totalEur = lineHaulEur + handlingDefault;
+        var dieselBe = {
+          low: breakEven(roadLow, effectiveSlot, tractionDefault, handlingDefault),
+          mid: breakEven(roadMid, effectiveSlot, tractionDefault, handlingDefault),
+          high: breakEven(roadHigh, effectiveSlot, tractionDefault, handlingDefault)
+        };
+        var eTruckBe = {
+          low: breakEven(eTruckLow, effectiveSlot, tractionDefault, handlingDefault),
+          mid: breakEven(eTruckMid, effectiveSlot, tractionDefault, handlingDefault),
+          high: breakEven(eTruckHigh, effectiveSlot, tractionDefault, handlingDefault)
+        };
+        tierRows.push({
+          tier: tierId,
+          id: tierId,
+          min_share_pct: num(tier.min_share_pct, 0),
+          slot_discount_pct: discount,
+          effective_slot_ct_per_km: round6(effectiveSlot),
+          slotNetCtPerKm: round6(effectiveSlot),
+          tractionCtPerKm: round6(tractionDefault),
+          terminalHandlingEur: round6(handlingDefault),
+          handlingCtPerKm: round6(handlingPerKmCt),
+          all_in_ct_per_km: round6(allInCt),
+          allInCtPerKm: round6(allInCt),
+          all_in_eur_per_km: round6(allInCt / 100),
+          allInEurPerKm: round6(allInCt / 100),
+          deltaVsRoadToll2026CtPerKm: round6(effectiveSlot - dieselTollClass1),
+          deltaVsRoadToll2026Class4CtPerKm: round6(effectiveSlot - dieselTollClass4),
+          deltaVsETruckTollCtPerKm: round6(effectiveSlot - eTruckToll),
+          eTruckTollAdvantageActive: eTruckTollAdvantageActive,
+          line_haul_eur_per_container: round6(lineHaulEur),
+          terminal_handling_eur_per_container: round6(handlingDefault),
+          total_eur_per_container: round6(totalEur),
+          totalEurPerContainer: round6(totalEur),
+          savings_vs_diesel_mid_pct: round6((1 - (allInCt / 100) / roadMid) * 100),
+          savings_vs_e_truck_toll_exempt_mid_pct: round6((1 - (allInCt / 100) / eTruckMid) * 100),
+          break_even_distance_km: { diesel: dieselBe, e_truck_toll_exempt: eTruckBe }
+        });
+      }
+      var defaultRow = tierRows.find(function (r) { return r.tier === 'spot'; }) || tierRows[0];
+      var handlingCtPerKm = lengthKm > 0 ? handlingDefault * 100 / lengthKm : 0;
+      return {
+        length_km: round6(lengthKm),
+        lengthKm: round6(lengthKm),
+        components_ct_per_km: {
+          slot_toll_ct_per_km: round6(slotDefault),
+          traction_and_control_ct_per_km: round6(tractionDefault),
+          terminal_handling_per_km_ct: round6(handlingCtPerKm)
+        },
+        slotNetCtPerKm: defaultRow ? defaultRow.slotNetCtPerKm : round6(slotDefault),
+        tractionCtPerKm: round6(tractionDefault),
+        terminalHandlingEur: round6(handlingDefault),
+        handlingCtPerKm: round6(handlingCtPerKm),
+        allInCtPerKm: defaultRow ? defaultRow.allInCtPerKm : null,
+        allInEurPerKm: defaultRow ? defaultRow.allInEurPerKm : null,
+        deltaVsRoadToll2026CtPerKm: defaultRow ? defaultRow.deltaVsRoadToll2026CtPerKm : null,
+        deltaVsRoadToll2026Class4CtPerKm: defaultRow ? defaultRow.deltaVsRoadToll2026Class4CtPerKm : null,
+        deltaVsETruckTollCtPerKm: defaultRow ? defaultRow.deltaVsETruckTollCtPerKm : null,
+        eTruckTollAdvantageActive: eTruckTollAdvantageActive,
+        all_in_spot_ct_per_km: defaultRow ? defaultRow.all_in_ct_per_km : null,
+        all_in_spot_eur_per_km: defaultRow ? defaultRow.all_in_eur_per_km : null,
+        tiers: tierRows
+      };
+    }
+
+    // Break-even sensitivity envelope across handling, traction and road range (all tiers, default slot).
+    var dieselMin = Infinity;
+    var dieselMax = -Infinity;
+    var eTruckMin = Infinity;
+    var eTruckMax = -Infinity;
+    for (var hi = 0; hi < handlingRange.length; hi++) {
+      for (var ti = 0; ti < tractionRange.length; ti++) {
+        for (var ri = 0; ri < 2; ri++) {
+          var roadD = ri === 0 ? roadLow : roadHigh;
+          var roadE = ri === 0 ? eTruckLow : eTruckHigh;
+          for (var tj = 0; tj < tiers.length; tj++) {
+            var disc = Math.max(0, Math.min(100, num(tiers[tj] && tiers[tj].slot_discount_pct, 0)));
+            var effSlot = slotDefault * (1 - disc / 100);
+            var beD = breakEven(roadD, effSlot, tractionRange[ti], handlingRange[hi]);
+            var beE = breakEven(roadE, effSlot, tractionRange[ti], handlingRange[hi]);
+            if (beD !== null) { if (beD < dieselMin) dieselMin = beD; if (beD > dieselMax) dieselMax = beD; }
+            if (beE !== null) { if (beE < eTruckMin) eTruckMin = beE; if (beE > eTruckMax) eTruckMax = beE; }
+          }
+        }
+      }
+    }
+
+    var p1Corridor = corridorFor(p1Length);
+    var b0Corridor = corridorFor(b0Length);
+    var requestedLength = o.lengthKm !== undefined ? num(o.lengthKm, p1Length) : p1Length;
+    var flatCorridor = corridorFor(requestedLength);
+    return {
+      version: VERSION,
+      currency: tariff.currency || 'EUR',
+      unit: tariff.unit || 'per_container_km',
+      status: tariff.status || '',
+      lengthKm: round6(requestedLength),
+      slotNetCtPerKm: flatCorridor.slotNetCtPerKm,
+      tractionCtPerKm: flatCorridor.tractionCtPerKm,
+      terminalHandlingEur: flatCorridor.terminalHandlingEur,
+      handlingCtPerKm: flatCorridor.handlingCtPerKm,
+      handlingEurPerKm: round6(requestedLength > 0 ? handlingDefault / requestedLength : 0),
+      allInCtPerKm: flatCorridor.allInCtPerKm,
+      allInEurPerKm: flatCorridor.allInEurPerKm,
+      all_in_spot_ct_per_km: flatCorridor.all_in_spot_ct_per_km,
+      all_in_spot_eur_per_km: flatCorridor.all_in_spot_eur_per_km,
+      effective_slot_ct_per_km: flatCorridor.slotNetCtPerKm,
+      terminal_handling_per_km_ct: flatCorridor.handlingCtPerKm,
+      deltaVsRoadToll2026CtPerKm: flatCorridor.deltaVsRoadToll2026CtPerKm,
+      deltaVsRoadToll2026Class4CtPerKm: flatCorridor.deltaVsRoadToll2026Class4CtPerKm,
+      deltaVsETruckTollCtPerKm: flatCorridor.deltaVsETruckTollCtPerKm,
+      eTruckTollAdvantageActive: eTruckTollAdvantageActive,
+      eTruckTollUntil: eTruckTollUntil,
+      asOfDate: asOfDate,
+      tiers: flatCorridor.tiers,
+      components_default: {
+        slot_toll_ct_per_km: round6(slotDefault),
+        slot_range_ct_per_km: slotRange.slice(),
+        traction_and_control_ct_per_km: round6(tractionDefault),
+        traction_range_ct_per_km: tractionRange.slice(),
+        terminal_handling_eur_per_container: round6(handlingDefault),
+        terminal_handling_range_eur: handlingRange.slice()
+      },
+      rebate_and_commitment: {
+        channel: tariff.rebate_and_commitment && tariff.rebate_and_commitment.channel,
+        no_parallel_rebate_expense: tariff.rebate_and_commitment && tariff.rebate_and_commitment.no_parallel_rebate_expense === true,
+        take_or_pay_tiers: tiers.map(function (t) { return Object.assign({}, t); })
+      },
+      corridors: {
+        p1_150_km: p1Corridor,
+        baulos0_112_5_km: b0Corridor
+      },
+      road_benchmark: {
+        toll_euro6_5ax_co2_class1_ct_per_km: dieselTollClass1,
+        toll_euro6_co2_class4_ct_per_km: dieselTollClass4,
+        e_truck_toll_until: eTruckTollUntil,
+        e_truck_toll_ct_per_km: eTruckToll,
+        eTruckTollAdvantageActive: eTruckTollAdvantageActive,
+        eTruckTollAdvantageCtPerKm: round6(dieselTollClass1 - eTruckToll),
+        all_in_truck_indicative_eur_per_km: [roadLow, roadHigh],
+        e_truck_toll_exempt_all_in_derived_eur_per_km: [round6(eTruckLow), round6(eTruckHigh)],
+        note: road.note || ''
+      },
+      e_truck_counter_check: {
+        e_truck_toll_exempt_until: eTruckTollUntil,
+        eTruckTollAdvantageActive: eTruckTollAdvantageActive,
+        tsb_slot_default_ct_per_km: round6(slotDefault),
+        slot_minus_diesel_toll_class1_ct_per_km: round6(slotDefault - dieselTollClass1),
+        slot_minus_diesel_toll_class4_ct_per_km: round6(slotDefault - dieselTollClass4),
+        slot_minus_e_truck_toll_ct_per_km: round6(slotDefault - eTruckToll),
+        derived_e_truck_all_in_eur_per_km_range: [round6(eTruckLow), round6(eTruckHigh)],
+        assumption: '[Modellannahme] E-Lkw-All-in = Lkw-All-in − Diesel-Maut Klasse 1 (Mautbefreiung wirkt 1:1 auf die Gesamtkosten); kein separates E-Lkw-Gesamtkostenmodell.'
+      },
+      break_even_distance_km: {
+        formula: 'd = terminal_handling_eur_per_container / (road_all_in_eur_per_km − (effective_slot_ct + traction_ct) / 100)',
+        note: '[Modellannahme] Korridor-Distanz, ab der der TSB-All-in-Tarif je Container-km unter dem Lkw-All-in liegt; ohne Vor-/Nachlauf, externe Effekte und Slot-Garantiebewertung.',
+        sensitivity_envelope_all_tiers: {
+          diesel: { min: dieselMin === Infinity ? null : round6(dieselMin), max: dieselMax === -Infinity ? null : round6(dieselMax) },
+          e_truck_toll_exempt: { min: eTruckMin === Infinity ? null : round6(eTruckMin), max: eTruckMax === -Infinity ? null : round6(eTruckMax) }
+        }
+      }
+    };
+  }
+
   return {
     VERSION: VERSION,
     computeProjectEconomics: computeProjectEconomics,
     buildCashflowLedger: buildCashflowLedger,
     computeBaulos0BusinessCase: computeBaulos0BusinessCase,
-    computeBankabilitySensitivity: computeBankabilitySensitivity
+    computeBankabilitySensitivity: computeBankabilitySensitivity,
+    computeShipperTariff: computeShipperTariff
   };
 });

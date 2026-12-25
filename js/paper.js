@@ -313,6 +313,8 @@
       honestNki: $('#calcResHonestNki'), honestBcr: $('#calcResHonestBcr'),
       fnpv: $('#calcResFnpv'), firr: $('#calcResFirr'), minDscr: $('#calcResMinDscr'),
       dscrStatus: $('#calcResDscrStatus'), fundingGap: $('#calcResFundingGap'), fundingGapPct: $('#calcResFundingGapPct'),
+      shipperSlot: $('#calcShipperSlot'), shipperAllIn: $('#calcShipperAllIn'), shipperComponents: $('#calcShipperComponents'),
+      shipperEtruck: $('#calcShipperEtruck'), shipperTop: $('#calcShipperTop'), shipperChannel: $('#calcShipperChannel'),
       note: $('#calcNote')
     };
 
@@ -392,6 +394,21 @@
           opts.fiber ? tr('calc_note_fiber_on', 'Dark-Fiber-Pacht +{rev} Mio. €/a', { rev: fmt(r.fiberRev, 2) }) : tr('calc_note_fiber_off', 'Dark-Fiber-Pacht aus')
         ].join(', ');
         muText = tr('calc_note_mu_template', ' Multi-Utility [Modellannahme]: {status}.', { status: status });
+      }
+      var tariff = null;
+      if (typeof E.computeShipperTariff === 'function') {
+        try { tariff = E.computeShipperTariff(cm, { slotCtPerKm: vals.price }); } catch (err) { tariff = null; }
+      }
+      if (tariff && res.shipperSlot) {
+        res.shipperSlot.textContent = fmt(tariff.slotNetCtPerKm, 1) + ' ct/km';
+        res.shipperAllIn.textContent = fmt(tariff.allInCtPerKm, 1) + ' ct/km';
+        res.shipperComponents.textContent = fmt(tariff.tractionCtPerKm, 1) + ' + ' + fmt(tariff.handlingCtPerKm, 1) + ' ct/km';
+        res.shipperEtruck.textContent = tariff.eTruckTollAdvantageActive
+          ? tr('calc_shipper_etruck_value', '0 ct/km bis {date} · Vorteil {adv} ct/km', { date: '30.06.2031', adv: fmt(tariff.road_benchmark.eTruckTollAdvantageCtPerKm, 1) })
+          : tr('calc_shipper_etruck_inactive', 'Mautbefreiung beendet');
+        var topTier = (tariff.tiers || []).find(function (t) { return t.tier === 'multi_year_take_or_pay'; });
+        res.shipperTop.textContent = topTier ? fmt(topTier.allInCtPerKm, 1) + ' ct/km' : '–';
+        res.shipperChannel.textContent = tr('calc_shipper_channel_value', 'goods_pot_points · ohne Parallelexpense');
       }
       var finText = '';
       if (fin) {

@@ -170,6 +170,22 @@ W5 ergänzt eine explizite Sensitivitätsebene auf W1–W4. Die **W1-Referenzfor
 
 **MC-Ergebnisse (N = 10.000, P1 All-on ehrliche Basisvariablen):** `w5_grant_reduces_debt` (50 %) `P(DSCR >= 1,2) = 70,3 %`, FNPV-P50 −2.929,2 Mio. €; `w5_hvdc_lease_path` (40 Mio. €/a) `P(DSCR >= 1,2) = 44,8 %`, FNPV-P50 −2.174,3 Mio. €; `w5_take_or_pay_floor` (+20 %) `P(DSCR >= 1,2) = 32,0 %`, FNPV-P50 −2.422,1 Mio. €. **Konsequenz:** Baulos 0 bleibt ein Förder-/Pilotkorridor ohne T2-Bond-Case; P1 All-on wird erst in Szenarien mit verifiziertem `Min-DSCR >= 1,20`, ohne Distribution Lock und idealerweise im Pensionsfonds-Zielband ≥ 1,25 zum T2-Refinanzierungskandidaten. Daten: `data/cost_model.json#bankability_sensitivity`, `data/uncertainty_summary.json#w5_sensitivity`, `scripts/run_uncertainty.py`, Tests in `tests/simulation.test.mjs`.
 
+### 5.2b Dreiteiliger Container-Tarif für Speditionen (W6)
+
+`data/cost_model.json#calculator.shipper_tariff` trennt den Speditionstarif explizit in drei Bausteine: **Infrastruktur-Slot/Maut** (Default 26 ct/km, Band 20–35 ct/km, Güter-Topf), **Traktion & Leitbetrieb** (Default 18 ct/km, Band 14–28 ct/km, ohne Fahrerlohn) und **Terminal-Handling** (Default 35 €/Container, Band 25–55 €, umgelegt auf die Korridorlänge). Der Rechnerwert `routePriceCtPerKm = 26` ist damit ausdrücklich nur der Slot, nicht der Gesamtpreis. Take-or-Pay-Staffeln: `spot` 0 %, `anchor_commit` ab 30 % Grundkontingent 5 % Slot-Rabatt, `multi_year_take_or_pay` ab 60 % 10 % Slot-Rabatt; Rückvergütungen laufen ausschließlich über Güter-Punkte ohne parallelen Kostenabzug.
+
+| Kennzahl | P1 (150 km) | Baulos 0 (112,5 km) |
+|---|---:|---:|
+| Slot / Traktion / Handling-Anteil (ct/km) | 26,0 / 18,0 / 23,3 | 26,0 / 18,0 / 31,1 |
+| All-in Spot (ct/Container-km) | 67,33 | 75,11 |
+| All-in Anchor 30 % (−5 % Slot) | 66,03 | 73,81 |
+| All-in Take-or-Pay 60 % (−10 % Slot) | 64,73 | 72,51 |
+| Gesamtkosten Spot je Container (€) | 101,00 | 84,50 |
+| Break-even-Distanz vs. Diesel-Lkw (Spot, Bereich; distanzunabhängig) | 36,5–38,5 km | 36,5–38,5 km |
+| Break-even-Distanz vs. mautfreier E-Lkw bis 2031 (Spot) | 57,2–62,3 km | 57,2–62,3 km |
+
+**E-Lkw-Gegenprobe (Mautbefreiung bis 30.06.2031):** Im reinen Mautvergleich liegt der TSB-Slot mit 26 ct/km um 8,8 ct/km unter der Diesel-Maut Klasse 1 (34,8 ct/km) und um 0,9 ct/km unter Klasse 4 (26,9 ct/km), aber 26 ct/km über dem mautfreien E-Lkw (0 ct/km). Unter der Annahme, dass die Mautbefreiung 1:1 auf die Lkw-Gesamtkosten wirkt (`[Modellannahme]`), steigt die Break-even-Distanz von rund 37 km auf rund 60 km; auf der 150-km-Referenz bleibt der TSB-All-in-Tarif mit ~67 ct/km dennoch deutlich unter dem Diesel-Lkw (~1,38 €/km) und auch unter dem abgeleiteten mautfreien E-Lkw-All-in (~1,03 €/km). Die Break-even-Spanne über Handling-, Traktions- und Straßenbandbreiten (alle Staffeln) reicht je nach Annahme von ca. 24–68 km (Diesel) bzw. 37–119 km (mautfreier E-Lkw) – die Tarifannahmen sind daher im Outreach und in der Sensitivitätskurve offen zu prüfen. Reproduktion über `computeShipperTariff()` in `js/economics.js`, Fixture in `tests/simulation.test.mjs`.
+
 ## 5.1a Genossenschaftliche Verteilungs- und Finanzierungsschicht (Kurzreferenz)
 
 Die frühere Welle-2-Netting-Tabelle (`goods_pot_netting`/`energy_pot`) ist durch die Cashflow-Bridge in Abschnitt 5.1.1 ersetzt. Die Finanzierungsschicht (`financing_layer.instruments`) bleibt indikativ: SCE-Geschäftsanteile/Sacheinlagen 35 %, Vorzugsanteile/grüne Infrastruktur-Anleihen ohne Stimmrechtsdominanz 40 %, nachrangige/gedeckelte öffentliche Ankeranteile 15 %, CEF-/TEN-T-Zuschüsse 10 %; CAPEX bleibt reine Sicherheiten- und Finanzierungsreferenz. Rechtliche und beihilferechtliche Prüfpunkte (SCE-Verordnung, Art. 107 AEUV/GBER/DAFI, CEF-/TEN-T-Open-Access, Bewertung von Sacheinlagen) sind in `docs/03` Abschnitt 3.1 und `data/cooperative_model.json` dokumentiert; es handelt sich um ein Strukturkonzept, nicht um Rechtsberatung.

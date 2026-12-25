@@ -67,7 +67,7 @@ for num in 01 02 03 04 05 06 07 08; do b=$(ls docs/${num}_*.md); diff -q "$b" "d
 
 - `node --check`: 0 Fehler.
 - `build_power_umd.mjs --check`: Exit 0, keine Drift-Meldung (SHA-256-Präfix `540b3fa31364`).
-- `tests/simulation.test.mjs`: **18/18 pass** (physikalische Kantenkapazität 5.760 LKW-Äq./Tag,
+- `tests/simulation.test.mjs`: **19/19 pass** (physikalische Kantenkapazität 5.760 LKW-Äq./Tag,
   Engpass-/Backpressure-Bindung, N-1 `DRS|PRG`, NKI/BCR-Trennung, ehrlicher Modus inkl.
   Bauzeit-S-Kurve/OPEX-Verzögerung, diskontierter TCO + symmetrische OPEX-Sensitivität,
   Risikopuffer, **5 neue Finanztests** `financial_waterfall_separates_enpv_and_fnpv`,
@@ -232,6 +232,26 @@ DSCR-Zonen: < 1,00 `breach` + Cash-Trap (`fcfe = 0`); 1,00–1,19 `watch_below_c
   FNPV-P50 −2.929,2 Mio. €; `w5_hvdc_lease_path` (40 Mio. €/a) 44,8 %, −2.174,3 Mio. €;
   `w5_take_or_pay_floor` (+20 %) 32,0 %, −2.422,1 Mio. €. Daten:
   `data/cost_model.json#bankability_sensitivity`, `data/uncertainty_summary.json#w5_sensitivity`.
+
+### 3.4ac W6-Speditions-Container-Tarif & E-Lkw-Gegenprobe
+
+- **Tarifstruktur:** `calculator.shipper_tariff` trennt Slot/Maut (`26 ct/km`, Band 20–35), Traktion/Leitbetrieb
+  (`18 ct/km`, 14–28) und Terminal-Handling (`35 €/Container`, 25–55). `26 ct/km` ist ausdrücklich nur der
+  Infrastruktur-Slot, nicht der All-in-Preis.
+- **All-in (Spot):** P1 150 km: `26 + 18 + 23,33 = 67,33 ct/Container-km` (101,00 €/Container);
+  Baulos 0 112,5 km: `26 + 18 + 31,11 = 75,11 ct/Container-km` (84,50 €/Container).
+- **Take-or-Pay:** `spot` 0 %, `anchor_commit` ≥ 30 % → 5 % Slot-Rabatt (`24,70 ct/km` → All-in 66,03),
+  `multi_year_take_or_pay` ≥ 60 % → 10 % (`23,40 ct/km` → All-in 64,73); Rückvergütung nur über
+  `goods_pot_points`, `no_parallel_rebate_expense = true`.
+- **E-Lkw-Gegenprobe:** Diesel-Maut 2026 Klasse 1/4 `34,8`/`26,9 ct/km`; E-Lkw `0 ct/km` bis `2031-06-30`
+  (`eTruckTollAdvantageActive = true`; nach Fenster `false`). Abgeleitetes E-Lkw-All-in `1,002–1,052 €/km`
+  unter der Annahme, dass die Mautbefreiung 1:1 wirkt (`[Modellannahme]`).
+- **Break-even-Korridordistanz:** Spot Diesel `36,5–38,5 km` (Mitte 37,43 km), mautfreier E-Lkw
+  `57,2–62,3 km` (Mitte 59,63 km); Sensitivitätshülle über Handling-/Traktions-/Straßenbänder
+  `24,4–67,9 km` (Diesel) bzw. `36,9–119,0 km` (E-Lkw). Formel:
+  `d = Handling_EUR / (road_all_in_EUR_per_km − (slotNet + traction) / 100)`.
+- **UI:** Kennzahlbox „Speditions-Container-Tarif“ in `paper.html`/`js/paper.js` (7 Sprachen),
+  Textbaustein in `OUTREACH_ENTWUERFE_Baulos0.md`; Test `shipper_tariff_and_etruck_toll_exemption`.
 
 ### 3.4b Eigener Baulos-0-Business-Case (W4, 112,5 km)
 
