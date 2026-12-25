@@ -139,5 +139,14 @@
   "contact_github_note": "Issues are public and traceable. Please do not include personal or confidential data.",
   "contact_disclaimer": "<strong>Independent, non-commercial open-source research and planning concept.</strong> Not an official publication of Max Bögl, DB InfraGO, Autobahn GmbH des Bundes or the European Union.",
   "contact_privacy": "<strong>Privacy note:</strong> This site uses no cookies, no tracking and no third-party contact forms. Hosting is provided by GitHub Pages (server logs); map tiles are served by Esri ArcGIS. When contacting us by email or GitHub, the respective provider’s terms apply.",
-  "map_contact_link": "Contact & privacy"
+  "map_contact_link": "Contact & privacy",
+  "fig_open": "Open in full-screen simulation ↗",
+  "calc_note_template": "[Model assumption] P1 reference: {trips} trips/year, gross CAPEX €{gross}m, OPEX €{opex}m/year, annual BCR benefit €{benefit}m (CO₂ value + external costs), present value factor {factor}, PV benefit €{pvbenefit}m vs. PV costs €{pvcost}m. TCO comparison against the rail reference (new Dresden–Prague line: €6,800m CAPEX, 4.5 % OPEX).",
+  "calc_note_mu_template": " Multi-utility [model assumption]: {status}. TCO_TSB = net CAPEX + 60 × OPEX − 60 × (PV + fibre revenues); BCR excludes private PV/fibre revenues.",
+  "calc_note_hgv_on": "HVDC co-financing −€{cofin}m (net CAPEX €{capex}m)",
+  "calc_note_hgv_off": "HVDC co-financing off",
+  "calc_note_pv_on": "PV revenues +€{rev}m/yr",
+  "calc_note_pv_off": "PV revenues off",
+  "calc_note_fiber_on": "Dark-fibre lease +€{rev}m/yr",
+  "calc_note_fiber_off": "Dark-fibre lease off"
 }

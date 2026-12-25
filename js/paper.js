@@ -325,13 +325,19 @@
       res.co2.textContent = fmt(r.co2T, 0) + ' t CO₂/Jahr';
       res.nki.textContent = signed(r.nki, 1) + ' Mio. €';
       res.nki.classList.toggle('neg', r.nki < 0);
+      var noteBase = tr('calc_note_template', '[Modellannahme] P1-Referenz: {trips} Fahrten/Jahr, CAPEX brutto {gross} Mio. €, OPEX {opex} Mio. €/Jahr, jährlicher NKI-Nutzen {benefit} Mio. €, Barwertfaktor {factor}, PV-Nutzen {pvbenefit} Mio. € vs. PV-Kosten {pvcost} Mio. €.', {
+        trips: fmt(r.trips, 0), gross: fmt(r.gross, 1), opex: fmt(r.opex, 1), benefit: fmt(r.annualBenefit, 1), factor: fmt(r.pvFactor, 2), pvbenefit: fmt(r.pvBenefits, 1), pvcost: fmt(r.pvCosts, 1)
+      });
       var muText = '';
       if (mu) {
-        muText = ' Multi-Utility [Modellannahme]: ' + (opts.hvdc ? 'HGÜ-Kofinanzierung −' + fmt(r.cofin, 1) + ' Mio. € (Netto-CAPEX ' + fmt(r.capex, 1) + ' Mio. €)' : 'HGÜ-Kofinanzierung aus') + ', ' +
-          (opts.pv ? 'PV-Erträge +' + fmt(r.pvRev, 2) + ' Mio. €/a' : 'PV-Erträge aus') + ', ' +
-          (opts.fiber ? 'Dark-Fiber-Pacht +' + fmt(r.fiberRev, 2) + ' Mio. €/a' : 'Dark-Fiber-Pacht aus') + '. TCO_TSB = Netto-CAPEX + 60 × OPEX − 60 × (PV- + Fiber-Erlöse); NKI enthält keine privaten PV-/Fiber-Erlöse.';
+        var status = [
+          opts.hvdc ? tr('calc_note_hgv_on', 'HGÜ-Kofinanzierung −{cofin} Mio. € (Netto-CAPEX {capex} Mio. €)', { cofin: fmt(r.cofin, 1), capex: fmt(r.capex, 1) }) : tr('calc_note_hgv_off', 'HGÜ-Kofinanzierung aus'),
+          opts.pv ? tr('calc_note_pv_on', 'PV-Erträge +{rev} Mio. €/a', { rev: fmt(r.pvRev, 2) }) : tr('calc_note_pv_off', 'PV-Erträge aus'),
+          opts.fiber ? tr('calc_note_fiber_on', 'Dark-Fiber-Pacht +{rev} Mio. €/a', { rev: fmt(r.fiberRev, 2) }) : tr('calc_note_fiber_off', 'Dark-Fiber-Pacht aus')
+        ].join(', ');
+        muText = tr('calc_note_mu_template', ' Multi-Utility [Modellannahme]: {status}.', { status: status });
       }
-      res.note.innerHTML = '<strong>[Modellannahme]</strong> P1-Referenz: ' + fmt(r.trips, 0) + ' Fahrten/Jahr, CAPEX brutto ' + fmt(r.gross, 1) + ' Mio. €, OPEX ' + fmt(r.opex, 1) + ' Mio. €/Jahr, jährlicher NKI-Nutzen ' + fmt(r.annualBenefit, 1) + ' Mio. € (CO₂-Wert + externe Kosten), Barwertfaktor ' + fmt(r.pvFactor, 2) + ', PV-Nutzen ' + fmt(r.pvBenefits, 1) + ' Mio. € vs. PV-Kosten ' + fmt(r.pvCosts, 1) + ' Mio. €. TCO-Vergleich gegen Schienenreferenz NBS Dresden–Prag (6.800 Mio. € CAPEX, 4,5 % OPEX).' + muText;
+      res.note.textContent = noteBase + muText;
     }
     if (!inputs.capex.dataset.bound) {
       Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });
@@ -346,9 +352,10 @@
      ------------------------------------------------------------------------ */
   var lastState = { sources: null, cm: null, liveArgs: null };
   function refreshDynamic() {
+    // Reihenfolge nach jedem applyStatic(): erst Quellen-Fußnoten, dann Live-KPIs, dann Rechner
     if (lastState.sources) renderCitations(lastState.sources);
-    if (lastState.cm) initCosts(lastState.cm);
     if (lastState.liveArgs) initLive(lastState.liveArgs.live, lastState.liveArgs.sources);
+    if (lastState.cm) initCosts(lastState.cm);
   }
 
   function init() {

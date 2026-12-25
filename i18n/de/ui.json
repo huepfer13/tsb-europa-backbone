@@ -139,5 +139,14 @@
   "contact_github_note": "Issues sind öffentlich und nachvollziehbar. Bitte keine personenbezogenen oder vertraulichen Daten eintragen.",
   "contact_disclaimer": "<strong>Unabhängiges, nicht-kommerzielles Open-Source-Forschungs- und Planungskonzept.</strong> Keine offizielle Publikation von Max Bögl, DB InfraGO, der Autobahn GmbH des Bundes oder der Europäischen Union.",
   "contact_privacy": "<strong>Datenschutz-Kurzhinweis:</strong> Diese Seite setzt keine Cookies, kein Tracking und keine externen Kontaktformular-Drittanbieter ein. Das Hosting erfolgt über GitHub Pages (Server-Logs), die Kartenkacheln stammen von Esri ArcGIS. Bei Kontaktaufnahme per E-Mail oder GitHub gelten die Bedingungen des jeweiligen Anbieters.",
-  "map_contact_link": "Kontakt & Datenschutz"
+  "map_contact_link": "Kontakt & Datenschutz",
+  "fig_open": "In Vollbild-Simulation öffnen ↗",
+  "calc_note_template": "[Modellannahme] P1-Referenz: {trips} Fahrten/Jahr, CAPEX brutto {gross} Mio. €, OPEX {opex} Mio. €/Jahr, jährlicher NKI-Nutzen {benefit} Mio. € (CO₂-Wert + externe Kosten), Barwertfaktor {factor}, PV-Nutzen {pvbenefit} Mio. € vs. PV-Kosten {pvcost} Mio. €. TCO-Vergleich gegen Schienenreferenz NBS Dresden–Prag (6.800 Mio. € CAPEX, 4,5 % OPEX).",
+  "calc_note_mu_template": " Multi-Utility [Modellannahme]: {status}. TCO_TSB = Netto-CAPEX + 60 × OPEX − 60 × (PV- + Fiber-Erlöse); NKI enthält keine privaten PV-/Fiber-Erlöse.",
+  "calc_note_hgv_on": "HGÜ-Kofinanzierung −{cofin} Mio. € (Netto-CAPEX {capex} Mio. €)",
+  "calc_note_hgv_off": "HGÜ-Kofinanzierung aus",
+  "calc_note_pv_on": "PV-Erträge +{rev} Mio. €/a",
+  "calc_note_pv_off": "PV-Erträge aus",
+  "calc_note_fiber_on": "Dark-Fiber-Pacht +{rev} Mio. €/a",
+  "calc_note_fiber_off": "Dark-Fiber-Pacht aus"
 }

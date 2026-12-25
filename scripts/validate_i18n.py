@@ -164,8 +164,6 @@ def main() -> int:
     missing_html = sorted(html_refs - source_ids)
     if missing_html:
         err(f"index.html referenziert unbekannte Quellen: {missing_html}")
-    if master_src != sorted(html_refs):
-        warnings.append(f"paper.json-Quellen ({len(master_src)}) und index.html-Quellen ({len(html_refs)}) sind nicht deckungsgleich")
 
     # 4. docs/<lang>/ Vollständigkeit
     for lang in active:
@@ -183,17 +181,33 @@ def main() -> int:
         hp = ROOT / html_name
         if hp.exists() and "tsbeuropabackboneproject@gmail.com" in hp.read_text(encoding="utf-8"):
             err(f"{html_name}: Projekt-E-Mail steht im Klartext (muss per JS zusammengesetzt werden)")
-    # 4c. Inline-KPI-Anker: data-live-kpi in index.html und paper.json (alle aktiven Sprachen) identisch
-    live_html = sorted(set(re.findall(r'data-live-kpi="([^"]+)"', html)))
-    if not live_html:
-        err("index.html: keine data-live-kpi-Anker gefunden")
+    # 4c. Inline-KPI-Anker: nach der Auslagerung liegen sie in paper.json-Fragmenten (de = Master);
+    #     alle aktiven Sprachen müssen dieselben data-live-kpi-Anker und liveKpiAnchors enthalten.
+    def live_anchors_in(obj):
+        obj = obj or {}
+        frags = obj.get("fragments", {}) if isinstance(obj.get("fragments", {}), dict) else {}
+        text = "\n".join(str(v) for v in frags.values()) + "\n" + json.dumps({k: v for k, v in obj.items() if k != "fragments"}, ensure_ascii=False)
+        return sorted(set(re.findall(r'data-live-kpi="([^"]+)"', text)))
+    de_anchors_text = live_anchors_in(de_paper)
+    declared = sorted(set((de_paper or {}).get("liveKpiAnchors", [])))
+    if not de_anchors_text:
+        err(f"{default_lang}/paper.json: keine data-live-kpi-Anker in Fragmenten gefunden")
+    if declared != de_anchors_text:
+        err(f"{default_lang}/paper.json: liveKpiAnchors-Liste weicht von den data-live-kpi-Ankern in den Fragmenten ab (fehlend: {sorted(set(de_anchors_text)-set(declared))}, extra: {sorted(set(declared)-set(de_anchors_text))})")
+    html_live = set(re.findall(r'data-live-kpi="([^"]+)"', html))
+    if html_live - set(de_anchors_text):
+        err(f"index.html: data-live-kpi-Anker ohne Gegenstück in paper.json: {sorted(html_live-set(de_anchors_text))}")
     for lang in active:
         lp = ROOT / "i18n" / lang / "paper.json"
         if not lp.exists():
             continue
-        anchors = sorted(set((parsed.get(lp, {}) or {}).get("liveKpiAnchors", [])))
-        if anchors != live_html:
-            err(f"{lang}/paper.json: liveKpiAnchors weichen von index.html ab (fehlend: {sorted(set(live_html)-set(anchors))}, extra: {sorted(set(anchors)-set(live_html))})")
+        lp_obj = parsed.get(lp, {}) or {}
+        anchors_text = live_anchors_in(lp_obj)
+        anchors_list = sorted(set(lp_obj.get("liveKpiAnchors", [])))
+        if anchors_text != de_anchors_text:
+            err(f"{lang}/paper.json: data-live-kpi-Anker weichen vom Master ab (fehlend: {sorted(set(de_anchors_text)-set(anchors_text))}, extra: {sorted(set(anchors_text)-set(de_anchors_text))})")
+        if anchors_list != de_anchors_text:
+            err(f"{lang}/paper.json: liveKpiAnchors weichen vom Master ab (fehlend: {sorted(set(de_anchors_text)-set(anchors_list))}, extra: {sorted(set(anchors_list)-set(de_anchors_text))})")
 
     # 5. Glossar
     glossary = parsed.get(ROOT / "i18n" / "glossary.json", {})

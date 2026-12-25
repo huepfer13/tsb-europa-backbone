@@ -148,9 +148,15 @@
       var key = el.dataset.i18n;
       if (ui[key] != null) el.textContent = ui[key];
     });
+    var baseBundle = state.bundles.get(state.defaultLang) || {};
+    var frags = (bundle.paper && bundle.paper.fragments) || {};
+    var baseFrags = (baseBundle.paper && baseBundle.paper.fragments) || {};
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function (el) {
       var key = el.dataset.i18nHtml;
-      if (ui[key] != null) el.innerHTML = ui[key];
+      var val = ui[key];
+      if (val == null) val = frags[key];
+      if (val == null) val = baseFrags[key];
+      if (val != null) el.innerHTML = val;
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-title]'), function (el) {
       var key = el.dataset.i18nTitle;
