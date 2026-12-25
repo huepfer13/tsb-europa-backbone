@@ -1,0 +1,16 @@
+{
+  "provider_name": "[Vor- und Nachname ODER Rechtsform & Firmenname]",
+  "provider_street": "[Straße und Hausnummer]",
+  "provider_zip": "[PLZ]",
+  "provider_city": "[Ort]",
+  "provider_country": "[Land]",
+  "representative": "",
+  "register_court": "",
+  "register_number": "",
+  "vat_id": "",
+  "email": "[kontakt@domain.tld]",
+  "phone": "",
+  "content_responsible_name": "[Vor- und Nachname]",
+  "content_responsible_address": "[ladungsfähige Anschrift]",
+  "license": "MIT"
+}

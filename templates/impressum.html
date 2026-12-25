@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Impressum · TSB Europa-Backbone</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --ink:#14202b; --muted:#5a6b7b; --line:#dbe2e8; --accent:#0b6bcb; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0f141a; --card:#161d26; --ink:#e8eef4; --muted:#9fb0c0; --line:#2a3644; --accent:#5aa7f0; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.6; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 28px; }
+    h1 { margin:0 0 6px; font-size:1.65rem; line-height:1.25; }
+    h2 { margin:26px 0 8px; font-size:1.08rem; }
+    p, li { font-size:0.95rem; }
+    .lead { color:var(--muted); margin:0 0 18px; }
+    .warn { border:1px solid #d9822b; background:rgba(217,130,43,.12); border-radius:10px; padding:10px 14px; margin:16px 0; font-weight:600; }
+    a { color:var(--accent); }
+    .back { display:inline-block; margin-bottom:16px; font-size:0.9rem; text-decoration:none; }
+    address { font-style: normal; }
+    .muted { color:var(--muted); font-size:0.88rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="index.html">← Zurück zum Portal</a>
+    <div class="card">
+      <h1>Impressum &amp; Anbieterkennzeichnung</h1>
+      <p class="lead">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) sowie – soweit anwendbar – § 18 Abs. 2 Medienstaatsvertrag (MStV).</p>
+      <p class="warn">TEMPLATE – NICHT VERÖFFENTLICHEN, SOLANGE PLATZHALTER ENTHALTEN SIND.</p>
+
+      <h2>Verantwortliche Stelle / Diensteanbieter</h2>
+      <address>
+        <strong>{{provider_name}}</strong><br />
+        {{provider_street}}<br />
+        {{provider_zip}} {{provider_city}}<br />
+        {{provider_country}}
+      </address>
+      <!-- optional:representative -->
+      <p>Vertreten durch: {{representative}}</p>
+      <!-- /optional:representative -->
+      <!-- optional:register -->
+      <p>Registergericht / Registernummer: {{register_court}} / {{register_number}}</p>
+      <!-- /optional:register -->
+      <!-- optional:vat -->
+      <p>USt-IdNr. gemäß § 27a UStG: {{vat_id}}</p>
+      <!-- /optional:vat -->
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a href="mailto:{{email}}">{{email}}</a><!-- optional:phone --><br />Telefon: {{phone}}<!-- /optional:phone --><br />
+        Repository / Projektseite: <a href="https://github.com/huepfer13/tsb-europa-backbone">github.com/huepfer13/tsb-europa-backbone</a>
+      </p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <address>
+        <strong>{{content_responsible_name}}</strong><br />
+        {{content_responsible_address}}
+      </address>
+
+      <h2>Charakter des Angebots (Kein Beteiligungs- oder Anlageangebot)</h2>
+      <p>Dieses Webportal dokumentiert ein offenes Forschungs- und Konzeptmodell (<em>TSB Europa-Backbone</em>). Die dargestellten Kennzahlen, Szenarien und Genossenschafts-Simulationen beruhen auf dokumentierten Quellen und explizit gekennzeichneten <code>[Modellannahme]</code>-Parametern. Sie stellen <strong>keine</strong> Rechts-, Steuer- oder Anlageberatung und <strong>kein</strong> öffentliches Angebot zum Erwerb von Genossenschaftsanteilen, Wertpapieren oder sonstigen Vermögensanlagen dar.</p>
+
+      <h2>Haftung für Inhalte &amp; Links</h2>
+      <p>Die Inhalte und Berechnungsmodelle wurden nach bestem Wissen erstellt; für die Richtigkeit, Vollständigkeit und Aktualität der Daten kann keine Gewähr übernommen werden. Für Inhalte externer Links sind ausschließlich deren Betreiber verantwortlich.</p>
+
+      <h2>Urheberrecht &amp; Open Source</h2>
+      <p>Quellcode und Dokumentation stehen unter der im Repository angegebenen Lizenz (<strong>{{license}}</strong>). Verwendete Datenquellen Dritter sind im Quellenverzeichnis ausgewiesen.</p>
+    </div>
+  </main>
+</body>
+</html>
