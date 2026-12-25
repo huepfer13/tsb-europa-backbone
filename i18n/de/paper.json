@@ -76,5 +76,30 @@
     "src_17",
     "src_18",
     "src_19"
+  ],
+  "liveKpiAnchors": [
+    "a6-damping-pct",
+    "a6-roadworks",
+    "avg-delta-2055",
+    "avg-load-2026",
+    "avg-load-2055-with",
+    "avg-load-2055-without",
+    "backpressure-2055",
+    "bp-lkw-2055",
+    "live-roads-ok",
+    "live-roadworks-total",
+    "live-timestamp",
+    "live-warnings-total",
+    "neutral-regions-2055",
+    "pull-regions-2055",
+    "rebound-2055",
+    "saved-2055",
+    "saved-2055-rebound0",
+    "sog-regions-2055",
+    "stage1-funnel",
+    "stage1-improved",
+    "stage1-saved",
+    "stage1-worsened",
+    "worsened-2055"
   ]
 }

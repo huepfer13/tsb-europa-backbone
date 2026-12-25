@@ -128,6 +128,11 @@ def main() -> int:
             obj = parsed.get(lp, {})
             check_strings(lang, fname, obj)
             flat = flatten(obj)
+            # Unübersetzter-Text-Check: Strings > 40 Zeichen dürfen (außer Allowlist) nicht identisch mit dem de-Master sein
+            for k, val in flat.items():
+                if isinstance(val, str) and len(val.strip()) > 40 and master[fname].get(k) == val:
+                    if not re.match(r'^(https?://|\[DE\]|\[EN\]|TSB\b|Max Bögl\b|DB (InfraGO|Cargo)\b|Autobahn GmbH\b|Eurostat\b|50Hertz\b|TenneT\b|Amprion\b|TransnetBW\b)', val.strip()):
+                        err(f"{lang}/{fname}: unübersetzter Text > 40 Zeichen (identisch mit {default_lang}) bei '{k}'")
             mkeys = set(master[fname].keys())
             lkeys = set(flat.keys())
             missing = sorted(mkeys - lkeys)
@@ -172,6 +177,23 @@ def main() -> int:
                 err(f"Leeres Dokument: docs/{lang}/{name}")
             elif any(m in dp.read_text(encoding="utf-8") for m in BANNED):
                 err(f"Platzhaltermarker in docs/{lang}/{name}")
+
+    # 4b. Klartext-Mail-Check (Adresse darf nicht in index.html / map.html stehen)
+    for html_name in ("index.html", "map.html"):
+        hp = ROOT / html_name
+        if hp.exists() and "tsbeuropabackboneproject@gmail.com" in hp.read_text(encoding="utf-8"):
+            err(f"{html_name}: Projekt-E-Mail steht im Klartext (muss per JS zusammengesetzt werden)")
+    # 4c. Inline-KPI-Anker: data-live-kpi in index.html und paper.json (alle aktiven Sprachen) identisch
+    live_html = sorted(set(re.findall(r'data-live-kpi="([^"]+)"', html)))
+    if not live_html:
+        err("index.html: keine data-live-kpi-Anker gefunden")
+    for lang in active:
+        lp = ROOT / "i18n" / lang / "paper.json"
+        if not lp.exists():
+            continue
+        anchors = sorted(set((parsed.get(lp, {}) or {}).get("liveKpiAnchors", [])))
+        if anchors != live_html:
+            err(f"{lang}/paper.json: liveKpiAnchors weichen von index.html ab (fehlend: {sorted(set(live_html)-set(anchors))}, extra: {sorted(set(anchors)-set(live_html))})")
 
     # 5. Glossar
     glossary = parsed.get(ROOT / "i18n" / "glossary.json", {})

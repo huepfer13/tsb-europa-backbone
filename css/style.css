@@ -2477,3 +2477,10 @@ body.embed-mode .map-status { top: 54%; }
 .lang-switcher-sidebar { align-self: center; margin-top: 3px; }
 .embed-topbar .lang-switcher { background: rgba(30, 41, 59, 0.7); }
 body.embed-mode .lang-switcher-sidebar { display: none; }
+
+/* Kontakt- & Datenschutzlink am unteren Sidebar-Rand */
+.sidebar-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 2px; font-size: 9.4px; line-height: 1.4; }
+.sidebar-contact-link { color: #7dd3fc; text-decoration: none; font-weight: 650; cursor: pointer; }
+.sidebar-contact-link:hover { color: #bae6fd; text-decoration: underline; }
+.sidebar-contact-sep { color: #64748b; }
+body.embed-mode .sidebar-contact { display: none !important; }

@@ -9,6 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 46h36M19 33h26M25 20h14' stroke='%2314b8a6' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23f43f5e'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/paper.css" />
   <script defer src="js/i18n.js"></script>
+  <script defer src="js/contact.js"></script>
   <script defer src="js/simulation.js"></script>
   <script defer src="js/paper.js"></script>
 </head>
@@ -26,6 +27,7 @@
       </a>
       <nav class="top-actions" aria-label="Schnellzugriff">
         <a href="#rechner" class="top-link" data-i18n="top_rechner">Kostenrechner</a>
+        <a href="#contact" class="top-link" data-i18n="top_contact">Kontakt</a>
         <a href="#quellen" class="top-link" data-i18n="top_quellen">Quellen</a>
         <a href="map.html" class="top-cta" target="_blank" rel="noopener" data-i18n="top_map">Karte öffnen ↗</a>
         <div class="lang-switcher" data-lang-switcher aria-label="Sprache / Language"></div>
@@ -51,14 +53,15 @@
         <li><a href="#kapitel-6"><span>6</span> Simulation &amp; N-1</a></li>
         <li><a href="#kapitel-7"><span>7</span> Wohlstand &amp; Pull-Faktor</a></li>
         <li><a href="#kapitel-8"><span>8</span> Governance &amp; Fahrplan</a></li>
+        <li><a href="#contact"><span>§</span> <span data-i18n="toc_contact"></span></a></li>
         <li><a href="#quellen">Quellenverzeichnis</a></li>
       </ol>
       <div class="toc-live">
         <div class="toc-live-title"><span class="pulse-dot" aria-hidden="true"></span> <span data-i18n="toc_live">Live-Daten</span></div>
-        <div class="toc-live-row"><span data-i18n="live_api">Autobahn-API</span><strong data-live="live-roads-ok">–</strong></div>
-        <div class="toc-live-row"><span data-i18n="live_roadworks">Baustellen</span><strong data-live="live-roadworks-total">–</strong></div>
-        <div class="toc-live-row"><span data-i18n="live_warnings">Warnmeldungen</span><strong data-live="live-warnings-total">–</strong></div>
-        <div class="toc-live-row"><span data-i18n="live_updated">Stand</span><strong data-live="live-timestamp">–</strong></div>
+        <div class="toc-live-row"><span data-i18n="live_api">Autobahn-API</span><strong data-live="live-roads-ok" data-live-kpi="live-roads-ok">–</strong></div>
+        <div class="toc-live-row"><span data-i18n="live_roadworks">Baustellen</span><strong data-live="live-roadworks-total" data-live-kpi="live-roadworks-total">–</strong></div>
+        <div class="toc-live-row"><span data-i18n="live_warnings">Warnmeldungen</span><strong data-live="live-warnings-total" data-live-kpi="live-warnings-total">–</strong></div>
+        <div class="toc-live-row"><span data-i18n="live_updated">Stand</span><strong data-live="live-timestamp" data-live-kpi="live-timestamp">–</strong></div>
         <a class="toc-live-link" href="map.html" target="_blank" rel="noopener">Interaktive Vollbild-Karte ↗</a>
       </div>
     </aside>
@@ -90,7 +93,7 @@
         <div class="key-findings">
           <div><span class="kf-label">P1-Korridor (Basis)</span><strong data-cost="p1-capex">–</strong><small>CAPEX Basis, 150 km + 2 Knoten <span class="cite" data-source-id="src_11,src_12"></span></small></div>
           <div><span class="kf-label">TCO-Vorteil 60 Jahre</span><strong data-cost="p1-tco-adv">–</strong><small>TSB P1 A vs. NBS Dresden–Prag (Variante C) <span class="cite" data-source-id="src_04,src_14"></span></small></div>
-          <div><span class="kf-label">Simulation 2055</span><strong data-live="saved-2055">–</strong><small>eingesparte LKW/Tag inkl. 10 % Rebound &amp; Backpressure</small></div>
+          <div><span class="kf-label">Simulation 2055</span><strong data-live="saved-2055" data-live-kpi="saved-2055">–</strong><small>eingesparte LKW/Tag inkl. 10 % Rebound &amp; Backpressure</small></div>
           <div><span class="kf-label">NKI-Barwert P1</span><strong data-cost="p1-nki">–</strong><small>Basis-Szenario, 60 Jahre, 1,8 % Diskontierung <span class="cite" data-source-id="src_08,src_17"></span></small></div>
         </div>
         <div class="hypotheses">
@@ -112,7 +115,7 @@
         <p>Das Schienen-Gegenstück zeigt die Dimension: Die Neubaustrecke Dresden–Prag mit dem 30,4 km langen Erzgebirgsbasistunnel wird laut Bericht der Bundesregierung vom 12. Mai 2026 auf <strong>5,6 Mrd. € (Basis) bis 8,0 Mrd. € (Risiko-Maximalprognose)</strong> geschätzt; der Bau soll im Dezember 2032 beginnen und der Tunnel im Dezember 2044 in Betrieb gehen <span class="cite" data-source-id="src_04,src_04b"></span>. Die Franken-Sachsen-Magistrale hatte im März 2026 weiterhin keinen durchgängigen Planungsauftrag; die BMDV-Neubewertung vom April 2025 wies ein Nutzen-Kosten-Verhältnis von 1,06 aus, unter Haushaltsvorbehalt <span class="cite" data-source-id="src_05"></span>. Gleichzeitig zeigt der Nürnberger TSB-Versuch (Bauernfeindstraße–Klinikum Süd, ~71,1 Mio. € vs. 68,1 Mio. € Tram), dass urbane Magnetschwebebahn-Insellösungen am Umsteigezwang scheitern und im April 2026 eingestellt wurden <span class="cite" data-source-id="src_02"></span>. Im dichten Bestand warnen Akteneinsichten in die Berliner Senatsverkehrsverwaltung zudem vor Kostenspannen von 592,1 bis 888,1 Mio. € für Spandau <span class="cite" data-source-id="src_03"></span>.</p>
         <div class="callout live-callout">
           <div class="callout-title"><span class="pulse-dot" aria-hidden="true"></span> Live-Befund aus der Autobahn-API <span class="cite" data-source-id="src_09"></span></div>
-          <p>Zum Abrufzeitpunkt (<span data-live="live-timestamp">–</span>) meldet die offene Autobahn-API auf <strong><span data-live="live-roads-ok">–</span></strong> abgefragten Transit-Autobahnen <strong><span data-live="live-roadworks-total">–</span> Baustellen</strong> und <strong><span data-live="live-warnings-total">–</span> Warnmeldungen</strong>. Allein die A6 – Trägerkorridor der Pilotachse Nürnberg–Pilsen–Prag – kommt auf <strong><span data-live="a6-roadworks">–</span> Baustellen</strong>, was die verfügbare Straßenkapazität dort um rund <strong><span data-live="a6-damping-pct">–</span></strong> reduziert. Die durchschnittliche Auslastung der 18 Transit-Autobahnen liegt 2026 im Modell bei <strong><span data-live="avg-load-2026">–</span></strong> (mit Live-Dämpfung) – der Ist-Zustand ist bereits ohne TSB kritisch.</p>
+          <p>Zum Abrufzeitpunkt (<span data-live="live-timestamp" data-live-kpi="live-timestamp">–</span>) meldet die offene Autobahn-API auf <strong><span data-live="live-roads-ok" data-live-kpi="live-roads-ok">–</span></strong> abgefragten Transit-Autobahnen <strong><span data-live="live-roadworks-total" data-live-kpi="live-roadworks-total">–</span> Baustellen</strong> und <strong><span data-live="live-warnings-total" data-live-kpi="live-warnings-total">–</span> Warnmeldungen</strong>. Allein die A6 – Trägerkorridor der Pilotachse Nürnberg–Pilsen–Prag – kommt auf <strong><span data-live="a6-roadworks" data-live-kpi="a6-roadworks">–</span> Baustellen</strong>, was die verfügbare Straßenkapazität dort um rund <strong><span data-live="a6-damping-pct" data-live-kpi="a6-damping-pct">–</span></strong> reduziert. Die durchschnittliche Auslastung der 18 Transit-Autobahnen liegt 2026 im Modell bei <strong><span data-live="avg-load-2026" data-live-kpi="avg-load-2026">–</span></strong> (mit Live-Dämpfung) – der Ist-Zustand ist bereits ohne TSB kritisch.</p>
         </div>
         <p>Trotz dieser Ausgangslage darf eine ehrliche Bewertung den Nutzen nicht schönrechnen: Straßen- und Schienen-Referenzen vermeiden Kosten, induzieren aber Verkehr, binden Flächen und dauern lange. Das TSB-Backbone ist nur dann überlegen, wenn es als <strong>Langstrecken-Landbrücke zwischen realen Umschlagplätzen</strong> geplant wird – nicht als Ersatz für Schiene, Wasserstraße oder Short Sea und nicht als städtische Insellinie.</p>
 
@@ -353,14 +356,14 @@
       <section id="kapitel-6" class="chapter">
         <div class="chapter-num">6</div>
         <h2>Ehrliche Simulationsbefunde: Entlastung, Backpressure und N-1-Resilienz</h2>
-        <p>Die Karte nutzt nicht nur lineare Entlastungsprozente, sondern eine deterministische Graphen-Simulation über 41 Terminals, 18 Autobahnen und alle aktiven TSB-Kanten <span class="cite" data-source-id="src_15"></span>. Sie macht systematisch sichtbar, dass ein Teilausbau auch <strong>schlechter</strong> machen kann. In Stufe 1 (2028–2030) stehen <strong data-live="stage1-improved">–</strong> entlasteten Autobahnen <strong data-live="stage1-worsened">–</strong> zusätzlich belastete gegenüber: Der Verkehr, der an den Leaf-Terminals Prag, Lehrte und Duisburg aus dem TSB fällt, muss per LKW weiterverteilt werden. Der Trichter-Effekt summiert sich in Stufe 1 auf rund <strong data-live="stage1-funnel">–</strong> LKW/Tag; die Netto-Entlastung beträgt dort nur <strong data-live="stage1-saved">–</strong> LKW/Tag.</p>
+        <p>Die Karte nutzt nicht nur lineare Entlastungsprozente, sondern eine deterministische Graphen-Simulation über 41 Terminals, 18 Autobahnen und alle aktiven TSB-Kanten <span class="cite" data-source-id="src_15"></span>. Sie macht systematisch sichtbar, dass ein Teilausbau auch <strong>schlechter</strong> machen kann. In Stufe 1 (2028–2030) stehen <strong data-live="stage1-improved" data-live-kpi="stage1-improved">–</strong> entlasteten Autobahnen <strong data-live="stage1-worsened" data-live-kpi="stage1-worsened">–</strong> zusätzlich belastete gegenüber: Der Verkehr, der an den Leaf-Terminals Prag, Lehrte und Duisburg aus dem TSB fällt, muss per LKW weiterverteilt werden. Der Trichter-Effekt summiert sich in Stufe 1 auf rund <strong data-live="stage1-funnel" data-live-kpi="stage1-funnel">–</strong> LKW/Tag; die Netto-Entlastung beträgt dort nur <strong data-live="stage1-saved" data-live-kpi="stage1-saved">–</strong> LKW/Tag.</p>
         <div class="stat-strip">
-          <div><span>Stufe 9 · eingesparte LKW/Tag</span><strong data-live="saved-2055">–</strong><small>inkl. 10 % Rebound, 2 % Backpressure</small></div>
-          <div><span>Ø Autobahn-Auslastung 2055</span><strong><span data-live="avg-load-2055-without">–</span> → <span data-live="avg-load-2055-with">–</span></strong><small>ohne TSB → mit TSB (Live-Dämpfung aktiv)</small></div>
-          <div class="warn"><span>Zusätzlich belastete Autobahnen</span><strong data-live="worsened-2055">–</strong><small>Stufe 9; in Stufe 1: <span data-live="stage1-worsened">–</span></small></div>
-          <div class="magenta"><span>Terminals mit Backpressure</span><strong data-live="backpressure-2055">–</strong><small>Dresden und Budapest im Standardszenario</small></div>
+          <div><span>Stufe 9 · eingesparte LKW/Tag</span><strong data-live="saved-2055" data-live-kpi="saved-2055">–</strong><small>inkl. 10 % Rebound, 2 % Backpressure</small></div>
+          <div><span>Ø Autobahn-Auslastung 2055</span><strong><span data-live="avg-load-2055-without" data-live-kpi="avg-load-2055-without">–</span> → <span data-live="avg-load-2055-with" data-live-kpi="avg-load-2055-with">–</span></strong><small>ohne TSB → mit TSB (Live-Dämpfung aktiv)</small></div>
+          <div class="warn"><span>Zusätzlich belastete Autobahnen</span><strong data-live="worsened-2055" data-live-kpi="worsened-2055">–</strong><small>Stufe 9; in Stufe 1: <span data-live="stage1-worsened" data-live-kpi="stage1-worsened">–</span></small></div>
+          <div class="magenta"><span>Terminals mit Backpressure</span><strong data-live="backpressure-2055" data-live-kpi="backpressure-2055">–</strong><small>Dresden und Budapest im Standardszenario</small></div>
         </div>
-        <p><strong>Terminal-Sättigung:</strong> Jedes Terminal hat eine nominale Tageskapazität (<code>max_teu_day</code>). Übersteigt der TSB-Zufluss plus Basisaufkommen die effektive Kapazität, wechselt der Marker auf Warn-Magenta; der Überschuss – im Standardszenario rund <strong data-live="bp-lkw-2055">–</strong> LKW/Tag – wird auf die angrenzenden Autobahnen zurückgeleitet. Bei 60 % Umschlagleistung geraten viele Terminals ins Stocken, bei 150 % entspannt sich die Lage. <strong>Rebound:</strong> 10 % Elastizität fahren rund <strong data-live="rebound-2055">–</strong> LKW/Tag als Neuverkehr zurück auf die Straße; ohne Rebound steigt die Netto-Entlastung auf <strong data-live="saved-2055-rebound0">–</strong> LKW/Tag.</p>
+        <p><strong>Terminal-Sättigung:</strong> Jedes Terminal hat eine nominale Tageskapazität (<code>max_teu_day</code>). Übersteigt der TSB-Zufluss plus Basisaufkommen die effektive Kapazität, wechselt der Marker auf Warn-Magenta; der Überschuss – im Standardszenario rund <strong data-live="bp-lkw-2055" data-live-kpi="bp-lkw-2055">–</strong> LKW/Tag – wird auf die angrenzenden Autobahnen zurückgeleitet. Bei 60 % Umschlagleistung geraten viele Terminals ins Stocken, bei 150 % entspannt sich die Lage. <strong>Rebound:</strong> 10 % Elastizität fahren rund <strong data-live="rebound-2055" data-live-kpi="rebound-2055">–</strong> LKW/Tag als Neuverkehr zurück auf die Straße; ohne Rebound steigt die Netto-Entlastung auf <strong data-live="saved-2055-rebound0" data-live-kpi="saved-2055-rebound0">–</strong> LKW/Tag.</p>
         <p><strong>N-1-Störungstest:</strong> Die Abbildung 5 zeigt Stufe 5 mit einem simulierten Ausfall der Kante Dresden–Prag (<code>fail=e_dd_prg</code>, teilstruktiv P1/Z1). Der Fluss von MW2 wird über die Böhmische Raute umgeleitet; die Nachbarkanten Nürnberg–Dresden und Nürnberg–Prag laufen voll und drosseln den Fluss – ein Teil fällt auf die Autobahn zurück. In der Vollbildkarte lässt sich der Modus „Störung testen (N-1)“ einschalten und jede TSB-Kante oder jedes Terminal per Klick ausfallen lassen; überlastete Kanten werden als gestrichelte rote Sperrung und im Popup mit Auslastung ausgewiesen. Die Nord-Süd-Architektur ist bewusst so ausgelegt, dass jeder Ring mindestens einen Umfahrungspfad bietet – ausgenommen sind bewusst nicht-ringförmige Zubringer wie Rotterdam–Duisburg.</p>
 
         <figure class="interactive-map-figure">
@@ -384,7 +387,7 @@
           <div class="formula-title">Gravitations-/Pull-Modell <span class="assumption">[Modellannahme]</span> <span class="cite" data-source-id="src_16"></span></div>
           <p><code>Zugang = 1 − 0,5 · d₁/250</code> für <code>d₁ ≤ 250 km</code>; <code>Pull = 22 · Zugang · LocalBonus · catchup · massAmp · (0,40 + 0,60 · maturity)</code>, mit <code>catchup = clamp((130 − g)/50; 0,35; 1,6)</code> und <code>massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)</code>. Zwischen zwei Hubs ohne eigenen nahen Hub wird ein Transit-Abschlag abgezogen; außerhalb von 250 km wächst ein Sog bis maximal −20. Das Delta ist auf [−25; +25] begrenzt, <code>≥ +4</code> gilt als Aufhol-Impuls, <code>≤ −3</code> als Abwanderungsdruck (Strohhalm-Effekt).</p>
         </div>
-        <p>Im Vollausbau (Stufe 9) zeigt das Modell <strong data-live="pull-regions-2055">–</strong> Regionen mit Aufhol-Impuls, <strong data-live="neutral-regions-2055">–</strong> neutrale Regionen und <strong data-live="sog-regions-2055">–</strong> Regionen mit Abwanderungsdruck (Ø-Delta <strong data-live="avg-delta-2055">–</strong>). Der Pull-Effekt konzentriert sich auf Regionen im 250-km-Radius aktiver Hubs – dort verstärken erreichbare Wirtschaftsmasse und niedrigeres Ausgangsniveau den Impuls. Periphere Räume ohne TSB-Anschluss (z. B. Skandinavien, Britische Inseln, Teile Südosteuropas) fallen mit zunehmender Netzreife unter den Sog. In Stufe 0 sind alle Regionen neutral (Delta 0). Das Modell ist eine heuristische Szenariohilfe, keine ökonometrisch geschätzte Prognose; Zentroide, Exponenten und Gewichte sind offengelegte Annahmen.</p>
+        <p>Im Vollausbau (Stufe 9) zeigt das Modell <strong data-live="pull-regions-2055" data-live-kpi="pull-regions-2055">–</strong> Regionen mit Aufhol-Impuls, <strong data-live="neutral-regions-2055" data-live-kpi="neutral-regions-2055">–</strong> neutrale Regionen und <strong data-live="sog-regions-2055" data-live-kpi="sog-regions-2055">–</strong> Regionen mit Abwanderungsdruck (Ø-Delta <strong data-live="avg-delta-2055" data-live-kpi="avg-delta-2055">–</strong>). Der Pull-Effekt konzentriert sich auf Regionen im 250-km-Radius aktiver Hubs – dort verstärken erreichbare Wirtschaftsmasse und niedrigeres Ausgangsniveau den Impuls. Periphere Räume ohne TSB-Anschluss (z. B. Skandinavien, Britische Inseln, Teile Südosteuropas) fallen mit zunehmender Netzreife unter den Sog. In Stufe 0 sind alle Regionen neutral (Delta 0). Das Modell ist eine heuristische Szenariohilfe, keine ökonometrisch geschätzte Prognose; Zentroide, Exponenten und Gewichte sind offengelegte Annahmen.</p>
 
         <figure class="interactive-map-figure">
           <div class="figure-head">
@@ -437,6 +440,34 @@
         </div>
       </section>
 
+      <!-- Mitwirkung & Kontakt -->
+      <section id="contact" class="chapter contact-section" aria-labelledby="contactHeading">
+        <div class="chapter-num">@</div>
+        <h2 id="contactHeading" data-i18n="contact_title"></h2>
+        <p data-i18n="contact_intro"></p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 data-i18n="contact_card_institution_title"></h3>
+            <p data-i18n="contact_card_institution_text"></p>
+            <div class="contact-email-row"><span class="contact-email-label" data-i18n="contact_email_label"></span> <code id="contactEmailDisplay" class="contact-email"></code></div>
+            <div class="contact-actions">
+              <a id="contactMailBtn" class="btn primary" data-contact-action="mail" data-i18n="contact_mail_open"></a>
+              <button id="contactCopyBtn" class="btn contact-copy-btn" type="button" data-contact-action="copy" aria-live="polite"><span data-i18n="contact_copy"></span></button>
+            </div>
+            <p class="contact-small" data-i18n="contact_no_form_note"></p>
+          </div>
+          <div class="contact-card">
+            <h3 data-i18n="contact_card_science_title"></h3>
+            <p data-i18n="contact_card_science_text"></p>
+            <div class="contact-actions">
+              <a class="btn primary" href="https://github.com/huepfer13/tsb-europa-backbone/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="contact_issue_open"></a>
+              <a class="btn" href="https://github.com/huepfer13/tsb-europa-backbone" target="_blank" rel="noopener noreferrer" data-i18n="contact_repo_open"></a>
+            </div>
+            <p class="contact-small" data-i18n="contact_github_note"></p>
+          </div>
+        </div>
+      </section>
+
       <!-- Quellenverzeichnis -->
       <section id="quellen" class="chapter sources">
         <div class="chapter-num">§</div>
@@ -469,6 +500,10 @@
       <footer class="paper-footer">
         <p><strong>TSB Europa-Backbone (Güterverkehr)</strong> · Working Paper 1.0 · Interaktives Konzept mit Live-Daten, Simulation und offenem Quellenmodell. Die Karte ist als eigenständige Engine unter <a href="map.html">map.html</a> verfügbar; die Konzeptdokumente 01–06 liegen in <code>docs/</code> und sind über „Konzept &amp; Konsortium“ in der Vollbildkarte abrufbar.</p>
         <p class="footer-note">Hinweis: Dieses Papier ist ein Planungs- und Diskussionsbeitrag. Kosten, Wirkungen und regionale Indizes sind Modellrechnungen mit offengelegten Annahmen, keine amtlichen Prognosen oder Ausschreibungsergebnisse.</p>
+        <div class="footer-legal">
+          <p data-i18n-html="contact_disclaimer"></p>
+          <p data-i18n-html="contact_privacy"></p>
+        </div>
       </footer>
     </main>
   </div>

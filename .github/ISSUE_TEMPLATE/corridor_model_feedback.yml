@@ -1,0 +1,51 @@
+name: "Korridor-, Simulations- oder Modellkritik · Corridor, simulation or model critique"
+description: "Fachliche Anmerkung zu Korridoren, Varianten, Simulation, Gravitationsmodell oder Governance · Technical comment on corridors, variants, simulation, gravity model or governance"
+title: "[Modell/Model] "
+labels: ["model", "feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **DE:** Konstruktive Kritik ist erwünscht – besonders zu Annahmen, Backpressure, Trichter-Effekt, Rebound, N-1-Resilienz, NUTS-2-Pull-Modell und Kontur-Trassierung.
+        **EN:** Constructive critique is welcome – especially on assumptions, backpressure, funnel effect, rebound, N-1 resilience, the NUTS-2 pull model and contour alignment.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Thema · Topic"
+      options:
+        - "Korridor / Trassenvariante · Corridor / route variant (P1–P3)"
+        - "Simulation / Backpressure / Rebound · Simulation / backpressure / rebound"
+        - "N-1-Resilienz / Kettenhemd · N-1 resilience / chainmail"
+        - "Kosten / TCO / NKI · Cost / TCO / BCR"
+        - "NUTS-2-Wohlstand / Pull-Faktor · NUTS-2 prosperity / pull factor"
+        - "Governance / Konsortium · Governance / consortium"
+        - "Sonstiges · Other"
+    validations:
+      required: true
+  - type: input
+    id: corridor_stage
+    attributes:
+      label: "Korridor / Ausbaustufe · Corridor / build-out stage"
+      description: "z. B. P1, P2, P3, Böhmische Raute Z1, Stufe 1, 5 oder 9 · e.g. P1, P2, P3, Bohemian Diamond Z1, stage 1, 5 or 9"
+      placeholder: "P1 / Stufe 5 / MW2 …"
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: "Technische oder ökonomische Anmerkung · Technical or economic observation"
+      description: "Was beobachtest du, welche Annahme erscheint dir unrealistisch oder übersehen? · What do you observe, which assumption seems unrealistic or missing?"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Belege, Daten oder Quellen · Evidence, data or sources"
+      description: "Optional: Primärquellen, Berechnungen oder Reproduktionsschritte. · Optional: primary sources, calculations or reproduction steps."
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Datenschutz / Privacy"
+      options:
+        - label: "Ich habe keine personenbezogenen oder vertraulichen Daten eingetragen. · I have not included personal or confidential data."
+          required: true

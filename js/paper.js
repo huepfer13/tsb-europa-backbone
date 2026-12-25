@@ -71,7 +71,7 @@
   }
 
   function initToc() {
-    var sections = ['abstract', 'kapitel-1', 'kapitel-2', 'kapitel-3', 'kapitel-4', 'kapitel-5', 'kapitel-6', 'kapitel-7', 'kapitel-8', 'quellen']
+    var sections = ['abstract', 'kapitel-1', 'kapitel-2', 'kapitel-3', 'kapitel-4', 'kapitel-5', 'kapitel-6', 'kapitel-7', 'kapitel-8', 'contact', 'quellen']
       .map(function (id) { return document.getElementById(id); }).filter(Boolean);
     var links = $all('.toc a[href^="#"]');
     var bar = $('#readProgress');

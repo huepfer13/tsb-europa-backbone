@@ -1,0 +1,46 @@
+name: "Quellenhinweis / Datenkorrektur · Source note / data correction"
+description: "Primärquelle, Kennwert oder Datenfehler melden · Report a primary source, value or data error"
+title: "[Quelle/Data] "
+labels: ["data", "sources"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **DE:** Danke, dass du zur Belastbarkeit des TSB Europa-Backbone beiträgst. Bitte gib eine nachvollziehbare Primärquelle (URL, Herausgeber, Datum) an.
+        **EN:** Thank you for helping improve the robustness of the TSB Europe Backbone. Please provide a traceable primary source (URL, publisher, date).
+  - type: input
+    id: affected_file
+    attributes:
+      label: "Betroffene Datei / Quelle · Affected file / source"
+      description: "z. B. data/cost_model.json, data/sources.json, src_07 · e.g. data/cost_model.json, data/sources.json, src_07"
+      placeholder: "data/… oder src_… / or src_…"
+    validations:
+      required: true
+  - type: input
+    id: affected_value
+    attributes:
+      label: "Betroffener Kennwert / Feld · Affected value / field"
+      description: "Welche Zahl, Aussage oder welches Feld ist betroffen? · Which number, statement or field is affected?"
+      placeholder: "z. B. CAPEX 22,5 Mio. €/km, BIP/KKS-Wert, Mautsatz … / e.g. CAPEX, GDP/PPS value, toll rate …"
+    validations:
+      required: true
+  - type: textarea
+    id: new_source
+    attributes:
+      label: "Neue Primärquelle mit URL · New primary source with URL"
+      description: "Bitte vollständige URL, Herausgeber, Titel und Datum angeben. · Please include full URL, publisher, title and date."
+      placeholder: "https://… — Herausgeber / publisher, Titel / title, Datum / date"
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: "Begründung / Kontext · Rationale / context"
+      description: "Kurze Erläuterung, ggf. mit Seitenzahl oder Zitat. · Brief explanation, page number or quote if applicable."
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Datenschutz / Privacy"
+      options:
+        - label: "Ich habe keine personenbezogenen oder vertraulichen Daten eingetragen. · I have not included personal or confidential data."
+          required: true

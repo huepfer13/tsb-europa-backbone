@@ -63,6 +63,7 @@ tsb-europa-backbone/
 │   ├── 04_Simulation_und_Wohlstandsmodell.md
 │   ├── 05_Detailplanung_und_Kostenmodell.md
 │   └── 06_Multi_Utility_und_Topologie_Trassierung.md
+├── .github/ISSUE_TEMPLATE/          # data_source_correction.yml · corridor_model_feedback.yml
 ├── scripts/
 │   ├── fetch_live_traffic.py        # Live-Collector (nur Python-Standardbibliothek)
 │   ├── build_nuts2_data.py          # GISCO/Eurostat-NUTS-2-Builder (+ Fallback-Grid)
@@ -160,6 +161,15 @@ gh repo create tsb-europa-backbone --public --source=. --remote=origin --push
 gh workflow run live-data.yml
 gh run list --workflow=pages.yml --limit 3
 ```
+
+
+## Kontakt & Mitwirkung
+
+- **Projekt-E-Mail (institutionelle & vertrauliche Anfragen):** `tsbeuropabackboneproject@gmail.com` – im Browser wird die Adresse erst zur Laufzeit aus getrennten Teilen zusammengesetzt; in `index.html`/`map.html` steht sie nicht im Klartext. Im Paper gibt es „E-Mail öffnen“ (mit sprachabhängigem Betreff) und „Adresse kopieren“.
+- **Quellen, Datenkorrekturen & Modellkritik:** [GitHub Issues](https://github.com/huepfer13/tsb-europa-backbone/issues/new/choose) mit den zweisprachigen Vorlagen `data_source_correction.yml` und `corridor_model_feedback.yml` im Ordner `.github/ISSUE_TEMPLATE/`. Bitte keine personenbezogenen oder vertraulichen Daten in öffentliche Issues schreiben.
+- **Paper-Abschnitt:** `index.html#contact` („Mitwirkung & Kontakt“) mit institutioneller E-Mail-Karte und Peer-Review-/Quellen-Karte; in `map.html` führt der kompakte Link am unteren Sidebar-Rand zu Kontakt & Datenschutz (im `embed=1`-Modus ausgeblendet).
+- **Datenschutz-Kurzhinweis:** Keine Cookies, kein Tracking, keine externen Kontaktformular-Drittanbieter. Hosting über GitHub Pages (Server-Logs), Kartenkacheln über Esri ArcGIS. Bei Kontaktaufnahme per E-Mail oder GitHub gelten die Bedingungen des jeweiligen Anbieters.
+- **Einordnung:** Unabhängiges, nicht-kommerzielles Open-Source-Forschungs- und Planungskonzept; keine offizielle Publikation von Max Bögl, DB InfraGO, der Autobahn GmbH des Bundes oder der Europäischen Union.
 
 ## Daten- und Modellhinweise
 
