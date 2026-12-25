@@ -189,6 +189,11 @@ jobs:
       - name: i18n validieren (Key-Parität, Quellen, Dokumente, Glossar)
         run: python3 scripts/validate_i18n.py
 
+      - name: Chart-Export & SVG-Renderer deterministisch prüfen
+        run: |
+          node scripts/export_chart_series.mjs --check
+          node scripts/build_charts.mjs --check
+
       - name: Static Site zusammenstellen (ohne reference_map.html)
         run: |
           set -euo pipefail
@@ -196,7 +201,7 @@ jobs:
           mkdir -p _site
           cp index.html paper.html map.html _site/
           cp EXECUTIVE_BRIEF_Baulos0.md BUERGER_FAQ_Baulos0.md REPRODUCIBILITY.md CHANGELOG.md README.md CITATION.cff GOVERNANCE_SCE_ECKPOINTS.md REGULATORY_ROADMAP_Baulos0.md LOI_MUSTER_Baulos0.md OUTREACH_ENTWUERFE_Baulos0.md _site/
-          cp -R css js data docs i18n _site/
+          cp -R css js data docs i18n assets _site/
           touch _site/.nojekyll
           rm -f _site/reference_map.html
 

@@ -1010,3 +1010,34 @@ test('tco_rail_baseline_matches_5600m_and_includes_recapex', () => {
   const withPv = ECON.computeProjectEconomics(costModel, { pv: true });
   assert.ok(withPv.tco.tsbUndiscounted > r.tco.tsbUndiscounted, 'PV-CAPEX erhöht TCO, private Erträge werden nicht abgezogen');
 });
+
+test('chart_series_export_is_deterministic_and_matches_core', () => {
+  const cs = readJson('data/chart_series.json');
+  const cr = costModel.computed_results;
+  const prov = cs.provenance;
+  assert.equal(cs.schema_version, '1.0');
+  assert.equal(cs.seed, 20261225);
+  assert.equal(cs.seed_lock, true);
+  assert.equal(prov.schema_version, cs.schema_version);
+  assert.equal(prov.uncertainty_summary_sha256, costModel.computed_results.chart_provenance.uncertainty_summary_sha256);
+  assert.equal(prov.git_commit_sha, costModel.computed_results.chart_provenance.commit_sha);
+  assert.ok(prov.power_umd_sha256 && prov.power_umd_sha256.length === 64);
+  // Kanonische Sortierung
+  assert.equal(JSON.stringify(cs), JSON.stringify(Object.keys(cs).sort().reduce((o, k) => { o[k] = cs[k]; return o; }, {})));
+  // Kernserien gegen computed_results / economics
+  const cap = cs.capacity_spill_waterfall;
+  approx(cap.served_lkw_per_day, cr.p1_reference_default.served_lkw_per_day, 1e-6);
+  approx(cap.spilled_lkw_per_day, cr.p1_reference_default.spilled_lkw_per_day, 1e-6);
+  approx(cap.requested_lkw_per_day, 10850, 1e-6);
+  approx(cs.nki_bcr_bridge.snapshots.find((s) => s.id === 'current_p0_3').gross_nki, cr.p1_reference_default.nki_pv_60_mio_eur, 0.05);
+  approx(cs.energy_opex_ledger.base.energy_cost_mio_eur_per_year, 160.67, 0.02);
+  approx(cs.energy_opex_ledger.base.opex_mio_eur_per_year, cr.p1_reference_default.annual_opex_mio_eur, 0.05);
+  assert.equal(cs.energy_opex_ledger.pv_energy_value.line_class, 'private_revenue_or_transfer');
+  assert.equal(cs.energy_opex_ledger.pv_energy_value.included_in_welfare_core, false);
+  const m = cs.mc_honest_bands;
+  const u = readJson('data/uncertainty_summary.json').scenarios.honest_all_on.metrics;
+  approx(m.nki_pv_60_mio_eur.p50, u.nki_pv_60_mio_eur.p50, 1e-9);
+  approx(m.nki_without_external_costs.p50, u.nki_without_external_costs.p50, 1e-9);
+  assert.ok(m.nki_without_external_costs.p50 < m.nki_pv_60_mio_eur.p50);
+  for (const k of ['p05', 'p25', 'p50', 'p75', 'p95']) assert.ok(Number.isFinite(m.nki_pv_60_mio_eur[k]));
+});

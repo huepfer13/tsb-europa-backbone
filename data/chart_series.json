@@ -1,0 +1,162 @@
+{
+  "capacity_spill_waterfall": {
+    "availability_factor": 1,
+    "capacity_utilization_pct": 100,
+    "edge_capacity_trucks_per_day": 5760,
+    "effective_capacity_lkw_per_day": 5760,
+    "requested_lkw_per_day": 10850,
+    "served_lkw_per_day": 5760,
+    "source": "P0-1 / calculator.capacity_coupling",
+    "spill_share_pct": 46.9124,
+    "spilled_lkw_per_day": 5090
+  },
+  "energy_opex_ledger": {
+    "all_on": {
+      "electricity_cost_mio_eur_per_year": 160.67,
+      "gross_capex_mio_eur": 3890,
+      "multi_utility_capex_eur": 215000000,
+      "opex_mio_eur_per_year": 85.58
+    },
+    "base": {
+      "auxiliary_kwh_per_year": 149688000,
+      "energy_cost_exceeds_opex": true,
+      "energy_cost_mio_eur_per_year": 160.67,
+      "opex_mio_eur_per_year": 80.85,
+      "self_consumption_mode": "time_resolved_pending",
+      "total_demand_kwh_per_year": 1147608000,
+      "traction_kwh_per_year": 997920000
+    },
+    "hvdc_cofinancing_is_welfare_resource_saving": false,
+    "opex_base": "gross_capex",
+    "pv_case": {
+      "annual_coverage_ratio": 0.1242,
+      "pv_yield_kwh_per_year": 142500000,
+      "self_consumption_mode": "time_resolved_pending",
+      "unverified_annual_ratio": 0.1242
+    },
+    "pv_energy_value": {
+      "annual_pv_revenue_mio_eur": 19.95,
+      "included_in_welfare_core": false,
+      "line_class": "private_revenue_or_transfer",
+      "pv_capex_eur": 210000000
+    },
+    "unit_cost": "Mio. EUR/year",
+    "unit_demand": "kWh/year"
+  },
+  "generated_by": "scripts/export_chart_series.mjs",
+  "mc_honest_bands": {
+    "bcr_60": {
+      "p05": 0.174,
+      "p25": 0.239,
+      "p50": 0.313,
+      "p75": 0.409,
+      "p95": 0.552
+    },
+    "bcr_without_external_costs": {
+      "p05": 0.101,
+      "p25": 0.146,
+      "p50": 0.193,
+      "p75": 0.258,
+      "p95": 0.363
+    },
+    "nki_pv_60_mio_eur": {
+      "p05": -12244.7,
+      "p25": -8708.3,
+      "p50": -6088.7,
+      "p75": -4158.9,
+      "p95": -2619.7
+    },
+    "nki_without_external_costs": {
+      "p05": -13278.3,
+      "p25": -9749.8,
+      "p50": -7172.5,
+      "p75": -5238,
+      "p95": -3719.6
+    },
+    "prob_dscr_ge_1_2": 0,
+    "quantiles": "P05/P25/P50/P75/P95 aus data/uncertainty_summary.json",
+    "scenario": "honest_all_on",
+    "share_distribution_locked": 1
+  },
+  "nki_bcr_bridge": {
+    "snapshots": [
+      {
+        "all_on_bcr": 1.148,
+        "all_on_nki": 901.6,
+        "archived": true,
+        "commit": "pre-0058046",
+        "gross_bcr": 1.054,
+        "gross_nki": 360.6,
+        "honest_bcr": 0.899,
+        "honest_nki": -644.4,
+        "id": "pre_p0_1_snapshot",
+        "label": "vor P0-1 (ungedeckelt, historisch)",
+        "nki_without_external_costs": null
+      },
+      {
+        "all_on_bcr": 0.6095,
+        "all_on_nki": -2376.3,
+        "archived": true,
+        "commit": "0058046",
+        "gross_bcr": 0.5598,
+        "gross_nki": -2917.24,
+        "honest_bcr": 0.5509,
+        "honest_nki": -2866.62,
+        "id": "p0_1_0058046",
+        "label": "P0-1 Kapazitaetsdeckel",
+        "nki_without_external_costs": null
+      },
+      {
+        "all_on_bcr": 0.5525,
+        "all_on_nki": -3004.92,
+        "archived": true,
+        "commit": "03563c6",
+        "energy_cost_mio_eur_per_year": 160.67,
+        "gross_bcr": 0.5598,
+        "gross_capex_all_on_mio_eur": 3890,
+        "gross_nki": -2917.24,
+        "honest_bcr": 0.5509,
+        "honest_nki": -2866.62,
+        "id": "p0_2_03563c6",
+        "label": "P0-2 Brutto-OPEX & Ledger",
+        "nki_without_external_costs": null,
+        "opex_all_on_mio_eur": 85.58
+      },
+      {
+        "all_on_bcr": 0.5525,
+        "all_on_gross_capex_mio_eur": 3890,
+        "all_on_nki": -3004.92,
+        "all_on_opex_mio_eur": 85.58,
+        "archived": false,
+        "bcr_without_external_costs": 0.3599,
+        "commit": "c50c498",
+        "energy_cost_mio_eur_per_year": 160.67,
+        "gross_bcr": 0.5598,
+        "gross_nki": -2917.24,
+        "honest_bcr": 0.5598,
+        "honest_nki": -2917.24,
+        "id": "current_p0_3",
+        "label": "P0-3 NKI-Split & TCO",
+        "nki_without_external_costs": -4242.01
+      }
+    ],
+    "unit": "Mio. EUR"
+  },
+  "provenance": {
+    "cost_model_schema_version": "1.0",
+    "git_commit_sha": "c50c498",
+    "power_umd_sha256": "f37db625c2195a0c52139f9c1801d23352bccb53c247b72dae98f8673a85ad43",
+    "schema_version": "1.0",
+    "uncertainty_n_samples": 10000,
+    "uncertainty_seed": 20261225,
+    "uncertainty_summary_sha256": "3386c041ec57face340eb952df7b305f510f8633bcfb5466c18fdc2dc9008c8e"
+  },
+  "rounding": {
+    "bcr": 4,
+    "mio_eur": 2,
+    "ratios": 4
+  },
+  "schema_version": "1.0",
+  "seed": 20261225,
+  "seed_lock": true
+}

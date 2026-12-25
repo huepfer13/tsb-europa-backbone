@@ -243,6 +243,53 @@ def main() -> int:
         for rel in ["OUTREACH_ENTWUERFE_Baulos0.md", "LOI_MUSTER_Baulos0.md", "GOVERNANCE_SCE_ECKPOINTS.md", "REGULATORY_ROADMAP_Baulos0.md"]:
             if rel not in wt:
                 errors.append(f"Portal-/Outreach-Gate: {rel} fehlt im Pages-Copy-Schritt")
+    # 8b. Chart-Export & Drift-Guard (P0)
+    import hashlib as _hashlib
+    chart_path = ROOT / "data" / "chart_series.json"
+    chart_svg_dir = ROOT / "assets" / "charts"
+    expected_svgs = ["capacity_spill_waterfall.svg", "nki_bcr_bridge.svg", "energy_opex_ledger.svg", "mc_honest_bands.svg"]
+    if not chart_path.exists():
+        errors.append("Chart-Gate: data/chart_series.json fehlt")
+    else:
+        try:
+            cs = json.loads(chart_path.read_text(encoding="utf-8"))
+            prov = cs.get("provenance") or {}
+            unc_sha = _hashlib.sha256((ROOT / "data" / "uncertainty_summary.json").read_bytes()).hexdigest()
+            power_sha = _hashlib.sha256((ROOT / "js" / "power_simulation.js").read_bytes()).hexdigest()
+            cref = ((cost.get("computed_results") or {}).get("chart_provenance") or {})
+            if prov.get("uncertainty_summary_sha256") != unc_sha:
+                errors.append("Chart-Gate: chart_series uncertainty_summary_sha256 != aktueller uncertainty_summary.json")
+            if prov.get("power_umd_sha256") != power_sha:
+                errors.append("Chart-Gate: chart_series power_umd_sha256 != aktueller js/power_simulation.js")
+            if cref.get("uncertainty_summary_sha256") != unc_sha:
+                errors.append("Chart-Gate: computed_results.chart_provenance uncertainty_summary_sha256 != aktueller SHA")
+            if cref.get("schema_version") != cs.get("schema_version"):
+                errors.append("Chart-Gate: schema_version zwischen chart_series und computed_results.chart_provenance ungleich")
+            if cref.get("commit_sha") != prov.get("git_commit_sha"):
+                errors.append("Chart-Gate: commit_sha zwischen chart_series und computed_results.chart_provenance ungleich")
+            # kanonisch sortierte JSON-Keys
+            if json.dumps(cs, ensure_ascii=False, sort_keys=True) != json.dumps(cs, ensure_ascii=False):
+                errors.append("Chart-Gate: chart_series.json ist nicht alphabetisch sortiert")
+            req_series = ["capacity_spill_waterfall", "nki_bcr_bridge", "energy_opex_ledger", "mc_honest_bands"]
+            for key in req_series:
+                if key not in cs:
+                    errors.append(f"Chart-Gate: Serie {key} fehlt in chart_series.json")
+            if not chart_svg_dir.exists():
+                errors.append("Chart-Gate: assets/charts/ fehlt")
+            else:
+                for svg in expected_svgs:
+                    sp = chart_svg_dir / svg
+                    if not sp.exists():
+                        errors.append(f"Chart-Gate: assets/charts/{svg} fehlt")
+                        continue
+                    st = sp.read_text(encoding="utf-8")
+                    if f"schema_version={cs.get('schema_version')}" not in st or unc_sha not in st or power_sha not in st:
+                        errors.append(f"Chart-Gate: SVG-Header {svg} traegt nicht dieselbe schema_version/SHA-256 wie chart_series")
+                extras = [f.name for f in chart_svg_dir.glob("*.svg") if f.name not in expected_svgs]
+                if extras:
+                    errors.append(f"Chart-Gate: unerwartete SVG-Dateien in assets/charts: {sorted(extras)}")
+        except Exception as exc:
+            errors.append(f"Chart-Gate: Fehler beim Pruefen der Chart-Artefakte: {exc}")
     print("=== Provenance-/Annahmen-Check ===")
     print(f"Quellen: {len(source_ids)} | referenziert: {len(used)} | verwaist: {len(broken)} | ungenutzt: {len(unused)}")
     print(f"Baulos-0-Geometrien valide: {valid_lines}/3 | pilot_only getrennt: {b0_cost.get('pilot_only') is True} | Regel-CAPEX: {reg_capex}")

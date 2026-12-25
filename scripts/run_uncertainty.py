@@ -707,8 +707,10 @@ def main() -> int:
         for k, vals in metrics.items():
             sv = sorted(vals)
             digits = 3 if k in ("min_dscr", "dscr_year1", "bcr_60", "bcr_without_external_costs") else 1
-            stats[k] = {"p10": round(pct(sv, 0.10), digits), "p50": round(pct(sv, 0.50), digits),
-                        "p90": round(pct(sv, 0.90), digits), "mean": round(sum(vals) / n, digits)}
+            stats[k] = {"p05": round(pct(sv, 0.05), digits), "p10": round(pct(sv, 0.10), digits),
+                        "p25": round(pct(sv, 0.25), digits), "p50": round(pct(sv, 0.50), digits),
+                        "p75": round(pct(sv, 0.75), digits), "p90": round(pct(sv, 0.90), digits),
+                        "p95": round(pct(sv, 0.95), digits), "mean": round(sum(vals) / n, digits)}
         stats["simple_payback_years"]["share_not_amortizable"] = round(not_amortizable / n, 4)
         stats["simple_payback_years"]["prob_payback_within_60y"] = round(payback_le_60 / n, 4)
         stats["prob_nki_positive"] = round(sum(1 for x in nki_vals if x > 0) / n, 4)

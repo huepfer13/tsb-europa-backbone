@@ -563,6 +563,17 @@
         </ol>
       </section>
 
+      <section class="subchapter" id="charts">
+        <h2 data-i18n-ignore>Deterministische Diagramme aus dem Rechenkern</h2>
+        <p data-i18n-ignore>Alle Diagramme werden aus <code>data/chart_series.json</code> gerendert (keine Chart-eigene Rechenlogik); Provenance-Header mit Schema-Version, SHA-256 und Commit-Anker.</p>
+        <div class="mu-grid">
+          <figure><img src="assets/charts/capacity_spill_waterfall.svg" alt="Kapazitaets- und Spill-Wasserfall" loading="lazy" /><figcaption data-i18n-ignore>P0-1: 10.850 LKW/Tag Wunschmenge vs. 5.760 bedient vs. 5.090 Spill.</figcaption></figure>
+          <figure><img src="assets/charts/nki_bcr_bridge.svg" alt="NKI- und BCR-Bruecke ueber Modellstaende" loading="lazy" /><figcaption data-i18n-ignore>NKI-/BCR-Bruecke: vor P0-1, P0-1, P0-2, P0-3 inkl. NKI ohne externe Kosten.</figcaption></figure>
+          <figure><img src="assets/charts/energy_opex_ledger.svg" alt="Energie- und OPEX-Ledger" loading="lazy" /><figcaption data-i18n-ignore>P0-2: Strombedarf 1.147,6 GWh/a vs. PV 142,5 GWh/a; OPEX auf Brutto-CAPEX.</figcaption></figure>
+          <figure><img src="assets/charts/mc_honest_bands.svg" alt="Monte-Carlo-Baender honest_all_on" loading="lazy" /><figcaption data-i18n-ignore>MC honest_all_on: P05/P25/P50/P75/P95 fuer NKI und BCR mit/ohne externe Kosten.</figcaption></figure>
+        </div>
+      </section>
+
       <footer class="paper-footer">
         <p data-i18n-html="frag.037.tsb-europa-backbone-g-terverkehr-working-p"></p>
         <p class="footer-note" data-i18n-html="frag.038.hinweis-dieses-papier-ist-ein-planungs-und"></p>
