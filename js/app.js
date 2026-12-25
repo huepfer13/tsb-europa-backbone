@@ -334,6 +334,7 @@
     if (note.indexOf('Im Einzugsbereich') === 0) return tr('nuts_note_local_neutral', note);
     if (note.indexOf('Außerhalb des 250-km-Radius:') === 0) return tr('nuts_note_far_sog', note);
     if (note.indexOf('Außerhalb des 250-km-Radius,') === 0) return tr('nuts_note_far_neutral', note);
+    if (note.indexOf('Kein BIP/KKS') === 0) return tr('nuts_note_no_data', note);
     return note;
   }
   function updateStaticMeta() {
@@ -649,17 +650,23 @@
   /* ------------------------------------------------------------------------
      NUTS-2-Wohlstandslayer
      ------------------------------------------------------------------------ */
+  function hasGdpValue(v) {
+    if (v === null || v === undefined || v === '') return false;
+    var n = Number(v);
+    return isFinite(n) && n > 0;
+  }
+
   function nutsColor(mode, props) {
     var regions = simResult && simResult.prosperity ? simResult.prosperity.regions : {};
     if (mode === 'pull') {
       var r = regions[props.nuts_id];
-      if (!r) return '#64748b';
+      if (!r || r.classification === 'unclassified' || r.data_status === 'no_data') return '#64748b';
       if (r.classification === 'pull') return r.delta >= 10 ? '#34d399' : '#2dd4bf';
       if (r.classification === 'sog') return r.delta <= -10 ? '#ef4444' : '#f97316';
       return '#94a3b8';
     }
-    var g = props.gdp_pps;
-    if (g == null) return '#64748b';
+    if (!hasGdpValue(props.gdp_pps)) return '#64748b';
+    var g = Number(props.gdp_pps);
     if (g < 75) return '#f97316';
     if (g < 90) return '#eab308';
     if (g < 110) return '#14b8a6';
@@ -675,7 +682,10 @@
   }
 
   function nutsTooltipHtml(p) {
-    return '<strong>' + esc(p.name) + '</strong> · ' + esc(countryLabel(p)) + (p.gdp_pps != null ? ' · ' + esc(tr('nuts_tooltip_bip', 'BIP/KKS')) + ' ' + fmt(p.gdp_pps, 1) + ' % EU-27' : '');
+    var hasG = hasGdpValue(p.gdp_pps);
+    return '<strong>' + esc(p.name) + '</strong> · ' + esc(countryLabel(p)) +
+      (hasG ? ' · ' + esc(tr('nuts_tooltip_bip', 'BIP/KKS')) + ' ' + fmt(Number(p.gdp_pps), 1) + ' ' + esc(tr('nuts_tooltip_unit', 'PPS-Indexpunkte (EU-27=100)'))
+        : ' · ' + esc(tr('nuts_no_gdp_value', 'kein EU-27-Wert')) + ' · ' + esc(tr('popup_unclassified', 'no_data / nicht klassifiziert')));
   }
 
   function initNutsLayer() {
@@ -703,14 +713,16 @@
     var el = dom.nutsLegend;
     if (!el) return;
     if (state.nutsMode === 'ist') {
-      el.innerHTML = '<div class="nuts-legend-title">' + esc(tr('nuts_legend_ist_title', 'Ist-Wohlstand · BIP/KKS in % des EU-27-Durchschnitts')) + '</div>' +
-        '<div class="nuts-legend-row"><span class="nuts-swatch" style="background:#f97316"></span>&lt; 75 %<span class="nuts-swatch" style="background:#eab308"></span>75–90 %<span class="nuts-swatch" style="background:#14b8a6"></span>90–110 %<span class="nuts-swatch" style="background:#38bdf8"></span>&gt; 110 %<span class="nuts-swatch" style="background:#64748b"></span>' + esc(tr('nuts_legend_no_data', 'k. A.')) + '</div>' +
-        citeHtml(['src_10']) + '<div class="legend-caption">' + esc(tr('nuts_legend_ist_caption', '{count} NUTS-2-Regionen, Datenstand {year} (Eurostat tgs00006).', { count: fmt(data.nuts.feature_count), year: data.nuts.gdp_latest_year })) + '</div>';
+      var noData = data.nuts.features.filter(function (f) { return !hasGdpValue(f.properties && f.properties.gdp_pps); }).length;
+      el.innerHTML = '<div class="nuts-legend-title">' + esc(tr('nuts_legend_ist_title', 'Ist-Wohlstand · BIP/KKS in PPS-Indexpunkten (EU-27=100)')) + '</div>' +
+        '<div class="nuts-legend-row"><span class="nuts-swatch" style="background:#f97316"></span>&lt; 75<span class="nuts-swatch" style="background:#eab308"></span>75–90<span class="nuts-swatch" style="background:#14b8a6"></span>90–110<span class="nuts-swatch" style="background:#38bdf8"></span>&gt; 110<span class="nuts-swatch" style="background:#64748b"></span>' + esc(tr('nuts_legend_no_data', 'k. A. / no_data')) + ' (' + noData + ')</div>' +
+        citeHtml(['src_10']) + '<div class="legend-caption">' + esc(tr('nuts_legend_ist_caption', '{count} NUTS-2-Regionen, Datenstand {year} (Eurostat tgs00006); {withData} mit Wert, {noData} no_data (nicht klassifiziert).', { count: fmt(data.nuts.feature_count), year: data.nuts.gdp_latest_year, withData: fmt(data.nuts.feature_count - noData), noData: fmt(noData) })) + '</div>';
     } else {
-      var s = simResult && simResult.prosperity ? simResult.prosperity.summary : { pullRegions: 0, neutralRegions: 0, sogRegions: 0, avgDelta: 0, activeHubs: 0 };
-      el.innerHTML = '<div class="nuts-legend-title">' + esc(tr('nuts_legend_pull_title', 'TSB-Pull-Effekt (Delta) · Stufe {step}', { step: state.currentStep })) + '</div>' +
-        '<div class="nuts-legend-row"><span class="nuts-swatch" style="background:#34d399"></span>' + esc(tr('nuts_legend_catchup', 'Aufhol-Impuls ≥ +4')) + '<span class="nuts-swatch" style="background:#94a3b8"></span>' + esc(tr('nuts_legend_neutral', 'neutral')) + '<span class="nuts-swatch" style="background:#f97316"></span>' + esc(tr('nuts_legend_drain', 'Sog ≤ −3')) + '</div>' +
+      var s = simResult && simResult.prosperity ? simResult.prosperity.summary : { pullRegions: 0, neutralRegions: 0, sogRegions: 0, avgDelta: 0, activeHubs: 0, classifiedRegions: 226, unclassifiedRegions: 53, totalRegions: 279 };
+      el.innerHTML = '<div class="nuts-legend-title">' + esc(tr('nuts_legend_pull_title', 'TSB-Pull-Effekt (PPS-Indexpunkte) · Stufe {step}', { step: state.currentStep })) + '</div>' +
+        '<div class="nuts-legend-row"><span class="nuts-swatch" style="background:#34d399"></span>' + esc(tr('nuts_legend_catchup', 'Aufhol-Impuls ≥ +4')) + '<span class="nuts-swatch" style="background:#94a3b8"></span>' + esc(tr('nuts_legend_neutral', 'neutral')) + '<span class="nuts-swatch" style="background:#f97316"></span>' + esc(tr('nuts_legend_drain', 'Sog ≤ −3')) + '<span class="nuts-swatch" style="background:#64748b"></span>' + esc(tr('nuts_legend_unclassified', 'no_data / nicht klassifiziert')) + '</div>' +
         '<div class="nuts-legend-stats"><span><strong>' + s.pullRegions + '</strong> ' + esc(tr('nuts_stat_catchup', 'Aufhol')) + '</span><span><strong>' + s.neutralRegions + '</strong> ' + esc(tr('nuts_stat_neutral', 'neutral')) + '</span><span><strong>' + s.sogRegions + '</strong> ' + esc(tr('nuts_stat_drain', 'Sog')) + '</span><span>' + esc(tr('nuts_stat_avg_delta', 'Ø Delta')) + ' <strong>' + signed(s.avgDelta, 1) + '</strong></span></div>' +
+        '<div class="legend-caption">' + esc(tr('nuts_legend_pull_base', 'Klassifikationsbasis n = {n} von {total} (ohne {unclassified} no_data-Regionen); Einheit: PPS-Indexpunkte (Niveau-Effekt), keine Wachstumsrate; weiche 250-km-Rampe ±{half} km.', { n: s.classifiedRegions, total: s.totalRegions, unclassified: s.unclassifiedRegions, half: s.transitionHalfWidthKm || 50 })) + '</div>' +
         citeHtml(['src_10', 'src_16']) + '</div>';
     }
   }
@@ -718,16 +730,17 @@
   function buildNutsPopup(p) {
     var r = simResult && simResult.prosperity ? simResult.prosperity.regions[p.nuts_id] : null;
     var cls = r ? r.classification : 'neutral';
-    var clsLabel = cls === 'pull' ? tr('popup_pull', 'Aufhol-Impuls') : cls === 'sog' ? tr('popup_sog', 'Abwanderungsdruck / Strohhalm') : tr('popup_neutral', 'Neutral');
-    var col = cls === 'pull' ? '#34d399' : cls === 'sog' ? '#fb923c' : '#cbd5e1';
-    var deltaHtml = r ? '<strong style="color:' + col + '">' + signed(r.delta, 1) + '</strong>' : '–';
+    var hasG = hasGdpValue(p.gdp_pps);
+    var clsLabel = cls === 'pull' ? tr('popup_pull', 'Aufhol-Impuls') : cls === 'sog' ? tr('popup_sog', 'Abwanderungsdruck / Strohhalm') : cls === 'unclassified' ? tr('popup_unclassified', 'no_data / nicht klassifiziert') : tr('popup_neutral', 'Neutral');
+    var col = cls === 'pull' ? '#34d399' : cls === 'sog' ? '#fb923c' : cls === 'unclassified' ? '#64748b' : '#cbd5e1';
+    var deltaHtml = (r && r.classification !== 'unclassified' && r.delta != null) ? '<strong style="color:' + col + '">' + signed(r.delta, 1) + '</strong> <span style="display:inline;font-size:9px;color:#94a3b8">' + esc(tr('nuts_unit_short', 'PPS-Indexpunkte')) + '</span>' : '–';
     return '<div class="popup-box"><span class="popup-badge" style="background:#0ea5e922;color:#7dd3fc;border:1px solid #0ea5e966;">NUTS-2 · ' + esc(countryLabel(p)) + '</span>' +
       '<div class="popup-title">' + esc(p.name) + '</div>' +
       '<div class="popup-meta-grid">' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_bip', 'BIP/KKS (% EU-27)')) + '</span><strong>' + (p.gdp_pps != null ? fmt(p.gdp_pps, 1) + ' % · ' + esc(p.gdp_year || '–') : esc(tr('nuts_no_gdp_value', 'kein EU-27-Wert'))) + '</strong></div>' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_delta', 'Pull-Delta')) + '</span>' + deltaHtml + ' <span style="display:inline;font-size:9px;color:' + col + '">' + esc(clsLabel) + '</span></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_bip', 'BIP/KKS (PPS-Indexpunkte, EU-27=100)')) + '</span><strong>' + (hasG ? fmt(Number(p.gdp_pps), 1) + ' · ' + esc(p.gdp_year || '–') : esc(tr('nuts_no_gdp_value', 'kein EU-27-Wert')) + ' · no_data') + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_delta', 'Pull-Delta (PPS-Indexpunkte, Niveau-Effekt)')) + '</span>' + deltaHtml + ' <span style="display:inline;font-size:9px;color:' + col + '">' + esc(clsLabel) + '</span></div>' +
       '<div class="popup-meta-item"><span>' + esc(tr('popup_nearest_hub', 'Nächster aktiver TSB-Hub')) + '</span><strong>' + (r && r.distanceKm != null ? unitKm(fmt(r.distanceKm)) + ' · ' + esc(r.nearestHubName) : esc(tr('nuts_no_hub_active', 'noch kein Hub aktiv'))) + '</strong></div>' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_network_mass', 'Erreichbare Wirtschaftsmasse')) + '</span><strong>' + (r ? fmt(r.networkMass * 100, 1) + ' %' + (r.within250km ? esc(tr('nuts_within_250', ' · im 250-km-Radius')) : esc(tr('nuts_outside_250', ' · außerhalb 250 km'))) : '–') + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_network_mass', 'Erreichbare Wirtschaftsmasse')) + '</span><strong>' + (r && cls !== 'unclassified' ? fmt(r.networkMass * 100, 1) + ' %' + (r.within250km ? esc(tr('nuts_within_250', ' · im 250-km-Radius')) : esc(tr('nuts_outside_250', ' · außerhalb 250 km'))) : '–') + '</strong></div>' +
       '</div>' +
       (r && r.note ? '<div class="popup-text">' + esc(localizedNutsNote(r.note)) + '</div>' : '') +
       '<div class="savings-banner' + (cls === 'sog' ? ' none' : '') + '">' + (r ? esc(tr('nuts_banner_order', 'Einordnung: ')) + esc(clsLabel) + (r.secondDistanceKm != null ? esc(tr('nuts_second_hub', ' · zweitnächster Hub ')) + unitKm(fmt(r.secondDistanceKm)) : '') : esc(tr('nuts_no_data', 'Keine Daten'))) + '</div>' +

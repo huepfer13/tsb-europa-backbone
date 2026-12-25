@@ -151,3 +151,5 @@ Il modello è un'**approssimazione del flusso di potenza DC** con capacità arro
 | `scripts/fetch_live_power.py` | `power_snapshot` in `data/live_snapshot.json` incl. fallback | `src_20` |
 | `js/power_simulation.js` | Flusso B-theta, accoppiamento settoriale, curtailment, ridispacciamento, N-1 | `src_01`, `src_18`, `src_20`, `src_21`, `src_22` |
 | `docs/07_Stromverbund_und_HGUE_Simulation.md` | questo documento | – |
+
+> **Inquadramento M7: `reliefRules` e `tsbShiftPct` sono input esogeni di trasferimento modale (scenario), non un modello endogeno di domanda, scelta di percorso o elasticità; il modello verifica deterministicamente routing, aggregazione, capacità fisica degli archi, colli di bottiglia e contropressione.**

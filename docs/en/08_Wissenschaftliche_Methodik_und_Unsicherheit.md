@@ -12,25 +12,29 @@
 
 The traffic engine (`js/simulation.js`) is a **deterministic scenario and communication heuristic** – not a Wardrop equilibrium, not an M/D/c queue and not a stochastic demand model. The power engine (`js/power_core.mjs` with UMD compatibility layer `js/power_simulation.js`) uses a PTDF-based DC grid formulation over `B_red`, LODF/rebuild N-1, EENS/VoLL safeguards and four counterfactuals since M2; it remains a deterministic planning model, not a TSO load-flow calculation. The 1.8 % discount rate in the calculator is a deliberately low real social time preference; the EC/CINEA benchmark of 3 % economic (4 % financial) is covered by the 1.8–3.0 % sensitivity band (`src_23`, `src_24`).
 
+**M7 framing:** `reliefRules` (`data/highways.json`) and `tsbShiftPct` are **exogenous modal-shift inputs (scenario inputs)**, not an endogenous demand, route-choice or elasticity model; for these inputs the model deterministically tests routing, bundling, physical edge capacity (5,760 truck equiv./day per double track), bottlenecks and backpressure. The scenario-envelope framing follows elasticity literature (`src_uba_texte_50_2022`, `src_svr_jg_2024_25`).
+
+**NUTS pull unit & no_data:** 279 NUTS-2 regions, 226 with GDP/PPS value; 53 without `gdp_pps` (UK 41, CH 7, PT 3, NL 2) are explicitly `no_data`/`unclassified`, not silently set to `g = 100` and excluded from classification statistics (base n = 226). Delta is reported exclusively in **PPS index points (level effect)**, not growth rates. The hard 250 km threshold is replaced by a continuous cosine ramp over 200–300 km; evidence in `tests/simulation.test.mjs`.
+
 ## 2. Monte Carlo uncertainty analysis (M1)
 
 `scripts/run_uncertainty.py` (Python standard library) reads `config/model_runs.json` and `data/cost_model.json`, draws **N = 10,000** samples with fixed seed `20261225` (Latin hypercube + Gaussian copula with Cholesky-correlated ranks) and writes `data/uncertainty_summary.json`.
 
 **Distributions and correlations (extract):** CAPEX/km triangular (18; 22.5; 35) million EUR; modal shift Beta(14.8; 6.4) clipped to 20–85 % (mean ≈ 0.70, P05/P95 ≈ 52.7/84.7 %); CO₂ price triangular (150; 300; 400) EUR/t; discount rate uniform 1.8–3.0 %; track price triangular (20; 26; 35) ct/km; OPEX rate triangular (1.6; 2.2; 3.0) %; multi-utility factors for HVDC co-financing (0.5–1.5), PV (0.8–1.2) and dark fibre (0.625–1.75). Correlations include CAPEX↔OPEX (+0.35), CAPEX↔HVDC factor (+0.25), modal shift↔track price (−0.35), CO₂ price↔track price (+0.20).
 
-**Deterministic reproduction check (passed):** base CAPEX 3,675.0m EUR, payback 54.6 yrs, TCO 8,526.0m EUR, BCR +360.6m EUR; all three multi-utility options: net CAPEX 3,375.0m EUR, payback 33.8 yrs, TCO 6,273.0m EUR, BCR +901.6m EUR; all three options + 25 % risk buffer: net CAPEX 4,218.75m EUR, payback 51.9 yrs, TCO 8,230.5m EUR, **BCR −619.8m EUR**.
+**Deterministic reproduction check (passed):** base CAPEX €3,675.0m, payback 54.6 yrs, TCO €8,526.0m, NKI +€360.6m (BCR 1.054); all three multi-utility options: net CAPEX €3,375.0m, payback 33.8 yrs, TCO €6,273.0m, NKI +€901.6m; all three options + 25 % risk buffer (uniform on base CAPEX incl. nodes): net CAPEX **€4,293.75m**, payback 53.9 yrs, TCO **€8,404.5m**, NKI **−€755.1m** (BCR 0.902); base + risk buffer: CAPEX €4,593.75m, NKI −€1,296.0m. Honest mode: 10 % rebound −€338m, stage-9 deductions 13.36 % −€573m, construction 3.5 yrs −€62.3m, combined −€939m. Discounted TCO (1.8 %): TSB €6,627m vs rail €17,971m = +€11.3bn; symmetric OPEX sensitivity 2.2 % vs 2.2 % p.a. = +€7.25bn (passenger traffic of the Dresden–Prague NBS not included).
 
-### Results (60-year BCR present value, million EUR; P10 / P50 / P90)
+### Results (60-year NKI present value, million EUR; P10 / P50 / P90)
 
-| Scenario | P10 | P50 | P90 | P(BCR > 0) | Payback P50 | TCO P50 |
+| Scenario | P10 | P50 | P90 | P(NKI > 0) | Payback P50 | TCO P50 |
 |---|---:|---:|---:|---:|---:|---:|
 | Base (no multi-utility, no buffer) | −3,278.2 | −1,125.9 | +828.3 | 23.4 % | 66.6 yrs | 9,456.3 |
-| PV revenues only | −3,278.2 | −1,125.9 | +828.3 | 23.4 % | 50.0 yrs | 8,409.3 |
-| HVDC co-financing only | −2,714.9 | −617.0 | +1,318.0 | 34.7 % | 55.5 yrs | 8,760.3 |
-| Dark-fibre lease only | −3,278.2 | −1,125.9 | +828.3 | 23.4 % | 60.0 yrs | 9,096.3 |
+| PV revenues only | −3,278.2 | −1,125.9 | +828.3 | 23.4 % | 50.0 yrs | 8,257.6 |
+| HVDC co-financing only | −2,714.9 | −617.0 | +1,318.0 | 34.7 % | 55.5 yrs | 8,740.3 |
+| Dark-fibre lease only | −3,278.2 | −1,125.9 | +828.3 | 23.4 % | 60.0 yrs | 9,058.8 |
 | all three multi-utility options | −2,714.9 | −617.0 | +1,318.0 | 34.7 % | 39.6 yrs | 7,142.0 |
-| base + 25 % risk buffer | −5,201.0 | −2,711.4 | −578.1 | 5.0 % | 125.0 yrs | 11,711.4 |
-| **all three options + 25 % risk buffer** | **−4,626.3** | **−2,209.0** | **−76.9** | **8.9 %** | **63.7 yrs** | **9,327.4** |
+| base + 25 % risk buffer | −5,329.4 | −2,839.7 | −704.7 | 4.3 % | 132.7 yrs | 11,820.3 |
+| **all three options + 25 % risk buffer** | **−4,763.2** | **−2,338.0** | **−201.9** | **7.4 %** | **66.3 yrs** | **9,505.1** |
 
 The deterministic point input (70 % shift, 22.5m EUR/km, 300 EUR/t, 1.8 %) sits at the optimistic edge of the distribution; P50 is therefore more pessimistic than the point value. Point values are not expectations.
 
@@ -38,15 +42,15 @@ The deterministic point input (70 % shift, 22.5m EUR/km, 300 EUR/t, 1.8 %) sits 
 
 | Threshold | Base | all three options | all three + 25 % buffer |
 |---|---:|---:|---:|
-| max. CAPEX/km for BCR = 0 | 23.83m EUR | 25.83m EUR | 20.67m EUR |
-| min. modal shift for BCR = 0 | 66.39 % | 60.97 % | 76.21 % |
-| min. CO₂ price for BCR = 0 | 275.91 EUR/t | 239.78 EUR/t | 341.40 EUR/t |
-| max. discount rate for BCR = 0 | 2.19 % | 2.81 % | 1.18 % |
-| min. track price for payback ≤ 60 yrs | 24.95 ct/km | 18.35 ct/km | 24.08 ct/km |
+| max. CAPEX/km for NKI = 0 | 23.83m EUR | 25.83m EUR | 20.27m EUR |
+| min. modal shift for NKI = 0 | 66.39 % | 60.97 % | 77.56 % |
+| min. CO₂ price for NKI = 0 | 275.91 EUR/t | 239.78 EUR/t | 350.43 EUR/t |
+| max. discount rate for NKI = 0 | 2.19 % | 2.81 % | 1.05 % |
+| min. track price for payback ≤ 60 yrs | 24.95 ct/km | 18.35 ct/km | 24.59 ct/km |
 
-**Drivers (Spearman rank correlation with BCR, base):** CAPEX/km −0.66; modal shift +0.52; CO₂ price +0.45; OPEX rate −0.41. With the risk buffer, CAPEX/km dominates (−0.73), followed by modal shift (+0.47) and OPEX (−0.44).
+**Drivers (Spearman rank correlation with NKI, base):** CAPEX/km −0.66; modal shift +0.52; CO₂ price +0.45; OPEX rate −0.41. With the risk buffer, CAPEX/km dominates (−0.73), followed by modal shift (+0.47) and OPEX (−0.44).
 
-**Monte Carlo interpretation (M1, N = 10,000, seed 20261225):** The point value +€360.6m (BCR 1.054) sits at the upper edge of the own distribution. Base: NKI p10 −€3,278m, p50 −€1,126m, p90 +€828m; P(NKI > 0) = 23.4 %; median payback 66.6 years (> 60-year service life); median CAPEX €24.69m/km. With 25 % risk buffer: P(NKI > 0) = 5.0 %; all multi-utility options: 34.7 % (with buffer 8.9 %). As an isolated freight project the NKI is negative in the majority of model worlds; economic viability hinges centrally on sector coupling (energy pot/HVDC), bundling and the staged pilot start (Package 0).
+**Monte Carlo interpretation (M1, N = 10,000, seed 20261225):** The point value +€360.6m (BCR 1.054) sits at the upper edge of the own distribution. Base: NKI p10 −€3,278m, p50 −€1,126m, p90 +€828m; P(NKI > 0) = 23.4 %; median payback 66.6 years (> 60-year service life); median CAPEX €24.69m/km. With 25 % risk buffer: P(NKI > 0) = **4.3 %**; all multi-utility options: 34.7 % (with buffer **7.4 %**). As an isolated freight project the NKI is negative in most model worlds; viability hinges centrally on sector coupling (energy pot/HVDC), bundling and the staged pilot start (Package 0).
 
 ## 3. M2 implementation: PTDF DC grid, N-1, EENS/VoLL and coupling rent
 
@@ -109,7 +113,7 @@ Single source of truth (Wave 3): `js/power_simulation.js` is deterministically g
 ## 4. Falsifiability and limitations
 
 - **Monte Carlo paths are not frequentist forecasts:** probabilities are conditional scenario weights under assumptions; distribution shapes and correlations are explicit in `config/model_runs.json`.
-- **Construction and permitting risk:** delays and cost overruns are not modelled dynamically; the 25 % buffer is an order of magnitude, not evidence.
+- **Construction, rebound and permitting risk:** the calculator honest mode reports 10 % rebound, stage-9 deductions (13.36 %) and 3.5 years construction separately and combined (combined −€939m); dynamic cost overruns and permitting delays remain open review items, the 25 % risk buffer is not evidence.
 - **Rail cannibalisation:** the rail reference is fixed; diversion, capacity interactions and transfer losses are not endogenous.
 - **Rebound:** DfT evidence (capacity elasticity ~0.2; 10 % capacity → 1–4 % induced traffic; `src_26`) supports the 5–25 % band but does not replace a behavioural model.
 - **Planning model, not a TSO load flow:** The M2 PTDF/LODF calculation uses rounded capacities and synthetic reactances (`[Model assumption]`); it does not replace operational load-flow or grid-security studies by transmission system operators.
@@ -123,3 +127,46 @@ Single source of truth (Wave 3): `js/power_simulation.js` is deterministically g
 - `src_26`: DfT (2018), Latest Evidence on Induced Travel Demand
 
 Reproduction: `python3 scripts/run_uncertainty.py` → `data/uncertainty_summary.json` (seed 20261225, N = 10,000, byte-identical on re-run).
+
+
+## 6. State of research, scientific positioning & European TEN-T perspective
+
+**State of research & scientific positioning:** the project sits at the intersection of automated freight system infrastructure, conventional large rail projects, standardised socio-economic cost-benefit analysis and open-source energy system modelling. The matrix positions our approach against four reference classes `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`, `src_04`, `src_08`.
+
+
+
+| Dimension | TSB Europe Backbone | Cargo Sous Terrain (CST) | NBS Dresden–Prague | BVWP 2030 / UBA MK 4.0 | PyPSA-Eur |
+|---|---|---|---|---|---|
+| System type & focus | Elevated automated freight and HVDC corridor along motorways incl. Package 0 | Fully automated underground tunnel system for palletised/small freight | Conventional new rail line incl. Ore Mountains base tunnel | Normative CBA framework for federal transport routes (NKI, NKV/BCR) | Cross-sector optimisation model for the European energy system
+| Alignment & land | Elevated, bundled on A3/A6/TEN-T, pre-head construction, low soil sealing | Fully underground, high tunnel share, hubs only above ground | Long base tunnel, portal impacts, long planning/construction times | No own alignment; compares impacts, construction time and land use | Node-edge network model based on ENTSO-E/OSM
+| Freight vs passenger benefit | Freight only (containers/BDF), no passenger service | Freight only (pallets/boxes, no 40-ft sea containers) | Mixed traffic: passengers and freight (central TCO boundary) | Assesses passenger and freight through common modules | No physical transport or logistics routing
+| Sector coupling & energy | Explicitly integrated: HVDC, guideway PV, cost_ledger separates cost synergy vs grid interaction | Secondary (local energy/heat), no supra-regional HVDC backbone | No coupled HVDC function; regular railway traction power | Climate costs (CO₂), but no coupled grid congestion assessment | Core strength: sector coupling over 8760 h (power, heat, H₂, storage)
+| Economic method | NKI/BCR separated, 1.8 %/3.0 %, MC N=10,000, construction/rebound deductions, discounted TCO | Private business case (CAPEX/OPEX, tariff), no open CBA | Standardised BVWP CBA (NKV > 1.0), high construction/tunnel cost sensitivity | Gold standard of German infrastructure CBA (1.7 % discount rate, external costs) | System cost minimisation (CAPEX+OPEX, shadow prices), no transport CBA
+| Financing & governance | SCE: two-stage pool, tranches T0/T1/T2, executable anti-takeover guards | Private AG (UGüTG), conventional equity participation | Budget/EU CEF financing by federal government/DB/Czechia | No financing or ownership architecture | No financing, tranche or governance layer
+| Model class & reproducibility | 100 % open source, node:test, fault injection, REPRODUCIBILITY.md, 7 languages | Proprietary studies/feasibility reports, no open code | Public appraisals, but not reproducible as executable repo | Public methodology manuals, proprietary transport models | Open-science gold standard: open Python code and open data
+| Key limitation | Exogenous shift inputs (no demand model); DC-OPF snapshot instead of 8760 h; TSB Cargo parameters partly unvalidated | High tunnel CAPEX, long lead time, no intermodal containers | Very long construction, cost risks (optimism bias), no energy-grid synergy | Does not model sector coupling or cooperative risk allocation | No freight backpressure, terminal capacity or permitting modelling
+
+
+
+**Research gap & positioning:****Flyvbjerg realism & standard CBA rigour:** the paper adopts the methodological rigour of BVWP/UBA frameworks (NKI/BCR separation, construction time, rebound, uncertainty) and openly shows that the isolated freight corridor turns negative in the Monte Carlo median (Flyvbjerg optimism bias; standard CBA `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`).**Elevated corridor & Package 0 pilot nucleus vs tunnel CAPEX:** compared with Cargo Sous Terrain, bundling along existing motorways avoids extreme tunnel CAPEX and enables container compatibility and a startable pilot nucleus without prior full build-out.**cost_ledger accounting identity vs 8760-h unit commitment:** compared with PyPSA-Eur, the DC-OPF/PTDF core does not claim chronological 8760-h optimisation; its contribution is the exact, double-counting-free accounting identity separating cost synergy and physical grid interaction `src_pypsa_eur_hoersch_2018`.**Ostrom governance as executable code:** while polycentric governance literature describes participation mostly qualitatively, the model translates tranche schedule, transfer reset, Art. 59 SCE Regulation and 10 % core cap into deterministically testable invariants hardened against fault injection `src_ostrom_1990_commons`.
+
+**Positioning in the European TEN-T infrastructure landscape (status 2026):** a European freight and HVDC backbone must not be planned against major projects already under construction, but must fit strictly **complementarily** into the revised TEN-T architecture (Regulation (EU) 2024/1679). The stocktake separates corridors where we only connect from structural bottlenecks where an elevated, gauge-independent TSB+HVDC system delivers a genuine system advantage `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`.
+
+
+
+| Major project / corridor | Project status (end-2026) | Strategic positioning for TSB Europe Backbone |
+|---|---|---|---|---|---|
+| Canal Seine-Nord Europe (France) | Under active construction (locks Montmacq/Oisy-le-Verger, Somme canal bridge awarded); commissioning 2033–2034 | No parallel build, but interface: Western Europe strengthens waterway access Paris–North Sea ports; TSB complements as fast, drought-resilient cross-link in the Central European inland.
+| Rail Baltica (Baltic–Poland) | Over 40 % (~270 km) of phase-1 main line under construction/tender-ready; realistic operation target shifted in Sept. 2026 to EU budget frame 2028–2034 (formal EU deadline 2030) | Connection node & cost reference: demonstrates time and cost risks of conventional new lines (optimism bias per Flyvbjerg). TSB does not build in parallel but connects via Polish nodes (e.g. Warsaw/Kraków) to the standard-gauge network.
+| Lisbon–Madrid & Italian boot | Focus on national high-speed, mixed-traffic and gauge gaps | Limited added value for core stages: secondary for the Bavarian–Central European bottleneck axis; in Italy only the Alps crossing to northern Adriatic ports (Trieste/Koper) remains relevant.
+| Rhine–Danube & Baltic–Black Sea–Aegean (Romania, Moldova, Ukraine/Odesa) | Officially connected since TEN-T revision via Lviv–Odesa and Bucharest–Chișinău–Odesa; Moldova 98 % broad gauge (1520 mm) and non-electrified; JASPERS estimates 1435 mm backbone for Ukraine/Moldova at €11.5–15bn; Ungheni–Chișinău feasibility early 2028 | Largest strategic long-term lever (2035+ perspective): closes the structural breaks where conventional rail and inland shipping fail for decades (gauge break 1435/1520 mm + low Danube water).
+
+
+
+**Complementarity rule: close gaps instead of parallel builds:** **(1) Short-term nucleus (Package 0 Bavaria):** immediate relief of local bottlenecks (Feucht/A6, bayernhafen Nuremberg/GVZ) and weather-independent bridging of the low-water and lock-prone upper Danube to Regensburg. **(2) Central European cross (stages 1–5):** bundling along congested TEN-T motorways towards Prague, Vienna and Budapest, connecting to existing rail and waterway hubs – without redundant parallel build to Canal Seine-Nord Europe or Rail Baltica. **(3) Long-term south-east & Black Sea option (2035+):** towards the Black Sea the Danube takes a long detour via the Iron Gates, suffers climate-driven low water and ends in the ecologically sensitive Danube Delta. A later south-east branch via Regensburg → Vienna/Budapest → Romania (Constanța) or as direct Danube shortcut via Moldova to Odesa offers three structural advantages: **gauge independence** (no billion-euro 1435/1520 mm conversion bottleneck, as TSB does not use conventional wheel-rail), **weather and climate resilience** (year-round plannable container throughput independent of water levels and locks) and **synchronised energy sector coupling** (co-laid HVDC strengthens the Ukraine–Moldova grid synchronisation with ENTSO-E existing since 2022) `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`.
+
+**Methodological boundary to the business case:** the south-east/Black Sea link (Romania, Moldova, Odesa) is **deliberately not part of the short-term Package 0 business case** and does not enter the deterministic NKI/BCR or Monte Carlo metrics of the pilot nucleus. It serves exclusively as a documented **strategic build-out option** within the European TEN-T and reconstruction perspective, for which Package 0 provides the technically and cooperatively proven toolkit.
+
+### Quellen der Standardliteratur und Projektstände
+
+`src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`, `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`. Reproduktion: `python3 scripts/run_uncertainty.py` und `node --test tests/simulation.test.mjs`.

@@ -151,3 +151,5 @@ Model je **aproximací stejnosměrného toku** se zaokrouhlenými kapacitami a s
 | `scripts/fetch_live_power.py` | `power_snapshot` v `data/live_snapshot.json` včetně záložního režimu | `src_20` |
 | `js/power_simulation.js` | Tok B-theta, sektorové propojení, curtailment, redispečink, N-1 | `src_01`, `src_18`, `src_20`, `src_21`, `src_22` |
 | `docs/07_Stromverbund_und_HGUE_Simulation.md` | Tento dokument | – |
+
+> **Rámec M7: `reliefRules` a `tsbShiftPct` jsou exogenní přesunové vstupy (scénářové vstupy), nikoli endogenní model poptávky, volby trasy či elasticity; model deterministicky ověřuje routing, sdružování, fyzikální kapacitu hran, úzká místa a zpětný tlak.**

@@ -74,7 +74,7 @@ Les variantes TSB A/B coûtent, y compris deux grands nœuds (base 150 M€/nœu
 ## 4. OPEX, TCO (60 ans) et sensibilité
 
 - **OPEX TSB :** 2,2 % du CAPEX p. a. (maintenance 0,8 %, énergie/exploitation 0,9 %, assurance/frais généraux 0,5 % ; `src_14`, [Hypothèse de modèle]). En raison du fonctionnement sans contact, de l'automatisation et de la longue durée de vie, les charges courantes sont nettement inférieures aux références routières/ferroviaires (référence 4,5 % p. a., [Hypothèse de modèle]).
-- **TCO 60 ans (non actualisé) :** `CAPEX + 60 × OPEX_an`. Pour P1 A : 3 675 + 60 × 80,85 = **8 526 M€**. La référence ferroviaire conventionnelle P1 C atteint 6 800 + 60 × 306 = **25 160 M€** – un avantage TCO d'environ **16,6 Md€** en faveur du TSB-Backbone, avec une durée des travaux nettement plus courte.
+- **TCO 60 ans (actualisé à 1,8 %) :** `CAPEX + OPEX × facteur VA 36,51` ; P1 A : 3 675 + 80,85 × 36,51 = **6 627 M€** vs rail 6 800 + 306 × 36,51 = **17 971 M€** → avantage TCO actualisé **+11,3 Md€** (non actualisé 8 526 vs 25 160 M€ = +16,6 Md€). Sensibilité OPEX symétrique (2,2 % vs 2,2 % p.a., 60 ans) : **+7,25 Md€** (actualisé +5,63 Md€).
 - **Service du capital :** la longue durée de vie (60–80 ans) réduit le service annuel du capital ; l'estimation de coûts berlinoise (`src_03`) et l'échec nurembourgeois (`src_02`) montrent toutefois que ces avantages ne peuvent être réalisés qu'avec un choix de tracé approprié (corridors longue distance plutôt que lignes urbaines isolées) et une maîtrise des coûts solide.
 
 **Sensibilité (référence P1, calculateur du paper) :**
@@ -95,10 +95,19 @@ Les variantes TSB A/B coûtent, y compris deux grands nœuds (base 150 M€/nœu
 - **Coûts externes (hors CO₂) :** 0,12 €/poids lourd-km pour les coûts d'accident, de congestion, de bruit et d'usure (`src_17`, [Hypothèse de modèle]) → 68,4 M€/an.
 - **Bénéfice annuel du BCR :** 191,4 M€ ; valeur actualisée sur 60 ans (facteur 36,51) : 6 986 M€.
 - **Valeur actualisée des coûts :** CAPEX 3 675 + OPEX 80,85 × 36,51 = 6 626 M€.
-- **Valeur actualisée du BCR :** **+360,6 M€** dans le scénario de base. Avec 25 % de réserve de risque, la valeur actualisée du BCR devient négative (−1 296,0 M€) ; le projet est donc sensible au CAPEX, au taux de report et au prix du CO₂. C'est précisément ce qui rend le calcul de sensibilité solide face à la critique.
+- **Valeur actualisée NKI (séparée du BCR) :** **+360,6 M€** en scénario de base ; le **BCR** sans dimension vaut **1,054** (bénéfices/coûts). Avec réserve de risque 25 % (uniforme sur CAPEX de base incl. nœuds = 4 593,75 M€), le NKI devient négatif (−1 296,0 M€, BCR 0,844). **Mode honnête :** rebond 10 % → −338 M€ ; déductions étape 9 incl. rebond (13,36 %) → −573 M€ ; construction 3,5 ans → −62,3 M€ ; combiné → −939 M€.
 - **Classement FRP :** l'Autobahn GmbH prévoit pour 2025–2029 près de 60 % de son besoin total pour la maintenance pure ; le besoin de maintenance croît de +69 % par rapport à 2021–2025 (`src_06`). La comparaison avec la route doit donc intégrer les trajectoires de maintenance et d'externalités à long terme, et non seulement les investissements initiaux.
 
-**Interprétation Monte-Carlo (M1, N = 10 000, seed 20261225) :** la valeur ponctuelle +360,6 M€ (BCR 1,054) se situe au bord supérieur de la propre distribution. Base : NKI p10 −3 278, p50 −1 126, p90 +828 M€ ; P(NKI > 0) = 23,4 % ; payback médian 66,6 ans (> 60 ans de durée de vie) ; CAPEX médian 24,69 M€/km. Avec coussin de risque 25 % : P(NKI > 0) = 5,0 % ; toutes options multi-utility : 34,7 % (avec coussin 8,9 %). En tant que projet fret isolé, le NKI est négatif dans la majorité des mondes modélisés ; la viabilité économique dépend avant tout du couplage sectoriel (pot énergie/CCHT), du regroupement et du démarrage pilote par étapes (lot 0). Remarque : 0,12 €/PL-km de coûts externes est une hypothèse de modèle propre sans source externe et porte environ 36 % du bénéfice annuel NKI.
+**Interprétation Monte-Carlo (M1, N = 10 000, seed 20261225) :** la valeur ponctuelle +360,6 M€ (BCR 1,054) se situe au bord supérieur de la propre distribution. Base : NKI p10 −3 278, p50 −1 126, p90 +828 M€ ; P(NKI > 0) = 23,4 % ; payback médian 66,6 ans ; CAPEX médian 24,69 M€/km. Avec réserve de 25 % : P(NKI > 0) = 4,3 % ; toutes options multi-utility : 34,7 % (avec réserve 7,4 %). En projet fret isolé, le NKI est négatif dans la majorité des mondes ; la viabilité dépend du couplage sectoriel (panier énergie/CCHT), du groupement et du démarrage pilote par étapes (lot 0). TCO actualisé (1,8 %) : TSB 6 627 vs rail 17 971 M€ = +11,3 Md€ ; sensibilité OPEX symétrique 2,2 % vs 2,2 % p.a. = +7,25 Md€. Les bénéfices voyageurs de la LGV Dresde–Prague ne sont pas inclus.
+
+### 5.2 Séparation NKI/BCR, mode honnête et réserve de risque (Vague B)
+
+| Indicateur (P1, base) | Référence brute | Rebond 10 % | Déductions étape 9 13,36 % | Construction 3,5 ans | Combiné |
+|---|---:|---:|---:|---:|---:|
+| NKI (M€) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
+| BCR (bénéfices/coûts) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+
+Le mode honnête est implémenté de façon déterministe dans `js/economics.js` et couvert par `tests/simulation.test.mjs`. Le TCO utilise des valeurs actualisées (1,8 %) : TSB **6 627 M€** vs rail **17 971 M€** = **+11,3 Md€** (non actualisé +16,6 Md€). La sensibilité OPEX symétrique (2,2 % vs 2,2 % p.a.) donne **+7,25 Md€**. Les bénéfices voyageurs de la LGV Dresde–Prague ne sont pas valorisés dans ce calculateur fret. La réserve de risque est uniformément **4 593,75 M€**.
 
 ## 5.1 Couche coopérative de distribution et de financement sur le cost_ledger de la vague 2
 
@@ -131,3 +140,5 @@ La couche SCE (gouvernance : `docs/03` section 3.1 ; paramètres : `data/coopera
 - L'effet de rebond n'est pas déduit comme perte de bien-être dans le calculateur BCR ; la simulation le montre séparément.
 - Le déploiement complet UE doit être lu comme une borne supérieure (somme de tous les segments du réseau) et non comme un programme unique finançable.
 - La critique des coûts en milieu urbain (`src_03`) et l'arrêt du projet de Nuremberg (`src_02`) sont délibérément documentés comme contre-positions ; elles renforcent la focalisation sur les corridors intermodaux longue distance plutôt que sur des systèmes urbains isolés.
+
+> **Cadrage M7 : `reliefRules` et `tsbShiftPct` sont des entrées exogènes de report modal (scénario), pas un modèle endogène de demande, de choix d’itinéraire ou d’élasticité ; le modèle teste de manière déterministe routage, groupement, capacité physique des arêtes, goulets et contre-pression.**

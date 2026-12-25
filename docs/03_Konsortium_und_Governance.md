@@ -190,3 +190,7 @@ Pro Beitrag gilt: `P_energy = units × energy_factor(Akteur) × early_bonus(Mona
 4. **Pilotfinanzierung** für P1, P4a, P4b und den Super-Knoten Nürnberg/Feucht vorbereiten; CEF-Antrag und nationale Förderkulisse prüfen.
 5. **Daten- und Monitoringkonzept** mit Autobahn GmbH, DB InfraGO, Häfen und Ländern aufsetzen, damit jede Ausbaustufe messbar bleibt.
 6. **Schweiz-Dialog** institutionalisieren und grenzüberschreitende Standards mit EU/TEN-T abstimmen.
+
+> **M7-Framing: `reliefRules` und `tsbShiftPct` sind exogene Verlagerungsvorgaben (Szenario-Inputs), kein endogenes Nachfrage-, Routenwahl- oder Elastizitätsmodell; geprüft werden Routing, Bündelung, physikalische Kantenkapazität, Engpässe und Backpressure.**
+
+> **Governance-/Rechtsartefakte (keine Rechtsberatung): `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.**

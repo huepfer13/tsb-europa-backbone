@@ -58,6 +58,12 @@ De rekenmachine in `paper.html` biedt drie selectievakjes: **PV-opbrengsten**, *
 
 **Leeswijzer:** PV- en dark-fiber-opbrengsten zijn private opbrengsten en verbeteren de terugverdientijd en de TCO; zij worden in de BCR niet extra als maatschappelijk nut geboekt. De HVDC-cofinanciering verlaagt daarentegen de publiek/operationeel te dragen netto-CAPEX en verbetert daarmee ook de netto contante waarde (BCR). Met 25 % risicobuffer blijft de rentabiliteit gevoelig (`computed_results.multi_utility.all_on_with_risk_buffer` in `data/cost_model.json`).
 
+### 1.7 Uniforme risicobuffer, eerlijke modus en verdisconteerde TCO (Golf B)
+
+De 25 %-risicobuffer geldt uniform voor de **totale basis-CAPEX incl. knooppunten**: P1 = (150 km × € 22,5 mln/km + 2 × € 150 mln) × 1,25 = **€ 4.593,75 mln** (netto na € 300 mln HVDC-cofinanciering € 4.293,75 mln; OPEX € 94,46 mln/jr; terugverdientijd 53,9 jr; TCO 60 jr € 8.404,5 mln; NKI −€ 755,1 mln).
+
+De rekenmachine scheidt **NKI (mln €)** en **BCR (baten/kosten-quotiënt)** en toont naast de bruto-referentie de **eerlijke modus** (rebound 10 %, fase-9-aftrek incl. rebound 13,36 %, bouwtijd 3,5 jaar, optionele ramp-up 3 jaar). Verdisconteerde TCO (1,8 %): TSB **€ 6.627 mln** vs spoor **€ 17.971 mln** = **+€ 11,3 mld** (niet-verdisconteerd +€ 16,6 mld); symmetrische OPEX-gevoeligheid 2,2 % vs 2,2 % p.a. = **+€ 7,25 mld**. Reizigersbaten van de NBS Dresden–Praag zijn niet inbegrepen (vergelijkingsgrens).
+
 ## 2. Geologisch-topologische contourtracering (variant B)
 
 ### 2.1 Technisch verschil met het conventionele spoor
@@ -94,3 +100,5 @@ De geometrieën in `data/route_variants.json` zijn gebogen, aan de topografie aa
 | `data/cost_model.json` → `computed_results.multi_utility` | scenario's (PV, HVDC, fiber, alle drie, met risicobuffer) | `src_17`, `src_18` |
 | `paper.html` | subhoofdstuk „Multi-utility-infrastructuurcorridor" en rekenmachine-selectievakjes | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | Dit document | – |
+
+> **M7-kadering: `reliefRules` en `tsbShiftPct` zijn exogene verleggingsinvoer (scenario-inputs), geen endogeen vraag-, routekeuze- of elasticiteitsmodel; het model toetst deterministisch routing, bundeling, fysieke randcapaciteit, knelpunten en backpressure.**

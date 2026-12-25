@@ -2,6 +2,35 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [v1.2.0] - 2026-12-25
+
+### Added
+- **Portal-Startseite & Paper-Auslagerung:** Verständliche Portal-Startseite `index.html` mit Stakeholder-Einstiegen, Presse-Kit, Boilerplate, Faktenbox, Changelog-News und Markdown-Reader; Arbeitspapier nach `paper.html` ausgelagert (Legacy-Redirects in `js/portal.js`, `css/portal.css`, 7-Sprachen-Parität, Validator deckt 3 HTML-Dateien).
+- **SCE-Dashboard & Core-Cap-Sensitivität:** Interaktiver Umschalter `5 % / 10 % / 15 %` in `map.html`/`js/app.js`, deterministisch berechnet über `runCoreCapSensitivity`, inkl. Fault-Injection und 7-Sprachen-UI.
+- **Kommunikationsartefakte:** `EXECUTIVE_BRIEF_Baulos0.md`, `BUERGER_FAQ_Baulos0.md` (plus überarbeitete Boilerplate/Faktenbox in `index.html`).
+- **Welle A – Integrität & Quellen:** M1-Monte-Carlo-Verteilung transparent neben dem Punktwert; korrigierte Spandau-, Nürnberg-, TSB-Cargo-, UBA-, SuedOstLink- und Tunnel-Angaben; Link-/Label-/N-1-/CAPEX-Hygiene; 7 Sprachen + Root-Mirrors.
+- **Welle B – Rechenkern-Härtung:** `js/economics.js` mit strikter Trennung von **NKI (Mio. €)** und **BCR (Quotient)**, ehrlichem Modus (Rebound 10 %, Stufe-9-Abzüge 13,36 %, Bauzeit 3,5 J., optionaler Ramp-up 3 J.) und Nachweis der Kipppunkte (−338 / −573 / −62,3 / kombiniert −939 Mio. €); diskontierter TCO (1,8 %: TSB 6.627 vs. Schiene 17.971 Mio. € = +11,3 Mrd. €) und symmetrische OPEX-Sensitivität (2,2 % vs. 2,2 % p.a. = +7,25 Mrd. €) inkl. Personenverkehr-Vergleichsgrenze; einheitlicher Risikopuffer-CAPEX 4.593,75 Mio. € (inkl. Knoten) in Tabelle, Rechner und Doku; physikalische Kantenkapazität **5.760 LKW-Äq./Tag je Doppelspur** (180 Container/h·Richtung) mit nachweisbarer Engpass-/Backpressure-Bindung (Stufe 9: Spill 222.385 LKW/Tag, 18 überlastete Kanten) und aktualisierten Stufe-1/5/9- sowie N-1-Werten.
+- **Testsuite `tests/simulation.test.mjs` & CI-Gate:** 10 deterministische Tests für physikalische Kapazität, Backpressure, N-1 `DRS|PRG`, NKI/BCR, ehrlichen Modus, diskontierten TCO, symmetrische OPEX, Risikopuffer, NUTS-`no_data` und 250-km-Stetigkeit; `node --test tests/simulation.test.mjs` als Pflicht-Gate in `pages.yml` und `REPRODUCIBILITY.md`.
+- **Welle C – M7, NUTS-Pull & Kommunikations-Sync:** M7-Framing (`reliefRules`/`tsbShiftPct` = exogene Szenario-Inputs) in Papier, 7-Sprachen-Doku und `REPRODUCIBILITY.md`; NUTS-2-Pull ohne stillen `g = 100`-Fallback (53 `no_data`/`unclassified`: UK 41, CH 7, PT 3, NL 2; Klassifikationsbasis n = 226 von 279), stetige Cosinus-Rampe 200–300 km um 250 km, Einheit PPS-Indexpunkte (Niveau-Effekt); Kommunikationsartefakte, Portal-Faktenbox/Boilerplate und Deeplink `map.html?lang=de&focus=baulos0&sce_cap=5` synchronisiert.
+- **Academic Upgrade:** `CITATION.cff` (CFF 1.2.0, Working Paper 2.0); 10 neue kanonische Quellen in `data/sources.json` (BVWP 2030, Flyvbjerg, Ostrom, UBA Texte 50/2022, SVR-Jahresgutachten 2024/25, PyPSA-Eur, TEN-V 2024/1679, Canal Seine-Nord Europe, Rail Baltica, JASPERS Ukraine/Moldau) inkl. 7-Sprachen-Overlays und `0` ungenutzten Quellen; neues Kapitel „Stand der Forschung & wissenschaftliche Abgrenzung" mit Vergleichsmatrix, 4-Punkte-Forschungslücke und europäischer Komplementaritätsregel/TEN-V-Perspektive in `paper.html` und `docs/08` (alle 7 Sprachen + Root-Mirror).
+- **Governance-/Regulatory-Artefakte:** `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md` als ausdrücklich unverbindliche Arbeitsgrundlagen (keine Rechtsberatung).
+
+### Changed
+- `data/cost_model.json`: `calculator.realism`, `honest_reference`, `discounted_tco_reference`, einheitliche Risikopuffer-Werte und aktualisierte `computed_results`; `scripts/run_uncertainty.py` und `config/model_runs.json` auf volle Pufferbasis umgestellt (P1 4.593,75 Mio. €), `data/uncertainty_summary.json` byte-identisch reproduziert.
+- `js/simulation.js`: expliziter `tracks`-Faktor und physikalische Kapazitätsformel; NUTS-`no_data`/`unclassified`-Status, Cosinus-Übergangsfunktion, Einheit PPS-Indexpunkte; M7-Kommentar.
+- `js/paper.js`/`paper.html`: Rechner auf `TSBEconomics` umgestellt, getrennte NKI-/BCR-Ausgabe, ehrlicher Modus, diskontierter TCO, symmetrische OPEX-Sensitivität, `js/economics.js` eingebunden.
+- `docs/01,02,04,05,06,08` in 7 Sprachen + Root-Mirrors, `REPRODUCIBILITY.md`, `README.md`, `EXECUTIVE_BRIEF_Baulos0.md`, `BUERGER_FAQ_Baulos0.md`, `index.html` und `i18n/*/ui.json` auf v1.2.0 synchronisiert.
+
+### Verified
+- `node --test tests/simulation.test.mjs`: 10/10 pass.
+- `node --test tests/cooperative_model.test.mjs`: 15/15 pass.
+- `node --test tests/power_simulation.test.mjs`: 15/15 pass unter Diskontsatz 1,8 % und 3,0 %.
+- `node scripts/build_power_umd.mjs --check`: OK (SHA-256-Präfix `540b3fa31364`).
+- `python3 scripts/check_provenance.py`: Exit 0 (`Quellen: 37 | referenziert: 37 | verwaist: 0 | ungenutzt: 0`).
+- `python3 scripts/validate_i18n.py`: Exit 0 (7 Sprachen, 33 Quellen-IDs im Master, 3 HTML-Dateien, 0 Coverage-Verstöße).
+- `scripts/run_uncertainty.py`: byte-identisch zu `data/uncertainty_summary.json`; Root-Mirrors synchron; Browser-Smoke `index.html`, `paper.html`, `map.html?lang=de&focus=baulos0&sce_cap=5` in `de`/`en` ohne Konsolenfehler.
+- Commit auf `main`, Pages-Run `success`, annotierter Tag `v1.2.0`.
+
 ## [v1.1.0] - 2026-12-25
 
 ### Added

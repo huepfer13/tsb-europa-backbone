@@ -12,25 +12,29 @@
 
 **Verduidelijking:** Het verkeersmodel (`js/simulation.js`) is een **deterministische scenario- en communicatieheuristiek** – geen Wardrop-user-equilibrium, geen queuingmodel (M/D/c) en geen stochastisch vraagmodel. Het stroommodel (`js/power_core.mjs` met UMD-compatibiliteitslaag `js/power_simulation.js`) gebruikt sinds M2 een PTDF-gebaseerde DC-netberekening via `B_red`, LODF-/rebuild-N-1, EENS/VoLL-beveiliging en vier contrafeitelijke scenario's; het blijft een deterministisch planningsmodel, geen load-flowberekening van netbeheerders. De 1,8 %-discontering van de rekenmachine is een bewust lage reële tijdsvoorkeur; de EC/CINEA-benchmark van 3 % (economisch) resp. 4 % (financieel) wordt als sensitiviteitsband 1,8–3,0 % weergegeven (`src_23`, `src_24`).
 
+**M7-kadering:** `reliefRules` (`data/highways.json`) en `tsbShiftPct` zijn **exogene verleggingsinvoer (scenario-inputs)**, geen endogeen vraag-, routekeuze- of elasticiteitsmodel; voor deze invoer toetst het model deterministisch routing, bundeling, fysieke randcapaciteit (5.760 vrachtwagenequiv./dag per dubbelspoor), knelpunten en backpressure. De kadering volgt de elasticiteitsliteratuur (`src_uba_texte_50_2022`, `src_svr_jg_2024_25`).
+
+**Eenheid NUTS pull & no_data:** 279 NUTS-2-regio’s, waarvan 226 met bbp/PPS-waarde; 53 zonder `gdp_pps` (UK 41, CH 7, PT 3, NL 2) zijn expliciet `no_data`/`unclassified`, niet stil op `g = 100` gezet en uitgesloten van de classificatiestatistiek (basis n = 226). Delta wordt uitsluitend in **PPS-indexpunten (niveaueffect)** gerapporteerd, niet als groeivoet. De harde 250 km-drempel is vervangen door een vloeiende cosinusramp over 200–300 km; bewijs in `tests/simulation.test.mjs`.
+
 ## 2. Monte-Carlo-onzekerheidsanalyse (M1)
 
 `scripts/run_uncertainty.py` (Python-standaardbibliotheek) leest `config/model_runs.json` en `data/cost_model.json`, trekt **N = 10.000** samples met vaste seed `20261225` (Latin Hypercube + Gauss-copula, Cholesky-gecorreleerde rangen) en schrijft `data/uncertainty_summary.json`.
 
 **Verdelingen en correlaties (selectie):** CAPEX/km driehoek (18; 22,5; 35) mln. €; verleggingsquote Beta(14,8; 6,4) begrensd op 20–85 % (gemiddelde ≈ 0,70, P05/P95 ≈ 52,7/84,7 %); CO₂-prijs driehoek (150; 300; 400) €/t; disconteringsvoet uniform 1,8–3,0 %; tracéprijs driehoek (20; 26; 35) ct/km; OPEX-percentage driehoek (1,6; 2,2; 3,0) %; multi-utility-factoren voor HVDC-cofinanciering (0,5–1,5), PV (0,8–1,2) en dark fiber (0,625–1,75). Correlaties o.a. CAPEX↔OPEX (+0,35), CAPEX↔HVDC-factor (+0,25), verlegging↔tracéprijs (−0,35), CO₂-prijs↔tracéprijs (+0,20).
 
-**Deterministische reproductiecontrole (geslaagd):** basis-CAPEX 3.675,0 mln. €, terugverdientijd 54,6 jr., TCO 8.526,0 mln. €, BCR +360,6 mln. €; alle drie multi-utility-opties: netto-CAPEX 3.375,0 mln. €, terugverdientijd 33,8 jr., TCO 6.273,0 mln. €, BCR +901,6 mln. €; alle drie opties + 25 % risicobuffer: netto-CAPEX 4.218,75 mln. €, terugverdientijd 51,9 jr., TCO 8.230,5 mln. €, **BCR −619,8 mln. €**.
+**Deterministische reproductiecontrole (geslaagd):** basis-CAPEX 3.675,0 mln. €, terugverdientijd 54,6 jr., TCO 8.526,0 mln. €, NKI +360,6 mln. € (BCR 1,054); alle drie multi-utility-opties: netto-CAPEX 3.375,0 mln. €, terugverdientijd 33,8 jr., TCO 6.273,0 mln. €, NKI +901,6 mln. €; alle drie + 25 % risicobuffer (uniform op basis-CAPEX incl. knooppunten): netto-CAPEX **4.293,75 mln. €**, terugverdientijd 53,9 jr., TCO **8.404,5 mln. €**, NKI **−755,1 mln. €** (BCR 0,902); basis + buffer: CAPEX 4.593,75 mln. €, NKI −1.296,0 mln. €. Eerlijke modus: rebound 10 % −338 mln. €, fase-9-aftrek 13,36 % −573 mln. €, bouwtijd 3,5 jr −62,3 mln. €, gecombineerd −939 mln. €. Verdisconteerde TCO (1,8 %): TSB 6.627 vs spoor 17.971 mln. € = +11,3 mld. €; symmetrische OPEX-gevoeligheid 2,2 % vs 2,2 % p.a. = +7,25 mld. € (reizigersvervoer NBS Dresden–Praag niet inbegrepen).
 
 ### Resultaten (netto contante waarde (BCR) 60 jaar, mln. €; P10 / P50 / P90)
 
 | Scenario | P10 | P50 | P90 | P(BCR > 0) | Terugverdientijd P50 | TCO P50 |
 |---|---:|---:|---:|---:|---:|---:|
 | Basis (zonder multi-utility, zonder buffer) | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 66,6 jr. | 9.456,3 |
-| alleen PV-opbrengsten | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 50,0 jr. | 8.409,3 |
-| alleen HVDC-cofinanciering | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 55,5 jr. | 8.760,3 |
-| alleen dark-fiber-pacht | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 60,0 jr. | 9.096,3 |
+| alleen PV-opbrengsten | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 50,0 jr. | 8.257,6 |
+| alleen HVDC-cofinanciering | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 55,5 jr. | 8.740,3 |
+| alleen dark-fiber-pacht | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 60,0 jr. | 9.058,8 |
 | alle drie multi-utility-opties | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 39,6 jr. | 7.142,0 |
-| basis + 25 % risicobuffer | −5.201,0 | −2.711,4 | −578,1 | 5,0 % | 125,0 jr. | 11.711,4 |
-| **alle drie opties + 25 % risicobuffer** | **−4.626,3** | **−2.209,0** | **−76,9** | **8,9 %** | **63,7 jr.** | **9.327,4** |
+| basis + 25 % risicobuffer | −5.329,4 | −2.839,7 | −704,7 | 4,3 % | 132,7 jr. | 11.820,3 |
+| **alle drie opties + 25 % risicobuffer** | **−4.763,2** | **−2.338,0** | **−201,9** | **7,4 %** | **66,3 jr.** | **9.505,1** |
 
 *Opmerking:* De deterministische puntinvoer (70 % verlegging, 22,5 mln. €/km, 300 €/t, 1,8 %) ligt aan de bovenrand van de verdeling; daarom vallen de P50-waarden pessimistischer uit dan de puntwaarde. Dat is gewild: de puntwaarden zijn geen verwachtingswaarde.
 
@@ -38,15 +42,15 @@
 
 | Drempelwaarde | Basis | alle drie opties | alle drie + 25 % buffer |
 |---|---:|---:|---:|
-| max. CAPEX/km voor BCR = 0 | 23,83 mln. € | 25,83 mln. € | 20,67 mln. € |
-| min. verleggingsquote voor BCR = 0 | 66,39 % | 60,97 % | 76,21 % |
-| min. CO₂-prijs voor BCR = 0 | 275,91 €/t | 239,78 €/t | 341,40 €/t |
-| max. disconteringsvoet voor BCR = 0 | 2,19 % | 2,81 % | 1,18 % |
-| min. tracéprijs voor terugverdientijd ≤ 60 jr. | 24,95 ct/km | 18,35 ct/km | 24,08 ct/km |
+| max. CAPEX/km voor BCR = 0 | 23,83 mln. € | 25,83 mln. € | 20,27 mln. € |
+| min. verleggingsquote voor BCR = 0 | 66,39 % | 60,97 % | 77,56 % |
+| min. CO₂-prijs voor BCR = 0 | 275,91 €/t | 239,78 €/t | 350,43 €/t |
+| max. disconteringsvoet voor BCR = 0 | 2,19 % | 2,81 % | 1,05 % |
+| min. tracéprijs voor terugverdientijd ≤ 60 jr. | 24,95 ct/km | 18,35 ct/km | 24,59 ct/km |
 
 **Drijvende factoren (Spearman-rangcorrelatie met BCR, basis):** CAPEX/km −0,66; verleggingsquote +0,52; CO₂-prijs +0,45; OPEX-percentage −0,41. In het bufferscenario domineren CAPEX/km (−0,73), verlegging (+0,47) en OPEX (−0,44).
 
-**Monte-Carlo-duiding (M1, N = 10.000, seed 20261225):** De puntwaarde +360,6 mln. € (BCR 1,054) ligt aan de bovenrand van de eigen verdeling. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 mln. €; P(NKI > 0) = 23,4 %; mediane terugverdientijd 66,6 jaar (> 60 jaar levensduur); mediane CAPEX 24,69 mln. €/km. Met 25 % risicobuffer: P(NKI > 0) = 5,0 %; alle multi-utility-opties: 34,7 % (met buffer 8,9 %). Als geïsoleerd goederenproject is de NKI negatief in de meerderheid van de modelwerelden; economische houdbaarheid hangt centraal af van sectorkoppeling (energiepot/HVDC), bundeling en de gefaseerde pilotstart (bouwdeel 0).
+**Monte-Carlo-duiding (M1, N = 10.000, seed 20261225):** De puntwaarde +360,6 mln. € (BCR 1,054) ligt aan de bovenrand van de eigen verdeling. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 mln. €; P(NKI > 0) = 23,4 %; mediane terugverdientijd 66,6 jaar; mediane CAPEX 24,69 mln. €/km. Met 25 % risicobuffer: P(NKI > 0) = **4,3 %**; alle multi-utility-opties: 34,7 % (met buffer **7,4 %**). Als geïsoleerd goederenproject is NKI negatief in de meeste modelwerelden; haalbaarheid hangt af van sectorkoppeling (energiepot/HVDC), bundeling en gefaseerde pilotstart (Pakket 0).
 
 ## 3. M2-implementatie: PTDF-DC-net, N-1, EENS/VoLL en koppelingsrente
 
@@ -109,7 +113,7 @@ Single source of truth (Golf 3): `js/power_simulation.js` wordt deterministisch 
 ## 4. Falsifieerbaarheid en beperkingen
 
 - **Monte-Carlo-paden zijn geen frequentistische prognose:** waarschijnlijkheden zijn conditionele scenariogewichten onder aannames; verdelingsvormen en correlaties zijn instelbaar en in `config/model_runs.json` openbaar gemaakt.
-- **Bouwtijd- en vergunningsrisico:** De rekenmachine modelleert geen bouwtijdvertragingen of nafinanciering; 25 % buffer is een orde van grootte, geen bewijs.
+- **Bouw-, rebound- en vergunningsrisico:** de eerlijke modus van de rekenmachine toont rebound (10 %), fase-9-aftrek (13,36 %) en 3,5 jaar bouwtijd apart en gecombineerd (gecombineerd −939 mln. €); dynamische kostenoverschrijdingen en vergunningsvertraging blijven open, de 25 % buffer is geen bewijs.
 - **Spoor-kannibalisering:** De spoorreferentie blijft vast; verdringingseffecten, capaciteitswisselwerkingen en overstapverliezen zijn niet geëndogeniseerd.
 - **Rebound:** De DfT-evidentie (capaciteitselasticiteit ~0,2; 10 % capaciteit → 1–4 % geïnduceerd verkeer; `src_26`) ondersteunt de band 5–25 %, maar vervangt geen gedragsmodel.
 - **Planningsmodel in plaats van netbeheerder-loadflow:** De M2-PTDF-/LODF-berekening gebruikt afgeronde capaciteiten en synthetische reactanties ([Modelaanname]); zij vervangt geen operationele load-flow- of netveiligheidsberekening van de transmissienetbeheerders.
@@ -123,3 +127,46 @@ Single source of truth (Golf 3): `js/power_simulation.js` wordt deterministisch 
 - `src_26`: DfT (2018), Latest Evidence on Induced Travel Demand (capaciteitselasticiteit ~0,2)
 
 Reproductie: `python3 scripts/run_uncertainty.py` → `data/uncertainty_summary.json` (seed 20261225, N = 10.000, deterministisch identiek bij herhaling).
+
+
+## 6. Stand van het onderzoek, wetenschappelijke afbakening & Europees TEN-T-perspectief
+
+**Stand van het onderzoek & wetenschappelijke afbakening:** het project ligt op het snijvlak van geautomatiseerde goedereninfrastructuur, klassieke grote spoorprojecten, gestandaardiseerde maatschappelijke kosten-batenanalyse en open-source energiemodellering. De matrix positioneert onze aanpak tegenover vier referentieklassen `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`, `src_04`, `src_08`.
+
+
+
+| Dimensie | TSB Europa-Backbone | Cargo Sous Terrain (CST) | NBS Dresden–Praag | BVWP 2030 / UBA MK 4.0 | PyPSA-Eur |
+|---|---|---|---|---|---|
+| Systeemtype & focus | Verhoogde geautomatiseerde goederen- en HVDC-corridor langs snelwegen incl. Pakket 0 | Volledig geautomatiseerd ondergronds tunnelsysteem voor gepalletiseerde/kleine goederen | Conventionele nieuwe spoorlijn incl. Ertsgebergte-basistunnel | Normatief MKBA-kader voor federale wegen (NKI, NKV/BCR) | Cross-sectoraal optimalisatiemodel voor het Europese energiesysteem
+| Tracé & ruimte | Verhoogd, bundeling op A3/A6/TEN-T, voor-kop-bouw, weinig verharding | Volledig ondergronds, hoog tunneladeel, bovengronds alleen hubs | Lange basistunnel, ingrepen bij portals, lange planning/bouw | Geen eigen tracé; vergelijkt ingrepen, bouwtijd en ruimtebeslag | Knooppunt-rand-netwerkmodel op ENTSO-E/OSM-basis
+| Goederen- vs reizigersbaat | Alleen goederen (containers/BDF), geen reizigersvervoer | Alleen goederen (pallets/dozen, geen 40-ft zeecontainers) | Gemengd verkeer: reizigers en goederen (centrale TCO-grens) | Beoordeelt reizigers en goederen via gemeenschappelijke modules | Geen fysieke transport- of logistiekroutering
+| Sectorkoppeling & energie | Expliciet geïntegreerd: HVDC, PV op baan, cost_ledger scheidt kostensynergie en netinteractie | Secundair (lokale energie/warmte), geen bovenregionale HVDC-backbone | Geen gekoppelde HVDC-functie; reguliere spoorvoeding | Klimaatkosten (CO₂), maar geen gekoppelde netcongestiebeoordeling | Kernkracht: sectorkoppeling over 8760 u (stroom, warmte, H₂, opslag)
+| Economische methodiek | NKI/BCR gescheiden, 1,8 %/3,0 %, MC N=10.000, bouw-/reboundaftrek, verdisconteerde TCO | Privé-businesscase (CAPEX/OPEX, tarief), geen open MKBA | Gestandaardiseerde BVWP-MKBA (NKV > 1,0), hoge bouw-/tunnelkostengevoeligheid | Gouden standaard Duitse infra-MKBA (disconto 1,7 %, externe kosten) | Systeemkostenminimalisatie (CAPEX+OPEX, schaduwprijzen), geen vervoers-MKBA
+| Financiering & governance | SCE: tweetrapspool, tranches T0/T1/T2, uitvoerbare anti-overname-guards | Private AG (UGüTG), klassieke kapitaaldeelname | Begrotings-/EU-CEF-financiering door bond/DB/Tsjechië | Geen financierings- of eigendomsarchitectuur | Geen financierings-, tranche- of governancelaag
+| Modelklasse & reproduceerbaarheid | 100 % open source, node:test, fault injection, REPRODUCIBILITY.md, 7 talen | Propriëtaire studies/haalbaarheidsonderzoeken, geen open code | Publieke beoordelingen, maar niet reproduceerbaar als uitvoerbare repo | Publieke methodenhandboeken, propriëtaire verkeersmodellen | Open-science-gouden standaard: open Python-code en data
+| Belangrijkste beperking | Exogene verleggingsinvoer (geen vraagmodel); DC-OPF-snapshot i.p.v. 8760 u; TSB Cargo-parameters deels niet gevalideerd | Hoge tunnel-CAPEX, lange aanlooptijd, geen intermodale containers | Zeer lange bouw, kostenrisico’s (optimism bias), geen energiesynergie | Modelleert geen sectorkoppeling of coöperatieve risicoverdeling | Geen goederen-backpressure-, terminal- of vergunningsmodellering
+
+
+
+**Onderzoekslacune & positionering:****Flyvbjerg-realisme & standaard-MKBA-striktheid:** het paper volgt de methodische striktheid van BVWP/UBA-kaders (NKI/BCR-scheiding, bouwtijd, rebound, onzekerheid) en toont openlijk dat de geïsoleerde goederencorridor in de Monte-Carlo-mediane negatief wordt (Flyvbjerg optimism bias; standaard-MKBA `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`).**Verhoogde corridor & Pakket 0-pilotkern vs tunnel-CAPEX:** vergeleken met Cargo Sous Terrain vermijdt bundeling langs snelwegen extreme tunnel-CAPEX en maakt containercompatibiliteit en een startbare pilotkern zonder voorafgaande volledige uitbouw mogelijk.**cost_ledger-boekhoudidentiteit vs 8760-u unit commitment:** tegenover PyPSA-Eur claimt de DC-OPF/PTDF-kern geen chronologische 8760-u-optimalisatie; de bijdrage is de exacte dubbeltellingvrije boekhoudidentiteit die kostensynergie en fysieke netinteractie scheidt `src_pypsa_eur_hoersch_2018`.**Ostrom-governance als uitvoerbare code:** terwijl polycentrische governance-literatuur participatie vooral kwalitatief beschrijft, vertaalt het model tranchestaffel, transfer reset, art. 59 SCE-verordening en 10 %-core-cap naar deterministisch testbare invarianten, gehard tegen fault injection `src_ostrom_1990_commons`.
+
+**Positionering in het Europese TEN-T-infrastructuurlandschap (stand 2026):** een Europese goederen- en HVDC-backbone mag niet worden gepland tegen grote projecten die al in aanbouw zijn, maar moet strikt **complementair** passen in de herziene TEN-T-architectuur (verordening (EU) 2024/1679). De inventarisatie scheidt corridors waaraan alleen wordt aangesloten van structurele knelpunten waar een verhoogd, spoorwijdte-onafhankelijk TSB+HVDC-systeem een echt systeemvoordeel levert `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`.
+
+
+
+| Groot project / corridor | Projectstand (eind 2026) | Strategische positionering voor TSB Europa-Backbone |
+|---|---|---|---|---|---|
+| Canal Seine-Nord Europe (Frankrijk) | Bouw actief (sluizen Montmacq/Oisy-le-Verger, Somme-kanaalbrug gegund); ingebruikname 2033–2034 | Geen parallelle bouw, maar interface: West-Europa versterkt de waterweg Parijs–Noordzeehavens; TSB vult aan in het Midden-Europese binnenland als snelle, droogtebestendige dwarsverbinding.
+| Rail Baltica (Baltisch–Polen) | Meer dan 40 % (~270 km) van de fase-1-hoofdlijn in aanbouw/aanbestedingsrijp; realistisch exploitatie doel in sept. 2026 verschoven naar EU-begrotingskader 2028–2034 (formele EU-deadline 2030) | Aansluitknooppunt & kostenreferentie: toont tijd- en kostenrisico’s van klassieke nieuwe lijnen (optimism bias volgens Flyvbjerg). TSB bouwt niet parallel maar sluit via Poolse knooppunten (bijv. Warschau/Krakau) aan op het normaalspoornet.
+| Lissabon–Madrid & Italiaanse laars | Focus op nationale hogesnelheids-, gemengd verkeer- en spoorwijdtelacunes | Beperkte meerwaarde voor kernfasen: ondergeschikt voor de Beiers–Midden-Europese knelpuntas; in Italië blijft vooral de Alpenovergang naar Noord-Adriatische havens (Triëst/Koper) relevant.
+| Rijn–Donau & Oostzee–Zwarte Zee–Egeïsche Zee (Roemenië, Moldavië, Oekraïne/Odessa) | Sinds TEN-T-herziening officieel aangesloten via Lviv–Odessa en Boekarest–Chișinău–Odessa; Moldavië 98 % breedspoor (1520 mm) en niet geëlektrificeerd; JASPERS schat 1435 mm-backbone voor Oekraïne/Moldavië op € 11,5–15 mld; haalbaarheidsstudie Ungheni–Chișinău pas begin 2028 | Grootste strategische langetermijnhefboom (perspectief 2035+): sluit de structurele breuken waar conventioneel spoor en binnenvaart decennia falen (spoorwijdtesprong 1435/1520 mm + laagwater Donau).
+
+
+
+**Complementariteitsregel: gaten dichten in plaats van parallel bouwen:** **(1) Kortetermijnkern (Pakket 0 Beieren):** onmiddellijke ontlasting lokale knelpunten (Feucht/A6, bayernhafen Neurenberg/GVZ) en weeronafhankelijke overbrugging van de laagwater- en sluisgevoelige boven-Donau tot Regensburg. **(2) Midden-Europees kruis (fasen 1–5):** bundeling langs overbelaste TEN-T-snelwegen richting Praag, Wenen en Boedapest met aansluiting op bestaande spoor- en waterweghubs – zonder redundante parallelle bouw naast Canal Seine-Nord Europe of Rail Baltica. **(3) Langetermijnoptie zuidoost & Zwarte Zee (2035+):** richting Zwarte Zee maakt de Donau een lange omweg via de IJzeren Poort, lijdt onder klimaatgestuurde laagwater en eindigt in de ecologisch gevoelige Donau-delta. Een latere zuidoostelijke tak via Regensburg → Wenen/Boedapest → Roemenië (Constanța) of als directe Donau-shortcut via Moldavië naar Odessa biedt drie structurele voordelen: **spoorwijdte-onafhankelijkheid** (geen miljardenknelpunt ombouw 1435/1520 mm, omdat TSB geen conventioneel wiel-rail gebruikt), **weer- en klimaatbestendigheid** (jaarrond planbare containerdoorvoer onafhankelijk van waterstanden en sluizen) en **gesynchroniseerde energiesectorkoppeling** (meegelegde HVDC versterkt de sinds 2022 bestaande synchronisatie van Oekraïne–Moldavië met ENTSO-E) `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`.
+
+**Methodologische afbakening van de businesscase:** de zuidoost/Zwarte Zee-verbinding (Roemenië, Moldavië, Odessa) is **bewust geen deel van de kortetermijn-businesscase van Pakket 0** en gaat niet in de deterministische NKI/BCR- of Monte-Carlo-cijfers van de pilotkern. Zij dient uitsluitend als gedocumenteerde **strategische uitbouwoptie** binnen het Europese TEN-T- en wederopbouwperspectief, waarvoor Pakket 0 de technisch en coöperatief beproefde toolkit levert.
+
+### Quellen der Standardliteratur und Projektstände
+
+`src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`, `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`. Reproduktion: `python3 scripts/run_uncertainty.py` und `node --test tests/simulation.test.mjs`.

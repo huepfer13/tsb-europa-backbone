@@ -190,3 +190,7 @@ Dla wkładu: `P_energy = units × energy_factor(aktor) × early_bonus(miesiące)
 4. **Przygotowanie finansowania pilotażowego** dla P1, P4a, P4b i super-węzła Norymberga/Feucht; sprawdzenie wniosku CEF i krajowych ram dotacyjnych.
 5. **Ustanowienie koncepcji danych i monitoringu** z Autobahn GmbH, DB InfraGO, portami i krajami, aby każdy etap rozbudowy pozostał mierzalny.
 6. **Instytucjonalizacja dialogu ze Szwajcarią** i uzgodnienie standardów transgranicznych z UE/TEN-T.
+
+> **Ramowanie M7: `reliefRules` i `tsbShiftPct` to egzogeniczne wejścia przeniesienia (scenariusza), nie endogeniczny model popytu, wyboru trasy czy elastyczności; model deterministycznie sprawdza routing, łączenie, fizyczną przepustowość krawędzi, wąskie gardła i przeciwciśnienie.**
+
+> **Artefakty governance/prawne (nie porada prawna): `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.**

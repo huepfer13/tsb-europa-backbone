@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Simulatie en welvaartsmodel
 
-> **Leididee:** Een eerlijke planning toont niet alleen groene balken. Het model maakt naast ontlasting ook **trechtereffecten, terminaltegendruk, rebound en N-1-uitvallen** zichtbaar en vult deze aan met een gravitatiemodel van regionale welvaartseffecten op NUTS-2-niveau.
+> **Leididee:** Een transparante scenario-simulatie toont niet alleen groene balken. Het model maakt naast ontlasting ook **trechtereffecten, terminal-backpressure, rebound en N-1-uitvallen** zichtbaar en vult deze aan met een zwaartekrachtmodel van regionale welvaartseffecten op NUTS-2-niveau (PPS-indexpunten, niveaueffect).
 
 ## 1. Van lineaire ontlasting naar stroomsimulatie
 
@@ -33,18 +33,22 @@ Voor elke snelweg `h` en fase `s` met jaar `Y(s)` geldt:
 
 De **live-factor** komt uit `live_snapshot.json` (module A): hij ligt tussen 0,70 en 1,00 en schaalt de beschikbare wegcapaciteit. Een factor van 0,88 betekent dat 12 % van de capaciteit door bouwplaatsen/waarschuwingsmeldingen is gebonden; de belasting zonder en met TSB stijgt dienovereenkomstig. Niet-Duitse corridors zonder live-feed blijven op 1,00. Als het selectievakje is uitgeschakeld, wordt voor alle corridors 1,00 gebruikt.
 
+### 2.1 M7-kadering: exogene verleggingsinvoer in plaats van vraagsimulatie
+
+`reliefRules` (`data/highways.json`) en `tsbShiftPct` zijn **exogene verleggingsinvoer (scenario-inputs)** – geen endogeen vraag-, routekeuze- of elasticiteitsmodel. Voor deze invoer toetst het model deterministisch routing, bundeling, fysieke randcapaciteit, knelpunten en backpressure. Deze scenario-envelope sluit aan op empirische literatuur over prijs- en verleggingselasticiteiten (`src_uba_texte_50_2022`, `src_svr_jg_2024_25`); het verkeersdeel is uitdrukkelijk geen Wardrop- of elasticiteitsevenwicht.
+
 ## 3. Graafopbouw en N-1-storingstest
 
 - **Knooppunten:** 41 terminals; afzonderlijke ruithoeken zonder terminal (bijv. het Atlantische tussenpunt van de Z7-/Z6-ruit) worden als synthetische knooppunten gevoerd.
 - **Randen:** Elke actieve pilotlijn, dwarsverbinding en **elke afzonderlijke ruiterand** (tussen opeenvolgende coördinaten) is een logische rand. Liggen meerdere lagen op dezelfde fysieke verbinding (bijv. P1 en de Z1-rand Dresde–Praag), dan worden zij tot **één fysieke rand** met meerdere referenties samengevoegd.
-- **Capaciteit:** `cap_h = 15.000 + 52 × Lengte_km` vrachtwageenheden/dag (modelaanname `src_15`). De capaciteit is daardoor voor korte aanvoerlijnen krap en voor lange ruiteranden ruimer.
+- **Capaciteit:** Fysiek afgeleid van de gedocumenteerde TSB Cargo-prestatie: `180 containers/h · richting × 24 u × 2 richtingen = 8.640 containers/dag`; bij `1,5 TEU/vrachtwagenequivalent` levert dat **`5.760 vrachtwagenequivalenten/dag per dubbelspoor`** (`src_01`). Een expliciete factor `tracks` werkt alleen bij meerporige modellering van een rand; er is geen verborgen lengteafhankelijkheid meer.
 - **Ankerrand:** Elke snelweg met stroomaanvraag wordt toegewezen aan de geometrisch meest gelijkende actieve TSB-rand (symmetrische gemiddelde afstand van de polylijnsteunpunten). De ankerkeuze is onafhankelijk van storingen, zodat een uitval ook echt dezelfde rand treft.
 - **Stroomlegging:** De stroom wordt op de ankerrand gelegd. Is deze of een eindterminal uitgevallen, dan zoekt Dijkstra een alternatieve route tussen de anker-eindknooppunten (N-1-omleiding via de aangrenzende randen van de ruit). Bestaat er geen route, dan valt de stroom terug op de snelweg (`spilledLkw`).
 - **Overloop:** Overschrijdt de som van de stromen de capaciteit van een rand, dan wordt deze iteratief evenredig naar de capaciteit getemperd; het niet-verlegbare deel wordt als `spilledLkw` weer aan de snelweg toegerekend. Overbelaste randen worden als `overloaded` gemarkeerd en in de popup/tooltip weergegeven.
 
 **Bediening:** In de modus „Storing testen (N-1)" schakelt een klik op een pilotlijn of dwarsverbinding de fysieke rand uit. Een klik op een ruiterand (polygooncontour) selecteert de dichtstbijzijnde ringrand. Een klik op een terminal schakelt de uitval ervan om. Uitvallen worden rood gestreept weergegeven; een nieuwe klik of „Standaardwaarden & alle storingen opheffen" zet ze terug. In embed-URL's kan een uitval via `fail=e_dd_prg` (Dresde–Praag), `pilot:P2`, `cell:Z1:0`, `brace:B3` of `terminal:NUE` vooraf worden ingesteld.
 
-**N-1-standaard (fase 5, `fail=e_dd_prg`):** bij `tsbShiftPct = 60` leiden DRS|NUE (85,7 %) en NUE|PRG (91,4 %) de stroom volledig om (`spill = 0`, `saved = 140.126` vrachtwagens/dag). Pas vanaf `tsbShiftPct = 70` bereikt NUE|PRG 100 % en ontstaat een spill van 1.952 vrachtwagens/dag.
+**N-1-standaard (fase 5, `fail=e_dd_prg`):** bij `tsbShiftPct = 60` wordt de stroom van MW2 omgeleid via de Boheemse ruit (`routeType = rerouted`). Door de bindende fysieke capaciteit worden 627 vrachtwagens/dag bediend en 11.881 vrachtwagens/dag spill (fase 5 totaal: `saved = 48.049`, `spill = 109.923`; zonder storing `saved = 57.716`, `spill = 99.182`). In fase 9 daalt de ontlasting onder N-1 van 90.202 naar 80.427 vrachtwagens/dag (spill 233.245). `pilot:P1` raakt dezelfde fysieke rand `DRS|PRG`.
 
 ## 4. Trechtereffect, tegendruk en rebound
 
@@ -69,7 +73,7 @@ De effectieve capaciteit is `max_teu_day × Overslagcapaciteit / 100`. Elke verl
 
 `Gesamt_TEU = baseline_teu_day + TSB_Zufluss_TEU`
 
-Overschrijdt `Gesamt_TEU` de effectieve capaciteit, dan geldt de terminal als **overbelast / tegendruk**: de marker schakelt naar waarschuwingsmagenta, de popup noemt belasting, toestroom, capaciteit en overschot. Het overschot `(Totaal_TEU − Capaciteit) / 1,5` wordt als extra vrachtwagenverdeelverkeer naar de twee dichtstbijzijnde snelwegen teruggeleid. Bij lage overslagcapaciteit (60 %) of hoge groei (+60 %) raken veel terminals in de tegendruk; bij 150 % overslagcapaciteit ontspannen ze. De standaardcapaciteiten zijn zo gekalibreerd dat in de volledige uitbouw (fase 9, standaardscenario) **twee terminals** (Dresde en Boedapest) licht overbelast zijn en de netbeheerders tot uitbreiding van de overslagtechniek dwingen.
+Overschrijdt `Gesamt_TEU` de effectieve capaciteit, dan geldt de terminal als **overbelast / tegendruk**: de marker schakelt naar waarschuwingsmagenta, de popup noemt belasting, toestroom, capaciteit en overschot. Het overschot `(Totaal_TEU − Capaciteit) / 1,5` wordt als extra vrachtwagenverdeelverkeer naar de twee dichtstbijzijnde snelwegen teruggeleid. Bij lage overslagcapaciteit (60 %) of hoge groei (+60 %) raken veel terminals in de tegendruk; bij 150 % overslagcapaciteit ontspannen ze. De standaardcapaciteiten zijn zo gekalibreerd dat bij volledige uitbouw (fase 9, standaardscenario) 0 terminals overbelast zijn, terwijl 18 TSB-randen op 5.760 vrachtwagenequiv./dag en 222.385 vrachtwagens/dag spill de fysieke capaciteitsbinding zichtbaar maken.
 
 ### 4.3 Reboundeffect
 
@@ -89,7 +93,7 @@ Voor elke snelweg geldt:
 
 De storykaart en het dashboard tonen deze drie getallen evenals het aantal overbelaste terminals, overbelaste TSB-randen en de som van de trechter-/rebound-/tegendrukvrachtwagens. De GeoJSON-export bevat alle simulatie waarden per feature (`sim_with_tsb_load_pct`, `sim_saved_lkw_per_day`, `backpressure`, `failed`, `load_lkw`, `utilization_pct` …).
 
-**Kalibratie (standaardwaarden, live-snapshot actief):** Fase 1 toont 4 ontlaste en 3 extra belaste snelwegen (trechter); fase 9 toont 18 ontlaste, 0 extra belaste snelwegen, 2 terminals met tegendruk en circa 282.000 bespaarde vrachtwagens/dag (incl. 10 % rebound). Zonder rebound en tegendruk ligt de modelwaarde op circa 315.000 vrachtwagens/dag. Deze waarden zijn deterministisch reproduceerbaar uit de gegevens en instellingen.
+**Kalibratie (standaardwaarden, live-snapshot actief, fysieke randcapaciteit 5.760 equiv. vrachtwagens/dag):** Fase 1: 4 ontlaste / 3 extra belaste snelwegen, `saved = 10.368`, `spill = 21.188`, trechter 5.184, rebound 1.728 vrachtwagens/dag, 3 overbelaste randen. Fase 5: 12 / 2, `saved = 57.716`, `spill = 99.182`, trechter 4.493, rebound 6.912, 12 overbelaste randen. Fase 9: 18 / 0, `saved = 90.202`, `spill = 222.385`, trechter 3.110, rebound 10.368, 18 overbelaste randen, 0 terminals met backpressure (TSB bedient 103.680 van 515.887 vrachtwagens/dag, −17,5 %). Waarden zijn deterministisch reproduceerbaar (tests: `tests/simulation.test.mjs`).
 
 ## 5. Live-datacollector (module A)
 
@@ -101,33 +105,13 @@ De corridorwaarde is het minimum van de toegewezen snelwegen; niet-Duitse corrid
 
 ## 6. Regionaal welvaarts- en pullmodel (NUTS-2)
 
-Databasis zijn 279 NUTS-2-regio's in continentaal Europa uit Eurostat GISCO (1:20 mln., 2021) met bbp per inwoner in KKS in % van het EU-27-gemiddelde (Eurostat `tgs00006`, jongste beschikbare waarde per regio, gegevensstand 2024; `src_10`). Regio's buiten de EU-27 (VK, CH, NO, Westelijke Balkan) hebben deels geen EU-27-vergelijkingswaarde; voor het gravitatiemodel wordt dan bij wijze van noodoplossing 100 % aangehouden. De laag wordt als subtiel choropleth (`fillOpacity` 0,26) **onder** de tracés en ruiten weergegeven.
+Databasis: 279 NUTS-2-regio’s in continentaal Europa uit Eurostat GISCO (1:20 mln., 2021) met bbp per inwoner in PPS (EU-27 = 100; Eurostat `tgs00006`, jongste beschikbare waarde, 2024; `src_10`). **226 regio’s** hebben een waarde; **53 regio’s zonder `gdp_pps`** (UK 41, CH 7, PT 3, NL 2) worden expliciet als `no_data` / `unclassified` gevoerd, **niet** stil op `g = 100` gezet en uitgesloten van de classificatiestatistiek (basis n = 226 van 279). Op de kaart blijven ze grijs. De laag wordt als subtiel choropleth (`fillOpacity` 0,26) **onder** tracés en ruiten weergegeven.
 
-**Model (deterministisch, `src_16`):** Voor elke regio `r` met bbp/KKS-index `g_r` en zwaartepunt `c_r` worden de haversine-afstanden tot alle actieve, niet-uitgevallen TSB-hubs `h` (aangesloten terminals) berekend.
+**Model (`src_16`):** voor elke regio `r` met bbp/PPS-index `g_r` en zwaartepunt worden haversine-afstanden tot alle actieve, niet-uitgevallen TSB-hubs `h` berekend. `d1, d2` zijn afstand tot dichtstbijzijnde en tweede hub; bereikbare economische massa `M_r = Σ(w_h · clamp(g_h/100; 0,4; 1,8) · e^(−d_h/600)) / Σ w_h` met hubgewicht `w_h = (superknooppunt ? 1,75 : 1) · (0,6 + 0,4 · pressure/5)`; `massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)`; `catchup = clamp((130 − g_r)/50; 0,35; 1,6)`; `maturity = actieve hubs / 41`; `stageScale = 0,40 + 0,60 · maturity`.
 
-- `d1, d2`: afstand tot de dichtstbijzijnde resp. op één na dichtstbijzijnde hub.
-- Bereikbare economische massa: `M_r = Σ (w_h · clamp(g_h/100; 0,4; 1,8) · e^(−d_h/600)) / Σ w_h`, met hubgewicht `w_h = (Superknooppunt ? 1,75 : 1) · (0,6 + 0,4 · pressure/5)` en `g_h` = bbp/KKS van de dichtstbijzijnde NUTS-2-regio van de hub.
-- Massa-amplitude: `massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)`.
-- Inhaalfactor: `catchup = clamp((130 − g_r)/50; 0,35; 1,6)` – structureel zwakkere regio's profiteren sterker.
-- Netwerkrijpheid: `maturity = aktive Hubs / 41`; `stageScale = 0,40 + 0,60 · maturity`.
+**Vloeiende 250 km-overgangsfunctie:** in plaats van een harde sprong bij 250 km wordt een cosinusramp over 200–300 km gebruikt: `w(d) = 1` voor `d ≤ 200 km`, `w(d) = 0,5 · (1 + cos(π · (d − 200)/100))` voor `200 < d < 300 km`, `w(d) = 0` voor `d ≥ 300 km`. De positieve pull-tak (`access = clamp(1 − 0,5 · d1/250; 0,35; 1,0)`, `localBonus = 1,0` tot 75 km, anders 0,85; `pull = 22 · access · localBonus · catchup · massAmp · stageScale`) en de negatieve zuigtak (`sog = 20 · clamp((d1 − 250)/500; 0, 1) · maturity · gFactor · (0,55 + 0,45 · massAmp)`) worden gewogen met `w(d1)` en `1 − w(d1)`. De transitaire aftrek tussen twee hubs loopt ook soepel via `1 − w(d2)`. Delta is begrensd op [−25; +25] **PPS-indexpunten (niveaueffect)** en afgerond op 0,1; `≥ +4` = inhaalimpuls, `≤ −3` = zuiging, anders neutraal. Continuïteit rond 250 km en `no_data`-uitsluiting zijn deterministisch getest in `tests/simulation.test.mjs`.
 
-**Binnen de 250-km-radius** (`d1 ≤ 250 km`, `<250-km-E-LKW-Regel`):
-
-`Zugang = 1 − 0,5 · d1/250` (1,0 bij de hub → 0,5 bij 250 km), `LocalBonus = 1,0` tot 75 km, anders 0,85.
-
-`Pull = 22 · Zugang · LocalBonus · catchup · massAmp · stageScale`
-
-Voor regio's **tussen twee hubs zonder eigen nabije hub** (`d1 > 90 km` en `d2 ≤ 250 km`) wordt een transit-aftrek `4,5 · maturity · (1 − (d2 − d1)/250)` afgetrokken (strohalmeffect in de tussenruimte).
-
-**Buiten 250 km:**
-
-`Sog = 20 · min(1; (d1 − 250)/500) · maturity · (0,65 + 0,35 · min(1,5; g_r/110)) · (0,55 + 0,45 · massAmp)`
-
-`Delta = clamp(positiver Impuls − Abschlag − Sog; −25; +25)`, afgerond op 0,1.
-
-**Classificatie:** `Delta ≥ +4` → inhaalsprong (groen/turkoois), `Delta ≤ −3` → leegloopdruk/strohalmeffect (rood/oranje), daartussen neutraal. In fase 0 zijn er geen actieve hubs, alle regio's zijn neutraal (delta 0). Met elke uitbouwfase groeit het aantal regio's in de inhaalradius; perifere gebieden zonder TSB-aansluiting (bijv. Scandinavië, Britse eilanden, delen van Zuidoost-Europa) vallen steeds meer onder de zuigkracht. De modus kan in de zijbalk worden omgeschakeld tussen **„Huidige welvaart (bbp/KKS)"** (choropleth volgens `g_r`) en **„TSB-pulleffect (delta)"**; de regio-popup toont naam, land, bbp/KKS, jaar, afstand tot de dichtstbijzijnde hub, pull-delta, classificatie en bereikbare economische massa.
-
-**Grenzen:** Het gravitatiemodel is een heuristisch scenario- en communicatiehulpmiddel. Het beeldt noch algemene evenwichts-, noch verleggings- of grondprijseffecten af; de centroïden zijn vlakzwaartepunten, geen bevolkingsgewogen centra; de coëfficiënten zijn instelbare modelaannames (`src_16`), geen econometrisch geschatte elasticiteiten.
+**Eenheid & duiding:** alle delta-waarden zijn **PPS-indexpunten (niveaueffect)**, geen groeivoeten of procentuele veranderingen. Fase 0: alle 226 dataregio’s neutraal (delta 0), 53 niet-geclassificeerd. Fase 9 (live-snapshot): 163 inhaling, 31 neutraal, 32 zuiging; gem. delta +6,06 PPS-indexpunten (basis n = 226). Het model is een heuristisch scenario- en communicatiehulpmiddel, geen algemeen evenwichts- of econometrisch model.
 
 ## 7. Gegevens- en bronbinding
 

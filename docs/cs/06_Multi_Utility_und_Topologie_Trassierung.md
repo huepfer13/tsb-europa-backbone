@@ -58,6 +58,12 @@ Kalkulačka v `paper.html` nabízí tři zaškrtávací pole: **Výnosy z FV**, 
 
 **Nápověda ke čtení:** Výnosy z FV a tmavého vlákna jsou soukromé výnosy a zlepšují návratnost a TCO; v BCR se navíc neúčtují jako společenský přínos. Spolufinancování HVDC naopak snižuje čistý CAPEX, který má nést veřejnost/operátor, a zlepšuje tak i hodnotu BCR. S 25 % rizikovým bufferem zůstává ekonomická výhodnost nadále citlivá (`computed_results.multi_utility.all_on_with_risk_buffer` v `data/cost_model.json`).
 
+### 1.7 Jednotný rizikový buffer, poctivý režim a diskontované TCO (Vlna B)
+
+25% rizikový buffer se jednotně vztahuje na **celý základní CAPEX vč. uzlů**: P1 = (150 km × 22,5 mil. €/km + 2 × 150 mil. €) × 1,25 = **4 593,75 mil. €** (netto po 300 mil. € spolufinancování HVDC 4 293,75 mil. €; OPEX 94,46 mil. €/rok; návratnost 53,9 let; TCO 60 let 8 404,5 mil. €; NKI −755,1 mil. €).
+
+Kalkulačka odděluje **NKI (mil. €)** a **BCR (poměr přínosů/nákladů)** a vedle hrubé reference ukazuje **poctivý režim** (rebound 10 %, odpočty stupně 9 vč. rebound 13,36 %, výstavba 3,5 roku, volitelný ramp-up 3 roky). Diskontované TCO (1,8 %): TSB **6 627 mil. €** vs železnice **17 971 mil. €** = **+11,3 mld. €** (nediskontovaně +16,6 mld. €); symetrická citlivost OPEX 2,2 % vs 2,2 % p.a. = **+7,25 mld. €**. Přínosy osobní dopravy NBS Drážďany–Praha nejsou zahrnuty (hranice srovnání).
+
 ## 2. Geologicko-topologické vrstevnicové trasování (varianta B)
 
 ### 2.1 Technický rozdíl oproti konvenční železnici
@@ -94,3 +100,5 @@ Geometrie v `data/route_variants.json` jsou zvlněné, topografii přizpůsoben�
 | `data/cost_model.json` → `computed_results.multi_utility` | Scénáře (FV, HVDC, vlákno, všechny tři, s rizikovým bufferem) | `src_17`, `src_18` |
 | `paper.html` | Podkapitola „Multi-utility infrastrukturní koridor“ a zaškrtávací pole kalkulačky | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | Tento dokument | – |
+
+> **Rámec M7: `reliefRules` a `tsbShiftPct` jsou exogenní přesunové vstupy (scénářové vstupy), nikoli endogenní model poptávky, volby trasy či elasticity; model deterministicky ověřuje routing, sdružování, fyzikální kapacitu hran, úzká místa a zpětný tlak.**

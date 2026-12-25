@@ -62,7 +62,7 @@
     "9": {
       "title": "Pełna rozbudowa kolczugi: Bałkany–Morze Egejskie i poprzeczki",
       "desc": "BILK Budapeszt, Belgrad Makiš, Sofia-West, Port of Piraeus (PCT) i Constanța CSCT podłączają Europę Południowo-Wschodnią; wszystkie ukośne poprzeczki zagęszczające wchodzą do sieci.",
-      "relief": "Wszystkie 41 terminali są podłączone – w pełnej rozbudowie z autostrad schodzi 282 278 ciężarówek/dzień (wartość symulacyjna z rebound i przeciwciśnieniem); wolumen obsługiwany przez TSB: 326 060 ciężarówek/dzień z 515 887 wszystkich ciężarówek/dzień (−54,7 %)."
+      "relief": "Wszystkie 41 terminali są podłączone – w pełnej rozbudowie (etap 9) z autostrad schodzi 90 202 ciężarówek/dzień (fizyczna przepustowość krawędzi 5 760 ekw. ciężarówki/den na podwójny tor, w tym 10 % rebound); wolumen obsługiwany przez TSB: 103 680 ciężarówek/dzień z 515 887 wszystkich (−17,5 %), spill 222 385 ciężarówek/dzień, 18 przeciążonych krawędzi."
     }
   },
   "variants": {
@@ -153,7 +153,17 @@
     "src_23": "EN",
     "src_24": "EN",
     "src_25": "EN",
-    "src_26": "EN"
+    "src_26": "EN",
+    "src_bvwp2030_methodenhandbuch": "DE",
+    "src_flyvbjerg_2003_megaprojects": "EN",
+    "src_ostrom_1990_commons": "EN",
+    "src_uba_texte_50_2022": "DE",
+    "src_svr_jg_2024_25": "DE",
+    "src_pypsa_eur_hoersch_2018": "EN",
+    "src_tent_reg_2024_1679": "DE",
+    "src_scsne_2026": "FR",
+    "src_rail_baltica_2026": "EN",
+    "src_jaspers_eib_ua_md_2023": "EN"
   },
   "sourceContext": {
     "src_01": "TSB Cargo: 150 km/h, 180 kontenerów/h na kierunek, udokumentowane do ~50 km; 10 % nachylenia, promień 45 m, 3,3/4,2 kWh/km i 0,27/0,87 €/km to wartości referencyjne pasażerskie/tramwajowe – przeniesienie na cargo otwarte (H2).",
@@ -182,7 +192,17 @@
     "src_23": "CINEA: ENPV i kontrafaktyka",
     "src_24": "EC CBA: stopa dyskontowa 3 %",
     "src_25": "ENTSO-E TYNDP: PTDF, N-1, EENS",
-    "src_26": "DfT: popyt indukowany, elastyczność ~0,2"
+    "src_26": "DfT: popyt indukowany, elastyczność ~0,2",
+    "src_bvwp2030_methodenhandbuch": "BVWP 2030 Methodenhandbuch: NKI/NKV, dyskonto 1,7 %, ocena budowy/ramp-up",
+    "src_flyvbjerg_2003_megaprojects": "Flyvbjerg et al. (2003): optimism bias, przekroczenia kosztów, Reference Class Forecasting",
+    "src_ostrom_1990_commons": "Ostrom (1990): governance policentryczne, zasady własności kolektywnej",
+    "src_uba_texte_50_2022": "UBA Texte 50/2022: elastyczności cenowe transportu towarowego, granice egzogenicznych reliefRules",
+    "src_svr_jg_2024_25": "SVR Jahresgutachten 2024/25: wąskie gardła infrastruktury, ograniczona przenośność",
+    "src_pypsa_eur_hoersch_2018": "Hörsch et al. (2018): PyPSA-Eur, 8760-h sprzężenie sektorowe vs. snapshot DC-OPF",
+    "src_tent_reg_2024_1679": "Rozporządzenie TEN-T (UE) 2024/1679: korytarze Morze Bałtyckie–Czarne–Egejskie i Ren–Dunaj, Lwów–Odessa, Bukareszt–Kiszyniów–Odessa.",
+    "src_scsne_2026": "Canal Seine-Nord Europe: budowa trwa, uruchomienie 2033–2034; komplementarny, bez równoległej budowy.",
+    "src_rail_baltica_2026": "Rail Baltica: >40 % etapu 1 w budowie, cel eksploatacji 2028–2034; ryzyko kosztów/czasu wg Flyvbjerga, podłączyć bez duplikacji.",
+    "src_jaspers_eib_ua_md_2023": "JASPERS/KE/EBI: Ukraina/Mołdawia szkielet 1435 mm 11,5–15 mld €; Mołdawia 98 % szeroki tor 1520 mm, niezelektryfikowana; studium Ungheni–Kiszyniów 2028."
   },
   "powerNames": {
     "hvdc_suedlink": {

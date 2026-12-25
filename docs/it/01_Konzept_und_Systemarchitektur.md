@@ -10,7 +10,7 @@ Il **TSB Europa-Backbone** utilizza il **TSB (Transport System Bögl)** come tec
 
 **Obiettivi al 2055**
 
-- Trasferimento di **282.278 viaggi di camion al giorno** (volume servito da TSB: 326.060 su 515.887 camion/giorno, −54,7 %) sul backbone TSB (valore simulato fase 9, 2055, incl. rebound e contropressione).
+- Trasferimento di **90.202 viaggi di camion al giorno** (volume servito da TSB: 103.680 su 515.887 camion/giorno, −17,5 %) sul backbone TSB (valore simulato fase 9, 2055, capacità fisica degli archi 5.760 equiv. camion/giorno per doppio binario, incl. rebound 10 %; spill 222.385 camion/giorno).
 - Collegamento di tutti i **41 punti reali di trasbordo merci** in 16 paesi.
 - Realizzazione di **10 macro-rombi non riempiti**, **11 tratte pilota** (da P1 a P10, incl. P4a/P4b) e **8 traverse/raccordi di adduzione** con circa 21.800 km di lunghezza aggiuntiva di tratte e perimetri dei rombi.
 - **Nessuna concorrenza** con la rete ferroviaria TEN-T, le vie navigabili e il cabotaggio marittimo: queste reti costituiscono il patrimonio intangibile e vengono utilizzate miratamente come raccordi.
@@ -123,3 +123,5 @@ Il modello è uno strumento trasparente di pianificazione e comunicazione, non u
 4. **Accesso aperto:** via di corsa e mercato degli slot sono aperti a tutti gli operatori autorizzati.
 5. **Dimostrazione prima della scalatura:** ogni fase di espansione prevede criteri misurabili di interruzione e proseguimento (alleggerimento dei camion, disponibilità, costo per km-container, sicurezza, accettazione).
 6. **Apertura tecnologica verso i partner:** TSB è la tecnologia portante; le interfacce con ferrovia, acqua, strada e rete energetica restano standardizzate e aperte.
+
+> **M7 framing:** `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; for these inputs the model deterministically tests routing, bundling, physical edge capacity (5,760 truck equiv./day per double track), bottlenecks and backpressure.

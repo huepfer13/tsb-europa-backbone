@@ -151,3 +151,5 @@ The model is a **DC power-flow approximation** with rounded capacities and synth
 | `scripts/fetch_live_power.py` | `power_snapshot` in `data/live_snapshot.json` incl. fallback | `src_20` |
 | `js/power_simulation.js` | B-theta flow, sector coupling, curtailment, redispatch, N-1 | `src_01`, `src_18`, `src_20`, `src_21`, `src_22` |
 | `docs/07_Stromverbund_und_HGUE_Simulation.md` | This document | – |
+
+> **M7 framing: `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; the model deterministically tests routing, bundling, physical edge capacity, bottlenecks and backpressure.**

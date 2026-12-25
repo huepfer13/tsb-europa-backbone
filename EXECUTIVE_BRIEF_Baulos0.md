@@ -1,7 +1,7 @@
 # EXECUTIVE BRIEF: TSB EUROPA-BACKBONE – BAULOS 0 (NUKLEUS BAYERN)
 **Automatisierter Güter- und Stromkorridor entlang bestehender Autobahnen – finanziert als Bürger- und Unternehmensgenossenschaft**
 
-*Stand: Release v1.1.0 (Open-Source, deterministisch verifiziert) | Zielgruppe: Politik, Kommunen, Kammern & Verbände in Bayern*
+*Stand: Release v1.2.0 (Open-Source, deterministisch verifiziert) | Zielgruppe: Politik, Kommunen, Kammern & Verbände in Bayern*
 
 ---
 
@@ -45,14 +45,22 @@ Wer frühes Entwicklungs- und Baurisiko trägt, wird besser gestellt als späte 
 3. **SCE-Stimmrechtsdeckel (Macht-Schutz):** Nach Art. 59 SCE-VO gilt „Ein Mitglied, eine Stimme“ (bzw. streng gedeckelte Mehrstimmrechte bis maximal 5 Stimmen). Selbst hohe T2-Kapitalanteile können weder Satzung noch Maut- oder Open-Access-Regeln kippen.
 4. **Cashflow-Vorrang & 10-%-Core-Cap:** Im stabilen Energie-Topf werden T0 und T1 vorrangig bedient. Spätes T2-Kapital ist auf maximal **10 %** des direkten Energie-Topfs je Segment gedeckelt; Überschüsse fließen anteilig an die Pioniere, Landbesitzer und Kommunen im selben Segment.
 
-### Wissenschaftliche Transparenz & Nachprüfbarkeit (Release `v1.1.0`)
+### Wissenschaftliche Transparenz & Nachprüfbarkeit (Release `v1.2.0`)
 Anders als klassische Konzeptpapiere ist das gesamte Rechen- und Finanzierungsmodell öffentlich einsehbar und **vollständig deterministisch reproduzierbar**:
 
-* **Offenes Repository & Release:** [GitHub Release v1.1.0](https://github.com/huepfer13/tsb-europa-backbone/releases/tag/v1.1.0) (Commit `7a3397c`)
+* **Offenes Repository & Release:** [GitHub Release v1.2.0](https://github.com/huepfer13/tsb-europa-backbone/releases/tag/v1.2.0)
 * **Geprüfte Modellhygiene:** Automatisierte Tests gegen Doppelzählung (`double_counting_guard`), strikte Trennung von Pilot-Baulogistik (`pilot_only`) und europäischem Regel-CAPEX (`22,5 Mio. €/km`), geprüfte Quellen-Provenance (`27/27` Quellen) sowie vollständige Dokumentation in **7 europäischen Sprachen**.
 * **Reproduktionsleitfaden für Fachreferate & Gutachter:** Siehe `REPRODUCIBILITY.md` im Repository – inklusive interaktiver Karte mit zuschaltbarem **Baulos-0-Layer** (`0a` / `0b` / Gesamt-Nukleus).
 
 ---
+
+### Ehrliche Wirtschaftlichkeits-Einordnung (Welle A–C)
+
+* **NKI/BCR getrennt:** Der publizierte Brutto-Punktwert P1 liegt bei **+360,6 Mio. €** (BCR 1,054) – das ist der günstigste Rand der eigenen 10.000-Läufe-Monte-Carlo-Verteilung (Median **−1.126 Mio. €**, P(NKI > 0) = 23,4 %; mit 25 % Risikopuffer nur 5 % bzw. nach einheitlicher Pufferbasis 4,3 %). Als **isoliertes Güterprojekt** ist der NKI in der Mehrzahl der Modellwelten negativ.
+* **Ehrlicher Modus:** Mit 10 % Rebound **−338 Mio. €**, mit Stufe-9-Abzügen inkl. Rebound **−573 Mio. €**, mit 3,5 Jahren Bauzeit **−62,3 Mio. €** (kombiniert −939 Mio. €); optionaler Ramp-up verschärft weiter.
+* **Diskontierter TCO (1,8 %):** TSB **6.627 Mio. €** vs. Schiene **17.971 Mio. €** = **+11,3 Mrd. €** (undiskontiert +16,6 Mrd. €); symmetrische OPEX-Sensitivität 2,2 % vs. 2,2 % p.a. = **+7,25 Mrd. €**. Der Personenverkehrsnutzen der NBS Dresden–Prag ist im Güter-Rechner nicht enthalten (Vergleichsgrenze).
+* **Tragfähigkeit & Physik:** Die wirtschaftliche Tragfähigkeit hängt zentral an **Sektorkopplung (Energie-Topf/HGÜ)**, Bündelung und dem stufenweisen Pilotstart (Baulos 0); die Simulation nutzt eine physikalische Kantenkapazität von **5.760 LKW-Äq./Tag je Doppelspur** (180 Container/h·Richtung) und weist Engpässe/Backpressure offen aus (Stufe 9: Spill 222.385 LKW/Tag, 18 überlastete Kanten).
+* **Governance & Zitierbarkeit:** `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md` strukturieren Satzung, Recht und Interessenbekundung (keine Rechtsberatung); `CITATION.cff` liefert Zitiermetadaten (Working Paper 2.0). Portal/Dashboard-Deeplink: `map.html?lang=de&focus=baulos0&sce_cap=5`.
 
 ### Empfohlener nächster Schritt für Gesprächspartner
 * **Kommunen & Landkreise (Raum Neumarkt / Feucht / Nürnberg / Regensburg):** Gemeinsame Prüfung der Trassenbündelung und kommunaler Tranche-0-Beteiligungsoptionen.

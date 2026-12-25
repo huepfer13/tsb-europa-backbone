@@ -62,7 +62,7 @@
     "9": {
       "title": "Déploiement complet du maillage : Balkans–Égée et traverses",
       "desc": "BILK Budapest, Beograd Makiš, Sofia-West, Port of Piraeus (PCT) et Constanța CSCT raccordent l’Europe du Sud-Est ; toutes les traverses diagonales de densification rejoignent le réseau.",
-      "relief": "Les 41 plateformes de transbordement sont raccordées – au déploiement complet, 282 278 poids lourds/jour sont retirés de l'autoroute (valeur simulée incluant rebond & contre-pression) ; volume desservi par TSB : 326 060 poids lourds/jour sur 515 887 au total (−54,7 %)."
+      "relief": "Les 41 plateformes de transbordement sont raccordées – au déploiement complet (étape 9), 90 202 poids lourds/jour sont retirés de l'autoroute (capacité physique des arêtes 5 760 équiv. PL/jour par double voie, incl. rebond 10 %) ; volume desservi par TSB : 103 680 poids lourds/jour sur 515 887 au total (−17,5 %), spill 222 385 PL/jour, 18 arêtes surchargées."
     }
   },
   "variants": {
@@ -153,7 +153,17 @@
     "src_23": "EN",
     "src_24": "EN",
     "src_25": "EN",
-    "src_26": "EN"
+    "src_26": "EN",
+    "src_bvwp2030_methodenhandbuch": "DE",
+    "src_flyvbjerg_2003_megaprojects": "EN",
+    "src_ostrom_1990_commons": "EN",
+    "src_uba_texte_50_2022": "DE",
+    "src_svr_jg_2024_25": "DE",
+    "src_pypsa_eur_hoersch_2018": "EN",
+    "src_tent_reg_2024_1679": "DE",
+    "src_scsne_2026": "FR",
+    "src_rail_baltica_2026": "EN",
+    "src_jaspers_eib_ua_md_2023": "EN"
   },
   "sourceContext": {
     "src_01": "TSB Cargo : 150 km/h, 180 conteneurs/h par sens, documenté jusqu'à ~50 km ; 10 % de pente, rayon 45 m, 3,3/4,2 kWh/km et 0,27/0,87 €/km sont des valeurs passagers/tram – transposition cargo ouverte (H2).",
@@ -182,7 +192,17 @@
     "src_23": "Guide CINEA : ENPV et contrefactuel",
     "src_24": "Guide EC-CBA : taux d’actualisation de 3 %",
     "src_25": "ENTSO-E TYNDP : PTDF, N-1, EENS",
-    "src_26": "DfT : demande induite, élasticité ~0,2"
+    "src_26": "DfT : demande induite, élasticité ~0,2",
+    "src_bvwp2030_methodenhandbuch": "Manuel méthodologique BVWP 2030 : NKI/NKV, actualisation 1,7 %, évaluation construction/ramp-up",
+    "src_flyvbjerg_2003_megaprojects": "Flyvbjerg et al. (2003) : optimism bias, dépassements de coûts, reference class forecasting",
+    "src_ostrom_1990_commons": "Ostrom (1990) : gouvernance polycentrique, règles de propriété collective",
+    "src_uba_texte_50_2022": "UBA Texte 50/2022 : élasticités-prix du fret, délimitation des reliefRules exogènes",
+    "src_svr_jg_2024_25": "Rapport annuel SVR 2024/25 : goulots d’étranglement, report modal limité",
+    "src_pypsa_eur_hoersch_2018": "Hörsch et al. (2018) : PyPSA-Eur, couplage sectoriel 8760 h vs snapshot DC-OPF",
+    "src_tent_reg_2024_1679": "Règlement RTE-T (UE) 2024/1679 : corridors Baltique–mer Noire–Égée et Rhin–Danube, Lviv–Odessa, Bucarest–Chișinău–Odessa.",
+    "src_scsne_2026": "Canal Seine-Nord Europe : chantier actif, mise en service 2033–2034 ; complémentaire, sans construction parallèle.",
+    "src_rail_baltica_2026": "Rail Baltica : >40 % de la phase 1 en travaux, mise en service visée 2028–2034 ; risque coûts/délais Flyvbjerg, se raccorder sans dupliquer.",
+    "src_jaspers_eib_ua_md_2023": "JASPERS/CE/BEI : dorsale Ukraine/Moldavie 1435 mm 11,5–15 Md€ ; Moldavie 98 % voie large 1520 mm, non électrifiée ; étude Ungheni–Chișinău 2028."
   },
   "powerNames": {
     "hvdc_suedlink": {

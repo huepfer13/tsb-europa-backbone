@@ -12,25 +12,29 @@
 
 **Chiarimento:** il modello di traffico (`js/simulation.js`) è un'**euristica deterministica di scenario e comunicazione** – non un equilibrio utente di Wardrop, non un modello di coda (M/D/c) e non un modello stocastico della domanda. Il modello elettrico (`js/power_core.mjs` con strato di compatibilità UMD `js/power_simulation.js`) utilizza dal M2 un calcolo DC di rete basato su PTDF tramite `B_red`, LODF/ricostruzione N-1, protezione EENS/VoLL e quattro controfattuali; resta un modello deterministico di pianificazione, non un calcolo dei flussi di carico dei gestori di rete. L'attualizzazione all'1,8 % del calcolatore è una preferenza temporale reale volutamente bassa; il benchmark EC/CINEA del 3 % (economico) rispettivamente 4 % (finanziario) viene indicato come banda di sensibilità 1,8–3,0 % (`src_23`, `src_24`).
 
+**Inquadramento M7:** `reliefRules` (`data/highways.json`) e `tsbShiftPct` sono **input esogeni di trasferimento modale (input di scenario)**, non un modello endogeno di domanda, scelta di percorso o elasticità; per questi input il modello verifica deterministicamente routing, aggregazione, capacità fisica degli archi (5.760 equiv. camion/giorno per doppio binario), colli di bottiglia e contropressione. L’inquadramento segue la letteratura sulle elasticità (`src_uba_texte_50_2022`, `src_svr_jg_2024_25`).
+
+**Unità NUTS pull & no_data:** 279 regioni NUTS-2, di cui 226 con valore PIL/PPS; 53 senza `gdp_pps` (UK 41, CH 7, PT 3, NL 2) sono esplicitamente `no_data`/`unclassified`, non impostate silenziosamente a `g = 100` ed escluse dalla statistica di classificazione (base n = 226). Delta è espresso esclusivamente in **punti indice PPS (effetto di livello)**, non tassi di crescita. La soglia dura di 250 km è sostituita da una rampa coseno continua 200–300 km; prove in `tests/simulation.test.mjs`.
+
 ## 2. Analisi di incertezza Monte-Carlo (M1)
 
 `scripts/run_uncertainty.py` (libreria standard di Python) legge `config/model_runs.json` e `data/cost_model.json`, estrae **N = 10.000** campioni con seed fisso `20261225` (Latin Hypercube + Gauss copula, ranghi correlati Cholesky) e scrive `data/uncertainty_summary.json`.
 
 **Distribuzioni e correlazioni (estratto):** CAPEX/km triangolare (18; 22,5; 35) Mio. €; quota di trasferimento Beta(14,8; 6,4) limitata a 20–85 % (media ≈ 0,70, P05/P95 ≈ 52,7/84,7 %); prezzo CO₂ triangolare (150; 300; 400) €/t; tasso di sconto uniforme 1,8–3,0 %; prezzo di tratta triangolare (20; 26; 35) ct/km; tasso OPEX triangolare (1,6; 2,2; 3,0) %; fattori multi-utility per co-finanziamento HVDC (0,5–1,5), FV (0,8–1,2) e dark fiber (0,625–1,75). Correlazioni tra cui CAPEX↔OPEX (+0,35), CAPEX↔fattore HVDC (+0,25), trasferimento↔prezzo di tratta (−0,35), prezzo CO₂↔prezzo di tratta (+0,20).
 
-**Verifica deterministica di riproduzione (superata):** CAPEX base 3.675,0 Mio. €, ammortamento 54,6 anni, TCO 8.526,0 Mio. €, BCR +360,6 Mio. €; tutte e tre le opzioni multi-utility: CAPEX netto 3.375,0 Mio. €, ammortamento 33,8 anni, TCO 6.273,0 Mio. €, BCR +901,6 Mio. €; tutte e tre le opzioni + 25 % di buffer di rischio: CAPEX netto 4.218,75 Mio. €, ammortamento 51,9 anni, TCO 8.230,5 Mio. €, **BCR −619,8 Mio. €**.
+**Verifica deterministica di riproduzione (superata):** CAPEX base 3.675,0 Mio. €, ammortamento 54,6 anni, TCO 8.526,0 Mio. €, NKI +360,6 Mio. € (BCR 1,054); tutte e tre le opzioni multi-utility: CAPEX netto 3.375,0 Mio. €, ammortamento 33,8 anni, TCO 6.273,0 Mio. €, NKI +901,6 Mio. €; tutte e tre + buffer di rischio 25 % (uniforme su CAPEX base incl. nodi): CAPEX netto **4.293,75 Mio. €**, ammortamento 53,9 anni, TCO **8.404,5 Mio. €**, NKI **−755,1 Mio. €** (BCR 0,902); base + buffer: CAPEX 4.593,75 Mio. €, NKI −1.296,0 Mio. €. Modalità onesta: rebound 10 % −338 Mio. €, deduzioni fase 9 13,36 % −573 Mio. €, costruzione 3,5 anni −62,3 Mio. €, combinato −939 Mio. €. TCO attualizzato (1,8 %): TSB 6.627 vs ferrovia 17.971 Mio. € = +11,3 Mrd€; sensibilità OPEX simmetrica 2,2 % vs 2,2 % p.a. = +7,25 Mrd€ (traffico passeggeri NBS Dresda–Praga escluso).
 
 ### Risultati (valore attuale netto BCR 60 anni, Mio. €; P10 / P50 / P90)
 
 | Scenario | P10 | P50 | P90 | P(BCR > 0) | Ammortamento P50 | TCO P50 |
 |---|---:|---:|---:|---:|---:|---:|
 | Base (senza multi-utility, senza buffer) | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 66,6 anni | 9.456,3 |
-| solo ricavi FV | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 50,0 anni | 8.409,3 |
-| solo co-finanziamento HVDC | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 55,5 anni | 8.760,3 |
-| solo canone dark fiber | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 60,0 anni | 9.096,3 |
+| solo ricavi FV | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 50,0 anni | 8.257,6 |
+| solo co-finanziamento HVDC | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 55,5 anni | 8.740,3 |
+| solo canone dark fiber | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 60,0 anni | 9.058,8 |
 | tutte e tre le opzioni multi-utility | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 39,6 anni | 7.142,0 |
-| Base + 25 % buffer di rischio | −5.201,0 | −2.711,4 | −578,1 | 5,0 % | 125,0 anni | 11.711,4 |
-| **tutte e tre le opzioni + 25 % buffer di rischio** | **−4.626,3** | **−2.209,0** | **−76,9** | **8,9 %** | **63,7 anni** | **9.327,4** |
+| Base + 25 % buffer di rischio | −5.329,4 | −2.839,7 | −704,7 | 4,3 % | 132,7 anni | 11.820,3 |
+| **tutte e tre le opzioni + 25 % buffer di rischio** | **−4.763,2** | **−2.338,0** | **−201,9** | **7,4 %** | **66,3 anni** | **9.505,1** |
 
 *Nota:* l'input puntuale deterministico (70 % di trasferimento, 22,5 Mio. €/km, 300 €/t, 1,8 %) si trova al margine superiore della distribuzione; per questo i valori P50 risultano più pessimistici del valore puntuale. È voluto: i valori puntuali non sono un valore atteso.
 
@@ -38,15 +42,15 @@
 
 | Soglia | Base | tutte e tre le opzioni | tutte e tre + 25 % buffer |
 |---|---:|---:|---:|
-| max. CAPEX/km per BCR = 0 | 23,83 Mio. € | 25,83 Mio. € | 20,67 Mio. € |
-| min. quota di trasferimento per BCR = 0 | 66,39 % | 60,97 % | 76,21 % |
-| min. prezzo CO₂ per BCR = 0 | 275,91 €/t | 239,78 €/t | 341,40 €/t |
-| max. tasso di sconto per BCR = 0 | 2,19 % | 2,81 % | 1,18 % |
-| min. prezzo di tratta per ammortamento ≤ 60 anni | 24,95 ct/km | 18,35 ct/km | 24,08 ct/km |
+| max. CAPEX/km per BCR = 0 | 23,83 Mio. € | 25,83 Mio. € | 20,27 Mio. € |
+| min. quota di trasferimento per BCR = 0 | 66,39 % | 60,97 % | 77,56 % |
+| min. prezzo CO₂ per BCR = 0 | 275,91 €/t | 239,78 €/t | 350,43 €/t |
+| max. tasso di sconto per BCR = 0 | 2,19 % | 2,81 % | 1,05 % |
+| min. prezzo di tratta per ammortamento ≤ 60 anni | 24,95 ct/km | 18,35 ct/km | 24,59 ct/km |
 
 **Driver (correlazione di rango di Spearman con BCR, base):** CAPEX/km −0,66; quota di trasferimento +0,52; prezzo CO₂ +0,45; tasso OPEX −0,41. Nello scenario con buffer dominano CAPEX/km (−0,73), trasferimento (+0,47) e OPEX (−0,44).
 
-**Lettura Monte Carlo (M1, N = 10.000, seed 20261225):** il valore puntuale +360,6 Mio. € (BCR 1,054) si trova al margine superiore della distribuzione propria. Base: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; payback mediano 66,6 anni (> 60 anni di vita utile); CAPEX mediano 24,69 Mio. €/km. Con riserva di rischio 25 %: P(NKI > 0) = 5,0 %; tutte le opzioni multi-utility: 34,7 % (con riserva 8,9 %). Come progetto merci isolato il NKI è negativo nella maggioranza dei mondi modellati; la sostenibilità economica dipende centralmente dall’accoppiamento settoriale (fondo energia/HVDC), dal bundling e dall’avvio pilota per fasi (lotto 0).
+**Lettura Monte Carlo (M1, N = 10.000, seed 20261225):** il valore puntuale +360,6 Mio. € (BCR 1,054) si trova al margine superiore della distribuzione propria. Base: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; payback mediano 66,6 anni; CAPEX mediano 24,69 Mio. €/km. Con buffer 25 %: P(NKI > 0) = **4,3 %**; tutte le opzioni multi-utility: 34,7 % (con buffer **7,4 %**). Come progetto merci isolato il NKI è negativo nella maggioranza dei mondi; la sostenibilità dipende da accoppiamento settoriale (paniere energia/CCHT), aggregazione e avvio pilota per fasi (lotto 0).
 
 ## 3. Implementazione M2: rete DC PTDF, N-1, EENS/VoLL e rendita di accoppiamento
 
@@ -109,7 +113,7 @@ Fonte unica di verità (Ondata 3): `js/power_simulation.js` è generato determin
 ## 4. Falsificabilità e limitazioni
 
 - **I percorsi Monte-Carlo non sono una previsione frequentista:** le probabilità sono pesi condizionali di scenario sotto ipotesi; forme di distribuzione e correlazioni sono impostabili e dichiarate in `config/model_runs.json`.
-- **Rischio di tempi di costruzione e autorizzazioni:** il calcolatore non modella ritardi di costruzione o finanziamenti aggiuntivi; un buffer del 25 % è un ordine di grandezza, non una prova.
+- **Rischio di cantiere, rebound e autorizzazioni:** la modalità onesta del calcolatore riporta separatamente e combinati rebound (10 %), deduzioni fase 9 (13,36 %) e 3,5 anni di costruzione (combinato −939 Mio. €); sforamenti dinamici e ritardi autorizzativi restano aperti, il buffer 25 % non è una prova.
 - **Cannibalizzazione della ferrovia:** il riferimento ferroviario resta fisso; effetti di spostamento, interazioni di capacità e perdite di cambio non sono endogenizzati.
 - **Rebound:** l'evidenza DfT (elasticità di capacità ~0,2; 10 % di capacità → 1–4 % di traffico indotto; `src_26`) sostiene la banda 5–25 %, ma non sostituisce alcun modello comportamentale.
 - **Modello di pianificazione invece di flusso di carico del gestore di rete:** il calcolo M2 PTDF/LODF utilizza capacità arrotondate e reattanze sintetiche ([Ipotesi di modello]); non sostituisce alcun calcolo operativo di flusso di carico o di sicurezza di rete dei gestori del sistema di trasmissione.
@@ -123,3 +127,46 @@ Fonte unica di verità (Ondata 3): `js/power_simulation.js` è generato determin
 - `src_26`: DfT (2018), Latest Evidence on Induced Travel Demand (elasticità di capacità ~0,2)
 
 Riproduzione: `python3 scripts/run_uncertainty.py` → `data/uncertainty_summary.json` (seed 20261225, N = 10.000, deterministicamente identico alla ripetizione).
+
+
+## 6. Stato della ricerca, posizionamento scientifico & prospettiva europea RTE-T
+
+**Stato della ricerca e posizionamento scientifico:** il progetto si colloca all’intersezione tra infrastrutture merci automatizzate, grandi progetti ferroviari classici, analisi costi-benefici standardizzata e modellazione open source dei sistemi energetici. La matrice posiziona il nostro approccio rispetto a quattro classi di riferimento `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`, `src_04`, `src_08`.
+
+
+
+| Dimensione | TSB Europa-Backbone | Cargo Sous Terrain (CST) | NBS Dresda–Praga | BVWP 2030 / UBA MK 4.0 | PyPSA-Eur |
+|---|---|---|---|---|---|
+| Tipo di sistema e focus | Corridoio merci e CCHT automatizzato sopraelevato lungo autostrade, incl. lotto 0 | Sistema sotterraneo completamente automatizzato per merci pallettizzate/piccole | Nuova linea ferroviaria convenzionale con tunnel di base dei Monti Metalliferi | Quadro normativo di valutazione per infrastrutture federali (NKI, NKV/BCR) | Modello di ottimizzazione intersettoriale del sistema energetico europeo
+| Tracciato e superficie | Sopraelevato, aggregazione su A3/A6/RTE-T, costruzione dall’avanzamento, bassa occupazione | Completamente sotterraneo, alta quota tunnel, hub solo in superficie | Lungo tunnel di base, impatti ai portali, lunghi tempi di pianificazione/cantiere | Nessun tracciato proprio; confronta impatti, tempi e consumo di suolo | Modello nodi-archi basato su ENTSO-E/OSM
+| Benefici merci vs passeggeri | Solo merci (container/BDF), nessun servizio passeggeri | Solo merci (pallet/scatole, nessun container marittimo 40 piedi) | Traffico misto: passeggeri e merci (limite TCO centrale) | Valuta passeggeri e merci con moduli comuni | Nessun routing fisico trasporto/logistica
+| Accoppiamento settoriale ed energia | Integrato esplicitamente: CCHT, FV sulla via, cost_ledger separa sinergia di costo e interazione rete | Secondario (energia/calore locale), nessuna dorsale CCHT sovraregionale | Nessuna funzione CCHT accoppiata; alimentazione ferroviaria ordinaria | Costi climatici (CO₂), ma nessuna valutazione accoppiata delle congestioni | Punto di forza: accoppiamento settoriale su 8760 h (elettricità, calore, H₂, accumuli)
+| Metodologia economica | NKI/BCR separati, 1,8 %/3,0 %, MC N=10.000, deduzioni cantiere/rebound, TCO attualizzato | Business case privato (CAPEX/OPEX, tariffa), nessuna ACB aperta | ACB standard BVWP (NKV > 1,0), alta sensibilità cantiere/tunnel | Gold standard ACB infrastrutturale tedesca (tasso 1,7 %, costi esterni) | Minimizzazione costi sistema (CAPEX+OPEX, prezzi ombra), nessuna ACB trasporti
+| Finanziamento e governance | SCE: pool a due stadi, tranche T0/T1/T2, guardie anti-scalata eseguibili | SA privata (UGüTG), partecipazione classica | Finanziamento bilancio/UE CEF da Stato/DB/Repubblica Ceca | Nessuna architettura finanziaria o di proprietà | Nessuno strato finanziario, tranche o governance
+| Classe di modello e riproducibilità | 100 % open source, node:test, fault injection, REPRODUCIBILITY.md, 7 lingue | Perizie/studi di fattibilità proprietari, nessun codice aperto | Valutazioni pubbliche, ma non riproducibili come repo eseguibile | Manuali metodologici pubblici, modelli di traffico proprietari | Gold standard open science: codice Python e dati aperti
+| Limite principale | Input esogeni di trasferimento (nessun modello domanda); snapshot DC-OPF invece di 8760 h; parametri TSB Cargo in parte non validati | CAPEX tunnel elevato, lunghi tempi, nessun container intermodale | Cantiere molto lungo, rischi di costo (optimism bias), nessuna sinergia energetica | Non modella accoppiamento settoriale o allocazione cooperativa del rischio | Nessuna modellazione di contropressione merci, terminal o autorizzazioni
+
+
+
+**Lacuna di ricerca e posizionamento:****Realismo di Flyvbjerg e rigore ACB standard:** il paper adotta il rigore dei quadri BVWP/UBA (separazione NKI/BCR, tempi di cantiere, rebound, incertezza) e mostra apertamente che il corridoio merci isolato diventa negativo nella mediana Monte Carlo (optimism bias di Flyvbjerg; ACB standard `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`).**Corridoio sopraelevato e nucleo pilota lotto 0 vs CAPEX tunnel:** rispetto a Cargo Sous Terrain, l’aggregazione lungo autostrade evita CAPEX tunnel estremi e consente compatibilità container e un nucleo pilota avviabile senza previa espansione completa.**Identità contabile cost_ledger vs unit commitment 8760 h:** rispetto a PyPSA-Eur, il nucleo DC-OPF/PTDF non pretende ottimizzazione cronologica 8760 h; il contributo è l’identità contabile esatta senza doppio conteggio che separa sinergia di costo e interazione fisica di rete `src_pypsa_eur_hoersch_2018`.**Governance Ostrom come codice eseguibile:** mentre la letteratura sulla governance policentrica descrive la partecipazione soprattutto qualitativamente, il modello traduce scala tranche, transfer reset, art. 59 SCE-VO e core cap 10 % in invarianti testabili deterministicamente e rafforzate contro fault injection `src_ostrom_1990_commons`.
+
+**Posizionamento nel paesaggio infrastrutturale europeo RTE-T (stato 2026):** una dorsale europea merci e CCHT non deve essere pianificata contro grandi progetti già in cantiere, ma inserirsi rigorosamente in modo **complementare** nell’architettura RTE-T revisionata (regolamento (UE) 2024/1679). La ricognizione separa corridoi a cui solo collegarsi e colli di bottiglia strutturali dove un sistema TSB+CCHT sopraelevato e indipendente dallo scartamento offre un vero vantaggio sistemico `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`.
+
+
+
+| Grande progetto / corridoio | Stato del progetto (fine 2026) | Posizionamento strategico per TSB Europa-Backbone |
+|---|---|---|---|---|---|
+| Canal Seine-Nord Europe (Francia) | Cantiere attivo (chiuse Montmacq/Oisy-le-Verger, ponte-canale della Somme aggiudicato); apertura 2033–2034 | Nessuna costruzione parallela, ma interfaccia: l’Europa occidentale rafforza il collegamento fluviale Parigi–porti del Mare del Nord; TSB completa nell’entroterra centroeuropeo come rapido collegamento trasversale resistente alla siccità.
+| Rail Baltica (Baltico–Polonia) | Oltre 40 % (~270 km) della linea principale fase 1 in costruzione/pronta a gara; obiettivo realistico di esercizio spostato a settembre 2026 nel quadro di bilancio UE 2028–2034 (termine UE formale 2030) | Nodo di raccordo e riferimento di costo: dimostra rischi di tempi e costi delle nuove linee classiche (optimism bias secondo Flyvbjerg). TSB non costruisce in parallelo ma si collega tramite nodi polacchi (Varsavia/Cracovia) alla rete a scartamento normale.
+| Lisbona–Madrid e stivale italiano | Focus su collegamenti nazionali alta velocità, traffico misto e scartamento | Basso valore aggiunto per le fasi nucleo: secondario per l’asse critico bavarese-centroeuropeo; in Italia resta rilevante solo l’attraversamento alpino verso i porti dell’Adriatico nord (Trieste/Capodistria).
+| Reno–Danubio e Baltico–Mar Nero–Egeo (Romania, Moldavia, Ucraina/Odessa) | Ufficialmente collegati dalla revisione RTE-T via Leopoli–Odessa e Bucarest–Chișinău–Odessa; Moldavia 98 % scartamento largo (1520 mm) e non elettrificata; JASPERS stima la dorsale 1435 mm Ucraina/Moldavia a 11,5–15 Mrd€; studio Ungheni–Chișinău solo inizio 2028 | Massima leva strategica di lungo periodo (prospettiva 2035+): chiude le fratture strutturali dove ferrovia convenzionale e navigazione interna falliscono per decenni (scartamento 1435/1520 mm + bassa acqua del Danubio).
+
+
+
+**Regola di complementarità: colmare lacune invece di costruire in parallelo:** **(1) Nucleo di breve periodo (lotto 0 Baviera):** alleggerimento immediato dei colli locali (Feucht/A6, bayernhafen Norimberga/GVZ) e superamento indipendente dal meteo del Danubio superiore soggetto a bassa acqua e chiuse fino a Ratisbona. **(2) Croce dell’Europa centrale (fasi 1–5):** aggregazione lungo autostrade RTE-T congestionate verso Praga, Vienna e Budapest con raccordo agli hub ferroviari e fluviali esistenti – senza costruzione parallela ridondante a Canal Seine-Nord Europe o Rail Baltica. **(3) Opzione di lungo periodo sud-est e Mar Nero (2035+):** verso il Mar Nero il Danubio compie un lungo giro attraverso le Porte di Ferro, soffre di bassa acqua climatica e termina nel delta ecologicamente sensibile. Un ramo sud-est successivo via Ratisbona → Vienna/Budapest → Romania (Costanza) o come scorciatoia diretta del Danubio via Moldavia verso Odessa offre tre vantaggi strutturali: **indipendenza dallo scartamento** (nessun collo miliardario di riconversione 1435/1520 mm, poiché TSB non usa ruota-rotaia convenzionale), **resilienza meteo-climatica** (throughput container pianificabile tutto l’anno indipendentemente da livelli e chiuse) e **accoppiamento energetico sincronizzato** (il CCHT co-posato rafforza la sincronizzazione Ucraina–Moldavia con ENTSO-E esistente dal 2022) `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`.
+
+**Delimitazione metodologica dal business case:** il collegamento sud-est/Mar Nero (Romania, Moldavia, Odessa) **deliberatamente non fa parte del business case di breve periodo del lotto 0** e non entra negli indicatori deterministici NKI/BCR o Monte Carlo del nucleo pilota. Serve esclusivamente come **opzione di espansione strategica** documentata nel quadro della prospettiva europea RTE-T e ricostruzione, per la quale il lotto 0 fornisce il kit tecnicamente e cooperativamente collaudato.
+
+### Quellen der Standardliteratur und Projektstände
+
+`src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`, `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`. Reproduktion: `python3 scripts/run_uncertainty.py` und `node --test tests/simulation.test.mjs`.

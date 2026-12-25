@@ -10,7 +10,7 @@ De **TSB Europa-Backbone** gebruikt het **TSB (Transport System Bögl)** als dra
 
 **Doelstellingen tot 2055**
 
-- Verlegging van **282.278 vrachtwagenritten per dag** (door TSB bediend volume: 326.060 van 515.887 totaal vrachtwagens/dag, −54,7 %) naar de TSB-backbone (simulatiewaarde fase 9, 2055, incl. rebound & tegendruk).
+- Verlegging van **90.202 vrachtwagenritten per dag** (door TSB bediend volume: 103.680 van 515.887 totaal vrachtwagens/dag, −17,5 %) naar de TSB-backbone (simulatiewaarde fase 9, 2055, fysieke randcapaciteit 5.760 vrachtwagenequiv./dag per dubbelspoor, incl. 10 % rebound; spill 222.385 vrachtwagens/dag).
 - Aansluiting van alle **41 reële goederenoverslagplaatsen** in 16 landen.
 - Aanleg van **10 ongevulde macroruiten**, **11 pilottracés** (P1–P10 incl. P4a/P4b) en **8 dwarsverbindingen/aanvoerlijnen** met circa 21.800 km opgetelde lengte van tracés en ruiteomtrekken.
 - **Geen concurrentie** met het TEN-T-spoor, waterwegen en short sea: deze netwerken vormen het taboe-bestand en worden gericht als aanvoerlijn gebruikt.
@@ -123,3 +123,5 @@ Het model is een transparant plannings- en communicatie-instrument, geen offici�
 4. **Open toegang:** Geleidingsbaan en slotmarktplaats staan open voor alle toegelaten exploitanten.
 5. **Bewijs vóór opschaling:** Elke uitbouwfase heeft meetbare criteria voor stopzetting en voortzetting (ontlasting van vrachtwagens, beschikbaarheid, kosten per container-km, veiligheid, acceptatie).
 6. **Technologie-openheid ten aanzien van partners:** TSB is de dragende technologie; interfaces met spoor, water, weg en energienet blijven gestandaardiseerd en open.
+
+> **M7 framing:** `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; for these inputs the model deterministically tests routing, bundling, physical edge capacity (5,760 truck equiv./day per double track), bottlenecks and backpressure.

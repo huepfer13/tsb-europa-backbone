@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Simulace a model prosperity
 
-> **Hlavní myšlenka:** Poctivé plánování neukazuje jen zelené sloupce. Model vedle odlehčení zviditelňuje také **efekty trychtýře, zpětný tlak terminálů, rebound a poruchy N-1** a doplňuje je gravitačním modelem regionálních prosperitních efektů na úrovni NUTS-2.
+> **Hlavní myšlenka:** Transparentní scénářová simulace neukazuje jen zelené sloupce. Model vedle odlehčení zviditelňuje také **efekty trychtýře, zpětný tlak terminálů, rebound a poruchy N-1** a doplňuje je gravitačním modelem regionálních efektů prosperity na úrovni NUTS-2 (indexové body PPS, úrovňový efekt).
 
 ## 1. Od lineárního odlehčení k simulaci toků
 
@@ -33,18 +33,22 @@ Pro každou dálnici `h` a etapu `s` s rokem `Y(s)` platí:
 
 **Živý faktor** pochází z `live_snapshot.json` (modul A): leží mezi 0,70 a 1,00 a škáluje dostupnou silniční kapacitu. Faktor 0,88 znamená, že 12 % kapacity je vázáno staveništi/výstrahami; vytížení bez TSB a s TSB odpovídajícím způsobem roste. Ne-německé koridory bez živého feedu zůstávají na 1,00. Je-li zaškrtávací pole vypnuto, použije se pro všechny koridory 1,00.
 
+### 2.1 Rámec M7: exogenní přesunové vstupy místo simulace poptávky
+
+`reliefRules` (`data/highways.json`) a `tsbShiftPct` jsou **exogenní přesunové vstupy (scénářové vstupy)** – nikoli endogenní model poptávky, volby trasy či elasticity. Pro tyto vstupy model deterministicky ověřuje routing, sdružování, fyzikální kapacitu hran, úzká místa a zpětný tlak. Rámec scénáře navazuje na empirickou literaturu o cenových a přesunových elasticitách (`src_uba_texte_50_2022`, `src_svr_jg_2024_25`); dopravní část není Wardropova ani elastická rovnováha.
+
 ## 3. Stavba grafu a test poruchy N-1
 
 - **Uzly:** 41 terminálů; jednotlivé rohy kosočtverců bez terminálu (např. atlantický mezibod kosočtverce Z7/Z6) jsou vedeny jako syntetické uzly.
 - **Hrany:** Každá aktivní pilotní linie, příčné spojení a **každá jednotlivá hrana kosočtverce** (mezi po sobě jdoucími souřadnicemi) je logickou hranou. Leží-li více vrstev na stejném fyzickém spojení (např. P1 a hrana Z1 Drážďany–Praha), jsou sloučeny do **jedné fyzické hrany** s více referencemi.
-- **Kapacita:** `cap_h = 15 000 + 52 × délka_km` ekvivalentů kamionu/den (modelový předpoklad `src_15`). Kapacita je tak pro krátké přivaděče těsná a pro dlouhé hrany kosočtverců velkorysejší.
+- **Kapacita:** Fyzikálně odvozeno z dokumentovaného výkonu TSB Cargo: `180 kontejnerů/h · směr × 24 h × 2 směry = 8 640 kontejnerů/den`; při `1,5 TEU/ekvivalent kamionu` to dává **`5 760 ekvivalentů kamionů/den na dvojstopu`** (`src_01`). Explicitní faktor `tracks` působí jen při vícekolejném modelování hrany; skrytá závislost na délce již neexistuje.
 - **Kotvová hrana:** Každá dálnice s požadavkem toku je přiřazena geometricky nejpodobnější aktivní hraně TSB (symetrická střední vzdálenost bodů polyline). Volba kotvy je nezávislá na poruchách, aby výpadek skutečně postihl stejnou hranu.
 - **Uložení toku:** Tok se uloží na kotvovou hranu. Je-li tato hrana nebo koncový terminál vyřazen, hledá Dijkstra alternativní trasu mezi koncovými uzly kotvy (přesměrování N-1 přes sousední hrany kosočtverce). Neexistuje-li trasa, tok se vrací na dálnici (`spilledLkw`).
 - **Přetečení:** Překročí-li součet toků kapacitu hrany, je iterativně úměrně přiškrcen na kapacitu; nepřesunutelný podíl se jako `spilledLkw` znovu připočte dálnici. Přetížené hrany jsou označeny `overloaded` a zobrazeny v popupu/tooltipu.
 
 **Obsluha:** V režimu „Otestovat poruchu (N-1)“ kliknutí na pilotní linii nebo příčné spojení vypne fyzickou hranu. Kliknutí na hranu kosočtverce (obrys polygonu) vybere nejbližší hranu okruhu. Kliknutí na terminál přepíná jeho poruchu. Poruchy jsou zobrazeny červeně čárkovaně; další kliknutí nebo „Obnovit výchozí hodnoty a zrušit poruchy“ je resetuje. V embed URL lze poruchu přednastavit přes `fail=e_dd_prg` (Drážďany–Praha), `pilot:P2`, `cell:Z1:0`, `brace:B3` nebo `terminal:NUE`.
 
-**Výchozí N-1 (etapa 5, `fail=e_dd_prg`):** Při `tsbShiftPct = 60` hrany DRS|NUE (85,7 %) a NUE|PRG (91,4 %) zcela přesměrují tok (`spill = 0`, `saved = 140 126` kamionů/den). Teprve od `tsbShiftPct = 70` dosáhne NUE|PRG 100 % a vznikne spill 1 952 kamionů/den.
+**Výchozí N-1 (etapa 5, `fail=e_dd_prg`):** Při `tsbShiftPct = 60` je tok MW2 přesměrován přes Český kosočtverec (`routeType = rerouted`). Vzhledem k vazbě fyzikální kapacity je obsluhováno 627 kamionů/den a 11 881 kamionů/den spill (etapa 5 celkem: `saved = 48 049`, `spill = 109 923`; bez poruchy `saved = 57 716`, `spill = 99 182`). V etapě 9 klesá odlehčení pod N-1 z 90 202 na 80 427 kamionů/den (spill 233 245). `pilot:P1` zasáhne stejnou fyzikální hranu `DRS|PRG`.
 
 ## 4. Efekt trychtýře, zpětný tlak a rebound
 
@@ -69,7 +73,7 @@ Efektivní kapacita je `max_teu_day × výkon překládky / 100`. Každý přesu
 
 `Celkem_TEU = baseline_teu_day + TSB_příliv_TEU`
 
-Překročí-li `Celkem_TEU` efektivní kapacitu, platí terminál za **přetížený / zpětný tlak**: marker přejde na výstražnou purpurovou, popup uvede vytížení, příliv, kapacitu a přebytek. Přebytek `(Celkem_TEU − kapacita) / 1,5` se vrátí jako dodatečná rozdělovací doprava kamionů na dvě nejbližší dálnice. Při nízkém výkonu překládky (60 %) nebo vysokém růstu (+60 %) se mnoho terminálů dostane do zpětného tlaku; při 150 % se uvolní. Standardní kapacity jsou kalibrovány tak, aby v plné výstavbě (etapa 9, standardní scénář) byla **dva terminály** (Drážďany a Budapešť) mírně přetíženy a nutily provozovatele sítě k rozšíření překladové techniky.
+Překročí-li `Celkem_TEU` efektivní kapacitu, platí terminál za **přetížený / zpětný tlak**: marker přejde na výstražnou purpurovou, popup uvede vytížení, příliv, kapacitu a přebytek. Přebytek `(Celkem_TEU − kapacita) / 1,5` se vrátí jako dodatečná rozdělovací doprava kamionů na dvě nejbližší dálnice. Při nízkém výkonu překládky (60 %) nebo vysokém růstu (+60 %) se mnoho terminálů dostane do zpětného tlaku; při 150 % se uvolní. Standardní kapacity jsou kalibrovány tak, aby v plné výstavbě (etapa 9, standardní scénář) bylo 0 terminálů přetíženo, zatímco 18 hran TSB s 5 760 ekv. kamionu/den a 222 385 kamionů/den spill zviditelňují fyzikální kapacitu.
 
 ### 4.3 Efekt rebound
 
@@ -89,7 +93,7 @@ Pro každou dálnici platí:
 
 Příběhová karta a dashboard vykazují tyto tři počty stejně jako počet přetížených terminálů, přetížených hran TSB a součet kamionů trychtýře/rebound/zpětného tlaku. Export GeoJSON obsahuje všechny simulační hodnoty na prvek (`sim_with_tsb_load_pct`, `sim_saved_lkw_per_day`, `backpressure`, `failed`, `load_lkw`, `utilization_pct` …).
 
-**Kalibrace (výchozí hodnoty, aktivní živý snímek):** Etapa 1 ukazuje 4 odlehčené a 3 dodatečně zatížené dálnice (trychtýř); etapa 9 ukazuje 18 odlehčených, 0 dodatečně zatížených dálnic, 2 terminály se zpětným tlakem a zhruba 282 000 ušetřených kamionů/den (včetně 10 % rebound). Bez rebound a zpětného tlaku je modelová hodnota zhruba 315 000 kamionů/den. Tyto hodnoty jsou deterministicky reprodukovatelné z dat a nastavení.
+**Kalibrace (výchozí hodnoty, aktivní živý snímek, fyzikální kapacita hran 5 760 ekv. kamionu/den):** Etapa 1: 4 odlehčené / 3 dodatečně zatížené dálnice, `saved = 10 368`, `spill = 21 188`, trychtýř 5 184, rebound 1 728 kamionů/den, 3 přetížené hrany. Etapa 5: 12 / 2, `saved = 57 716`, `spill = 99 182`, trychtýř 4 493, rebound 6 912, 12 přetížených hran. Etapa 9: 18 / 0, `saved = 90 202`, `spill = 222 385`, trychtýř 3 110, rebound 10 368, 18 přetížených hran, 0 terminálů se zpětným tlakem (TSB obsluhuje 103 680 z 515 887 kamionů/den, −17,5 %). Hodnoty jsou deterministicky reprodukovatelné (testy: `tests/simulation.test.mjs`).
 
 ## 5. Kolektor živých dat (modul A)
 
@@ -101,33 +105,13 @@ Hodnota koridoru je minimum přiřazených dálnic; ne-německé koridory dostá
 
 ## 6. Regionální model prosperity a pull (NUTS-2)
 
-Datovým základem je 279 regionů NUTS-2 v kontinentální Evropě z Eurostat GISCO (1:20 mil., 2021) s HDP na obyvatele v PPP v % průměru EU-27 (Eurostat `tgs00006`, nejnovější dostupná hodnota na region, stav dat 2024; `src_10`). Regiony mimo EU-27 (UK, CH, NO, západní Balkán) částečně nemají hodnotu srovnání EU-27; pro gravitační model se pak pomocně dosadí 100 %. Vrstva je vykreslena jako jemný choropleth (`fillOpacity` 0,26) **pod** trasami a kosočtverci.
+Datovým základem je 279 regionů NUTS-2 v kontinentální Evropě z Eurostat GISCO (1:20 mil., 2021) s HDP na obyvatele v PPS (EU-27 = 100; Eurostat `tgs00006`, nejnovější dostupná hodnota, stav 2024; `src_10`). **226 regionů** má hodnotu; **53 regionů bez `gdp_pps`** (UK 41, CH 7, PT 3, NL 2) je výslovně vedeno jako `no_data` / `unclassified`, **nejsou** tiše nastaveny na `g = 100` a jsou vyloučeny z klasifikační statistiky (základ n = 226 z 279). V mapě zůstávají šedé. Vrstva se vykresluje jako jemný choropleth (`fillOpacity` 0,26) **pod** trasami a kosočtverci.
 
-**Model (deterministický, `src_16`):** Pro každý region `r` s indexem HDP/PPP `g_r` a těžištěm `c_r` se vypočítají haversinovy vzdálenosti ke všem aktivním, nevyřazeným uzlům TSB `h` (připojené terminály).
+**Model (`src_16`):** Pro každý region `r` s indexem HDP/PPS `g_r` a centroidem se počítají Haversinovy vzdálenosti ke všem aktivním, nevypadlým TSB hubům `h`. `d1, d2` jsou vzdálenosti k nejbližšímu a druhému nejbližšímu hubu; dosažitelná ekonomická masa `M_r = Σ(w_h · clamp(g_h/100; 0,4; 1,8) · e^(−d_h/600)) / Σ w_h` s váhou hubu `w_h = (super-uzel ? 1,75 : 1) · (0,6 + 0,4 · pressure/5)`; `massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)`; `catchup = clamp((130 − g_r)/50; 0,35; 1,6)`; `maturity = aktivní huby / 41`; `stageScale = 0,40 + 0,60 · maturity`.
 
-- `d1, d2`: vzdálenost k nejbližšímu, resp. druhému nejbližšímu uzlu.
-- Dosažitelná ekonomická masa: `M_r = Σ (w_h · clamp(g_h/100; 0,4; 1,8) · e^(−d_h/600)) / Σ w_h`, s váhou uzlu `w_h = (super-uzel ? 1,75 : 1) · (0,6 + 0,4 · pressure/5)` a `g_h` = HDP/PPP nejbližšího regionu NUTS-2 uzlu.
-- Amplituda hmoty: `massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)`.
-- Faktor dohánění: `catchup = clamp((130 − g_r)/50; 0,35; 1,6)` – strukturálně slabší regiony profitují více.
-- Zralost sítě: `maturity = aktivní uzly / 41`; `stageScale = 0,40 + 0,60 · maturity`.
+**Hladká přechodová funkce 250 km:** Místo skoku při 250 km se používá kosinová rampa 200–300 km: `w(d) = 1` pro `d ≤ 200 km`, `w(d) = 0,5 · (1 + cos(π · (d − 200)/100))` pro `200 < d < 300 km`, `w(d) = 0` pro `d ≥ 300 km`. Kladná pull větev (`access = clamp(1 − 0,5 · d1/250; 0,35; 1,0)`, `localBonus = 1,0` do 75 km, jinak 0,85; `pull = 22 · access · localBonus · catchup · massAmp · stageScale`) a záporná větev sání (`sog = 20 · clamp((d1 − 250)/500; 0, 1) · maturity · gFactor · (0,55 + 0,45 · massAmp)`) se váží `w(d1)` a `1 − w(d1)`. Tranzitní odpočet mezi dvěma huby je také hladký přes `1 − w(d2)`. Delta je omezena na [−25; +25] **indexových bodů PPS (úrovňový efekt)** a zaokrouhlena na 0,1; `≥ +4` = impuls dohánění, `≤ −3` = sání, jinak neutrální. Stetost kolem 250 km a vyloučení `no_data` jsou deterministicky testovány v `tests/simulation.test.mjs`.
 
-**V okruhu 250 km** (`d1 ≤ 250 km`, `pravidlo elektrických kamionů do 250 km`):
-
-`Přístup = 1 − 0,5 · d1/250` (1,0 v uzlu → 0,5 při 250 km), `LocalBonus = 1,0` do 75 km, jinak 0,85.
-
-`Pull = 22 · Přístup · LocalBonus · catchup · massAmp · stageScale`
-
-Pro regiony **mezi dvěma uzly bez vlastního blízkého uzlu** (`d1 > 90 km` a `d2 ≤ 250 km`) se odečte tranzitní srážka `4,5 · maturity · (1 − (d2 − d1)/250)` (efekt brčka v mezilehlém prostoru).
-
-**Mimo 250 km:**
-
-`Odliv = 20 · min(1; (d1 − 250)/500) · maturity · (0,65 + 0,35 · min(1,5; g_r/110)) · (0,55 + 0,45 · massAmp)`
-
-`Delta = clamp(pozitivní impuls − srážka − odliv; −25; +25)`, zaokrouhleno na 0,1.
-
-**Zařazení:** `Delta ≥ +4` → impuls dohánění (zelená/tyrkysová), `Delta ≤ −3` → tlak odlivu/efekt brčka (červená/oranžová), mezi tím neutrální. V etapě 0 nejsou žádné aktivní uzly, všechny regiony jsou neutrální (delta 0). S každou etapou výstavby roste počet regionů v okruhu dohánění; periferní prostory bez napojení na TSB (např. Skandinávie, Britské ostrovy, části jihovýchodní Evropy) stále více upadají pod odliv. Režim lze v postranním panelu přepínat mezi **„Současná prosperita (HDP/PPP)“** (choropleth podle `g_r`) a **„TSB pull efekt (delta)“**; popup regionu zobrazuje název, zemi, HDP/PPP, rok, vzdálenost k nejbližšímu uzlu, pull delta, zařazení a dosažitelnou ekonomickou masu.
-
-**Hranice:** Gravitační model je heuristická scénářová a komunikační pomůcka. Nezobrazuje efekty všeobecné rovnováhy, přesunů ani cen půdy; centroidy jsou plošná těžiště, nikoli populačně vážená centra; koeficienty jsou nastavitelné modelové předpoklady (`src_16`), nikoli ekonometricky odhadnuté elasticity.
+**Jednotka a zařazení:** Všechny hodnoty delta jsou **indexové body PPS (úrovňový efekt)**, nikoli růstové míry či procentní změny. Etapa 0: všech 226 datových regionů neutrálních (delta 0), 53 neklasifikovaných. Etapa 9 (živý snímek): 163 dohánějících, 31 neutrálních, 32 se sáním; Ø delta +6,06 indexových bodů PPS (základ n = 226). Model je heuristická scénářová a komunikační pomůcka, nikoli všeobecná rovnováha či ekonometrický model.
 
 ## 7. Vazba dat a zdrojů
 

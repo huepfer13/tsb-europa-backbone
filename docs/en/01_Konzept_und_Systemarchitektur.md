@@ -6,7 +6,7 @@
 
 European road freight keeps growing while core transit motorways are already overloaded in 2026. TEN-T rail, inland waterways and short-sea shipping face their own capacity, maintenance and climate risks. The **TSB Europe Backbone** uses the **Transport System Bögl (TSB)** as carrier technology: slender elevated guideways made of precast concrete, automated transport units and compact interchange modules at existing rail-road terminals, seaports and inland ports. The network is designed as a **chainmail of ten rings (macro diamonds)** with **N-1 redundancy** rather than a radial star.
 
-- Shift **282,278 truck trips per day** (TSB-served volume 326,060 of 515,887 total trucks/day, −54.7 %) onto the TSB backbone (stage 9 simulation value 2055 incl. rebound & backpressure).
+- Shift **90,202 truck trips per day** (TSB-served volume 103,680 of 515,887 total trucks/day, −17.5 %) onto the TSB backbone (stage 9 simulation value 2055, physical edge capacity 5,760 truck equiv./day per double track, incl. 10 % rebound; spill 222,385 trucks/day).
 
 ## 2. System architecture
 
@@ -88,3 +88,5 @@ The interactive model links 41 real hubs, 18 transit motorways and build-out sta
 4. Open access: guideway and slot marketplace are open to all licensed operators.
 5. Proof before scaling: every stage has measurable continuation gates (truck relief, availability, cost per container-km, safety, acceptance).
 6. Technology openness: TSB is the carrier technology; interfaces to rail, water, road and the energy grid remain standardised and open.
+
+> **M7 framing:** `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; for these inputs the model deterministically tests routing, bundling, physical edge capacity (5,760 truck equiv./day per double track), bottlenecks and backpressure.

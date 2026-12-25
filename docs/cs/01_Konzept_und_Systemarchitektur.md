@@ -10,7 +10,7 @@ Evropská silniční nákladní doprava dále roste, zatímco klíčové tranzit
 
 **Cíle do roku 2055**
 
-- Přesun **282 278 jízd kamionů denně** (objem obsluhovaný TSB 326 060 z 515 887 celkových kamionů/den, −54,7 %) na páteř TSB (simulační hodnota etapa 9, 2055, včetně rebound a zpětného tlaku).
+- Přesun **90 202 jízd kamionů denně** (objem obsluhovaný TSB 103 680 z 515 887 celkových kamionů/den, −17,5 %) na páteř TSB (simulační hodnota etapa 9, 2055, fyzikální kapacita hran 5 760 ekv. kamionu/den na dvojstopu, vč. 10 % rebound; spill 222 385 kamionů/den).
 - Napojení všech **41 skutečných překladišť** v 16 zemích.
 - Vybudování **10 nevyplněných makro-kosočtverců**, **11 pilotních tras** (P1–P10 včetně P4a/P4b) a **8 příčných spojení/přivaděčů** s celkovou přidanou délkou tras a obvodů kosočtverců zhruba 21 800 km.
 - **Žádná konkurence** železnici TEN-T, vodním cestám a short sea: tyto sítě tvoří stávající vrstvu tabu a jsou cíleně využívány jako přivaděče.
@@ -123,3 +123,5 @@ Model je transparentní plánovací a komunikační nástroj, nikoli úřední d
 4. **Otevřený přístup:** Traťové těleso a slotové tržiště jsou otevřeny všem povoleným operátorům.
 5. **Důkaz před škálováním:** Každá etapa výstavby má měřitelná kritéria pro zastavení a pokračování (odlehčení kamionů, dostupnost, náklady na kontejner-km, bezpečnost, akceptace).
 6. **Technologická otevřenost vůči partnerům:** TSB je nosná technologie; rozhraní k železnici, vodě, silnici a energetické síti zůstávají standardizovaná a otevřená.
+
+> **M7 framing:** `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; for these inputs the model deterministically tests routing, bundling, physical edge capacity (5,760 truck equiv./day per double track), bottlenecks and backpressure.

@@ -635,7 +635,11 @@
       "revenue": "Erlös_Jahr = Fahrten_Jahr × Länge × Trassenpreis",
       "payback": "Amortisation = CAPEX / (Erlös_Jahr − OPEX_Jahr)",
       "tco": "TCO_60 = CAPEX + 60 × OPEX_Jahr",
-      "nki": "NKI = PV(Nutzen) − PV(Kosten); Nutzen = Fahrten × Länge × (CO₂-Einsparung × CO₂-Preis + externe Kosten); PV-Faktor = (1−(1+r)^−60)/r"
+      "nki": "NKI = PV(Nutzen) − PV(Kosten); Nutzen = Fahrten × Länge × (CO₂-Einsparung × CO₂-Preis + externe Kosten); PV-Faktor = (1−(1+r)^−60)/r",
+      "bcr": "BCR = PV(Nutzen) / PV(Kosten) (dimensionsloser Nutzen-Kosten-Quotient; getrennt vom NKI in Mio. €)",
+      "honest_nki": "Ehrlicher Modus: NKI_ehrlich = PV(Nutzen × (1 − Abzug)) / (1+r)^Bauzeit − PV(Kosten), optional mit Ramp-up; Abzüge = Rebound (10 %) + Funnel/Backpressure (3,36 %) = 13,36 % Stufe-9-Referenz",
+      "tco_discounted": "TCO_diskontiert = CAPEX + OPEX × (1−(1+r)^−60)/r; symmetrische OPEX-Sensitivität setzt für TSB und Bahn identisch 2,2 % p.a. an (60-Jahres-Vergleich)",
+      "payback_identity": "Amortisation = CAPEX / (Erlös_Jahr − OPEX_Jahr); NKI und BCR teilen denselben Zahlungsstrom, sind aber unterschiedliche Kennzahlen"
     },
     "source_ids": [
       "src_01",
@@ -649,7 +653,15 @@
       "src_17"
     ],
     "risk_buffer_definition": "25 % auf den gesamten Basis-CAPEX inkl. Knoten (P1: 4.593,75 Mio. €).",
-    "co2_price_note": "Konservativ 300 €/t (UBA MK 3.2); MK 4.0 (11.12.2026): 345 €/t bzw. 880 €/t bei 0 % PRTP als Sensitivität."
+    "co2_price_note": "Konservativ 300 €/t (UBA MK 3.2); MK 4.0 (11.12.2026): 345 €/t bzw. 880 €/t bei 0 % PRTP als Sensitivität.",
+    "realism": {
+      "rebound_pct": 10.0,
+      "funnel_backpressure_pct": 3.36,
+      "stage9_deduction_pct": 13.36,
+      "construction_years": 3.5,
+      "ramp_up_years": 3,
+      "note": "[Modellannahme] Ehrlicher Modus: Rebound 10 % + Trichter-/Backpressure-Abzug 3,36 % = Stufe-9-Referenzabzug 13,36 % (Peer-Review-Referenzlauf; isolierter Rebound 10 % ergibt NKI −338 Mio. €, Stufe 9 −573 Mio. €). Bauzeit 3,5 Jahre verzögert den Nutzenstrom (CAPEX konservativ zum Zeitpunkt 0); optionaler 3-jähriger Ramp-up. NKI (Mio. €) und BCR (Quotient) werden getrennt ausgewiesen."
+    }
   },
   "computed_results": {
     "p1_reference_default": {
@@ -660,19 +672,25 @@
         "route_price_ct_per_km": 26
       },
       "capex_mio_eur": 3675.0,
-      "annual_opex_mio_eur": 80.8,
-      "trips_per_year": 3797500,
+      "annual_opex_mio_eur": 80.85,
+      "trips_per_year": 3797500.0,
       "revenue_mio_eur_per_year": 148.1,
-      "operating_surplus_mio_eur_per_year": 67.3,
+      "operating_surplus_mio_eur_per_year": 67.25,
       "simple_payback_years": 54.6,
       "tco_tsb_60_mio_eur": 8526.0,
       "tco_rail_reference_60_mio_eur": 25160.0,
       "tco_advantage_vs_rail_60_mio_eur": 16634.0,
-      "co2_saved_t_per_year": 410130,
+      "co2_saved_t_per_year": 410130.0,
       "co2_value_mio_eur_per_year": 123.0,
       "annual_nki_benefit_mio_eur": 191.4,
       "pv_factor_60y": 36.51,
-      "nki_pv_60_mio_eur": 360.6
+      "nki_pv_60_mio_eur": 360.6,
+      "bcr": 1.054,
+      "tco_tsb_discounted_mio_eur": 6626.6,
+      "tco_rail_discounted_mio_eur": 17971.2,
+      "tco_advantage_discounted_mio_eur": 11344.6,
+      "tco_advantage_symmetric_opex_mio_eur": 7250.0,
+      "tco_advantage_symmetric_opex_discounted_mio_eur": 5634.9
     },
     "p1_reference_with_risk_buffer": {
       "inputs": {
@@ -684,18 +702,24 @@
       },
       "capex_mio_eur": 4593.75,
       "annual_opex_mio_eur": 101.06,
-      "trips_per_year": 3797500,
+      "trips_per_year": 3797500.0,
       "revenue_mio_eur_per_year": 148.1,
-      "operating_surplus_mio_eur_per_year": 48.7,
+      "operating_surplus_mio_eur_per_year": 47.04,
       "simple_payback_years": 97.7,
       "tco_tsb_60_mio_eur": 10657.5,
       "tco_rail_reference_60_mio_eur": 25160.0,
       "tco_advantage_vs_rail_60_mio_eur": 14502.5,
-      "co2_saved_t_per_year": 410130,
+      "co2_saved_t_per_year": 410130.0,
       "co2_value_mio_eur_per_year": 123.0,
       "annual_nki_benefit_mio_eur": 191.4,
       "pv_factor_60y": 36.51,
-      "nki_pv_60_mio_eur": -1296.0
+      "nki_pv_60_mio_eur": -1296.0,
+      "bcr": 0.844,
+      "tco_tsb_discounted_mio_eur": 8283.2,
+      "tco_rail_discounted_mio_eur": 17971.2,
+      "tco_advantage_discounted_mio_eur": 9687.9,
+      "tco_advantage_symmetric_opex_mio_eur": 5118.5,
+      "tco_advantage_symmetric_opex_discounted_mio_eur": 3978.2
     },
     "sensitivity": {
       "capex_18": 36.5,
@@ -810,24 +834,59 @@
           "hvdc": true,
           "dark_fiber": true
         },
-        "capex_gross_mio_eur": 4518.8,
+        "capex_gross_mio_eur": 4593.75,
         "hvdc_cofinancing_mio_eur": 300.0,
-        "capex_net_mio_eur": 4218.8,
-        "net_capex_mio_per_km": 28.12,
-        "annual_opex_mio_eur": 92.8,
+        "capex_net_mio_eur": 4293.75,
+        "net_capex_mio_per_km": 28.62,
+        "annual_opex_mio_eur": 94.46,
         "pv_revenue_mio_eur_per_year": 19.95,
         "dark_fiber_revenue_mio_eur_per_year": 6.0,
         "base_toll_revenue_mio_eur_per_year": 148.1,
         "total_revenue_mio_eur_per_year": 174.1,
-        "operating_surplus_mio_eur_per_year": 81.2,
-        "simple_payback_years": 51.9,
-        "tco_tsb_60_mio_eur": 8230.5,
+        "operating_surplus_mio_eur_per_year": 79.59,
+        "simple_payback_years": 53.9,
+        "tco_tsb_60_mio_eur": 8404.5,
         "tco_rail_reference_60_mio_eur": 25160.0,
-        "tco_advantage_vs_rail_60_mio_eur": 16929.5,
+        "tco_advantage_vs_rail_60_mio_eur": 16755.5,
         "pv_factor_60y": 36.51,
-        "nki_pv_60_mio_eur": -619.8,
-        "nki_note": "[Modellannahme] NKI = gesellschaftlicher Nutzen (CO₂ + externe Kosten) − PV(Netto-CAPEX + OPEX); PV-/Fiber-Erlöse sind private Erlöse und werden nicht als gesellschaftlicher Zusatznutzen verbucht."
+        "nki_pv_60_mio_eur": -755.1,
+        "nki_note": "[Modellannahme] NKI = gesellschaftlicher Nutzen (CO₂ + externe Kosten) − PV(Netto-CAPEX + OPEX); PV-/Fiber-Erlöse sind private Erlöse und werden nicht als gesellschaftlicher Zusatznutzen verbucht.",
+        "bcr": 0.902,
+        "tco_tsb_discounted_mio_eur": 6794.9,
+        "tco_rail_discounted_mio_eur": 17971.2,
+        "tco_advantage_discounted_mio_eur": 11176.2,
+        "risk_buffer_definition": "25 % auf den gesamten Basis-CAPEX inkl. Knoten (Basis 3.675,0 × 1,25 = 4.593,75 Mio. € brutto; Netto nach HGÜ-Kofinanzierung 4.293,75 Mio. €)."
       }
+    },
+    "honest_reference": {
+      "note": "[Modellannahme] Ehrlicher Modus: NKI (Mio. €) und BCR (Quotient) getrennt; Abzüge wirken auf den Nutzenstrom, Bauzeit 3,5 Jahre verzögert den Nutzenbeginn (CAPEX konservativ in t=0).",
+      "gross_nki_mio_eur": 360.9,
+      "gross_bcr": 1.054,
+      "rebound_10_nki_mio_eur": -337.9,
+      "rebound_10_bcr": 0.949,
+      "stage9_deduction_13_36_nki_mio_eur": -572.7,
+      "stage9_deduction_13_36_bcr": 0.914,
+      "construction_3_5y_nki_mio_eur": -62.1,
+      "construction_3_5y_bcr": 0.991,
+      "combined_honest_nki_mio_eur": -939.1,
+      "combined_honest_bcr": 0.858,
+      "combined_honest_with_rampup_nki_mio_eur": -1091.2,
+      "combined_honest_with_rampup_bcr": 0.835
+    },
+    "discounted_tco_reference": {
+      "discount_rate": 0.018,
+      "horizon_years": 60,
+      "pv_factor": 36.51,
+      "tsb_undiscounted_mio_eur": 8526.0,
+      "rail_undiscounted_mio_eur": 25160.0,
+      "tsb_discounted_mio_eur": 6626.6,
+      "rail_discounted_mio_eur": 17971.2,
+      "advantage_discounted_mio_eur": 11344.6,
+      "symmetric_opex_pct": 2.1999999999999997,
+      "rail_opex_pct_reference": 4.5,
+      "symmetric_opex_advantage_undiscounted_mio_eur": 7250.0,
+      "symmetric_opex_advantage_discounted_mio_eur": 5634.9,
+      "passenger_benefit_boundary": "Die Schienenreferenz NBS Dresden–Prag enthält Personenverkehrsnutzen (Reisezeit, Takt, Kapazität), die der Güter-Rechner nicht bewertet; der TCO-Vergleich ist daher eine Güter-/Infrastrukturkosten-Gegenüberstellung und keine vollständige gesamtwirtschaftliche Bahnbewertung."
     }
   },
   "note_frp": "FRP 2025–2029: 60 % des Gesamtbedarfs sind reine Erhaltung; +69 % ist der Zuwachs des Erhaltungsbedarfs gegenüber dem FRP 2021–2025 (nicht der Gesamtanteil).",

@@ -12,25 +12,29 @@
 
 **Klarstellung:** Das Verkehrsmodell (`js/simulation.js`) ist eine **deterministische Szenario- und Kommunikationsheuristik** – kein Wardrop-User-Equilibrium, kein Queuing-Modell (M/D/c) und kein stochastisches Nachfragemodell. Das Strommodell (`js/power_core.mjs` mit UMD-Kompatibilitätsschicht `js/power_simulation.js`) nutzt seit M2 eine PTDF-basierte DC-Netzberechnung über `B_red`, LODF-/Rebuild-N-1, EENS/VoLL-Schutz und vier Kontrafaktuale; es bleibt ein deterministisches Planungsmodell, keine Netzbetreiber-Lastflussrechnung. Die 1,8-%-Diskontierung des Rechners ist eine bewusst niedrige reale Zeitpräferenz; der EC/CINEA-Benchmark von 3 % (ökonomisch) bzw. 4 % (finanziell) wird als Sensitivitätsband 1,8–3,0 % ausgewiesen (`src_23`, `src_24`).
 
+**M7-Framing:** `reliefRules` (`data/highways.json`) und `tsbShiftPct` sind **exogene Verlagerungsvorgaben (Szenario-Inputs)**, kein endogenes Nachfrage-, Routenwahl- oder Elastizitätsmodell; das Modell prüft für diese Vorgaben deterministisch Routing, Bündelung, physikalische Kantenkapazität (5.760 LKW-Äq./Tag je Doppelspur), Engpässe und Backpressure. Die Einordnung als Szenario-Envelope folgt der Elastizitätsliteratur (`src_uba_texte_50_2022`, `src_svr_jg_2024_25`).
+
+**NUTS-Pull-Einheit & no_data:** 279 NUTS-2-Regionen, davon 226 mit BIP/KKS-Wert; 53 ohne `gdp_pps` (UK 41, CH 7, PT 3, NL 2) sind ausdrücklich `no_data`/`unclassified`, nicht still auf `g = 100` gesetzt und aus der Klassifikationsstatistik ausgeschlossen (Basis n = 226). Delta wird ausschließlich in **PPS-Indexpunkten (Niveau-Effekt)** ausgewiesen, nicht als Wachstumsrate. Die harte 250-km-Schwelle ist durch eine stetige Cosinus-Rampe über 200–300 km ersetzt; Nachweise in `tests/simulation.test.mjs`.
+
 ## 2. Monte-Carlo-Unsicherheitsanalyse (M1)
 
 `scripts/run_uncertainty.py` (Python-Standardbibliothek) liest `config/model_runs.json` und `data/cost_model.json`, zieht **N = 10.000** Samples mit festem Seed `20261225` (Latin Hypercube + Gauß-Copula, Cholesky-korrelierte Ränge) und schreibt `data/uncertainty_summary.json`.
 
 **Verteilungen und Korrelationen (Auszug):** CAPEX/km Dreieck (18; 22,5; 35) Mio. €; Verlagerungsquote Beta(14,8; 6,4) auf 20–85 % begrenzt (Mittel ≈ 0,70, P05/P95 ≈ 52,7/84,7 %); CO₂-Preis Dreieck (150; 300; 400) €/t; Diskontsatz Uniform 1,8–3,0 %; Trassenpreis Dreieck (20; 26; 35) ct/km; OPEX-Satz Dreieck (1,6; 2,2; 3,0) %; Multi-Utility-Faktoren für HGÜ-Kofinanzierung (0,5–1,5), PV (0,8–1,2) und Dark Fiber (0,625–1,75). Korrelationen u. a. CAPEX↔OPEX (+0,35), CAPEX↔HGÜ-Faktor (+0,25), Verlagerung↔Trassenpreis (−0,35), CO₂-Preis↔Trassenpreis (+0,20).
 
-**Deterministischer Reproduktions-Check (bestanden):** Basis-CAPEX 3.675,0 Mio. €, Amortisation 54,6 J., TCO 8.526,0 Mio. €, NKI +360,6 Mio. €; alle drei Multi-Utility-Optionen: Netto-CAPEX 3.375,0 Mio. €, Amortisation 33,8 J., TCO 6.273,0 Mio. €, NKI +901,6 Mio. €; alle drei Optionen + 25 % Risiko-Puffer: Netto-CAPEX 4.218,75 Mio. €, Amortisation 51,9 J., TCO 8.230,5 Mio. €, **NKI −619,8 Mio. €**.
+**Deterministischer Reproduktions-Check (bestanden):** Basis-CAPEX 3.675,0 Mio. €, Amortisation 54,6 J., TCO 8.526,0 Mio. €, NKI +360,6 Mio. € (BCR 1,054); alle drei Multi-Utility-Optionen: Netto-CAPEX 3.375,0 Mio. €, Amortisation 33,8 J., TCO 6.273,0 Mio. €, NKI +901,6 Mio. €; alle drei Optionen + 25 % Risiko-Puffer (einheitlich auf Basis-CAPEX inkl. Knoten): Netto-CAPEX **4.293,75 Mio. €**, Amortisation 53,9 J., TCO **8.404,5 Mio. €**, NKI **−755,1 Mio. €** (BCR 0,902); Basis + Risiko-Puffer: CAPEX 4.593,75 Mio. €, NKI −1.296,0 Mio. €. Ehrlicher Modus: Rebound 10 % −338 Mio. €, Stufe-9-Abzüge 13,36 % −573 Mio. €, Bauzeit 3,5 J. −62,3 Mio. €, kombiniert −939 Mio. €. Diskontierter TCO (1,8 %): TSB 6.627 vs. Bahn 17.971 Mio. € = +11,3 Mrd. €; symmetrische OPEX-Sensitivität 2,2 % vs. 2,2 % p.a. = +7,25 Mrd. € (Personenverkehr der NBS Dresden–Prag nicht enthalten).
 
 ### Ergebnisse (NKI-Barwert 60 Jahre, Mio. €; P10 / P50 / P90)
 
 | Szenario | P10 | P50 | P90 | P(NKI > 0) | Amortisation P50 | TCO P50 |
 |---|---:|---:|---:|---:|---:|---:|
 | Basis (ohne Multi-Utility, ohne Puffer) | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 66,6 J. | 9.456,3 |
-| nur PV-Erträge | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 50,0 J. | 8.409,3 |
-| nur HGÜ-Kofinanzierung | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 55,5 J. | 8.760,3 |
-| nur Dark-Fiber-Pacht | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 60,0 J. | 9.096,3 |
+| nur PV-Erträge | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 50,0 J. | 8.257,6 |
+| nur HGÜ-Kofinanzierung | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 55,5 J. | 8.740,3 |
+| nur Dark-Fiber-Pacht | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 60,0 J. | 9.058,8 |
 | alle drei Multi-Utility-Optionen | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 39,6 J. | 7.142,0 |
-| Basis + 25 % Risiko-Puffer | −5.201,0 | −2.711,4 | −578,1 | 5,0 % | 125,0 J. | 11.711,4 |
-| **alle drei Optionen + 25 % Risiko-Puffer** | **−4.626,3** | **−2.209,0** | **−76,9** | **8,9 %** | **63,7 J.** | **9.327,4** |
+| Basis + 25 % Risiko-Puffer | −5.329,4 | −2.839,7 | −704,7 | 4,3 % | 132,7 J. | 11.820,3 |
+| **alle drei Optionen + 25 % Risiko-Puffer** | **−4.763,2** | **−2.338,0** | **−201,9** | **7,4 %** | **66,3 J.** | **9.505,1** |
 
 *Hinweis:* Der deterministische Punkteingang (70 % Verlagerung, 22,5 Mio. €/km, 300 €/t, 1,8 %) liegt am oberen Rand der Verteilung; deshalb fallen die P50-Werte pessimistischer aus als der Punktwert. Das ist gewollt: Die Punktwerte sind kein Erwartungswert.
 
@@ -38,15 +42,15 @@
 
 | Schwellenwert | Basis | alle drei Optionen | alle drei + 25 % Puffer |
 |---|---:|---:|---:|
-| max. CAPEX/km für NKI = 0 | 23,83 Mio. € | 25,83 Mio. € | 20,67 Mio. € |
-| min. Verlagerungsquote für NKI = 0 | 66,39 % | 60,97 % | 76,21 % |
-| min. CO₂-Preis für NKI = 0 | 275,91 €/t | 239,78 €/t | 341,40 €/t |
-| max. Diskontsatz für NKI = 0 | 2,19 % | 2,81 % | 1,18 % |
-| min. Trassenpreis für Amortisation ≤ 60 J. | 24,95 ct/km | 18,35 ct/km | 24,08 ct/km |
+| max. CAPEX/km für NKI = 0 | 23,83 Mio. € | 25,83 Mio. € | 20,27 Mio. € |
+| min. Verlagerungsquote für NKI = 0 | 66,39 % | 60,97 % | 77,56 % |
+| min. CO₂-Preis für NKI = 0 | 275,91 €/t | 239,78 €/t | 350,43 €/t |
+| max. Diskontsatz für NKI = 0 | 2,19 % | 2,81 % | 1,05 % |
+| min. Trassenpreis für Amortisation ≤ 60 J. | 24,95 ct/km | 18,35 ct/km | 24,59 ct/km |
 
 **Treiber (Spearman-Rangkorrelation mit NKI, Basis):** CAPEX/km −0,66; Verlagerungsquote +0,52; CO₂-Preis +0,45; OPEX-Satz −0,41. Im Puffer-Szenario dominieren CAPEX/km (−0,73), Verlagerung (+0,47) und OPEX (−0,44).
 
-**Monte-Carlo-Einordnung (M1, N = 10.000, Seed 20261225):** Der Punktwert +360,6 Mio. € (BCR 1,054) liegt am oberen Rand der eigenen Verteilung. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; Payback-Median 66,6 Jahre (> 60 Jahre Nutzungsdauer); CAPEX-Median 24,69 Mio. €/km. Mit 25 % Risikopuffer: P(NKI > 0) = 5,0 %; alle Multi-Utility-Optionen: 34,7 % (mit Puffer 8,9 %). Als isoliertes Güterprojekt ist der NKI in der Mehrzahl der Modellwelten negativ; die wirtschaftliche Tragfähigkeit hängt zentral an Sektorkopplung (Energie-Topf/HGÜ), Bündelung und dem stufenweisen Pilotstart (Baulos 0).
+**Monte-Carlo-Einordnung (M1, N = 10.000, Seed 20261225):** Der Punktwert +360,6 Mio. € (BCR 1,054) liegt am oberen Rand der eigenen Verteilung. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; Payback-Median 66,6 Jahre (> 60 Jahre Nutzungsdauer); CAPEX-Median 24,69 Mio. €/km. Mit 25 % Risikopuffer: P(NKI > 0) = **4,3 %**; alle Multi-Utility-Optionen: 34,7 % (mit Puffer **7,4 %**). Als isoliertes Güterprojekt ist der NKI in der Mehrzahl der Modellwelten negativ; die wirtschaftliche Tragfähigkeit hängt zentral an Sektorkopplung (Energie-Topf/HGÜ), Bündelung und dem stufenweisen Pilotstart (Baulos 0).
 
 ## 3. M2-Umsetzung: PTDF-DC-Netz, N-1, EENS/VoLL und Kopplungsrente
 
@@ -109,7 +113,7 @@ Single Source of Truth (Welle 3): `js/power_simulation.js` wird deterministisch 
 ## 4. Falsifizierbarkeit und Limitationen
 
 - **Monte-Carlo-Pfade sind keine frequentistische Prognose:** Wahrscheinlichkeiten sind bedingte Szenario-Gewichte unter Annahmen; Verteilungsformen und Korrelationen sind setzbar und in `config/model_runs.json` offengelegt.
-- **Bauzeit- und Genehmigungsrisiko:** Der Rechner modelliert keine Bauzeitverzögerungen oder Nachfinanzierung; 25 % Puffer ist eine Größenordnung, kein Nachweis.
+- **Bauzeit-, Rebound- und Genehmigungsrisiko:** Der ehrliche Modus des Rechners weist Rebound (10 %), Stufe-9-Abzüge (13,36 %) und 3,5 Jahre Bauzeit separat und kombiniert aus (kombiniert −939 Mio. €); dynamische Nachfinanzierung und Genehmigungsverzögerungen bleiben offener Prüfbedarf, 25 % Risiko-Puffer ist kein Nachweis.
 - **Schienen-Kannibalisierung:** Die Bahnreferenz bleibt fix; Verdrängungseffekte, Kapazitätswechselwirkungen und Umstiegsverluste sind nicht endogenisiert.
 - **Rebound:** Die DfT-Evidenz (Kapazitätselastizität ~0,2; 10 % Kapazität → 1–4 % induzierter Verkehr; `src_26`) stützt das Band 5–25 %, ersetzt aber kein Verhaltensmodell.
 - **Planungsmodell statt Netzbetreiber-Lastfluss:** Die M2-PTDF-/LODF-Rechnung nutzt gerundete Kapazitäten und synthetische Reaktanzen (`[Modellannahme]`); sie ersetzt keine operative Lastfluss- oder Netzsicherheitsrechnung der Übertragungsnetzbetreiber.
@@ -123,3 +127,46 @@ Single Source of Truth (Welle 3): `js/power_simulation.js` wird deterministisch 
 - `src_26`: DfT (2018), Latest Evidence on Induced Travel Demand (Kapazitätselastizität ~0,2)
 
 Reproduktion: `python3 scripts/run_uncertainty.py` → `data/uncertainty_summary.json` (Seed 20261225, N = 10.000, deterministisch identisch bei Wiederholung).
+
+
+## 6. Stand der Forschung, wissenschaftliche Abgrenzung & europäische TEN-V-Perspektive
+
+**Stand der Forschung & wissenschaftliche Abgrenzung:** Das Vorhaben liegt an der Schnittstelle von automatisierten Güter-Systeminfrastrukturen, klassischen Schienen-Großprojekten, standardisierten volkswirtschaftlichen Nutzen-Kosten-Analysen und Open-Source-Energiesystemmodellierung. Die Matrix verortet den eigenen Ansatz gegenüber vier Referenzklassen `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`, `src_04`, `src_08`.
+
+
+
+| Bewertungsdimension | TSB Europa-Backbone | Cargo Sous Terrain (CST) | NBS Dresden–Prag | BVWP 2030 / UBA MK 4.0 | PyPSA-Eur |
+|---|---|---|---|---|---|
+| Systemtyp & Fokus | Aufgeständerter automatisierter Güter- und HGÜ-Korridor entlang Autobahnen inkl. Baulos 0 | Vollautomatisiertes unterirdisches Tunnelsystem für palettierte/kleinteilige Güter | Konventionelle Schienen-Neubaustrecke inkl. Erzgebirgsbasistunnel | Normatives NKA-Rahmenwerk für Bundesverkehrswege (NKI, NKV/BCR) | Sektorübergreifendes Optimierungsmodell für das europäische Energiesystem
+| Trassierung & Fläche | Aufgeständert, Bündelung an A3/A6/TEN-V, Vor-Kopf-Bau, geringe Versiegelung | Vollständig unterirdisch, hoher Tunnelanteil, oberirdisch nur Hubs | Langer Basistunnel, Eingriffe an Portalen, lange Planungs-/Bauzeiten | Keine eigene Trasse; bewertet Eingriffe, Bauzeit und Flächenverbrauch | Knoten-Kanten-Netzmodell auf ENTSO-E/OSM-Basis
+| Güter- vs. Personen-Nutzen | Reiner Güterverkehr (Container/BDF), kein Personenverkehr | Reiner Güterverkehr (Paletten/Behälter, keine 40-ft-Seecontainer) | Mischverkehr: Personen- und Güterverkehr (zentrale TCO-Grenze) | Bewertet Personen- und Güterverkehr über gemeinsame Module | Kein physisches Verkehrs- oder Logistik-Routing
+| Sektorkopplung & Energie | Explizit integriert: HGÜ, Fahrweg-PV, cost_ledger mit Kostensynergie vs. Netzinteraktion | Sekundär (lokale Energie/Abwärme), kein überregionales HGÜ-Backbone | Keine gekoppelte HGÜ-Funktion; reguläre Bahnstromversorgung | Klimakosten (CO₂), aber keine gekoppelte Netzengpassbewertung | Kernkompetenz: Sektorkopplung über 8760 h (Strom, Wärme, H₂, Speicher)
+| Ökonomische Methodik | NKI/BCR getrennt, 1,8 %/3,0 %, MC N=10.000, Bauzeit-/Rebound-Abzüge, diskontierter TCO | Privatwirtschaftlicher Business Case (CAPEX/OPEX, Tarif), keine offene NKA | Standardisierte BVWP-NKA (NKV > 1,0), hohe Bauzeit-/Tunnelkostensensitivität | Goldstandard deutscher Infrastruktur-NKA (Diskontsatz 1,7 %, externe Kosten) | Systemkostenminimierung (CAPEX+OPEX, Schattenpreise), keine Verkehrs-NKA
+| Finanzierung & Governance | SCE: Zwei-Stufen-Pool, Tranchen T0/T1/T2, ausführbare Anti-Übernahme-Guards | Privatwirtschaftliche AG (UGüTG), klassische Kapitalbeteiligung | Haushalts-/EU-CEF-Finanzierung durch Bund/DB/Tschechien | Keine Finanzierungs- oder Eigentumsarchitektur | Keine Finanzierungs-, Tranchen- oder Governance-Schicht
+| Modellklasse & Reproduzierbarkeit | 100 % Open Source, node:test, Fault-Injection, REPRODUCIBILITY.md, 7 Sprachen | Proprietäre Gutachten/Machbarkeitsstudien, kein offener Code | Öffentliche Bewertungen, aber nicht als ausführbares Repo reproduzierbar | Öffentliche Methodenhandbücher, proprietäre Verkehrsmodelle | Open-Science-Goldstandard: offener Python-Code, offene Daten
+| Zentrale Limitation | Exogene Verlagerungsvorgaben (kein Nachfragemodell); DC-OPF-Snapshot statt 8760 h; TSB-Cargo-Parameter teils unvalidiert | Hohe Tunnel-CAPEX, lange Vorlaufzeit, keine Intermodal-Container | Sehr lange Bauzeit, Kostenrisiken (Optimism Bias), keine Energienetz-Synergie | Bildet Sektorkopplung und genossenschaftliche Risikoallokation nicht ab | Keine Güterverkehrs-Backpressure-, Terminal- oder Planungsrechtmodellierung
+
+
+
+**Wissenschaftliche Forschungslücke & Positionierung:****Flyvbjerg-Realismus & Standard-NKA-Strenge:** Das Papier übernimmt die methodische Strenge der BVWP-/UBA-Rahmenwerke (NKI/BCR-Trennung, Bauzeit, Rebound, Unsicherheit) und weist offen aus, dass der isolierte Güterkorridor im Monte-Carlo-Median negativ kippt (Flyvbjerg Optimism Bias; Standard-NKA `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`).**Aufgeständerter Korridor & Pilot-Nukleus Baulos 0 vs. Tunnel-CAPEX:** Gegenüber Cargo Sous Terrain vermeidet die Bündelung entlang bestehender Autobahnen extremen Tunnel-CAPEX und ermöglicht Container-Kompatibilität sowie einen startfähigen Pilot-Nukleus ohne vorherigen Vollausbau.**cost_ledger-Accounting-Identität vs. 8760-h-Unit-Commitment:** Gegenüber PyPSA-Eur erhebt der DC-OPF-/PTDF-Kern keinen Anspruch auf chronologische 8760-h-Optimierung; sein Beitrag ist die exakte, doppelzählungsfreie Accounting-Identität, die Kostensynergie und physische Netzinteraktion trennt `src_pypsa_eur_hoersch_2018`.**Ostrom-Governance als ausführbarer Code:** Während die Literatur zu polyzentrischer Governance Beteiligung überwiegend qualitativ beschreibt, übersetzt das Modell Tranchen-Staffel, Transfer-Reset, Art. 59 SCE-VO und 10-%-Core-Cap in deterministisch testbare, gegen Fault-Injection gehärtete Invarianten `src_ostrom_1990_commons`.
+
+**Einordnung in die europäische TEN-V-Infrastrukturlandschaft (Stand 2026):** Ein europäisches Güter- und HGÜ-Backbone darf nicht gegen bereits im Bau befindliche Großprojekte geplant werden, sondern muss sich strikt **komplementär** in die revidierte TEN-V-Architektur (Verordnung (EU) 2024/1679) einfügen. Die Bestandsaufnahme trennt zwischen Korridoren, an die lediglich angedockt wird, und strukturellen Engpässen, in denen ein aufgeständertes, spurweitenunabhängiges TSB+HGÜ-System einen echten Systemvorteil liefert `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`.
+
+
+
+| Großprojekt / Korridor | Projektstand (Ende 2026) | Strategische Einordnung für TSB Europa-Backbone |
+|---|---|---|---|---|---|
+| Canal Seine-Nord Europe (Frankreich) | Im aktiven Bau (Schleusen Montmacq/Oisy-le-Verger, Somme-Kanalbrücke vergeben); Inbetriebnahme 2033–2034 | Kein Parallelbau, sondern Schnittstelle: Westeuropa stärkt die Wasserstraßen-Anbindung Paris–Nordseehäfen; TSB ergänzt im mitteleuropäischen Binnenland als schnelle, trockenheitsresistente Querverbindung.
+| Rail Baltica (Baltikum–Polen) | Über 40 % (~270 km) der Phase-1-Hauptstrecke im Bau/baureif; realistisches Betriebsziel im Sept. 2026 in den EU-Haushaltsrahmen 2028–2034 verschoben (formale EU-Frist 2030) | Andock-Knoten & Kosten-Referenz: Belegt Zeit- und Kostenrisiken klassischer Neubaustrecken (Optimism Bias nach Flyvbjerg). TSB baut nicht parallel, sondern dockt über polnische Knoten (z. B. Warschau/Krakau) an das Normalspurnetz an.
+| Lissabon–Madrid & italienischer Stiefel | Fokus auf nationale Hochgeschwindigkeits-, Mischverkehrs- und Spurweiten-Lückenschlüsse | Geringer Zusatznutzen für Kernstufen: Für die bayerisch-mitteleuropäische Engpassachse nachrangig; in Italien bleibt primär die Alpenquerung zu den Nordadria-Häfen (Triest/Koper) relevant.
+| Rhein–Donau & Ostsee–Schwarzes Meer–Ägäis (Rumänien, Moldau, Ukraine/Odessa) | Seit TEN-V-Revision offiziell über Lwiw–Odessa und Bukarest–Chișinău–Odessa angebunden; Moldau 98 % Breitspur (1520 mm) und nicht elektrifiziert; JASPERS schätzt 1435-mm-Backbone für Ukraine/Moldau auf 11,5–15 Mrd. €; Machbarkeit Ungheni–Chișinău erst Anfang 2028 | Größter strategischer Langfrist-Hebel (Perspektive 2035+): Schließt die Strukturbrüche, an denen konventionelle Bahn und Binnenschifffahrt über Jahrzehnte scheitern (Spurweitenwechsel 1435/1520 mm + Donau-Niedrigwasser).
+
+
+
+**Komplementaritäts-Regel: Lücken schließen statt Parallelbau:** **(1) Kurzfristiger Nukleus (Baulos 0 Bayern):** sofortige Entlastung lokaler Engpässe (Feucht/A6, bayernhafen Nürnberg/GVZ) und wetterunabhängige Überbrückung des niedrigwasser- und schleusenanfälligen Donau-Oberstroms bis Regensburg. **(2) Mitteleuropäisches Kreuz (Stufen 1–5):** Bündelung entlang überlasteter TEN-V-Autobahnen Richtung Prag, Wien und Budapest mit Andockung an bestehende Schienen- und Wasserstraßen-Hubs – ohne redundanten Parallelbau zu Canal Seine-Nord Europe oder Rail Baltica. **(3) Langfristige Südost- und Schwarzmeer-Option (Perspektive 2035+):** Die Donau beschreibt Richtung Schwarzes Meer einen langen Umweg über das Eiserne Tor, leidet unter klimabedingtem Niedrigwasser und endet im ökologisch sensiblen Donaudelta. Ein späterer Südost-Ast über Regensburg → Wien/Budapest → Rumänien (Constanța) bzw. als direkte Donau-Abkürzung über Moldau nach Odessa bietet drei strukturelle Vorteile: **Spurweitenunabhängigkeit** (kein milliardenschwerer Umspurungs-Engpass 1435/1520 mm, da TSB kein konventionelles Rad-Schiene-System nutzt), **Wetter- und Klimaresilienz** (ganzjährig planbarer Containerdurchsatz unabhängig von Pegelständen und Schleusen) und **synchronisierte Energie-Sektorkopplung** (mitgeführte HGÜ stärkt die seit 2022 bestehende Synchronisierung des ukrainisch-moldauischen Stromnetzes mit ENTSO-E) `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`.
+
+**Methodische Abgrenzung zum Business Case:** Die Südost-/Schwarzmeer-Anbindung (Rumänien, Moldau, Odessa) ist **bewusst nicht Bestandteil des kurzfristigen Business Case von Baulos 0** und geht nicht in die deterministischen NKI-/BCR- oder Monte-Carlo-Kennzahlen des Pilot-Nukleus ein. Sie dient ausschließlich als dokumentierte **strategische Ausbauoption** im Rahmen der europäischen TEN-V- und Wiederaufbau-Perspektive, für die Baulos 0 den technisch und genossenschaftlich erprobten Baukasten liefert.
+
+### Quellen der Standardliteratur und Projektstände
+
+`src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`, `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`. Reproduktion: `python3 scripts/run_uncertainty.py` und `node --test tests/simulation.test.mjs`.

@@ -10,7 +10,7 @@ Der **TSB Europa-Backbone** nutzt das **Transport System Bögl (TSB)** als Träg
 
 **Ziele bis 2055**
 
-- Verlagerung von **282.278 LKW-Fahrten pro Tag** (TSB-bediente Menge 326.060 von 515.887 Gesamt-LKW/Tag, −54,7 %) auf das TSB-Backbone (Simulationswert Stufe 9, 2055, inkl. Rebound & Backpressure).
+- Verlagerung von **90.202 LKW-Fahrten pro Tag** (TSB-bediente Menge 103.680 von 515.887 Gesamt-LKW/Tag, −17,5 %) auf das TSB-Backbone (Simulationswert Stufe 9, 2055, physikalische Kantenkapazität 5.760 LKW-Äq./Tag je Doppelspur, inkl. 10 % Rebound; Spill 222.385 LKW/Tag).
 - Anschluss aller **41 realen Güterumschlagplätze** in 16 Ländern.
 - Aufbau von **10 ungefüllten Makro-Rauten**, **11 Pilottrassen** (P1–P10 inkl. P4a/P4b) und **8 Querstreben/Zubringern** mit rund 21.800 km addierter Trassen- und Rautenumfangslänge.
 - **Keine Konkurrenz** zu TEN-T-Schiene, Wasserstraßen und Short Sea: diese Netze bilden den Tabu-Bestand und werden gezielt als Zubringer genutzt.
@@ -123,3 +123,5 @@ Das Modell ist ein transparentes Planungs- und Kommunikationsinstrument, keine a
 4. **Offener Zugang:** Fahrweg und Slot-Marktplatz stehen allen zugelassenen Operatoren offen.
 5. **Beweis vor Skalierung:** Jede Ausbaustufe hat messbare Abbruch- und Weiterführungskriterien (LKW-Entlastung, Verfügbarkeit, Kosten pro Container-km, Sicherheit, Akzeptanz).
 6. **Technologieoffenheit gegenüber Partnern:** TSB ist Trägertechnologie; Schnittstellen zu Schiene, Wasser, Straße und Energienetz bleiben standardisiert und offen.
+
+> **M7-Framing:** `reliefRules` und `tsbShiftPct` sind exogene Verlagerungsvorgaben (Szenario-Inputs), kein endogenes Nachfrage-, Routenwahl- oder Elastizitätsmodell; das Modell prüft für diese Vorgaben deterministisch Routing, Bündelung, physikalische Kantenkapazität (5.760 LKW-Äq./Tag je Doppelspur), Engpässe und Backpressure.

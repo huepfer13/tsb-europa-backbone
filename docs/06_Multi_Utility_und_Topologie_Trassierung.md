@@ -58,6 +58,12 @@ Der Rechner in `paper.html` bietet drei Checkboxen: **PV-Erträge**, **HGÜ-Kofi
 
 **Lesehilfe:** PV- und Dark-Fiber-Erlöse sind private Erlöse und verbessern Amortisation und TCO; sie werden im NKI nicht zusätzlich als gesellschaftlicher Nutzen verbucht. Die HGÜ-Kofinanzierung senkt dagegen den öffentlich/operativ zu tragenden Netto-CAPEX und verbessert damit auch den NKI-Barwert. Mit 25 % Risiko-Puffer bleibt die Wirtschaftlichkeit weiterhin sensitiv (`computed_results.multi_utility.all_on_with_risk_buffer` in `data/cost_model.json`).
 
+### 1.7 Einheitlicher Risiko-Puffer, ehrlicher Modus und diskontierter TCO (Welle B)
+
+Der 25-%-Risiko-Puffer wird einheitlich auf den **gesamten Basis-CAPEX inkl. Knoten** angewendet: P1 = (150 km × 22,5 Mio. €/km + 2 × 150 Mio. €) × 1,25 = **4.593,75 Mio. €** (Netto nach 300 Mio. € HGÜ-Kofinanzierung 4.293,75 Mio. €; OPEX 94,46 Mio. €/a; Amortisation 53,9 J.; TCO 60 J. 8.404,5 Mio. €; NKI −755,1 Mio. €).
+
+Der Rechner trennt **NKI (Mio. €)** und **BCR (Nutzen/Kosten-Quotient)** und zeigt neben dem Brutto-Referenzfall den **ehrlichen Modus** (Rebound 10 %, Stufe-9-Abzüge inkl. Rebound 13,36 %, Bauzeit 3,5 Jahre, optionaler Ramp-up 3 Jahre). Diskontierter TCO-Vergleich (1,8 %): TSB **6.627 Mio. €** vs. Schiene **17.971 Mio. €** = **+11,3 Mrd. €** (undiskontiert +16,6 Mrd. €); symmetrische OPEX-Sensitivität 2,2 % vs. 2,2 % p.a. = **+7,25 Mrd. €**. Der Personenverkehrsnutzen der NBS Dresden–Prag ist nicht enthalten (Vergleichsgrenze).
+
 ## 2. Geologisch-topologische Kontur-Trassierung (Variante B)
 
 ### 2.1 Technischer Unterschied zur konventionellen Schiene
@@ -94,3 +100,5 @@ Die Geometrien in `data/route_variants.json` sind geschwungene, topografieangepa
 | `data/cost_model.json` → `computed_results.multi_utility` | Szenarien (PV, HGÜ, Fiber, alle drei, mit Risiko-Puffer) | `src_17`, `src_18` |
 | `paper.html` | Unterkapitel „Multi-Utility-Infrastrukturkorridor“ und Rechner-Checkboxen | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | Dieses Dokument | – |
+
+> **M7-Framing: `reliefRules` und `tsbShiftPct` sind exogene Verlagerungsvorgaben (Szenario-Inputs), kein endogenes Nachfrage-, Routenwahl- oder Elastizitätsmodell; geprüft werden Routing, Bündelung, physikalische Kantenkapazität, Engpässe und Backpressure.**

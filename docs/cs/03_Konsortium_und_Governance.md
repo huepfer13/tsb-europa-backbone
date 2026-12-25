@@ -190,3 +190,7 @@ Pro vklad platí: `P_energy = units × energy_factor(aktor) × early_bonus(měs�
 4. **Příprava pilotního financování** pro P1, P4a, P4b a super-uzel Norimberk/Feucht; prověření žádosti CEF a národního dotačního rámce.
 5. **Nastavení datové a monitorovací koncepce** s Autobahn GmbH, DB InfraGO, přístavy a spolkovými zeměmi, aby každá etapa výstavby zůstala měřitelná.
 6. **Institucionalizace dialogu se Švýcarskem** a sladění přeshraničních standardů s EU/TEN-T.
+
+> **Rámec M7: `reliefRules` a `tsbShiftPct` jsou exogenní přesunové vstupy (scénářové vstupy), nikoli endogenní model poptávky, volby trasy či elasticity; model deterministicky ověřuje routing, sdružování, fyzikální kapacitu hran, úzká místa a zpětný tlak.**
+
+> **Artefakty governance/práva (nikoli právní poradenství): `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.**

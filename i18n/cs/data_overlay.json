@@ -62,7 +62,7 @@
     "9": {
       "title": "Plná výstavba řetězového pletiva: Balkán–Egejské moře a příčná spojení",
       "desc": "BILK Budapešť, Beograd Makiš, Sofie-West, Port of Piraeus (PCT) a Constanța CSCT napojují jihovýchodní Evropu; všechna diagonální zahušťující příčná spojení jdou do sítě.",
-      "relief": "Všech 41 překladišť je napojeno – v plné výstavbě je z dálnic svedeno 282 278 kamionů/den (simulační hodnota včetně rebound a zpětného tlaku); objem obsluhovaný TSB: 326 060 kamionů/den z celkových 515 887 kamionů/den (−54,7 %)."
+      "relief": "Všech 41 překladišť je napojeno – v plné výstavbě (etapa 9) je z dálnic svedeno 90 202 kamionů/den (fyzikální kapacita hran 5 760 ekv. kamionu/den na dvojstopu, vč. 10 % rebound); objem obsluhovaný TSB: 103 680 kamionů/den z celkových 515 887 (−17,5 %), spill 222 385 kamionů/den, 18 přetížených hran."
     }
   },
   "variants": {
@@ -153,7 +153,17 @@
     "src_23": "EN",
     "src_24": "EN",
     "src_25": "EN",
-    "src_26": "EN"
+    "src_26": "EN",
+    "src_bvwp2030_methodenhandbuch": "DE",
+    "src_flyvbjerg_2003_megaprojects": "EN",
+    "src_ostrom_1990_commons": "EN",
+    "src_uba_texte_50_2022": "DE",
+    "src_svr_jg_2024_25": "DE",
+    "src_pypsa_eur_hoersch_2018": "EN",
+    "src_tent_reg_2024_1679": "DE",
+    "src_scsne_2026": "FR",
+    "src_rail_baltica_2026": "EN",
+    "src_jaspers_eib_ua_md_2023": "EN"
   },
   "sourceContext": {
     "src_01": "TSB Cargo: 150 km/h, 180 kontejnerů/h na směr, dokumentováno do ~50 km; 10 % sklon, 45 m poloměr, 3,3/4,2 kWh/km a 0,27/0,87 €/km jsou referenční hodnoty pro osobní/ tramvajovou dopravu – přenos na cargo otevřený (H2).",
@@ -182,7 +192,17 @@
     "src_23": "CINEA: ENPV a kontrafaktuál",
     "src_24": "EC CBA: diskontní sazba 3 %",
     "src_25": "ENTSO-E TYNDP: PTDF, N-1, EENS",
-    "src_26": "DfT: indukovaná poptávka, elasticita ~0,2"
+    "src_26": "DfT: indukovaná poptávka, elasticita ~0,2",
+    "src_bvwp2030_methodenhandbuch": "BVWP 2030 Methodenhandbuch: NKI/NKV, diskont 1,7 %, hodnocení výstavby/ramp-up",
+    "src_flyvbjerg_2003_megaprojects": "Flyvbjerg et al. (2003): optimism bias, překročení nákladů, Reference Class Forecasting",
+    "src_ostrom_1990_commons": "Ostrom (1990): polycentrická správa, pravidla kolektivního vlastnictví",
+    "src_uba_texte_50_2022": "UBA Texte 50/2022: cenové elasticity nákladní dopravy, vymezení exogenních reliefRules",
+    "src_svr_jg_2024_25": "SVR Jahresgutachten 2024/25: úzká místa infrastruktury, omezená přepravitelnost",
+    "src_pypsa_eur_hoersch_2018": "Hörsch et al. (2018): PyPSA-Eur, 8760-h sektorové propojení vs. DC-OPF snapshot",
+    "src_tent_reg_2024_1679": "Nařízení TEN-T (EU) 2024/1679: koridory Baltské–Černé–Egejské moře a Rýn–Dunaj, Lvov–Oděsa, Bukurešť–Kišiněv–Oděsa.",
+    "src_scsne_2026": "Canal Seine-Nord Europe: stavba běží, uvedení 2033–2034; komplementární, bez paralelní stavby.",
+    "src_rail_baltica_2026": "Rail Baltica: >40 % fáze 1 ve výstavbě, provoz 2028–2034; riziko nákladů/času podle Flyvbjerga, napojit se místo duplikace.",
+    "src_jaspers_eib_ua_md_2023": "JASPERS/EK/EIB: Ukrajina/Moldavsko páteř 1435 mm 11,5–15 mld. €; Moldavsko 98 % široký rozchod 1520 mm, neelektrifikováno; studie Ungheni–Kišiněv 2028."
   },
   "powerNames": {
     "hvdc_suedlink": {

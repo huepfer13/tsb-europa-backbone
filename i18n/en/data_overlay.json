@@ -62,7 +62,7 @@
     "9": {
       "title": "Full chainmail build-out: Balkan–Aegean & cross-braces",
       "desc": "BILK Budapest, Belgrade, Sofia, Piraeus and Constanța connect South-East Europe; all diagonal cross-braces join the network.",
-      "relief": "All 41 hubs are connected – in the full build-out 282,278 trucks/day are removed from motorways (simulation incl. rebound & backpressure); TSB-served volume: 326,060 trucks/day out of 515,887 total trucks/day (−54.7 %)."
+      "relief": "All 41 hubs are connected – in the full build-out (stage 9) 90,202 trucks/day are removed from motorways (physical edge capacity 5,760 truck equiv./day per double track, incl. 10 % rebound); TSB-served volume: 103,680 trucks/day out of 515,887 total trucks/day (−17.5 %), spill 222,385 trucks/day, 18 overloaded edges."
     }
   },
   "variants": {
@@ -153,7 +153,17 @@
     "src_23": "EN",
     "src_24": "EN",
     "src_25": "EN",
-    "src_26": "EN"
+    "src_26": "EN",
+    "src_bvwp2030_methodenhandbuch": "DE",
+    "src_flyvbjerg_2003_megaprojects": "EN",
+    "src_ostrom_1990_commons": "EN",
+    "src_uba_texte_50_2022": "DE",
+    "src_svr_jg_2024_25": "DE",
+    "src_pypsa_eur_hoersch_2018": "EN",
+    "src_tent_reg_2024_1679": "DE",
+    "src_scsne_2026": "FR",
+    "src_rail_baltica_2026": "EN",
+    "src_jaspers_eib_ua_md_2023": "EN"
   },
   "sourceContext": {
     "src_01": "TSB Cargo: 150 km/h, 180 containers/h per direction, documented up to ~50 km; 10 % gradient, 45 m radius, 3.3/4.2 kWh/km and 0.27/0.87 €/km are passenger/tram reference values – cargo transfer open (H2).",
@@ -182,7 +192,17 @@
     "src_23": "CINEA guide: ENPV & counterfactual",
     "src_24": "EC CBA guide: 3 % discount rate",
     "src_25": "ENTSO-E TYNDP: PTDF, N-1, EENS",
-    "src_26": "DfT: induced demand elasticity ~0.2"
+    "src_26": "DfT: induced demand elasticity ~0.2",
+    "src_bvwp2030_methodenhandbuch": "BVWP 2030 methodology manual: NKI/NKV, 1.7 % discount rate, construction/ramp-up appraisal",
+    "src_flyvbjerg_2003_megaprojects": "Flyvbjerg et al. (2003): optimism bias, cost overruns, reference class forecasting",
+    "src_ostrom_1990_commons": "Ostrom (1990): polycentric governance, collective property rules",
+    "src_uba_texte_50_2022": "UBA Texte 50/2022: freight price elasticities, boundary of exogenous reliefRules",
+    "src_svr_jg_2024_25": "SVR Annual Report 2024/25: infrastructure bottlenecks, limited modal shift",
+    "src_pypsa_eur_hoersch_2018": "Hörsch et al. (2018): PyPSA-Eur, 8760-h sector coupling vs DC-OPF snapshot",
+    "src_tent_reg_2024_1679": "TEN-T Regulation (EU) 2024/1679: Baltic–Black Sea–Aegean & Rhine–Danube corridors, Lviv–Odesa, Bucharest–Chișinău–Odesa.",
+    "src_scsne_2026": "Canal Seine-Nord Europe: construction active, commissioning 2033–2034; complementary, no parallel build.",
+    "src_rail_baltica_2026": "Rail Baltica: >40 % phase 1 under construction, operation target 2028–2034; Flyvbjerg cost/time risk, connect rather than duplicate.",
+    "src_jaspers_eib_ua_md_2023": "JASPERS/EC/EIB: Ukraine/Moldova 1435 mm backbone €11.5–15bn; Moldova 98 % broad gauge 1520 mm, non-electrified; Ungheni–Chișinău feasibility 2028."
   },
   "powerNames": {
     "hvdc_suedlink": {

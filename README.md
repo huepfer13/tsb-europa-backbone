@@ -2,12 +2,12 @@
 
 Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbone (Güterverkehr)“**: Portal-Startseite (`index.html`), wissenschaftliches Konzeptpapier (`paper.html`), interaktive Vollbild-Karte & Simulation (`map.html`), offene Live-Verkehrs- und Stromdaten, Stromverbund-/HGÜ-Layer mit Sektor-Kopplung, Varianten- und Kostenmodell sowie NUTS-2-Wohlstandsanalyse. Kein Build-Step, kein Tailwind, keine API-Keys.
 
-**Geplante GitHub-Pages-URL:** `https://<DEIN-GITHUB-USERNAME>.github.io/tsb-europa-backbone/`
+**GitHub-Pages-URL:** `https://huepfer13.github.io/tsb-europa-backbone/` · **Release:** `v1.2.0` · **Zitierformat:** `CITATION.cff`
 
 ## Was die Anwendung bietet
 
 - **Portal-Startseite (`index.html`):** 4 Zonen für den schnellen Einstieg – Hero mit Kernbotschaft, Sprachumschalter (7 Sprachen) und Direktlinks zu Karte/Arbeitspapier, Stakeholder-Kacheln (Politik, Bürger, Wirtschaft, Wissenschaft) mit Markdown-Reader für `EXECUTIVE_BRIEF_Baulos0.md`/`BUERGER_FAQ_Baulos0.md`/`REPRODUCIBILITY.md`, Presse-Kit mit kopierbarer Boilerplate und Changelog-basiertem News-Feed sowie Open-Source-Mitmachaufruf. Alte Paper-Anker (`index.html#kapitel-…`, `?doc=…`) leiten rückwärtskompatibel auf `paper.html` um.
-- **Wissenschaftliches Paper (`paper.html`):** 8 Kapitel mit Abstract, Hypothesen, Methodik, Tabellen, Limitationen, Literaturverzeichnis, Dark-/Light-Mode, sticky Inhaltsverzeichnis, **7 lazy-geladenen Embedded-Karten** (`iframe` auf `map.html?embed=1&…`) und interaktivem **TCO-/NKI-Rechner**.
+- **Wissenschaftliches Paper (`paper.html`):** 8 Kapitel mit Abstract, Hypothesen, Methodik, Tabellen, Limitationen, Literaturverzeichnis, Dark-/Light-Mode, sticky Inhaltsverzeichnis, **7 lazy-geladenen Embedded-Karten** (`iframe` auf `map.html?embed=1&…`) und interaktivem **TCO-/NKI-/BCR-Rechner** (ehrlicher Modus, diskontierter TCO, symmetrische OPEX-Sensitivität) sowie dem Kapitel **Stand der Forschung & Abgrenzung** (Abschnitt 2.1).
 - **Interaktive Karte (`map.html`):**
   - 41 reale Güterumschlagplätze (Seehäfen, KV-Bahnhöfe/GVZ, Binnenhäfen, Super-Knoten Bayernhafen Nürnberg/Feucht) mit eigenen SVG-Icons, skaliertem Druckpuls (14–72 px), TSB-Entlastung (−35 %, grün/cyan) und Backpressure-Magenta.
   - 18 Transit-Autobahnen mit Vergleich „ohne TSB“ vs. „mit TSB“, LKW-Ersparnis, Live-Dämpfung und Trichter-/Rebound-/Backpressure-Ausweis.
@@ -21,7 +21,7 @@ Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbo
   - **SCE-Genossenschaftsmodell & Säulen-Punktesystem (Welle 4):** Sacheinlagen (Dienstbarkeit/Erbbaurecht, Kapazitätsabnahmen, Netzanschluss, Trassenrechte, Bau-Liquidität), Zwei-Stufen-Pool gegen Cherry-Picking (65 % direkt / 35 % Netzausgleich), getrennte Energie-/Güter-Töpfe, Schnellausbau-Bonus, risikogerechte Tranchen-Staffel (`T0` 1,50 / `T1` 1,25 / `T2` 1,00) mit Anti-Finanzhai-Schutzregeln (Transfer-Reset, SCE-Stimmrechtsdeckel, Cashflow-Vorrang/Core-Cap), „Eigene-Säule“-Prinzip, Open Access sowie EU-Beihilfe-/SCE-Prüfvorbehalt – deterministisch in `data/cooperative_model.json`, `js/cooperative_model.mjs` und `tests/cooperative_model.test.mjs`, dokumentiert in `docs/03` und `docs/05` (alle 7 Sprachen).
   - **Baulos 0 – Nukleus Bayern (Welle 5):** Zentraler Bau-Hub Max Bögl Werk Sengenthal (Werk-Gleisanschluss seit 1992, 860-m-Teststrecke seit 2012, Vor-Kopf-Bau) mit Zwei-Richtungs-Ausbau nach Nordwesten (0a: A6/Südwesttangente → Offline-Loop Gewerbepark Feucht/A6 → bayernhafen Nürnberg/GVZ, sofortiger Container-Pendelverkehr + Extended Gate Rotterdam) und Südosten (0b: A3-Achse → bayernhafen Regensburg, ~65–70 km, wetterunabhängige Umgehung Donau-Oberstrom/Main-Donau-Kanal, gekoppelter Doppel-Hub Nürnberg + Regensburg). Baulogistik strikt `pilot_only` getrennt von den Regel-Kilometerkosten; Topologie in `data/tsb_network.json`, `data/route_variants.json`, `data/cost_model.json`, `data/terminals.json` und als SCE-Referenzsegment in `data/cooperative_model.json`. Additiver Kartenlayer in `map.html`/`js/app.js` mit eigenem Toggle, Bauphasen-Umschaltung 0a/0b/Gesamt und Popups; bestehende 10 Ausbaustufen, 41 Terminals und Paper-Embed-Synchronisation bleiben unverändert.
   - **Reproduzierbarkeit & Peer-Review-Audit:** `REPRODUCIBILITY.md`, `CHANGELOG.md` und `scripts/check_provenance.py` dokumentieren bzw. prüfen Laufzeitumgebung, deterministische Kennzahlen, Quellen-/Annahmen-Trennung, `pilot_only`-Abgrenzung und MAUP-/Snapshot-Non-Claims in `docs/08` (alle 7 Sprachen).
-  - **NUTS-2-Wohlstandslayer** (279 Regionen, Eurostat GISCO + tgs00006) mit Umschalter „Ist-Wohlstand (BIP/KKS)“ / „TSB-Pull-Effekt (Delta)“.
+  - **NUTS-2-Wohlstandslayer** (279 Regionen, Eurostat GISCO + tgs00006; 226 mit Wert, 53 `no_data`/`unclassified`) mit Umschalter „Ist-Wohlstand (BIP/KKS)“ / „TSB-Pull-Effekt (PPS-Indexpunkte)“ und stetiger 250-km-Rampe.
   - **Konzept-Modal** mit den sieben Dokumenten aus `docs/` (Tabs inkl. Tab 07 „Stromverbund & HGÜ“, Markdown-Rendering, Esc/Tab-Fokusfalle).
   - **GeoJSON-Export** (`tsb_europa_backbone.geojson`) aller aktiven/sichtbaren Layer inkl. Simulations-, Entlastungs- und Stromverbundmetriken (`power_edge`, `power_converter`, `power_kpis`).
   - **Embed-Modus & URL-Parameter:** `map.html?embed=1&stage=9&focus=europe&layers=tsb,nuts2,terminals&routes=p1&nuts2=pull&fail=e_dd_prg`.
@@ -44,7 +44,8 @@ tsb-europa-backbone/
 │   ├── paper.css                    # Paper-Layout, Light/Dark, Print
 │   └── style.css                    # Karten-UI, Leaflet-Anpassungen, Embed-Modus
 ├── js/
-│   ├── simulation.js                # Graph-, Backpressure-, Rebound-, N-1- & Gravitations-Engine
+│   ├── simulation.js                # Graph-, Backpressure-, Rebound-, N-1-, Kapazitäts- & Gravitations-Engine
+│   ├── economics.js                 # NKI/BCR, ehrlicher Modus (Rebound/Bauzeit/Ramp-up), diskontierter TCO
 │   ├── power_core.mjs               # Reiner ESM-Kern (M2/Welle 2): PTDF/B_red, LODF, EENS, Kosten-Ledger
 │   ├── power_simulation.js          # Autogenerierter UMD-/Browser-Adapter (Quelle: power_core.mjs)
 │   ├── cooperative_model.mjs        # SCE-Verteilungs-/Finanzierungsschicht auf dem Welle-2-Kosten-Ledger
@@ -68,7 +69,7 @@ tsb-europa-backbone/
 │   ├── power_grid.json              # Stromverbund: Zonen, Konverter, Baseline-HGÜ, 380-kV-Kupplungen, TSB-HGÜ (Stufe 1–9), 4 Lastszenarien
 │   ├── live_snapshot.json           # Live-Baustellen/Warnungen + Dämpfungsfaktoren + power_snapshot (Energy-Charts)
 │   ├── nuts2_prosperity.geojson     # 279 NUTS-2-Regionen mit BIP/KKS und Zentroiden
-│   └── sources.json                 # Zentrale Quellen- und Referenzliste (src_01…src_22)
+│   └── sources.json                 # Zentrale Quellen- und Referenzliste (37 Quellen: src_01…src_26 + Standardliteratur/TEN-V)
 ├── docs/
 │   ├── 01_Konzept_und_Systemarchitektur.md
 │   ├── 02_Europa_Netztopologie_und_Ausbaustufen.md
@@ -88,8 +89,13 @@ tsb-europa-backbone/
 ├── EXECUTIVE_BRIEF_Baulos0.md       # 2-Seiten-Executive-Brief (Politik, Kommunen, Verbände)
 ├── BUERGER_FAQ_Baulos0.md           # 1-Seiten-Bürger- und Landwirte-FAQ (8 Fragen)
 ├── REPRODUCIBILITY.md               # Reproduktionspfad, Laufzeitumgebung, erwartete Kennzahlen, Non-Claims
-├── CHANGELOG.md                     # Versionshistorie (v1.1.0)
+├── CHANGELOG.md                     # Versionshistorie (v1.2.0)
+├── CITATION.cff                     # CFF-1.2-Zitiermetadaten (Working Paper 2.0)
+├── GOVERNANCE_SCE_ECKPOINTS.md      # Satzungs-/Governance-Eckpunkte (keine Rechtsberatung)
+├── REGULATORY_ROADMAP_Baulos0.md    # Rechts- & Genehmigungslandkarte Baulos 0
+├── LOI_INTERESSENBEKUNDUNG_Baulos0.md # Unverbindliche Interessenbekundung
 ├── tests/
+│   ├── simulation.test.mjs          # Welle-B/C-Gates (Kapazität, N-1, NKI/BCR, TCO, NUTS no_data/250 km)
 │   ├── power_simulation.test.mjs    # M2/Welle-2/Welle-3-Gates (PTDF, LODF, Ledger, UMD-Drift)
 │   └── cooperative_model.test.mjs   # Welle-4-Gates (SCE-Ledger-Bridge, Anti-Double-Counting, Pool, Open Access)
 ├── reference_map.html               # Lokale Referenzkarte (nicht im Deployment, per .gitignore ausgeschlossen)
@@ -127,6 +133,9 @@ python3 -m json.tool data/nuts2_prosperity.geojson > /dev/null
 # 2. JS-Syntax
 for f in js/*.js; do node --check "$f" || exit 1; done
 
+# 2b. Verkehrs-/Wirtschaftlichkeits-/NUTS-Testsuite
+node --test tests/simulation.test.mjs
+
 # 3. Quellenbindung prüfen (jede source_id existiert und hat eine https-URL)
 python3 - <<'PY'
 import json, re, pathlib
@@ -137,9 +146,9 @@ assert all(s['url'].startswith('https://') for s in sources['sources'])
 used = set()
 for f in ['data/cost_model.json', 'data/route_variants.json', 'data/tsb_network.json']:
     text = (root/f).read_text()
-    used |= set(re.findall(r'src_[0-9]{2}[a-z]?', text))
+    used |= set(re.findall(r'src_(?:[0-9]{2}[a-z]?|[a-z][a-z0-9_]+)', text))
 for f in sorted((root/'docs').glob('*.md')):
-    used |= set(re.findall(r'src_[0-9]{2}[a-z]?', f.read_text()))
+    used |= set(re.findall(r'src_(?:[0-9]{2}[a-z]?|[a-z][a-z0-9_]+)', f.read_text()))
 html = (root/'paper.html').read_text()
 used |= set(re.findall(r'data-source-id="([^"]+)"', html))
 used = {x for group in used for x in group.split(',')}
@@ -152,7 +161,7 @@ PY
 python3 -m http.server 8099 >/dev/null 2>&1 &
 SERVER_PID=$!
 sleep 1
-for p in index.html paper.html map.html css/portal.css css/paper.css css/style.css js/i18n.js js/portal.js js/paper.js js/app.js js/simulation.js js/power_simulation.js EXECUTIVE_BRIEF_Baulos0.md BUERGER_FAQ_Baulos0.md REPRODUCIBILITY.md CHANGELOG.md \
+for p in index.html paper.html map.html css/portal.css css/paper.css css/style.css js/i18n.js js/portal.js js/paper.js js/app.js js/simulation.js js/economics.js js/power_simulation.js EXECUTIVE_BRIEF_Baulos0.md BUERGER_FAQ_Baulos0.md REPRODUCIBILITY.md CHANGELOG.md CITATION.cff GOVERNANCE_SCE_ECKPOINTS.md REGULATORY_ROADMAP_Baulos0.md LOI_INTERESSENBEKUNDUNG_Baulos0.md \
          data/terminals.json data/highways.json data/baseline_infra.json data/tsb_network.json \
          data/route_variants.json data/cost_model.json data/power_grid.json data/live_snapshot.json data/sources.json \
          data/nuts2_prosperity.geojson docs/01_Konzept_und_Systemarchitektur.md \
@@ -200,25 +209,29 @@ gh run list --workflow=pages.yml --limit 3
 
 ## Kommunikationsartefakte
 
-- **`EXECUTIVE_BRIEF_Baulos0.md`:** Kompakter 2-Seiten-Executive-Brief für Politik, Kommunen, Kammern und Verbände (Baulos 0 / Nukleus Bayern, SCE-Finanzierung, Tranchen-Staffel, Anti-Finanzhai-Schutzregeln, Reproduzierbarkeit Release `v1.1.0`).
+- **`EXECUTIVE_BRIEF_Baulos0.md`:** Kompakter 2-Seiten-Executive-Brief für Politik, Kommunen, Kammern und Verbände (Baulos 0 / Nukleus Bayern, SCE-Finanzierung, Tranchen-Staffel, Anti-Finanzhai-Schutzregeln, ehrliche NKI-Einordnung, Reproduzierbarkeit Release `v1.2.0`).
+- **`GOVERNANCE_SCE_ECKPOINTS.md` / `REGULATORY_ROADMAP_Baulos0.md` / `LOI_INTERESSENBEKUNDUNG_Baulos0.md`:** Governance-, Rechts- und Interessenbekundungs-Arbeitsgrundlagen (keine Rechtsberatung).
 - **`BUERGER_FAQ_Baulos0.md`:** 1-Seiten-Bürger- und Landwirte-FAQ mit den 8 häufigsten Fragen zu Lärm, Land, Haftung, Baustellenverkehr, Dividende, Anti-Finanzhai-Schutz, Umwelt und Mitsprache.
 
 ## Wissenschaftliche Methodik & Unsicherheit (M1)
 
 - **`docs/08_Wissenschaftliche_Methodik_und_Unsicherheit.md`** (Root, `docs/de/08_…`, `docs/en/08_…`): Modell-Taxonomie (observed state / engineering design / scenario heuristics), Diskontsatz-Begründung (1,8 % vs. EC/CINEA 3 %), M2-Umsetzung für PTDF-DC-Netz, LODF/N-1, EENS/VoLL, `cbet`/`cbpf`-Snapshot und Kopplungsrente `ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`; MAUP-/Snapshot-Abgrenzung in Abschnitt 3.6; Reproduktionspfad in `REPRODUCIBILITY.md`.
-- **`config/model_runs.json`** + **`scripts/run_uncertainty.py`**: Monte-Carlo-Pipeline (N = 10.000, Seed 20261225, Latin Hypercube + Gauß-Copula, Python-Standardbibliothek), reproduziert die Punktwerte aus `data/cost_model.json` (inkl. `all_on_with_risk_buffer` NKI −619,8 Mio. €) und erzeugt `data/uncertainty_summary.json` mit P10/P50/P90, `P(NKI>0)`, Break-even-Schwellen und Spearman-Treibern. Zweiter Lauf ist byte-identisch.
+- **`config/model_runs.json`** + **`scripts/run_uncertainty.py`**: Monte-Carlo-Pipeline (N = 10.000, Seed 20261225, Latin Hypercube + Gauß-Copula, Python-Standardbibliothek), reproduziert die Punktwerte aus `data/cost_model.json` (inkl. `all_on_with_risk_buffer` NKI −755,1 Mio. €; volle Pufferbasis 4.593,75 Mio. €) und erzeugt `data/uncertainty_summary.json` mit P10/P50/P90, `P(NKI>0)`, Break-even-Schwellen und Spearman-Treibern. Zweiter Lauf ist byte-identisch.
 - **Quellen `src_23`–`src_26`**: CINEA CEF-T-Leitfaden, EC CBA/Vademecum, ENTSO-E TYNDP 2024 CBA Guidelines & Scenarios Methodology, DfT (2018) Induced Travel Demand; in `data/sources.json` und `i18n/*/data_overlay.json` synchronisiert.
 
 ## Daten- und Modellhinweise
 
 - **Referenzkarte:** `reference_map.html` (aus `TSB Europa Backbone Karte.html`) diente als Koordinaten- und Strukturquelle für Terminals, Autobahnen, Rauten und Stufen. Sie bleibt lokal erhalten, wird aber weder versioniert noch deployt.
-- **Kosten- und NKI-Werte:** `data/cost_model.json` trennt Primärquellen (`src_01`–`src_10`) und Modellannahmen (`src_11`–`src_19` inkl. Multi-Utility und Kontur-Trassierung). Die Detailplanung ist eine Planungs- und Sensitivitätsrechnung, keine Ausschreibung oder amtliche Prognose. Das öffentliche Konzept enthält keine personen- oder arbeitgeberbezogenen vertraulichen Angaben.
+- **Kosten- und NKI-Werte:** `data/cost_model.json` trennt Primärquellen (`src_01`–`src_10`), Modellannahmen (`src_11`–`src_19`) sowie Standardliteratur (`src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`) und Projektstände (`src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`); 37 Quellen, 0 ungenutzt. Die Detailplanung ist eine Planungs- und Sensitivitätsrechnung, keine Ausschreibung oder amtliche Prognose. Das öffentliche Konzept enthält keine personen- oder arbeitgeberbezogenen vertraulichen Angaben.
 - **Terminalkapazitäten:** `baseline_teu_day` und `max_teu_day` sind Planungsannahmen zur Backpressure-Simulation, keine offiziellen Terminalstatistiken.
 - **Live-Daten:** 13 deutsche Transit-Autobahnen (Autobahn-API, ohne Key); Auslandskorridore bleiben bei Dämpfungsfaktor 1,00. Stromdaten für `de`, `cz`, `pl`, `fr`, `nl`, `at`, `ch` kommen von der Energy-Charts API (ohne Key) als `power_snapshot`; bei API-Fehlern schreiben beide Collectoren `status: "fallback"`.
 - **Stromverbund-/HGÜ-Modell:** Alle Netzkapazitäten, Reaktanzen, Zonenbilanzen, Konverterleistungen, Batterien und Sektorlastannahmen (2,0 GW/Kante, 1,0 MWp/km Fahrweg-PV, 3,3 kWh/km Traktion, 1,8 kWh/TEU Kräne, 12 % MCS-Anteil, 120 €/MWh Redispatch-Ansatz) sind `[Modellannahme]` und keine Netznachbildung der Übertragungsnetzbetreiber; Details in `docs/07_Stromverbund_und_HGUE_Simulation.md`.
-- **NUTS-2:** 279 Regionen in Kontinentaleuropa (Eurostat GISCO 2021, 1:20 Mio.) mit BIP/KKS aus `tgs00006` (Datenstand 2024, 226 Regionen mit EU-27-Wert); nicht-EU-Regionen ggf. ohne Vergleichswert.
+- **NUTS-2:** 279 Regionen in Kontinentaleuropa (Eurostat GISCO 2021, 1:20 Mio.) mit BIP/KKS aus `tgs00006` (Datenstand 2024); 226 Regionen mit Wert, 53 `no_data`/`unclassified` (UK 41, CH 7, PT 3, NL 2), nicht auf `g = 100` gesetzt; Pull-Delta in PPS-Indexpunkten (Niveau-Effekt), stetige 250-km-Rampe.
 - **Basemaps:** ausschließlich Esri ArcGIS MapServer-Tiles (Dark Gray Canvas mit Reference-Labels als Standard, Light Gray Canvas, World Topo Map, World Street Map) – kein Carto, kein OSM-Tile-Server, kein API-Key.
 
 ## Lizenz / Haftung
 
 Konzept- und Planungsarbeit für Diskussionszwecke. Externe Daten und Karten unterliegen den Bedingungen der jeweiligen Anbieter (Esri, Autobahn GmbH, Eurostat); Quellen siehe `data/sources.json` und Literaturverzeichnis in `paper.html`.
+
+## Mission & Positionierung
+**Europäisch · Open Source · Genossenschaft:** Das TSB Europa-Backbone ist eine europäische Open-Source-Genossenschaftsinitiative für nachhaltige, automatisierte Güter- und Stromkorridore entlang bestehender Autobahnen. Alle Zahlen, Simulationen und Schutzregeln sind offen nachprüfbar; Bürger, Landwirte, Kommunen und lokale Betriebe sind Miteigentümer statt Bittsteller. Satzungs-Präambel, drei Säulen und Presse-Boilerplate stehen in `GOVERNANCE_SCE_ECKPOINTS.md`; die Rechts- und Genehmigungslandkarte in `REGULATORY_ROADMAP_Baulos0.md`, die unverbindliche Interessenbekundung in `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.

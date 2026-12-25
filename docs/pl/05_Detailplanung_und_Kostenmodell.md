@@ -74,7 +74,7 @@ Warianty TSB A/B kosztują wraz z dwoma dużymi węzłami (baza 150 mln €/węz
 ## 4. OPEX, TCO (60 lat) i wrażliwość
 
 - **OPEX TSB:** 2,2 % CAPEX rocznie (utrzymanie 0,8 %, energia/eksploatacja 0,9 %, ubezpieczenie/ogólne koszty 0,5 %; `src_14`, `[Założenie modelowe]`). Dzięki bezkontaktowej jeździe, automatyzacji i długiej żywotności bieżące nakłady są wyraźnie niższe niż w referencjach drogowych/kolejowych (referencja 4,5 % rocznie, `[Założenie modelowe]`).
-- **TCO 60 lat (niezdyskontowane):** `CAPEX + 60 × OPEX_rok`. Dla P1 A: 3 675 + 60 × 80,85 = **8 526 mln €**. Konwencjonalna referencja kolejowa P1 C wynosi 6 800 + 60 × 306 = **25 160 mln €** – przewaga TCO około **16,6 mld €** na korzyść szkieletu TSB przy znacznie krótszym czasie budowy.
+- **TCO 60 lat (zdyskontowane 1,8 %):** `CAPEX + OPEX × współczynnik PV 36,51`; P1 A: 3 675 + 80,85 × 36,51 = **6 627 mln €** vs kolej 6 800 + 306 × 36,51 = **17 971 mln €** → zdyskontowana przewaga TCO **+11,3 mld €** (bez dyskonta 8 526 vs 25 160 mln € = +16,6 mld €). Symetryczna wrażliwość OPEX (2,2 % vs 2,2 % p.a., 60 lat): **+7,25 mld €** (zdyskontowane +5,63 mld €).
 - **Obsługa kapitału:** Długa żywotność (60–80 lat) obniża roczną obsługę kapitału; berlińska ocena kosztów (`src_03`) i niepowodzenie w Norymberdze (`src_02`) pokazują jednak, że korzyści te można osiągnąć tylko przy odpowiednim wyborze tras (korytarze dalekobieżne zamiast miejskich linii wyspowych) i wiarygodnym sterowaniu kosztami.
 
 **Wrażliwość (referencja P1, kalkulator w dokumencie):**
@@ -95,10 +95,19 @@ Kalkulator w dokumencie ocenia korytarz referencyjny P1 przez 60 lat ze stopą d
 - **Koszty zewnętrzne (bez CO₂):** 0,12 €/ciężarówko-km za wypadki, kongestię, hałas i zużycie (`src_17`, `[Założenie modelowe]`) → 68,4 mln €/rok.
 - **Roczna korzyść BCR:** 191,4 mln €; wartość bieżąca za 60 lat (współczynnik 36,51): 6 986 mln €.
 - **Wartość bieżąca kosztów:** CAPEX 3 675 + OPEX 80,85 × 36,51 = 6 626 mln €.
-- **Wartość bieżąca BCR:** **+360,6 mln €** w scenariuszu bazowym. Z 25 % buforem ryzyka wartość BCR staje się ujemna (−1 296,0 mln €); projekt jest zatem wrażliwy na CAPEX, wskaźnik przeniesienia i cenę CO₂. Właśnie to czyni rachunek wrażliwości odpornym na krytykę.
+- **Wartość bieżąca NKI (oddzielnie od BCR):** **+360,6 mln €** w bazie; bezwymiarowe **BCR** wynosi **1,054** (korzyści/koszty). Z 25 % buforem ryzyka (jednolicie na bazowy CAPEX z węzłami = 4 593,75 mln €) NKI jest ujemne (−1 296,0 mln €, BCR 0,844). **Tryb uczciwy:** rebound 10 % → −338 mln €; odliczenia etapu 9 z rebound (13,36 %) → −573 mln €; budowa 3,5 roku → −62,3 mln €; łącznie → −939 mln €.
 - **Ujęcie FRP:** Autobahn GmbH planuje w latach 2025–2029 około 60 % całkowitego zapotrzebowania na samo utrzymanie; potrzeby utrzymaniowe rosną o +69 % wobec 2021–2025 (`src_06`). Porównanie z drogą musi zatem obejmować długoterminowe ścieżki utrzymania i kosztów zewnętrznych, nie tylko inwestycje pierwotne.
 
-**Klasyfikacja Monte Carlo (M1, N = 10 000, seed 20261225):** Wartość punktowa +360,6 mln € (BCR 1,054) leży na górnej krawędzi własnego rozkładu. Baza: NKI p10 −3 278, p50 −1 126, p90 +828 mln €; P(NKI > 0) = 23,4 %; mediana zwrotu 66,6 lat (> 60 lat żywotności); mediana CAPEX 24,69 mln €/km. Z 25 % buforem ryzyka: P(NKI > 0) = 5,0 %; wszystkie opcje multi-utility: 34,7 % (z buforem 8,9 %). Jako izolowany projekt towarowy NKI jest ujemny w większości światów modelowych; rentowność zależy centralnie od sprzężenia sektorowego (fundusz energii/HVDC), wiązania i etapowego startu pilotażu (odcinek 0). Uwaga: 0,12 €/ciężarówko-km kosztów zewnętrznych to własne założenie modelowe bez źródła zewnętrznego i odpowiada za około 36 % rocznego przychodu NKI.
+**Klasyfikacja Monte Carlo (M1, N = 10 000, seed 20261225):** Wartość punktowa +360,6 mln € (BCR 1,054) leży na górnej krawędzi własnego rozkładu. Baza: NKI p10 −3 278, p50 −1 126, p90 +828 mln €; P(NKI > 0) = 23,4 %; mediana zwrotu 66,6 lat; mediana CAPEX 24,69 mln €/km. Z 25 % buforem ryzyka: P(NKI > 0) = 4,3 %; wszystkie opcje multi-utility: 34,7 % (z buforem 7,4 %). Jako izolowany projekt towarowy NKI jest ujemny w większości światów; rentowność zależy od sprzężenia sektorowego (fundusz energii/HVDC), łączenia i etapowego startu pilotażu (Baulos 0). Zdyskontowane TCO (1,8 %): TSB 6 627 vs kolej 17 971 mln € = +11,3 mld €; symetryczna wrażliwość OPEX 2,2 % vs 2,2 % p.a. = +7,25 mld €. Korzyści przewozów pasażerskich KDP Drezno–Praga nie są ujęte.
+
+### 5.2 Rozdział NKI/BCR, tryb uczciwy i bufor ryzyka (Fala B)
+
+| Wskaźnik (P1, baza) | Referencja brutto | Rebound 10 % | Odliczenia etapu 9 13,36 % | Budowa 3,5 roku | Łącznie |
+|---|---:|---:|---:|---:|---:|
+| NKI (mln €) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
+| BCR (korzyści/koszty) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+
+Tryb uczciwy jest deterministycznie zaimplementowany w `js/economics.js` i objęty testem `tests/simulation.test.mjs`. TCO stosuje wartości zdyskontowane (1,8 %): TSB **6 627 mln €** vs kolej **17 971 mln €** = **+11,3 mld €** (bez dyskonta +16,6 mld €). Symetryczna wrażliwość OPEX (2,2 % vs 2,2 % p.a.) daje **+7,25 mld €**. Korzyści pasażerskie KDP Drezno–Praga nie są wycenione w kalkulatorze towarowym. Bufor ryzyka wynosi jednolicie **4 593,75 mln €**.
 
 ## 5.1 Spółdzielcza warstwa dystrybucji i finansowania na cost_ledgerze fali 2
 
@@ -131,3 +140,5 @@ Warstwa SCE (governance: `docs/03` sekcja 3.1; parametry: `data/cooperative_mode
 - Efekt rebound nie jest w kalkulatorze BCR odjęty jako strata dobrobytu; symulacja pokazuje go oddzielnie.
 - Pełną rozbudowę UE należy czytać jako górną granicę (suma wszystkich segmentów sieci), a nie jako finansowalny program jednostkowy.
 - Miejska krytyka kosztów (`src_03`) i zatrzymanie projektu w Norymberdze (`src_02`) są celowo udokumentowane jako pozycje przeciwne; wzmacniają one koncentrację na intermodalnych korytarzach dalekobieżnych zamiast miejskich systemów wyspowych.
+
+> **Ramowanie M7: `reliefRules` i `tsbShiftPct` to egzogeniczne wejścia przeniesienia (scenariusza), nie endogeniczny model popytu, wyboru trasy czy elastyczności; model deterministycznie sprawdza routing, łączenie, fizyczną przepustowość krawędzi, wąskie gardła i przeciwciśnienie.**

@@ -58,6 +58,12 @@ Kalkulator w `paper.html` oferuje trzy pola wyboru: **Przychody z PV**, **Wspó�
 
 **Wskazówka do czytania:** Przychody z PV i ciemnego światłowodu są przychodami prywatnymi i poprawiają okres zwrotu oraz TCO; w BCR nie są dodatkowo księgowane jako korzyść społeczna. Współfinansowanie HVDC obniża natomiast CAPEX netto ponoszony publicznie/operacyjnie i poprawia także wartość BCR. Z 25 % buforem ryzyka opłacalność pozostaje wrażliwa (`computed_results.multi_utility.all_on_with_risk_buffer` w `data/cost_model.json`).
 
+### 1.7 Jednolity bufor ryzyka, tryb uczciwy i zdyskontowane TCO (Fala B)
+
+25 % bufor ryzyka stosuje się jednolicie do **całego bazowego CAPEX wraz z węzłami**: P1 = (150 km × 22,5 mln €/km + 2 × 150 mln €) × 1,25 = **4 593,75 mln €** (netto po 300 mln € współfinansowania HVDC 4 293,75 mln €; OPEX 94,46 mln €/rok; zwrot 53,9 lat; TCO 60 lat 8 404,5 mln €; NKI −755,1 mln €).
+
+Kalkulator rozdziela **NKI (mln €)** i **BCR (iloraz korzyści/kosztów)** oraz obok referencji brutto pokazuje **tryb uczciwy** (rebound 10 %, odliczenia etapu 9 z rebound 13,36 %, budowa 3,5 roku, opcjonalny ramp-up 3 lata). Zdyskontowane TCO (1,8 %): TSB **6 627 mln €** vs kolej **17 971 mln €** = **+11,3 mld €** (bez dyskonta +16,6 mld €); symetryczna wrażliwość OPEX 2,2 % vs 2,2 % p.a. = **+7,25 mld €**. Korzyści przewozów pasażerskich KDP Drezno–Praga nie są ujęte (granica porównania).
+
 ## 2. Geologiczno-topologiczne trasowanie konturowe (wariant B)
 
 ### 2.1 Różnica techniczna wobec kolei konwencjonalnej
@@ -94,3 +100,5 @@ Geometrie w `data/route_variants.json` są falującymi, dostosowanymi do topogra
 | `data/cost_model.json` → `computed_results.multi_utility` | Scenariusze (PV, HVDC, światłowód, wszystkie trzy, z buforem ryzyka) | `src_17`, `src_18` |
 | `paper.html` | Podrozdział „Korytarz infrastrukturalny multi-utility” i pola wyboru kalkulatora | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | Niniejszy dokument | – |
+
+> **Ramowanie M7: `reliefRules` i `tsbShiftPct` to egzogeniczne wejścia przeniesienia (scenariusza), nie endogeniczny model popytu, wyboru trasy czy elastyczności; model deterministycznie sprawdza routing, łączenie, fizyczną przepustowość krawędzi, wąskie gardła i przeciwciśnienie.**

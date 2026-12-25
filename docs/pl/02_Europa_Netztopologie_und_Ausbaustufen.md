@@ -137,9 +137,9 @@ Etapy osi czasu 0 do 9 to dziesięć etapów rozbudowy. Wartości wskaźników p
 | 6 | 2042–2045 | Romb północno-wschodni i polski | Z4, Z9 | 24 / 41 | 8 930 | 193 312 | 138 % → 80 % |
 | 7 | 2045–2048 | Ren–Rodan & Alpy Zachodnie | Z2, Z5, P8, P10 | 30 / 41 | 11 890 | 243 049 | 144 % → 70 % |
 | 8 | 2048–2052 | Francja, Półwysep Iberyjski & Włochy | Z6, Z7, Z8, P5 | 37 / 41 | 17 790 | 293 338 | 150 % → 61 % |
-| 9 | 2052–2055 | Pełna rozbudowa kolczugi | B3–B8 (Bałkany–Morze Egejskie, Morze Czarne, poprzeczki) | 41 / 41 | 21 810 | 282.278 (TSB: 326.060 / 515.887) | 171 % → 77 % |
+| 9 | 2052–2055 | Pełna rozbudowa kolczugi | B3–B8 (Bałkany–Morze Egejskie, Morze Czarne, poprzeczki) | 41 / 41 | 21 810 | 90 202 (TSB: 103 680 / 515 887; spill 222 385) | 171 % → 140 % |
 
-*Uwaga etap 9:* wartość symulacyjna z live tłumieniem: wolumen obsługiwany przez TSB **326 060 ciężarówek/dzień** z 515 887 całkowitych; zaoszczędzone **282 278 ciężarówek/dzień (−54,7 %)**, średnie obciążenie 171 % → 77 %.
+*Uwaga etap 9:* wartość symulacyjna z live tłumieniem i fizyczną przepustowością krawędzi (5 760 ekw. ciężarówki/den na podwójny tor): wolumen obsługiwany przez TSB **103 680 ciężarówek/dzień** z 515 887 całkowitych; zaoszczędzone **90 202 ciężarówek/dzień (−17,5 %)**, średnie obciążenie 171 % → 140 %, 18 przeciążonych krawędzi, spill **222 385 ciężarówek/dzień**; w tym 10 % rebound i 3 110 ciężarówek/dzień lejka. Wcześniejsza liniowa formuła długości bez fizycznej przepustowości została zastąpiona; `reliefRules` i `tsbShiftPct` to egzogeniczne wejścia scenariusza (M7).
 
 **Wskazówka do czytania:** Etapy 4 i 9 zawierają dodatkowe poprzeczki (B2, względnie B3–B8), które nie zawsze są wymienione w krótkiej nazwie. Etap 5 zawiera z P7 i B1 architekturę północną bez pierścienia Fehmarn. W etapie 9 17 z 18 korytarzy autostradowych jest zielonych (< 70 %), MW7 (Rotterdam–Duisburg) z 70 % znajduje się w żółtym zakresie.
 

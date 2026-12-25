@@ -18,6 +18,8 @@ Genau das verhindern wir durch den sogenannten **Vor-Kopf-Bau**. Das Betonfertig
 ### 5. Was habe ich finanziell konkret davon?
 Sie werden nicht einmalig abgespeist, sondern verdienen **dauerhaft mit**. Ihre Stütze bzw. Ihr Genossenschaftsanteil wird vorrangig aus dem stabilen **Energie-Topf** bedient (Einnahmen aus Stromdurchleitung, Netzentlastung und Solarmodulen am Fahrweg) – unabhängig davon, wie viele Container gerade fahren. Wer sich zusätzlich als Bürger oder lokaler Betrieb beteiligt, profitiert zudem von den Maut- und Umschlagerlösen aus dem **Güter-Topf**.
 
+*Ehrliche Einordnung:* Der Güter-Punktwert allein trägt den Business Case nicht (Monte-Carlo-Median −1.126 Mio. €; ehrlicher Modus mit Rebound/Bauzeit deutlich negativ). Deshalb ist die **Sektorkopplung** – der stabile Energie-Topf aus Stromdurchleitung, Netzentlastung und Fahrweg-PV – zentral für die Tragfähigkeit; Baulos 0 startet bewusst klein und gestuft. Details: `EXECUTIVE_BRIEF_Baulos0.md`, `GOVERNANCE_SCE_ECKPOINTS.md` und `REGULATORY_ROADMAP_Baulos0.md`.
+
 ### 6. Kaufen am Ende nicht doch wieder Finanzhaie und Konzerne alles auf?
 Dagegen sind vier feste Riegel im System eingebaut:
 * **Pionier-Bonus:** Wer früh mitmacht (Vorbereitung/Bauphase), bekommt einen dauerhaften Punkte-Bonus (`+50 %` bzw. `+25 %`) gegenüber späten Finanzinvestoren.
@@ -34,4 +36,4 @@ Ja, denn das Projekt ist als **Europäische Genossenschaft (SCE)** angelegt. Dor
 ---
 
 **Alles transparent nachprüfbar:** Das gesamte Rechenmodell, die interaktive Baulos-0-Karte und alle Schutzregeln sind öffentlich und ohne Bezahlschranke einsehbar unter:
-[GitHub Release v1.1.0](https://github.com/huepfer13/tsb-europa-backbone/releases/tag/v1.1.0)
+[GitHub Release v1.2.0](https://github.com/huepfer13/tsb-europa-backbone/releases/tag/v1.2.0) · [Interaktive Karte / SCE-Dashboard](https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5) · [Unverbindliche Interessenbekundung](https://github.com/huepfer13/tsb-europa-backbone/blob/main/LOI_INTERESSENBEKUNDUNG_Baulos0.md)

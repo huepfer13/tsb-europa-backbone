@@ -934,7 +934,7 @@
       "labelYear": "2052–2055",
       "title": "Vollausbau Kettenhemd: Balkan-Ägäis & Querstreben",
       "desc": "BILK Budapest, Beograd Makiš, Sofia-West, Port of Piraeus (PCT) und Constanța CSCT schließen Südosteuropa an; alle diagonalen Verdichtungs-Querstreben gehen ans Netz.",
-      "relief": "Alle 41 Umschlagplätze sind angeschlossen – im Vollausbau werden 282.278 LKW/Tag von der Autobahn geholt (Simulationswert inkl. Rebound & Backpressure); TSB-bediente Menge: 326.060 LKW/Tag von 515.887 Gesamt-LKW/Tag (−54,7 %).",
+      "relief": "Alle 41 Umschlagplätze sind angeschlossen – im Vollausbau (Stufe 9) werden 90.202 LKW/Tag von der Autobahn geholt (physikalische Kantenkapazität 5.760 LKW-Äq./Tag je Doppelspur, inkl. 10 % Rebound); TSB-bediente Menge: 103.680 LKW/Tag von 515.887 Gesamt-LKW/Tag (−17,5 %), Spill 222.385 LKW/Tag, 18 überlastete Kanten.",
       "bounds": [
         [
           36.5,

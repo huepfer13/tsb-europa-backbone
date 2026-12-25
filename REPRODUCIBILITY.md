@@ -1,10 +1,11 @@
-# Reproduzierbarkeit & Peer-Review-Nachweis
+# Reproduzierbarkeit & Peer-Review-Nachweis (v1.2.0)
 
 Dieses Dokument beschreibt den vollständigen, deterministischen Reproduktionspfad des
-*TSB Europa-Backbone* (v1.1.0): Laufzeitumgebungen, Prüfkommandos, erwartete Kennzahlen,
-Daten-Provenance, Annahmen-Trennung sowie die expliziten MAUP-, Snapshot- und
-Modell-Non-Claims. Die statische Site benötigt **keinen Bundler und keine npm-Installation**;
-alle Skripte verwenden ausschließlich Node-Standardbibliothek bzw. Python-Standardbibliothek.
+*TSB Europa-Backbone* (**v1.2.0**, Major Revision Welle A–C + Academic Upgrade): Laufzeitumgebungen,
+Prüfkommandos, erwartete Kennzahlen, Daten-Provenance, Annahmen-Trennung sowie die expliziten
+MAUP-, Snapshot-, M7- und Modell-Non-Claims. Die statische Site benötigt **keinen Bundler und keine
+npm-Installation**; alle Skripte verwenden ausschließlich Node-Standardbibliothek bzw.
+Python-Standardbibliothek. Zitierfähigkeit: `CITATION.cff` (CFF 1.2.0, Working Paper 2.0).
 
 ## 1. Laufzeitumgebung
 
@@ -15,9 +16,11 @@ alle Skripte verwenden ausschließlich Node-Standardbibliothek bzw. Python-Stand
 | Browser (optional für Smoke-Test) | Chromium/Chrome mit CDP | Headless Chromium |
 | Externe Dienste | **keine** für Tests/CI | – |
 
-Die Website ist rein statisch (`index.html` als Portal, `paper.html` als Arbeitspapier,
-`map.html`, `css/`, `js/`, `data/`, `docs/`, `i18n/`). `js/power_simulation.js` ist ein generierter, synchroner UMD-Adapter gegen
-`js/power_core.mjs`; die Quelle der Wahrheit ist ausschließlich `js/power_core.mjs`.
+Die Website ist rein statisch (`index.html` Portal, `paper.html` Arbeitspapier, `map.html`
+Karte, `css/`, `js/`, `data/`, `docs/`, `i18n/`). `js/power_simulation.js` ist ein generierter,
+synchroner UMD-Adapter gegen `js/power_core.mjs` (Quelle der Wahrheit). Reine Rechenkerne:
+`js/simulation.js` (Verkehr/Backpressure/NUTS), `js/economics.js` (NKI/BCR/TCO/ehrlicher Modus),
+`js/power_core.mjs` (DC-OPF/PTDF/Ledger), `js/cooperative_model.mjs` (SCE).
 
 ## 2. Deterministische Verifikation (alle Gates)
 
@@ -33,44 +36,54 @@ node scripts/build_power_umd.mjs --check
 # 3) Provenance-, Annahmen-, Pilot-Trennungs- und Geometrie-Check
 python3 scripts/check_provenance.py
 
-# 4) SCE-Genossenschaftsmodell (inkl. Anti-Double-Counting, Baulos 0, Kartenvertrag)
+# 4) Verkehrs-, NKI/BCR-, ehrlicher-Modus-, TCO- und NUTS-Pull-Testsuite (Welle B/C)
+node --test tests/simulation.test.mjs
+
+# 5) SCE-Genossenschaftsmodell (inkl. Anti-Double-Counting, Baulos 0, Kartenvertrag)
 node --test tests/cooperative_model.test.mjs
 
-# 5) M2-Stromkern inkl. Ledger-Identität, Zerlegung und double_counting_guard
+# 6) M2-Stromkern inkl. Ledger-Identität, Zerlegung und double_counting_guard
 COUPLING_DISCOUNT_RATE=0.018 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-1_8.json \
   node --test tests/power_simulation.test.mjs
 COUPLING_DISCOUNT_RATE=0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-3_0.json \
   node --test tests/power_simulation.test.mjs
 
-# 6) i18n-Parität, Quellen-IDs, Dokumente, Glossar, HTML-Coverage, JS-Syntax
+# 7) i18n-Parität, Quellen-IDs, Dokumente, Glossar, HTML-Coverage, JS-Syntax
 python3 scripts/validate_i18n.py
 
-# 7) Alle Daten-JSONs valide
+# 8) Alle Daten-JSONs valide (inkl. GeoJSON) und CITATION.cff gültiges YAML
 for f in data/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
+python3 -m json.tool data/nuts2_prosperity.geojson >/dev/null
 
-# 8) Unsicherheits-Summary deterministisch reproduzieren (byte-identisch erwartet)
+# 9) Unsicherheits-Summary deterministisch reproduzieren (byte-identisch erwartet)
 python3 scripts/run_uncertainty.py --output /tmp/opencode/uncertainty_check.json
 diff -q /tmp/opencode/uncertainty_check.json data/uncertainty_summary.json
+
+# 10) Root-Mirrors synchron zu docs/de/
+for num in 01 02 04 05 06 07 08; do b=$(ls docs/${num}_*.md); diff -q "$b" "docs/de/$(basename "$b")" || exit 1; done
 ```
 
-**Erwartete Ergebnisse (Referenzstand v1.1.0):**
+**Erwartete Ergebnisse (Referenzstand v1.2.0):**
 
 - `node --check`: 0 Fehler.
 - `build_power_umd.mjs --check`: Exit 0, keine Drift-Meldung (SHA-256-Präfix `540b3fa31364`).
+- `tests/simulation.test.mjs`: **10/10 pass** (physikalische Kantenkapazität 5.760 LKW-Äq./Tag,
+  Engpass-/Backpressure-Bindung, N-1 `DRS|PRG`, NKI/BCR-Trennung, Rebound-/Stufe-9-/Bauzeit-Kipppunkte,
+  diskontierter TCO + symmetrische OPEX-Sensitivität, Risikopuffer, NUTS-`no_data`, 250-km-Stetigkeit).
 - `tests/power_simulation.test.mjs`: **15/15 pass** unter `0.018` und **15/15 pass** unter `0.030`.
-- `tests/cooperative_model.test.mjs`: **15/15 pass** (Fach-/Mutations-/Karten-Tests, Tranchen-/Anti-Finanzhai-Test inkl. Fault-Injection, Core-Cap-Sensitivität 5 % / 10 % / 15 % inkl. Fault-Injection + Determinismus-CI-Gate).
+- `tests/cooperative_model.test.mjs`: **15/15 pass** (Fach-/Mutations-/Karten-Tests,
+  Tranchen-Anti-Finanzhai inkl. Fault-Injection, Core-Cap 5/10/15 %).
 - `scripts/check_provenance.py`: Exit 0 –
-  `Quellen: 27 | referenziert: 27 | verwaist: 0 | ungenutzt: 0`,
+  `Quellen: 37 | referenziert: 37 | verwaist: 0 | ungenutzt: 0`,
   `Baulos-0-Geometrien valide: 3/3 | pilot_only getrennt: True | Regel-CAPEX: 22.5`,
   `M1-Uncertainty: seed=20261225 n=10000 deterministic_check=True`.
-- `scripts/validate_i18n.py`: Exit 0 – 7 aktive Sprachen, 23 geprüfte Quellen-IDs im Master,
-  2 HTML-Dateien geprüft, 0 HTML-Coverage-Verstöße, 0 Fehler.
+- `scripts/validate_i18n.py`: Exit 0 – 7 aktive Sprachen, 33 geprüfte Quellen-IDs im Master,
+  3 HTML-Dateien geprüft, 0 HTML-Coverage-Verstöße, 0 Fehler.
 - `run_uncertainty.py`: Exit 0, `diff -q` gegen `data/uncertainty_summary.json` ohne Ausgabe
   (byte-identisch; Seed `20261225`, `n_samples = 10000`, `deterministic_check.passed = true`).
 
 `artifacts/` ist lokal/gitignoriert und wird nicht committet; die beiden
-`coupling-rent-audit-*.json` sind CI-Artefakte (Upload `coupling-rent-audits`) und werden
-für die Welle-2-Identitätsprüfung in `pages.yml` ausgewertet.
+`coupling-rent-audit-*.json` sind CI-Artefakte (Upload `coupling-rent-audits`).
 
 ## 3. Erwartete deterministische Kennzahlen
 
@@ -90,177 +103,205 @@ für die Welle-2-Identitätsprüfung in `pages.yml` ausgewertet.
 Identitäten (Toleranz `< 1e-3` Mio. €, in Tests/CI geprüft):
 `coupling_rent_meur = dW_joint − (dW_TSB + dW_HVDC)` und
 `coupling_rent_meur = cost_synergy + physical_network_interaction + transport_capex_residual`.
-Das Diskontsatz-Delta ist nicht null und die Monotonie `|Rente(3,0 %)| ≤ |Rente(1,8 %)|` gilt.
-Die Audit-Metadaten im Offline-Lauf weisen `reference_flow_type = "cbpf"` und
-`snapshot_status = "fallback"` aus (kein Live-Badge, keine Live-API-Abhängigkeit).
+Die Audit-Metadaten weisen `reference_flow_type = "cbpf"` und `snapshot_status = "fallback"` aus.
 
-### 3.2 SCE-Genossenschaftsmodell (Referenzfixture, 1,8 %)
+### 3.2 SCE-Genossenschaftsmodell & Baulos 0 (Referenzfixture, 1,8 %)
 
 - Güter-Topf netto `G_netto = 110.544` Mio. €, Energie-Topf netto `E_netto = 19.950` Mio. €,
-  gesamt `130.494` Mio. € (Topf-/Pool-Konservierung, Residuum `0`).
-- Netzpool `45.6729` Mio. € (35 % Zwei-Stufen-Pool); Direktanteile 65 %.
-- Segmente: `P1` direkt `56.430465` Mio. €, Solidarität `−2.032169` Mio. €, Gesamtauszahlung
-  `84.783931` Mio. €; `ALPS` direkt `28.390635` Mio. €, Solidarität `+2.032169` Mio. €,
-  Gesamtauszahlung `45.710069` Mio. €.
-- **Tranchen-Staffel (`tranches`):** `T0 = 1.50`, `T1 = 1.25`, `T2 = 1.00`; effektive Punkte
-  `P_eff = P_basis × f_Akteur × m_tranche` (Basis inkl. `early_bonus`), normiert über
-  `Σ P_eff`; dadurch exakt 100-%-Topf-/Pool-Konservierung. Referenzfixture: `P1`-Beiträge
-  `T0`, `c_public_alps` `T1`, `c_bank_alps` `T2`; Max Bögl in Baulos 0 `T0` (`1.5`),
-  `c_b0_public_axis` `T1` (`1.25`), `c_b0_bank_axis` `T2` (`1.0`).
-- **Anti-Finanzhai-Regeln (`anti_takeover_rules`):** Transfer-Reset (T0/T1-Bonus
-  personengebunden, Mindesthaltedauer 10/7 J., bei Verkauf an Dritte `m = 1.00`),
-  SCE-Stimmrechtsdeckel (1 Mitglied/1 Stimme bzw. max. 5 Stimmen nach Art. 59 SCE-VO,
-  kein T2-Durchgriff), Cashflow-Vorrang (T0/T1 zuerst im Energie-Topf; T2 Core-Cap 10 % des
-  direkten Energie-Topfs je Segment, Überschuss pro rata an T0/T1).
-- `guard.ok = true`; alle Invarianten (eindeutige Ledger-Disposition, einmalige Nutzung,
-  Topf-/Pool-Konservierung, Poolgrenzen, Nichtnegativität, Open Access, Säulenprinzip,
-  Finanzierungstrennung, `tranche_multiplier_valid`, `transfer_reset_enforced`,
-  `voting_cap_enforced`, `cashflow_precedence_enforced`) wahr. Fault-Injection
-  (`ledger_double_count`, `pool_leak`, `open_access_exclusive`,
-  `invalid_tranche_multiplier`, `negative_tranche_multiplier`,
-  `transfer_reset_violation`, `voting_cap_violation`, `core_cap_violation`) löst den Guard aus.
+  gesamt `130.494` Mio. €; Netzpool `45.6729` Mio. € (35 % Zwei-Stufen-Pool); Direktanteile 65 %.
+- Segmente `P1` direkt `56.430465`, Solidarität `−2.032169`, Gesamtauszahlung `84.783931` Mio. €;
+  `ALPS` direkt `28.390635`, Solidarität `+2.032169`, Gesamtauszahlung `45.710069` Mio. €.
+- Tranchen `T0 = 1.50`, `T1 = 1.25`, `T2 = 1.00`; `P_eff = P_basis × f_Akteur × m_tranche`,
+  exakte 100-%-Topf-/Pool-Konservierung; Anti-Finanzhai-Regeln (Transfer-Reset 10/7 J.,
+  SCE-Stimmrechtsdeckel max. 5 Stimmen, T2-Core-Cap 10 % im Energie-Topf) und Fault-Injection
+  (`ledger_double_count`, `pool_leak`, `open_access_exclusive`, `invalid_tranche_multiplier`,
+  `negative_tranche_multiplier`, `transfer_reset_violation`, `voting_cap_violation`, `core_cap_violation`).
+- Baulos 0 (`data/cooperative_model.json#baulos0_reference`): `B0_AXIS 66.190524`,
+  `B0_FEUCHT_LOOP 25.026762`, `B0B_REGENSBURG 39.276714` Mio. € Gesamtauszahlung;
+  Baulogistik strikt `pilot_only`, Regel-CAPEX `22.5` Mio. €/km unverändert.
+- Core-Cap-Sensitivität `5 % / 10 % / 15 %`: alle Fixtures erhalten 100-%-Pool-Konservierung;
+  `worked_example` bei 5 % mit bindendem Cap (`ALPS`, Umverteilung `0.125673` Mio. €).
 
-### 3.3 Baulos 0 – Nukleus Bayern (deterministische Referenzsegmente)
+### 3.3 Verkehrssimulation, physikalische Kantenkapazität & N-1 (Welle B/C)
 
-Aus `data/cooperative_model.json#baulos0_reference` (Segmente `B0_AXIS`, `B0_FEUCHT_LOOP`,
-`B0B_REGENSBURG`; Gesamtstrom unverändert `130.494` Mio. €, Netzpool `45.6729` Mio. €):
+**Kapazitätsformel (M3):** `180 Container/h · Richtung × 24 h × 2 Richtungen = 8.640 Container/Tag`;
+`1 LKW-Äquivalent = 1,5 TEU` → **5.760 LKW-Äquivalente/Tag je Doppelspur** (`tracks = 1`).
+`tracks` ist ein expliziter Parameter; die frühere Formel `15.000 + 52 × km` ist ersetzt.
+Deterministische Standardwerte (Live-Snapshot aktiv, Default-Regler `tsbShiftPct = 60`, 10 % Rebound):
 
-| Segment | Netto-Erlös (Mio. €) | Direktanteil (Mio. €) | Poolbeitrag (Mio. €) | Gesamtauszahlung (Mio. €) | Solidarität (Mio. €) |
+| Stufe (Jahr) | Entlastete / belastete Autobahnen | TSB-bedient | Spill | Trichter | Rebound | Überlastete Kanten | Gespart |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1 (2030) | 4 / 3 | 17.280 | 21.188 | 5.184 | 1.728 | 3 | **10.368** |
+| 5 (2039) | 12 / 2 | 69.120 | 99.182 | 4.493 | 6.912 | 12 | **57.716** |
+| 9 (2055) | 18 / 0 | 103.680 | 222.385 | 3.110 | 10.368 | 18 | **90.202** |
+
+Stufe 9 bilanzierte Gesamtmenge: `515.887` LKW/Tag ohne TSB; TSB-bedient `103.680` (−17,5 %),
+Ø Auslastung `171 % → 140 %`; `spilledLkwPerDay = 222.385 > 0` belegt die bindende
+Engpass-/Backpressure-Mechanik; `backpressureTerminals = 0` (die Kette bindet auf Kantenebene).
+
+**N-1-Ausfall `DRS|PRG` (bzw. `pilot:P1`) bei `tsbShiftPct = 60`:**
+
+| Stufe | Fall | `routeType` MW2 | bedient MW2 | Spill MW2 | Gesamt gespart | Gesamt-Spill | ausgefallene Kanten |
+|---|---|---|---:|---:|---:|---:|---:|
+| 5 | ohne Störung | anchor | 5.760 | 6.748 | 57.716 | 99.182 | 0 |
+| 5 | `DRS\|PRG` | **rerouted** | 627 | 11.881 | **48.049** | **109.923** | 1 |
+| 9 | ohne Störung | anchor | 5.760 | 9.141 | 90.202 | 222.385 | 0 |
+| 9 | `DRS\|PRG` | **rerouted** | 530 | 14.371 | **80.427** | **233.245** | 1 |
+
+### 3.4 NKI/BCR, ehrlicher Modus, diskontierter TCO & Risikopuffer (Welle B)
+
+**NKI (Mio. €) und BCR (Nutzen/Kosten-Quotient) werden getrennt ausgewiesen.** P1-Referenz
+(150 km, 2 Knoten, 70 % Verlagerung, 22,5 Mio. €/km, 300 €/t CO₂, 1,8 % Diskontsatz, 60 Jahre):
+
+| Kennzahl | Brutto-Referenz | Rebound 10 % | Stufe-9-Abzüge inkl. Rebound 13,36 % | Bauzeit 3,5 J. | Kombiniert (Abzug + Bauzeit) |
 |---|---:|---:|---:|---:|---:|
-| `B0_AXIS` | `64.2495` | `41.762175` | `22.487325` | `66.190524` | `+1.941024` |
-| `B0_FEUCHT_LOOP` | `26.0988` | `16.964220` | `9.134580` | `25.026762` | `−1.072038` |
-| `B0B_REGENSBURG` | `40.1457` | `26.094705` | `14.050995` | `39.276714` | `−0.868986` |
+| NKI (Mio. €) | **+360,6** | **−338,1** | **−572,9** (≈ −573) | **−62,3** | **−939,3** |
+| BCR (Quotient) | **1,054** | 0,949 | 0,913 | 0,991 | 0,858 |
 
-Die Baulogistik (`data/cost_model.json#baulos0_logistics`) ist strikt `pilot_only` und
-`regular_network_capex_untouched = true`; die Regel-CAPEX (`22.5` Mio. €/km Default) bleibt
-unverändert. Bestehende Verträge bleiben fixiert: 10 Ausbaustufen, 41 Terminals,
-11 Pilottrassen, bestehende `postMessage`-/Embed-Synchronisation.
-
-### 3.4 Core-Cap-Sensitivität (5 % / 10 % / 15 %)
-
-`runCoreCapSensitivity(model, [0.05, 0.10, 0.15], { ledger })` in `js/cooperative_model.mjs`
-rechnet beide Fixtures deterministisch durch; ungültige Caps (`<= 0`, `> 1`, nicht endlich,
-leer) brechen mit Fehler ab. Baseline ist `10 %` (`data/cooperative_model.json`); über alle
-Stufen bleiben Gesamtausschüttung `130.494` Mio. €, Netzpool `45.6729` Mio. €, Pool-Residuum
-`0` und `guard_ok = true` exakt erhalten.
-
-| Fixture | Cap | T2-Energie (Mio. €) | T0/T1-Energie (Mio. €) | Umverteilt an T0/T1 (Mio. €) | Cap bindet | Segment-Summen (Mio. €) |
-|---|---:|---:|---:|---:|---|---|
-| `baulos0_reference` | 5 % | `0.204352` | `12.763149` | `0` | nein | `B0_AXIS 66.190524`, `B0_FEUCHT_LOOP 25.026762`, `B0B_REGENSBURG 39.276714` |
-| `baulos0_reference` | 10 % (Baseline) | `0.204352` | `12.763149` | `0` | nein | `B0_AXIS 66.190524`, `B0_FEUCHT_LOOP 25.026762`, `B0B_REGENSBURG 39.276714` |
-| `baulos0_reference` | 15 % | `0.204352` | `12.763149` | `0` | nein | `B0_AXIS 66.190524`, `B0_FEUCHT_LOOP 25.026762`, `B0B_REGENSBURG 39.276714` |
-| `worked_example` | 5 % | `0.162094` | `12.805406` | `0.125673` | ja (`ALPS`) | `P1 84.783931`, `ALPS 45.710069` |
-| `worked_example` | 10 % (Baseline) | `0.287767` | `12.679733` | `0` | nein | `P1 84.783931`, `ALPS 45.710069` |
-| `worked_example` | 15 % | `0.287767` | `12.679733` | `0` | nein | `P1 84.783931`, `ALPS 45.710069` |
-
-Monotonie: strengerer Cap senkt bzw. hält die T2-Energieausschüttung und erhöht bzw. hält
-die T0/T1-Umverteilung. Das SCE-Dashboard in `map.html`/`js/app.js` zeigt Tranchen,
-Anti-Finanzhai-Badges und den interaktiven Umschalter `5 % / 10 % / 15 %` (live berechnet
-über `runCoreCapSensitivity`, Werte in allen 7 Sprachen über `i18n/*/ui.json`).
+- Optionaler 3-Jahres-Ramp-up verschärft den kombinierten NKI weiter (`rampUp: true`).
+- **Diskontierter TCO (1,8 %, Barwertfaktor 36,51):** TSB **6.626,6 Mio. €** vs. Schiene
+  **17.971,2 Mio. €** → Vorteil **+11.344,6 Mio. € (≈ +11,3 Mrd. €)**; undiskontiert
+  8.526 vs. 25.160 Mio. € (+16,6 Mrd. €).
+- **Symmetrische OPEX-Sensitivität** (2,2 % vs. 2,2 % p.a., 60-Jahres-Vergleich):
+  **+7.250,0 Mio. € (7,25 Mrd. €)**; diskontiert +5.634,9 Mio. €.
+- **Vergleichsgrenze:** Der Personenverkehrsnutzen der NBS Dresden–Prag ist im Güter-Rechner
+  nicht enthalten; der TCO-Vergleich ist keine vollständige Bahnbewertung.
+- **Einheitlicher Risikopuffer-CAPEX:** 25 % auf den gesamten Basis-CAPEX inkl. Knoten
+  ((150 × 22,5 + 2 × 150) × 1,25 = **4.593,75 Mio. €**; OPEX 101,06 Mio. €/a;
+  Amortisation 97,7 J.; TCO 10.657,5 Mio. €; NKI −1.296,0 Mio. €; BCR 0,844).
+  `multi_utility.all_on_with_risk_buffer`: Brutto-CAPEX 4.593,75, Netto 4.293,75 Mio. €,
+  OPEX 94,46 Mio. €/a, Amortisation 53,9 J., TCO 8.404,5 Mio. €, NKI −755,1 Mio. € (BCR 0,902).
+  Die frühere km-only-Pufferbasis ist in Daten, Tabelle, Rechner und Doku konsistent ersetzt.
 
 ### 3.5 M1-Monte-Carlo-Verteilung des NKI (P1-Referenzkorridor)
 
-Der publizierte Punktwert `NKI = +360.6` Mio. € (`BCR = 1.054`) ist der günstigste Rand
+Der publizierte Punktwert `NKI = +360,6` Mio. € (`BCR = 1,054`) ist der günstigste Rand
 der eigenen Verteilung (`data/uncertainty_summary.json`, LHS + Gauß-Copula, Seed
 `20261225`, `N = 10000`):
 
 - **Basis:** NKI `p10 = −3278.2`, **`p50 = −1125.9`**, `p90 = +828.3` Mio. €;
   `P(NKI > 0) = 23.4 %`; Payback-Median `66.6` Jahre (> 60 Jahre Nutzungsdauer);
   CAPEX-Median `24.69` Mio. €/km.
-- **Basis + 25 % Risiko-Puffer:** `P(NKI > 0) = 5.0 %`.
-- **Alle Multi-Utility-Optionen:** `P(NKI > 0) = 34.7 %` (mit Risiko-Puffer `8.9 %`).
+- **Basis + 25 % Risiko-Puffer (volle Basis inkl. Knoten):** NKI p10 `−5329.4`,
+  p50 `−2839.7`, p90 `−704.7` Mio. €; **`P(NKI > 0) = 4.3 %`**; Payback-Median `132.7` J.;
+  TCO-P50 `11820.3` Mio. €.
+- **Alle Multi-Utility-Optionen:** NKI p10 `−2714.9`, p50 `−617.0`, p90 `+1318.0` Mio. €;
+  **`P(NKI > 0) = 34.7 %`**; mit 25 % Puffer p10 `−4763.2`, p50 `−2338.0`, p90 `−201.9`,
+  **`P(NKI > 0) = 7.4 %`**, Payback-Median `66.3` J., TCO-P50 `9505.1` Mio. €.
+- Break-even Basis: max. CAPEX 23,83 Mio. €/km, min. Verlagerung 66,39 %, min. CO₂-Preis
+  275,91 €/t, max. Diskontsatz 2,19 %, min. Trassenpreis 24,95 ct/km. Mit allen Optionen +
+  Puffer: 20,27 Mio. €/km, 77,56 %, 350,43 €/t, 1,05 %, 24,59 ct/km.
 
-Als isoliertes Güterprojekt ist der NKI damit in der Mehrzahl der Modellwelten negativ;
-die wirtschaftliche Tragfähigkeit hängt zentral an Sektorkopplung (Energie-Topf/HGÜ),
-Bündelung und dem stufenweisen Pilotstart (Baulos 0).
+Als isoliertes Güterprojekt ist der NKI in der Mehrzahl der Modellwelten negativ; die
+wirtschaftliche Tragfähigkeit hängt zentral an Sektorkopplung (Energie-Topf/HGÜ), Bündelung
+und dem stufenweisen Pilotstart (Baulos 0).
 
-## 4. Daten-Provenance und Annahmen-Trennung
+### 3.6 NUTS-2-Pull-Modell: `no_data`-Ausschluss, 250-km-Stetigkeit & Einheit (Welle C)
 
-- **Quellenregister:** `data/sources.json` enthält 27 Quellen mit https-URLs. Alle in Daten,
-  Doku, i18n, HTML, JS und README/REPRODUCIBILITY referenzierten `src_*`-IDs müssen dort
-  existieren; es gibt keine verwaisten oder ungenutzten Quellen (CI-Gate
-  `scripts/check_provenance.py`).
-- **Strukturierte Quellenzuordnung:** Top-Level-`source_ids` in `data/cooperative_model.json`
-  sowie `source_ids`/`source_id`-Felder in `data/*.json` werden gegen `data/sources.json`
-  validiert (`src_\d{2}[a-z]?`).
-- **Annahmenmarker:** Zentrale Modelldateien tragen explizite Marker:
-  `[Modellannahme]` in `data/power_grid.json`, `data/tsb_network.json#baulos0`,
-  `data/route_variants.json#baulos0_route`, `data/cost_model.json#baulos0_logistics`;
-  `Modellannahme` + Rechtsberatungs-Disclaimer in `data/cooperative_model.json` und
-  `data/cost_model.json`. Fallback-Werte sind Annahmen, keine Beobachtungen.
+- **Datenbasis:** 279 NUTS-2-Regionen; **226 mit `gdp_pps`**, **53 ohne Wert** (UK 41, CH 7,
+  PT 3, NL 2). Regionen ohne Wert werden als `no_data` / `unclassified` geführt, **nicht** auf
+  `g = 100` gesetzt und aus der Klassifikationsstatistik ausgeschlossen (`n = 226 von 279`).
+  `gdp_pps` bleibt `null`, `delta` bleibt `null`.
+- **Stetige Übergangsfunktion um 250 km:** Cosinus-Rampe 200–300 km,
+  `w(d) = 1` für `d ≤ 200`, `w(d) = 0.5·(1+cos(π·(d−200)/100))` für `200 < d < 300`,
+  `w(d) = 0` für `d ≥ 300`. Positiver Pull- und negativer Sog-Ast werden mit `w(d1)` bzw.
+  `1 − w(d1)` gewichtet; der Transit-Abschlag zwischen zwei Hubs nutzt `1 − w(d2)`.
+  `|f(249) − f(251)|` ist klein (Test in `tests/simulation.test.mjs`), kein Modellbruch.
+- **Einheit:** Alle Delta-Angaben sind **PPS-Indexpunkte (Niveau-Effekt)**, keine Wachstumsraten.
+- **Referenz Stufe 9 (Live-Snapshot):** 163 Aufhol-, 31 neutrale, 32 Sog-Regionen,
+  Ø-Delta `+6.06` PPS-Indexpunkte (Basis n = 226); 53 unclassified. Stufe 0: 226 neutral,
+  0 Aufhol/Sog, 53 unclassified.
+- **M7-Framing:** `reliefRules` (`data/highways.json`) und `tsbShiftPct` sind **exogene
+  Verlagerungsvorgaben (Szenario-Inputs)**, kein endogenes Nachfrage-, Routenwahl- oder
+  Elastizitätsmodell; das Modell prüft deterministisch Routing, Bündelung, physikalische
+  Kantenkapazität, Engpässe und Backpressure.
+
+## 4. Daten-Provenance, Literatur & Annahmen-Trennung
+
+- **Quellenregister:** `data/sources.json` enthält 37 Quellen mit https-URLs. Alle in Daten, Doku,
+  i18n, HTML, JS und README/REPRODUCIBILITY referenzierten `src_*`-IDs müssen dort existieren;
+  keine verwaisten oder ungenutzten Quellen (CI-Gate `scripts/check_provenance.py`).
+  Kanonisches Muster: `src_\d{2}[a-z]?` für Primär-/Modellquellen sowie
+  `src_<standardwerk>` für die Standardliteratur (`src_bvwp2030_methodenhandbuch`,
+  `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`,
+  `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`) und Projektstände
+  (`src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`,
+  `src_jaspers_eib_ua_md_2023`).
+- **Stand der Forschung:** `docs/08` (alle 7 Sprachen + Root-Mirror) und `paper.html` (Abschnitt 2.1)
+  enthalten die Vergleichsmatrix (TSB vs. Cargo Sous Terrain, NBS Dresden–Prag,
+  BVWP 2030/UBA MK 4.0, PyPSA-Eur), die vier-Punkte-Forschungslücke (Flyvbjerg, Tunnel-CAPEX/
+  Baulos 0, cost_ledger vs. 8760-h-Unit-Commitment, Ostrom-Governance als ausführbarer Code)
+  sowie die europäische Komplementaritätsregel (TEN-T 2024/1679, Canal Seine-Nord Europe,
+  Rail Baltica, Südost-/Schwarzmeer-Option 2035+ als dokumentierte Langfristoption außerhalb
+  des Baulos-0-Business-Case).
+- **Annahmenmarker:** `[Modellannahme]` in `data/power_grid.json`, `data/tsb_network.json#baulos0`,
+  `data/route_variants.json#baulos0_route`, `data/cost_model.json#baulos0_logistics` und
+  `data/cost_model.json#calculator.realism`; `Modellannahme` + Rechtsberatungs-Disclaimer in
+  `data/cooperative_model.json` und `data/cost_model.json`.
 - **Pilot-Trennung:** `pilot_only`-Baulogistik darf weder in `reference_parameters` noch in
-  `computed_results` des Regelnetzes einfließen; `baulos0_logistics` ist nicht Teil der
-  Regel-CAPEX. `scripts/check_provenance.py` prüft dies zusammen mit den 10 Stufen,
-  11 Pilottrassen, 41 Terminals, dem `tsb_pilot`-Modus und der geschlossenen Feucht-Loop.
-- **Quellen vs. Annahmen:** Beobachtete/amtliche Quellen (z. B. Energy-Charts-Snapshot,
-  Netzdaten, Rechtsreferenzen) sind in `data/sources.json` und `legal_framework.references`
-  getrennt von Modellannahmen (Aggregation, EENS/VoLL, Redispatch-Stunden, CAPEX-Slider,
-  Logistikparameter) dokumentiert. Eine detaillierte Übersicht steht in `docs/08`.
+  `computed_results` des Regelnetzes einfließen; 10 Ausbaustufen, 11 Pilottrassen, 41 Terminals,
+  `tsb_pilot`-Modus und geschlossene Feucht-Loop sind im Provenance-Gate fixiert.
+- **Governance-/Regulatory-Artefakte:** `GOVERNANCE_SCE_ECKPOINTS.md`,
+  `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md` (jeweils ausdrücklich
+  keine Rechtsberatung).
 
-## 5. MAUP-, Snapshot- und Modellgrenzen (Non-Claims)
+## 5. MAUP-, Snapshot-, M7- und Modellgrenzen (Non-Claims)
 
-Diese Abgrenzung ist auch in `docs/08` (Abschnitt 3.6, alle 7 Sprachen + Root-Mirror)
-dokumentiert und wird hier für das Peer-Review festgehalten:
-
-- **MAUP:** Das DC-/PTDF-/LODF-Modell aggregiert das europäische Netz auf **23 Netzzonen**.
-  Absolute Kantenflüsse, Engpass-Ränge und Allokationen hängen von dieser zonalen
-  Aggregation und dem Knoten-Clustering ab und sind nicht auf ein voll aufgelöstes
-  Höchstspannungsnetz übertragbar. Robust bleiben Identitäten (KCL, Ledger-Summe,
-  Kopplungsrenten-Identität, Pool-/Topf-Konservierung) und relative Regimedifferenzen
-  zwischen den vier Kontrafaktualen bei identischer Aggregation. Eine Sub-Zonen-/
-  Knoten-Sensitivität ist offener Forschungsbedarf.
-- **Snapshot vs. Jahressemantik:** `power_snapshot` (Energy-Charts `public_power`/`cbet`)
-  ist ein einzelner zeitpunktbezogener Lastfluss-Snapshot (letzter gültiger Zeitpunkt je
-  Land), keine 8760-h-Zeitreihe. EENS wird mit `eens_hours` (Default 8760 h) und
-  Redispatch-Kosten mit `redispatchHoursPerYear` (Default 1200 h) skaliert hochgerechnet.
-  Chronologie, Rampen, Speicherdispatch, Wetterjahre und Inner-Day-Märkte werden nicht
-  abgebildet.
-- **`cbet`/`cbpf`-Fallback-Vertrag:** `cbpf` (physikalischer Grenzfluss) ist die primäre
-  Referenz für thermische Grenzwerte, `cbet` (Handelsfluss) die Marktreferenz. Bei HTTP 503,
-  Timeout, Schemaabweichung, fehlenden Feldern oder vertauschten Einheiten gilt strikt:
-  `status = "fallback"`, `fallback_reason` gesetzt, `show_live_badge = false`,
-  `reference_flow_type = "cbpf"`, lauffähige Simulation auf Fallback-Werten. Fallback-Werte
-  sind `[Modellannahme]` und keine Beobachtung.
-- **Non-Claims Netzmodell:** Verlustfreie DC-/PTDF-/LODF-Planungsrechnung, kein AC-Lastfluss,
-  kein OPF. Nicht abgebildet: Blindleistung, Spannungs-/Blindleistungsgrenzen,
-  Kurzschlussleistung, Schutzsysteme, Transienten-/Winkelstabilität, sub-sekündliche
-  Frequenz-/Regelleistungsdynamik, Netzentgelt-/Marktgleichgewichte, Redispatch-Optimierung
-  oder ein vollständiges TSO-Netz. EENS/VoLL sind Planungsannahmen mit Sensitivitätsband;
-  `cost_ledger`-Absolutwerte hängen davon ab, die geprüften Identitäten gelten unabhängig
-  davon exakt.
-- **Weitere Grenzen:** Das Verkehrsmodell ist eine transparente Szenario-Heuristik (kein
-  Wardrop-/Queuing-Gleichgewicht); Monte-Carlo-Pfade sind bedingte Szenario-Gewichte,
-  keine frequentistische Prognose; die SCE-/Rechtsstruktur ist keine Rechtsberatung;
-  Baulos-0-Geometrien und Logistikparameter sind Planungsannahmen.
+- **M7 / Verkehrsmodell:** `reliefRules` und `tsbShiftPct` sind exogene Szenario-Inputs
+  (Szenario-Envelope im Sinne der Elastizitätsliteratur, u. a. `src_uba_texte_50_2022`,
+  `src_svr_jg_2024_25`), kein endogenes Nachfrage-, Routenwahl- oder Elastizitätsmodell.
+  Die Simulation ist eine deterministische Szenario-Heuristik (kein Wardrop-/Queuing-Gleichgewicht);
+  geprüft werden Routing, Bündelung, physikalische Kantenkapazität, Engpässe und Backpressure.
+- **M3 / Kapazität:** Die Kantenkapazität ist aus der dokumentierten TSB-Cargo-Leistung
+  (180 Container/h·Richtung) hergeleitet; TSB-Cargo-Parameter wie 10 % Steigung, 45 m Radius,
+  3,3/4,2 kWh/km und 0,27/0,87 €/km sind Passagier-/Straßenbahn-Referenzwerte und für
+  150-km-Cargo-Korridore offener Validierungsbedarf (H2, `src_01`).
+- **M4 / Wirtschaftlichkeit:** NKI (Mio. €) und BCR (Quotient) sind getrennt; der ehrliche Modus
+  (Rebound 10 %, Stufe-9-Abzüge 13,36 %, Bauzeit 3,5 J., optionaler Ramp-up) ist eine
+  deterministische Sensitivitätsrechnung. Der TCO-Vergleich (diskontiert 1,8 %) ist eine
+  Güter-Infrastruktur-Gegenüberstellung; Personenverkehrsnutzen der NBS Dresden–Prag ist nicht
+  enthalten. Monte-Carlo-Pfade sind bedingte Szenario-Gewichte, keine frequentistische Prognose.
+  Flyvbjerg-Realismus (Optimism Bias / Reference Class Forecasting, `src_flyvbjerg_2003_megaprojects`)
+  und BVWP-/UBA-Standard-NKA (`src_bvwp2030_methodenhandbuch`, `src_uba_texte_50_2022`) rahmen
+  die offene Diskussion des negativen MC-Medians ein.
+- **NUTS-Pull:** 226 klassifizierte von 279 Regionen (53 `no_data`/`unclassified`, nicht auf
+  `g = 100`); stetige 250-km-Rampe 200–300 km; Einheit PPS-Indexpunkte (Niveau-Effekt), keine
+  Wachstumsraten; heuristische Szenario-/Kommunikationshilfe, kein allgemeines Gleichgewicht.
+- **MAUP / Stromnetz:** Das DC-/PTDF-/LODF-Modell aggregiert das europäische Netz auf **23 Netzzonen**
+  (Snapshot, keine 8760-h-Zeitreihe). Absolute Kantenflüsse/Engpass-Ränge sind aggregationsabhängig;
+  robust bleiben Identitäten (KCL, Ledger-Summe, Kopplungsrenten-Identität) und relative
+  Regimedifferenzen bei identischer Aggregation. Kein AC-Lastfluss/OPF; EENS/VoLL sind
+  Planungsannahmen. PyPSA-Eur (`src_pypsa_eur_hoersch_2018`) dient als Open-Source-Benchmark
+  für 8760-h-Sektorkopplung zur Abgrenzung des DC-OPF-Snapshots.
+- **Governance:** Die SCE-/Rechtsstruktur ist keine Rechtsberatung; Ostrom-Governance
+  (`src_ostrom_1990_commons`) wird als ausführbarer, gegen Fault-Injection getesteter Code
+  formalisiert; die strategische Südost-/Schwarzmeer-Option (TEN-T 2024/1679, `src_tent_reg_2024_1679`,
+  `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`) ist ausdrücklich
+  nicht Teil des kurzfristigen Baulos-0-Business-Case.
 
 ## 6. CI-Gates (`.github/workflows/pages.yml`)
 
-Der Pages-Workflow führt bei jedem Push auf `main` (und manuell) folgende Gates aus und
-deployt nur bei Erfolg:
-
 1. JSON-Validierung aller `data/*.json` und `data/nuts2_prosperity.geojson`.
-2. `node --check` für alle Produktions-, Skript- und Test-JS/MJS-Dateien.
+2. `node --check` für alle Produktions-, Skript- und Test-JS/MJS-Dateien (inkl. `js/economics.js`).
 3. `node scripts/build_power_umd.mjs --check` (Core/UMD-Drift).
 4. `python3 scripts/check_provenance.py` (Quellen, Annahmen, Pilot-Trennung, Geometrie, M1).
-5. `node --test tests/cooperative_model.test.mjs` (SCE, Anti-Double-Counting, Tranchen-Staffel
-   und Anti-Finanzhai-Fault-Injection, Baulos 0, additiver Kartenvertrag,
-   7-Sprachen-Key-Parität).
-6. `node --test tests/power_simulation.test.mjs` mit `COUPLING_DISCOUNT_RATE=0.018` und
-   `0.030`, inkl. `coupling-rent-audit-*.json` und `double_counting_guard_ok`.
-7. Kopplungsrenten-Identität, Zerlegung, Diskontsatz-Delta und Monotonie aus den
-   Audit-Artefakten; Step-Summary-Vergleichstabelle; Artefakt-Upload
-   `coupling-rent-audits`.
-8. `python3 scripts/validate_i18n.py` (Key-Parität, Quellen, Dokumente, HTML-Coverage,
-   Glossar, JS-Syntax).
-9. Statische Site-Zusammenstellung ohne lokale `reference_map.html` und Pages-Deploy.
+5. `node --test tests/simulation.test.mjs` (Welle B/C: Kapazität, N-1, NKI/BCR, ehrlicher Modus,
+   diskontierter TCO, Risikopuffer, NUTS `no_data`/250-km-Stetigkeit).
+6. `node --test tests/cooperative_model.test.mjs` (SCE, Anti-Double-Counting, Tranchen,
+   Anti-Finanzhai-Fault-Injection, Baulos 0, Kartenvertrag, 7-Sprachen-Parität).
+7. `node --test tests/power_simulation.test.mjs` mit `COUPLING_DISCOUNT_RATE=0.018` und `0.030`,
+   inkl. `coupling-rent-audit-*.json`, `double_counting_guard_ok`, Identität/Delta/Monotonie.
+8. `python3 scripts/validate_i18n.py` (Key-Parität, Quellen, Dokumente, HTML-Coverage, Glossar, JS-Syntax).
+9. Statische Site-Zusammenstellung ohne `reference_map.html` und Pages-Deploy.
 
-## 7. Änderungen am Modell nachvollziehen
+## 7. Versionierung, Zitierbarkeit & Einstiege (v1.2.0)
 
-- `CHANGELOG.md` dokumentiert den Stand `v1.1.0` (Welle 1–6, Audit, Kartenlayer).
-- `docs/08` (Root + `docs/{de,en,cs,pl,fr,it,nl}/08_…`) beschreibt Taxonomie,
-  Diskontsatzbegründung, M2-Umsetzung und die Grenzen aus Abschnitt 5.
-- `docs/02`, `docs/03`, `docs/05` (alle 7 Sprachen + Root-Mirrors) dokumentieren Topologie,
-  Governance/SCE und Kostenmodell inkl. Baulos 0 und Autobahn-GmbH-Bündelungspartner.
-- `map.html`, `js/app.js`, `css/style.css` enthalten den additiven Baulos-0-Kartenlayer
-  (Toggle, Phasen `0a`/`0b`/`Gesamt-Nukleus`, Popups, GeoJSON-Export, URL-Parameter)
-  unter Beibehaltung der bestehenden 10 Ausbaustufen, 41 Terminals und Embed-Kommunikation.
+- `CITATION.cff` (CFF 1.2.0) im Repository-Root; GitHub/Zenodo-kompatible Zitiermetadaten für
+  Working Paper 2.0.
+- Portal/Dashboard-Deeplink: `map.html?lang=de&focus=baulos0&sce_cap=5`.
+- `CHANGELOG.md` dokumentiert `v1.2.0` (Portal, SCE-Dashboard/Core-Cap 5/10/15 %, Kommunikations-
+  artefakte, Major Revision Welle A–C, `tests/simulation.test.mjs`, Academic Upgrade/Related Work).
+- `docs/08` (7 Sprachen + Root) enthält Stand der Forschung, M7-Framing, NUTS-Bereinigung und
+  die deterministischen Zielwerte; `docs/02`, `docs/04`, `docs/05`, `docs/06` sind synchronisiert.
+- Governance-/Regulatory-Artefakte: `GOVERNANCE_SCE_ECKPOINTS.md`,
+  `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.

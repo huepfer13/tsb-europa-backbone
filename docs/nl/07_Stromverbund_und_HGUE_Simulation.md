@@ -151,3 +151,5 @@ Het model is een **DC-vermogensstroombenadering** met afgeronde capaciteiten en 
 | `scripts/fetch_live_power.py` | `power_snapshot` in `data/live_snapshot.json` incl. fallback | `src_20` |
 | `js/power_simulation.js` | B-theta-stroom, sectorkoppeling, curtailment, Redispatch, N-1 | `src_01`, `src_18`, `src_20`, `src_21`, `src_22` |
 | `docs/07_Stromverbund_und_HGUE_Simulation.md` | Dit document | – |
+
+> **M7-kadering: `reliefRules` en `tsbShiftPct` zijn exogene verleggingsinvoer (scenario-inputs), geen endogeen vraag-, routekeuze- of elasticiteitsmodel; het model toetst deterministisch routing, bundeling, fysieke randcapaciteit, knelpunten en backpressure.**

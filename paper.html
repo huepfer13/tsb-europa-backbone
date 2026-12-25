@@ -11,6 +11,7 @@
   <script defer src="js/i18n.js"></script>
   <script defer src="js/contact.js"></script>
   <script defer src="js/simulation.js"></script>
+  <script defer src="js/economics.js"></script>
   <script defer src="js/paper.js"></script>
 </head>
 <body>
@@ -47,6 +48,7 @@
         <li><a href="#abstract">Abstract &amp; Kernaussagen</a></li>
         <li><a href="#kapitel-1"><span>1</span> Problemstellung 2026</a></li>
         <li><a href="#kapitel-2"><span>2</span> Methodik &amp; Architektur</a></li>
+        <li><a href="#stand-der-forschung"><span>2.1</span> <span data-i18n="toc_related_work">Stand der Forschung</span></a></li>
         <li><a href="#kapitel-3"><span>3</span> <span data-i18n="toc_3">Flussanalyse &amp; Modal Split</span></a></li>
         <li><a href="#kapitel-4"><span>4</span> Linienplanung P1–P3</a></li>
         <li><a href="#kapitel-5"><span>5</span> Kosten, TCO &amp; NKI</a></li>
@@ -158,6 +160,19 @@
           </div>
           <figcaption data-i18n-html="frag.073.abb-2-stufe-2-2030-2033-p2-verbindet-n-rnb"></figcaption>
         </figure>
+
+        <div class="subchapter" id="stand-der-forschung">
+          <span class="fig-label">2.1</span>
+          <h3 data-i18n="related_work_title">Stand der Forschung &amp; wissenschaftliche Abgrenzung</h3>
+          <div data-i18n-html="frag.intro"></div>
+          <div data-i18n-html="frag.matrix"></div>
+          <div data-i18n-html="frag.gap"></div>
+          <h3 id="strategische-perspektive" data-i18n="strategic_title">Europäische Ausbauperspektive &amp; Komplementaritätsregel</h3>
+          <div data-i18n-html="frag.strategic_intro"></div>
+          <div data-i18n-html="frag.strategic_matrix"></div>
+          <div data-i18n-html="frag.strategic_rules"></div>
+          <div data-i18n-html="frag.strategic_boundary"></div>
+        </div>
       </section>
 
       <!-- Kapitel 3 -->
@@ -287,19 +302,33 @@
                 <label><input type="checkbox" id="muHgv" /> <span data-i18n="calc_hvdc">HGÜ-Kofinanzierung</span> <small data-i18n="calc_hvdc_hint">−300 Mio. € CAPEX</small></label>
                 <label><input type="checkbox" id="muFiber" /> <span data-i18n="calc_fiber">Dark-Fiber-Pacht</span> <small data-i18n="calc_fiber_hint">+6,0 Mio. €/a</small></label>
               </fieldset>
+              <fieldset class="calc-options" id="calcHonestBox">
+                <legend><span data-i18n="calc_honest_legend">Ehrlicher Modus</span> <span class="assumption">[Modellannahme]</span> <span class="cite" data-source-id="src_17"></span></legend>
+                <label><input type="checkbox" id="calcHonestMode" checked /> <span data-i18n="calc_honest_mode">Ehrlicher Modus aktiv</span></label>
+                <label><input type="checkbox" id="calcHonestDeduction" checked /> <span data-i18n="calc_honest_deduction">Stufe-9-Abzüge inkl. Rebound 10 % (13,36 %)</span></label>
+                <label><input type="checkbox" id="calcHonestConstruction" checked /> <span data-i18n="calc_honest_construction">Bauzeit 3,5 Jahre</span></label>
+                <label><input type="checkbox" id="calcHonestRampUp" /> <span data-i18n="calc_honest_rampup">Ramp-up 3 Jahre</span></label>
+              </fieldset>
             </div>
             <div class="calc-results" aria-live="polite">
               <div class="calc-result"><span data-i18n="calc_res_gross">CAPEX P1 (brutto)</span><strong id="calcResCapex">–</strong></div>
               <div class="calc-result"><span data-i18n="calc_res_net">Effektiver Netto-CAPEX</span><strong id="calcResNetCapex">–</strong></div>
               <div class="calc-result"><span data-i18n="calc_res_opex">OPEX p. a. (2,2 %)</span><strong id="calcResOpex">–</strong></div>
-              <div class="calc-result"><span data-i18n="calc_res_rev">Erlös p. a. (Trassenpreis)</span><strong id="calcResRevenue">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_rev">Erlös p. a. (Trassenpreis + Multi-Utility)</span><strong id="calcResRevenue">–</strong></div>
               <div class="calc-result"><span data-i18n="calc_res_surplus">Betriebsüberschuss p. a.</span><strong id="calcResSurplus">–</strong></div>
               <div class="calc-result"><span data-i18n="calc_res_payback">Einfache Amortisation</span><strong id="calcResPayback">–</strong></div>
-              <div class="calc-result"><span data-i18n="calc_res_tco">TCO 60 J. TSB</span><strong id="calcResTco">–</strong></div>
-              <div class="calc-result"><span data-i18n="calc_res_tco_rail">TCO 60 J. Schienen-Referenz</span><strong id="calcResTcoRail">–</strong></div>
-              <div class="calc-result"><span data-i18n="calc_res_tco_adv">TCO-Vorteil 60 J.</span><strong id="calcResTcoAdv">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco">TCO 60 J. TSB (undiskontiert)</span><strong id="calcResTco">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco_rail">TCO 60 J. Schiene (undiskontiert)</span><strong id="calcResTcoRail">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco_adv">TCO-Vorteil 60 J. (undiskontiert)</span><strong id="calcResTcoAdv">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco_disc">TCO 60 J. TSB (diskontiert 1,8 %)</span><strong id="calcResTcoDisc">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco_rail_disc">TCO 60 J. Schiene (diskontiert 1,8 %)</span><strong id="calcResTcoRailDisc">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco_adv_disc">TCO-Vorteil diskontiert (1,8 %)</span><strong id="calcResTcoAdvDisc">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco_sym">OPEX-Sensitivität 2,2 % vs. 2,2 % p.a.</span><strong id="calcResTcoSym">–</strong></div>
               <div class="calc-result"><span data-i18n="calc_res_co2">CO₂-Einsparung p. a.</span><strong id="calcResCo2">–</strong></div>
-              <div class="calc-result highlight"><span data-i18n="calc_res_nki">NKI-Barwert 60 J.</span><strong id="calcResNki">–</strong></div>
+              <div class="calc-result highlight"><span data-i18n="calc_res_nki">NKI-Barwert 60 J. (Brutto, Mio. €)</span><strong id="calcResNki">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_bcr">BCR Brutto (Nutzen / Kosten)</span><strong id="calcResBcr">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_honest_nki">NKI ehrlich (Mio. €)</span><strong id="calcResHonestNki">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_honest_bcr">BCR ehrlich (Nutzen / Kosten)</span><strong id="calcResHonestBcr">–</strong></div>
             </div>
           </div>
           <p class="calc-note" id="calcNote">–</p>
@@ -363,7 +392,7 @@
       <!-- Kapitel 6 -->
       <section id="kapitel-6" class="chapter">
         <div class="chapter-num">6</div>
-        <h2 data-i18n="paper_ch6_title">Ehrliche Simulationsbefunde: Entlastung, Backpressure und N-1-Resilienz</h2>
+        <h2 data-i18n="paper_ch6_title">Szenario-Simulation: Entlastung, Backpressure und N-1-Resilienz</h2>
         <p data-i18n-html="frag.029.die-karte-nutzt-nicht-nur-lineare-entlastu"></p>
         <div class="stat-strip" data-i18n-html="frag.stat_strip"></div>
         <p data-i18n-html="frag.030.terminal-s-ttigung-jedes-terminal-hat-eine"></p>
@@ -384,7 +413,7 @@
       <!-- Kapitel 7 -->
       <section id="kapitel-7" class="chapter">
         <div class="chapter-num">7</div>
-        <h2 data-i18n="paper_ch7_title">Regionalökonomische Wirkung: NUTS-2-Wohlstand und Pull-Faktor</h2>
+        <h2 data-i18n="paper_ch7_title">Regionalökonomische Wirkung: NUTS-2-Wohlstand und Pull-Faktor (PPS-Indexpunkte)</h2>
         <p data-i18n-html="frag.032.das-wohlstandsmodell-nutzt-279-nuts-2-regi"></p>
         <div class="formula-box">
           <div class="formula-title" data-i18n-html="frag.177.gravitations-pull-modell-modellannahme"></div>
@@ -500,6 +529,16 @@
           <li id="quelle-src_20" data-i18n-html="frag.quelle_src_20"></li>
           <li id="quelle-src_21" data-i18n-html="frag.quelle_src_21"></li>
           <li id="quelle-src_22" data-i18n-html="frag.quelle_src_22"></li>
+          <li id="quelle-src_bvwp2030_methodenhandbuch" data-i18n-html="frag.quelle_src_bvwp2030_methodenhandbuch"></li>
+          <li id="quelle-src_flyvbjerg_2003_megaprojects" data-i18n-html="frag.quelle_src_flyvbjerg_2003_megaprojects"></li>
+          <li id="quelle-src_ostrom_1990_commons" data-i18n-html="frag.quelle_src_ostrom_1990_commons"></li>
+          <li id="quelle-src_uba_texte_50_2022" data-i18n-html="frag.quelle_src_uba_texte_50_2022"></li>
+          <li id="quelle-src_svr_jg_2024_25" data-i18n-html="frag.quelle_src_svr_jg_2024_25"></li>
+          <li id="quelle-src_pypsa_eur_hoersch_2018" data-i18n-html="frag.quelle_src_pypsa_eur_hoersch_2018"></li>
+          <li id="quelle-src_tent_reg_2024_1679" data-i18n-html="frag.quelle_src_tent_reg_2024_1679"></li>
+          <li id="quelle-src_scsne_2026" data-i18n-html="frag.quelle_src_scsne_2026"></li>
+          <li id="quelle-src_rail_baltica_2026" data-i18n-html="frag.quelle_src_rail_baltica_2026"></li>
+          <li id="quelle-src_jaspers_eib_ua_md_2023" data-i18n-html="frag.quelle_src_jaspers_eib_ua_md_2023"></li>
         </ol>
       </section>
 

@@ -39,7 +39,7 @@ def walk_source_ids(obj, path="$"):
             if key in ("source_ids", "source_id"):
                 vals = val if isinstance(val, list) else [val]
                 for item in vals:
-                    if not isinstance(item, str) or not re.fullmatch(r"src_\d{2}[a-z]?", item):
+                    if not isinstance(item, str) or not re.fullmatch(r"src_(?:\d{2}[a-z]?|[a-z][a-z0-9_]+)", item):
                         errors.append(f"{path}.{key}: ungültige Quellen-ID {item!r}")
             walk_source_ids(val, f"{path}.{key}")
     elif isinstance(obj, list):
@@ -84,7 +84,7 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             warnings.append(f"{path.relative_to(ROOT)}: nicht lesbar: {exc}")
             continue
-        used |= set(re.findall(r"src_\d{2}[a-z]?", text))
+        used |= set(re.findall(r"src_(?:\d{2}[a-z]?|[a-z][a-z0-9_]+)", text))
 
     broken = sorted(used - source_ids)
     if broken:

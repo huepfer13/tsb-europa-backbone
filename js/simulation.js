@@ -23,7 +23,8 @@
   var VERSION = '1.0.0';
   var TEU_PER_LKW = 1.5; // 1 LKW-Äquivalent (Container/Wechselbrücke) ≈ 1,5 TEU
   var FUNNEL_RATES = { leaf: 0.30, deg2: 0.12 }; // Trichter-Effekt an Endknoten
-  var PULL_RADIUS_KM = 250; // <250-km-E-LKW-Regel
+  var PULL_RADIUS_KM = 250; // <250-km-E-LKW-Regel (Szenario-Schwelle)
+  var PULL_TRANSITION_HALF_WIDTH_KM = 50; // weiche Cosinus-Rampe 200–300 km um 250 km
   var DEFAULT_SETTINGS = Object.freeze({
     goodsGrowthPct: 0,
     tsbShiftPct: 60,
@@ -139,11 +140,17 @@
     return 'geo:' + coord[1].toFixed(3) + ',' + coord[0].toFixed(3);
   }
 
-  function edgeCapacityLkw(km) {
-    // Nominale TSB-Kantenkapazität in LKW-Äquivalenten/Tag.
-    // Kalibriert für realistische Bündelung: kurze Zubringer sind schwächer,
-    // lange Rautenkanten können mehr Verkehr aufnehmen.
-    return Math.round(15000 + km * 52);
+  // Physikalisch hergeleitete TSB-Cargo-Kantenkapazität aus der Fahrzeugleistung (src_01):
+  // 180 Container/h und Richtung × 24 h × 2 Richtungen = 8.640 Container/Tag;
+  // 1 LKW-Äquivalent = 1,5 TEU => 5.760 LKW-Äquivalente/Tag je Doppelspur (tracks = 1).
+  // Ein expliziter Spur-Faktor (tracks) kann pro Kante/Member gesetzt werden; eine
+  // versteckte Längenabhängigkeit gibt es nicht mehr.
+  var TSB_CONTAINERS_PER_HOUR_DIRECTION = 180;
+  var TSB_OPERATING_HOURS_PER_DAY = 24;
+  var TSB_DIRECTIONS = 2;
+  function edgeCapacityLkw(km, tracks) {
+    var trackCount = Math.max(1, Number(tracks) || 1);
+    return Math.round((TSB_CONTAINERS_PER_HOUR_DIRECTION * TSB_OPERATING_HOURS_PER_DAY * TSB_DIRECTIONS) / TEU_PER_LKW * trackCount);
   }
 
   function buildCatalog(data, stage) {
@@ -180,6 +187,7 @@
           kind: member.kind,
           step: member.step,
           km: 0,
+          tracks: 1,
           capacityLkw: 0,
           label: member.label || key,
           layer: null
@@ -188,6 +196,9 @@
       }
       edge.refs.push(member.ref);
       edge.members.push(member);
+      if (Number(member.tracks) > 0) {
+        edge.tracks = Math.max(edge.tracks, Math.max(1, Number(member.tracks)));
+      }
       byRef.set(member.ref, key);
 
       // Priorität für die Darstellung/Kennzahl: Pilot > Querstrebe > Rautenkante
@@ -257,7 +268,7 @@
     var adjacency = new Map();
     edges.forEach(function (edge) {
       edge.km = Math.max(1, round(edge.km, 1));
-      edge.capacityLkw = edgeCapacityLkw(edge.km);
+      edge.capacityLkw = edgeCapacityLkw(edge.km, edge.tracks || 1);
       if (!adjacency.has(edge.from)) adjacency.set(edge.from, []);
       if (!adjacency.has(edge.to)) adjacency.set(edge.to, []);
       adjacency.get(edge.from).push(edge);
@@ -437,7 +448,11 @@
     var throughputFactor = settings.terminalThroughputPct / 100;
     var reboundRate = settings.reboundElasticityPct / 100;
 
-    // 1. Nachfrage & ungestörte Referenz je Autobahn
+    // 1. Nachfrage & ungestörte Referenz je Autobahn.
+    // M7-Framing: reliefRules (data/highways.json) und tsbShiftPct sind exogene
+    // Verlagerungsvorgaben (Szenario-Inputs), kein endogenes Nachfrage-, Routenwahl-
+    // oder Elastizitaetsmodell. Geprueft werden deterministisch Routing, Buendelung,
+    // Engpaesse und Backpressure fuer diese Vorgaben.
     var highwayDemand = {};
     data.highways.forEach(function (hw) {
       var live = corridorLiveFactor(liveSnapshot, hw.id);
@@ -785,6 +800,7 @@
         label: edge.label,
         color: edge.color,
         km: edge.km,
+        tracks: edge.tracks || 1,
         capacityLkw: edge.capacityLkw,
         loadLkw: round(load, 0),
         utilizationPct: round(utilizationPct, 1),
@@ -868,6 +884,22 @@
      Gravitations-/Pull-Modell für NUTS-2-Regionen
      ------------------------------------------------------------------------ */
 
+  function smoothProximityWeight(d, radiusKm, halfWidthKm) {
+    var radius = radiusKm == null ? PULL_RADIUS_KM : radiusKm;
+    var half = halfWidthKm == null ? PULL_TRANSITION_HALF_WIDTH_KM : halfWidthKm;
+    if (!isFinite(d)) return 0;
+    if (d <= radius - half) return 1;
+    if (d >= radius + half) return 0;
+    var t = (d - (radius - half)) / (2 * half);
+    return 0.5 * (1 + Math.cos(Math.PI * t));
+  }
+
+  function hasGdpPps(p) {
+    if (!p || p.gdp_pps === null || p.gdp_pps === undefined || p.gdp_pps === '') return false;
+    var n = Number(p.gdp_pps);
+    return isFinite(n) && n > 0;
+  }
+
   function computeProsperity(nutsGeoJSON, simResult, data) {
     var features = (nutsGeoJSON && nutsGeoJSON.features) || [];
     var hubs = data.terminals.filter(function (t) {
@@ -883,53 +915,107 @@
         inflowTeu: simResult.terminals[t.id].inflowTeu
       };
     });
-    // Regionale Wirtschaftskraft am Hub (nächstgelegene NUTS-2-Region)
+    // Regionale Wirtschaftskraft am Hub (nächstgelegene NUTS-2-Region MIT gdp_pps).
+    // no_data-Regionen werden auch hier nicht still auf g = 100 gesetzt.
     hubs.forEach(function (hub) {
-      var bestG = 100;
+      var bestG = null;
       var bestD = Infinity;
       for (var i = 0; i < features.length; i++) {
         var p = features[i].properties || {};
-        if (!p.centroid) continue;
+        if (!p.centroid || !hasGdpPps(p)) continue;
         var d = haversineKm(hub.coords, p.centroid);
-        if (d < bestD) { bestD = d; bestG = Number(p.gdp_pps) || 100; }
+        if (d < bestD) { bestD = d; bestG = Number(p.gdp_pps); }
       }
-      hub.localGdp = bestG;
+      hub.localGdp = bestG != null ? bestG : 100;
+      hub.localGdpSource = bestG != null ? 'nearest_nuts_gdp_pps' : 'neutral_fallback_no_data';
     });
 
     var maturity = hubs.length / Math.max(1, data.terminals.length);
     var regions = {};
-    var counts = { pull: 0, neutral: 0, sog: 0 };
+    var counts = { pull: 0, neutral: 0, sog: 0, unclassified: 0 };
     var deltaSum = 0;
+    var classifiedCount = 0;
+    var dataCount = 0;
+    var noDataCount = 0;
 
     features.forEach(function (feature) {
       var p = feature.properties || {};
       var id = p.nuts_id || p.NUTS_ID;
       if (!id) return;
-      var g = Number(p.gdp_pps);
-      if (!isFinite(g) || g <= 0) g = 100;
+      var hasGdp = hasGdpPps(p);
+      var g = hasGdp ? Number(p.gdp_pps) : null;
       var centroid = p.centroid;
-      if (!centroid) {
+      var dists = [];
+      var d1 = null;
+      var d2 = Infinity;
+      var nearest = null;
+      var second = null;
+      if (centroid && hubs.length) {
+        dists = hubs.map(function (hub) {
+          return { hub: hub, d: haversineKm(centroid, hub.coords) };
+        }).sort(function (a, b) {
+          return a.d - b.d || a.hub.id.localeCompare(b.hub.id);
+        });
+        d1 = dists[0].d;
+        d2 = dists.length > 1 ? dists[1].d : Infinity;
+        nearest = dists[0].hub;
+        second = dists.length > 1 ? dists[1].hub : null;
+      }
+
+      if (!hasGdp) {
+        noDataCount++;
+        counts.unclassified++;
         regions[id] = {
-          nuts_id: id, delta: 0, classification: 'neutral', gdp_pps: g, year: p.gdp_year || null,
-          distanceKm: null, nearestHub: null, nearestHubName: null, secondDistanceKm: null, secondHub: null, networkMass: 0, note: 'Keine Geometrie'
+          nuts_id: id,
+          name: p.name || id,
+          country: p.country || p.country_code || '',
+          gdp_pps: null,
+          year: p.gdp_year || null,
+          data_status: 'no_data',
+          classification: 'unclassified',
+          delta: null,
+          unit: 'PPS-Indexpunkte',
+          effect_type: 'level_effect',
+          note: 'Kein BIP/KKS-Wert (no_data): Region nicht klassifiziert und aus der Klassifikationsstatistik ausgeschlossen.',
+          distanceKm: d1 != null ? round(d1, 0) : null,
+          nearestHub: nearest ? nearest.id : null,
+          nearestHubName: nearest ? nearest.name : null,
+          secondDistanceKm: isFinite(d2) ? round(d2, 0) : null,
+          secondHub: second ? second.id : null,
+          secondHubName: second ? second.name : null,
+          networkMass: 0,
+          proximityWeight: d1 != null ? round(smoothProximityWeight(d1), 4) : null,
+          within250km: d1 != null ? d1 <= PULL_RADIUS_KM : false,
+          betweenHubs: false
         };
-        counts.neutral++;
         return;
       }
 
-      var dists = hubs.map(function (hub) {
-        return { hub: hub, d: haversineKm(centroid, hub.coords) };
-      }).sort(function (a, b) {
-        return a.d - b.d || a.hub.id.localeCompare(b.hub.id);
-      });
+      dataCount++;
+      if (!centroid) {
+        regions[id] = {
+          nuts_id: id, delta: 0, classification: 'neutral', data_status: 'ok', gdp_pps: round(g, 1), year: p.gdp_year || null,
+          unit: 'PPS-Indexpunkte', effect_type: 'level_effect',
+          distanceKm: null, nearestHub: null, nearestHubName: null, secondDistanceKm: null, secondHub: null,
+          secondHubName: null, networkMass: 0, note: 'Keine Geometrie'
+        };
+        counts.neutral++;
+        classifiedCount++;
+        return;
+      }
 
       if (!dists.length) {
         regions[id] = {
           nuts_id: id,
+          name: p.name || id,
+          country: p.country || p.country_code || '',
           delta: 0,
           classification: 'neutral',
+          data_status: 'ok',
           gdp_pps: round(g, 1),
           year: p.gdp_year || null,
+          unit: 'PPS-Indexpunkte',
+          effect_type: 'level_effect',
           distanceKm: null,
           nearestHub: null,
           nearestHubName: null,
@@ -940,13 +1026,9 @@
           note: 'Noch kein TSB-Hub in dieser Ausbaustufe aktiv.'
         };
         counts.neutral++;
+        classifiedCount++;
         return;
       }
-
-      var d1 = dists[0].d;
-      var d2 = dists.length > 1 ? dists[1].d : Infinity;
-      var nearest = dists[0].hub;
-      var second = dists.length > 1 ? dists[1].hub : null;
 
       // Erreichbare Wirtschaftsmasse im verbundenen TSB-Netz (normiert)
       var massSum = 0;
@@ -961,53 +1043,47 @@
       var massAmp = 0.45 + 0.55 * Math.min(1, networkMass * 1.9);
       var catchup = clamp((130 - g) / 50, 0.35, 1.6);
       var stageScale = 0.40 + 0.60 * maturity;
-      var delta;
+
+      // Stetige Uebergangsfunktion um 250 km (Cosinus-Rampe 200–300 km):
+      // kein Sprung zwischen Innen- und Aussenast; Niveau-Effekt in PPS-Indexpunkten.
+      var nearWeight = smoothProximityWeight(d1);
+      var access = clamp(1 - 0.5 * (d1 / PULL_RADIUS_KM), 0.35, 1.0);
+      var localBonus = d1 <= 75 ? 1.0 : 0.85;
+      var positive = 22 * access * localBonus * catchup * massAmp * stageScale;
+      var betweenPenalty = 0;
+      if (d1 > 90 && d2 <= PULL_RADIUS_KM + PULL_TRANSITION_HALF_WIDTH_KM) {
+        var secondInside = 1 - smoothProximityWeight(d2);
+        betweenPenalty = 4.5 * maturity * Math.max(0, 1 - Math.min(1, (d2 - d1) / PULL_RADIUS_KM)) * secondInside;
+      }
+      var far = clamp((d1 - PULL_RADIUS_KM) / 500, 0, 1);
+      var gFactor = 0.65 + 0.35 * Math.min(1.5, g / 110);
+      var negative = 20 * far * maturity * gFactor * (0.55 + 0.45 * massAmp);
+      var rawDelta = nearWeight * (positive - betweenPenalty) - (1 - nearWeight) * negative;
+      var delta = round(clamp(rawDelta, -25, 25), 1);
       var classification;
       var note;
-
-      if (d1 <= PULL_RADIUS_KM) {
-        var access = 1 - 0.5 * (d1 / PULL_RADIUS_KM); // 1,0 am Hub → 0,5 bei 250 km
-        var localBonus = d1 <= 75 ? 1.0 : 0.85;
-        var positive = 22 * access * localBonus * catchup * massAmp * stageScale;
-        // Zwischen zwei Hubs ohne eigenen nahen Hub: ein Teil des Impulses
-        // versickert als Transit-/Strohhalm-Effekt.
-        var betweenPenalty = 0;
-        if (d1 > 90 && d2 <= PULL_RADIUS_KM) {
-          betweenPenalty = 4.5 * maturity * (1 - Math.min(1, (d2 - d1) / PULL_RADIUS_KM));
-        }
-        delta = positive - betweenPenalty;
-        if (delta >= 4) {
-          classification = 'pull';
-          note = 'Aufhol-Impuls: im 250-km-E-LKW-Radius eines aktiven TSB-Hubs; erreichbare Wirtschaftsmasse und Kaufkraftniveau verstärken den Pull-Effekt.';
-        } else if (delta <= -3) {
-          classification = 'sog';
-          note = 'Transitregion zwischen zwei Hubs ohne eigenen Anschluss: der Pull-Effekt versickert teilweise (leichter Sog).';
+      if (delta >= 4) {
+        classification = 'pull';
+        note = 'Aufhol-Impuls: im 250-km-E-LKW-Radius eines aktiven TSB-Hubs; erreichbare Wirtschaftsmasse und Kaufkraftniveau verstärken den Pull-Effekt (PPS-Indexpunkte, Niveau-Effekt – keine Wachstumsrate).';
+      } else if (delta <= -3) {
+        classification = 'sog';
+        if (d1 > 90 && d2 <= PULL_RADIUS_KM + PULL_TRANSITION_HALF_WIDTH_KM) {
+          note = 'Transitregion zwischen zwei Hubs ohne eigenen Anschluss: der Pull-Effekt versickert teilweise (leichter Sog; PPS-Indexpunkte, Niveau-Effekt).';
         } else {
-          classification = 'neutral';
-          note = d1 > 90
-            ? 'Zwischen zwei TSB-Hubs ohne eigenen nahen Anschluss: Impuls und Sog heben sich nahezu auf.'
-            : 'Im Einzugsbereich eines TSB-Hubs, aber ohne dominanten Zusatzimpuls.';
+          note = 'Außerhalb des 250-km-Radius: abgehängte Randlage ohne eigenen TSB-Anschluss – relativer Wettbewerbsnachteil (Strohhalm-Effekt; PPS-Indexpunkte, Niveau-Effekt).';
         }
       } else {
-        var far = clamp((d1 - PULL_RADIUS_KM) / 500, 0, 1);
-        var gFactor = 0.65 + 0.35 * Math.min(1.5, g / 110);
-        var negative = 20 * far * maturity * gFactor * (0.55 + 0.45 * massAmp);
-        delta = -negative;
-        if (delta <= -3) {
-          classification = 'sog';
-          note = 'Außerhalb des 250-km-Radius: abgehängte Randlage ohne eigenen TSB-Anschluss – relativer Wettbewerbsnachteil (Strohhalm-Effekt).';
+        classification = 'neutral';
+        if (d1 > 90 && d2 <= PULL_RADIUS_KM + PULL_TRANSITION_HALF_WIDTH_KM) {
+          note = 'Zwischen zwei TSB-Hubs ohne eigenen nahen Anschluss: Impuls und Sog heben sich nahezu auf (PPS-Indexpunkte, Niveau-Effekt).';
+        } else if (d1 > PULL_RADIUS_KM) {
+          note = 'Außerhalb des 250-km-Radius, aber Netzwerk noch im Aufbau – bislang nur geringer Sog (PPS-Indexpunkte, Niveau-Effekt).';
         } else {
-          classification = 'neutral';
-          note = 'Außerhalb des 250-km-Radius, aber Netzwerk noch im Aufbau – bislang nur geringer Sog.';
+          note = 'Im Einzugsbereich eines TSB-Hubs, aber ohne dominanten Zusatzimpuls (PPS-Indexpunkte, Niveau-Effekt).';
         }
       }
-
-      delta = round(clamp(delta, -25, 25), 1);
-      // Klassifikation nach Rundung neu bestimmen, damit Farbe und Text stabil sind
-      if (delta >= 4) classification = 'pull';
-      else if (delta <= -3) classification = 'sog';
-      else classification = 'neutral';
       counts[classification]++;
+      classifiedCount++;
       deltaSum += delta;
 
       regions[id] = {
@@ -1016,8 +1092,11 @@
         country: p.country || p.country_code || '',
         gdp_pps: round(g, 1),
         year: p.gdp_year || null,
+        data_status: 'ok',
         delta: delta,
         classification: classification,
+        unit: 'PPS-Indexpunkte',
+        effect_type: 'level_effect',
         note: note,
         distanceKm: round(d1, 0),
         nearestHub: nearest.id,
@@ -1027,8 +1106,9 @@
         secondHubName: second ? second.name : null,
         networkMass: round(networkMass, 3),
         massAmp: round(massAmp, 3),
+        proximityWeight: round(nearWeight, 4),
         within250km: d1 <= PULL_RADIUS_KM,
-        betweenHubs: d1 > 90 && d2 <= PULL_RADIUS_KM
+        betweenHubs: d1 > 90 && d2 <= PULL_RADIUS_KM + PULL_TRANSITION_HALF_WIDTH_KM
       };
     });
 
@@ -1041,9 +1121,17 @@
         pullRegions: counts.pull,
         neutralRegions: counts.neutral,
         sogRegions: counts.sog,
+        unclassifiedRegions: counts.unclassified,
+        classifiedRegions: classifiedCount,
+        dataRegions: dataCount,
+        noDataRegions: noDataCount,
         totalRegions: ids.length,
-        avgDelta: ids.length ? round(deltaSum / ids.length, 2) : 0,
-        radiusKm: PULL_RADIUS_KM
+        avgDelta: classifiedCount ? round(deltaSum / classifiedCount, 2) : 0,
+        radiusKm: PULL_RADIUS_KM,
+        transitionHalfWidthKm: PULL_TRANSITION_HALF_WIDTH_KM,
+        deltaUnit: 'PPS-Indexpunkte',
+        effectType: 'level_effect',
+        note: 'Klassifikationsbasis nur Regionen mit BIP/KKS-Wert (n = ' + classifiedCount + ' von ' + ids.length + '); no_data-Regionen sind unclassified und aus der Statistik ausgeschlossen. Delta in PPS-Indexpunkten (Niveau-Effekt), keine Wachstumsrate.'
       }
     };
   }
@@ -1052,8 +1140,11 @@
     VERSION: VERSION,
     TEU_PER_LKW: TEU_PER_LKW,
     PULL_RADIUS_KM: PULL_RADIUS_KM,
+    PULL_TRANSITION_HALF_WIDTH_KM: PULL_TRANSITION_HALF_WIDTH_KM,
     DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     haversineKm: haversineKm,
+    edgeCapacityLkw: edgeCapacityLkw,
+    smoothProximityWeight: smoothProximityWeight,
     buildCatalog: buildCatalog,
     run: run,
     computeProsperity: computeProsperity,

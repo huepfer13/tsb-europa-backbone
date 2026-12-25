@@ -58,6 +58,12 @@ Le calculateur dans `paper.html` propose trois cases à cocher : **recettes PV**
 
 **Aide à la lecture :** les recettes PV et dark fiber sont des recettes privées et améliorent l'amortissement et le TCO ; elles ne sont pas comptabilisées en plus comme bénéfice sociétal dans le BCR. Le cofinancement CCHT réduit en revanche le CAPEX net à supporter par le secteur public/l'exploitation et améliore ainsi aussi la valeur actualisée du BCR. Avec 25 % de réserve de risque, la rentabilité reste sensible (`computed_results.multi_utility.all_on_with_risk_buffer` dans `data/cost_model.json`).
 
+### 1.7 Réserve de risque uniforme, mode honnête et TCO actualisé (Vague B)
+
+La réserve de risque de 25 % s’applique uniformément au **CAPEX de base total incl. nœuds** : P1 = (150 km × 22,5 M€/km + 2 × 150 M€) × 1,25 = **4 593,75 M€** (net après 300 M€ de cofinancement CCHT : 4 293,75 M€ ; OPEX 94,46 M€/an ; amortissement 53,9 ans ; TCO 60 ans 8 404,5 M€ ; NKI −755,1 M€).
+
+Le calculateur sépare **NKI (M€)** et **BCR (ratio bénéfices/coûts)** et affiche le **mode honnête** à côté de la référence brute (rebond 10 %, déductions étape 9 incl. rebond 13,36 %, construction 3,5 ans, ramp-up optionnel 3 ans). TCO actualisé (1,8 %) : TSB **6 627 M€** vs rail **17 971 M€** = **+11,3 Md€** (non actualisé +16,6 Md€) ; sensibilité OPEX symétrique 2,2 % vs 2,2 % p.a. = **+7,25 Md€**. Les bénéfices voyageurs de la LGV Dresde–Prague ne sont pas inclus (limite de comparaison).
+
 ## 2. Tracé de contour géologique-topologique (variante B)
 
 ### 2.1 Différence technique avec le rail conventionnel
@@ -94,3 +100,5 @@ Les géométries dans `data/route_variants.json` sont des approximations courbes
 | `data/cost_model.json` → `computed_results.multi_utility` | scénarios (PV, CCHT, fibre, les trois, avec réserve de risque) | `src_17`, `src_18` |
 | `paper.html` | sous-chapitre « Corridor d'infrastructure multi-utility » et cases à cocher du calculateur | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | ce document | – |
+
+> **Cadrage M7 : `reliefRules` et `tsbShiftPct` sont des entrées exogènes de report modal (scénario), pas un modèle endogène de demande, de choix d’itinéraire ou d’élasticité ; le modèle teste de manière déterministe routage, groupement, capacité physique des arêtes, goulets et contre-pression.**

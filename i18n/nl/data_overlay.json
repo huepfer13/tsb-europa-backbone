@@ -62,7 +62,7 @@
     "9": {
       "title": "Volledige uitbouw kettinghemd: Balkan–Egeïsche Zee & dwarsverbindingen",
       "desc": "BILK Budapest, Beograd Makiš, Sofia-West, Port of Piraeus (PCT) en Constanța CSCT sluiten Zuidoost-Europa aan; alle diagonale verdichtingsdwarsverbindingen gaan het netwerk in.",
-      "relief": "Alle 41 overslagplaatsen zijn aangesloten – bij volledige uitbouw worden 282.278 vrachtwagens/dag van de snelweg gehaald (simulatiewaarde incl. rebound & terugslag); door TSB bediend volume: 326.060 vrachtwagens/dag van 515.887 totaal (−54,7 %)."
+      "relief": "Alle 41 overslagplaatsen zijn aangesloten – bij volledige uitbouw (fase 9) worden 90.202 vrachtwagens/dag van de snelweg gehaald (fysieke randcapaciteit 5.760 vrachtwagenequiv./dag per dubbelspoor, incl. 10 % rebound); door TSB bediend volume: 103.680 vrachtwagens/dag van 515.887 totaal (−17,5 %), spill 222.385 vrachtwagens/dag, 18 overbelaste randen."
     }
   },
   "variants": {
@@ -153,7 +153,17 @@
     "src_23": "EN",
     "src_24": "EN",
     "src_25": "EN",
-    "src_26": "EN"
+    "src_26": "EN",
+    "src_bvwp2030_methodenhandbuch": "DE",
+    "src_flyvbjerg_2003_megaprojects": "EN",
+    "src_ostrom_1990_commons": "EN",
+    "src_uba_texte_50_2022": "DE",
+    "src_svr_jg_2024_25": "DE",
+    "src_pypsa_eur_hoersch_2018": "EN",
+    "src_tent_reg_2024_1679": "DE",
+    "src_scsne_2026": "FR",
+    "src_rail_baltica_2026": "EN",
+    "src_jaspers_eib_ua_md_2023": "EN"
   },
   "sourceContext": {
     "src_01": "TSB Cargo: 150 km/h, 180 containers/h per richting, gedocumenteerd tot ~50 km; 10 % helling, 45 m radius, 3,3/4,2 kWh/km en 0,27/0,87 €/km zijn passagiers-/tramreferenties – overdracht op cargo open (H2).",
@@ -182,7 +192,17 @@
     "src_23": "CINEA-leidraad: ENPV & contrafeitelijke situatie",
     "src_24": "EC-CBA-leidraad: 3 % discontovoet",
     "src_25": "ENTSO-E TYNDP: PTDF-, N-1- en EENS-methodiek",
-    "src_26": "DfT: geïnduceerde vraag, elasticiteit ~0,2"
+    "src_26": "DfT: geïnduceerde vraag, elasticiteit ~0,2",
+    "src_bvwp2030_methodenhandbuch": "BVWP 2030-methodenhandboek: NKI/NKV, disconteringsvoet 1,7 %, bouw/ramp-up-beoordeling",
+    "src_flyvbjerg_2003_megaprojects": "Flyvbjerg et al. (2003): optimism bias, kostenoverschrijdingen, reference class forecasting",
+    "src_ostrom_1990_commons": "Ostrom (1990): polycentrische governance, collectieve eigendomsregels",
+    "src_uba_texte_50_2022": "UBA Texte 50/2022: prijselasticiteiten goederenvervoer, afbakening exogene reliefRules",
+    "src_svr_jg_2024_25": "SVR-Jaarrapport 2024/25: infrastructuurknelpunten, beperkte modal shift",
+    "src_pypsa_eur_hoersch_2018": "Hörsch et al. (2018): PyPSA-Eur, 8760-uurs sectorkoppeling vs. DC-OPF-snapshot",
+    "src_tent_reg_2024_1679": "TEN-T-verordening (EU) 2024/1679: corridors Oostzee–Zwarte Zee–Egeïsche Zee en Rijn–Donau, Lviv–Odessa, Boekarest–Chișinău–Odessa.",
+    "src_scsne_2026": "Canal Seine-Nord Europe: bouw actief, ingebruikname 2033–2034; complementair, geen parallelle bouw.",
+    "src_rail_baltica_2026": "Rail Baltica: >40 % fase 1 in aanbouw, exploitatie 2028–2034; Flyvbjerg-kosten-/tijdrisico, aansluiten zonder dupliceren.",
+    "src_jaspers_eib_ua_md_2023": "JASPERS/EU/EIB: Oekraïne/Moldavië 1435 mm-backbone € 11,5–15 mld; Moldavië 98 % breedspoor 1520 mm, niet geëlektrificeerd; studie Ungheni–Chișinău 2028."
   },
   "powerNames": {
     "hvdc_suedlink": {

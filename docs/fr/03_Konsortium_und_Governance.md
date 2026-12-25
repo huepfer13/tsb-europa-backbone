@@ -190,3 +190,7 @@ Par contribution : `P_energy = units × energy_factor(acteur) × early_bonus(moi
 4. **Préparer le financement des pilotes** pour P1, P4a, P4b et le super-nœud Nürnberg/Feucht ; examiner la demande CEF et le dispositif d'aide national.
 5. **Mettre en place le concept de données et de suivi** avec l'Autobahn GmbH, DB InfraGO, les ports et les Länder afin que chaque palier de déploiement reste mesurable.
 6. **Institutionnaliser le dialogue avec la Suisse** et coordonner les standards transfrontaliers avec l'UE/TEN-T.
+
+> **Cadrage M7 : `reliefRules` et `tsbShiftPct` sont des entrées exogènes de report modal (scénario), pas un modèle endogène de demande, de choix d’itinéraire ou d’élasticité ; le modèle teste de manière déterministe routage, groupement, capacité physique des arêtes, goulets et contre-pression.**
+
+> **Artefacts gouvernance/juridiques (pas un conseil juridique) : `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.**

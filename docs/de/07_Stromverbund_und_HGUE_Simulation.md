@@ -151,3 +151,5 @@ Das Modell ist eine **DC-Leistungsfluss-Annäherung** mit gerundeten Kapazitäte
 | `scripts/fetch_live_power.py` | `power_snapshot` in `data/live_snapshot.json` inkl. Fallback | `src_20` |
 | `js/power_simulation.js` | B-theta-Fluss, Sektorkopplung, Curtailment, Redispatch, N-1 | `src_01`, `src_18`, `src_20`, `src_21`, `src_22` |
 | `docs/07_Stromverbund_und_HGUE_Simulation.md` | Dieses Dokument | – |
+
+> **M7-Framing: `reliefRules` und `tsbShiftPct` sind exogene Verlagerungsvorgaben (Szenario-Inputs), kein endogenes Nachfrage-, Routenwahl- oder Elastizitätsmodell; geprüft werden Routing, Bündelung, physikalische Kantenkapazität, Engpässe und Backpressure.**

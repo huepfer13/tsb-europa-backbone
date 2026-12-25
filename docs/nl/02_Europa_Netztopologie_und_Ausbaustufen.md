@@ -137,9 +137,9 @@ De tijdlijnfasen 0 tot 9 zijn de tien uitbouwfasen. De KPI-waarden komen uit het
 | 6 | 2042–2045 | Noordoost- en Polen-ruit | Z4, Z9 | 24 / 41 | 8.930 | 193.312 | 138 % → 80 % |
 | 7 | 2045–2048 | Rijn-Rhône & Westalpen | Z2, Z5, P8, P10 | 30 / 41 | 11.890 | 243.049 | 144 % → 70 % |
 | 8 | 2048–2052 | Frankrijk, Iberië & Italië | Z6, Z7, Z8, P5 | 37 / 41 | 17.790 | 293.338 | 150 % → 61 % |
-| 9 | 2052–2055 | Volledige uitbouw kettinghemel | B3–B8 (Balkan-Egeïsche Zee, Zwarte Zee, dwarsverbindingen) | 41 / 41 | 21.810 | 282.278 (TSB: 326.060 / 515.887) | 171 % → 77 % |
+| 9 | 2052–2055 | Volledige uitbouw kettinghemel | B3–B8 (Balkan-Egeïsche Zee, Zwarte Zee, dwarsverbindingen) | 41 / 41 | 21.810 | 90.202 (TSB: 103.680 / 515.887; spill 222.385) | 171 % → 140 % |
 
-*Opmerking fase 9:* simulatie met live demping: door TSB bediend volume **326.060 vrachtwagens/dag** van 515.887 totaal; bespaard **282.278 vrachtwagens/dag (−54,7 %)**, gemiddelde belasting 171 % → 77 %.
+*Opmerking fase 9:* simulatiewaarde met live demping en fysieke randcapaciteit (5.760 vrachtwagenequiv./dag per dubbelspoor): door TSB bediend volume **103.680 vrachtwagens/dag** van 515.887 totaal; bespaard **90.202 vrachtwagens/dag (−17,5 %)**, gemiddelde belasting 171 % → 140 %, 18 overbelaste randen, spill **222.385 vrachtwagens/dag**; incl. 10 % rebound en 3.110 vrachtwagens/dag trechter. De eerdere lineaire lengteformule zonder fysieke capaciteit is vervangen; `reliefRules` en `tsbShiftPct` zijn exogene scenario-inputs (M7).
 
 **Leeswijzer:** De fasen 4 en 9 bevatten extra dwarsverbindingen (B2 resp. B3–B8) die niet altijd in de korte titel worden genoemd. Fase 5 bevat met P7 en B1 de noordarchitectuur zonder Fehmarn-ring. In fase 9 zijn 17 van de 18 snelwegcorridors groen (< 70 %); MW7 (Rotterdam–Duisburg) ligt met 70 % in het gele bereik.
 

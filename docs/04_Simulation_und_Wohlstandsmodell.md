@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Simulation und Wohlstandsmodell
 
-> **Leitidee:** Eine ehrliche Planung zeigt nicht nur grüne Balken. Das Modell macht neben Entlastung auch **Trichter-Effekte, Terminal-Backpressure, Rebound und N-1-Ausfälle** sichtbar und ergänzt sie um ein Gravitationsmodell regionaler Wohlstandseffekte auf NUTS-2-Ebene.
+> **Leitidee:** Eine transparente Szenario-Simulation zeigt nicht nur grüne Balken. Das Modell macht neben Entlastung auch **Trichter-Effekte, Terminal-Backpressure, Rebound und N-1-Ausfälle** sichtbar und ergänzt sie um ein Gravitationsmodell regionaler Wohlstandseffekte auf NUTS-2-Ebene (PPS-Indexpunkte, Niveau-Effekt).
 
 ## 1. Von der linearen Entlastung zur Fluss-Simulation
 
@@ -33,18 +33,22 @@ Für jede Autobahn `h` und Stufe `s` mit Jahr `Y(s)` gilt:
 
 Der **Live-Faktor** stammt aus `live_snapshot.json` (Modul A): Er liegt zwischen 0,70 und 1,00 und skaliert die verfügbare Straßenkapazität. Ein Faktor von 0,88 bedeutet, dass 12 % der Kapazität durch Baustellen/Warnmeldungen gebunden sind; die Auslastung ohne und mit TSB steigt entsprechend. Nicht-deutsche Korridore ohne Live-Feed bleiben bei 1,00. Ist die Checkbox deaktiviert, wird für alle Korridore 1,00 verwendet.
 
+### 2.1 M7-Framing: exogene Verlagerungsvorgaben statt Nachfrage-Simulation
+
+`reliefRules` (`data/highways.json`) und `tsbShiftPct` sind **exogene Verlagerungsvorgaben (Szenario-Inputs)** – kein endogenes Nachfrage-, Routenwahl- oder Elastizitätsmodell. Das Modell prüft für diese Vorgaben deterministisch Routing, Bündelung, physikalische Kantenkapazität, Engpässe und Backpressure. Die Einordnung als Szenario-Envelope folgt der empirischen Literatur zu Preis- und Verlagerungselastizitäten (`src_uba_texte_50_2022`, `src_svr_jg_2024_25`); der Verkehrsteil ist ausdrücklich kein Wardrop- oder Elastizitätsgleichgewicht.
+
 ## 3. Graphenaufbau und N-1-Störungstest
 
 - **Knoten:** 41 Terminals; einzelne Rautenecken ohne Terminal (z. B. der Atlantik-Zwischenpunkt der Z7-/Z6-Raute) werden als synthetische Knoten geführt.
 - **Kanten:** Jede aktive Pilotlinie, Querstrebe und **jede einzelne Rautenkante** (zwischen aufeinanderfolgenden Koordinaten) ist eine logische Kante. Liegen mehrere Layer auf derselben physikalischen Verbindung (z. B. P1 und die Z1-Kante Dresden–Prag), werden sie zu **einer physikalischen Kante** mit mehreren Referenzen zusammengefasst.
-- **Kapazität:** `cap_h = 15.000 + 52 × Länge_km` LKW-Äquivalente/Tag (Modellannahme `src_15`). Die Kapazität ist damit für kurze Zubringer knapp und für lange Rautenkanten großzügiger.
+- **Kapazität:** Physikalisch hergeleitet aus der dokumentierten TSB-Cargo-Leistung: `180 Container/h · Richtung × 24 h × 2 Richtungen = 8.640 Container/Tag`; bei `1,5 TEU/LKW-Äquivalent` ergibt das **`5.760 LKW-Äquivalente/Tag` je Doppelspur** (`src_01`). Ein expliziter Spur-Faktor `tracks` wirkt nur, wenn eine Kante mehrspurig modelliert wird; es gibt keine versteckte Längenabhängigkeit mehr.
 - **Ankerkante:** Jede Autobahn mit Flussanforderung wird der geometrisch ähnlichsten aktiven TSB-Kante zugeordnet (symmetrischer mittlerer Abstand der Polyline-Stützpunkte). Die Ankerwahl ist unabhängig von Störungen, damit ein Ausfall auch wirklich dieselbe Kante trifft.
 - **Flusslegung:** Der Fluss wird auf die Ankerkante gelegt. Ist sie oder ein Endterminal ausgefallen, sucht Dijkstra eine Alternativroute zwischen den Anker-Endknoten (N-1-Umleitung über die Nachbarkanten der Raute). Gibt es keine Route, fällt der Fluss auf die Autobahn zurück (`spilledLkw`).
 - **Überlauf:** Übersteigt die Summe der Flüsse die Kapazität einer Kante, wird sie iterativ proportional auf die Kapazität gedrosselt; der nicht verlagerbare Anteil wird als `spilledLkw` wieder der Autobahn zugerechnet. Überlastete Kanten werden als `overloaded` markiert und im Popup/Tooltip ausgewiesen.
 
 **Bedienung:** Im Modus „Störung testen (N-1)“ schaltet ein Klick auf eine Pilotlinie oder Querstrebe die physikalische Kante aus. Ein Klick auf eine Rautenkante (Polygonkontur) wählt die nächstgelegene Ringkante. Ein Klick auf ein Terminal schaltet dessen Ausfall um. Ausfälle werden rot gestrichelt dargestellt; erneuter Klick oder „Standardwerte & alle Störungen aufheben“ setzt sie zurück. In Embed-URLs kann ein Ausfall über `fail=e_dd_prg` (Dresden–Prag), `pilot:P2`, `cell:Z1:0`, `brace:B3` oder `terminal:NUE` vorbelegt werden.
 
-**N-1-Default (Stufe 5, `fail=e_dd_prg`):** Bei `tsbShiftPct = 60` leiten DRS|NUE (85,7 %) und NUE|PRG (91,4 %) den Fluss vollständig um (`spill = 0`, `saved = 140.126` LKW/Tag). Erst ab `tsbShiftPct = 70` erreicht NUE|PRG 100 % und es entsteht ein Spill von 1.952 LKW/Tag.
+**N-1-Default (Stufe 5, `fail=e_dd_prg`):** Bei `tsbShiftPct = 60` wird der Fluss von MW2 über die Böhmische Raute umgeleitet (`routeType = rerouted`). Wegen der bindenden physikalischen Kapazität werden 627 LKW/Tag bedient und 11.881 LKW/Tag gespillt; Stufe 5 gesamt: `saved = 48.049`, `spill = 109.923` LKW/Tag (ohne Störung `saved = 57.716`, `spill = 99.182`). In Stufe 9 sinkt die Entlastung unter N-1 von 90.202 auf 80.427 LKW/Tag (Spill 233.245). `pilot:P1` trifft dieselbe physikalische Kante `DRS|PRG`.
 
 ## 4. Trichter-Effekt, Backpressure und Rebound
 
@@ -69,7 +73,7 @@ Die effektive Kapazität ist `max_teu_day × Umschlagleistung / 100`. Jeder verl
 
 `Gesamt_TEU = baseline_teu_day + TSB_Zufluss_TEU`
 
-Übersteigt `Gesamt_TEU` die effektive Kapazität, gilt das Terminal als **überlastet / Backpressure**: Der Marker wechselt auf Warn-Magenta, das Popup nennt Auslastung, Zufluss, Kapazität und Überschuss. Der Überschuss `(Gesamt_TEU − Kapazität) / 1,5` wird als zusätzlicher LKW-Verteilverkehr auf die zwei nächstgelegenen Autobahnen zurückgeleitet. Bei niedriger Umschlagleistung (60 %) oder hohem Wachstum (+60 %) geraten viele Terminals in den Backpressure; bei 150 % Umschlagleistung entspannen sie sich. Die Standardkapazitäten sind so kalibriert, dass im Vollausbau (Stufe 9, Standardszenario) **zwei Terminals** (Dresden und Budapest) leicht überlastet sind und die Netzbetreiber zum Ausbau der Umschlagtechnik zwingen.
+Übersteigt `Gesamt_TEU` die effektive Kapazität, gilt das Terminal als **überlastet / Backpressure**: Der Marker wechselt auf Warn-Magenta, das Popup nennt Auslastung, Zufluss, Kapazität und Überschuss. Der Überschuss `(Gesamt_TEU − Kapazität) / 1,5` wird als zusätzlicher LKW-Verteilverkehr auf die zwei nächstgelegenen Autobahnen zurückgeleitet. Bei niedriger Umschlagleistung (60 %) oder hohem Wachstum (+60 %) geraten viele Terminals in den Backpressure; bei 150 % Umschlagleistung entspannen sie sich. Die Standardkapazitäten sind so kalibriert, dass im Vollausbau (Stufe 9, Standardszenario) 0 Terminals überlastet sind, während 18 TSB-Kanten mit 5.760 LKW-Äq./Tag und 222.385 LKW/Tag Spill die physikalische Kapazitätsbindung sichtbar machen.
 
 ### 4.3 Rebound-Effekt
 
@@ -89,7 +93,7 @@ Für jede Autobahn gilt:
 
 Die Story-Karte und das Dashboard weisen diese drei Zahlen ebenso aus wie die Anzahl überlasteter Terminals, überlasteter TSB-Kanten und die Summe der Trichter-/Rebound-/Backpressure-LKW. Der GeoJSON-Export enthält alle Simulationswerte je Feature (`sim_with_tsb_load_pct`, `sim_saved_lkw_per_day`, `backpressure`, `failed`, `load_lkw`, `utilization_pct` …).
 
-**Kalibrierung (Standardwerte, Live-Snapshot aktiv):** Stufe 1 zeigt 4 entlastete und 3 zusätzlich belastete Autobahnen (Trichter); Stufe 9 zeigt 18 entlastete, 0 zusätzlich belastete Autobahnen, 2 Terminals mit Backpressure und rund 282.000 eingesparte LKW/Tag (inkl. 10 % Rebound). Ohne Rebound und Backpressure liegt der Modellwert bei rund 315.000 LKW/Tag. Diese Werte sind deterministisch aus den Daten und Einstellungen reproduzierbar.
+**Kalibrierung (Standardwerte, Live-Snapshot aktiv, physikalische Kantenkapazität 5.760 LKW-Äq./Tag):** Stufe 1: 4 entlastete / 3 zusätzlich belastete Autobahnen, `saved = 10.368`, `spill = 21.188`, Trichter 5.184, Rebound 1.728 LKW/Tag, 3 überlastete Kanten. Stufe 5: 12 / 2, `saved = 57.716`, `spill = 99.182`, Trichter 4.493, Rebound 6.912, 12 überlastete Kanten. Stufe 9: 18 / 0, `saved = 90.202`, `spill = 222.385`, Trichter 3.110, Rebound 10.368, 18 überlastete Kanten, 0 Terminals mit Backpressure (TSB-bedient 103.680 von 515.887 LKW/Tag, −17,5 %). Diese Werte sind deterministisch aus Daten und Einstellungen reproduzierbar (Tests: `tests/simulation.test.mjs`).
 
 ## 5. Live-Daten-Collector (Modul A)
 
@@ -101,33 +105,13 @@ Der Korridorwert ist das Minimum der zugeordneten Autobahnen; nicht-deutsche Kor
 
 ## 6. Regionales Wohlstands- und Pull-Modell (NUTS-2)
 
-Datengrundlage sind 279 NUTS-2-Regionen in Kontinentaleuropa aus Eurostat GISCO (1:20 Mio., 2021) mit BIP je Einwohner in KKS in % des EU-27-Durchschnitts (Eurostat `tgs00006`, jüngster verfügbarer Wert je Region, Datenstand 2024; `src_10`). Regionen außerhalb der EU-27 (UK, CH, NO, Westbalkan) haben teilweise keinen EU-27-Vergleichswert; für das Gravitationsmodell wird dann hilfsweise 100 % angesetzt. Der Layer wird als dezentes Choropleth (`fillOpacity` 0,26) **unterhalb** der Trassen und Rauten gerendert.
+Datengrundlage sind 279 NUTS-2-Regionen in Kontinentaleuropa aus Eurostat GISCO (1:20 Mio., 2021) mit BIP je Einwohner in KKS in PPS (EU-27 = 100; Eurostat `tgs00006`, jüngster verfügbarer Wert, Datenstand 2024; `src_10`). **226 Regionen** haben einen Wert; **53 Regionen ohne `gdp_pps`** (UK 41, CH 7, PT 3, NL 2) werden ausdrücklich als `no_data` / `unclassified` geführt, **nicht** still auf `g = 100` gesetzt und aus der Klassifikationsstatistik ausgeschlossen (Basis n = 226 von 279). In der Karte bleiben sie grau. Der Layer wird als dezentes Choropleth (`fillOpacity` 0,26) **unterhalb** der Trassen und Rauten gerendert.
 
-**Modell (deterministisch, `src_16`):** Für jede Region `r` mit BIP/KKS-Index `g_r` und Schwerpunkt `c_r` werden die Haversine-Distanzen zu allen aktiven, nicht ausgefallenen TSB-Hubs `h` (angeschlossene Terminals) berechnet.
+**Modell (`src_16`):** Für jede Region `r` mit BIP/KKS-Index `g_r` und Zentroid werden die Haversine-Distanzen zu allen aktiven, nicht ausgefallenen TSB-Hubs `h` berechnet. `d1, d2` sind Abstand zum nächsten bzw. zweitnächsten Hub; erreichbare Wirtschaftsmasse `M_r = Σ(w_h · clamp(g_h/100; 0,4; 1,8) · e^(−d_h/600)) / Σ w_h` mit Hub-Gewicht `w_h = (Super-Knoten ? 1,75 : 1) · (0,6 + 0,4 · pressure/5)`; `massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)`; `catchup = clamp((130 − g_r)/50; 0,35; 1,6)`; `maturity = aktive Hubs / 41`; `stageScale = 0,40 + 0,60 · maturity`.
 
-- `d1, d2`: Abstand zum nächsten bzw. zweitnächsten Hub.
-- Erreichbare Wirtschaftsmasse: `M_r = Σ (w_h · clamp(g_h/100; 0,4; 1,8) · e^(−d_h/600)) / Σ w_h`, mit Hub-Gewicht `w_h = (Super-Knoten ? 1,75 : 1) · (0,6 + 0,4 · pressure/5)` und `g_h` = BIP/KKS der nächstgelegenen NUTS-2-Region des Hubs.
-- Massen-Amplitude: `massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)`.
-- Aufhol-Faktor: `catchup = clamp((130 − g_r)/50; 0,35; 1,6)` – strukturschwächere Regionen profitieren stärker.
-- Netzreife: `maturity = aktive Hubs / 41`; `stageScale = 0,40 + 0,60 · maturity`.
+**Stetige 250-km-Übergangsfunktion:** Statt eines harten Sprungs bei 250 km wird eine Cosinus-Rampe über 200–300 km verwendet: `w(d) = 1` für `d ≤ 200 km`, `w(d) = 0,5 · (1 + cos(π · (d − 200)/100))` für `200 < d < 300 km`, `w(d) = 0` für `d ≥ 300 km`. Der positive Pull-Ast (`access = clamp(1 − 0,5 · d1/250; 0,35; 1,0)`, `localBonus = 1,0` bis 75 km, sonst 0,85; `pull = 22 · access · localBonus · catchup · massAmp · stageScale`) und der negative Sog-Ast (`sog = 20 · clamp((d1 − 250)/500; 0, 1) · maturity · gFactor · (0,55 + 0,45 · massAmp)`) werden mit `w(d1)` bzw. `1 − w(d1)` gewichtet. Der Transit-Abschlag zwischen zwei Hubs wird ebenfalls stetig über `1 − w(d2)` geführt. Das Delta ist auf [−25; +25] **PPS-Indexpunkte (Niveau-Effekt)** begrenzt und wird auf 0,1 gerundet; `≥ +4` = Aufhol-Impuls, `≤ −3` = Abwanderungsdruck, sonst neutral. Die Stetigkeit um 250 km und der `no_data`-Ausschluss sind in `tests/simulation.test.mjs` deterministisch geprüft.
 
-**Innerhalb des 250-km-Radius** (`d1 ≤ 250 km`, `<250-km-E-LKW-Regel`):
-
-`Zugang = 1 − 0,5 · d1/250` (1,0 am Hub → 0,5 bei 250 km), `LocalBonus = 1,0` bis 75 km, sonst 0,85.
-
-`Pull = 22 · Zugang · LocalBonus · catchup · massAmp · stageScale`
-
-Für Regionen **zwischen zwei Hubs ohne eigenen nahen Hub** (`d1 > 90 km` und `d2 ≤ 250 km`) wird ein Transit-Abschlag `4,5 · maturity · (1 − (d2 − d1)/250)` abgezogen (Strohhalm-Effekt im Zwischenraum).
-
-**Außerhalb von 250 km:**
-
-`Sog = 20 · min(1; (d1 − 250)/500) · maturity · (0,65 + 0,35 · min(1,5; g_r/110)) · (0,55 + 0,45 · massAmp)`
-
-`Delta = clamp(positiver Impuls − Abschlag − Sog; −25; +25)`, gerundet auf 0,1.
-
-**Einordnung:** `Delta ≥ +4` → Aufhol-Impuls (Grün/Türkis), `Delta ≤ −3` → Abwanderungsdruck/Strohhalm (Rot/Orange), dazwischen neutral. In Stufe 0 gibt es keine aktiven Hubs, alle Regionen sind neutral (Delta 0). Mit jeder Ausbaustufe wächst die Zahl der Regionen im Aufhol-Radius; periphere Räume ohne TSB-Anschluss (z. B. Skandinavien, Britische Inseln, Teile Südosteuropas) fallen zunehmend unter den Sog. Der Modus lässt sich in der Sidebar zwischen **„Ist-Wohlstand (BIP/KKS)“** (Choropleth nach `g_r`) und **„TSB-Pull-Effekt (Delta)“** umschalten; das Regionen-Popup zeigt Name, Land, BIP/KKS, Jahr, Abstand zum nächsten Hub, Pull-Delta, Einordnung und erreichbare Wirtschaftsmasse.
-
-**Grenzen:** Das Gravitationsmodell ist eine heuristische Szenario- und Kommunikationshilfe. Es bildet weder allgemeine Gleichgewichts- noch Verlagerungs- oder Bodenpreiseffekte ab; die Zentroide sind Flächenschwerpunkte, keine bevölkerungsgewichteten Zentren; die Koeffizienten sind setzbare Modellannahmen (`src_16`), keine ökonometrisch geschätzten Elastizitäten.
+**Einheit & Einordnung:** Alle Delta-Werte sind **PPS-Indexpunkte (Niveau-Effekt)**, keine Wachstumsraten und keine Prozentänderungen. Stufe 0: alle 226 Datenregionen neutral (Delta 0), 53 unclassified. Stufe 9 (Live-Snapshot): 163 Aufhol-, 31 neutrale, 32 Sog-Regionen; Ø-Delta +6,06 PPS-Indexpunkte (Basis n = 226). Das Modell ist eine heuristische Szenario- und Kommunikationshilfe, kein allgemeines Gleichgewichts- oder ökonometrisches Modell; Zentroide, Exponenten und Gewichte sind offengelegte Annahmen.
 
 ## 7. Daten- und Quellenbindung
 

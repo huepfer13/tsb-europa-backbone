@@ -137,9 +137,9 @@ Le fasi temporali da 0 a 9 sono le dieci fasi di espansione. I valori KPI proven
 | 6 | 2042–2045 | Rombo nord-orientale e polacco | Z4, Z9 | 24 / 41 | 8.930 | 193.312 | 138 % → 80 % |
 | 7 | 2045–2048 | Reno–Rodano e Alpi occidentali | Z2, Z5, P8, P10 | 30 / 41 | 11.890 | 243.049 | 144 % → 70 % |
 | 8 | 2048–2052 | Francia, Iberia e Italia | Z6, Z7, Z8, P5 | 37 / 41 | 17.790 | 293.338 | 150 % → 61 % |
-| 9 | 2052–2055 | Espansione completa della cotta di maglia | B3–B8 (Balcani–Egeo, Mar Nero, traverse) | 41 / 41 | 21.810 | 282.278 (TSB: 326.060 / 515.887) | 171 % → 77 % |
+| 9 | 2052–2055 | Espansione completa della cotta di maglia | B3–B8 (Balcani–Egeo, Mar Nero, traverse) | 41 / 41 | 21.810 | 90.202 (TSB: 103.680 / 515.887; spill 222.385) | 171 % → 140 % |
 
-*Nota fase 9:* valore simulato con attenuazione live: volume servito da TSB **326.060 camion/giorno** su 515.887 totali; risparmiati **282.278 camion/giorno (−54,7 %)**, carico medio 171 % → 77 %.
+*Nota fase 9:* valore simulato con attenuazione live e capacità fisica degli archi (5.760 equiv. camion/giorno per doppio binario): volume servito da TSB **103.680 camion/giorno** su 515.887 totali; risparmiati **90.202 camion/giorno (−17,5 %)**, carico medio 171 % → 140 %, 18 archi sovraccarichi, spill **222.385 camion/giorno**; incl. 10 % rebound e 3.110 camion/giorno di imbuto. La precedente formula lineare della lunghezza senza capacità fisica è sostituita; `reliefRules` e `tsbShiftPct` sono input di scenario esogeni (M7).
 
 **Guida alla lettura:** le fasi 4 e 9 contengono traverse aggiuntive (B2 rispettivamente B3–B8), non sempre citate nel titolo breve. La fase 5 comprende con P7 e B1 l'architettura nord senza anello del Fehmarn. Nella fase 9, 17 dei 18 corridoi autostradali sono verdi (< 70 %), MW7 (Rotterdam–Duisburg) si trova con il 70 % nella fascia gialla.
 

@@ -190,3 +190,7 @@ Per bijdrage: `P_energy = units × energy_factor(actor) × early_bonus(maanden) 
 4. **Proeffinanciering** voor P1, P4a, P4b en het superknooppunt Neurenberg/Feucht voorbereiden; CEF-aanvraag en nationale financieringsmogelijkheden toetsen.
 5. **Gegevens- en monitoringsconcept** met Autobahn GmbH, DB InfraGO, havens en deelstaten opzetten, zodat elke uitbouwfase meetbaar blijft.
 6. **Zwitserland-dialoog** institutionaliseren en grensoverschrijdende normen met EU/TEN-T afstemmen.
+
+> **M7-kadering: `reliefRules` en `tsbShiftPct` zijn exogene verleggingsinvoer (scenario-inputs), geen endogeen vraag-, routekeuze- of elasticiteitsmodel; het model toetst deterministisch routing, bundeling, fysieke randcapaciteit, knelpunten en backpressure.**
+
+> **Governance-/juridische artefacten (geen juridisch advies): `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.**

@@ -74,7 +74,7 @@ De TSB-varianten A/B kosten inclusief twee grote knooppunten (basis 150 mln. €
 ## 4. OPEX, TCO (60 jaar) en sensitiviteit
 
 - **TSB-OPEX:** 2,2 % van de CAPEX per jaar (onderhoud 0,8 %, energie/exploitatie 0,9 %, verzekering/overhead 0,5 %; `src_14`, [Modelaanname]). Door de contactloze rijwijze, automatisering en lange levensduur ligt de lopende inspanning duidelijk onder weg-/spoorreferenties (referentie 4,5 % per jaar, [Modelaanname]).
-- **TCO 60 jaar (niet gedisconteerd):** `CAPEX + 60 × OPEX_jaar`. Voor P1 A: 3.675 + 60 × 80,85 = **8.526 mln. €**. De conventionele spoorreferentie P1 C komt op 6.800 + 60 × 306 = **25.160 mln. €** – een TCO-voordeel van circa **16,6 mld. €** ten gunste van de TSB-backbone, bij aanzienlijk kortere bouwtijd.
+- **TCO 60 jaar (verdisconteerd 1,8 %):** `CAPEX + OPEX × PV-factor 36,51`; P1 A: 3.675 + 80,85 × 36,51 = **6.627 mln. €** vs spoor 6.800 + 306 × 36,51 = **17.971 mln. €** → verdisconteerd TCO-voordeel **+11,3 mld. €** (niet-verdisconteerd 8.526 vs 25.160 mln. € = +16,6 mld. €). Symmetrische OPEX-gevoeligheid (2,2 % vs 2,2 % p.a., 60 jaar): **+7,25 mld. €** (verdisconteerd +5,63 mld. €).
 - **Kapitaaldienst:** De lange levensduur (60–80 jaar) verlaagt de jaarlijkse kapitaaldienst; de Berlijnse kostenraming (`src_03`) en het Neurenbergse debacle (`src_02`) tonen echter dat deze voordelen alleen bij geschikte tracékeuze (langeafstandscorridors in plaats van stedelijke eilandlijnen) en robuuste kostensturing kunnen worden gerealiseerd.
 
 **Sensitiviteit (P1-referentie, rekenmachine in het paper):**
@@ -95,10 +95,19 @@ De rekenmachine in het paper waardeert de P1-referentiecorridor over 60 jaar met
 - **Externe kosten (zonder CO₂):** 0,12 €/vrachtwagen-km voor ongevals-, file-, geluids- en slijtagekosten (`src_17`, [Modelaanname]) → 68,4 mln. €/jaar.
 - **Jaarlijkse BCR-baten:** 191,4 mln. €; contante waarde over 60 jaar (factor 36,51): 6.986 mln. €.
 - **Contante waarde van de kosten:** CAPEX 3.675 + OPEX 80,85 × 36,51 = 6.626 mln. €.
-- **Netto contante waarde (BCR):** **+360,6 mln. €** in het basisscenario. Met 25 % risicobuffer wordt de netto contante waarde (BCR) negatief (−1.296,0 mln. €); het project is dus gevoelig voor CAPEX, verleggingsquote en CO₂-prijs. Juist daardoor is de sensitiviteitsberekening transparant en bestand tegen kritiek.
+- **NKI-contantewaarde (gescheiden van BCR):** **+360,6 mln. €** in de basis; dimensieloze **BCR** is **1,054** (baten/kosten). Met 25 % risicobuffer (uniform op basis-CAPEX incl. knooppunten = 4.593,75 mln. €) wordt NKI negatief (−1.296,0 mln. €, BCR 0,844). **Eerlijke modus:** rebound 10 % → −338 mln. €; fase-9-aftrek incl. rebound (13,36 %) → −573 mln. €; bouwtijd 3,5 jaar → −62,3 mln. €; gecombineerd → −939 mln. €.
 - **FRP-indeling:** De Autobahn GmbH plant voor 2025–2029 circa 60 % van haar totale behoefte voor louter instandhouding in; de instandhoudingsbehoefte groeit met +69 % ten opzichte van 2021–2025 (`src_06`). De vergelijking met de weg moet daarom langetermijnpaden voor instandhouding en externaliteiten meenemen, niet alleen de eerste investeringen.
 
-**Monte-Carlo-duiding (M1, N = 10.000, seed 20261225):** De puntwaarde +360,6 mln. € (BCR 1,054) ligt aan de bovenrand van de eigen verdeling. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 mln. €; P(NKI > 0) = 23,4 %; mediane terugverdientijd 66,6 jaar (> 60 jaar levensduur); mediane CAPEX 24,69 mln. €/km. Met 25 % risicobuffer: P(NKI > 0) = 5,0 %; alle multi-utility-opties: 34,7 % (met buffer 8,9 %). Als geïsoleerd goederenproject is de NKI negatief in de meerderheid van de modelwerelden; economische houdbaarheid hangt centraal af van sectorkoppeling (energiepot/HVDC), bundeling en de gefaseerde pilotstart (bouwdeel 0). Opmerking: 0,12 €/vrachtwagen-km externe kosten is een eigen modelaanname zonder externe bron en draagt ongeveer 36 % van de jaarlijkse NKI-baten.
+**Monte-Carlo-duiding (M1, N = 10.000, seed 20261225):** De puntwaarde +360,6 mln. € (BCR 1,054) ligt aan de bovenrand van de eigen verdeling. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 mln. €; P(NKI > 0) = 23,4 %; mediane terugverdientijd 66,6 jaar; mediane CAPEX 24,69 mln. €/km. Met 25 % risicobuffer: P(NKI > 0) = 4,3 %; alle multi-utility-opties: 34,7 % (met buffer 7,4 %). Als geïsoleerd goederenproject is NKI negatief in de meeste modelwerelden; haalbaarheid hangt af van sectorkoppeling (energiepot/HVDC), bundeling en gefaseerde pilotstart (Pakket 0). Verdisconteerde TCO (1,8 %): TSB 6.627 vs spoor 17.971 mln. € = +11,3 mld. €; symmetrische OPEX-gevoeligheid 2,2 % vs 2,2 % p.a. = +7,25 mld. €. Reizigersbaten van de NBS Dresden–Praag zijn niet inbegrepen.
+
+### 5.2 NKI/BCR-scheiding, eerlijke modus en risicobuffer (Golf B)
+
+| Kengetal (P1, basis) | Bruto referentie | Rebound 10 % | Fase-9-aftrek 13,36 % | Bouwtijd 3,5 jr | Gecombineerd |
+|---|---:|---:|---:|---:|---:|
+| NKI (mln €) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
+| BCR (baten/kosten) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+
+De eerlijke modus is deterministisch geïmplementeerd in `js/economics.js` en gedekt door `tests/simulation.test.mjs`. TCO gebruikt verdisconteerde waarden (1,8 %): TSB **6.627 mln. €** vs spoor **17.971 mln. €** = **+11,3 mld. €** (niet-verdisconteerd +16,6 mld. €). Symmetrische OPEX-gevoeligheid (2,2 % vs 2,2 % p.a.) geeft **+7,25 mld. €**. Reizigersbaten van de NBS Dresden–Praag zijn niet gewaardeerd in deze goederenrekenmachine. De risicobuffer is uniform **4.593,75 mln. €**.
 
 ## 5.1 Coöperatieve distributie- en financieringslaag op de cost_ledger van Golf 2
 
@@ -131,3 +140,5 @@ De SCE-laag (governance: `docs/03` sectie 3.1; parameters: `data/cooperative_mod
 - Het reboundeffect wordt in de BCR-rekenmachine niet als welvaartsverlies afgetrokken; de simulatie toont het apart.
 - De EU-volledige uitbouw moet als bovengrens (som van alle netwerksegmenten) worden gelezen en niet als financierbaar afzonderlijk programma.
 - De stedelijke kostenkritiek (`src_03`) en de stopzetting van het Neurenbergse project (`src_02`) zijn bewust als tegenposities gedocumenteerd; zij versterken de focus op intermodale langeafstandscorridors in plaats van stedelijke eilandsystemen.
+
+> **M7-kadering: `reliefRules` en `tsbShiftPct` zijn exogene verleggingsinvoer (scenario-inputs), geen endogeen vraag-, routekeuze- of elasticiteitsmodel; het model toetst deterministisch routing, bundeling, fysieke randcapaciteit, knelpunten en backpressure.**

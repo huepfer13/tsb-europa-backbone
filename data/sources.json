@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generated_at": "2026-12-25",
-  "note": "Zentrale Quellen- und Referenzbasis. Jeder empirische Wert in Paper, cost_model.json, route_variants.json und Karten-Popups referenziert eine source_id. Eigene Modellparameter sind als type=model_assumption gekennzeichnet und im Rechner variierbar.",
+  "note": "Zentrale Quellen- und Referenzbasis. Jeder empirische Wert in Paper, cost_model.json, route_variants.json und Karten-Popups referenziert eine source_id. Eigene Modellparameter sind als type=model_assumption gekennzeichnet und im Rechner variierbar. Standard-Literaturquellen für das Kapitel „Stand der Forschung & Abgrenzung“ (BVWP 2030, Flyvbjerg, Ostrom, UBA Texte 50/2022, SVR, PyPSA-Eur) sind als kanonische src_*-IDs ergänzt.",
   "sources": [
     {
       "id": "src_01",
@@ -515,6 +515,118 @@
           4
         ]
       }
+    },
+    {
+      "id": "src_bvwp2030_methodenhandbuch",
+      "type": "primary",
+      "title": "Methodenhandbuch zum Bundesverkehrswegeplan 2030 (BVWP 2030)",
+      "publisher": "PTV Group, TCI Röhling, Hans-Ulrich Mann (im Auftrag des BMVI/BMDV)",
+      "date": "2016",
+      "url": "https://bmdv.bund.de/SharedDocs/DE/Anlage/G/BVWP/bvwp-methodenhandbuch.pdf",
+      "additional_urls": [],
+      "claims": "Referenzstandard für die volkswirtschaftliche Nutzen-Kosten-Analyse (NKI/NKV, Diskontsatz 1,7 %, Bauzeit-/Ramp-up-Bewertung, Abgrenzung externer Kosten).",
+      "values": {
+        "discount_rate": 0.017
+      }
+    },
+    {
+      "id": "src_flyvbjerg_2003_megaprojects",
+      "type": "primary",
+      "title": "Megaprojects and Risk: An Anatomy of Ambition",
+      "publisher": "Bent Flyvbjerg, Nils Bruzelius, Werner Rothengatter",
+      "date": "2003",
+      "url": "https://doi.org/10.1017/CBO9781107050891",
+      "additional_urls": [],
+      "claims": "Empirische Referenz zu Optimism Bias, Kostenüberschreitungen bei Schienen-/Tunnelgroßprojekten und Reference Class Forecasting (RCF) als Einordnung der Monte-Carlo-Risikoverteilung.",
+      "values": {}
+    },
+    {
+      "id": "src_ostrom_1990_commons",
+      "type": "primary",
+      "title": "Governing the Commons: The Evolution of Institutions for Collective Action",
+      "publisher": "Elinor Ostrom",
+      "date": "1990",
+      "url": "https://doi.org/10.1017/CBO9780511807763",
+      "additional_urls": [],
+      "claims": "Theoretische Grundlage für polyzentrische Infrastruktur-Governance, kollektive Eigentumsregeln und Schutz vor Trittbrettfahrern/Übernahme (hier formalisiert als ausführbare SCE-Guards).",
+      "values": {}
+    },
+    {
+      "id": "src_uba_texte_50_2022",
+      "type": "primary",
+      "title": "Preiselastizitäten der Verkehrsnachfrage im Personen- und Güterverkehr (UBA Texte 50/2022)",
+      "publisher": "Umweltbundesamt (UBA)",
+      "date": "2022",
+      "url": "https://www.umweltbundesamt.de/publikationen/preiselastizitaeten-der-verkehrsnachfrage",
+      "additional_urls": [],
+      "claims": "Empirische Einordnung von Preis- und Verlagerungselastizitäten im Straßengüterverkehr zur Abgrenzung der exogenen reliefRules-Szenarioannahmen (M7).",
+      "values": {}
+    },
+    {
+      "id": "src_svr_jg_2024_25",
+      "type": "primary",
+      "title": "Versäumnisse angehen, entschlossen modernisieren – Jahresgutachten 2024/25 (Kap. 5 Infrastruktur)",
+      "publisher": "Sachverständigenrat zur Begutachtung der gesamtwirtschaftlichen Entwicklung (SVR)",
+      "date": "2024",
+      "url": "https://www.sachverstaendigenrat-wirtschaft.de/jahresgutachten-2024.html",
+      "additional_urls": [],
+      "claims": "Einordnung der strukturellen Engpässe der deutschen Verkehrsinfrastruktur und der empirisch begrenzten Verlagerbarkeit im Schienengüterverkehr.",
+      "values": {}
+    },
+    {
+      "id": "src_pypsa_eur_hoersch_2018",
+      "type": "primary",
+      "title": "PyPSA-Eur: An open optimisation model of the European transmission system",
+      "publisher": "Jonas Hörsch, Fabian Hofmann, David Schlachtberger, Tom Brown",
+      "date": "2018",
+      "url": "https://doi.org/10.1016/j.esr.2018.08.012",
+      "additional_urls": [],
+      "claims": "Open-Source-Benchmark für europäische Stromnetz- und Sektorkopplungsmodellierung (8760-h-Optimierung) zur methodischen Abgrenzung des strukturellen DC-OPF-Snapshots im Repo.",
+      "values": {}
+    },
+    {
+      "id": "src_tent_reg_2024_1679",
+      "type": "primary",
+      "title": "Verordnung (EU) 2024/1679 über Leitlinien der Union für den Aufbau des transeuropäischen Verkehrsnetzes (TEN-T), inkl. Erweiterung auf Ukraine und Republik Moldau",
+      "publisher": "Europäische Union",
+      "date": "2024",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1679/oj",
+      "additional_urls": [],
+      "claims": "Revidierte TEN-V-Verordnung (EU) 2024/1679: Korridore Baltic Sea–Black Sea–Aegean Sea und Rhine–Danube sowie Anbindung Lwiw–Odessa und Bukarest–Chișinău–Odessa an das transeuropäische Verkehrsnetz.",
+      "values": {}
+    },
+    {
+      "id": "src_scsne_2026",
+      "type": "primary",
+      "title": "Canal Seine-Nord Europe – Baufortschrittsberichte 2026",
+      "publisher": "Société du Canal Seine-Nord Europe (SCSNE)",
+      "date": "2026",
+      "url": "https://www.seine-nord-europe.fr/",
+      "additional_urls": [],
+      "claims": "Canal Seine-Nord Europe im aktiven Bau (u. a. Schleusen Montmacq/Oisy-le-Verger, Somme-Kanalbrücke vergeben); Inbetriebnahme 2033–2034; komplementäre Wasserstraßen-Anbindung Paris–Nordseehäfen, kein Parallelbau.",
+      "values": {}
+    },
+    {
+      "id": "src_rail_baltica_2026",
+      "type": "primary",
+      "title": "Rail Baltica – Fortschritts- und Zeitplan-Update (Sept. 2026)",
+      "publisher": "RB Rail AS / Baltische Regierungschefs",
+      "date": "2026-09",
+      "url": "https://www.railbaltica.org/",
+      "additional_urls": [],
+      "claims": "Rail Baltica: über 40 % (~270 km) der Phase-1-Hauptstrecke im Bau/baureif; realistisches Betriebsziel für Phase 1 im Sept. 2026 in den EU-Haushaltsrahmen 2028–2034 verschoben (formale EU-Frist 2030); Kosten- und Zeitrisiko-Referenz (Optimism Bias).",
+      "values": {}
+    },
+    {
+      "id": "src_jaspers_eib_ua_md_2023",
+      "type": "primary",
+      "title": "Strategy for the EU integration of the Ukrainian and Moldovan rail systems",
+      "publisher": "Europäische Kommission / EIB / JASPERS",
+      "date": "2023",
+      "url": "https://www.eib.org/en/products/advising/jaspers/index.htm",
+      "additional_urls": [],
+      "claims": "JASPERS/EC/EIB-Strategie zur Integration der ukrainischen und moldauischen Eisenbahnsysteme: 1435-mm-Backbone, Kostenschätzung 11,5–15 Mrd. €; Moldau überwiegend Breitspur (1520 mm, 98 %) und nicht elektrifiziert; Machbarkeitsstudie Ungheni–Chișinău erst Anfang 2028.",
+      "values": {}
     }
   ]
 }

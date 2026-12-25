@@ -47,6 +47,12 @@ The calculator offers three checkboxes: **PV revenues**, **HVDC co-financing** a
 
 PV and dark-fibre revenues are private revenues improving payback and TCO; they are not booked as additional societal benefit in the BCR. HVDC co-financing reduces the net CAPEX to be borne and thus also improves the BCR present value.
 
+### 1.7 Uniform risk buffer, honest mode and discounted TCO (Wave B)
+
+The 25 % risk buffer is uniformly applied to **total base CAPEX incl. nodes**: P1 = (150 km × €22.5m/km + 2 × €150m) × 1.25 = **€4,593.75m** (net after €300m HVDC co-financing €4,293.75m; OPEX €94.46m/yr; payback 53.9 yrs; 60-year TCO €8,404.5m; NKI −€755.1m).
+
+The calculator separates **NKI (€m)** and **BCR (benefit/cost ratio)** and shows the **honest mode** alongside the gross reference (10 % rebound, stage-9 deductions incl. rebound 13.36 %, 3.5 years construction, optional 3-year ramp-up). Discounted TCO comparison (1.8 %): TSB **€6,627m** vs rail **€17,971m** = **+€11.3bn** (undiscounted +€16.6bn); symmetric OPEX sensitivity 2.2 % vs 2.2 % p.a. = **+€7.25bn**. Passenger-rail benefits of the Dresden–Prague NBS are not included (comparison boundary).
+
 ## 2. Geological-topological contour alignment (variant B)
 
 ### 2.1 Technical difference from conventional rail
@@ -79,3 +85,5 @@ Geometries in `data/route_variants.json` are curved, terrain-adapted approximati
 | `data/cost_model.json` → `computed_results.multi_utility` | Scenarios (PV, HVDC, fibre, all three, with risk buffer) | `src_17`, `src_18` |
 | `paper.html` | Subchapter “Multi-Utility Infrastructure Corridor” and calculator checkboxes | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | This document | – |
+
+> **M7 framing: `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; the model deterministically tests routing, bundling, physical edge capacity, bottlenecks and backpressure.**

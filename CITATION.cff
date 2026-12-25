@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "Wenn Sie dieses Arbeitspapier, das Simulationsmodell oder das SCE-Finanzierungsmodell zitieren, nutzen Sie bitte folgende Angaben."
+type: software
+title: "TSB Europa-Backbone: Gekoppelter Güter- und HGÜ-Korridor mit genossenschaftlicher Finanzierungsarchitektur (SCE) und Pilot-Nukleus Baulos 0"
+version: "1.2.0"
+date-released: "2026-12-25"
+repository-code: "https://github.com/huepfer13/tsb-europa-backbone"
+url: "https://huepfer13.github.io/tsb-europa-backbone/"
+license: "MIT"
+authors:
+  - alias: "hardtoneselector"
+    name-particle: ""
+    family-names: "Projekt Hardtoneselector"
+    given-names: ""
+keywords:
+  - "Transport System Bögl"
+  - "TSB"
+  - "HVDC"
+  - "Sector Coupling"
+  - "DC-OPF"
+  - "European Cooperative Society (SCE)"
+  - "Cost-Benefit Analysis"
+  - "Freight Corridor"
+  - "Open Science"
+abstract: >-
+  Open-Source-Arbeitspapier, deterministische Simulations- und
+  Wirtschaftlichkeitsmodelle (DC-OPF, signiertes Barwert-Kosten-Ledger,
+  Monte-Carlo-Unsicherheitsanalyse) sowie eine ausführbare
+  SCE-Genossenschafts- und Anti-Übernahme-Architektur (Tranchen-Staffel,
+  Transfer-Reset, Stimmrechtsdeckel, Core-Cap) für einen gekoppelten
+  Güter- und Stromkorridor entlang europäischer Autobahnen mit Pilotstart
+  in Bayern (Baulos 0).
+preferred-citation:
+  type: report
+  title: "TSB Europa-Backbone: Wissenschaftliches Arbeitspapier, Simulationsmodell und SCE-Finanzierungsarchitektur (Working Paper 2.0)"
+  authors:
+    - alias: "hardtoneselector"
+      family-names: "Projekt Hardtoneselector"
+  year: 2026
+  version: "1.2.0"
+  url: "https://github.com/huepfer13/tsb-europa-backbone"

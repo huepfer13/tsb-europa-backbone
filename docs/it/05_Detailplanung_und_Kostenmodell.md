@@ -74,7 +74,7 @@ Le varianti TSB A/B, incluse due grandi nodi (base 150 Mio. €/nodo, `src_11`, 
 ## 4. OPEX, TCO (60 anni) e sensibilità
 
 - **OPEX TSB:** 2,2 % del CAPEX p. a. (manutenzione 0,8 %, energia/esercizio 0,9 %, assicurazione/overhead 0,5 %; `src_14`, [Ipotesi di modello]). Per via della modalità di marcia senza contatto, dell'automazione e della lunga vita utile, l'onere corrente è nettamente inferiore ai riferimenti stradali/ferroviari (riferimento 4,5 % p. a., [Ipotesi di modello]).
-- **TCO 60 anni (non attualizzato):** `CAPEX + 60 × OPEX_anno`. Per P1 A: 3.675 + 60 × 80,85 = **8.526 Mio. €**. Il riferimento ferroviario convenzionale P1 C arriva a 6.800 + 60 × 306 = **25.160 Mio. €** – un vantaggio TCO di circa **16,6 miliardi di €** a favore del backbone TSB, con tempi di costruzione decisamente più brevi.
+- **TCO 60 anni (attualizzato all’1,8 %):** `CAPEX + OPEX × fattore VA 36,51`; P1 A: 3.675 + 80,85 × 36,51 = **6.627 Mio. €** vs ferrovia 6.800 + 306 × 36,51 = **17.971 Mio. €** → vantaggio TCO attualizzato **+11,3 Mrd€** (non attualizzato 8.526 vs 25.160 Mio. € = +16,6 Mrd€). Sensibilità OPEX simmetrica (2,2 % vs 2,2 % p.a., 60 anni): **+7,25 Mrd€** (attualizzato +5,63 Mrd€).
 - **Servizio del capitale:** la lunga vita utile (60–80 anni) riduce il servizio annuo del capitale; la stima dei costi di Berlino (`src_03`) e il fallimento di Norimberga (`src_02`) mostrano tuttavia che questi vantaggi possono essere realizzati solo con una scelta di tracciato adeguata (corridoi di lunga percorrenza invece di linee urbane isolate) e un controllo dei costi solido.
 
 **Sensibilità (riferimento P1, calcolatore nel paper):**
@@ -95,10 +95,19 @@ Il calcolatore nel paper valuta il corridoio di riferimento P1 su 60 anni con un
 - **Costi esterni (senza CO₂):** 0,12 €/km-camion per costi di incidenti, congestione, rumore e usura (`src_17`, [Ipotesi di modello]) → 68,4 Mio. €/anno.
 - **Beneficio BCR annuo:** 191,4 Mio. €; valore attuale su 60 anni (fattore 36,51): 6.986 Mio. €.
 - **Valore attuale dei costi:** CAPEX 3.675 + OPEX 80,85 × 36,51 = 6.626 Mio. €.
-- **Valore attuale netto (BCR):** **+360,6 Mio. €** nello scenario base. Con buffer di rischio del 25 % il valore attuale netto (BCR) diventa negativo (−1.296,0 Mio. €); il progetto è quindi sensibile a CAPEX, quota di trasferimento e prezzo CO₂. Proprio questo rende il calcolo di sensibilità solido e attaccabile.
+- **Valore attuale NKI (separato dal BCR):** **+360,6 Mio. €** nello scenario base; il **BCR** adimensionale è **1,054** (benefici/costi). Con buffer di rischio 25 % (uniforme su CAPEX base incl. nodi = 4.593,75 Mio. €) il NKI diventa negativo (−1.296,0 Mio. €, BCR 0,844). **Modalità onesta:** rebound 10 % → −338 Mio. €; deduzioni fase 9 incl. rebound (13,36 %) → −573 Mio. €; costruzione 3,5 anni → −62,3 Mio. €; combinato → −939 Mio. €.
 - **Classificazione FRP:** la Autobahn GmbH pianifica per il 2025–2029 circa il 60 % del proprio fabbisogno complessivo per pura manutenzione; il fabbisogno di manutenzione cresce del +69 % rispetto al 2021–2025 (`src_06`). Il confronto con la strada deve quindi includere percorsi di manutenzione ed esternalità di lungo periodo, non solo gli investimenti iniziali.
 
-**Lettura Monte Carlo (M1, N = 10.000, seed 20261225):** il valore puntuale +360,6 Mio. € (BCR 1,054) si trova al margine superiore della distribuzione propria. Base: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; payback mediano 66,6 anni (> 60 anni di vita utile); CAPEX mediano 24,69 Mio. €/km. Con riserva di rischio 25 %: P(NKI > 0) = 5,0 %; tutte le opzioni multi-utility: 34,7 % (con riserva 8,9 %). Come progetto merci isolato il NKI è negativo nella maggioranza dei mondi modellati; la sostenibilità economica dipende centralmente dall’accoppiamento settoriale (fondo energia/HVDC), dal bundling e dall’avvio pilota per fasi (lotto 0). Nota: 0,12 €/camion-km di costi esterni è un’ipotesi di modello propria senza fonte esterna e copre circa il 36 % del beneficio annuo NKI.
+**Lettura Monte Carlo (M1, N = 10.000, seed 20261225):** il valore puntuale +360,6 Mio. € (BCR 1,054) si trova al margine superiore della distribuzione propria. Base: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; payback mediano 66,6 anni; CAPEX mediano 24,69 Mio. €/km. Con buffer 25 %: P(NKI > 0) = 4,3 %; tutte le opzioni multi-utility: 34,7 % (con buffer 7,4 %). Come progetto merci isolato il NKI è negativo nella maggioranza dei mondi; la sostenibilità dipende da accoppiamento settoriale (paniere energia/CCHT), aggregazione e avvio pilota per fasi (lotto 0). TCO attualizzato (1,8 %): TSB 6.627 vs ferrovia 17.971 Mio. € = +11,3 Mrd€; sensibilità OPEX simmetrica 2,2 % vs 2,2 % p.a. = +7,25 Mrd€. I benefici passeggeri della NBS Dresda–Praga non sono inclusi.
+
+### 5.2 Separazione NKI/BCR, modalità onesta e buffer di rischio (Ondata B)
+
+| Indicatore (P1, base) | Riferimento lordo | Rebound 10 % | Deduzioni fase 9 13,36 % | Costruzione 3,5 anni | Combinato |
+|---|---:|---:|---:|---:|---:|
+| NKI (Mio. €) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
+| BCR (benefici/costi) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+
+La modalità onesta è implementata deterministicamente in `js/economics.js` e coperta da `tests/simulation.test.mjs`. Il TCO usa valori attualizzati (1,8 %): TSB **6.627 Mio. €** vs ferrovia **17.971 Mio. €** = **+11,3 Mrd€** (non attualizzato +16,6 Mrd€). La sensibilità OPEX simmetrica (2,2 % vs 2,2 % p.a.) dà **+7,25 Mrd€**. I benefici passeggeri della NBS Dresda–Praga non sono valutati in questo calcolatore merci. Il buffer di rischio è uniformemente **4.593,75 Mio. €**.
 
 ## 5.1 Strato cooperativo di distribuzione e finanziamento sul cost_ledger dell'Ondata 2
 
@@ -131,3 +140,5 @@ Lo strato SCE (governance: `docs/03` sezione 3.1; parametri: `data/cooperative_m
 - L'effetto rebound non è sottratto nel calcolatore BCR come perdita di benessere; la simulazione lo mostra separatamente.
 - L'espansione completa UE va letta come limite superiore (somma di tutti i segmenti di rete) e non come programma singolo finanziabile.
 - La critica ai costi urbani (`src_03`) e la sospensione del progetto di Norimberga (`src_02`) sono documentate volutamente come posizioni contrarie; rafforzano la focalizzazione sui corridoi intermodali di lunga percorrenza invece di sistemi urbani isolati.
+
+> **Inquadramento M7: `reliefRules` e `tsbShiftPct` sono input esogeni di trasferimento modale (scenario), non un modello endogeno di domanda, scelta di percorso o elasticità; il modello verifica deterministicamente routing, aggregazione, capacità fisica degli archi, colli di bottiglia e contropressione.**

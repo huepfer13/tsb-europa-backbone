@@ -16,7 +16,7 @@ Prüft:
     data-i18n-html oder data-i18n-ignore liegen (außerhalb von script/style/
     code/pre/noscript).
  7. HTML-Key-Audit: alle data-i18n*-Keys in map.html/index.html/paper.html sind im
-    Master (ui.json bzw. paper.json-Fragmente) vorhanden; Quellen-IDs src_01–src_22.
+    Master (ui.json bzw. paper.json-Fragmente) vorhanden; Quellen-IDs im kanonischen Schema src_XX bzw. src_<standardwerk>.
  8. node --check auf alle js/*.js (inkl. js/power_simulation.js).
 """
 from __future__ import annotations
@@ -143,7 +143,7 @@ def check_strings(lang: str, fname: str, data) -> None:
 
 def extract_src_ids(obj) -> list[str]:
     text = json.dumps(obj, ensure_ascii=False)
-    return sorted(set(re.findall(r"src_\d{2}[a-z]?", text)))
+    return sorted(set(re.findall(r"src_(?:\d{2}[a-z]?|[a-z][a-z0-9_]+)", text)))
 
 
 def main() -> int:

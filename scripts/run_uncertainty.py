@@ -124,8 +124,9 @@ def pct(vals: list[float], q: float) -> float:
 # ---------------------------------------------------------------------------
 def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     length = calc["length_km"]
-    # Risiko-Puffer nur auf Baukosten/km (wie cost_model.calculator / paper.js), Knoten bleiben fix
-    gross = length * v["capex_mio_per_km"] * scen["risk_buffer"] + calc["nodes"] * calc["node_cost_mio_eur"]
+    # Risiko-Puffer einheitlich auf den gesamten Basis-CAPEX inkl. Knoten
+    # (P1: (150 km × 22,5 + 2 × 150) × 1,25 = 4.593,75 Mio. €; identisch zu Tabelle/Rechner/Doku).
+    gross = (length * v["capex_mio_per_km"] + calc["nodes"] * calc["node_cost_mio_eur"]) * scen["risk_buffer"]
     cofin = length * mu["hvdc"]["cofinancing_mio_per_km"] * v["mu_hvdc_factor"] if scen["hvdc"] else 0.0
     net = max(1.0, gross - cofin)
     opex_rate = v["opex_pct"] / 100.0

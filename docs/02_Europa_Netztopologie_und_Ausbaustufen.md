@@ -137,9 +137,9 @@ Die Zeitstrahl-Stufen 0 bis 9 sind die zehn Ausbaustufen. Die KPI-Werte stammen 
 | 6 | 2042–2045 | Nordost- und Polen-Raute | Z4, Z9 | 24 / 41 | 8.930 | 193.312 | 138 % → 80 % |
 | 7 | 2045–2048 | Rhein-Rhône & Westalpen | Z2, Z5, P8, P10 | 30 / 41 | 11.890 | 243.049 | 144 % → 70 % |
 | 8 | 2048–2052 | Frankreich, Iberien & Italien | Z6, Z7, Z8, P5 | 37 / 41 | 17.790 | 293.338 | 150 % → 61 % |
-| 9 | 2052–2055 | Vollausbau Kettenhemd | B3–B8 (Balkan-Ägäis, Schwarzmeer, Querstreben) | 41 / 41 | 21.810 | 282.278 (TSB: 326.060 / 515.887) | 171 % → 77 % |
+| 9 | 2052–2055 | Vollausbau Kettenhemd | B3–B8 (Balkan-Ägäis, Schwarzmeer, Querstreben) | 41 / 41 | 21.810 | 90.202 (TSB: 103.680 / 515.887; Spill 222.385) | 171 % → 140 % |
 
-*Hinweis Stufe 9:* Simulationswert mit Live-Dämpfung: TSB-bediente Menge **326.060 LKW/Tag** von 515.887 Gesamt-LKW/Tag; gespart **282.278 LKW/Tag (−54,7 %)**, Ø Auslastung 171 % → 77 %.
+*Hinweis Stufe 9:* Simulationswert mit Live-Dämpfung und physikalischer Kantenkapazität (5.760 LKW-Äq./Tag je Doppelspur): TSB-bediente Menge **103.680 LKW/Tag** von 515.887 Gesamt-LKW/Tag; gespart **90.202 LKW/Tag (−17,5 %)**, Ø Auslastung 171 % → 140 %, 18 überlastete Kanten, Spill **222.385 LKW/Tag**; 10 % Rebound und 3.110 LKW/Tag Trichter sind eingerechnet. Die frühere lineare Längenformel ohne physikalische Kapazitätsbindung ist ersetzt; `reliefRules` und `tsbShiftPct` sind exogene Szenario-Inputs (M7).
 
 **Lesehilfe:** Die Stufen 4 und 9 enthalten zusätzliche Querstreben (B2 bzw. B3–B8), die nicht immer im Kurztitel genannt sind. Die Stufe 5 enthält mit P7 und B1 die Nord-Architektur ohne Fehmarn-Ring. In Stufe 9 sind 17 von 18 Autobahnkorridoren grün (< 70 %), MW7 (Rotterdam–Duisburg) liegt mit 70 % im gelben Bereich.
 

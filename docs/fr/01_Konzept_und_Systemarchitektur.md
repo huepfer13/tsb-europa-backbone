@@ -10,7 +10,7 @@ Le **TSB Europa-Backbone** utilise le **TSB (Transport System Bögl)** comme tec
 
 **Objectifs à l'horizon 2055**
 
-- Transfert de **282 278 trajets de poids lourds par jour** (volume desservi par TSB : 326 060 sur 515 887 poids lourds/jour, −54,7 %) vers le TSB-Backbone (valeur simulée étape 9, 2055, incl. rebond et contre-pression).
+- Transfert de **90 202 trajets de poids lourds par jour** (volume desservi par TSB : 103 680 sur 515 887 poids lourds/jour, −17,5 %) vers le TSB-Backbone (valeur simulée étape 9, 2055, capacité physique des arêtes 5 760 équiv. PL/jour par double voie, incl. rebond 10 % ; spill 222 385 PL/jour).
 - Raccordement des **41 sites réels de transbordement de marchandises** dans 16 pays.
 - Création de **10 macro-losanges non remplis**, de **11 tracés pilotes** (P1–P10 incl. P4a/P4b) et de **8 traverses/raccordements** totalisant environ 21 800 km de longueur cumulée de tracés et de périmètres de losanges.
 - **Aucune concurrence** avec le rail TEN-T, les voies navigables et le short sea : ces réseaux constituent le patrimoine tabou et sont utilisés de manière ciblée comme feeders.
@@ -123,3 +123,5 @@ Le modèle est un instrument de planification et de communication transparent, e
 4. **Accès ouvert :** la voie et le marché des slots sont ouverts à tous les opérateurs agréés.
 5. **La preuve avant la mise à l'échelle :** chaque palier de déploiement dispose de critères d'arrêt et de poursuite mesurables (délestage des poids lourds, disponibilité, coût par conteneur-km, sécurité, acceptation).
 6. **Ouverture technologique envers les partenaires :** le TSB est la technologie porteuse ; les interfaces avec le rail, l'eau, la route et le réseau énergétique restent standardisées et ouvertes.
+
+> **M7 framing:** `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; for these inputs the model deterministically tests routing, bundling, physical edge capacity (5,760 truck equiv./day per double track), bottlenecks and backpressure.

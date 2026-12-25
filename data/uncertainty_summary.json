@@ -76,27 +76,58 @@
         "reference": "multi_utility.all_on_with_risk_buffer",
         "fields": {
           "capex_net_mio_eur": {
-            "expected": 4218.8,
-            "computed": 4218.75,
-            "delta": -0.05,
+            "expected": 4293.75,
+            "computed": 4293.75,
+            "delta": 0.0,
             "ok": true
           },
           "simple_payback_years": {
-            "expected": 51.9,
-            "computed": 51.929,
-            "delta": 0.029,
+            "expected": 53.9,
+            "computed": 53.948,
+            "delta": 0.048,
             "ok": true
           },
           "tco_tsb_60_mio_eur": {
-            "expected": 8230.5,
-            "computed": 8230.5,
+            "expected": 8404.5,
+            "computed": 8404.5,
             "delta": 0.0,
             "ok": true
           },
           "nki_pv_60_mio_eur": {
-            "expected": -619.8,
-            "computed": -619.83,
-            "delta": -0.03,
+            "expected": -755.1,
+            "computed": -755.066,
+            "delta": 0.034,
+            "ok": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scenario": "base_risk_buffer",
+        "reference": "p1_reference_with_risk_buffer",
+        "fields": {
+          "capex_net_mio_eur": {
+            "expected": 4593.75,
+            "computed": 4593.75,
+            "delta": 0.0,
+            "ok": true
+          },
+          "simple_payback_years": {
+            "expected": 97.7,
+            "computed": 97.656,
+            "delta": -0.044,
+            "ok": true
+          },
+          "tco_tsb_60_mio_eur": {
+            "expected": 10657.5,
+            "computed": 10657.5,
+            "delta": 0.0,
+            "ok": true
+          },
+          "nki_pv_60_mio_eur": {
+            "expected": -1296.0,
+            "computed": -1296.013,
+            "delta": -0.013,
             "ok": true
           }
         },
@@ -587,38 +618,38 @@
       },
       "metrics": {
         "capex_net_mio_eur": {
-          "p10": 4193.7,
-          "p50": 4929.8,
-          "p90": 5998.1,
-          "mean": 5018.8
+          "p10": 4268.7,
+          "p50": 5004.8,
+          "p90": 6073.1,
+          "mean": 5093.8
         },
         "simple_payback_years": {
-          "p10": 57.1,
-          "p50": 125.0,
-          "p90": 391.1,
-          "mean": 391.5,
-          "share_not_amortizable": 0.127,
-          "prob_payback_within_60y": 0.1236
+          "p10": 59.2,
+          "p50": 132.7,
+          "p90": 397.7,
+          "mean": 408.2,
+          "share_not_amortizable": 0.1405,
+          "prob_payback_within_60y": 0.1059
         },
         "tco_tsb_60_mio_eur": {
-          "p10": 9398.7,
-          "p50": 11644.6,
-          "p90": 14761.9,
-          "mean": 11882.2
+          "p10": 9561.3,
+          "p50": 11820.3,
+          "p90": 14949.6,
+          "mean": 12059.2
         },
         "nki_pv_60_mio_eur": {
-          "p10": -5201.0,
-          "p50": -2711.4,
-          "p90": -578.1,
-          "mean": -2800.7
+          "p10": -5329.4,
+          "p50": -2839.7,
+          "p90": -704.7,
+          "mean": -2929.8
         },
         "tco_advantage_mio_eur": {
-          "p10": 10398.1,
-          "p50": 13515.4,
-          "p90": 15761.3,
-          "mean": 13277.8
+          "p10": 10210.4,
+          "p50": 13339.7,
+          "p90": 15598.7,
+          "mean": 13100.8
         },
-        "prob_nki_positive": 0.0503
+        "prob_nki_positive": 0.0428
       },
       "drivers_nki": [
         {
@@ -631,11 +662,11 @@
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.454
+          "spearman_rho_nki": -0.458
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.398
+          "spearman_rho_nki": 0.397
         },
         {
           "driver": "mu_hvdc_factor",
@@ -643,7 +674,7 @@
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_nki": -0.173
+          "spearman_rho_nki": -0.171
         },
         {
           "driver": "route_price_ct_per_km",
@@ -670,38 +701,38 @@
       },
       "metrics": {
         "capex_net_mio_eur": {
-          "p10": 3911.3,
-          "p50": 4629.0,
-          "p90": 5680.1,
-          "mean": 4718.8
+          "p10": 3986.3,
+          "p50": 4704.0,
+          "p90": 5755.1,
+          "mean": 4793.8
         },
         "simple_payback_years": {
-          "p10": 37.4,
-          "p50": 63.7,
-          "p90": 178.4,
-          "mean": 764.2,
-          "share_not_amortizable": 0.0167,
-          "prob_payback_within_60y": 0.4558
+          "p10": 38.6,
+          "p50": 66.3,
+          "p90": 193.1,
+          "mean": 122.8,
+          "share_not_amortizable": 0.0196,
+          "prob_payback_within_60y": 0.4272
         },
         "tco_tsb_60_mio_eur": {
-          "p10": 7161.2,
-          "p50": 9327.4,
-          "p90": 12363.8,
-          "mean": 9570.8
+          "p10": 7328.2,
+          "p50": 9505.1,
+          "p90": 12551.5,
+          "mean": 9747.8
         },
         "nki_pv_60_mio_eur": {
-          "p10": -4626.3,
-          "p50": -2209.0,
-          "p90": -76.9,
-          "mean": -2283.9
+          "p10": -4763.2,
+          "p50": -2338.0,
+          "p90": -201.9,
+          "mean": -2412.9
         },
         "tco_advantage_mio_eur": {
-          "p10": 12796.2,
-          "p50": 15832.6,
-          "p90": 17998.8,
-          "mean": 15589.2
+          "p10": 12608.5,
+          "p50": 15654.9,
+          "p90": 17831.8,
+          "mean": 15412.2
         },
-        "prob_nki_positive": 0.0893
+        "prob_nki_positive": 0.0744
       },
       "drivers_nki": [
         {
@@ -710,19 +741,19 @@
         },
         {
           "driver": "shift_pct",
-          "spearman_rho_nki": 0.472
+          "spearman_rho_nki": 0.471
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.438
+          "spearman_rho_nki": -0.441
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.404
+          "spearman_rho_nki": 0.403
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_nki": -0.185
+          "spearman_rho_nki": -0.183
         },
         {
           "driver": "route_price_ct_per_km",
@@ -759,11 +790,11 @@
       "min_route_price_ct_per_km_for_payback_60y": 18.35
     },
     "all_on_risk_buffer": {
-      "max_capex_mio_per_km_for_nki_zero": 20.67,
-      "min_shift_pct_for_nki_zero": 76.21,
-      "min_co2_price_eur_per_t_for_nki_zero": 341.4,
-      "max_discount_rate_for_nki_zero": 0.0118,
-      "min_route_price_ct_per_km_for_payback_60y": 24.08
+      "max_capex_mio_per_km_for_nki_zero": 20.27,
+      "min_shift_pct_for_nki_zero": 77.56,
+      "min_co2_price_eur_per_t_for_nki_zero": 350.43,
+      "max_discount_rate_for_nki_zero": 0.0105,
+      "min_route_price_ct_per_km_for_payback_60y": 24.59
     }
   },
   "interpretation_limits": [

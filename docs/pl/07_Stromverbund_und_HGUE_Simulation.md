@@ -151,3 +151,5 @@ Model jest **aproksymacją przepływu DC** z zaokrąglonymi przepustowościami i
 | `scripts/fetch_live_power.py` | `power_snapshot` w `data/live_snapshot.json` wraz z trybem awaryjnym | `src_20` |
 | `js/power_simulation.js` | Przepływ B-theta, sprzężenie sektorowe, curtailment, redysponowanie, N-1 | `src_01`, `src_18`, `src_20`, `src_21`, `src_22` |
 | `docs/07_Stromverbund_und_HGUE_Simulation.md` | Niniejszy dokument | – |
+
+> **Ramowanie M7: `reliefRules` i `tsbShiftPct` to egzogeniczne wejścia przeniesienia (scenariusza), nie endogeniczny model popytu, wyboru trasy czy elastyczności; model deterministycznie sprawdza routing, łączenie, fizyczną przepustowość krawędzi, wąskie gardła i przeciwciśnienie.**

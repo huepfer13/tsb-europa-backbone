@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Simulazione e modello di benessere
 
-> **Idea guida:** Una pianificazione onesta non mostra solo barre verdi. Accanto all'alleggerimento, il modello rende visibili anche **effetti imbuto, contropressione del terminal, rebound e guasti N-1** e li integra con un modello gravitazionale degli effetti regionali sul benessere a livello NUTS-2.
+> **Idea guida:** Una simulazione di scenario trasparente non mostra solo barre verdi. Accanto all’alleggerimento il modello rende visibili **effetti imbuto, contropressione dei terminal, rebound e guasti N-1** e li completa con un modello gravitazionale degli effetti regionali di benessere a livello NUTS-2 (punti indice PPS, effetto di livello).
 
 ## 1. Dall'alleggerimento lineare alla simulazione di flusso
 
@@ -33,18 +33,22 @@ Per ogni autostrada `h` e fase `s` con anno `Y(s)` vale:
 
 Il **fattore live** proviene da `live_snapshot.json` (modulo A): è compreso tra 0,70 e 1,00 e scala la capacità stradale disponibile. Un fattore di 0,88 significa che il 12 % della capacità è occupato da cantieri/messaggi di avviso; l'utilizzo senza e con TSB aumenta di conseguenza. I corridoi non tedeschi senza feed live restano a 1,00. Se la casella è disattivata, per tutti i corridoi si usa 1,00.
 
+### 2.1 Inquadramento M7: input esogeni di trasferimento invece di simulazione della domanda
+
+`reliefRules` (`data/highways.json`) e `tsbShiftPct` sono **input esogeni di trasferimento modale (input di scenario)** – non un modello endogeno di domanda, scelta di percorso o elasticità. Per questi input il modello verifica deterministicamente routing, aggregazione, capacità fisica degli archi, colli di bottiglia e contropressione. L’inquadramento segue la letteratura empirica su elasticità di prezzo e trasferimento (`src_uba_texte_50_2022`, `src_svr_jg_2024_25`); la parte traffico non è un equilibrio di Wardrop o di elasticità.
+
 ## 3. Costruzione del grafo e test di guasto N-1
 
 - **Nodi:** 41 terminal; singoli vertici dei rombi senza terminal (ad es. il punto intermedio atlantico del rombo Z7/Z6) sono gestiti come nodi sintetici.
 - **Lati:** ogni linea pilota attiva, traversa e **ogni singolo lato del rombo** (tra coordinate consecutive) è un lato logico. Se più layer giacciono sulla stessa connessione fisica (ad es. P1 e il lato Z1 Dresda–Praga), vengono riuniti in **un unico lato fisico** con più riferimenti.
-- **Capacità:** `cap_h = 15.000 + 52 × Lunghezza_km` camion equivalenti/giorno (ipotesi di modello `src_15`). La capacità è quindi stretta per raccordi corti e più generosa per lati lunghi dei rombi.
+- **Capacità:** derivata fisicamente dalla prestazione documentata di TSB Cargo: `180 container/h · direzione × 24 h × 2 direzioni = 8.640 container/giorno`; con `1,5 TEU/equivalente camion` si ottengono **`5.760 equivalenti camion/giorno per doppio binario`** (`src_01`). Un fattore esplicito `tracks` agisce solo se un arco è modellato a più binari; non esiste più una dipendenza nascosta dalla lunghezza.
 - **Lato àncora:** ogni autostrada con domanda di flusso viene assegnata al lato TSB attivo geometricamente più simile (distanza media simmetrica dei punti di supporto della polilinea). La scelta dell'àncora è indipendente dai guasti, affinché un guasto colpisca davvero lo stesso lato.
 - **Instradamento del flusso:** il flusso viene posto sul lato àncora. Se questo o un terminal terminale è guasto, Dijkstra cerca un percorso alternativo tra i nodi terminali dell'àncora (deviazione N-1 lungo i lati adiacenti del rombo). Se non esiste un percorso, il flusso ricade sull'autostrada (`spilledLkw`).
 - **Trabocco:** se la somma dei flussi supera la capacità di un lato, questa viene ridotta iterativamente in proporzione alla capacità; la quota non trasferibile viene nuovamente attribuita all'autostrada come `spilledLkw`. I lati sovraccarichi sono contrassegnati come `overloaded` e indicati nel popup/tooltip.
 
 **Uso:** nella modalità «Test guasto (N-1)» un clic su una linea pilota o traversa disattiva il lato fisico. Un clic su un lato del rombo (contorno del poligono) seleziona il lato anulare più vicino. Un clic su un terminal commuta il suo guasto. I guasti sono mostrati in rosso tratteggiato; un nuovo clic o «Valori standard e rimuovi tutti i guasti» li azzera. Negli URL embed un guasto può essere preimpostato tramite `fail=e_dd_prg` (Dresda–Praga), `pilot:P2`, `cell:Z1:0`, `brace:B3` o `terminal:NUE`.
 
-**N-1 predefinito (fase 5, `fail=e_dd_prg`):** con `tsbShiftPct = 60`, DRS|NUE (85,7 %) e NUE|PRG (91,4 %) deviano completamente il flusso (`spill = 0`, `saved = 140.126` camion/giorno). Solo da `tsbShiftPct = 70` NUE|PRG raggiunge il 100 % e si verifica uno spill di 1.952 camion/giorno.
+**N-1 predefinito (fase 5, `fail=e_dd_prg`):** con `tsbShiftPct = 60` il flusso MW2 viene deviato lungo il Rombo boemo (`routeType = rerouted`). Per la capacità fisica vincolante vengono serviti 627 camion/giorno e 11.881 camion/giorno spill (fase 5 totale: `saved = 48.049`, `spill = 109.923`; senza guasto `saved = 57.716`, `spill = 99.182`). Nella fase 9 l’alleggerimento sotto N-1 scende da 90.202 a 80.427 camion/giorno (spill 233.245). `pilot:P1` colpisce lo stesso arco fisico `DRS|PRG`.
 
 ## 4. Effetto imbuto, contropressione e rebound
 
@@ -69,7 +73,7 @@ La capacità effettiva è `max_teu_day × Rendimento_trasbordo / 100`. Ogni flus
 
 `Gesamt_TEU = baseline_teu_day + TSB_Zufluss_TEU`
 
-Quando `Gesamt_TEU` supera la capacità effettiva si verifica la **saturazione del terminale (contropressione)**: il marcatore passa a magenta di avvertimento, il popup indica utilizzo, afflusso, capacità ed eccedenza. L'eccedenza `(TEU_totali − Capacità) / 1,5` viene reimmessa come traffico di distribuzione aggiuntivo di camion sulle due autostrade più vicine. Con rendimento di trasbordo basso (60 %) o crescita elevata (+60 %) molti terminal entrano in contropressione; con rendimento di trasbordo al 150 % si rilassano. Le capacità standard sono calibrate in modo che nell'espansione completa (fase 9, scenario standard) **due terminal** (Dresda e Budapest) siano leggermente sovraccarichi e costringano i gestori di rete ad ampliare la tecnica di trasbordo.
+Quando `Gesamt_TEU` supera la capacità effettiva si verifica la **saturazione del terminale (contropressione)**: il marcatore passa a magenta di avvertimento, il popup indica utilizzo, afflusso, capacità ed eccedenza. L'eccedenza `(TEU_totali − Capacità) / 1,5` viene reimmessa come traffico di distribuzione aggiuntivo di camion sulle due autostrade più vicine. Con rendimento di trasbordo basso (60 %) o crescita elevata (+60 %) molti terminal entrano in contropressione; con rendimento di trasbordo al 150 % si rilassano. Le capacità standard sono calibrate in modo che nell'espansione completa (fase 9, scenario standard) 0 terminal siano sovraccarichi, mentre 18 archi TSB a 5.760 equiv. camion/giorno e 222.385 camion/giorno di spill rendono visibile la capacità fisica.
 
 ### 4.3 Effetto rebound
 
@@ -89,7 +93,7 @@ Per ogni autostrada vale:
 
 La story map e la dashboard riportano queste tre cifre nonché il numero di terminal sovraccarichi, di lati TSB sovraccarichi e la somma dei camion da imbuto/rebound/contropressione. L'export GeoJSON contiene tutti i valori di simulazione per feature (`sim_with_tsb_load_pct`, `sim_saved_lkw_per_day`, `backpressure`, `failed`, `load_lkw`, `utilization_pct` …).
 
-**Calibrazione (valori standard, snapshot live attivo):** la fase 1 mostra 4 autostrade alleggerite e 3 ulteriormente caricate (imbuto); la fase 9 mostra 18 autostrade alleggerite, 0 ulteriormente caricate, 2 terminal con contropressione e circa 282.000 camion/giorno risparmiati (incl. 10 % rebound). Senza rebound e contropressione il valore modellistico è di circa 315.000 camion/giorno. Questi valori sono riproducibili in modo deterministico dai dati e dalle impostazioni.
+**Calibrazione (valori standard, snapshot live attivo, capacità fisica 5.760 equiv. camion/giorno):** fase 1: 4 autostrade alleggerite / 3 ulteriormente caricate, `saved = 10.368`, `spill = 21.188`, imbuto 5.184, rebound 1.728 camion/giorno, 3 archi sovraccarichi. Fase 5: 12 / 2, `saved = 57.716`, `spill = 99.182`, imbuto 4.493, rebound 6.912, 12 archi sovraccarichi. Fase 9: 18 / 0, `saved = 90.202`, `spill = 222.385`, imbuto 3.110, rebound 10.368, 18 archi sovraccarichi, 0 terminal in contropressione (TSB serve 103.680 su 515.887 camion/giorno, −17,5 %). Valori deterministicamente riproducibili (test: `tests/simulation.test.mjs`).
 
 ## 5. Collector di dati live (modulo A)
 
@@ -101,33 +105,13 @@ Il valore del corridoio è il minimo delle autostrade assegnate; i corridoi non 
 
 ## 6. Modello regionale di benessere e attrazione (NUTS-2)
 
-Base dati sono 279 regioni NUTS-2 dell'Europa continentale da Eurostat GISCO (1:20 Mio., 2021) con PIL per abitante in PPS in % della media UE-27 (Eurostat `tgs00006`, valore più recente disponibile per regione, stato dati 2024; `src_10`). Le regioni fuori dall'UE-27 (UK, CH, NO, Balcani occidentali) non hanno in parte un valore comparativo UE-27; per il modello gravitazionale si assume quindi in via sostitutiva il 100 %. Il layer viene renderizzato come coropleta discreta (`fillOpacity` 0,26) **sotto** le tratte e i rombi.
+Base dati: 279 regioni NUTS-2 dell’Europa continentale da Eurostat GISCO (1:20 Mio., 2021) con PIL per abitante in PPS (UE-27 = 100; Eurostat `tgs00006`, valore più recente disponibile, 2024; `src_10`). **226 regioni** hanno un valore; **53 regioni senza `gdp_pps`** (UK 41, CH 7, PT 3, NL 2) sono esplicitamente marcate `no_data` / `unclassified`, **non** vengono impostate silenziosamente a `g = 100` e sono escluse dalla statistica di classificazione (base n = 226 su 279). Sulla mappa restano grigie. Il layer è renderizzato come coropleta discreta (`fillOpacity` 0,26) **sotto** tratte e rombi.
 
-**Modello (deterministico, `src_16`):** per ogni regione `r` con indice PIL/PPS `g_r` e baricentro `c_r` vengono calcolate le distanze haversine verso tutti gli hub TSB attivi e non guasti `h` (terminal collegati).
+**Modello (`src_16`):** per ogni regione `r` con indice PIL/PPS `g_r` e centroide si calcolano le distanze haversine verso tutti gli hub TSB attivi e non guasti `h`. `d1, d2` sono le distanze dal più vicino e dal secondo hub; massa economica raggiungibile `M_r = Σ(w_h · clamp(g_h/100; 0,4; 1,8) · e^(−d_h/600)) / Σ w_h` con peso hub `w_h = (super-nodo ? 1,75 : 1) · (0,6 + 0,4 · pressure/5)`; `massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)`; `catchup = clamp((130 − g_r)/50; 0,35; 1,6)`; `maturity = hub attivi / 41`; `stageScale = 0,40 + 0,60 · maturity`.
 
-- `d1, d2`: distanza dal hub più vicino e dal secondo più vicino.
-- Massa economica raggiungibile: `M_r = Σ (w_h · clamp(g_h/100; 0,4; 1,8) · e^(−d_h/600)) / Σ w_h`, con peso dell'hub `w_h = (Super-nodo ? 1,75 : 1) · (0,6 + 0,4 · pressure/5)` e `g_h` = PIL/PPS della regione NUTS-2 più vicina all'hub.
-- Ampiezza di massa: `massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)`.
-- Fattore di recupero: `catchup = clamp((130 − g_r)/50; 0,35; 1,6)` – le regioni strutturalmente più deboli ne traggono maggior vantaggio.
-- Maturità di rete: `maturity = aktive Hubs / 41`; `stageScale = 0,40 + 0,60 · maturity`.
+**Funzione di transizione morbida a 250 km:** invece di un salto netto a 250 km si usa una rampa coseno su 200–300 km: `w(d) = 1` per `d ≤ 200 km`, `w(d) = 0,5 · (1 + cos(π · (d − 200)/100))` per `200 < d < 300 km`, `w(d) = 0` per `d ≥ 300 km`. Il ramo pull positivo (`access = clamp(1 − 0,5 · d1/250; 0,35; 1,0)`, `localBonus = 1,0` fino a 75 km, altrimenti 0,85; `pull = 22 · access · localBonus · catchup · massAmp · stageScale`) e il ramo risucchio negativo (`sog = 20 · clamp((d1 − 250)/500; 0, 1) · maturity · gFactor · (0,55 + 0,45 · massAmp)`) sono ponderati con `w(d1)` e `1 − w(d1)`. La deduzione di transito tra due hub passa anch’essa per `1 − w(d2)`. Delta è limitato a [−25; +25] **punti indice PPS (effetto di livello)** e arrotondato a 0,1; `≥ +4` = recupero, `≤ −3` = risucchio, altrimenti neutro. Continuità attorno a 250 km ed esclusione `no_data` testate in `tests/simulation.test.mjs`.
 
-**All'interno del raggio di 250 km** (`d1 ≤ 250 km`, `<250-km-E-LKW-Regel`):
-
-`Zugang = 1 − 0,5 · d1/250` (1,0 all'hub → 0,5 a 250 km), `LocalBonus = 1,0` fino a 75 km, altrimenti 0,85.
-
-`Pull = 22 · Zugang · LocalBonus · catchup · massAmp · stageScale`
-
-Per le regioni **tra due hub senza un proprio hub vicino** (`d1 > 90 km` e `d2 ≤ 250 km`) viene sottratto uno sconto di transito `4,5 · maturity · (1 − (d2 − d1)/250)` (effetto cannuccia nell'intervallo).
-
-**Fuori dai 250 km:**
-
-`Sog = 20 · min(1; (d1 − 250)/500) · maturity · (0,65 + 0,35 · min(1,5; g_r/110)) · (0,55 + 0,45 · massAmp)`
-
-`Delta = clamp(positiver Impuls − Abschlag − Sog; −25; +25)`, arrotondato a 0,1.
-
-**Classificazione:** `Delta ≥ +4` → impulso di recupero (verde/turchese), `Delta ≤ −3` → pressione di emigrazione/cannuccia (rosso/arancione), tra i due neutrale. Nella fase 0 non ci sono hub attivi, tutte le regioni sono neutrali (Delta 0). Con ogni fase di espansione cresce il numero di regioni nel raggio di recupero; aree periferiche senza collegamento TSB (ad es. Scandinavia, Isole britanniche, parti dell'Europa sud-orientale) ricadono sempre più sotto il richiamo. La modalità può essere commutata nella barra laterale tra **«Benessere attuale (PIL/PPS)»** (coropleta secondo `g_r`) e **«Effetto attrazione TSB (Delta)»**; il popup della regione mostra nome, paese, PIL/PPS, anno, distanza dal hub più vicino, delta di attrazione, classificazione e massa economica raggiungibile.
-
-**Limiti:** il modello gravitazionale è un ausilio euristico di scenario e comunicazione. Non rappresenta né effetti di equilibrio generale né di trasferimento né sui prezzi dei terreni; i centroidi sono baricentri di superficie, non centri ponderati per popolazione; i coefficienti sono ipotesi di modello impostabili (`src_16`), non elasticità stimate econometricamente.
+**Unità e lettura:** tutti i valori delta sono **punti indice PPS (effetto di livello)**, non tassi di crescita o variazioni percentuali. Fase 0: tutte le 226 regioni con dati neutre (delta 0), 53 non classificate. Fase 9 (snapshot live): 163 recupero, 31 neutre, 32 risucchio; delta medio +6,06 punti indice PPS (base n = 226). Il modello è un ausilio di scenario e comunicazione euristico, non un modello di equilibrio generale o econometrico.
 
 ## 7. Collegamento dati e fonti
 

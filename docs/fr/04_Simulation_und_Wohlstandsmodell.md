@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Simulation et modèle de prospérité
 
-> **Idée directrice :** une planification honnête ne montre pas seulement des barres vertes. Outre le délestage, le modèle rend visibles les **effets d'entonnoir, la contre-pression des terminaux, le rebond et les défaillances N-1** et les complète par un modèle gravitationnel des effets de prospérité régionaux au niveau NUTS 2.
+> **Idée directrice :** une simulation de scénario transparente ne montre pas seulement des barres vertes. Outre le délestage, le modèle rend visibles les **effets d’entonnoir, la contre-pression des terminaux, le rebond et les défaillances N-1** et les complète par un modèle gravitaire des effets régionaux de prospérité au niveau NUTS-2 (points d’indice PPS, effet de niveau).
 
 ## 1. Du délestage linéaire à la simulation de flux
 
@@ -33,18 +33,22 @@ Pour chaque autoroute `h` et palier `s` avec année `Y(s)`, on a :
 
 Le **facteur en direct** provient de `live_snapshot.json` (module A) : il se situe entre 0,70 et 1,00 et met à l'échelle la capacité routière disponible. Un facteur de 0,88 signifie que 12 % de la capacité sont immobilisés par des chantiers/alertes ; le taux de charge sans et avec TSB augmente en conséquence. Les corridors non allemands sans flux en direct restent à 1,00. Si la case est décochée, 1,00 est utilisé pour tous les corridors.
 
+### 2.1 Cadrage M7 : hypothèses exogènes de report modal au lieu d’une simulation de demande
+
+`reliefRules` (`data/highways.json`) et `tsbShiftPct` sont des **hypothèses exogènes de report modal (entrées de scénario)** – ni modèle endogène de demande, ni choix d’itinéraire, ni modèle d’élasticité. Pour ces entrées, le modèle teste de manière déterministe le routage, le groupement, la capacité physique des arêtes, les goulets et la contre-pression. Ce cadrage suit la littérature empirique sur les élasticités-prix et de report (`src_uba_texte_50_2022`, `src_svr_jg_2024_25`) ; la partie trafic n’est explicitement pas un équilibre de Wardrop ou d’élasticité.
+
 ## 3. Construction du graphe et test de défaillance N-1
 
 - **Nœuds :** 41 terminaux ; les coins de losange isolés sans terminal (p. ex. le point intermédiaire atlantique du losange Z7/Z6) sont traités comme des nœuds synthétiques.
 - **Arêtes :** chaque ligne pilote active, chaque traverse et **chaque arête individuelle d'un losange** (entre coordonnées successives) est une arête logique. Si plusieurs couches reposent sur la même liaison physique (p. ex. P1 et l'arête Z1 Dresde–Prague), elles sont regroupées en **une seule arête physique** avec plusieurs références.
-- **Capacité :** `cap_h = 15.000 + 52 × Longueur_km` équivalents poids lourds/jour (hypothèse de modèle `src_15`). La capacité est donc faible pour les courts raccordements et plus généreuse pour les longues arêtes de losange.
+- **Capacité :** dérivée physiquement de la performance documentée de TSB Cargo : `180 conteneurs/h · sens × 24 h × 2 sens = 8 640 conteneurs/jour` ; à `1,5 TEU/équivalent PL` cela donne **`5 760 équivalents poids lourds/jour par double voie`** (`src_01`). Un facteur explicite `tracks` ne joue que si une arête est modélisée avec plusieurs voies ; il n’y a plus de dépendance cachée à la longueur.
 - **Arête d'ancrage :** chaque autoroute avec demande de flux est associée à l'arête TSB active géométriquement la plus proche (distance moyenne symétrique des points d'appui de la polyligne). Le choix de l'ancrage est indépendant des défaillances, afin qu'une panne touche réellement la même arête.
 - **Affectation du flux :** le flux est placé sur l'arête d'ancrage. Si celle-ci ou un terminal d'extrémité est défaillant, Dijkstra cherche un itinéraire alternatif entre les nœuds d'extrémité de l'ancrage (déviation N-1 par les arêtes voisines du losange). S'il n'existe aucun itinéraire, le flux retombe sur l'autoroute (`spilledLkw`).
 - **Débordement :** si la somme des flux dépasse la capacité d'une arête, celle-ci est réduite itérativement proportionnellement à sa capacité ; la part non reportable est imputée à nouveau à l'autoroute comme `spilledLkw`. Les arêtes surchargées sont marquées `overloaded` et signalées dans le popup/tooltip.
 
 **Utilisation :** en mode « Tester une défaillance (N-1) », un clic sur une ligne pilote ou une traverse désactive l'arête physique. Un clic sur une arête de losange (contour du polygone) sélectionne l'arête annulaire la plus proche. Un clic sur un terminal bascule sa défaillance. Les défaillances sont représentées en rouge pointillé ; un nouveau clic ou « Valeurs par défaut & lever toutes les défaillances » les réinitialise. Dans les URL d'intégration, une défaillance peut être préremplie via `fail=e_dd_prg` (Dresde–Prague), `pilot:P2`, `cell:Z1:0`, `brace:B3` ou `terminal:NUE`.
 
-**N-1 par défaut (étape 5, `fail=e_dd_prg`) :** à `tsbShiftPct = 60`, DRS|NUE (85,7 %) et NUE|PRG (91,4 %) dévient entièrement le flux (`spill = 0`, `saved = 140 126` poids lourds/jour). Ce n’est qu’à partir de `tsbShiftPct = 70` que NUE|PRG atteint 100 % et qu’un spill de 1 952 poids lourds/jour apparaît.
+**N-1 par défaut (étape 5, `fail=e_dd_prg`) :** à `tsbShiftPct = 60`, le flux MW2 est dévié par le losange de Bohême (`routeType = rerouted`). La capacité physique contraignante sert 627 PL/jour et déverse 11 881 PL/jour (étape 5 au total : `saved = 48 049`, `spill = 109 923` ; sans panne `saved = 57 716`, `spill = 99 182`). À l’étape 9, l’allègement sous N-1 chute de 90 202 à 80 427 PL/jour (spill 233 245). `pilot:P1` touche la même arête physique `DRS|PRG`.
 
 ## 4. Effet d'entonnoir, contre-pression et rebond
 
@@ -69,7 +73,7 @@ La capacité effective est `max_teu_day × Taux_transbordement / 100`. Chaque fl
 
 `Gesamt_TEU = baseline_teu_day + TSB_Zufluss_TEU`
 
-Si `Gesamt_TEU` dépasse la capacité effective, le terminal est considéré comme **surchargé / contre-pression** : le marqueur passe au magenta d'avertissement, le popup indique le taux d'utilisation, l'afflux, la capacité et l'excédent. L'excédent `(TEU_total − Capacité) / 1,5` est renvoyé comme trafic de distribution poids lourds supplémentaire sur les deux autoroutes les plus proches. À faible capacité de transbordement (60 %) ou forte croissance (+60 %), de nombreux terminaux entrent en contre-pression ; à 150 % de capacité de transbordement, ils se détendent. Les capacités par défaut sont calibrées de telle sorte qu'en déploiement complet (palier 9, scénario standard), **deux terminaux** (Dresde et Budapest) soient légèrement surchargés et forcent les exploitants de réseau à renforcer la technique de transbordement.
+Si `Gesamt_TEU` dépasse la capacité effective, le terminal est considéré comme **surchargé / contre-pression** : le marqueur passe au magenta d'avertissement, le popup indique le taux d'utilisation, l'afflux, la capacité et l'excédent. L'excédent `(TEU_total − Capacité) / 1,5` est renvoyé comme trafic de distribution poids lourds supplémentaire sur les deux autoroutes les plus proches. À faible capacité de transbordement (60 %) ou forte croissance (+60 %), de nombreux terminaux entrent en contre-pression ; à 150 % de capacité de transbordement, ils se détendent. Les capacités par défaut sont calibrées de telle sorte qu'en déploiement complet (étape 9, scénario standard) 0 terminal soit surchargé, tandis que 18 arêtes TSB à 5 760 équiv. PL/jour et 222 385 PL/jour de spill rendent visible la capacité physique.
 
 ### 4.3 Effet de rebond
 
@@ -89,7 +93,7 @@ Pour chaque autoroute, on a :
 
 La carte narrative et le tableau de bord présentent ces trois chiffres ainsi que le nombre de terminaux surchargés, d'arêtes TSB surchargées et la somme des poids lourds d'entonnoir/rebond/contre-pression. L'export GeoJSON contient toutes les valeurs de simulation par entité (`sim_with_tsb_load_pct`, `sim_saved_lkw_per_day`, `backpressure`, `failed`, `load_lkw`, `utilization_pct` …).
 
-**Calibrage (valeurs par défaut, snapshot en direct actif) :** le palier 1 montre 4 autoroutes délestées et 3 autoroutes chargées en plus (entonnoir) ; le palier 9 montre 18 autoroutes délestées, 0 autoroute chargée en plus, 2 terminaux en contre-pression et environ 282 000 poids lourds/jour économisés (incl. 10 % de rebond). Sans rebond ni contre-pression, la valeur du modèle se situe autour de 315 000 poids lourds/jour. Ces valeurs sont reproductibles de manière déterministe à partir des données et des réglages.
+**Calibrage (valeurs par défaut, snapshot direct actif, capacité physique 5 760 équiv. PL/jour) :** étape 1 : 4 autoroutes délestées / 3 chargées en plus, `saved = 10 368`, `spill = 21 188`, entonnoir 5 184, rebond 1 728 PL/jour, 3 arêtes surchargées. Étape 5 : 12 / 2, `saved = 57 716`, `spill = 99 182`, entonnoir 4 493, rebond 6 912, 12 arêtes surchargées. Étape 9 : 18 / 0, `saved = 90 202`, `spill = 222 385`, entonnoir 3 110, rebond 10 368, 18 arêtes surchargées, 0 terminal en contre-pression (TSB sert 103 680 sur 515 887 PL/jour, −17,5 %). Valeurs déterministes reproductibles (tests : `tests/simulation.test.mjs`).
 
 ## 5. Collecteur de données en direct (module A)
 
@@ -99,35 +103,15 @@ La carte narrative et le tableau de bord présentent ces trois chiffres ainsi qu
 
 La valeur du corridor est le minimum des autoroutes associées ; les corridors non allemands reçoivent `status: "not_covered"` et le facteur 1,00. En cas de timeout ou d'erreur HTTP, le collecteur ne s'interrompt pas, mais écrit pour la route concernée `status: "fallback"` avec le facteur 1,00 et documente l'erreur. Le workflow GitHub Actions `.github/workflows/live-data.yml` se déclenche toutes les heures (cron `17 * * * *`) et par `workflow_dispatch`, valide le JSON et ne commit `data/live_snapshot.json` qu'en cas de changement. Le commit déclenche automatiquement `pages.yml` ; aucune boucle infinie ne se produit, car `live-data.yml` ne réagit pas à `push`.
 
-## 6. Modèle régional de prospérité et d'attraction (NUTS 2)
+## 6. Modèle régional de prospérité et d’attraction (NUTS-2)
 
-La base de données comprend 279 régions NUTS 2 d'Europe continentale issues d'Eurostat GISCO (1:20 Mio., 2021) avec le PIB par habitant en SPA en % de la moyenne de l'UE-27 (Eurostat `tgs00006`, valeur disponible la plus récente par région, état des données 2024 ; `src_10`). Les régions hors UE-27 (UK, CH, NO, Balkans occidentaux) ne disposent parfois d'aucune valeur de comparaison UE-27 ; pour le modèle gravitationnel, 100 % est alors retenu à titre subsidiaire. La couche est rendue comme un choroplèthe discret (`fillOpacity` 0,26) **sous** les tracés et les losanges.
+Base : 279 régions NUTS 2 d’Europe continentale d’Eurostat GISCO (1:20 M, 2021) avec le PIB par habitant en SPA (UE-27 = 100 ; Eurostat `tgs00006`, valeur disponible la plus récente, 2024 ; `src_10`). **226 régions** ont une valeur ; **53 régions sans `gdp_pps`** (UK 41, CH 7, PT 3, NL 2) sont explicitement marquées `no_data` / `unclassified`, **ne sont pas** silencieusement fixées à `g = 100` et sont exclues des statistiques de classification (base n = 226 sur 279). Elles restent grises sur la carte. La couche est rendue comme choroplèthe discret (`fillOpacity` 0,26) **sous** les tracés et losanges.
 
-**Modèle (déterministe, `src_16`) :** pour chaque région `r` avec indice PIB/SPA `g_r` et centroïde `c_r`, les distances de Haversine à tous les hubs TSB actifs et non défaillants `h` (terminaux raccordés) sont calculées.
+**Modèle (`src_16`) :** pour chaque région `r` avec indice PIB/SPA `g_r` et centroïde, on calcule les distances haversine à tous les hubs TSB actifs et non défaillants `h`. `d1, d2` = distances au plus proche et au deuxième hub ; masse économique accessible `M_r = Σ(w_h · clamp(g_h/100; 0,4; 1,8) · e^(−d_h/600)) / Σ w_h` avec poids de hub `w_h = (super-nœud ? 1,75 : 1) · (0,6 + 0,4 · pressure/5)` ; `massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)` ; `catchup = clamp((130 − g_r)/50; 0,35; 1,6)` ; `maturity = hubs actifs / 41` ; `stageScale = 0,40 + 0,60 · maturity`.
 
-- `d1, d2` : distance au hub le plus proche et au deuxième plus proche respectivement.
-- Masse économique accessible : `M_r = Σ (w_h · clamp(g_h/100; 0,4; 1,8) · e^(−d_h/600)) / Σ w_h`, avec poids de hub `w_h = (Super-nœud ? 1,75 : 1) · (0,6 + 0,4 · pressure/5)` et `g_h` = PIB/SPA de la région NUTS 2 la plus proche du hub.
-- Amplitude de masse : `massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)`.
-- Facteur de rattrapage : `catchup = clamp((130 − g_r)/50; 0,35; 1,6)` – les régions structurellement plus faibles profitent davantage.
-- Maturité du réseau : `maturity = aktive Hubs / 41` ; `stageScale = 0,40 + 0,60 · maturity`.
+**Fonction de transition lisse à 250 km :** au lieu d’un saut dur à 250 km, une rampe cosinus sur 200–300 km est utilisée : `w(d) = 1` pour `d ≤ 200 km`, `w(d) = 0,5 · (1 + cos(π · (d − 200)/100))` pour `200 < d < 300 km`, `w(d) = 0` pour `d ≥ 300 km`. La branche pull positive (`access = clamp(1 − 0,5 · d1/250; 0,35; 1,0)`, `localBonus = 1,0` jusqu’à 75 km, sinon 0,85 ; `pull = 22 · access · localBonus · catchup · massAmp · stageScale`) et la branche drain négative (`sog = 20 · clamp((d1 − 250)/500; 0, 1) · maturity · gFactor · (0,55 + 0,45 · massAmp)`) sont pondérées par `w(d1)` et `1 − w(d1)`. La décote de transit entre deux hubs passe aussi par `1 − w(d2)`. Delta est borné à [−25 ; +25] **points d’indice PPS (effet de niveau)** et arrondi à 0,1 ; `≥ +4` = rattrapage, `≤ −3` = drain, sinon neutre. Continuité autour de 250 km et exclusion `no_data` testées dans `tests/simulation.test.mjs`.
 
-**À l'intérieur du rayon de 250 km** (`d1 ≤ 250 km`, `<250-km-E-LKW-Regel`) :
-
-`Zugang = 1 − 0,5 · d1/250` (1,0 au hub → 0,5 à 250 km), `LocalBonus = 1,0` jusqu'à 75 km, sinon 0,85.
-
-`Pull = 22 · Zugang · LocalBonus · catchup · massAmp · stageScale`
-
-Pour les régions **entre deux hubs sans hub proche propre** (`d1 > 90 km` et `d2 ≤ 250 km`), une décote de transit `4,5 · maturity · (1 − (d2 − d1)/250)` est déduite (effet de paille dans l'espace intermédiaire).
-
-**Au-delà de 250 km :**
-
-`Sog = 20 · min(1; (d1 − 250)/500) · maturity · (0,65 + 0,35 · min(1,5; g_r/110)) · (0,55 + 0,45 · massAmp)`
-
-`Delta = clamp(positiver Impuls − Abschlag − Sog; −25; +25)`, arrondi à 0,1.
-
-**Interprétation :** `Delta ≥ +4` → impulsion de rattrapage (vert/turquoise), `Delta ≤ −3` → pression d'exode/effet de paille (rouge/orange), neutre entre les deux. Au palier 0, il n'y a aucun hub actif, toutes les régions sont neutres (Delta 0). À chaque palier de déploiement, le nombre de régions dans le rayon de rattrapage augmente ; les espaces périphériques sans raccordement TSB (p. ex. Scandinavie, îles Britanniques, parties de l'Europe du Sud-Est) tombent de plus en plus sous l'attraction. Le mode peut être basculé dans la barre latérale entre **« Prospérité actuelle (PIB/SPA) »** (choroplèthe selon `g_r`) et **« Effet d'attraction TSB (Delta) »** ; le popup de région affiche le nom, le pays, le PIB/SPA, l'année, la distance au hub le plus proche, le delta d'attraction, l'interprétation et la masse économique accessible.
-
-**Limites :** le modèle gravitationnel est une aide heuristique de scénario et de communication. Il ne représente ni les effets d'équilibre général, ni les effets de report ou de prix foncier ; les centroïdes sont des centres de gravité surfaciques, et non des centres pondérés par la population ; les coefficients sont des hypothèses de modèle paramétrables (`src_16`), et non des élasticités estimées économétriquement.
+**Unité et interprétation :** toutes les valeurs delta sont des **points d’indice PPS (effet de niveau)**, pas des taux de croissance ou variations en pourcentage. Étape 0 : les 226 régions avec données sont neutres (delta 0), 53 non classées. Étape 9 (snapshot direct) : 163 rattrapage, 31 neutres, 32 drain ; delta moyen +6,06 points d’indice PPS (base n = 226). Le modèle est une aide de scénario heuristique, pas un modèle d’équilibre général ou économétrique.
 
 ## 7. Liaison des données et des sources
 

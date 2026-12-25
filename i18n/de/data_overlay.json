@@ -62,7 +62,7 @@
     "9": {
       "title": "Vollausbau Kettenhemd: Balkan-Ägäis & Querstreben",
       "desc": "BILK Budapest, Beograd Makiš, Sofia-West, Port of Piraeus (PCT) und Constanța CSCT schließen Südosteuropa an; alle diagonalen Verdichtungs-Querstreben gehen ans Netz.",
-      "relief": "Alle 41 Umschlagplätze sind angeschlossen – im Vollausbau werden 282.278 LKW/Tag von der Autobahn geholt (Simulationswert inkl. Rebound & Backpressure); TSB-bediente Menge: 326.060 LKW/Tag von 515.887 Gesamt-LKW/Tag (−54,7 %)."
+      "relief": "Alle 41 Umschlagplätze sind angeschlossen – im Vollausbau (Stufe 9) werden 90.202 LKW/Tag von der Autobahn geholt (physikalische Kantenkapazität 5.760 LKW-Äq./Tag je Doppelspur, inkl. 10 % Rebound); TSB-bediente Menge: 103.680 LKW/Tag von 515.887 Gesamt-LKW/Tag (−17,5 %), Spill 222.385 LKW/Tag, 18 überlastete Kanten."
     }
   },
   "variants": {
@@ -153,7 +153,17 @@
     "src_23": "EN",
     "src_24": "EN",
     "src_25": "EN",
-    "src_26": "EN"
+    "src_26": "EN",
+    "src_bvwp2030_methodenhandbuch": "DE",
+    "src_flyvbjerg_2003_megaprojects": "EN",
+    "src_ostrom_1990_commons": "EN",
+    "src_uba_texte_50_2022": "DE",
+    "src_svr_jg_2024_25": "DE",
+    "src_pypsa_eur_hoersch_2018": "EN",
+    "src_tent_reg_2024_1679": "DE",
+    "src_scsne_2026": "FR",
+    "src_rail_baltica_2026": "EN",
+    "src_jaspers_eib_ua_md_2023": "EN"
   },
   "sourceContext": {
     "src_01": "TSB Cargo: 150 km/h, 180 Container/h je Richtung, dokumentiert bis ~50 km; 10 % Steigung, 45 m Radius, 3,3/4,2 kWh/km und 0,27/0,87 €/km sind Passagier-/Straßenbahn-Referenzwerte – Cargo-Übertragung offen (H2).",
@@ -182,7 +192,17 @@
     "src_23": "CINEA-Leitfaden: ENPV & Kontrafaktual",
     "src_24": "EC-CBA-Leitfaden: 3 % Diskontsatz",
     "src_25": "ENTSO-E TYNDP: PTDF, N-1, EENS",
-    "src_26": "DfT: induzierte Nachfrage, Elastizität ~0,2"
+    "src_26": "DfT: induzierte Nachfrage, Elastizität ~0,2",
+    "src_bvwp2030_methodenhandbuch": "BVWP 2030 Methodenhandbuch: NKI/NKV, Diskontsatz 1,7 %, Bauzeit-/Ramp-up-Bewertung",
+    "src_flyvbjerg_2003_megaprojects": "Flyvbjerg et al. (2003): Optimism Bias, Kostenüberschreitung, Reference Class Forecasting",
+    "src_ostrom_1990_commons": "Ostrom (1990): polyzentrische Governance, kollektive Eigentumsregeln",
+    "src_uba_texte_50_2022": "UBA Texte 50/2022: Preiselastizitäten Güterverkehr, Abgrenzung exogener reliefRules",
+    "src_svr_jg_2024_25": "SVR-Jahresgutachten 2024/25: Infrastruktur-Engpässe, begrenzte Verlagerbarkeit",
+    "src_pypsa_eur_hoersch_2018": "Hörsch et al. (2018): PyPSA-Eur, 8760-h-Sektorkopplung vs. DC-OPF-Snapshot",
+    "src_tent_reg_2024_1679": "TEN-V-Verordnung (EU) 2024/1679: Korridore Ostsee–Schwarzmeer–Ägäis & Rhein–Donau, Lwiw–Odessa, Bukarest–Chișinău–Odessa.",
+    "src_scsne_2026": "Canal Seine-Nord Europe: Bau aktiv, Inbetriebnahme 2033–2034; komplementär, kein Parallelbau.",
+    "src_rail_baltica_2026": "Rail Baltica: >40 % Phase 1 im Bau, Betriebsziel 2028–2034; Flyvbjerg-Kosten-/Zeitrisiko, Andocken statt Parallelbau.",
+    "src_jaspers_eib_ua_md_2023": "JASPERS/EC/EIB: Ukraine/Moldau 1435-mm-Backbone 11,5–15 Mrd. €; Moldau 98 % Breitspur 1520 mm, nicht elektrifiziert; Machbarkeit Ungheni–Chișinău 2028."
   },
   "powerNames": {
     "hvdc_suedlink": {

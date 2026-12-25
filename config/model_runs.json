@@ -284,6 +284,16 @@
         "tco_tsb_60_mio_eur": "tco_tsb_60_mio_eur",
         "nki_pv_60_mio_eur": "nki_pv_60_mio_eur"
       }
+    },
+    {
+      "scenario": "base_risk_buffer",
+      "ref": "p1_reference_with_risk_buffer",
+      "expected": {
+        "capex_net_mio_eur": "capex_mio_eur",
+        "simple_payback_years": "simple_payback_years",
+        "tco_tsb_60_mio_eur": "tco_tsb_60_mio_eur",
+        "nki_pv_60_mio_eur": "nki_pv_60_mio_eur"
+      }
     }
   ],
   "output": "data/uncertainty_summary.json",

@@ -74,7 +74,7 @@ Die TSB-Varianten A/B kosten inklusive zweier Großknoten (Basis 150 Mio. €/Kn
 ## 4. OPEX, TCO (60 Jahre) und Sensitivität
 
 - **TSB-OPEX:** 2,2 % des CAPEX p. a. (Instandhaltung 0,8 %, Energie/Betrieb 0,9 %, Versicherung/Overhead 0,5 %; `src_14`, `[Modellannahme]`). Wegen berührungsloser Fahrweise, Automatisierung und langer Lebensdauer liegt der laufende Aufwand deutlich unter Straßen-/Schienenreferenzen (Referenz 4,5 % p. a., `[Modellannahme]`).
-- **TCO 60 Jahre (undiskontiert):** `CAPEX + 60 × OPEX_Jahr`. Für P1 A: 3.675 + 60 × 80,85 = **8.526 Mio. €**. Die konventionelle Schienenreferenz P1 C kommt auf 6.800 + 60 × 306 = **25.160 Mio. €** – ein TCO-Vorteil von rund **16,6 Mrd. €** zugunsten des TSB-Backbones, bei deutlich kürzerer Bauzeit.
+- **TCO 60 Jahre (diskontiert 1,8 %):** `CAPEX + OPEX × PV-Faktor 36,51`; für P1 A: 3.675 + 80,85 × 36,51 = **6.627 Mio. €** vs. Schiene 6.800 + 306 × 36,51 = **17.971 Mio. €** → diskontierter TCO-Vorteil **+11,3 Mrd. €** (undiskontiert 8.526 vs. 25.160 Mio. € = +16,6 Mrd. €). Symmetrische OPEX-Sensitivität (2,2 % vs. 2,2 % p.a., 60-Jahres-Vergleich): **+7,25 Mrd. €** (diskontiert +5,63 Mrd. €).
 - **Kapitaldienst:** Die lange Lebensdauer (60–80 Jahre) senkt den jährlichen Kapitaldienst; die Berliner Kosteneinschätzung (`src_03`) und der Nürnberger Fehlschlag (`src_02`) zeigen jedoch, dass diese Vorteile nur bei geeigneter Trassenwahl (Fernkorridore statt urbaner Insellinien) und belastbarer Kostensteuerung realisiert werden können.
 
 **Sensitivität (P1-Referenz, Rechner im Paper):**
@@ -95,10 +95,19 @@ Der Rechner im Paper bewertet den P1-Referenzkorridor über 60 Jahre mit einem D
 - **Externe Kosten (ohne CO₂):** 0,12 €/LKW-km für Unfall-, Stau-, Lärm- und Abnutzungskosten (`src_17`, `[Modellannahme]`) → 68,4 Mio. €/Jahr.
 - **Jährlicher NKI-Nutzen:** 191,4 Mio. €; Barwert über 60 Jahre (Faktor 36,51): 6.986 Mio. €.
 - **Barwert der Kosten:** CAPEX 3.675 + OPEX 80,85 × 36,51 = 6.626 Mio. €.
-- **NKI-Barwert:** **+360,6 Mio. €** im Basis-Szenario. Mit 25 % Risiko-Puffer wird der NKI-Barwert negativ (−1.296,0 Mio. €); das Projekt ist also sensitiv gegenüber CAPEX, Verlagerungsquote und CO₂-Preis. Genau das macht die Sensitivitätsrechnung angreifbar-sicher.
+- **NKI-Barwert (getrennt vom BCR):** **+360,6 Mio. €** im Basis-Szenario; der dimensionslose **BCR** beträgt **1,054** (Nutzen/Kosten). Mit 25 % Risiko-Puffer (einheitlich auf Basis-CAPEX inkl. Knoten = 4.593,75 Mio. €) wird der NKI negativ (−1.296,0 Mio. €, BCR 0,844). **Ehrlicher Modus:** Rebound 10 % → −338 Mio. €; Stufe-9-Abzüge inkl. Rebound (13,36 %) → −573 Mio. €; Bauzeit 3,5 J. → −62,3 Mio. €; kombiniert → −939 Mio. € (optionaler 3-Jahres-Ramp-up tiefer).
 - **FRP-Einordnung:** Die Autobahn GmbH plant 2025–2029 rund 60 % ihres Gesamtbedarfs für reine Erhaltung ein; der Erhaltungsbedarf wächst um +69 % gegenüber 2021–2025 (`src_06`). Der Vergleich mit der Straße muss daher langfristige Erhaltungs- und Externalitätenpfade einbeziehen, nicht nur Erstinvestitionen.
 
-**Monte-Carlo-Einordnung (M1, N = 10.000, Seed 20261225):** Der Punktwert +360,6 Mio. € (BCR 1,054) liegt am oberen Rand der eigenen Verteilung. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; Payback-Median 66,6 Jahre (> 60 Jahre Nutzungsdauer); CAPEX-Median 24,69 Mio. €/km. Mit 25 % Risikopuffer: P(NKI > 0) = 5,0 %; alle Multi-Utility-Optionen: 34,7 % (mit Puffer 8,9 %). Als isoliertes Güterprojekt ist der NKI in der Mehrzahl der Modellwelten negativ; die wirtschaftliche Tragfähigkeit hängt zentral an Sektorkopplung (Energie-Topf/HGÜ), Bündelung und dem stufenweisen Pilotstart (Baulos 0). Hinweis: 0,12 €/LKW-km externe Kosten sind eine eigene Modellannahme ohne externe Quelle und tragen rund 36 % des jährlichen NKI-Nutzens.
+**Monte-Carlo-Einordnung (M1, N = 10.000, Seed 20261225):** Der Punktwert +360,6 Mio. € (BCR 1,054) liegt am oberen Rand der eigenen Verteilung. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; Payback-Median 66,6 Jahre; CAPEX-Median 24,69 Mio. €/km. Mit 25 % Risikopuffer: P(NKI > 0) = 4,3 %; alle Multi-Utility-Optionen: 34,7 % (mit Puffer 7,4 %). Als isoliertes Güterprojekt ist der NKI in der Mehrzahl der Modellwelten negativ; die Tragfähigkeit hängt zentral an Sektorkopplung (Energie-Topf/HGÜ), Bündelung und dem stufenweisen Pilotstart (Baulos 0). Hinweis: 0,12 €/LKW-km externe Kosten sind eine eigene Modellannahme ohne externe Quelle und tragen rund 36 % des jährlichen NKI-Nutzens. Diskontierter TCO (1,8 %): TSB 6.627 vs. Schiene 17.971 Mio. € = +11,3 Mrd. €; symmetrische OPEX-Sensitivität 2,2 % vs. 2,2 % p.a. = +7,25 Mrd. €. Der Personenverkehrsnutzen der NBS Dresden–Prag ist nicht enthalten (Vergleichsgrenze).
+
+### 5.2 NKI/BCR-Trennung, ehrlicher Modus und Risikopuffer (Welle B)
+
+| Kennzahl (P1, Basis) | Brutto-Referenz | Rebound 10 % | Stufe-9-Abzüge 13,36 % | Bauzeit 3,5 J. | Kombiniert (Abzug + Bauzeit) |
+|---|---:|---:|---:|---:|---:|
+| NKI (Mio. €) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
+| BCR (Nutzen/Kosten) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+
+Der ehrliche Modus ist deterministisch in `js/economics.js` implementiert und durch `tests/simulation.test.mjs` abgesichert. Die TCO-Rechnung verwendet diskontierte Barwerte (1,8 %): TSB **6.627 Mio. €** vs. Schiene **17.971 Mio. €** = **+11,3 Mrd. €** (undiskontiert +16,6 Mrd. €). Die symmetrische OPEX-Sensitivität (2,2 % vs. 2,2 % p.a.) ergibt **+7,25 Mrd. €** (60-Jahres-Vergleich, undiskontiert; diskontiert +5,63 Mrd. €). Der Personenverkehrsnutzen der NBS Dresden–Prag ist im Güter-Rechner nicht bewertet; der Vergleich ist eine Güter-Infrastrukturkosten-Gegenüberstellung, keine vollständige Bahnbewertung. Der Risiko-Puffer beträgt einheitlich **4.593,75 Mio. €** (25 % auf 3.675 Mio. € Basis-CAPEX inkl. Knoten).
 
 ## 5.1 Genossenschaftliche Verteilungs- und Finanzierungsschicht auf dem Welle-2-Kosten-Ledger
 
@@ -128,6 +137,8 @@ Die SCE-Schicht (Governance: `docs/03` Abschnitt 3.1; Parameter: `data/cooperati
 
 - Alle CAPEX-Werte sind Planungsannahmen; Ausschreibungsergebnisse und standortspezifische Baugrund-/Naturschutzprüfungen können erheblich abweichen. Die Spannweite 20–35 Mio. €/km im Rechner macht dieses Risiko sichtbar.
 - Der NKI-Rechner ist eine vereinfachte, transparente Kosten-Nutzen-Überschlagsrechnung, keine vollständige BVWP-Bewertung (keine Reisezeit-, Erreichbarkeits- oder induzierten Effekte, keine Schattenpreise für Arbeit/Boden).
-- Der Rebound-Effekt ist im NKI-Rechner nicht als Wohlfahrtsverlust abgezogen; die Simulation zeigt ihn separat.
+- **Rebound, Bauzeit und Abzüge:** Der ehrliche Modus weist Rebound (10 %), Stufe-9-Abzüge (13,36 %) und 3,5 Jahre Bauzeit separat sowie kombiniert aus; die Simulation zeigt Trichter, Backpressure und physikalische Kantenkapazität (5.760 LKW-Äq./Tag) separat.
 - Der EU-Vollausbau ist als Obergrenze (Summe aller Netzsegmente) zu lesen und nicht als finanzierbares Einzelprogramm.
 - Die urbane Kostenkritik (`src_03`) und der Nürnberger Projektstopp (`src_02`) sind bewusst als Gegenpositionen dokumentiert; sie stärken die Fokussierung auf intermodale Fernkorridore statt innerstädtischer Inselsysteme.
+
+> **M7-Framing: `reliefRules` und `tsbShiftPct` sind exogene Verlagerungsvorgaben (Szenario-Inputs), kein endogenes Nachfrage-, Routenwahl- oder Elastizitätsmodell; geprüft werden Routing, Bündelung, physikalische Kantenkapazität, Engpässe und Backpressure.**

@@ -10,7 +10,7 @@ Europejski drogowy transport towarowy stale rośnie, podczas gdy kluczowe autost
 
 **Cele do 2055 roku**
 
-- Przeniesienie **282 278 przejazdów ciężarówek dziennie** (wolumen obsługiwany przez TSB 326 060 z 515 887 wszystkich ciężarówek/dzień, −54,7 %) na szkielet TSB (wartość symulacyjna etap 9, 2055, z rebound i przeciwciśnieniem).
+- Przeniesienie **90 202 przejazdów ciężarówek dziennie** (wolumen obsługiwany przez TSB 103 680 z 515 887 wszystkich ciężarówek/dzień, −17,5 %) na szkielet TSB (wartość symulacyjna etap 9, 2055, fizyczna przepustowość krawędzi 5 760 ekw. ciężarówki/den na podwójny tor, w tym 10 % rebound; spill 222 385 ciężarówek/dzień).
 - Podłączenie wszystkich **41 rzeczywistych terminali** w 16 krajach.
 - Budowa **10 niewypełnionych makro-rombów**, **11 tras pilotażowych** (P1–P10 w tym P4a/P4b) i **8 poprzeczek/dowiązań** o łącznej dodanej długości tras i obwodów rombów około 21 800 km.
 - **Brak konkurencji** dla kolei TEN-T, dróg wodnych i short sea: sieci te stanowią istniejącą warstwę tabu i są celowo wykorzystywane jako dowiązania.
@@ -123,3 +123,5 @@ Model jest przejrzystym narzędziem planistycznym i komunikacyjnym, a nie urzęd
 4. **Otwarty dostęp:** Torowisko i rynek slotów są otwarte dla wszystkich dopuszczonych operatorów.
 5. **Dowód przed skalowaniem:** Każdy etap rozbudowy ma mierzalne kryteria zatrzymania i kontynuacji (odciążenie ciężarówek, dostępność, koszt na kontenero-km, bezpieczeństwo, akceptacja).
 6. **Otwartość technologiczna wobec partnerów:** TSB jest technologią nośną; interfejsy do kolei, wody, drogi i sieci energetycznej pozostają znormalizowane i otwarte.
+
+> **M7 framing:** `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; for these inputs the model deterministically tests routing, bundling, physical edge capacity (5,760 truck equiv./day per double track), bottlenecks and backpressure.

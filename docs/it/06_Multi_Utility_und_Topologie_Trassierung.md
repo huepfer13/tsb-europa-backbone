@@ -58,6 +58,12 @@ Il calcolatore in `paper.html` offre tre caselle di controllo: **ricavi FV**, **
 
 **Guida alla lettura:** i ricavi da FV e dark fiber sono ricavi privati e migliorano ammortamento e TCO; non vengono contabilizzati aggiuntivamente nel BCR come beneficio sociale. Il co-finanziamento HVDC riduce invece il CAPEX netto a carico pubblico/operativo e migliora quindi anche il valore attuale netto (BCR). Con un buffer di rischio del 25 % l'economicità resta comunque sensibile (`computed_results.multi_utility.all_on_with_risk_buffer` in `data/cost_model.json`).
 
+### 1.7 Buffer di rischio uniforme, modalità onesta e TCO attualizzato (Ondata B)
+
+Il buffer di rischio del 25 % si applica uniformemente al **CAPEX di base totale incl. nodi**: P1 = (150 km × 22,5 Mio. €/km + 2 × 150 Mio. €) × 1,25 = **4.593,75 Mio. €** (netto dopo 300 Mio. € di co-finanziamento CCHT: 4.293,75 Mio. €; OPEX 94,46 Mio. €/anno; ammortamento 53,9 anni; TCO 60 anni 8.404,5 Mio. €; NKI −755,1 Mio. €).
+
+Il calcolatore separa **NKI (Mio. €)** e **BCR (rapporto benefici/costi)** e accanto al riferimento lordo mostra la **modalità onesta** (rebound 10 %, deduzioni fase 9 incl. rebound 13,36 %, costruzione 3,5 anni, ramp-up opzionale 3 anni). TCO attualizzato (1,8 %): TSB **6.627 Mio. €** vs ferrovia **17.971 Mio. €** = **+11,3 Mrd€** (non attualizzato +16,6 Mrd€); sensibilità OPEX simmetrica 2,2 % vs 2,2 % p.a. = **+7,25 Mrd€**. I benefici passeggeri della NBS Dresda–Praga non sono inclusi (limite di confronto).
+
 ## 2. Tracciato di contorno geologico-topologico (variante B)
 
 ### 2.1 Differenza tecnica rispetto alla ferrovia convenzionale
@@ -94,3 +100,5 @@ Le geometrie in `data/route_variants.json` sono approssimazioni curve adattate a
 | `data/cost_model.json` → `computed_results.multi_utility` | scenari (FV, HVDC, fiber, tutti e tre, con buffer di rischio) | `src_17`, `src_18` |
 | `paper.html` | sottocapitolo «Corridoio infrastrutturale multi-utility» e caselle del calcolatore | `src_18`, `src_19` |
 | `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | questo documento | – |
+
+> **Inquadramento M7: `reliefRules` e `tsbShiftPct` sono input esogeni di trasferimento modale (scenario), non un modello endogeno di domanda, scelta di percorso o elasticità; il modello verifica deterministicamente routing, aggregazione, capacità fisica degli archi, colli di bottiglia e contropressione.**

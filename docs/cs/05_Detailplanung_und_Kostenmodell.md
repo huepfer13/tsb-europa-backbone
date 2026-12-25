@@ -74,7 +74,7 @@ Varianty TSB A/B stojí včetně dvou velkých uzlů (základ 150 mil. €/uzel,
 ## 4. OPEX, TCO (60 let) a citlivost
 
 - **OPEX TSB:** 2,2 % CAPEX ročně (údržba 0,8 %, energie/provoz 0,9 %, pojištění/režie 0,5 %; `src_14`, `[Modelový předpoklad]`). Díky bezkontaktnímu provozu, automatizaci a dlouhé životnosti jsou běžné náklady výrazně nižší než u silničních/železničních referencí (reference 4,5 % ročně, `[Modelový předpoklad]`).
-- **TCO 60 let (nediskontováno):** `CAPEX + 60 × OPEX_rok`. Pro P1 A: 3 675 + 60 × 80,85 = **8 526 mil. €**. Konvenční železniční reference P1 C vychází na 6 800 + 60 × 306 = **25 160 mil. €** – výhoda TCO zhruba **16,6 mld. €** ve prospěch páteře TSB při výrazně kratší době výstavby.
+- **TCO 60 let (diskontováno 1,8 %):** `CAPEX + OPEX × PV faktor 36,51`; P1 A: 3 675 + 80,85 × 36,51 = **6 627 mil. €** vs železnice 6 800 + 306 × 36,51 = **17 971 mil. €** → diskontovaná výhoda TCO **+11,3 mld. €** (nediskontovaně 8 526 vs 25 160 mil. € = +16,6 mld. €). Symetrická citlivost OPEX (2,2 % vs 2,2 % p.a., 60 let): **+7,25 mld. €** (diskontovaně +5,63 mld. €).
 - **Kapitálová služba:** Dlouhá životnost (60–80 let) snižuje roční kapitálovou službu; berlínský odhad nákladů (`src_03`) a neúspěch v Norimberku (`src_02`) však ukazují, že těchto výhod lze dosáhnout jen při vhodné volbě tras (dálkové koridory místo městských ostrovních linek) a spolehlivém řízení nákladů.
 
 **Citlivost (reference P1, kalkulačka v dokumentu):**
@@ -95,10 +95,19 @@ Kalkulačka v dokumentu hodnotí referenční koridor P1 po dobu 60 let s diskon
 - **Externí náklady (bez CO₂):** 0,12 €/kamion-km za nehody, kongesce, hluk a opotřebení (`src_17`, `[Modelový předpoklad]`) → 68,4 mil. €/rok.
 - **Roční přínos BCR:** 191,4 mil. €; současná hodnota za 60 let (faktor 36,51): 6 986 mil. €.
 - **Současná hodnota nákladů:** CAPEX 3 675 + OPEX 80,85 × 36,51 = 6 626 mil. €.
-- **Současná hodnota BCR:** **+360,6 mil. €** v základním scénáři. S 25 % rizikovým bufferem se hodnota BCR stává zápornou (−1 296,0 mil. €); projekt je tedy citlivý na CAPEX, míru přesunu a cenu CO₂. Právě to činí výpočet citlivosti obhajitelně spolehlivým.
+- **Současná hodnota NKI (odděleně od BCR):** **+360,6 mil. €** v základu; bezrozměrné **BCR** je **1,054** (přínosy/náklady). S 25 % rizikovým bufferem (jednotně na základní CAPEX vč. uzlů = 4 593,75 mil. €) je NKI záporné (−1 296,0 mil. €, BCR 0,844). **Poctivý režim:** rebound 10 % → −338 mil. €; odpočty stupně 9 vč. rebound (13,36 %) → −573 mil. €; výstavba 3,5 roku → −62,3 mil. €; kombinovaně → −939 mil. €.
 - **Zařazení FRP:** Autobahn GmbH plánuje v letech 2025–2029 zhruba 60 % své celkové potřeby na pouhou údržbu; potřeba údržby roste o +69 % oproti 2021–2025 (`src_06`). Srovnání se silnicí proto musí zahrnovat dlouhodobé cesty údržby a externalit, nikoli jen první investice.
 
-**Monte Carlo zařazení (M1, N = 10 000, seed 20261225):** Bodová hodnota +360,6 mil. € (BCR 1,054) leží na horním okraji vlastního rozdělení. Základ: NKI p10 −3 278, p50 −1 126, p90 +828 mil. €; P(NKI > 0) = 23,4 %; medián návratnosti 66,6 leta (> 60 let životnosti); medián CAPEX 24,69 mil. €/km. S 25 % rizikovým bufferem: P(NKI > 0) = 5,0 %; všechny multi-utility opce: 34,7 % (s bufferem 8,9 %). Jako izolovaný nákladní projekt je NKI ve většině modelových světů záporný; ekonomická životaschopnost zásadně závisí na sektorovém propojení (energetický fond/HVDC), sdružování a postupném pilotním startu (stavební úsek 0). Poznámka: 0,12 €/kamion-km externích nákladů je vlastní modelový předpoklad bez externího zdroje a nese asi 36 % ročního přínosu NKI.
+**Monte Carlo zařazení (M1, N = 10 000, seed 20261225):** Bodová hodnota +360,6 mil. € (BCR 1,054) leží na horním okraji vlastního rozdělení. Základ: NKI p10 −3 278, p50 −1 126, p90 +828 mil. €; P(NKI > 0) = 23,4 %; medián návratnosti 66,6 let; medián CAPEX 24,69 mil. €/km. S 25 % rizikovým bufferem: P(NKI > 0) = 4,3 %; všechny multi-utility opce: 34,7 % (s bufferem 7,4 %). Jako izolovaný nákladní projekt je NKI ve většině světů záporné; životaschopnost závisí na sektorovém propojení (energetický fond/HVDC), sdružování a postupném pilotním startu (Baulos 0). Diskontované TCO (1,8 %): TSB 6 627 vs železnice 17 971 mil. € = +11,3 mld. €; symetrická citlivost OPEX 2,2 % vs 2,2 % p.a. = +7,25 mld. €. Přínosy osobní dopravy NBS Drážďany–Praha nejsou zahrnuty.
+
+### 5.2 Oddělení NKI/BCR, poctivý režim a rizikový buffer (Vlna B)
+
+| Ukazatel (P1, základ) | Hrubá reference | Rebound 10 % | Odpočty stupně 9 13,36 % | Výstavba 3,5 roku | Kombinovaně |
+|---|---:|---:|---:|---:|---:|
+| NKI (mil. €) | +360,6 | −338,1 | −572,9 | −62,3 | −939,3 |
+| BCR (přínosy/náklady) | 1,054 | 0,949 | 0,913 | 0,991 | 0,858 |
+
+Poctivý režim je deterministicky implementován v `js/economics.js` a pokryt testem `tests/simulation.test.mjs`. TCO používá diskontované hodnoty (1,8 %): TSB **6 627 mil. €** vs železnice **17 971 mil. €** = **+11,3 mld. €** (nediskontovaně +16,6 mld. €). Symetrická citlivost OPEX (2,2 % vs 2,2 % p.a.) dává **+7,25 mld. €**. Přínosy osobní železnice NBS Drážďany–Praha nejsou v nákladní kalkulačce oceněny. Rizikový buffer je jednotně **4 593,75 mil. €**.
 
 ## 5.1 Družstevní distribuční a finanční vrstva na cost_ledgeru vlny 2
 
@@ -131,3 +140,5 @@ Vrstva SCE (governance: `docs/03` oddíl 3.1; parametry: `data/cooperative_model
 - Efekt rebound není v kalkulačce BCR odečten jako ztráta blahobytu; simulace jej ukazuje samostatně.
 - Plná výstavba EU je třeba číst jako horní hranici (součet všech síťových segmentů), nikoli jako financovatelný jednotlivý program.
 - Městská nákladová kritika (`src_03`) a zastavení projektu v Norimberku (`src_02`) jsou záměrně dokumentovány jako protipozice; posilují soustředění na intermodální dálkové koridory místo městských ostrovních systémů.
+
+> **Rámec M7: `reliefRules` a `tsbShiftPct` jsou exogenní přesunové vstupy (scénářové vstupy), nikoli endogenní model poptávky, volby trasy či elasticity; model deterministicky ověřuje routing, sdružování, fyzikální kapacitu hran, úzká místa a zpětný tlak.**

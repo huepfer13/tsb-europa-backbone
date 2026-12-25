@@ -91,11 +91,11 @@ B1 (stage 5, 75 km) Lübeck–Hamburg; B2 (stage 4, 195 km) Antwerp–Duisburg; 
 | 6 | 2042–2045 | North-East and Poland diamonds | Z4, Z9 | 24/41 | 8,930 | 193,312 | 138 % → 80 % |
 | 7 | 2045–2048 | Rhine–Rhône & Western Alps | Z2, Z5, P8, P10 | 30/41 | 11,890 | 243,049 | 144 % → 70 % |
 | 8 | 2048–2052 | France, Iberia & Italy | Z6, Z7, Z8, P5 | 37/41 | 17,790 | 293,338 | 150 % → 61 % |
-| 9 | 2052–2055 | Full chainmail | B3–B8 (Balkan–Aegean, Black Sea, cross-braces) | 41/41 | 21,810 | 282.278 (TSB: 326.060 / 515.887) | 171 % → 77 % |
+| 9 | 2052–2055 | Full chainmail | B3–B8 (Balkan–Aegean, Black Sea, cross-braces) | 41/41 | 21,810 | 90,202 (TSB: 103,680 / 515,887; spill 222,385) | 171 % → 140 % |
 
-*Note stage 9:* simulation value with live damping: TSB-served volume **326,060 trucks/day** out of 515,887 total trucks/day; saved **282,278 trucks/day (−54.7 %)**, average load 171 % → 77 %.
+*Note stage 9:* simulation value with live damping and physical edge capacity (5,760 truck equiv./day per double track): TSB-served volume **103,680 trucks/day** out of 515,887 total trucks/day; saved **90,202 trucks/day (−17.5 %)**, average load 171 % → 140 %, 18 overloaded edges, spill **222,385 trucks/day**; 10 % rebound and 3,110 trucks/day funnel are included.
 
-*Note:* The base model figures above are static reference values. The interactive simulation (document 04) replaces them with deterministic graph flow, funnel effects, terminal backpressure and rebound; in the default stage 9 scenario with live damping, the simulation yields 171 % → 77 % average load and about 282,000 trucks/day saved.
+*Note stage 9:* simulation value with live damping and physical edge capacity (5,760 truck equiv./day per double track): TSB-served volume **103,680 trucks/day** out of 515,887 total trucks/day; saved **90,202 trucks/day (−17.5 %)**, average load 171 % → 140 %, 18 overloaded edges, spill **222,385 trucks/day**; 10 % rebound and 3,110 trucks/day funnel are included.
 
 ## 8. Motorway impact model and limits
 
@@ -108,3 +108,5 @@ For each motorway: `LKW_ohne = round(baseLkw × (1+annualGrowth)^(year−2026))`
 ## 10. Data model and limits
 
 `terminals.json` (41 hubs), `highways.json` (18 motorways), `baseline_infra.json` (7 rail, 10 waterways, 3 short-sea), `tsb_network.json` (11 pilots, 10 unfilled diamonds, 8 braces, 10 stages), plus `route_variants.json`, `cost_model.json`, `live_snapshot.json`, `nuts2_prosperity.geojson` and `sources.json`. Line geometries are corridor-level planning approximations, not final alignments.
+
+> **M7 framing: `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; the model deterministically tests routing, bundling, physical edge capacity, bottlenecks and backpressure.**

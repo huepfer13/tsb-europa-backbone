@@ -151,3 +151,5 @@ Le modèle est une **approximation du flux de puissance DC** avec des capacités
 | `scripts/fetch_live_power.py` | `power_snapshot` dans `data/live_snapshot.json` incl. repli | `src_20` |
 | `js/power_simulation.js` | flux B-theta, couplage sectoriel, écrêtement, redispatching, N-1 | `src_01`, `src_18`, `src_20`, `src_21`, `src_22` |
 | `docs/07_Stromverbund_und_HGUE_Simulation.md` | ce document | – |
+
+> **Cadrage M7 : `reliefRules` et `tsbShiftPct` sont des entrées exogènes de report modal (scénario), pas un modèle endogène de demande, de choix d’itinéraire ou d’élasticité ; le modèle teste de manière déterministe routage, groupement, capacité physique des arêtes, goulets et contre-pression.**

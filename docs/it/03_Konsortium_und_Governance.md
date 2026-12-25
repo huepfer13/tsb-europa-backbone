@@ -190,3 +190,7 @@ Per contributo: `P_energy = units × energy_factor(attore) × early_bonus(mesi) 
 4. **Preparare il finanziamento pilota** per P1, P4a, P4b e il super-nodo Norimberga/Feucht; verificare la domanda CEF e il quadro di sostegno nazionale.
 5. **Avviare il concetto di dati e monitoraggio** con Autobahn GmbH, DB InfraGO, porti e Länder, affinché ogni fase di espansione resti misurabile.
 6. **Istituzionalizzare il dialogo con la Svizzera** e concordare standard transfrontalieri con UE/TEN-T.
+
+> **Inquadramento M7: `reliefRules` e `tsbShiftPct` sono input esogeni di trasferimento modale (scenario), non un modello endogeno di domanda, scelta di percorso o elasticità; il modello verifica deterministicamente routing, aggregazione, capacità fisica degli archi, colli di bottiglia e contropressione.**
+
+> **Artefatti governance/legali (non consulenza legale): `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.**
