@@ -89,6 +89,34 @@ Konsortium / Trägerversammlung (Verlader, Operatoren, öffentliche Hand, Techno
 5. **Sicherheit zuerst:** Eigene Sicherheitsbehörde bzw. anerkannte Prüfstelle, unabhängige Unfalluntersuchung, regelmäßige Audits.
 6. **Subsidiarität und Bürgerbeteiligung:** Frühzeitige Öffentlichkeitsbeteiligung auf Ebene der Länder und Regionen, verbindliche Beschwerde- und Dialogformate.
 
+### 3.1 Europäische Genossenschaft (SCE), Sacheinlagen und zweistufige Beteiligung
+
+Als Eigentümer- und Beteiligungshülle für Trassenrechte, Sacheinlagen und Kapital wird eine **Europäische Genossenschaft (SCE)** vorgeschlagen; die Trennung von Netzbetrieb, Technologie und Betrieb (Ziff. 2.1) bleibt erhalten. Das Modell ist in `data/cooperative_model.json` parametrisiert, in `js/cooperative_model.mjs` deterministisch gerechnet und über `tests/cooperative_model.test.mjs` geprüft; die Verteilungs- und Kostenlogik ist in `docs/05` Abschnitt 5.1 dokumentiert. Alle Werte sind **[Modellannahme]**, keine Rechts- oder Steuerberatung.
+
+**Tausch- und Beteiligungsmatrix (Sacheinlage statt Cash-Berg):**
+
+| Akteursgruppe | Einlage (Tausch/Beitrag) | Gegenleistung (Genossenschaftsanteile) | Ökonomischer Effekt |
+|---|---|---|---|
+| Anwohner, Landwirte, Gemeinden | Grunddienstbarkeit / Erbbaurecht für Stützenstandorte und Kabeltrasse (kein vollständiger Landverlust) | Standort-Anteile am jeweiligen Streckensegment (Säulen-Anteil) | Sofortige Akzeptanz; dauerhafte Beteiligung statt einmaliger Enteignungsentschädigung; Felder unter dem Fahrweg weitgehend nutzbar |
+| Speditionen und Verlader | Vorab-Kapazitätsabnahme, Kapital oder Terminalflächen | Korridor-/Säulen-Anteile plus nutzungsabhängige Rückvergütung über den Güter-Topf | Sichert Grundauslastung ab Tag 1; senkt Nachfragerisiko für Banken; eigene und Konkurrenzfahrten partizipieren diskriminierungsfrei |
+| ÜNB und Energieversorger | Mitnutzung von Umspannwerken, Netzanschlusspunkten und HGÜ-Technik | Multi-Utility-Anteile (Energie-Topf, gekoppelt an Durchleitungs- und Redispatch-Vermeidungserlöse) | Verankert die Stromverbund-Kopplungsrente direkt in der Eigentümerstruktur; getrennte Rechnungslegung bleibt erhalten |
+| Bund, Länder, DB InfraGO | Bestandstrassen-Randstreifen (Autobahn-/Bahn-Korridore), Planungsrecht, Bürgschaften | Backbone-Ankeranteile (nachrangig oder gedeckelt) | Hebelt privates Kapital ohne reine Subventionslogik; wahrt öffentliches Interesse und Korridorkontrolle |
+| EIB, KfW, Geschäftsbanken | Bau-Liquidität für Stahl, Beton, Linearmotor und 525-kV-Kabel | Vorzugsanteile / grüne Infrastruktur-Anleihen ohne Engpass-Aufschlag | Sacheinlagen und Trassenrechte erhöhen Eigenkapital- und Sicherheitenbasis; günstigere langfristige Zinskonditionen |
+
+**Zwei-Stufen-Pool gegen Cherry-Picking:** Jedes Segment führt ein eigenes Leistungs- und Kostenkonto (`R_s = Güter-Nettoerlös_s + Energie-Nettoerlös_s`, gespeist aus dem bestehenden `cost_ledger`). Der **Direkt-Anteil** beträgt 60–70 % (Default 65 %) und fließt proportional zu den Energie-/Güter-Punkten an die Säulen des Segments. Der **Netz-Ausgleichspool** beträgt 30–40 % (Default 35 %) und wird als gemeinsame Backbone-Dividende nach Gesamtpunkten an alle Anteile ausgeschüttet; hochrentable Korridore tragen teure Kunstbauwerke, Brücken und Alpenquerungen solidarisch mit, ohne den lokalen Leistungsanreiz aufzuheben. Die Summe der Ausschüttungen bleibt exakt erhalten (`Pool-Beitrag = pool_share × max(0, R_s)`; `Direkt-Netto = R_s − Pool-Beitrag`); ein Segment mit Erlösen, aber ohne Punkte, wird nicht stillschweigend unverteilt gelassen.
+
+**Zweigeteiltes Punktesystem (Energie- vs. Güter-Topf):**
+- **A. Energie-Topf (Grundlast):** HGÜ-Durchleitung, Redispatch-Vermeidung und Fahrweg-PV; sehr stabil, kaum Verschleiß, planbare Grundrendite; vorrangig für Grundstückseigentümer, Kommunen, ÜNB und öffentliche Anker.
+- **B. Güter-Topf (Performance):** TSB-Maut pro Container/km, Express-Slots und auslastungsabhängige Erlöse; höheres Upside, höhere Instandhaltung; Schwerpunkt für Speditionen, Verlader und Infrastruktur-Investoren.
+
+Pro Beitrag gilt: `P_energy = units × energy_factor(Akteur) × early_bonus(Monate)` und `P_goods = units × goods_factor(Akteur) × early_bonus(Monate)`. Standardfaktoren: Grundeigentümer Energie 2,5 (Bandbreite 2,0–2,5), Güter 1,0 (volle Beteiligung); Speditionen Energie 0,5, Güter 1,5 (Bandbreite 1,3–1,5); ÜNB Energie 1,6, Güter 0,5; öffentliche Anker 1,0/1,0 nachrangig/gedeckelt; reines Finanzkapital 1,0/1,0 ohne Knappheitsaufschlag. **Schnellausbau-Bonus (Anti-Holdout):** +25 % bis 6 Monate, +10 % bis 12 Monate, danach 0; der erste Ermöglicher erhält mehr als der letzte Blockierer. Die Grundrendite der Land-Punkte genießt im Energie-Topf Vorrang (Prioritätsstufe 1) vor reinen Finanzinvestoren (Stufe 4).
+
+**Eigene-Säule-Prinzip:** Jeder Stützpfosten hat eine eindeutige ID; Grundstückseigentümer können sich ihre Säule direkt zuordnen lassen und im Dashboard Container/Tag und MWh/Tag live sehen. Wirtschaftlich erhalten sie den Ertragsanteil, technisch und rechtlich bleiben Betrieb, Wartung, Sicherheit und Versicherung vollständig bei der SCE (keine Instandhaltungshaftung des Eigentümers). Die Inanspruchnahme beschränkt sich auf die kleine Stützen-Grundfläche und das Überspannungsrecht; die landwirtschaftliche Nutzung unter dem Fahrweg bleibt weitgehend möglich.
+
+**Speditionen, Open Access und Wettbewerb:** Speditionen erhalten ihre Rendite und Rückvergütung für eigene Fahrten über die Güter-Punkte; Konkurrenzfahrten zahlen die reguläre, veröffentlichte und diskriminierungsfreie Open-Access-Maut, die in den Güter-Topf des Segments fließt. Es gibt keine Exklusivrechte an Säulen oder Korridoren; Rückvergütungen laufen ausschließlich über die Güter-Punkte (keine parallele Rückvergütungsausgabe). Diskriminierungsfreier Zugang, getrennte Rechnungslegung und transparente Mautregeln sind Voraussetzung für CEF-/TEN-T-Förderfähigkeit.
+
+**Rechts- und Beihilferahmen (Prüfvorbehalt):** Strukturierung als SCE nach Verordnung (EG) Nr. 1435/2003 und nationalem Genossenschaftsrecht; Dienstbarkeit/Erbbaurecht statt Landverkauf; Beihilfeprüfung nach Art. 107 AEUV, GBER/DAFI/de-minimis für Bürgschaften, Flächenüberlassung und nachrangige Ankeranteile; marktkonforme Vergütung, getrennte Rechnungslegung und offene Ausschreibungen. Das Modell ist ein Prüfkonzept und **keine Rechtsberatung**; SCE-Statut, Verträge, Steuer- und Beihilfefragen sind durch externe Counsel und das Beihilfereferat zu prüfen (offene Punkte in `data/cooperative_model.json`).
+
 ## 4. Finanzierung und Geschäftsmodell
 
 | Instrument | Quelle | Zweck |

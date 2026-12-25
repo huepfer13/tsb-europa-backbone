@@ -37,13 +37,18 @@ jobs:
           node --check js/simulation.js
           node --check js/power_core.mjs
           node --check js/power_simulation.js
+          node --check js/cooperative_model.mjs
           node --check js/app.js
           node --check js/paper.js
           node --check scripts/build_power_umd.mjs
           node --check tests/power_simulation.test.mjs
+          node --check tests/cooperative_model.test.mjs
 
       - name: UMD-Adapter-Drift prüfen (Single Source of Truth)
         run: node scripts/build_power_umd.mjs --check
+
+      - name: SCE-Genossenschaftsmodell Tests (Welle 4)
+        run: node --test tests/cooperative_model.test.mjs
 
       - name: M2-Stromkern Tests (Diskontsatz 1,8 %)
         env:

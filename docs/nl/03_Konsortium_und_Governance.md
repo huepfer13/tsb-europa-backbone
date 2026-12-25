@@ -89,6 +89,34 @@ Consortium / dragersvergadering (verladers, exploitanten, overheid, technologie)
 5. **Veiligheid eerst:** Eigen veiligheidsinstantie of erkende keuringsinstantie, onafhankelijk ongevalonderzoek, regelmatige audits.
 6. **Subsidiariteit en burgerparticipatie:** Vroegtijdige publieksparticipatie op het niveau van deelstaten en regio's, bindende klachten- en dialoogformaten.
 
+### 3.1 Europese coöperatie (SCE), inbreng in natura en tweestapsdeelname
+
+Als eigendoms- en deelnemingsvehikel voor tracérechten, inbreng in natura en kapitaal wordt een **Europese coöperatie (SCE)** voorgesteld; de scheiding van netbeheer, technologie en exploitatie (punt 2.1) blijft behouden. Het model is geparametriseerd in `data/cooperative_model.json`, deterministisch berekend in `js/cooperative_model.mjs` en geverifieerd door `tests/cooperative_model.test.mjs`; de distributie- en kostenlogica staat in `docs/05` sectie 5.1. Alle waarden zijn **[Modelaanname]**, geen juridisch of fiscaal advies.
+
+**Ruil- en deelnemingsmatrix (inbreng in natura in plaats van een cashberg):**
+
+| Acteursgroep | Inbreng (ruil/bijdrage) | Tegenprestatie (coöperatieve aandelen) | Economisch effect |
+|---|---|---|---|
+| Omwonenden, boeren, gemeenten | Erfdienstbaarheid / erfpacht voor steunpunten en kabeltracé (geen volledig landverlies) | Locatieaandelen in het betreffende tracésegment (pilaaraandeel) | Directe acceptatie; duurzame deelname in plaats van eenmalige onteigeningsvergoeding; akkers onder de baan grotendeels bruikbaar |
+| Expediteurs en verladers | Voorafgaande capaciteitsafname, kapitaal of terminalgrond | Corridor-/pilaaraandelen plus gebruiksafhankelijke teruggave via het goederenpot | Zekerstellt basisbezetting vanaf dag 1; verlaagt vraagrisico voor banken; eigen en concurrerend verkeer participeren zonder discriminatie |
+| TSB's en energiebedrijven | Medegebruik van stations, netaansluitpunten en HVDC-techniek | Multi-utility-aandelen (energiepot, gekoppeld aan transport- en redispatch-vermijdingsopbrengsten) | Verankert de koppelingsrente van het stroomnet direct in de eigendomsstructuur; gescheiden boekhouding blijft |
+| Bond, deelstaten, DB InfraGO | Randstroken bestaande tracés (snelweg/spoor), planningsrechten, garanties | Backbone-ankeraandelen (achtergesteld of gecapt) | Hefboomt privaat kapitaal zonder pure subsidielogica; waarborgt openbaar belang en corridorcontrole |
+| EIB, KfW, commerciële banken | Bouwliquiditeit voor staal, beton, lineaire motor en 525 kV-kabels | Preferente aandelen / groene infrastructuurobligaties zonder schaarstepremie | Inbreng in natura en tracérechten vergroten eigen vermogen en zekerhedenbasis; lagere langetermijnrentes |
+
+**Tweestaps-pool tegen cherry-picking:** Elk segment houdt een eigen prestatie- en kostenrekening (`R_s = netto goederenopbrengst_s + netto energieopbrengst_s`, gevoed uit de bestaande `cost_ledger`). Het **directe aandeel** is 60–70 % (standaard 65 %) en vloeit naar rato van energie-/goederenpunten naar de pilaren van het segment. De **netwerkuitlevingspool** is 30–40 % (standaard 35 %) en wordt als gemeenschappelijk backbone-dividend naar alle aandelen volgens totaalpunten verdeeld; hoogrenderende corridors dragen dure kunstwerken, bruggen en Alpenovergangen solidair bij zonder de lokale prestatieprikkel te vernietigen. De som van uitkeringen blijft exact behouden (`poolbijdrage = pool_share × max(0, R_s)`; `direct netto = R_s − poolbijdrage`); een segment met opbrengsten maar zonder punten wordt niet stilzwijgend onverdeeld gelaten.
+
+**Tweedelig puntensysteem (energiepot vs. goederenpot):**
+- **A. Energiepot (basislast):** HVDC-transport, vermijding van redispatch en PV op de baan; zeer stabiel, weinig slijtage, voorspelbaar basisrendement; prioriteit voor grondeigenaren, gemeenten, TSB's en publieke ankers.
+- **B. Goederenpot (prestatie):** TSB-tol per container-km, expressslots en bezettingsafhankelijke opbrengsten; hoger upsidopotentieel, hoger onderhoud; focus op expediteurs, verladers en infrastructuurinvesteerders.
+
+Per bijdrage: `P_energy = units × energy_factor(actor) × early_bonus(maanden)` en `P_goods = units × goods_factor(actor) × early_bonus(maanden)`. Standaardfactoren: grondeigenaren energie 2,5 (bandbreedte 2,0–2,5), goederen 1,0 (volledige deelname); expediteurs energie 0,5, goederen 1,5 (bandbreedte 1,3–1,5); TSB's energie 1,6, goederen 0,5; publieke ankers 1,0/1,0 achtergesteld/gecapt; puur financieel kapitaal 1,0/1,0 zonder schaarstepremie. **Snelbouwbonus (anti-holdout):** +25 % tot 6 maanden, +10 % tot 12 maanden, daarna 0; de eerste mogelijkmaker krijgt meer dan de laatste blokkeerder. Het basisrendement van landpunten heeft prioriteit in de energiepot (niveau 1) vóór pure financiële investeerders (niveau 4).
+
+**Eigen-pilaarprincipe:** Elke steunpilaar heeft een unieke ID; grondeigenaren kunnen hun pilaar direct toewijzen en in het dashboard live containers/dag en MWh/dag zien. Economisch ontvangen zij het opbrengstaandeel; technisch en juridisch blijven exploitatie, onderhoud, veiligheid en verzekering volledig bij de SCE (geen onderhoudsaansprakelijkheid van de eigenaar). De inbeslagname beperkt zich tot het kleine pilaarvoetprint en het overhangrecht; agrarisch gebruik onder de baan blijft grotendeels mogelijk.
+
+**Expediteurs, Open Access en concurrentie:** Expediteurs ontvangen hun rendement en teruggave voor eigen ritten via de goederenpunten; concurrerend verkeer betaalt de reguliere, gepubliceerde, niet-discriminerende Open Access-tol, die in de goederenpot van het segment vloeit. Er zijn geen exclusieve rechten op pilaren of corridors; teruggaven lopen uitsluitend via goederenpunten (geen parallelle teruggave-uitgave). Niet-discriminerende toegang, gescheiden boekhouding en transparante tolregels zijn voorwaarden voor CEF/TEN-T-subsidiabiliteit.
+
+**Juridisch en staatssteunkader (onder voorbehoud van toetsing):** Structuur als SCE volgens Verordening (EG) nr. 1435/2003 en nationaal coöperatief recht; erfdienstbaarheid/erfpacht in plaats van grondverkoop; staatssteuntoets volgens art. 107 VWEU, GBER/DAFI/de-minimis voor garanties, grondbeschikbaarstelling en achtergestelde ankeraandelen; marktconforme vergoeding, gescheiden boekhouding en open aanbestedingen. Het model is een toetsingsconcept en **geen juridisch advies**; SCE-statuten, contracten, fiscale en staatssteunkwesties vereisen externe advocaten en de staatssteunafdeling (open punten in `data/cooperative_model.json`).
+
 ## 4. Financiering en bedrijfsmodel
 
 | Instrument | Bron | Doel |

@@ -66,6 +66,34 @@ Consortium / owners' assembly (shippers, operators, public sector, technology)
 
 **Governance principles:** non-discriminatory access with published access and pricing rules; annual network report on demand, availability, relief, costs, safety and complaints; separate accounts for infrastructure, operations, energy and technology; independent dispute resolution; safety first with independent audits; early public participation and local dialogue.
 
+### 3.1 European Cooperative Society (SCE), contributions in kind and two-stage participation
+
+A **European Cooperative Society (SCE)** is proposed as the ownership and participation vehicle for corridor rights, contributions in kind and capital; the separation of network operation, technology and operations (Section 2.1) is preserved. The model is parameterised in `data/cooperative_model.json`, computed deterministically in `js/cooperative_model.mjs` and verified by `tests/cooperative_model.test.mjs`; the distribution and cost logic is documented in `docs/05` Section 5.1. All values are **[Model assumption]**, not legal or tax advice.
+
+**Contribution and participation matrix (assets in kind instead of a cash mountain):**
+
+| Actor group | Contribution (swap/contribution) | Consideration (cooperative shares) | Economic effect |
+|---|---|---|---|
+| Residents, farmers, municipalities | Easement / heritable building right for pillar sites and cable route (no full land loss) | Site shares in the respective corridor segment (pillar share) | Immediate acceptance; lasting participation instead of one-off expropriation compensation; fields under the guideway remain largely usable |
+| Freight forwarders and shippers | Advance capacity commitment, capital or terminal land | Corridor/pillar shares plus usage-based rebate through the goods pot | Secures base utilisation from day one; lowers demand risk for banks; own and competitor traffic participate without discrimination |
+| TSOs and energy utilities | Shared use of substations, grid connection points and HVDC technology | Multi-utility shares (energy pot, linked to transmission and redispatch-avoidance revenues) | Anchors the power-grid coupling rent directly in the ownership structure; separate accounting remains intact |
+| Federal government, states, DB InfraGO | Existing corridor fringe strips (motorway/rail corridors), planning rights, guarantees | Backbone anchor shares (subordinated or capped) | Leverages private capital without pure subsidy logic; safeguards public interest and corridor control |
+| EIB, KfW, commercial banks | Construction liquidity for steel, concrete, linear motor and 525 kV cables | Preferred shares / green infrastructure bonds without scarcity premium | Contributions in kind and corridor rights increase equity and collateral base; lower long-term interest terms |
+
+**Two-stage pool against cherry-picking:** Each segment keeps its own performance and cost account (`R_s = goods net revenue_s + energy net revenue_s`, fed from the existing `cost_ledger`). The **direct share** is 60–70 % (default 65 %) and flows in proportion to energy/goods points to the segment's pillars. The **network equalisation pool** is 30–40 % (default 35 %) and is distributed as a common backbone dividend to all shares according to total points; high-rent corridors carry expensive civil structures, bridges and Alpine crossings in solidarity without destroying local performance incentives. Total payouts are conserved exactly (`pool contribution = pool_share × max(0, R_s)`; `direct net = R_s − pool contribution`); a segment with revenue but no points is not silently left undistributed.
+
+**Two-part point system (energy vs. goods pot):**
+- **A. Energy pot (baseload):** HVDC transmission, redispatch avoidance and guideway PV; very stable, low wear, predictable base return; priority for landowners, municipalities, TSOs and public anchors.
+- **B. Goods pot (performance):** TSB toll per container-km, express slots and utilisation-dependent revenues; higher upside, higher maintenance; focus for forwarders, shippers and infrastructure investors.
+
+Per contribution: `P_energy = units × energy_factor(actor) × early_bonus(months)` and `P_goods = units × goods_factor(actor) × early_bonus(months)`. Default factors: landowners energy 2.5 (range 2.0–2.5), goods 1.0 (full participation); forwarders energy 0.5, goods 1.5 (range 1.3–1.5); TSOs energy 1.6, goods 0.5; public anchors 1.0/1.0 subordinated/capped; pure financial capital 1.0/1.0 without scarcity premium. **Early-construction bonus (anti-holdout):** +25 % up to 6 months, +10 % up to 12 months, then 0; the first enabler receives more than the last blocker. Land-point base return has priority in the energy pot (priority tier 1) ahead of pure financial investors (tier 4).
+
+**Own-pillar principle:** Every support pillar has a unique ID; landowners can assign "their" pillar directly and see live containers/day and MWh/day in the dashboard. Economically they receive the revenue share; technically and legally operation, maintenance, safety and insurance remain entirely with the SCE (no maintenance liability for the owner). Land use is limited to the small pillar footprint and overhead-line easement; agricultural use under the guideway remains largely possible.
+
+**Forwarders, open access and competition:** Forwarders receive their return and rebate for own trips through goods points; competitor traffic pays the regular published non-discriminatory open-access toll, which flows into the segment's goods pot. There are no exclusive rights to pillars or corridors; rebates run exclusively through goods points (no parallel rebate expense). Non-discriminatory access, separate accounting and transparent toll rules are prerequisites for CEF/TEN-T eligibility.
+
+**Legal and state-aid framework (subject to review):** Structure as an SCE under Regulation (EC) No 1435/2003 and national cooperative law; easement/heritable building right instead of land sale; state-aid review under Art. 107 TFEU, GBER/DAFI/de minimis for guarantees, land provision and subordinated anchor shares; market-conforming remuneration, separate accounting and open tenders. The model is a review concept and **not legal advice**; SCE statutes, contracts, tax and state-aid questions require external counsel and the state-aid unit (open issues in `data/cooperative_model.json`).
+
 ## 4. Financing and business model
 
 | Instrument | Source | Purpose |

@@ -96,6 +96,26 @@ De rekenmachine in het paper waardeert de P1-referentiecorridor over 60 jaar met
 - **Netto contante waarde (BCR):** **+360,6 mln. €** in het basisscenario. Met 25 % risicobuffer wordt de netto contante waarde (BCR) negatief (−1.160,8 mln. €); het project is dus gevoelig voor CAPEX, verleggingsquote en CO₂-prijs. Juist daardoor is de sensitiviteitsberekening transparant en bestand tegen kritiek.
 - **FRP-indeling:** De Autobahn GmbH plant voor 2025–2029 circa 60 % van haar totale behoefte voor louter instandhouding in; de instandhoudingsbehoefte groeit met +69 % ten opzichte van 2021–2025 (`src_06`). De vergelijking met de weg moet daarom langetermijnpaden voor instandhouding en externaliteiten meenemen, niet alleen de eerste investeringen.
 
+## 5.1 Coöperatieve distributie- en financieringslaag op de cost_ledger van Golf 2
+
+De SCE-laag (governance: `docs/03` sectie 3.1; parameters: `data/cooperative_model.json`; engine: `js/cooperative_model.mjs`; tests: `tests/cooperative_model.test.mjs`) is uitdrukkelijk een **distributie- en financieringslaag** op de jaarlijkse netto-opbrengstregels van de bestaande `cost_ledger` uit `js/power_core.mjs` — geen tweede, parallelle kostenadministratie. Elke ledgerregel heeft precies één dispositie:
+
+| Ledgerregel (`annual_mio_eur_per_year` of `pv_mio_eur`) | Dispositie | Gebruik in de coöperatie |
+|---|---|---|
+| `transport_benefit` | `goods_pot_netting` | Eenmaal in de goederenpot; vormt met `transport_opex` de netto-opbrengst |
+| `transport_opex` | `goods_pot_netting` | Enkele nettingpost in de goederenpot; geen tweede OPEX-aftrek |
+| `pv_energy_value` | `energy_pot` | Eenmaal in de energiepot; geen tweede PV-verdeling |
+| `tsb_capex` | `financing_reference_only` | Alleen financierings-/zekerhedenreferentie (contante waarde); geen deel van potten, pools of teruggaven |
+| `grid_redispatch_cost` | `excluded_system_cost` | Systeemkostenregel; niet verdeeld en niet dubbel in teruggaven geboekt |
+| `grid_eens_cost` | `excluded_system_cost` | Systeemkostenregel; niet verdeeld |
+| `shared_corridor_cost_synergy` | `excluded_cost_synergy` | Al opgenomen als kostensynergie in de Golf-2-ledger; geen extra uitkering of dubbeltelling |
+
+**Berekening (deterministisch, zonder parallelle kosten):** `G_net = transport_benefit + transport_opex`; `E_net = pv_energy_value`; voor segment `s`: `R_s = goods_ledger_share_s × G_net + energy_ledger_share_s × E_net` (som segmentaandelen per pot = 100 %). Tweestaps-pool: `Pool_s = pool_share × max(0, R_s)`, `Direct_net_s = R_s − Pool_s`; standaard 65 % direct / 35 % netwerkpool, guardrails 60–70 % / 30–40 %. Directe uitkering: `A_i,s = (P_energy_i,s / Σ_j P_energy_j,s) × E_direct,s + (P_goods_i,s / Σ_j P_goods_j,s) × G_direct,s`; netwerkpooldividend: `Pool_total × P_total_i / Σ_global P_total`. Punten: `P_energy = units × energy_factor(actor) × early_bonus(maanden)` en `P_goods = units × goods_factor(actor) × early_bonus(maanden)` (factoren, bandbreedtes en bonus in `data/cooperative_model.json`). Onderhoud/reserve zijn al begrepen in de bestaande OPEX/ledger-aanpak en worden niet opnieuw afgetrokken.
+
+**Anti-double-counting-guard en bewijs:** De `guard` controleert unieke dispositie, eenmalig gebruik van elke ledgerregel, uitsluiting van systeem-/CAPEX-/synergieregels van verdeling, pot- en poolconservering, poolgrenzen, niet-negatieve punten, Open Access, pilaarprincipe en financieringsscheiding. Mutatietests in `tests/cooperative_model.test.mjs` bewijzen: wijzigingen aan `grid_redispatch_cost`, `grid_eens_cost`, `shared_corridor_cost_synergy` en `tsb_capex` veranderen geen enkele uitkering; `pv_energy_value` werkt precies eenmaal alleen in de energiepot; `transport_opex` werkt precies eenmaal in de goederenpot; CAPEX blijft pure financieringsreferentie. Fault-injection (`ledger_double_count`, `pool_leak`, `open_access_exclusive`) laat de guard afgaan. In de referentiefixture (P1 met 150 km PV op de baan, 1,8 %): `G_net = 110,544`, `E_net = 19,950`, totaal `130,494 mln €`; netwerkpool `45,673 mln €`; directe aandelen P1 `56,430` en Alpenovergang `28,391 mln €`; solidariteitstransfer P1 `−3,104` / Alpen `+3,104 mln €` met behouden som.
+
+**Financieringslaag:** CAPEX (`tsb_capex` in de referentierun −3.675 mln € contante waarde) is uitsluitend zekerheids- en financieringsreferentie en wordt niet uitgekeerd. Indicatieve instrumenten (`[Modelaanname]`): SCE-aandelen/inbreng in natura (doel 35 %), preferente aandelen/groene infrastructuurobligaties zonder stemdominantie (40 %), achtergestelde/gecapte publieke ankeraandelen en garanties (15 %), CEF/TEN-T-subsidies (10 %). Ingebrachte erfdienstbaarheden, erfpachten en tracérechten versterken eigen vermogen en zekerhedenbasis voor EIB/KfW/projectobligaties maar vervangen geen bouwliquiditeit. Juridische en staatssteunpunten (SCE-verordening, art. 107 VWEU/GBER/DAFI, CEF/TEN-T Open Access, waardering van inbreng) staan in `docs/03` sectie 3.1 en `data/cooperative_model.json`; het is een structuurconcept, geen juridisch advies.
+
 ## 6. Grenzen en open punten
 
 - Alle CAPEX-waarden zijn planningsaannames; aanbestedingsresultaten en locatiespecifieke bodem-/natuurbeschermingstoetsen kunnen aanzienlijk afwijken. De spreiding 20–35 mln. €/km in de rekenmachine maakt dit risico zichtbaar.

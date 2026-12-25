@@ -17,6 +17,7 @@ Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbo
   - **Stromverbund & HGÜ (525 kV):** zuschaltbarer Layer mit Baseline-HGÜ (SuedLink, SuedOstLink, A-Nord/Ultranet, NordLink, NorNed, Baltic Cable, ALEGrO, INELFE), 380-kV-Grenzkuppelstellen, TSB-gekoppelten 525-kV-Kanten (2,0 GW/Kante, 1,0 MWp/km Fahrweg-PV) und Multi-Terminal-Konvertern; DC-Leistungsfluss (B-theta), 4 Lastszenarien (`live`, `wind_north`, `solar_south`, `dunkelflaute`), Sektorkopplung (TSB-Traktion, Portalkräne, MCS-Lader ↔ Fahrweg-PV + Terminal-Batterien), ehrliche Konverter-Sättigung/Curtailment (Warn-Magenta) und N-1-Click-to-Fail mit Live-Umverteilung.
   - **Trassenvarianten A/B/C** für P1, P2, P3 (Klick-Popups mit Länge, Steigung, CAPEX, Bauzeit, Planungsrecht, Quellen); Variante B ist als **geologisch-topologische Kontur-Trasse** mit `geology_advantage`, `tunnel_avoided_km` und `min_radius_used_m` ausgeprägt.
   - **Multi-Utility-Korridor:** PV am Fahrweg, HGÜ-Kofinanzierung (525 kV), Dark-Fiber-Pacht, punktuelle lokale Wärme/Anergienetze und neutrales Structural Health Monitoring – im Paper als Unterkapitel 5.1 und als zuschaltbare Rechner-Optionen.
+  - **SCE-Genossenschaftsmodell & Säulen-Punktesystem (Welle 4):** Sacheinlagen (Dienstbarkeit/Erbbaurecht, Kapazitätsabnahmen, Netzanschluss, Trassenrechte, Bau-Liquidität), Zwei-Stufen-Pool gegen Cherry-Picking (65 % direkt / 35 % Netzausgleich), getrennte Energie-/Güter-Töpfe, Schnellausbau-Bonus, „Eigene-Säule“-Prinzip, Open Access sowie EU-Beihilfe-/SCE-Prüfvorbehalt – deterministisch in `data/cooperative_model.json`, `js/cooperative_model.mjs` und `tests/cooperative_model.test.mjs`, dokumentiert in `docs/03` und `docs/05` (alle 7 Sprachen).
   - **NUTS-2-Wohlstandslayer** (279 Regionen, Eurostat GISCO + tgs00006) mit Umschalter „Ist-Wohlstand (BIP/KKS)“ / „TSB-Pull-Effekt (Delta)“.
   - **Konzept-Modal** mit den sieben Dokumenten aus `docs/` (Tabs inkl. Tab 07 „Stromverbund & HGÜ“, Markdown-Rendering, Esc/Tab-Fokusfalle).
   - **GeoJSON-Export** (`tsb_europa_backbone.geojson`) aller aktiven/sichtbaren Layer inkl. Simulations-, Entlastungs- und Stromverbundmetriken (`power_edge`, `power_converter`, `power_kpis`).
@@ -41,6 +42,7 @@ tsb-europa-backbone/
 │   ├── simulation.js                # Graph-, Backpressure-, Rebound-, N-1- & Gravitations-Engine
 │   ├── power_core.mjs               # Reiner ESM-Kern (M2/Welle 2): PTDF/B_red, LODF, EENS, Kosten-Ledger
 │   ├── power_simulation.js          # Autogenerierter UMD-/Browser-Adapter (Quelle: power_core.mjs)
+│   ├── cooperative_model.mjs        # SCE-Verteilungs-/Finanzierungsschicht auf dem Welle-2-Kosten-Ledger
 │   ├── app.js                       # Karten-Engine, URL-Parameter, Layer, Modal, Export
 │   ├── paper.js                     # Paper-Controller: Live-Werte, Fußnoten, Rechner, Lazy-Iframes
 │   └── i18n.js                      # i18n-Loader: Sprachen, Intl, Iframe-Sync
@@ -56,6 +58,7 @@ tsb-europa-backbone/
 │   ├── tsb_network.json             # Pilottrassen, 10 ungefüllte Makro-Rauten, Querstreben, 10 Stufen
 │   ├── route_variants.json          # 9 Trassenvarianten (P1/P2/P3 × A/B/C) inkl. source_ids
 │   ├── cost_model.json              # CAPEX/OPEX/TCO/NKI-Modell inkl. Rechner- & Multi-Utility-Parametern
+│   ├── cooperative_model.json       # SCE-Akteursmatrix, Zwei-Stufen-Pool, Energie-/Güter-Punkte, Rechts-/Beihilferahmen
 │   ├── power_grid.json              # Stromverbund: Zonen, Konverter, Baseline-HGÜ, 380-kV-Kupplungen, TSB-HGÜ (Stufe 1–9), 4 Lastszenarien
 │   ├── live_snapshot.json           # Live-Baustellen/Warnungen + Dämpfungsfaktoren + power_snapshot (Energy-Charts)
 │   ├── nuts2_prosperity.geojson     # 279 NUTS-2-Regionen mit BIP/KKS und Zentroiden
@@ -75,6 +78,9 @@ tsb-europa-backbone/
 │   ├── build_nuts2_data.py          # GISCO/Eurostat-NUTS-2-Builder (+ Fallback-Grid)
 │   ├── build_power_umd.mjs          # Deterministischer Core->UMD-Generator inkl. --check (CI-Drift-Gate)
 │   └── validate_i18n.py             # Deterministischer i18n-Validator (CI-Gate)
+├── tests/
+│   ├── power_simulation.test.mjs    # M2/Welle-2/Welle-3-Gates (PTDF, LODF, Ledger, UMD-Drift)
+│   └── cooperative_model.test.mjs   # Welle-4-Gates (SCE-Ledger-Bridge, Anti-Double-Counting, Pool, Open Access)
 ├── reference_map.html               # Lokale Referenzkarte (nicht im Deployment, per .gitignore ausgeschlossen)
 ├── .gitignore
 └── README.md

@@ -96,6 +96,26 @@ Kalkulator w dokumencie ocenia korytarz referencyjny P1 przez 60 lat ze stopą d
 - **Wartość bieżąca BCR:** **+360,6 mln €** w scenariuszu bazowym. Z 25 % buforem ryzyka wartość BCR staje się ujemna (−1 160,8 mln €); projekt jest zatem wrażliwy na CAPEX, wskaźnik przeniesienia i cenę CO₂. Właśnie to czyni rachunek wrażliwości odpornym na krytykę.
 - **Ujęcie FRP:** Autobahn GmbH planuje w latach 2025–2029 około 60 % całkowitego zapotrzebowania na samo utrzymanie; potrzeby utrzymaniowe rosną o +69 % wobec 2021–2025 (`src_06`). Porównanie z drogą musi zatem obejmować długoterminowe ścieżki utrzymania i kosztów zewnętrznych, nie tylko inwestycje pierwotne.
 
+## 5.1 Spółdzielcza warstwa dystrybucji i finansowania na cost_ledgerze fali 2
+
+Warstwa SCE (governance: `docs/03` sekcja 3.1; parametry: `data/cooperative_model.json`; silnik: `js/cooperative_model.mjs`; testy: `tests/cooperative_model.test.mjs`) jest wyraźnie **warstwą dystrybucji i finansowania** na rocznych wierszach przychodów netto istniejącego `cost_ledger` z `js/power_core.mjs` — nie drugą, równoległą rachunkowością kosztów. Każdy wiersz ledgeru ma dokładnie jedną dyspozycję:
+
+| Wiersz ledgeru (`annual_mio_eur_per_year` lub `pv_mio_eur`) | Dyspozycja | Zastosowanie w spółdzielni |
+|---|---|---|
+| `transport_benefit` | `goods_pot_netting` | Raz w funduszu towarowym; z `transport_opex` tworzy jego przychód netto |
+| `transport_opex` | `goods_pot_netting` | Jedna pozycja nettingowa w funduszu towarowym; brak drugiego odliczenia OPEX |
+| `pv_energy_value` | `energy_pot` | Raz w funduszu energii; brak drugiego podziału PV |
+| `tsb_capex` | `financing_reference_only` | Tylko odniesienie finansowe/zabezpieczeniowe (wartość bieżąca); nie jest częścią funduszy, poolu ani rabatów |
+| `grid_redispatch_cost` | `excluded_system_cost` | Wiersz kosztów systemowych; nie jest dzielony ani dwukrotnie księgowany w rabatach |
+| `grid_eens_cost` | `excluded_system_cost` | Wiersz kosztów systemowych; nie jest dzielony |
+| `shared_corridor_cost_synergy` | `excluded_cost_synergy` | Już ujęte jako synergia kosztowa w ledgerze fali 2; brak dodatkowej wypłaty lub podwójnego liczenia |
+
+**Obliczenie (deterministyczne, bez kosztów równoległych):** `G_net = transport_benefit + transport_opex`; `E_net = pv_energy_value`; dla odcinka `s`: `R_s = goods_ledger_share_s × G_net + energy_ledger_share_s × E_net` (udziały odcinków w każdym funduszu = 100 %). Dwustopniowy pool: `Pool_s = pool_share × max(0, R_s)`, `Direct_net_s = R_s − Pool_s`; domyślnie 65 % bezpośrednio / 35 % pool sieciowy, granice 60–70 % / 30–40 %. Wypłata bezpośrednia: `A_i,s = (P_energy_i,s / Σ_j P_energy_j,s) × E_direct,s + (P_goods_i,s / Σ_j P_goods_j,s) × G_direct,s`; dywidenda poolu sieciowego: `Pool_total × P_total_i / Σ_global P_total`. Punkty: `P_energy = units × energy_factor(aktor) × early_bonus(miesiące)` i `P_goods = units × goods_factor(aktor) × early_bonus(miesiące)` (czynniki, zakresy i bonus w `data/cooperative_model.json`). Konserwacja/rezerwa są już zawarte w istniejącym podejściu OPEX/ledger i nie są ponownie odejmowane.
+
+**Strażnik anty-double-counting i dowód:** `guard` sprawdza unikalną dyspozycję, jednokrotne użycie każdego wiersza, wykluczenie wierszy systemowych/CAPEX/synergii z podziału, konserwację funduszy i poolu, granice poolu, nieujemność punktów, Open Access, zasadę słupa i rozdział finansowania. Testy mutacyjne w `tests/cooperative_model.test.mjs` dowodzą: zmiany `grid_redispatch_cost`, `grid_eens_cost`, `shared_corridor_cost_synergy` i `tsb_capex` nie zmieniają żadnej wypłaty; `pv_energy_value` działa dokładnie raz tylko w funduszu energii; `transport_opex` działa dokładnie raz w funduszu towarowym; CAPEX pozostaje czystym odniesieniem finansowania. Fault-injection (`ledger_double_count`, `pool_leak`, `open_access_exclusive`) uruchamia guard. W fixture referencyjnym (P1 z 150 km PV na trasie, 1,8 %) otrzymujemy `G_net = 110,544`, `E_net = 19,950`, razem `130,494 mln €`; pool sieciowy `45,673 mln €`; udziały bezpośrednie P1 `56,430` i przeprawa alpejska `28,391 mln €`; transfer solidarnościowy P1 `−3,104` / Alpy `+3,104 mln €` przy zachowanej sumie.
+
+**Warstwa finansowania:** CAPEX (`tsb_capex` w biegu referencyjnym −3 675 mln € wartości bieżącej) jest wyłącznie odniesieniem zabezpieczeniowym i finansowym i nie jest wypłacany. Orientacyjne instrumenty (`[Założenie modelowe]`): udziały SCE/wkłady rzeczowe (cel 35 %), udziały uprzywilejowane/zielone obligacje infrastrukturalne bez dominacji głosów (40 %), podporządkowane/ograniczone publiczne udziały kotwiczne i poręczenia (15 %), dotacje CEF/TEN-T (10 %). Wniesione służebności, prawa zabudowy i prawa do tras wzmacniają bazę kapitału własnego i zabezpieczeń dla EIB/KfW/obligacji projektowych, ale nie zastępują płynności budowlanej. Punkty przeglądu prawnego i pomocy publicznej (rozporządzenie SCE, art. 107 TFUE/GBER/DAFI, Open Access CEF/TEN-T, wycena wkładów) są w `docs/03` sekcji 3.1 i `data/cooperative_model.json`; jest to koncepcja strukturalna, a nie porada prawna.
+
 ## 6. Granice i otwarte punkty
 
 - Wszystkie wartości CAPEX są założeniami planistycznymi; wyniki przetargów i badania gruntu/ochrony przyrody dla konkretnej lokalizacji mogą znacznie się różnić. Zakres 20–35 mln €/km w kalkulatorze czyni to ryzyko widocznym.

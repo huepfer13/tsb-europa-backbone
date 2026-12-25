@@ -89,6 +89,34 @@ Konsorcjum / zgromadzenie właścicieli (załadowcy, operatorzy, sektor publiczn
 5. **Bezpieczeństwo przede wszystkim:** Własny organ bezpieczeństwa lub uznana jednostka badawcza, niezależne badanie wypadków, regularne audyty.
 6. **Subsydiarność i udział obywateli:** Wczesny udział społeczeństwa na poziomie krajów związkowych i regionów, wiążące formaty skarg i dialogu.
 
+### 3.1 Europejska Spółdzielnia (SCE), wkłady rzeczowe i dwustopniowy udział
+
+Jako struktura właścicielska i udziałowa dla praw do korytarza, wkładów rzeczowych i kapitału proponuje się **Europejską Spółdzielnię (SCE)**; rozdział operatora sieci, technologii i eksploatacji (pkt 2.1) pozostaje zachowany. Model jest sparametryzowany w `data/cooperative_model.json`, deterministycznie liczony w `js/cooperative_model.mjs` i sprawdzany przez `tests/cooperative_model.test.mjs`; logika podziału i kosztów jest opisana w `docs/05` sekcji 5.1. Wszystkie wartości są **[Założenie modelowe]**, a nie poradą prawną ani podatkową.
+
+**Macierz wymiany i udziałów (wkład rzeczowy zamiast góry gotówki):**
+
+| Grupa aktorów | Wkład (wymiana/udział) | Świadczenie (udziały spółdzielcze) | Efekt ekonomiczny |
+|---|---|---|---|
+| Mieszkańcy, rolnicy, gminy | Służebność gruntowa / prawo zabudowy dla podstaw słupów i trasy kabla (bez pełnej utraty gruntu) | Udziały lokalizacyjne w danym odcinku (udział w słupie) | Natychmiastowa akceptacja; trwały udział zamiast jednorazowego odszkodowania wywłaszczeniowego; pola pod trasą pozostają w większości użytkowalne |
+| Spedytorzy i nadawcy | Zobowiązanie do odbioru przepustowości z góry, kapitał lub grunt terminala | Udziały korytarzowe/słupowe oraz rabat zależny od użytkowania przez fundusz towarowy | Zapewnia bazowe wykorzystanie od 1. dnia; obniża ryzyko popytu dla banków; własne i konkurencyjne przejazdy uczestniczą niedyskryminacyjnie |
+| OSP i koncerny energetyczne | Współkorzystanie ze stacji, punktów przyłączenia i techniki HVDC | Udziały multi-utility (fundusz energii, powiązany z przesyłem i unikaniem redysponowania) | Zakotwicza rentę sprzężenia sieci energetycznej w strukturze właścicielskiej; odrębna sprawozdawczość pozostaje |
+| Państwo, landy, DB InfraGO | Pasma skrajne istniejących tras (autostrady/kolei), prawa planistyczne, poręczenia | Udziały kotwiczne backbone (podporządkowane lub ograniczone) | Dźwignia kapitału prywatnego bez czystej dotacji; chroni interes publiczny i kontrolę korytarzy |
+| EIB, KfW, banki komercyjne | Płynność budowlana na stal, beton, silnik liniowy i kable 525 kV | Udziały uprzywilejowane / zielone obligacje infrastrukturalne bez premii za niedobór | Wkłady rzeczowe i prawa do tras zwiększają bazę kapitału własnego i zabezpieczeń; niższe długoterminowe odsetki |
+
+**Dwustopniowy pool przeciw cherry-pickingowi:** Każdy odcinek prowadzi własne konto wynikowe i kosztowe (`R_s = netto przychód towarowy_s + netto przychód energetyczny_s` z istniejącego `cost_ledger`). **Udział bezpośredni** wynosi 60–70 % (domyślnie 65 %) i płynie proporcjonalnie do punktów energii/towarów do słupów odcinka. **Sieciowy pool wyrównawczy** wynosi 30–40 % (domyślnie 35 %) i jest dzielony jako wspólna dywidenda backbone dla wszystkich udziałów według punktów całkowitych; rentowne korytarze solidarnie finansują drogie budowle inżynierskie, mosty i przeprawy alpejskie bez niszczenia lokalnej motywacji wynikowej. Suma wypłat jest ściśle zachowana (`wpłata do poolu = pool_share × max(0, R_s)`; `netto bezpośrednie = R_s − wpłata`); odcinek z przychodami bez punktów nie zostaje po cichu nierozdzielony.
+
+**Dwuczęściowy system punktów (fundusz energii vs. towarów):**
+- **A. Fundusz energii (obciążenie podstawowe):** przesył HVDC, unikanie redysponowania i PV na trasie; bardzo stabilny, małe zużycie, przewidywalna stopa bazowa; priorytet dla właścicieli gruntów, gmin, OSP i kotwic publicznych.
+- **B. Fundusz towarów (wydajność):** myto TSB za kontener/km, sloty ekspresowe i przychody zależne od wykorzystania; wyższy potencjał wzrostu i wyższa konserwacja; ukierunkowanie na spedytorów, nadawców i inwestorów infrastrukturalnych.
+
+Dla wkładu: `P_energy = units × energy_factor(aktor) × early_bonus(miesiące)` oraz `P_goods = units × goods_factor(aktor) × early_bonus(miesiące)`. Domyślne czynniki: właściciele gruntów energia 2,5 (zakres 2,0–2,5), towary 1,0 (pełny udział); spedytorzy energia 0,5, towary 1,5 (zakres 1,3–1,5); OSP energia 1,6, towary 0,5; kotwice publiczne 1,0/1,0 podporządkowane/ograniczone; czysty kapitał finansowy 1,0/1,0 bez premii za niedobór. **Bonus szybkiej budowy (anti-holdout):** +25 % do 6 miesięcy, +10 % do 12 miesięcy, potem 0; pierwszy umożliwiający otrzymuje więcej niż ostatni blokujący. Bazowy zwrot punktów gruntowych ma priorytet w funduszu energii (poziom 1) przed czystymi inwestorami finansowymi (poziom 4).
+
+**Zasada własnego słupa:** Każdy słup wsporczy ma unikalne ID; właściciele gruntów mogą przypisać swój słup bezpośrednio i widzieć w dashboardzie kontenery/dzień oraz MWh/dzień. Ekonomicznie otrzymują udział w przychodach, technicznie i prawnie eksploatacja, konserwacja, bezpieczeństwo i ubezpieczenie pozostają w całości przy SCE (brak odpowiedzialności właściciela za konserwację). Zajęcie ogranicza się do małej stopy słupa i służebności napowietrznej; rolnicze wykorzystanie pod trasą pozostaje w większości możliwe.
+
+**Spedytorzy, Open Access i konkurencja:** Spedytorzy otrzymują zwrot i rabat za własne przejazdy przez punkty towarowe; przejazdy konkurencji płacą regularne, publikowane, niedyskryminacyjne myto Open Access, które wpływa do funduszu towarowego odcinka. Nie ma wyłącznych praw do słupów ani korytarzy; rabaty działają wyłącznie przez punkty towarowe (bez równoległego wydatku na rabaty). Niedyskryminacyjny dostęp, odrębna sprawozdawczość i przejrzyste zasady myta są warunkiem kwalifikowalności CEF/TEN-T.
+
+**Ramy prawne i pomoc publiczna (zastrzeżenie przeglądu):** Struktura jako SCE według rozporządzenia (WE) nr 1435/2003 i prawa krajowego spółdzielni; służebność/prawo zabudowy zamiast sprzedaży gruntu; przegląd pomocy publicznej według art. 107 TFUE, GBER/DAFI/de minimis dla poręczeń, udostępnienia gruntów i podporządkowanych udziałów kotwicznych; wynagrodzenie rynkowe, odrębna sprawozdawczość i otwarte przetargi. Model jest koncepcją do przeglądu i **nie stanowi porady prawnej**; statut SCE, umowy, kwestie podatkowe i pomocowe wymagają zewnętrznych prawników i komórki pomocy publicznej (otwarte punkty w `data/cooperative_model.json`).
+
 ## 4. Finansowanie i model biznesowy
 
 | Instrument | Źródło | Cel |

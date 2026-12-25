@@ -96,6 +96,26 @@ Kalkulačka v dokumentu hodnotí referenční koridor P1 po dobu 60 let s diskon
 - **Současná hodnota BCR:** **+360,6 mil. €** v základním scénáři. S 25 % rizikovým bufferem se hodnota BCR stává zápornou (−1 160,8 mil. €); projekt je tedy citlivý na CAPEX, míru přesunu a cenu CO₂. Právě to činí výpočet citlivosti obhajitelně spolehlivým.
 - **Zařazení FRP:** Autobahn GmbH plánuje v letech 2025–2029 zhruba 60 % své celkové potřeby na pouhou údržbu; potřeba údržby roste o +69 % oproti 2021–2025 (`src_06`). Srovnání se silnicí proto musí zahrnovat dlouhodobé cesty údržby a externalit, nikoli jen první investice.
 
+## 5.1 Družstevní distribuční a finanční vrstva na cost_ledgeru vlny 2
+
+Vrstva SCE (governance: `docs/03` oddíl 3.1; parametry: `data/cooperative_model.json`; engine: `js/cooperative_model.mjs`; testy: `tests/cooperative_model.test.mjs`) je výslovně **distribuční a finanční vrstvou** na ročních čistých výnosových řádcích existujícího `cost_ledger` z `js/power_core.mjs` — nikoli druhé paralelní nákladové účetnictví. Každý řádek ledgeru má právě jednu dispozici:
+
+| Řádek ledgeru (`annual_mio_eur_per_year` nebo `pv_mio_eur`) | Dispozice | Použití v družstvu |
+|---|---|---|
+| `transport_benefit` | `goods_pot_netting` | Jednou ve zbožovém fondu; s `transport_opex` tvoří jeho čistý výnos |
+| `transport_opex` | `goods_pot_netting` | Jediná nettingová položka ve zbožovém fondu; žádný druhý odpočet OPEX |
+| `pv_energy_value` | `energy_pot` | Jednou v energetickém fondu; žádné druhé rozdělení FV |
+| `tsb_capex` | `financing_reference_only` | Pouze finanční/zajišťovací reference (současná hodnota); není součástí fondů, poolu ani slev |
+| `grid_redispatch_cost` | `excluded_system_cost` | Řádek systémových nákladů; není rozdělován ani dvakrát účtován ve slevách |
+| `grid_eens_cost` | `excluded_system_cost` | Řádek systémových nákladů; není rozdělován |
+| `shared_corridor_cost_synergy` | `excluded_cost_synergy` | Již zachyceno jako nákladová synergie v ledgeru vlny 2; žádná dodatečná výplata ani dvojí započtení |
+
+**Výpočet (deterministický, bez paralelních nákladů):** `G_net = transport_benefit + transport_opex`; `E_net = pv_energy_value`; pro úsek `s`: `R_s = goods_ledger_share_s × G_net + energy_ledger_share_s × E_net` (podíly úseků na každém fondu = 100 %). Dvoustupňový pool: `Pool_s = pool_share × max(0, R_s)`, `Direct_net_s = R_s − Pool_s`; výchozí 65 % přímo / 35 % síťový pool, mantinely 60–70 % / 30–40 %. Přímá výplata: `A_i,s = (P_energy_i,s / Σ_j P_energy_j,s) × E_direct,s + (P_goods_i,s / Σ_j P_goods_j,s) × G_direct,s`; dividenda síťového poolu: `Pool_total × P_total_i / Σ_global P_total`. Body: `P_energy = units × energy_factor(aktor) × early_bonus(měsíce)` a `P_goods = units × goods_factor(aktor) × early_bonus(měsíce)` (faktory, rozsahy a bonus v `data/cooperative_model.json`). Údržba/rezerva již jsou v existujícím OPEX/ledger přístupu obsaženy a neodečítají se znovu.
+
+**Anti-double-counting guard a důkaz:** `guard` kontroluje jedinečnou dispozici, jednorázové použití každého řádku, vyloučení systémových/CAPEX/synergických řádků z rozdělení, konzervaci fondů a poolu, meze poolu, nezápornost bodů, Open Access, princip pilíře a oddělení financování. Mutační testy v `tests/cooperative_model.test.mjs` dokazují: změny `grid_redispatch_cost`, `grid_eens_cost`, `shared_corridor_cost_synergy` a `tsb_capex` nemění žádnou výplatu; `pv_energy_value` působí právě jednou jen v energetickém fondu; `transport_opex` působí právě jednou ve zbožovém fondu; CAPEX zůstává čistě finanční referencí. Fault-injection (`ledger_double_count`, `pool_leak`, `open_access_exclusive`) spustí guard. V referenčním fixture (P1 s 150 km FV na trati, 1,8 %) vychází `G_net = 110,544`, `E_net = 19,950`, celkem `130,494 mil. €`; síťový pool `45,673 mil. €`; přímé podíly P1 `56,430` a alpský přechod `28,391 mil. €`; solidární transfer P1 `−3,104` / Alpy `+3,104 mil. €` při zachované sumě.
+
+**Finanční vrstva:** CAPEX (`tsb_capex` v referenčním běhu −3 675 mil. € současné hodnoty) je pouze zajišťovací a finanční referencí a není rozdělován. Indikativní nástroje (`[Modelový předpoklad]`): podíly SCE/vklady v naturáliích (cíl 35 %), prioritní podíly/zelené infrastrukturní dluhopisy bez hlasovací dominance (40 %), podřízené/zastropované veřejné kotvové podíly a záruky (15 %), dotace CEF/TEN-T (10 %). Vložená věcná břemena, práva stavby a práva k trasám posilují vlastní a zajišťovací základnu pro EIB/KfW/projektové dluhopisy, nenahrazují však stavební likviditu. Právní a dotační body (nařízení SCE, čl. 107 SFEU/GBER/DAFI, Open Access CEF/TEN-T, ocenění vkladů) jsou v `docs/03` oddílu 3.1 a `data/cooperative_model.json`; jde o strukturální koncept, nikoli právní poradenství.
+
 ## 6. Hranice a otevřené body
 
 - Všechny hodnoty CAPEX jsou plánovací předpoklady; výsledky výběrových řízení a průzkumy podloží/ochrany přírody specifické pro lokalitu se mohou výrazně lišit. Rozpětí 20–35 mil. €/km v kalkulačce toto riziko zviditelňuje.

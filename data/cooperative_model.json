@@ -1,0 +1,520 @@
+{
+  "schema_version": "1.0",
+  "title": "TSB Europa-Backbone – Europäische Genossenschaft (SCE), Sacheinlagen und zweigeteiltes Säulen-Punktesystem",
+  "status": "[Modellannahme] Governance-, Finanzierungs- und Verteilungsmodell; keine Rechtsberatung und keine abschließende beihilferechtliche Würdigung.",
+  "currency": "EUR",
+  "price_base_year": 2026,
+  "disclaimer": "Dieses Modell ist ein transparentes Struktur- und Prüfkonzept. SCE-Statut, Dienstbarkeits-/Erbbaurechtsverträge, steuerliche Behandlung, EU-Beihilferecht (Art. 107 AEUV, GBER/DAFI/de-minimis) und CEF-/TEN-T-Förderfähigkeit sind vor Umsetzung durch externe Rechtsberatung, nationale Aufsicht und ein Beihilfereferat zu prüfen.",
+  "ledger_bridge": {
+    "source": "cost_ledger",
+    "source_module": "js/power_core.mjs",
+    "source_run": "joint",
+    "no_parallel_cost_accounting": true,
+    "description": "Die Genossenschaft ist ausschließlich eine Verteilungs- und Finanzierungsschicht auf den jährlichen Netto-Erlöszeilen des bestehenden Welle-2-Kosten-Ledgers. Es werden keine zweiten CAPEX-, OPEX-, Redispatch-, EENS-, PV- oder Synergiekosten parallell berechnet.",
+    "eligible_lines": {
+      "goods_pot": [
+        "transport_benefit",
+        "transport_opex"
+      ],
+      "energy_pot": [
+        "pv_energy_value"
+      ]
+    },
+    "excluded_lines": {
+      "tsb_capex": "financing_reference_only",
+      "grid_redispatch_cost": "excluded_system_cost",
+      "grid_eens_cost": "excluded_system_cost",
+      "shared_corridor_cost_synergy": "excluded_cost_synergy"
+    },
+    "line_disposition": {
+      "transport_benefit": {
+        "disposition": "goods_pot_netting",
+        "direction": "+1",
+        "note": "Einmalig im Güter-Topf; bildet mit transport_opex den Netto-Erlös des Güter-Topfs."
+      },
+      "transport_opex": {
+        "disposition": "goods_pot_netting",
+        "direction": "+1",
+        "note": "Einmalige Netting-Position im Güter-Topf; keine zusätzliche OPEX-Abzugsparallele."
+      },
+      "pv_energy_value": {
+        "disposition": "energy_pot",
+        "direction": "+1",
+        "note": "Einmalig im Energie-Topf; keine zweite PV-Verteilung über Güter-Topf oder Rückvergütungen."
+      },
+      "tsb_capex": {
+        "disposition": "financing_reference_only",
+        "direction": "0",
+        "note": "Nur Finanzierungs-/Sicherheitenreferenz der SCE; kein Bestandteil der Verteilungs-Töpfe."
+      },
+      "grid_redispatch_cost": {
+        "disposition": "excluded_system_cost",
+        "direction": "0",
+        "note": "Wohlfahrtskosten-/Risikozeile des Netzes; wird nicht als Erlös verteilt und nicht doppelt in Rückvergütungen gebucht."
+      },
+      "grid_eens_cost": {
+        "disposition": "excluded_system_cost",
+        "direction": "0",
+        "note": "Wohlfahrtskosten-/Risikozeile; keine Verteilung über Töpfe, Anteile oder Rückvergütungen."
+      },
+      "shared_corridor_cost_synergy": {
+        "disposition": "excluded_cost_synergy",
+        "direction": "0",
+        "note": "Bereits im Welle-2-Ledger als Kostensynergie erfasst; keine zusätzliche Ausschüttung oder Doppelzählung."
+      }
+    },
+    "rules": [
+      "Jede Ledger-Zeile hat genau eine Disposition; keine Zeile wird in mehr als einem Topf, Pool oder Rebate-Mechanismus verwendet.",
+      "Der Güter-Topf nutzt transport_benefit + transport_opex genau einmal; der Energie-Topf nutzt pv_energy_value genau einmal.",
+      "CAPEX ist ausschließlich Finanzierungsreferenz und wird nicht ausgeschüttet.",
+      "Redispatch, EENS und shared_corridor_cost_synergy sind vom Verteilungsvolumen ausgeschlossen.",
+      "Instandhaltung und Rücklage sind im bestehenden OPEX-/Ledger-Ansatz bereits enthalten und werden hier nicht ein zweites Mal abgezogen."
+    ]
+  },
+  "asset_contribution_matrix": [
+    {
+      "actor_type": "landowner",
+      "actor_group_de": "Anwohner, Landwirte, Gemeinden",
+      "actor_group_en": "Residents, farmers, municipalities",
+      "contribution": "Grunddienstbarkeit / Erbbaurecht für Stützenstandorte und Kabeltrasse (kein vollständiger Landverlust)",
+      "consideration": "Standort-Anteile am jeweiligen Streckensegment (Säulen-Anteil)",
+      "economic_effect": "Sofortige Akzeptanz; dauerhafte Beteiligung statt einmaliger Enteignungsentschädigung; Felder unter dem Fahrweg weitgehend nutzbar",
+      "instruments": [
+        "beschränkte persönliche Dienstbarkeit",
+        "Erbbaurecht",
+        "Säulen-Anteil mit eindeutiger Pfosten-ID"
+      ]
+    },
+    {
+      "actor_type": "freight_forwarder",
+      "actor_group_de": "Speditionen und Verlader",
+      "actor_group_en": "Freight forwarders and shippers",
+      "contribution": "Vorab-Kapazitätsabnahme, Kapital oder Terminalflächen",
+      "consideration": "Korridor-/Säulen-Anteile plus nutzungsabhängige Rückvergütung über den Güter-Topf",
+      "economic_effect": "Sichert Grundauslastung ab Tag 1; senkt Nachfragerisiko für Banken; eigene und Konkurrenzfahrten partizipieren diskriminierungsfrei",
+      "instruments": [
+        "Kapazitätsabnahme-Vertrag",
+        "Genossenschaftsanteil",
+        "Open-Access-Maut",
+        "Rückvergütung über Güter-Punkte"
+      ]
+    },
+    {
+      "actor_type": "tso_utility",
+      "actor_group_de": "Übertragungsnetzbetreiber und Energieversorger",
+      "actor_group_en": "Transmission system operators and energy utilities",
+      "contribution": "Mitnutzung von Umspannwerken, Netzanschlusspunkten und HGÜ-Technik",
+      "consideration": "Multi-Utility-Anteile (Energie-Topf, gekoppelt an Durchleitungs- und Redispatch-Vermeidungserlöse)",
+      "economic_effect": "Verankert die Stromverbund-Kopplungsrente direkt in der Eigentümerstruktur; getrennte Rechnungslegung bleibt erhalten",
+      "instruments": [
+        "Netzanschluss-/Mitnutzungsvertrag",
+        "Multi-Utility-Anteil",
+        "Energie-Punkte"
+      ]
+    },
+    {
+      "actor_type": "public_anchor",
+      "actor_group_de": "Bund, Länder, DB InfraGO",
+      "actor_group_en": "Federal government, states, DB InfraGO",
+      "contribution": "Bestandstrassen-Randstreifen (Autobahn-/Bahn-Korridore), Planungsrecht, Bürgschaften",
+      "consideration": "Backbone-Ankeranteile (nachrangig oder gedeckelt)",
+      "economic_effect": "Hebelt privates Kapital ohne reine Subventionslogik; wahrt öffentliches Interesse und Kontrolle über Korridorstandards",
+      "instruments": [
+        "Trassenrechte / Mitnutzungsvereinbarung",
+        "nachrangiger Ankeranteil",
+        "Bürgschaft mit marktkonformer Vergütung"
+      ]
+    },
+    {
+      "actor_type": "financial_investor",
+      "actor_group_de": "EIB, KfW, Geschäftsbanken",
+      "actor_group_en": "EIB, KfW, commercial banks",
+      "contribution": "Bau-Liquidität für Stahl, Beton, Linearmotor und 525-kV-Kabel",
+      "consideration": "Vorzugsanteile / grüne Infrastruktur-Anleihen ohne Engpass-Aufschlag",
+      "economic_effect": "Sacheinlagen und Trassenrechte erhöhen die Eigenkapital- und Sicherheitenbasis; günstigere langfristige Zinskonditionen",
+      "instruments": [
+        "Vorzugsanteile ohne Stimmrechtsdominanz",
+        "grüne Infrastruktur-Anleihe",
+        "Projektfinanzierungs-Darlehen"
+      ]
+    }
+  ],
+  "two_stage_pool": {
+    "direct_share": 0.65,
+    "network_equalization_pool_share": 0.35,
+    "bounds": {
+      "direct_share": [
+        0.6,
+        0.7
+      ],
+      "network_equalization_pool_share": [
+        0.3,
+        0.4
+      ]
+    },
+    "formula": "R_s = G_netto_s + E_netto_s; Pool_Beitrag_s = pool_share * max(0, R_s); Direkt_Netto_s = R_s - Pool_Beitrag_s; Netzpool_Dividende_i = Pool_Total * P_Total_i / sum_j P_Total_j",
+    "purpose": "Direkt-Anteil belohnt hohe lokale Auslastung; der Netz-Ausgleichspool trägt teure Kunstbauwerke, Brücken und Alpenquerungen solidarisch mit, ohne den Leistungsanreiz vor Ort aufzuheben.",
+    "anti_cherry_picking_rule": "Hochrentable Korridore zahlen in den globalen Netzpool ein; alle Anteile partizipieren nach ihren Gesamtpunkten am Pool. Rosinenpickerei nur auf Top-Segmenten senkt den solidarischen Poolanteil und wird im Dashboard/Test explizit ausgewiesen."
+  },
+  "point_system": {
+    "formula_energy": "P_energy(i,s) = units_i * energy_factor(actor_type) * early_bonus_multiplier(signing_months)",
+    "formula_goods": "P_goods(i,s) = units_i * goods_factor(actor_type) * early_bonus_multiplier(signing_months)",
+    "distribution_formula": "A_i,s = (P_energy(i,s) / sum_j P_energy(j,s)) * E_netto_s + (P_goods(i,s) / sum_j P_goods(j,s)) * G_netto_s + Pool_Total * P_total_i / sum_global P_total",
+    "pots": {
+      "energy": {
+        "label_de": "A. Energie-Topf (Grundlast)",
+        "label_en": "A. Energy pot (baseload)",
+        "revenue_sources": [
+          "HGÜ-Durchleitung",
+          "Redispatch-Vermeidung",
+          "Fahrweg-PV"
+        ],
+        "risk_profile": "Sehr stabil, kaum Verschleiß, planbare Grundrendite",
+        "primary_target_groups": [
+          "landowner",
+          "tso_utility",
+          "public_anchor"
+        ]
+      },
+      "goods": {
+        "label_de": "B. Güter-Topf (Performance)",
+        "label_en": "B. Goods pot (performance)",
+        "revenue_sources": [
+          "TSB-Maut pro Container/km",
+          "Express-Slots",
+          "Auslastungsabhängige Erlöse"
+        ],
+        "risk_profile": "Auslastungsabhängig, höhere Instandhaltung, hohes Upside",
+        "primary_target_groups": [
+          "freight_forwarder",
+          "financial_investor",
+          "landowner"
+        ]
+      }
+    },
+    "actor_classes": {
+      "landowner": {
+        "label_de": "Grundstückseigentümer / Landwirte / Gemeinden",
+        "label_en": "Landowners / farmers / municipalities",
+        "energy_factor": 2.5,
+        "goods_factor": 1.0,
+        "factor_range": [
+          2.0,
+          2.5
+        ],
+        "primary_pot": "energy",
+        "priority_energy": true,
+        "priority_tier": 1,
+        "full_goods_participation": true,
+        "maintenance_liability": "SCE"
+      },
+      "freight_forwarder": {
+        "label_de": "Speditionen / Verlader",
+        "label_en": "Freight forwarders / shippers",
+        "energy_factor": 0.5,
+        "goods_factor": 1.5,
+        "factor_range": [
+          1.3,
+          1.5
+        ],
+        "primary_pot": "goods",
+        "priority_energy": false,
+        "priority_tier": 3,
+        "full_goods_participation": true,
+        "maintenance_liability": "SCE"
+      },
+      "tso_utility": {
+        "label_de": "ÜNB / Energieversorger",
+        "label_en": "TSOs / energy utilities",
+        "energy_factor": 1.6,
+        "goods_factor": 0.5,
+        "factor_range": [
+          1.4,
+          1.6
+        ],
+        "primary_pot": "energy",
+        "priority_energy": true,
+        "priority_tier": 2,
+        "full_goods_participation": true,
+        "maintenance_liability": "SCE"
+      },
+      "public_anchor": {
+        "label_de": "Bund / Länder / DB InfraGO",
+        "label_en": "Federal government / states / DB InfraGO",
+        "energy_factor": 1.0,
+        "goods_factor": 1.0,
+        "factor_range": [
+          1.0,
+          1.0
+        ],
+        "primary_pot": "balanced",
+        "priority_energy": false,
+        "priority_tier": 2,
+        "full_goods_participation": true,
+        "capped": true,
+        "subordinated": true,
+        "maintenance_liability": "SCE"
+      },
+      "financial_investor": {
+        "label_de": "Reines Finanzkapital / Banken",
+        "label_en": "Pure financial capital / banks",
+        "energy_factor": 1.0,
+        "goods_factor": 1.0,
+        "factor_range": [
+          1.0,
+          1.0
+        ],
+        "primary_pot": "balanced",
+        "priority_energy": false,
+        "priority_tier": 4,
+        "full_goods_participation": true,
+        "no_scarcity_premium": true,
+        "maintenance_liability": "SCE"
+      }
+    },
+    "early_signing_bonus": {
+      "description": "Anti-Holdout: Wer innerhalb der ersten Zeichnungsfrist unterschreibt, erhält einen zeitlich gestaffelten Punkte-Multiplikator.",
+      "schedule": [
+        {
+          "max_months": 6,
+          "multiplier": 1.25
+        },
+        {
+          "max_months": 12,
+          "multiplier": 1.1
+        },
+        {
+          "max_months": null,
+          "multiplier": 1.0
+        }
+      ]
+    }
+  },
+  "pillar_principle": {
+    "unique_pillar_id_required": true,
+    "landowner_direct_assignment_allowed": true,
+    "dashboard_metrics": [
+      "containers_per_day",
+      "mwh_per_day"
+    ],
+    "no_maintenance_liability_for_landowners": true,
+    "operation_maintenance_insurance_owner": "SCE",
+    "land_use_note": "Nur kleine Stützen-Grundfläche und Überspannungsrecht; landwirtschaftliche Nutzung unter dem Fahrweg bleibt weitgehend möglich."
+  },
+  "open_access": {
+    "mandatory": true,
+    "non_discriminatory": true,
+    "competitor_access_allowed": true,
+    "self_use_rebate_allowed": true,
+    "exclusive_pillar_rights_forbidden": true,
+    "cef_tent_compatibility_condition": "Diskriminierungsfreier Open Access, veröffentlichte Mautregeln und getrennte Rechnungslegung sind Voraussetzung für CEF-/TEN-T-Förderfähigkeit.",
+    "rebate_channel": "goods_pot_points",
+    "no_parallel_rebate_expense": true,
+    "rule": "Speditionen erhalten Rendite und genossenschaftliche Rückvergütung für eigene Fahrten über ihre Güter-Punkte; sie können Wettbewerber weder von der Strecke noch von den Säulen aussperren. Wettbewerber zahlen die reguläre Open-Access-Maut, die in den Güter-Topf des Segments fließt."
+  },
+  "financing_layer": {
+    "note": "[Modellannahme] Indikative Kapitalstruktur; Sacheinlagen und Trassenrechte verbessern die Eigenkapital- und Sicherheitenbasis, ersetzen aber keine Bau-Liquidität.",
+    "instruments": [
+      {
+        "id": "sce_equity",
+        "name_de": "SCE-Geschäftsanteile / Sacheinlagen",
+        "name_en": "SCE shares / contributions in kind",
+        "sources": [
+          "landowner",
+          "freight_forwarder",
+          "tso_utility",
+          "public_anchor"
+        ],
+        "claim": "ordinary_equity",
+        "target_share_pct": 35,
+        "security": "Dienstbarkeiten, Erbbaurechte, Korridor-/Säulenrechte, Cash-Komponenten"
+      },
+      {
+        "id": "preferred_shares",
+        "name_de": "Vorzugsanteile / grüne Infrastruktur-Anleihen",
+        "name_en": "Preferred shares / green infrastructure bonds",
+        "sources": [
+          "financial_investor"
+        ],
+        "claim": "preferred_non_voting",
+        "target_share_pct": 40,
+        "security": "Sicherheitenbasis aus eingebrachten Trassen- und Dienstbarkeitsrechten"
+      },
+      {
+        "id": "public_guarantees",
+        "name_de": "Bürgschaften / nachrangige Ankeranteile",
+        "name_en": "Guarantees / subordinated anchor shares",
+        "sources": [
+          "public_anchor"
+        ],
+        "claim": "subordinated_capped",
+        "target_share_pct": 15,
+        "security": "Marktkonforme Vergütung, gedeckelte Stimm-/Renditeanteile, Beihilfe-Prüfvorbehalt"
+      },
+      {
+        "id": "cef_grants",
+        "name_de": "CEF-/TEN-T-Zuschüsse",
+        "name_en": "CEF / TEN-T grants",
+        "sources": [
+          "public_anchor"
+        ],
+        "claim": "non_repayable_grant",
+        "target_share_pct": 10,
+        "security": "Zweckgebunden für grenzüberschreitende Abschnitte, Piloten und Knoten; Open-Access-Auflagen"
+      }
+    ],
+    "public_anchor_terms": {
+      "subordinated": true,
+      "capped": true,
+      "no_control_over_slot_allocation": true
+    },
+    "bank_terms": {
+      "preferred_non_voting": true,
+      "no_scarcity_premium": true,
+      "collateral_basis": "in-kind easements and corridor rights"
+    },
+    "cashflow_bridge": [
+      "Sacheinlagen senken Grunderwerbs-Cashbedarf und beschleunigen Genehmigungsverfahren.",
+      "Eingebrachte Land- und Trassenrechte dienen als reale Eigenkapital- und Sicherheitenbasis für EIB/KfW/Projektanleihen.",
+      "CapEx bleibt eine Finanzierungs-, keine Ausschüttungsgröße; Bau-Liquidität wird separat als Kapitalstock geführt."
+    ]
+  },
+  "legal_framework": {
+    "references": [
+      {
+        "id": "sce_regulation",
+        "citation": "Verordnung (EG) Nr. 1435/2003 über das Statut der Europäischen Genossenschaft (SCE)"
+      },
+      {
+        "id": "tfeu_state_aid",
+        "citation": "Art. 107 AEUV; Verordnung (EU) 651/2014 (GBER) und einschlägige DAFI-/de-minimis-/Bürgschaftsregeln"
+      },
+      {
+        "id": "ten_t_cef",
+        "citation": "TEN-T-Verordnung (EU) Nr. 1315/2013 und CEF-Verordnung (EU) Nr. 1316/2013 (Förderfähigkeit, Open Access)"
+      },
+      {
+        "id": "property_easement",
+        "citation": "Nationales Sachenrecht/Erbbaurecht und Dienstbarkeitsrecht (z. B. BGB §§ 1018 ff., 1094 ff.; ErbbauRG)"
+      }
+    ],
+    "safeguards": [
+      "Open Access und diskriminierungsfreie, veröffentlichte Maut-/Slot-Regeln",
+      "Getrennte Rechnungslegung von Netz, Betrieb, Energie und Technologielieferung",
+      "Marktkonforme Vergütung öffentlicher Bürgschaften/Ankeranteile und transparente Ausschreibungen",
+      "Keine Exklusivrechte an Säulen oder Korridoren; Wettbewerberzugang jederzeit möglich",
+      "Keine Doppelzählung von Sacheinlagen, Fördermitteln, Erlösen und Welle-2-Ledger-Zeilen",
+      "Vorab-Prüfung von SCE-Statut, Dienstbarkeitsverträgen und Beihilfen durch externe Rechtsberatung und Beihilfereferat"
+    ],
+    "open_issues": [
+      "Nationale Umsetzung der SCE-Verordnung und genossenschaftsrechtliche Zulassung von Sacheinlagen",
+      "Bewertung von Dienstbarkeiten/Erbbaurechten und steuerliche Behandlung der Anteilsausgabe",
+      "Beihilferechtliche Einordnung von Bürgschaften, Flächenüberlassung und nachrangigen Ankeranteilen",
+      "Sicherstellung der Open-Access- und CEF-/TEN-T-Konformität bei Maut- und Rückvergütungsregeln",
+      "Insolvenz- und Nachrangrangfolge von Vorzugsanteilen, Anleihen und Genossenschaftsanteilen"
+    ],
+    "disclaimer": "Keine Rechtsberatung; alle Aussagen sind Prüfhypothesen für Counsel, Aufsicht und Beihilfereferat."
+  },
+  "worked_example": {
+    "name": "Referenzsegment P1 (Rotterdam–Ruhrgebiet–Prag) vs. Alpenquerung (solidarischer Pool)",
+    "note": "[Modellannahme] Deterministisches Rechenbeispiel; die Segmentanteile am Güter-/Energie-Topf werden aus den jährlichen Netto-Erlöszeilen des cost_ledger gespeist.",
+    "segments": [
+      {
+        "id": "P1",
+        "name_de": "P1 / Rotterdam–Ruhrgebiet–Prag",
+        "name_en": "P1 / Rotterdam–Ruhr Area–Prague",
+        "goods_ledger_share": 0.65,
+        "energy_ledger_share": 0.75
+      },
+      {
+        "id": "ALPS",
+        "name_de": "Alpenquerung / Kunstbauwerke",
+        "name_en": "Alpine crossing / civil structures",
+        "goods_ledger_share": 0.35,
+        "energy_ledger_share": 0.25
+      }
+    ],
+    "pillars": [
+      {
+        "id": "P1-S001",
+        "segment_id": "P1",
+        "containers_per_day": 4200,
+        "mwh_per_day": 860
+      },
+      {
+        "id": "P1-S002",
+        "segment_id": "P1",
+        "containers_per_day": 3800,
+        "mwh_per_day": 740
+      },
+      {
+        "id": "ALPS-S001",
+        "segment_id": "ALPS",
+        "containers_per_day": 1900,
+        "mwh_per_day": 420
+      },
+      {
+        "id": "ALPS-S002",
+        "segment_id": "ALPS",
+        "containers_per_day": 1650,
+        "mwh_per_day": 360
+      }
+    ],
+    "contributions": [
+      {
+        "id": "c_land_p1",
+        "actor_type": "landowner",
+        "segment_id": "P1",
+        "pillar_id": "P1-S001",
+        "units": 100,
+        "signing_months": 3,
+        "contribution": "Grunddienstbarkeit/Erbbaurecht"
+      },
+      {
+        "id": "c_ff_p1",
+        "actor_type": "freight_forwarder",
+        "segment_id": "P1",
+        "pillar_id": "P1-S002",
+        "units": 80,
+        "signing_months": 2,
+        "contribution": "Vorab-Kapazitätsabnahme"
+      },
+      {
+        "id": "c_tso_p1",
+        "actor_type": "tso_utility",
+        "segment_id": "P1",
+        "pillar_id": "P1-S001",
+        "units": 50,
+        "signing_months": 4,
+        "contribution": "Netzanschluss-/Mitnutzung"
+      },
+      {
+        "id": "c_land_alps",
+        "actor_type": "landowner",
+        "segment_id": "ALPS",
+        "pillar_id": "ALPS-S001",
+        "units": 70,
+        "signing_months": 5,
+        "contribution": "Grunddienstbarkeit/Erbbaurecht"
+      },
+      {
+        "id": "c_public_alps",
+        "actor_type": "public_anchor",
+        "segment_id": "ALPS",
+        "pillar_id": "ALPS-S001",
+        "units": 60,
+        "signing_months": 10,
+        "contribution": "Bestandstrassen-Randstreifen/Bürgschaft"
+      },
+      {
+        "id": "c_bank_alps",
+        "actor_type": "financial_investor",
+        "segment_id": "ALPS",
+        "pillar_id": "ALPS-S002",
+        "units": 40,
+        "signing_months": 24,
+        "contribution": "Bau-Liquidität"
+      }
+    ]
+  }
+}

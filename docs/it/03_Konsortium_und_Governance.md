@@ -89,6 +89,34 @@ Consorzio / assemblea dei portatori (caricatori, operatori, mano pubblica, tecno
 5. **Sicurezza prima di tutto:** apposita autorità di sicurezza o organismo di verifica riconosciuto, indagine indipendente sugli incidenti, audit regolari.
 6. **Sussidiarietà e partecipazione dei cittadini:** partecipazione pubblica precoce a livello di Länder e regioni, format vincolanti di reclamo e dialogo.
 
+### 3.1 Società cooperativa europea (SCE), conferimenti in natura e partecipazione a due stadi
+
+Come veicolo proprietario e di partecipazione per diritti di tracciato, conferimenti in natura e capitale si propone una **Società cooperativa europea (SCE)**; la separazione tra gestione di rete, tecnologia ed esercizio (punto 2.1) resta invariata. Il modello è parametrizzato in `data/cooperative_model.json`, calcolato deterministicamente in `js/cooperative_model.mjs` e verificato da `tests/cooperative_model.test.mjs`; la logica di distribuzione e costi è documentata in `docs/05` sezione 5.1. Tutti i valori sono **[Ipotesi di modello]**, non consulenza legale o fiscale.
+
+**Matrice di scambio e partecipazione (conferimento in natura invece di una montagna di contante):**
+
+| Gruppo di attori | Conferimento (scambio/contributo) | Controprestazione (quote cooperative) | Effetto economico |
+|---|---|---|---|
+| Residenti, agricoltori, comuni | Servitù / diritto di superficie per sostegni e tracciato cavo (senza perdita completa del terreno) | Quote di sito nel rispettivo tratto (quota di pilone) | Accettazione immediata; partecipazione duratura invece di indennizzo espropriativo una tantum; campi sotto la sede restano in gran parte utilizzabili |
+| Spedizionieri e caricatori | Impegno anticipato di capacità, capitale o aree di terminal | Quote di corridoio/pilone più ristorno legato all'uso tramite il fondo merci | Garantisce utilizzazione di base dal primo giorno; riduce il rischio di domanda per le banche; traffici propri e concorrenti partecipano senza discriminazione |
+| TSO e utility energetiche | Uso condiviso di stazioni, punti di connessione e tecnologia HVDC | Quote multi-utility (fondo energia, legato a trasmissione e riduzione del redispatching) | Ancora la rendita di accoppiamento elettrico nella struttura proprietaria; contabilità separata mantenuta |
+| Stato, Länder, DB InfraGO | Strisce laterali di corridoi esistenti (autostrada/ferrovia), diritti di pianificazione, garanzie | Quote di ancoraggio backbone (subordinate o capped) | Leva sul capitale privato senza pura logica di sussidio; tutela interesse pubblico e controllo corridoi |
+| BEI, KfW, banche commerciali | Liquidità di costruzione per acciaio, calcestruzzo, motore lineare e cavi 525 kV | Azioni privilegiate / green infrastructure bond senza premio di scarsità | Conferimenti in natura e diritti di tracciato aumentano capitale proprio e base di garanzia; condizioni di interesse a lungo termine più basse |
+
+**Pool a due stadi contro il cherry-picking:** Ogni tratto tiene un proprio conto di prestazione e costi (`R_s = ricavo netto merci_s + ricavo netto energia_s`, alimentato dal `cost_ledger` esistente). La **quota diretta** è 60–70 % (default 65 %) e va in proporzione ai punti energia/merci ai piloni del tratto. Il **pool di perequazione di rete** è 30–40 % (default 35 %) ed è distribuito come dividendo backbone comune a tutte le quote secondo i punti totali; i corridoi ad alta rendita sostengono solidalmente grandi opere, ponti e attraversamenti alpini senza annullare l'incentivo locale alla prestazione. Il totale dei pagamenti è esattamente conservato (`contributo pool = pool_share × max(0, R_s)`; `netto diretto = R_s − contributo`); un tratto con ricavi ma senza punti non viene silenziosamente lasciato non distribuito.
+
+**Sistema di punti a due parti (fondo energia vs. merci):**
+- **A. Fondo energia (carico base):** trasmissione HVDC, evitamento del redispatching e FV sulla sede; molto stabile, bassa usura, rendimento base prevedibile; priorità a proprietari terrieri, comuni, TSO e ancore pubbliche.
+- **B. Fondo merci (prestazione):** pedaggio TSB per container-km, slot express e ricavi dipendenti dall'utilizzo; maggiore upside e manutenzione; focus su spedizionieri, caricatori e investitori infrastrutturali.
+
+Per contributo: `P_energy = units × energy_factor(attore) × early_bonus(mesi)` e `P_goods = units × goods_factor(attore) × early_bonus(mesi)`. Fattori predefiniti: proprietari energia 2,5 (intervallo 2,0–2,5), merci 1,0 (piena partecipazione); spedizionieri energia 0,5, merci 1,5 (intervallo 1,3–1,5); TSO energia 1,6, merci 0,5; ancore pubbliche 1,0/1,0 subordinate/capped; capitale finanziario puro 1,0/1,0 senza premio di scarsità. **Bonus costruzione rapida (anti-holdout):** +25 % fino a 6 mesi, +10 % fino a 12 mesi, poi 0; il primo abilitatore riceve più dell'ultimo bloccante. Il rendimento base dei punti terreni ha priorità nel fondo energia (livello 1) rispetto agli investitori finanziari puri (livello 4).
+
+**Principio del pilone proprio:** Ogni pilone di sostegno ha un ID univoco; i proprietari possono assegnare direttamente "il proprio" pilone e vedere in dashboard container/giorno e MWh/giorno. Economicamente ricevono la quota di ricavo; tecnicamente e giuridicamente esercizio, manutenzione, sicurezza e assicurazione restano interamente alla SCE (nessuna responsabilità di manutenzione del proprietario). L'occupazione si limita alla piccola fondazione del pilone e alla servitù aerea; l'uso agricolo sotto la sede resta in gran parte possibile.
+
+**Spedizionieri, Open Access e concorrenza:** Gli spedizionieri ricevono rendimento e ristorno per i propri tragitti tramite i punti merci; i traffici concorrenti pagano il pedaggio Open Access regolare, pubblicato e non discriminatorio, che alimenta il fondo merci del tratto. Non esistono diritti esclusivi su piloni o corridoi; i ristorni passano esclusivamente per i punti merci (nessuna spesa di ristorno parallela). Accesso non discriminatorio, contabilità separata e regole di pedaggio trasparenti sono prerequisiti per l'ammissibilità CEF/TEN-T.
+
+**Quadro giuridico e aiuti di Stato (soggetto a verifica):** Struttura come SCE ai sensi del regolamento (CE) n. 1435/2003 e del diritto cooperativo nazionale; servitù/diritto di superficie invece di vendita del terreno; verifica aiuti di Stato ai sensi dell'art. 107 TFUE, GBER/DAFI/de minimis per garanzie, messa a disposizione di terreni e quote di ancoraggio subordinate; remunerazione conforme al mercato, contabilità separata e gare aperte. Il modello è un concetto di verifica e **non è consulenza legale**; statuto SCE, contratti, fiscalità e aiuti richiedono consulenti esterni e l'unità aiuti di Stato (punti aperti in `data/cooperative_model.json`).
+
 ## 4. Finanziamento e modello di business
 
 | Strumento | Fonte | Scopo |

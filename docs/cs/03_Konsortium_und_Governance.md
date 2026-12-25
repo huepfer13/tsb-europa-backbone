@@ -89,6 +89,34 @@ Konsorcium / shromáždění nositelů (nakladatelé, operátoři, veřejný sek
 5. **Bezpečnost na prvním místě:** Vlastní bezpečnostní úřad, resp. uznaná zkušebna, nezávislé vyšetřování nehod, pravidelný audit.
 6. **Subsidiarita a účast občanů:** Včasná veřejná participace na úrovni spolkových zemí a regionů, závazné formáty stížností a dialogu.
 
+### 3.1 Evropská družstevní společnost (SCE), vklady v naturáliích a dvoustupňová účast
+
+Jako vlastnický a účastnický rámec pro práva k trase, vklady v naturáliích a kapitál se navrhuje **Evropská družstevní společnost (SCE)**; oddělení síťového provozu, technologie a provozu (bod 2.1) zůstává zachováno. Model je parametrizován v `data/cooperative_model.json`, deterministicky počítán v `js/cooperative_model.mjs` a ověřen v `tests/cooperative_model.test.mjs`; logika rozdělení a nákladů je popsána v `docs/05` oddílu 5.1. Všechny hodnoty jsou **[Modelový předpoklad]**, nikoli právní nebo daňové poradenství.
+
+**Matice směny a účasti (vklad v naturáliích místo hotovostní hory):**
+
+| Skupina aktérů | Vklad (směna/příspěvek) | Protihodnota (družstevní podíly) | Ekonomický efekt |
+|---|---|---|---|
+| Obyvatelé, zemědělci, obce | Věcné břemeno / právo stavby pro stožáry a kabelovou trasu (bez úplné ztráty půdy) | Podíly na lokalitě v příslušném úseku (podíl na pilíři) | Okamžitá akceptace; trvalá účast místo jednorázové náhrady za vyvlastnění; pole pod trasou zůstávají využitelná |
+| Spedice a zasílatelé | Předem sjednaný odběr kapacity, kapitál nebo plochy terminálu | Koridorové/pilířové podíly a sleva podle využití přes fond zboží | Zajišťuje základní vytížení od 1. dne; snižuje riziko poptávky pro banky; vlastní i konkurenční jízdy participují nediskriminačně |
+| PPS a energetické společnosti | Společné využití rozvoden, přípojných bodů a HVDC technologie | Multi-utility podíly (energetický fond, vázaný na přenos a odstraňování redispatch) | Ukotvuje rentu propojení elektrické sítě přímo ve vlastnické struktuře; oddělené účetnictví zůstává |
+| Stát, země, DB InfraGO | Okrajové pásy stávajících tras (dálnice/železnice), plánovací práva, záruky | Backbone kotvové podíly (podřízené nebo zastropované) | Páka na soukromý kapitál bez čisté dotace; chrání veřejný zájem a kontrolu koridorů |
+| EIB, KfW, obchodní banky | Stavební likvidita pro ocel, beton, lineární motor a 525 kV kabely | Prioritní podíly / zelené infrastrukturní dluhopisy bez prémie za nedostatek | Vklady v naturáliích a práva k trasám zvyšují vlastní a zajišťovací základnu; nižší dlouhodobé úroky |
+
+**Dvoustupňový fond proti cherry-pickingu:** Každý úsek má vlastní výkonnostní a nákladový účet (`R_s = čistý výnos zboží_s + čistý výnos energie_s` z existujícího `cost_ledger`). **Přímý podíl** činí 60–70 % (výchozí 65 %) a plyne podle energetických/zbožových bodů pilířům úseku. **Síťový vyrovnávací fond** činí 30–40 % (výchozí 35 %) a je rozdělen jako společná backbone dividenda všem podílům podle celkových bodů; výnosné koridory solidárně nesou drahé inženýrské stavby, mosty a alpské přechody bez zničení místní výkonnostní motivace. Součet výplat je přesně zachován (`příspěvek do fondu = pool_share × max(0, R_s)`; `přímé netto = R_s − příspěvek`); úsek s výnosy bez bodů není tiše ponechán nerozdělený.
+
+**Dvoudílný bodový systém (energetický vs. zbožový fond):**
+- **A. Energetický fond (základní zátěž):** HVDC přenos, odstraňování redispatch a FV na trati; velmi stabilní, nízké opotřebení, předvídatelný základní výnos; přednostně vlastníci půdy, obce, PPS a veřejné kotvy.
+- **B. Zbožový fond (výkon):** TSB mýtné za kontejner/km, expresní sloty a výnosy závislé na vytížení; vyšší upside i údržba; zaměření na spedice, zasílatele a infrastrukturní investory.
+
+Pro vklad platí: `P_energy = units × energy_factor(aktor) × early_bonus(měsíce)` a `P_goods = units × goods_factor(aktor) × early_bonus(měsíce)`. Výchozí faktory: vlastníci půdy energie 2,5 (rozsah 2,0–2,5), zboží 1,0 (plná účast); spedice energie 0,5, zboží 1,5 (rozsah 1,3–1,5); PPS energie 1,6, zboží 0,5; veřejné kotvy 1,0/1,0 podřízené/zastropované; čistý finanční kapitál 1,0/1,0 bez prémie za vzácnost. **Bonus rychlé výstavby (anti-holdout):** +25 % do 6 měsíců, +10 % do 12 měsíců, poté 0; první umožňovatel získá více než poslední blokující. Základní výnos pozemkových bodů má v energetickém fondu prioritu (úroveň 1) před čistými finančními investory (úroveň 4).
+
+**Princip vlastního pilíře:** Každý podpěrný pilíř má jedinečné ID; vlastníci půdy si mohou svůj pilíř přímo přiřadit a v dashboardu vidět kontejnery/den a MWh/den. Ekonomicky dostávají výnosový podíl, technicky a právně zůstává provoz, údržba, bezpečnost a pojištění zcela na SCE (žádná odpovědnost vlastníka za údržbu). Záběr je omezen na malou patku pilíře a věcné břemeno vedení; zemědělské využití pod trasou zůstává z velké části možné.
+
+**Spedice, Open Access a hospodářská soutěž:** Spedice získávají výnos a slevu za vlastní jízdy přes zbožové body; konkurenční jízdy platí řádné zveřejněné nediskriminační mýtné Open Access, které plyne do zbožového fondu úseku. Neexistují výhradní práva k pilířům ani koridorům; slevy jdou výhradně přes zbožové body (žádný paralelní výdaj na slevy). Nediskriminační přístup, oddělené účetnictví a transparentní mýtné pravidla jsou podmínkou způsobilosti CEF/TEN-T.
+
+**Právní rámec a veřejná podpora (výhrada přezkumu):** Struktura jako SCE podle nařízení (ES) č. 1435/2003 a národního družstevního práva; věcné břemeno/právo stavby místo prodeje půdy; přezkum veřejné podpory podle čl. 107 SFEU, GBER/DAFI/de minimis pro záruky, poskytnutí pozemků a podřízené kotvové podíly; tržně přiměřená odměna, oddělené účetnictví a otevřená výběrová řízení. Model je koncepce k přezkumu a **není právním poradenstvím**; statut SCE, smlouvy, daňové a dotační otázky musí posoudit externí právní poradci a útvar veřejné podpory (otevřené body v `data/cooperative_model.json`).
+
 ## 4. Financování a obchodní model
 
 | Nástroj | Zdroj | Účel |
