@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Interaktive Karte des TSB Europa-Backbone (Güterverkehr): 41 reale Güterumschlagplätze, 18 Transit-Autobahnen mit Entlastungsmodell, 10 Ausbaustufen 2026–2055, Bestandsnetze und Konzeptdokumentation." />
+  <meta id="mapMetaDescription" name="description" content="Interaktive Karte des TSB Europa-Backbone (Güterverkehr): 41 reale Güterumschlagplätze, 18 Transit-Autobahnen mit Entlastungsmodell, 10 Ausbaustufen 2026–2055, Bestandsnetze und Konzeptdokumentation." />
   <meta name="theme-color" content="#070b14" />
-  <title>TSB Europa-Backbone (Güterverkehr) · Interaktive Karte &amp; Simulation 2026–2055</title>
+  <title data-i18n="map_title">TSB Europa-Backbone (Güterverkehr) · Interaktive Karte &amp; Simulation 2026–2055</title>
 
   <!-- Favicon (inline, kein externer Request) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cpath d='M14 46h36M19 33h26M25 20h14' stroke='%2310b981' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23f43f5e'/%3E%3C/svg%3E" />
@@ -32,7 +32,7 @@
 <body>
 
   <!-- Vollbild-Karte -->
-  <div id="map" role="application" aria-label="Interaktive Karte des TSB Europa-Backbone"></div>
+  <div id="map" role="application" aria-label="Interaktive Karte des TSB Europa-Backbone" data-i18n-label="map_aria_label"></div>
 
   <!-- Kompakte Top-Bar im Embed-Modus (map.html?embed=1...) -->
   <header id="embedTopbar" class="embed-topbar" hidden>
@@ -43,7 +43,7 @@
     </div>
     <div class="embed-actions">
       <span id="embedStatus" class="embed-status"></span>
-      <div class="lang-switcher" data-lang-switcher aria-label="Sprache / Language"></div>
+      <div class="lang-switcher" data-lang-switcher aria-label="Sprache / Language" data-i18n-label="lang_switcher_label"></div>
       <a id="embedFullLink" class="embed-full-link" href="map.html" data-i18n="map_embed_open">Interaktive Vollbild-Karte öffnen ↗</a>
     </div>
   </header>
@@ -51,17 +51,17 @@
   <!-- Lade-/Fehlerstatus der Karte -->
   <div id="mapStatus" class="map-status glass-panel" role="status" aria-live="polite">
     <span class="spinner" aria-hidden="true"></span>
-    <span id="mapStatusText">Kartendaten werden geladen …</span>
+    <span id="mapStatusText" data-i18n="map_loading">Kartendaten werden geladen …</span>
   </div>
 
   <!-- Button zum Öffnen der eingeklappten Sidebar -->
-  <button id="openSidebarBtn" class="glass-panel open-sidebar-btn" type="button" aria-label="Steuerung und Ebenen öffnen">
+  <button id="openSidebarBtn" class="glass-panel open-sidebar-btn" type="button" aria-label="Steuerung und Ebenen öffnen" data-i18n-label="map_open_sidebar_aria">
     <span aria-hidden="true">☰</span>
-    <span>Steuerung &amp; Ebenen</span>
+    <span data-i18n="map_open_sidebar">Steuerung &amp; Ebenen</span>
   </button>
 
   <!-- Linke Sidebar -->
-  <aside id="sidebar" class="glass-panel sidebar" aria-label="Kartensteuerung und Ebenen">
+  <aside id="sidebar" class="glass-panel sidebar" aria-label="Kartensteuerung und Ebenen" data-i18n-label="map_sidebar_aria">
     <div class="sidebar-header">
       <div class="brand-row">
         <div class="brand-mark" aria-hidden="true">
@@ -74,37 +74,37 @@
           </svg>
         </div>
         <div>
-          <div class="brand-kicker">Güterverkehr · 2026–2055</div>
+          <div class="brand-kicker" data-i18n="map_brand_kicker">Güterverkehr · 2026–2055</div>
           <h1 class="sidebar-title" data-i18n="map_sidebar_title">TSB Europa-Backbone</h1>
         </div>
       </div>
-      <button id="closeSidebarBtn" class="icon-btn" type="button" title="Seitenleiste einklappen" aria-label="Seitenleiste einklappen">✕</button>
+      <button id="closeSidebarBtn" class="icon-btn" type="button" title="Seitenleiste einklappen" aria-label="Seitenleiste einklappen" data-i18n-title="map_close_sidebar" data-i18n-label="map_close_sidebar">✕</button>
     </div>
     <p class="sidebar-subtitle" data-i18n="map_sidebar_sub">41 reale Umschlagplätze · 18 Transit-Autobahnen · 10 Ausbaustufen · Bestandsnetze als Tabu-Layer</p>
 
     <div class="sidebar-body">
 
       <!-- Live-Entlastungs-Dashboard -->
-      <section class="dashboard-box" aria-live="polite" aria-label="Live-Entlastung der aktuellen Stufe">
+      <section class="dashboard-box" aria-live="polite" aria-label="Live-Entlastung der aktuellen Stufe" data-i18n-label="map_dash_aria">
         <div class="dash-header">
-          <span>Live-Entlastung · Stufe <span id="dashStep">0</span></span>
+          <span><span data-i18n="map_dash_live">Live-Entlastung</span> · <span data-i18n="stage_word">Stufe</span> <span id="dashStep">0</span></span>
           <span id="dashYear" class="dash-year">2026</span>
         </div>
         <div class="dash-main-metric">
-          <span id="dashLkwSaved" class="dash-lkw-saved">0 LKW/Tag</span>
-          <span class="dash-lkw-label">eingespart gegenüber „ohne TSB“</span>
+          <span id="dashLkwSaved" class="dash-lkw-saved" data-i18n="map_dash_lkw_initial">0 LKW/Tag</span>
+          <span class="dash-lkw-label" data-i18n="map_dash_lkw_label">eingespart gegenüber „ohne TSB“</span>
         </div>
         <div class="dash-sub-grid">
           <div class="dash-mini-card">
-            <div class="dash-mini-label">Ø Autobahn</div>
+            <div class="dash-mini-label" data-i18n="map_dash_avg">Ø Autobahn</div>
             <div id="dashAvgLoad" class="dash-mini-val"><span class="bad">116%</span><span class="arrow">→</span><span class="neutral">116%</span></div>
           </div>
           <div class="dash-mini-card">
-            <div class="dash-mini-label">TSB-Netz</div>
+            <div class="dash-mini-label" data-i18n="map_dash_tsb_net">TSB-Netz</div>
             <div id="dashTsbKm" class="dash-mini-val">0 km</div>
           </div>
           <div class="dash-mini-card">
-            <div class="dash-mini-label">Terminals</div>
+            <div class="dash-mini-label" data-i18n="map_dash_terminals">Terminals</div>
             <div id="dashTerminals" class="dash-mini-val">0/41</div>
           </div>
         </div>
@@ -114,7 +114,7 @@
       <section class="sim-box" id="simSection" aria-labelledby="simTitle">
         <div class="sim-head">
           <div class="section-label" id="simTitle" data-i18n="map_sim_title">Simulation · besser &amp; schlechter</div>
-          <button id="simToggle" class="mini-toggle" type="button" aria-expanded="true" aria-controls="simBody" title="Simulationsregler einklappen">▾</button>
+          <button id="simToggle" class="mini-toggle" type="button" aria-expanded="true" aria-controls="simBody" title="Simulationsregler einklappen" data-i18n-title="map_sim_collapse">▾</button>
         </div>
         <div id="simBody" class="sim-body">
         <div class="sim-grid">
@@ -137,25 +137,25 @@
         </div>
         <label class="sim-check">
           <input type="checkbox" id="simLive" checked />
-          <span><span data-i18n="map_live">Live-Störungen einbeziehen</span> <small id="simLiveInfo">Snapshot wird geladen …</small></span>
+          <span><span data-i18n="map_live">Live-Störungen einbeziehen</span> <small id="simLiveInfo" data-i18n="map_sim_snapshot_loading">Snapshot wird geladen …</small></span>
         </label>
         <div class="sim-actions">
-          <button id="failModeBtn" class="sim-btn" type="button" aria-pressed="false" title="Klick auf TSB-Kante oder Terminal schaltet einen Ausfall um" data-i18n="map_fail_btn">Störung testen (N-1)</button>
+          <button id="failModeBtn" class="sim-btn" type="button" aria-pressed="false" title="Klick auf TSB-Kante oder Terminal schaltet einen Ausfall um" data-i18n-title="map_fail_btn_title" data-i18n="map_fail_btn">Störung testen (N-1)</button>
           <button id="simResetBtn" class="sim-btn ghost" type="button" data-i18n="map_reset_btn">Standardwerte &amp; Störungen zurücksetzen</button>
         </div>
-        <div id="simFailInfo" class="sim-fail-info">Störungsmodus aus · 0 aktive Ausfälle</div>
+        <div id="simFailInfo" class="sim-fail-info" data-i18n="map_sim_fail_initial">Störungsmodus aus · 0 aktive Ausfälle</div>
         <div class="sim-balance" aria-live="polite">
           <div><strong id="simImproved">0</strong><span data-i18n="map_bal_improved">Autobahnen entlastet</span></div>
           <div class="is-warn"><strong id="simWorsened">0</strong><span data-i18n="map_bal_worsened">zusätzlich belastet (Trichter)</span></div>
           <div class="is-magenta"><strong id="simBackpressure">0</strong><span data-i18n="map_bp">Terminals überlastet</span></div>
         </div>
-        <p class="sim-note">Trichter-Effekt, Terminal-Backpressure, Rebound und N-1-Umleitungen fließen in alle KPIs, Popups und den GeoJSON-Export ein. <a href="index.html#kapitel-6" target="_blank" rel="noopener">Mehr im Paper ↗</a></p>
+        <p class="sim-note"><span data-i18n="map_sim_note">Trichter-Effekt, Terminal-Backpressure, Rebound und N-1-Umleitungen fließen in alle KPIs, Popups und den GeoJSON-Export ein.</span> <a href="index.html#kapitel-6" target="_blank" rel="noopener" data-i18n="map_sim_note_link">Mehr im Paper ↗</a></p>
         </div>
       </section>
 
       <!-- Karten-Ebenen -->
       <section aria-labelledby="layersTitle">
-        <div class="section-label" id="layersTitle">Karten-Ebenen</div>
+        <div class="section-label" id="layersTitle" data-i18n="map_layers_title">Karten-Ebenen</div>
         <div class="layer-list">
 
           <label class="layer-card">
@@ -163,10 +163,10 @@
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
               <span class="layer-top">
-                <span class="layer-name">Güterumschlagplätze &amp; Druck</span>
+                <span class="layer-name" data-i18n="map_layer_hubs_name">Güterumschlagplätze &amp; Druck</span>
                 <span class="count-badge" id="cnt-hubs">41</span>
               </span>
-              <span class="layer-desc">41 reale Terminals · Druckpuls 14–72 px, bei TSB-Anschluss −35 %</span>
+              <span class="layer-desc" data-i18n="map_layer_hubs_desc">41 reale Terminals · Druckpuls 14–72 px, bei TSB-Anschluss −35 %</span>
             </span>
             <span class="swatch-dots" aria-hidden="true">
               <span class="swatch-dot" style="background:#ef4444;"></span>
@@ -179,10 +179,10 @@
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
               <span class="layer-top">
-                <span class="layer-name">Terminal-Kurzlabels</span>
-                <span class="count-badge" id="labelsState">AN</span>
+                <span class="layer-name" data-i18n="map_layer_labels_name">Terminal-Kurzlabels</span>
+                <span class="count-badge" id="labelsState" data-i18n="state_on">AN</span>
               </span>
-              <span class="layer-desc">Kollisionsfrei platziert · Groß-Hubs zuerst, alle Details beim Hineinzoomen</span>
+              <span class="layer-desc" data-i18n="map_layer_labels_desc">Kollisionsfrei platziert · Groß-Hubs zuerst, alle Details beim Hineinzoomen</span>
             </span>
             <span class="swatch-aa" aria-hidden="true">Aa</span>
           </label>
@@ -192,10 +192,10 @@
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
               <span class="layer-top">
-                <span class="layer-name">Transit-Autobahnen</span>
+                <span class="layer-name" data-i18n="map_layer_motorways_name">Transit-Autobahnen</span>
                 <span class="count-badge" id="cnt-motorways">18</span>
               </span>
-              <span class="layer-desc">Auslastung 2026–2055 · „ohne TSB“ vs. „mit TSB“ inkl. LKW-Ersparnis</span>
+              <span class="layer-desc" data-i18n="map_layer_motorways_desc">Auslastung 2026–2055 · „ohne TSB“ vs. „mit TSB“ inkl. LKW-Ersparnis</span>
             </span>
             <span class="swatch-line" style="background: linear-gradient(90deg, #ff0055, #f59e0b, #10b981);" aria-hidden="true"></span>
           </label>
@@ -205,10 +205,10 @@
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
               <span class="layer-top">
-                <span class="layer-name">TSB-Pilottrassen</span>
+                <span class="layer-name" data-i18n="map_layer_pilots_name">TSB-Pilottrassen</span>
                 <span class="count-badge" id="cnt-pilots">0/11</span>
               </span>
-              <span class="layer-desc">P1–P10 (inkl. P4a/P4b) zwischen realen KV-Terminals &amp; Häfen</span>
+              <span class="layer-desc" data-i18n="map_layer_pilots_desc">P1–P10 (inkl. P4a/P4b) zwischen realen KV-Terminals &amp; Häfen</span>
             </span>
             <span class="swatch-line" style="background: linear-gradient(90deg, #f43f5e, #fb923c);" aria-hidden="true"></span>
           </label>
@@ -218,10 +218,10 @@
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
               <span class="layer-top">
-                <span class="layer-name">TSB-Makro-Rauten</span>
+                <span class="layer-name" data-i18n="map_layer_cells_name">TSB-Makro-Rauten</span>
                 <span class="count-badge" id="cnt-cells">0/10</span>
               </span>
-              <span class="layer-desc">Kettenhemd · ungefüllt (fillOpacity 0) · N-1-Redundanz</span>
+              <span class="layer-desc" data-i18n="map_layer_cells_desc">Kettenhemd · ungefüllt (fillOpacity 0) · N-1-Redundanz</span>
             </span>
             <span class="swatch-dots" aria-hidden="true">
               <span class="swatch-ring" style="border-color:#2ecc71;"></span>
@@ -235,10 +235,10 @@
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
               <span class="layer-top">
-                <span class="layer-name">Querstreben &amp; Zubringer</span>
+                <span class="layer-name" data-i18n="map_layer_braces_name">Querstreben &amp; Zubringer</span>
                 <span class="count-badge" id="cnt-braces">0/8</span>
               </span>
-              <span class="layer-desc">Verdichtung · Nord-Zubringer Lübeck–Hamburg ohne Fehmarn-Ring</span>
+              <span class="layer-desc" data-i18n="map_layer_braces_desc">Verdichtung · Nord-Zubringer Lübeck–Hamburg ohne Fehmarn-Ring</span>
             </span>
             <span class="swatch-dashed" style="border-color:#fbbf24;" aria-hidden="true"></span>
           </label>
@@ -248,10 +248,10 @@
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
               <span class="layer-top">
-                <span class="layer-name">Trassenvarianten A/B/C</span>
+                <span class="layer-name" data-i18n="map_layer_routes_name">Trassenvarianten A/B/C</span>
                 <span class="count-badge" id="cnt-routes">9</span>
               </span>
-              <span class="layer-desc">Detailplanung P1/P2/P3 · Bündelung, Direktquerung, Referenz</span>
+              <span class="layer-desc" data-i18n="map_layer_routes_desc">Detailplanung P1/P2/P3 · Bündelung, Direktquerung, Referenz</span>
             </span>
             <span class="swatch-dots" aria-hidden="true">
               <span class="swatch-dot" style="background:#38bdf8;"></span>
@@ -265,10 +265,10 @@
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
               <span class="layer-top">
-                <span class="layer-name">Wohlstand (NUTS-2 BIP/KKS)</span>
+                <span class="layer-name" data-i18n="map_layer_nuts_name">Wohlstand (NUTS-2 BIP/KKS)</span>
                 <span class="count-badge" id="cnt-nuts">279</span>
               </span>
-              <span class="layer-desc">Choropleth · Ist-BIP oder TSB-Pull-Delta · unterhalb der Trassen</span>
+              <span class="layer-desc" data-i18n="map_layer_nuts_desc">Choropleth · Ist-BIP oder TSB-Pull-Delta · unterhalb der Trassen</span>
             </span>
             <span class="swatch-line" style="background: linear-gradient(90deg, #ef4444, #eab308, #14b8a6, #38bdf8);" aria-hidden="true"></span>
           </label>
@@ -278,10 +278,10 @@
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
               <span class="layer-top">
-                <span class="layer-name">TEN-T-Schiene (Bestand)</span>
+                <span class="layer-name" data-i18n="map_layer_rail_name">TEN-T-Schiene (Bestand)</span>
                 <span class="count-badge" id="cnt-rail">7</span>
               </span>
-              <span class="layer-desc">NEAT, Brenner, Fehmarnbelttunnel &amp; Korridore · Tabu-Layer</span>
+              <span class="layer-desc" data-i18n="map_layer_rail_desc">NEAT, Brenner, Fehmarnbelttunnel &amp; Korridore · Tabu-Layer</span>
             </span>
             <span class="swatch-dashed" style="border-color:#60a5fa;" aria-hidden="true"></span>
           </label>
@@ -291,10 +291,10 @@
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
               <span class="layer-top">
-                <span class="layer-name">Wasserstraßen &amp; Short Sea</span>
+                <span class="layer-name" data-i18n="map_layer_water_name">Wasserstraßen &amp; Short Sea</span>
                 <span class="count-badge" id="cnt-water">13</span>
               </span>
-              <span class="layer-desc">10 Flüsse/Kanäle (Donau: Niedrigwasser-Risiko) + 3 Meeresautobahnen</span>
+              <span class="layer-desc" data-i18n="map_layer_water_desc">10 Flüsse/Kanäle (Donau: Niedrigwasser-Risiko) + 3 Meeresautobahnen</span>
             </span>
             <span class="swatch-line" style="background:#0ea5e9;" aria-hidden="true"></span>
           </label>
@@ -304,101 +304,101 @@
 
       <!-- Hintergrundkarten -->
       <section aria-labelledby="basemapTitle">
-        <div class="section-label" id="basemapTitle">Hintergrundkarte · Esri ArcGIS</div>
-        <div class="basemap-grid" role="group" aria-label="Esri-Hintergrundkarte wählen">
-          <button class="basemap-btn active" type="button" data-basemap="esriDark" aria-pressed="true" title="Esri Dark Gray Canvas mit Reference-Labels (Standard)">Dark Gray Canvas</button>
-          <button class="basemap-btn" type="button" data-basemap="esriLight" aria-pressed="false" title="Esri Light Gray Canvas mit Reference-Labels">Light Gray Canvas</button>
-          <button class="basemap-btn" type="button" data-basemap="esriTopo" aria-pressed="false" title="Esri World Topo Map">World Topo Map</button>
-          <button class="basemap-btn" type="button" data-basemap="esriStreet" aria-pressed="false" title="Esri World Street Map">World Street Map</button>
+        <div class="section-label" id="basemapTitle" data-i18n="map_basemap_title">Hintergrundkarte · Esri ArcGIS</div>
+        <div class="basemap-grid" role="group" aria-label="Esri-Hintergrundkarte wählen" data-i18n-label="map_basemap_group_aria">
+          <button class="basemap-btn active" type="button" data-basemap="esriDark" aria-pressed="true" title="Esri Dark Gray Canvas mit Reference-Labels (Standard)" data-i18n-title="map_basemap_dark_title" data-i18n="map_basemap_dark">Dark Gray Canvas</button>
+          <button class="basemap-btn" type="button" data-basemap="esriLight" aria-pressed="false" title="Esri Light Gray Canvas mit Reference-Labels" data-i18n-title="map_basemap_light_title" data-i18n="map_basemap_light">Light Gray Canvas</button>
+          <button class="basemap-btn" type="button" data-basemap="esriTopo" aria-pressed="false" title="Esri World Topo Map" data-i18n-title="map_basemap_topo_title" data-i18n="map_basemap_topo">World Topo Map</button>
+          <button class="basemap-btn" type="button" data-basemap="esriStreet" aria-pressed="false" title="Esri World Street Map" data-i18n-title="map_basemap_street_title" data-i18n="map_basemap_street">World Street Map</button>
         </div>
       </section>
 
       <!-- Trassenvarianten -->
       <section aria-labelledby="variantsTitle">
-        <div class="section-label" id="variantsTitle">Trassenvarianten · Detailplanung</div>
+        <div class="section-label" id="variantsTitle" data-i18n="map_variants_title">Trassenvarianten · Detailplanung</div>
         <div class="variant-box">
-          <div class="variant-tabs" role="group" aria-label="Korridor wählen">
-            <button class="variant-btn active" type="button" data-corridor="P1" aria-pressed="true">P1 Dresden–Prag</button>
-            <button class="variant-btn" type="button" data-corridor="P2" aria-pressed="false">P2 Nürnberg–Prag</button>
-            <button class="variant-btn" type="button" data-corridor="P3" aria-pressed="false">P3 Nürnberg–Stuttgart</button>
+          <div class="variant-tabs" role="group" aria-label="Korridor wählen" data-i18n-label="map_variants_group_aria">
+            <button class="variant-btn active" type="button" data-corridor="P1" aria-pressed="true" data-i18n="map_corridor_p1">P1 Dresden–Prag</button>
+            <button class="variant-btn" type="button" data-corridor="P2" aria-pressed="false" data-i18n="map_corridor_p2">P2 Nürnberg–Prag</button>
+            <button class="variant-btn" type="button" data-corridor="P3" aria-pressed="false" data-i18n="map_corridor_p3">P3 Nürnberg–Stuttgart</button>
           </div>
-          <div id="variantChips" class="variant-chips" role="group" aria-label="Variante filtern"></div>
-          <p class="legend-caption">A = Autobahn-Bündelung · B = hybride Direktquerung (bis 10 % Steigung, 45 m Radius) · C = konventionelle Referenz. Klick auf eine Linie öffnet Länge, CAPEX, Bauzeit, Planungsrecht und Quellen.</p>
+          <div id="variantChips" class="variant-chips" role="group" aria-label="Variante filtern" data-i18n-label="map_variants_filter_aria"></div>
+          <p class="legend-caption" data-i18n="map_variants_caption">A = Autobahn-Bündelung · B = hybride Direktquerung (bis 10 % Steigung, 45 m Radius) · C = konventionelle Referenz. Klick auf eine Linie öffnet Länge, CAPEX, Bauzeit, Planungsrecht und Quellen.</p>
         </div>
       </section>
 
       <!-- Wohlstand & Pull-Faktor -->
       <section aria-labelledby="prosperityTitle">
-        <div class="section-label" id="prosperityTitle">Wohlstand &amp; Pull-Faktor · NUTS-2</div>
+        <div class="section-label" id="prosperityTitle" data-i18n="map_prosperity_title">Wohlstand &amp; Pull-Faktor · NUTS-2</div>
         <div class="prosperity-box">
-          <div class="mode-toggle" role="group" aria-label="Einfärbung der NUTS-2-Regionen">
+          <div class="mode-toggle" role="group" aria-label="Einfärbung der NUTS-2-Regionen" data-i18n-label="map_nuts_group_aria">
             <button id="nutsModeIst" class="mode-btn active" type="button" data-nuts-mode="ist" aria-pressed="true" data-i18n="map_nuts_ist">Ist-Wohlstand (BIP/KKS)</button>
             <button id="nutsModePull" class="mode-btn" type="button" data-nuts-mode="pull" aria-pressed="false" data-i18n="map_nuts_pull">TSB-Pull-Effekt (Delta)</button>
           </div>
           <div id="nutsLegend" class="nuts-legend" aria-live="polite"></div>
-          <p class="legend-caption">Eurostat GISCO NUTS-2 (2021) + BIP/KKS in % EU-27 (tgs00006). Klick auf eine Region zeigt BIP, Abstand zum nächsten aktiven TSB-Hub, Pull-Delta und Einordnung.</p>
+          <p class="legend-caption" data-i18n="map_nuts_caption">Eurostat GISCO NUTS-2 (2021) + BIP/KKS in % EU-27 (tgs00006). Klick auf eine Region zeigt BIP, Abstand zum nächsten aktiven TSB-Hub, Pull-Delta und Einordnung.</p>
         </div>
       </section>
 
       <!-- Legende -->
       <section aria-labelledby="legendTitle">
-        <div class="section-label" id="legendTitle">Legende</div>
+        <div class="section-label" id="legendTitle" data-i18n="map_legend_title">Legende</div>
         <div class="legend-box">
           <div>
-            <div class="legend-subhead">Umschlagplatz-Typen (eigene SVG-Icons)</div>
+            <div class="legend-subhead" data-i18n="map_legend_types_title">Umschlagplatz-Typen (eigene SVG-Icons)</div>
             <div class="legend-types-grid">
               <div class="legend-type-item">
                 <span class="legend-icon-mini seehafen" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.6"/><path d="M12 8v13"/><path d="M5 13H2.5a9.5 9.5 0 0 0 19 0H19"/></svg>
                 </span>
-                <span>Seehafen-Terminal</span>
+                <span data-i18n="map_legend_type_seaport">Seehafen-Terminal</span>
               </div>
               <div class="legend-type-item">
                 <span class="legend-icon-mini kv" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M8 4v11M16 4v11M2 20h20M6 15l-2 5M18 15l2 5"/></svg>
                 </span>
-                <span>KV-Bahnhof / GVZ</span>
+                <span data-i18n="map_legend_type_rail">KV-Bahnhof / GVZ</span>
               </div>
               <div class="legend-type-item">
                 <span class="legend-icon-mini binnen" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
                 </span>
-                <span>Binnenhafen</span>
+                <span data-i18n="map_legend_type_inland">Binnenhafen</span>
               </div>
               <div class="legend-type-item">
                 <span class="legend-icon-mini super" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><path d="M12 2.8v4M12 17.2v4M2.8 12h4M17.2 12h4M5.5 5.5l2.8 2.8M15.7 15.7l2.8 2.8M18.5 5.5l-2.8 2.8M8.3 15.7l-2.8 2.8"/></svg>
                 </span>
-                <span>Super-Knoten GVZ</span>
+                <span data-i18n="map_legend_type_super">Super-Knoten GVZ</span>
               </div>
             </div>
           </div>
 
           <div>
-            <div class="legend-subhead">Güterdruck · Puls 14–72 px</div>
-            <div class="pressure-scale-row" aria-label="Güterdruck-Stufen 1 bis 5 und TSB-Entlastung">
+            <div class="legend-subhead" data-i18n="map_legend_pressure_title">Güterdruck · Puls 14–72 px</div>
+            <div class="pressure-scale-row" aria-label="Güterdruck-Stufen 1 bis 5 und TSB-Entlastung" data-i18n-label="map_legend_pressure_aria">
               <div class="p-demo"><span class="p-ring" style="width:8px;height:8px;border-color:#f59e0b;background:rgba(245,158,11,.22);"></span><span>1</span></div>
               <div class="p-demo"><span class="p-ring" style="width:12px;height:12px;border-color:#f59e0b;background:rgba(245,158,11,.22);"></span><span>2</span></div>
               <div class="p-demo"><span class="p-ring" style="width:16px;height:16px;border-color:#f97316;background:rgba(249,115,22,.22);"></span><span>3</span></div>
               <div class="p-demo"><span class="p-ring" style="width:21px;height:21px;border-color:#ef4444;background:rgba(239,68,68,.22);"></span><span>4</span></div>
-              <div class="p-demo"><span class="p-ring" style="width:26px;height:26px;border-color:#ef4444;background:rgba(239,68,68,.24);"></span><span>5 · 72 px</span></div>
-              <div class="p-demo"><span class="p-ring" style="width:17px;height:17px;border-color:#10b981;background:rgba(16,185,129,.24);"></span><span>TSB −35 %</span></div>
+              <div class="p-demo"><span class="p-ring" style="width:26px;height:26px;border-color:#ef4444;background:rgba(239,68,68,.24);"></span><span data-i18n="map_legend_pressure_5">5 · 72 px</span></div>
+              <div class="p-demo"><span class="p-ring" style="width:17px;height:17px;border-color:#10b981;background:rgba(16,185,129,.24);"></span><span data-i18n="map_legend_pressure_tsb">TSB −35 %</span></div>
             </div>
-            <div class="legend-caption">Warn-Rot/Orange unter Staudruck · Smaragd/Cyan bei TSB-Anschluss (Ring × 0,65)</div>
+            <div class="legend-caption" data-i18n="map_legend_pressure_caption">Warn-Rot/Orange unter Staudruck · Smaragd/Cyan bei TSB-Anschluss (Ring × 0,65)</div>
           </div>
 
           <div>
-            <div class="legend-subhead">Autobahn-Auslastung (mit TSB)</div>
+            <div class="legend-subhead" data-i18n="map_legend_load_title">Autobahn-Auslastung (mit TSB)</div>
             <div class="legend-scale">
-              <span class="scale-chip" style="background:#ff0055;">&gt; 115 %</span>
-              <span class="scale-chip" style="background:#ef4444;">100–115 %</span>
-              <span class="scale-chip" style="background:#f59e0b;">85–99 %</span>
-              <span class="scale-chip" style="background:#eab308;color:#0f172a;">70–84 %</span>
-              <span class="scale-chip" style="background:#10b981;color:#0f172a;">&lt; 70 %</span>
+              <span class="scale-chip" style="background:#ff0055;" data-i18n="map_legend_load_gt115">&gt; 115 %</span>
+              <span class="scale-chip" style="background:#ef4444;" data-i18n="map_legend_load_100_115">100–115 %</span>
+              <span class="scale-chip" style="background:#f59e0b;" data-i18n="map_legend_load_85_99">85–99 %</span>
+              <span class="scale-chip" style="background:#eab308;color:#0f172a;" data-i18n="map_legend_load_70_84">70–84 %</span>
+              <span class="scale-chip" style="background:#10b981;color:#0f172a;" data-i18n="map_legend_load_lt70">&lt; 70 %</span>
             </div>
           </div>
 
-          <p class="legend-note">Bestand ist Tabu-Layer: TSB ergänzt TEN-T-Schiene, Wasserstraßen und Short Sea, ohne ihnen Konkurrenz zu machen. Der Fehmarnbelttunnel bleibt strikt TEN-T-Schiene – kein TSB-Ring über den Belt.</p>
+          <p class="legend-note" data-i18n="map_legend_note">Bestand ist Tabu-Layer: TSB ergänzt TEN-T-Schiene, Wasserstraßen und Short Sea, ohne ihnen Konkurrenz zu machen. Der Fehmarnbelttunnel bleibt strikt TEN-T-Schiene – kein TSB-Ring über den Belt.</p>
         </div>
       </section>
 
@@ -409,11 +409,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8.5 7.5h7M8.5 11.5h5"/></svg>
         <span data-i18n="map_concept_btn">Konzept &amp; Konsortium</span>
       </button>
-      <button id="exportBtn" class="action-btn primary" type="button" title="Alle sichtbaren, aktiven Layer inkl. Entlastungsmetriken als GeoJSON herunterladen">
+      <button id="exportBtn" class="action-btn primary" type="button" title="Alle sichtbaren, aktiven Layer inkl. Entlastungsmetriken als GeoJSON herunterladen" data-i18n-title="map_export_title">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
         <span class="action-text">
           <strong data-i18n="map_export_btn">GeoJSON exportieren</strong>
-          <small>tsb_europa_backbone.geojson · Stufe <span id="exportStepLabel">0</span> · aktive Layer</small>
+          <small>tsb_europa_backbone.geojson · <span data-i18n="stage_word">Stufe</span> <span id="exportStepLabel">0</span> · <span data-i18n="map_export_active_layers">aktive Layer</span></small>
         </span>
       </button>
       <a class="paper-link" href="index.html" data-i18n="map_paper_link">Wissenschaftliches Konzept-Paper öffnen ↗</a>
@@ -422,21 +422,21 @@
         <span class="sidebar-contact-sep" aria-hidden="true">·</span>
         <a class="sidebar-contact-link" href="index.html#contact" target="_blank" rel="noopener" data-i18n="map_contact_link"></a>
       </div>
-      <div class="lang-switcher lang-switcher-sidebar" data-lang-switcher aria-label="Sprache / Language"></div>
+      <div class="lang-switcher lang-switcher-sidebar" data-lang-switcher aria-label="Sprache / Language" data-i18n-label="lang_switcher_label"></div>
     </div>
   </aside>
 
   <!-- Story-Infokarte rechts oben -->
-  <section id="storyCard" class="glass-panel story-card" aria-label="Informationen zur aktuellen Ausbaustufe">
+  <section id="storyCard" class="glass-panel story-card" aria-label="Informationen zur aktuellen Ausbaustufe" data-i18n-label="map_story_aria">
     <div class="story-header">
       <div class="story-badge-row">
-        <span id="storyBadge" class="step-badge">Stufe 0 / 9</span>
+        <span id="storyBadge" class="step-badge" data-i18n="map_story_badge_initial">Stufe 0 / 9</span>
         <span id="storyYear" class="step-year">2026</span>
       </div>
-      <button id="toggleStoryBtn" class="icon-btn" type="button" title="Infokarte ein-/ausklappen" aria-label="Infokarte einklappen" aria-expanded="true">▾</button>
+      <button id="toggleStoryBtn" class="icon-btn" type="button" title="Infokarte ein-/ausklappen" aria-label="Infokarte einklappen" aria-expanded="true" data-i18n-title="map_story_toggle_title" data-i18n-label="map_story_collapse_aria">▾</button>
     </div>
     <div class="story-body" id="storyBody">
-      <h2 id="storyTitle" class="story-title">Ist-Zustand 2026 (ohne TSB-Backbone)</h2>
+      <h2 id="storyTitle" class="story-title" data-i18n="map_story_title_initial">Ist-Zustand 2026 (ohne TSB-Backbone)</h2>
       <div class="story-kpi-grid">
         <div class="story-kpi-box">
           <div id="kpiKm" class="story-kpi-val">0 km</div>
@@ -452,46 +452,46 @@
         </div>
         <div class="story-kpi-box">
           <div id="kpiAvgLoad" class="story-kpi-val is-alert">116 %</div>
-          <div class="story-kpi-lbl"><span data-i18n="map_story_avg">Ø Autobahn-Auslastung</span> <span id="kpiAvgLoadRef" class="story-kpi-ref">ohne TSB 116 %</span></div>
+          <div class="story-kpi-lbl"><span data-i18n="map_story_avg">Ø Autobahn-Auslastung</span> <span id="kpiAvgLoadRef" class="story-kpi-ref" data-i18n="map_kpi_avg_ref_initial">ohne TSB 116 %</span></div>
         </div>
       </div>
       <div class="story-block">
-        <div class="story-block-label">Umschlagplätze &amp; Ausbau</div>
+        <div class="story-block-label" data-i18n="map_story_block_hubs">Umschlagplätze &amp; Ausbau</div>
         <p id="storyDesc"></p>
       </div>
       <div class="story-block">
-        <div class="story-block-label relief">Entlastungs-Effekt</div>
+        <div class="story-block-label relief" data-i18n="map_story_block_relief">Entlastungs-Effekt</div>
         <p id="storyRelief"></p>
       </div>
       <div class="story-footer-row">
-        <button id="autoCamBtn" class="cam-toggle-btn active" type="button" aria-pressed="true" title="Kamera folgt automatisch der Ausbaustufe">🎥 Auto-Kamera: AN</button>
-        <span id="growthPill" class="growth-pill">LKW-Wachstum: +0 %</span>
+        <button id="autoCamBtn" class="cam-toggle-btn active" type="button" aria-pressed="true" title="Kamera folgt automatisch der Ausbaustufe" data-i18n-title="map_autocam_title" data-i18n="auto_cam">🎥 Auto-Kamera: AN</button>
+        <span id="growthPill" class="growth-pill" data-i18n="map_growth_pill_initial">LKW-Wachstum: +0 %</span>
       </div>
     </div>
   </section>
 
   <!-- Unten schwebende Slideshow- und Zeitstrahl-Steuerung -->
-  <div id="slideshowBar" class="glass-panel slideshow-bar" role="group" aria-label="Zeitstrahl und Slideshow 2026 bis 2055">
+  <div id="slideshowBar" class="glass-panel slideshow-bar" role="group" aria-label="Zeitstrahl und Slideshow 2026 bis 2055" data-i18n-label="map_timeline_aria">
     <div class="progress-track" aria-hidden="true">
       <div id="progressFill" class="progress-fill"></div>
     </div>
     <div class="slideshow-top">
       <div class="controls-left">
-        <button id="prevBtn" class="ctrl-btn icon-only" type="button" title="Vorherige Stufe (Pfeil links)" aria-label="Vorherige Stufe">◀</button>
-        <button id="playBtn" class="ctrl-btn primary" type="button" title="Play/Pause (Leertaste)" aria-label="Slideshow abspielen" aria-pressed="false">
+        <button id="prevBtn" class="ctrl-btn icon-only" type="button" title="Vorherige Stufe (Pfeil links)" aria-label="Vorherige Stufe" data-i18n-title="map_prev_title" data-i18n-label="map_prev_aria">◀</button>
+        <button id="playBtn" class="ctrl-btn primary" type="button" title="Play/Pause (Leertaste)" aria-label="Slideshow abspielen" aria-pressed="false" data-i18n-title="map_play_title" data-i18n-label="map_play_aria_play">
           <span id="playBtnIcon" aria-hidden="true">▶</span>
-          <span id="playBtnText">Abspielen</span>
+          <span id="playBtnText" data-i18n="play_start">Abspielen</span>
         </button>
-        <button id="nextBtn" class="ctrl-btn icon-only" type="button" title="Nächste Stufe (Pfeil rechts)" aria-label="Nächste Stufe">▶</button>
+        <button id="nextBtn" class="ctrl-btn icon-only" type="button" title="Nächste Stufe (Pfeil rechts)" aria-label="Nächste Stufe" data-i18n-title="map_next_title" data-i18n-label="map_next_aria">▶</button>
       </div>
       <div class="timeline-slider-wrap">
         <span class="slider-edge" aria-hidden="true">2026</span>
-        <input id="stepSlider" class="step-slider" type="range" min="0" max="9" step="1" value="0" aria-label="Ausbaustufe wählen (0 bis 9)" aria-valuetext="Stufe 0: 2026 – Ist-Zustand ohne TSB-Backbone" />
+        <input id="stepSlider" class="step-slider" type="range" min="0" max="9" step="1" value="0" aria-label="Ausbaustufe wählen (0 bis 9)" data-i18n-label="map_slider_aria" aria-valuetext="Stufe 0: 2026 – Ist-Zustand ohne TSB-Backbone" />
         <span class="slider-edge" aria-hidden="true">2055</span>
       </div>
-      <div class="shortcut-hint">← / → Stufe · Leertaste Play/Pause · Klick auf Terminals, Autobahnen &amp; Rauten = Details</div>
+      <div class="shortcut-hint" data-i18n="map_shortcut_hint">← / → Stufe · Leertaste Play/Pause · Klick auf Terminals, Autobahnen &amp; Rauten = Details</div>
     </div>
-    <div id="milestonesGrid" class="milestones-grid" role="group" aria-label="10 Ausbaustufen von 2026 bis 2055"></div>
+    <div id="milestonesGrid" class="milestones-grid" role="group" aria-label="10 Ausbaustufen von 2026 bis 2055" data-i18n-label="map_milestones_aria"></div>
   </div>
 
   <!-- Toast -->
@@ -502,43 +502,43 @@
     <div class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="conceptModalTitle">
       <header class="modal-header">
         <div class="modal-heading">
-          <span class="modal-kicker">Konzept &amp; Konsortium</span>
-          <h2 id="conceptModalTitle">TSB Europa-Backbone – Dokumentation</h2>
+          <span class="modal-kicker" data-i18n="map_concept_btn">Konzept &amp; Konsortium</span>
+          <h2 id="conceptModalTitle" data-i18n="map_modal_title">TSB Europa-Backbone – Dokumentation</h2>
         </div>
-        <button id="closeModalBtn" class="icon-btn modal-close" type="button" title="Schließen (Esc)" aria-label="Konzept-Modal schließen">✕</button>
+        <button id="closeModalBtn" class="icon-btn modal-close" type="button" title="Schließen (Esc)" aria-label="Konzept-Modal schließen" data-i18n-title="map_modal_close_title" data-i18n-label="map_modal_close_aria">✕</button>
       </header>
-      <div class="modal-tabs" role="tablist" aria-label="Konzeptdokumente">
+      <div class="modal-tabs" role="tablist" aria-label="Konzeptdokumente" data-i18n-label="map_modal_tabs_aria">
         <button class="modal-tab active" type="button" role="tab" id="docTab01" aria-selected="true" aria-controls="docPanel" data-doc-index="0" tabindex="0">
-          <span class="tab-num">01</span><span>Konzept &amp; Architektur</span>
+          <span class="tab-num">01</span><span data-i18n="map_doc_tab_01">Konzept &amp; Architektur</span>
         </button>
         <button class="modal-tab" type="button" role="tab" id="docTab02" aria-selected="false" aria-controls="docPanel" data-doc-index="1" tabindex="-1">
-          <span class="tab-num">02</span><span>Netztopologie &amp; Ausbaustufen</span>
+          <span class="tab-num">02</span><span data-i18n="map_doc_tab_02">Netztopologie &amp; Ausbaustufen</span>
         </button>
         <button class="modal-tab" type="button" role="tab" id="docTab03" aria-selected="false" aria-controls="docPanel" data-doc-index="2" tabindex="-1">
-          <span class="tab-num">03</span><span>Konsortium &amp; Governance</span>
+          <span class="tab-num">03</span><span data-i18n="map_doc_tab_03">Konsortium &amp; Governance</span>
         </button>
         <button class="modal-tab" type="button" role="tab" id="docTab04" aria-selected="false" aria-controls="docPanel" data-doc-index="3" tabindex="-1">
-          <span class="tab-num">04</span><span>Simulation &amp; Wohlstand</span>
+          <span class="tab-num">04</span><span data-i18n="map_doc_tab_04">Simulation &amp; Wohlstand</span>
         </button>
         <button class="modal-tab" type="button" role="tab" id="docTab05" aria-selected="false" aria-controls="docPanel" data-doc-index="4" tabindex="-1">
-          <span class="tab-num">05</span><span>Detailplanung &amp; Kosten</span>
+          <span class="tab-num">05</span><span data-i18n="map_doc_tab_05">Detailplanung &amp; Kosten</span>
         </button>
         <button class="modal-tab" type="button" role="tab" id="docTab06" aria-selected="false" aria-controls="docPanel" data-doc-index="5" tabindex="-1">
-          <span class="tab-num">06</span><span>Multi-Utility &amp; Geologie</span>
+          <span class="tab-num">06</span><span data-i18n="map_doc_tab_06">Multi-Utility &amp; Geologie</span>
         </button>
       </div>
       <div id="docPanel" class="modal-body" role="tabpanel" tabindex="0" aria-labelledby="docTab01">
-        <div class="doc-loading"><span class="spinner" aria-hidden="true"></span> Dokument wird geladen …</div>
+        <div class="doc-loading"><span class="spinner" aria-hidden="true"></span> <span data-i18n="doc_loading">Dokument wird geladen …</span></div>
       </div>
       <footer class="modal-footer">
-        <span id="docSourceLabel">Quelle: docs/01_Konzept_und_Systemarchitektur.md</span>
-        <span class="modal-footer-hint">Tabs wechseln · Esc schließt · Inhalte live aus <code>docs/</code></span>
+        <span id="docSourceLabel" data-i18n="map_doc_source_initial">Quelle: docs/01_Konzept_und_Systemarchitektur.md</span>
+        <span class="modal-footer-hint" data-i18n-html="map_modal_footer_hint">Tabs wechseln · Esc schließt · Inhalte live aus <code>docs/</code></span>
       </footer>
     </div>
   </div>
 
   <noscript>
-    <div class="noscript-warning glass-panel">
+    <div class="noscript-warning glass-panel" data-i18n-html="map_noscript">
       <strong>JavaScript ist erforderlich.</strong> Diese interaktive Karte lädt ihre Daten aus <code>data/*.json</code> und benötigt JavaScript sowie einen lokalen HTTP-Server (z. B. <code>python3 -m http.server 8080</code>).
     </div>
   </noscript>

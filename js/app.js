@@ -145,6 +145,73 @@
   function tr(key, fallback, params) { return (window.TSBI18n && window.TSBI18n.t(key, params, fallback)) || fallback || key; }
   function dataT(section, id, field, fallback) { return (window.TSBI18n && window.TSBI18n.tData(section, id, field, fallback)) || fallback; }
   function termTypeLabel(type) { return dataT('terminalTypes', type, 'label', TYPE_LABEL[type] || type); }
+  function unitKm(v) { return tr('unit_km', '{value} km', { value: v }); }
+  function unitMio(v) { return tr('unit_mio_eur', '{value} Mio. €', { value: v }); }
+  function unitYears(v) { return tr('unit_years', '{value} J.', { value: v }); }
+  function unitLkwDay(v) { return tr('unit_lkw_day', '{value} LKW/Tag', { value: v }); }
+  function unitTeuDay(v) { return tr('unit_teu_day', '{value} TEU/Tag', { value: v }); }
+  function approxKm(v) { return tr('value_approx_km', 'ca. {value} km', { value: v }); }
+  function loadStatusLabel(pct) {
+    if (pct > 115) return tr('load_status_collapse', 'Kollaps (>115 %)');
+    if (pct >= 100) return tr('load_status_overloaded', 'Überlastet');
+    if (pct >= 85) return tr('load_status_high', 'Hoch belastet');
+    if (pct >= 70) return tr('load_status_normalized', 'Normalisiert');
+    return tr('load_status_smooth', 'Flüssig / entlastet');
+  }
+  function countryLabel(p) {
+    var code = p && (p.country_code || p.country);
+    if (code && /^[A-Za-z]{2}$/.test(code)) {
+      try {
+        var loc = (window.TSBI18n && window.TSBI18n.getLocale && window.TSBI18n.getLocale()) || 'de-DE';
+        if (typeof Intl !== 'undefined' && Intl.DisplayNames) {
+          var name = new Intl.DisplayNames([loc], { type: 'region' }).of(code.toUpperCase());
+          if (name && name.toUpperCase() !== code.toUpperCase()) return name;
+        }
+      } catch (e) { /* Fallback unten */ }
+    }
+    return (p && (p.country || p.country_code)) || '';
+  }
+  function stageTitle(stepInfo) {
+    return dataT('stages', stepInfo.step != null ? stepInfo.step : state.currentStep, 'title', stepInfo.title);
+  }
+  function variantKey(id) { return String(id).replace(/-/g, '_'); }
+  function variantText(v, field, fallback) { return tr('variant_' + variantKey(v.id) + '_' + field, fallback); }
+  function variantList(v, field, items) {
+    return (items || []).map(function (item, i) { return tr('variant_' + variantKey(v.id) + '_' + field + '_' + i, item); });
+  }
+  function terminalCapacity(t) { return tr('terminal_' + t.id + '_capacity', t.capacityText || ''); }
+  function railName(r) { return tr('rail_' + r.id + '_name', r.name); }
+  function railNote(r) { return tr('rail_' + r.id + '_note', r.note || ''); }
+  function waterName(w) { return tr('water_' + w.id + '_name', w.name); }
+  function waterKindLabel(kind) {
+    var kindKeys = { 'Fluss': 'water_kind_river', 'Kanal': 'water_kind_canal', 'Fluss/Kanal': 'water_kind_river_canal' };
+    return kindKeys[kind] ? tr(kindKeys[kind], kind) : kind;
+  }
+  function waterNote(w) { return tr('water_' + w.id + '_note', w.note || ''); }
+  function seaName(s) { return tr('sea_' + s.id + '_name', s.name); }
+  function seaNote(s) { return tr('sea_' + s.id + '_note', s.note || ''); }
+  function cellName(c) { return tr('cell_' + c.id + '_name', c.name); }
+  function cellDesc(c) { return tr('cell_' + c.id + '_desc', c.description || ''); }
+  function braceName(b) { return tr('brace_' + b.id + '_name', b.name); }
+  function braceNote(b) { return b.note ? tr('brace_' + b.id + '_note', b.note) : tr('brace_default_note', 'Verdichtungs-Querstrebe bzw. Zubringer des TSB-Kettenhemds.'); }
+  function pilotName(p) { return tr('pilot_' + p.id + '_name', p.name); }
+  function highwayName(hw) { return tr('highway_' + hw.id + '_name', hw.name); }
+  function localizedNutsNote(note) {
+    if (!note) return '';
+    if (note.indexOf('Keine Geometrie') === 0) return tr('nuts_note_no_geometry', note);
+    if (note.indexOf('Noch kein TSB-Hub') === 0) return tr('nuts_note_no_hub', note);
+    if (note.indexOf('Aufhol-Impuls') === 0) return tr('nuts_note_pull', note);
+    if (note.indexOf('Transitregion') === 0) return tr('nuts_note_transit_sog', note);
+    if (note.indexOf('Zwischen zwei TSB-Hubs') === 0) return tr('nuts_note_between_neutral', note);
+    if (note.indexOf('Im Einzugsbereich') === 0) return tr('nuts_note_local_neutral', note);
+    if (note.indexOf('Außerhalb des 250-km-Radius:') === 0) return tr('nuts_note_far_sog', note);
+    if (note.indexOf('Außerhalb des 250-km-Radius,') === 0) return tr('nuts_note_far_neutral', note);
+    return note;
+  }
+  function updateStaticMeta() {
+    var meta = document.getElementById('mapMetaDescription');
+    if (meta) meta.setAttribute('content', tr('map_meta_description', meta.getAttribute('content') || ''));
+  }
 
   /* ------------------------------------------------------------------------
      URL-Parameter
@@ -230,6 +297,7 @@
      Initialisierung
      ------------------------------------------------------------------------ */
   function init() {
+    updateStaticMeta();
     dom = {
       status: $('mapStatus'), statusText: $('mapStatusText'), toast: $('toast'),
       sidebar: $('sidebar'), openSidebar: $('openSidebarBtn'), closeSidebar: $('closeSidebarBtn'),
@@ -242,7 +310,7 @@
       embedTopbar: $('embedTopbar'), embedSubtitle: $('embedSubtitle'), embedStatus: $('embedStatus'), embedFullLink: $('embedFullLink'),
       variantChips: $('variantChips'), nutsLegend: $('nutsLegend'), simSection: $('simSection')
     };
-    if (!window.L || !SIM) { showFatal('Leaflet oder die Simulations-Engine konnten nicht geladen werden.'); return; }
+    if (!window.L || !SIM) { showFatal(tr('leaflet_missing', 'Leaflet oder die Simulations-Engine konnten nicht geladen werden.')); return; }
     loadAll().then(function (loaded) {
       data = loaded;
       sourceIndex = new Map();
@@ -258,7 +326,12 @@
       syncControlsFromState();
       bindEvents();
       renderStep(false);
-      if (window.TSBI18n) window.TSBI18n.onChange(function () { if (simResult) { renderStep(false); } });
+      if (window.TSBI18n) window.TSBI18n.onChange(function () {
+        updateStaticMeta();
+        if (data) buildMilestones();
+        if (simResult) renderStep(false);
+        setPlayButton();
+      });
       applyInitialView();
       dom.status.hidden = true;
       if (state.embed) setupEmbedMode();
@@ -275,9 +348,9 @@
     return Promise.all(keys.map(function (key) { return fetchJson(DATA_URLS[key]); })).then(function (values) {
       var out = {};
       keys.forEach(function (k, i) { out[k] = values[i]; });
-      if (!Array.isArray(out.terminals) || out.terminals.length !== 41) throw new Error('terminals.json: 41 Terminals erwartet');
-      if (!Array.isArray(out.highways) || out.highways.length !== 18) throw new Error('highways.json: 18 Autobahnen erwartet');
-      if (!out.network || !Array.isArray(out.network.stages) || out.network.stages.length !== 10) throw new Error('tsb_network.json: 10 Ausbaustufen erwartet');
+      if (!Array.isArray(out.terminals) || out.terminals.length !== 41) throw new Error(tr('load_error_terminals', 'terminals.json: 41 Terminals erwartet'));
+      if (!Array.isArray(out.highways) || out.highways.length !== 18) throw new Error(tr('load_error_highways', 'highways.json: 18 Autobahnen erwartet'));
+      if (!out.network || !Array.isArray(out.network.stages) || out.network.stages.length !== 10) throw new Error(tr('load_error_stages', 'tsb_network.json: 10 Ausbaustufen erwartet'));
       return out;
     });
   }
@@ -288,9 +361,9 @@
     el.hidden = false;
     el.classList.add('is-error');
     var hint = window.location.protocol === 'file:'
-      ? 'Bitte lokal starten: <code>python3 -m http.server 8080</code> und <code>http://localhost:8080/map.html</code> öffnen (fetch() funktioniert nicht über file://).'
-      : 'Bitte lokalen HTTP-Server starten: <code>python3 -m http.server 8080</code>.';
-    el.innerHTML = '<strong>Karte konnte nicht geladen werden.</strong><span>' + esc(message) + '</span><span class="status-hint">' + hint + '</span>';
+      ? tr('fatal_hint_file', 'Bitte lokal starten: <code>python3 -m http.server 8080</code> und <code>http://localhost:8080/map.html</code> öffnen (fetch() funktioniert nicht über file://).')
+      : tr('fatal_hint_http', 'Bitte lokalen HTTP-Server starten: <code>python3 -m http.server 8080</code>.');
+    el.innerHTML = '<strong>' + esc(tr('fatal_title', 'Karte konnte nicht geladen werden.')) + '</strong><span>' + esc(message) + '</span><span class="status-hint">' + hint + '</span>';
   }
 
   function initMap() {
@@ -298,7 +371,7 @@
       center: [49.0, 10.5], zoom: 5, minZoom: 4, maxZoom: 16, zoomControl: false,
       attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 120
     });
-    L.control.zoom({ position: 'topright', zoomInTitle: 'Vergrößern', zoomOutTitle: 'Verkleinern' }).addTo(map);
+    L.control.zoom({ position: 'topright', zoomInTitle: tr('zoom_in', 'Vergrößern'), zoomOutTitle: tr('zoom_out', 'Verkleinern') }).addTo(map);
     map.attributionControl.setPrefix(false);
     var panes = { nuts: 405, water: 410, rail: 420, motorways: 430, cells: 440, crossBraces: 450, cellLabels: 460, pilots: 470, routes: 480, failures: 485 };
     Object.keys(panes).forEach(function (name) {
@@ -336,16 +409,18 @@
   function initStaticLayers() {
     data.baseline.rail.forEach(function (r) {
       var tabu = r.name.indexOf('Fehmarnbelt') !== -1 || r.corridor === 'Fehmarnbelttunnel';
+      var rName = railName(r);
+      var rNote = railNote(r);
       var line = L.polyline(r.coords, {
         pane: 'pane-rail', color: tabu ? '#93c5fd' : '#60a5fa', weight: tabu ? 2.9 : 2.2,
         opacity: tabu ? 0.72 : 0.5, dashArray: tabu ? '3 6' : '7 7', lineCap: 'round', lineJoin: 'round'
       });
-      line.bindTooltip('<strong>TEN-T-Schiene:</strong> ' + esc(r.name) + (tabu ? '<br/><span class="tt-warn">Tabu-Layer · kein TSB-Ring über den Belt</span>' : ''), { sticky: true });
+      line.bindTooltip('<strong>' + esc(tr('rail_tooltip_label', 'TEN-T-Schiene:')) + '</strong> ' + esc(rName) + (tabu ? '<br/><span class="tt-warn">' + esc(tr('rail_tabu_tooltip', 'Tabu-Layer · kein TSB-Ring über den Belt')) + '</span>' : ''), { sticky: true });
       line.on('click', function () {
         popupOpen(line,
-          '<div class="popup-box"><span class="popup-badge" style="background:#60a5fa22;color:#93c5fd;border:1px solid #60a5fa66;">TEN-T-Schiene · Bestand' + (tabu ? ' · Tabu' : '') + '</span>' +
-          '<div class="popup-title">' + esc(r.name) + '</div><div class="popup-text">' + esc(r.note || '') + '</div>' +
-          '<div class="savings-banner' + (tabu ? ' none' : '') + '">' + (tabu ? 'Kein TSB-Ring über den Fehmarnbelt – Bestandsschutz' : 'Tabu-Layer: TSB ergänzt, ohne Konkurrenz aufzubauen') + '</div>' +
+          '<div class="popup-box"><span class="popup-badge" style="background:#60a5fa22;color:#93c5fd;border:1px solid #60a5fa66;">' + esc(tr('rail_badge_baseline', 'TEN-T-Schiene · Bestand')) + (tabu ? esc(tr('rail_badge_tabu', ' · Tabu')) : '') + '</span>' +
+          '<div class="popup-title">' + esc(rName) + '</div><div class="popup-text">' + esc(rNote) + '</div>' +
+          '<div class="savings-banner' + (tabu ? ' none' : '') + '">' + esc(tabu ? tr('rail_banner_tabu', 'Kein TSB-Ring über den Fehmarnbelt – Bestandsschutz') : tr('rail_banner_general', 'Tabu-Layer: TSB ergänzt, ohne Konkurrenz aufzubauen')) + '</div>' +
           citeHtml(['src_15']) + '</div>');
       });
       line.addTo(layerGroups.rail);
@@ -354,31 +429,36 @@
     data.baseline.waterways.forEach(function (w) {
       var isCanal = w.kind.indexOf('Kanal') !== -1;
       var low = !!w.lowWaterRisk;
+      var wName = waterName(w);
+      var wKind = waterKindLabel(w.kind);
+      var wNote = waterNote(w);
       var line = L.polyline(w.coords, {
         pane: 'pane-water', color: isCanal ? '#14b8a6' : '#0ea5e9', weight: isCanal ? 2.6 : 3.2,
         opacity: 0.56, lineCap: 'round', lineJoin: 'round'
       });
-      line.bindTooltip('<strong>' + esc(w.name) + '</strong> (' + esc(w.kind) + ')' + (low ? '<br/><span class="tt-warn">⚠ Niedrigwasser-Risiko</span>' : ''), { sticky: true });
+      line.bindTooltip('<strong>' + esc(wName) + '</strong> (' + esc(wKind) + ')' + (low ? '<br/><span class="tt-warn">' + esc(tr('water_low_risk', '⚠ Niedrigwasser-Risiko')) + '</span>' : ''), { sticky: true });
       line.on('click', function () {
         popupOpen(line,
-          '<div class="popup-box"><span class="popup-badge" style="background:#0ea5e922;color:#7dd3fc;border:1px solid #0ea5e966;">Binnenwasserstraße · Bestand' + (low ? ' · Niedrigwasser-Risiko' : '') + '</span>' +
-          '<div class="popup-title">' + esc(w.name) + '</div><div class="popup-meta-grid"><div class="popup-meta-item"><span>Typ</span><strong>' + esc(w.kind) + '</strong></div><div class="popup-meta-item"><span>Rolle</span><strong>Tabu-Layer · Landbrücke</strong></div></div>' +
-          '<div class="popup-text">' + esc(w.note || '') + '</div>' + (low ? '<div class="savings-banner none">Niedrigwasser-Risiko: TSB wirkt als witterungsunabhängige Landbrücke, ersetzt die Donau aber nicht.</div>' : '') +
+          '<div class="popup-box"><span class="popup-badge" style="background:#0ea5e922;color:#7dd3fc;border:1px solid #0ea5e966;">' + esc(tr('water_badge', 'Binnenwasserstraße · Bestand')) + (low ? esc(tr('water_badge_low', ' · Niedrigwasser-Risiko')) : '') + '</span>' +
+          '<div class="popup-title">' + esc(wName) + '</div><div class="popup-meta-grid"><div class="popup-meta-item"><span>' + esc(tr('popup_type', 'Typ')) + '</span><strong>' + esc(wKind) + '</strong></div><div class="popup-meta-item"><span>' + esc(tr('popup_role', 'Rolle')) + '</span><strong>' + esc(tr('water_role_value', 'Tabu-Layer · Landbrücke')) + '</strong></div></div>' +
+          '<div class="popup-text">' + esc(wNote) + '</div>' + (low ? '<div class="savings-banner none">' + esc(tr('water_low_banner', 'Niedrigwasser-Risiko: TSB wirkt als witterungsunabhängige Landbrücke, ersetzt die Donau aber nicht.')) + '</div>' : '') +
           citeHtml(['src_15']) + '</div>');
       });
       line.addTo(layerGroups.water);
     });
 
     data.baseline.shortSea.forEach(function (s) {
+      var sName = seaName(s);
+      var sNote = seaNote(s);
       var line = L.polyline(s.coords, {
         pane: 'pane-water', color: '#22d3ee', weight: 2.4, opacity: 0.56, dashArray: '2 8', lineCap: 'round'
       });
-      line.bindTooltip('<strong>Short Sea Shipping:</strong> ' + esc(s.name), { sticky: true });
+      line.bindTooltip('<strong>' + esc(tr('sea_tooltip_label', 'Short Sea Shipping:')) + '</strong> ' + esc(sName), { sticky: true });
       line.on('click', function () {
         popupOpen(line,
-          '<div class="popup-box"><span class="popup-badge" style="background:#22d3ee22;color:#67e8f9;border:1px solid #22d3ee66;">Short Sea · Bestand</span>' +
-          '<div class="popup-title">' + esc(s.name) + '</div><div class="popup-text">' + esc(s.note || '') + '</div>' +
-          '<div class="savings-banner">Tabu-Layer: keine Konkurrenz zu Seewegen und Fähren</div>' + citeHtml(['src_15']) + '</div>');
+          '<div class="popup-box"><span class="popup-badge" style="background:#22d3ee22;color:#67e8f9;border:1px solid #22d3ee66;">' + esc(tr('sea_badge', 'Short Sea · Bestand')) + '</span>' +
+          '<div class="popup-title">' + esc(sName) + '</div><div class="popup-text">' + esc(sNote) + '</div>' +
+          '<div class="savings-banner">' + esc(tr('sea_banner', 'Tabu-Layer: keine Konkurrenz zu Seewegen und Fähren')) + '</div>' + citeHtml(['src_15']) + '</div>');
       });
       line.addTo(layerGroups.water);
     });
@@ -419,7 +499,7 @@
       onEachFeature: function (feature, layer) {
         var p = feature.properties;
         state.nutsLayers.set(p.nuts_id, layer);
-        layer.bindTooltip('<strong>' + esc(p.name) + '</strong> · ' + esc(p.country || '') + (p.gdp_pps != null ? ' · BIP/KKS ' + fmt(p.gdp_pps, 1) + ' % EU-27' : ''), { sticky: true });
+        layer.bindTooltip('<strong>' + esc(p.name) + '</strong> · ' + esc(countryLabel(p)) + (p.gdp_pps != null ? ' · ' + esc(tr('nuts_tooltip_bip', 'BIP/KKS')) + ' ' + fmt(p.gdp_pps, 1) + ' % EU-27' : ''), { sticky: true });
         layer.on('click', function () {
           popupOpen(layer, buildNutsPopup(p));
         });
@@ -437,14 +517,14 @@
     var el = dom.nutsLegend;
     if (!el) return;
     if (state.nutsMode === 'ist') {
-      el.innerHTML = '<div class="nuts-legend-title">Ist-Wohlstand · BIP/KKS in % des EU-27-Durchschnitts</div>' +
-        '<div class="nuts-legend-row"><span class="nuts-swatch" style="background:#f97316"></span>&lt; 75 %<span class="nuts-swatch" style="background:#eab308"></span>75–90 %<span class="nuts-swatch" style="background:#14b8a6"></span>90–110 %<span class="nuts-swatch" style="background:#38bdf8"></span>&gt; 110 %<span class="nuts-swatch" style="background:#64748b"></span>k. A.</div>' +
-        citeHtml(['src_10']) + '<div class="legend-caption">' + fmt(data.nuts.feature_count) + ' NUTS-2-Regionen, Datenstand ' + esc(data.nuts.gdp_latest_year) + ' (Eurostat tgs00006).</div>';
+      el.innerHTML = '<div class="nuts-legend-title">' + esc(tr('nuts_legend_ist_title', 'Ist-Wohlstand · BIP/KKS in % des EU-27-Durchschnitts')) + '</div>' +
+        '<div class="nuts-legend-row"><span class="nuts-swatch" style="background:#f97316"></span>&lt; 75 %<span class="nuts-swatch" style="background:#eab308"></span>75–90 %<span class="nuts-swatch" style="background:#14b8a6"></span>90–110 %<span class="nuts-swatch" style="background:#38bdf8"></span>&gt; 110 %<span class="nuts-swatch" style="background:#64748b"></span>' + esc(tr('nuts_legend_no_data', 'k. A.')) + '</div>' +
+        citeHtml(['src_10']) + '<div class="legend-caption">' + esc(tr('nuts_legend_ist_caption', '{count} NUTS-2-Regionen, Datenstand {year} (Eurostat tgs00006).', { count: fmt(data.nuts.feature_count), year: data.nuts.gdp_latest_year })) + '</div>';
     } else {
       var s = simResult && simResult.prosperity ? simResult.prosperity.summary : { pullRegions: 0, neutralRegions: 0, sogRegions: 0, avgDelta: 0, activeHubs: 0 };
-      el.innerHTML = '<div class="nuts-legend-title">TSB-Pull-Effekt (Delta) · Stufe ' + state.currentStep + '</div>' +
-        '<div class="nuts-legend-row"><span class="nuts-swatch" style="background:#34d399"></span>Aufhol-Impuls ≥ +4<span class="nuts-swatch" style="background:#94a3b8"></span>neutral<span class="nuts-swatch" style="background:#f97316"></span>Sog ≤ −3</div>' +
-        '<div class="nuts-legend-stats"><span><strong>' + s.pullRegions + '</strong> Aufhol</span><span><strong>' + s.neutralRegions + '</strong> neutral</span><span><strong>' + s.sogRegions + '</strong> Sog</span><span>Ø Delta <strong>' + signed(s.avgDelta, 1) + '</strong></span></div>' +
+      el.innerHTML = '<div class="nuts-legend-title">' + esc(tr('nuts_legend_pull_title', 'TSB-Pull-Effekt (Delta) · Stufe {step}', { step: state.currentStep })) + '</div>' +
+        '<div class="nuts-legend-row"><span class="nuts-swatch" style="background:#34d399"></span>' + esc(tr('nuts_legend_catchup', 'Aufhol-Impuls ≥ +4')) + '<span class="nuts-swatch" style="background:#94a3b8"></span>' + esc(tr('nuts_legend_neutral', 'neutral')) + '<span class="nuts-swatch" style="background:#f97316"></span>' + esc(tr('nuts_legend_drain', 'Sog ≤ −3')) + '</div>' +
+        '<div class="nuts-legend-stats"><span><strong>' + s.pullRegions + '</strong> ' + esc(tr('nuts_stat_catchup', 'Aufhol')) + '</span><span><strong>' + s.neutralRegions + '</strong> ' + esc(tr('nuts_stat_neutral', 'neutral')) + '</span><span><strong>' + s.sogRegions + '</strong> ' + esc(tr('nuts_stat_drain', 'Sog')) + '</span><span>' + esc(tr('nuts_stat_avg_delta', 'Ø Delta')) + ' <strong>' + signed(s.avgDelta, 1) + '</strong></span></div>' +
         citeHtml(['src_10', 'src_16']) + '</div>';
     }
   }
@@ -455,16 +535,16 @@
     var clsLabel = cls === 'pull' ? tr('popup_pull', 'Aufhol-Impuls') : cls === 'sog' ? tr('popup_sog', 'Abwanderungsdruck / Strohhalm') : tr('popup_neutral', 'Neutral');
     var col = cls === 'pull' ? '#34d399' : cls === 'sog' ? '#fb923c' : '#cbd5e1';
     var deltaHtml = r ? '<strong style="color:' + col + '">' + signed(r.delta, 1) + '</strong>' : '–';
-    return '<div class="popup-box"><span class="popup-badge" style="background:#0ea5e922;color:#7dd3fc;border:1px solid #0ea5e966;">NUTS-2 · ' + esc(p.country || p.country_code || '') + '</span>' +
+    return '<div class="popup-box"><span class="popup-badge" style="background:#0ea5e922;color:#7dd3fc;border:1px solid #0ea5e966;">NUTS-2 · ' + esc(countryLabel(p)) + '</span>' +
       '<div class="popup-title">' + esc(p.name) + '</div>' +
       '<div class="popup-meta-grid">' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_bip', 'BIP/KKS (% EU-27)')) + '</span><strong>' + (p.gdp_pps != null ? fmt(p.gdp_pps, 1) + ' % · ' + esc(p.gdp_year || '–') : 'kein EU-27-Wert') + '</strong></div>' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_delta', 'Pull-Delta')) + '</span>' + deltaHtml + ' <span style="display:inline;font-size:9px;color:' + col + '">' + clsLabel + '</span></div>' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_nearest_hub', 'Nächster aktiver TSB-Hub')) + '</span><strong>' + (r && r.distanceKm != null ? fmt(r.distanceKm) + ' km · ' + esc(r.nearestHubName) : 'noch kein Hub aktiv') + '</strong></div>' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_network_mass', 'Erreichbare Wirtschaftsmasse')) + '</span><strong>' + (r ? fmt(r.networkMass * 100, 1) + ' %' + (r.within250km ? ' · im 250-km-Radius' : ' · außerhalb 250 km') : '–') + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_bip', 'BIP/KKS (% EU-27)')) + '</span><strong>' + (p.gdp_pps != null ? fmt(p.gdp_pps, 1) + ' % · ' + esc(p.gdp_year || '–') : esc(tr('nuts_no_gdp_value', 'kein EU-27-Wert'))) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_delta', 'Pull-Delta')) + '</span>' + deltaHtml + ' <span style="display:inline;font-size:9px;color:' + col + '">' + esc(clsLabel) + '</span></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_nearest_hub', 'Nächster aktiver TSB-Hub')) + '</span><strong>' + (r && r.distanceKm != null ? unitKm(fmt(r.distanceKm)) + ' · ' + esc(r.nearestHubName) : esc(tr('nuts_no_hub_active', 'noch kein Hub aktiv'))) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_network_mass', 'Erreichbare Wirtschaftsmasse')) + '</span><strong>' + (r ? fmt(r.networkMass * 100, 1) + ' %' + (r.within250km ? esc(tr('nuts_within_250', ' · im 250-km-Radius')) : esc(tr('nuts_outside_250', ' · außerhalb 250 km'))) : '–') + '</strong></div>' +
       '</div>' +
-      (r && r.note ? '<div class="popup-text">' + esc(r.note) + '</div>' : '') +
-      '<div class="savings-banner' + (cls === 'sog' ? ' none' : '') + '">' + (r ? 'Einordnung: ' + clsLabel + (r.secondDistanceKm != null ? ' · zweitnächster Hub ' + fmt(r.secondDistanceKm) + ' km' : '') : 'Keine Daten') + '</div>' +
+      (r && r.note ? '<div class="popup-text">' + esc(localizedNutsNote(r.note)) + '</div>' : '') +
+      '<div class="savings-banner' + (cls === 'sog' ? ' none' : '') + '">' + (r ? esc(tr('nuts_banner_order', 'Einordnung: ')) + esc(clsLabel) + (r.secondDistanceKm != null ? esc(tr('nuts_second_hub', ' · zweitnächster Hub ')) + unitKm(fmt(r.secondDistanceKm)) : '') : esc(tr('nuts_no_data', 'Keine Daten'))) + '</div>' +
       citeHtml(['src_10', 'src_16']) + '</div>';
   }
 
@@ -503,7 +583,8 @@
         pane: 'pane-routes', color: v.color, weight: v.variant === 'C' ? 3.4 : 4.2, opacity: 0.94,
         dashArray: v.dash_array || null, lineCap: 'round', lineJoin: 'round', className: 'route-variant-line'
       });
-      line.bindTooltip('<strong>' + esc(v.label) + '</strong><br/>' + fmt(v.length_km) + ' km · CAPEX ' + fmt(v.capex_base_mio_eur) + ' Mio. € · ' + fmt(v.construction_years, 1) + ' J. Bauzeit', { sticky: true });
+      var vLabel = dataT('variants', v.id, 'label', v.label);
+      line.bindTooltip('<strong>' + esc(vLabel) + '</strong><br/>' + esc(unitKm(fmt(v.length_km)) + ' · ' + tr('route_tooltip_capex', 'CAPEX {value}', { value: unitMio(fmt(v.capex_base_mio_eur)) }) + ' · ' + tr('route_tooltip_duration', '{value} Bauzeit', { value: unitYears(fmt(v.construction_years, 1)) })), { sticky: true });
       line.on('click', function (e) {
         popupOpen(line, buildRoutePopup(v), e.latlng);
       });
@@ -519,22 +600,24 @@
     var vLabel = dataT('variants', v.id, 'label', v.label);
     var vName = dataT('variants', v.id, 'name', v.name);
     var vGeo = dataT('variants', v.id, 'geology_advantage', v.geology_advantage || '');
-    var pros = (v.pros || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
-    var cons = (v.cons || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
+    var vPlanning = variantText(v, 'planning_status', v.planning_status);
+    var vAssessment = variantText(v, 'planning_assessment', v.planning_assessment);
+    var pros = variantList(v, 'pros', v.pros).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
+    var cons = variantList(v, 'cons', v.cons).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
     return '<div class="popup-box popup-route"><span class="popup-badge" style="background:' + v.color + '22;color:' + v.color + ';border:1px solid ' + v.color + '66;">' + esc(v.id) + ' · ' + esc(modeLabel) + '</span>' +
       '<div class="popup-title">' + esc(vName) + '</div>' +
       '<div class="popup-meta-grid">' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_len', 'Länge')) + '</span><strong>' + fmt(v.length_km) + ' km</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_len', 'Länge')) + '</span><strong>' + esc(unitKm(fmt(v.length_km))) + '</strong></div>' +
       '<div class="popup-meta-item"><span>' + esc(tr('popup_gradient', 'max. Steigung / Radius')) + '</span><strong>' + fmt(v.max_gradient_pct, 1) + ' % · ' + fmt(v.min_radius_m) + ' m</strong></div>' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_capex', 'CAPEX Basis (Bandbreite)')) + '</span><strong>' + fmt(v.capex_base_mio_eur) + ' Mio. € (' + fmt(v.capex_low_mio_eur) + '–' + fmt(v.capex_high_mio_eur) + ')</strong></div>' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_time', 'Bauzeit / Tunnel')) + '</span><strong>' + fmt(v.construction_years, 1) + ' · ' + fmt(v.tunnel_km, 1) + ' km</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_capex', 'CAPEX Basis (Bandbreite)')) + '</span><strong>' + esc(tr('popup_capex_range', '{base} Mio. € ({low}–{high})', { base: fmt(v.capex_base_mio_eur), low: fmt(v.capex_low_mio_eur), high: fmt(v.capex_high_mio_eur) })) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_time', 'Bauzeit / Tunnel')) + '</span><strong>' + esc(unitYears(fmt(v.construction_years, 1)) + ' · ' + unitKm(fmt(v.tunnel_km, 1))) + '</strong></div>' +
       '<div class="popup-meta-item"><span>' + esc(tr('popup_radius', 'Genutzter Mindestradius')) + '</span><strong>' + fmt(v.min_radius_used_m != null ? v.min_radius_used_m : v.min_radius_m) + ' m</strong></div>' +
-      '<div class="popup-meta-item"><span>' + esc(tr('popup_tunnel_avoided', 'Vermiedener Tunnel (ggü. C)')) + '</span><strong>' + fmt(v.tunnel_avoided_km || 0, 1) + ' km</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_tunnel_avoided', 'Vermiedener Tunnel (ggü. C)')) + '</span><strong>' + esc(unitKm(fmt(v.tunnel_avoided_km || 0, 1))) + '</strong></div>' +
       '</div>' +
       '<div class="popup-text"><strong>' + esc(tr('popup_geology', 'Geologie-Vorteil')) + ':</strong> ' + esc(vGeo) + '</div>' +
-      '<div class="popup-text"><strong>' + esc(tr('popup_planning', 'Planungsrecht')) + ':</strong> ' + esc(v.planning_status) + ' <em>' + esc(v.planning_assessment) + '</em></div>' +
+      '<div class="popup-text"><strong>' + esc(tr('popup_planning', 'Planungsrecht')) + ':</strong> ' + esc(vPlanning) + ' <em>' + esc(vAssessment) + '</em></div>' +
       '<div class="route-procon"><div><span>' + esc(tr('popup_pros', 'Chancen')) + '</span><ul>' + pros + '</ul></div><div><span>' + esc(tr('popup_cons', 'Risiken')) + '</span><ul>' + cons + '</ul></div></div>' +
-      '<div class="savings-banner">CAPEX+25 %: ' + fmt(v.capex_with_risk_buffer_mio_eur) + ' Mio. €</div>' +
+      '<div class="savings-banner">' + esc(tr('popup_capex_risk', 'CAPEX+25 %: {value} Mio. €', { value: fmt(v.capex_with_risk_buffer_mio_eur) })) + '</div>' +
       citeHtml(v.source_ids) + '</div>';
   }
 
@@ -553,8 +636,9 @@
       btn.className = 'variant-chip' + ((!state.variantFilter || state.variantFilter.has(v.id)) ? ' active' : '');
       btn.style.setProperty('--chip-color', v.color);
       btn.dataset.variantId = v.id;
-      btn.textContent = v.variant + ' · ' + (v.variant === 'A' ? 'Bündelung' : v.variant === 'B' ? 'Kontur-Trasse' : v.mode === 'rail' ? 'NBS-Schiene' : 'Straßen-/Schienenausbau');
-      btn.title = v.name + ' (' + fmt(v.length_km) + ' km, ' + fmt(v.capex_base_mio_eur) + ' Mio. €)';
+      var chipLabel = v.variant === 'A' ? tr('variant_chip_a', 'Bündelung') : v.variant === 'B' ? tr('variant_chip_b', 'Kontur-Trasse') : v.mode === 'rail' ? tr('variant_chip_c_rail', 'NBS-Schiene') : tr('variant_chip_c_road', 'Straßen-/Schienenausbau');
+      btn.textContent = v.variant + ' · ' + chipLabel;
+      btn.title = dataT('variants', v.id, 'name', v.name) + ' (' + unitKm(fmt(v.length_km)) + ', ' + unitMio(fmt(v.capex_base_mio_eur)) + ')';
       btn.addEventListener('click', function () {
         if (state.variantFilter && state.variantFilter.size === 1 && state.variantFilter.has(v.id)) {
           state.variantFilter = null;
@@ -641,6 +725,7 @@
     layerGroups.motorways.clearLayers();
     data.highways.forEach(function (hw) {
       var m = simResult.motorways[hw.id];
+      var hwName = highwayName(hw);
       var weight = Math.max(3.0, Math.min(7.8, 2.2 + (m.withTsbLkw / 5400)));
       var line = L.polyline(hw.coords, {
         pane: 'pane-motorways', color: m.color, weight: weight, opacity: 0.86, lineCap: 'round', lineJoin: 'round'
@@ -648,8 +733,8 @@
       line.on('mouseover', function () { line.setStyle({ weight: weight + 2.4, opacity: 1 }); });
       line.on('mouseout', function () { line.setStyle({ weight: weight, opacity: 0.86 }); });
       line.bindTooltip(
-        '<strong>' + esc(hw.name) + '</strong><br/>Auslastung ' + m.year + ': <strong>' + m.withTsbLoad + ' %</strong> (' + fmt(m.withTsbLkw) + ' LKW/Tag)' +
-        (m.trend === 'worsened' ? '<br/><span class="tt-warn">⚠ zusätzlich belastet (Trichter-Effekt)</span>' : '') +
+        '<strong>' + esc(hwName) + '</strong><br/>' + esc(tr('mw_tooltip_load', 'Auslastung {year}: ', { year: m.year })) + '<strong>' + m.withTsbLoad + ' %</strong> (' + esc(unitLkwDay(fmt(m.withTsbLkw))) + ')' +
+        (m.trend === 'worsened' ? '<br/><span class="tt-warn">' + esc(tr('mw_warn_funnel', '⚠ zusätzlich belastet (Trichter-Effekt)')) + '</span>' : '') +
         (m.overloadedEdgeCount ? '' : ''), { sticky: true });
       line.on('click', function (e) { popupOpen(line, buildMotorwayPopup(hw, m), e.latlng); });
       line.addTo(layerGroups.motorways);
@@ -660,36 +745,37 @@
     var noPct = Math.min(100, Math.round(m.noTsbLoad / 170 * 100));
     var withPct = Math.min(100, Math.round(m.withTsbLoad / 170 * 100));
     var edge = m.anchorEdgeId ? simResult.edges[m.anchorEdgeId] : null;
-    var routeNote = m.routeType === 'rerouted' ? 'N-1-Umleitung über Nachbarkanten der Raute' :
-      m.routeType === 'spilled' ? 'Keine TSB-Route verfügbar – Fluss fällt auf die Autobahn zurück' :
-      edge ? 'Ankerkante: ' + esc(edge.label) + ' (' + fmt(edge.utilizationPct, 1) + ' % ausgelastet)' : 'Keine aktive TSB-Kante zugeordnet';
+    var statusLabel = loadStatusLabel(m.withTsbLoad);
+    var routeNote = m.routeType === 'rerouted' ? tr('mw_route_rerouted', 'N-1-Umleitung über Nachbarkanten der Raute') :
+      m.routeType === 'spilled' ? tr('mw_route_spilled', 'Keine TSB-Route verfügbar – Fluss fällt auf die Autobahn zurück') :
+      edge ? esc(tr('mw_route_anchor', 'Ankerkante: {label} ({util} % ausgelastet)', { label: edge.label, util: fmt(edge.utilizationPct, 1) })) : tr('mw_route_none', 'Keine aktive TSB-Kante zugeordnet');
     var extraParts = [];
-    if (m.funnelLkw > 0) extraParts.push('Trichter +' + fmt(m.funnelLkw));
-    if (m.backpressureLkw > 0) extraParts.push('Backpressure +' + fmt(m.backpressureLkw));
-    if (m.reboundLkw > 0) extraParts.push('Rebound +' + fmt(m.reboundLkw));
+    if (m.funnelLkw > 0) extraParts.push(tr('mw_extra_funnel', 'Trichter +{value}', { value: fmt(m.funnelLkw) }));
+    if (m.backpressureLkw > 0) extraParts.push(tr('mw_extra_backpressure', 'Backpressure +{value}', { value: fmt(m.backpressureLkw) }));
+    if (m.reboundLkw > 0) extraParts.push(tr('mw_extra_rebound', 'Rebound +{value}', { value: fmt(m.reboundLkw) }));
     var trendBanner = m.trend === 'worsened'
-      ? '<div class="savings-banner none">Zusätzlich belastet: +' + fmt(m.withTsbLkw - m.noTsbLkw) + ' LKW/Tag durch ' + esc(extraParts.join(' · ')) + ' (Trichter-Effekt)</div>'
+      ? '<div class="savings-banner none">' + esc(tr('mw_banner_worsened', 'Zusätzlich belastet: +{delta} LKW/Tag durch {parts} (Trichter-Effekt)', { delta: fmt(m.withTsbLkw - m.noTsbLkw), parts: extraParts.join(' · ') })) + '</div>'
       : '<div class="savings-banner' + (m.savedLkw <= 0 ? ' none' : '') + '">' + (m.savedLkw > 0
-        ? 'Entlastung: −' + fmt(m.savedLkw) + ' LKW/Tag (−' + fmt(m.effectiveReliefPct) + ' %)'
-        : 'Keine Netto-Entlastung in dieser Konstellation') + '</div>';
+        ? esc(tr('mw_banner_relief', 'Entlastung: −{saved} LKW/Tag (−{pct} %)', { saved: fmt(m.savedLkw), pct: fmt(m.effectiveReliefPct) }))
+        : esc(tr('mw_banner_no_relief', 'Keine Netto-Entlastung in dieser Konstellation'))) + '</div>';
     return '<div class="popup-box popup-motorway">' +
-      '<span class="popup-badge" style="background:' + m.color + '25;color:' + m.color + ';border:1px solid ' + m.color + '66;">Autobahn · ' + esc(m.statusLabel) + (m.trend === 'worsened' ? ' · zusätzlich belastet' : '') + '</span>' +
-      '<div class="popup-title">' + esc(hw.name) + '</div>' +
+      '<span class="popup-badge" style="background:' + m.color + '25;color:' + m.color + ';border:1px solid ' + m.color + '66;">' + esc(tr('mw_badge', 'Autobahn · {status}', { status: statusLabel })) + (m.trend === 'worsened' ? esc(tr('mw_badge_worsened_suffix', ' · zusätzlich belastet')) : '') + '</span>' +
+      '<div class="popup-title">' + esc(highwayName(hw)) + '</div>' +
       '<div class="popup-meta-grid">' +
-      '<div class="popup-meta-item"><span>Basis 2026</span><strong>' + fmt(hw.baseLkw) + ' LKW/Tag · ' + hw.baseLoad2026 + ' %</strong></div>' +
-      '<div class="popup-meta-item"><span>Live-Faktor ' + m.year + '</span><strong>' + fmt(m.liveDamping, 2) + (m.liveDamping < 1 ? ' (Baustellen/Warnungen)' : ' (kein Abzug)') + '</strong></div>' +
-      '<div class="popup-meta-item"><span>Ohne TSB (' + m.year + ')</span><strong>' + fmt(m.noTsbLkw) + ' LKW/Tag · ' + m.noTsbLoad + ' %</strong></div>' +
-      '<div class="popup-meta-item"><span>Mit TSB (' + m.year + ')</span><strong>' + fmt(m.withTsbLkw) + ' LKW/Tag · ' + m.withTsbLoad + ' %</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('mw_base_2026', 'Basis 2026')) + '</span><strong>' + esc(unitLkwDay(fmt(hw.baseLkw)) + ' · ' + hw.baseLoad2026 + ' %') + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('mw_live_factor', 'Live-Faktor {year}', { year: m.year })) + '</span><strong>' + fmt(m.liveDamping, 2) + esc(m.liveDamping < 1 ? tr('mw_live_works_suffix', ' (Baustellen/Warnungen)') : tr('mw_live_no_deduction_suffix', ' (kein Abzug)')) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('mw_without_tsb_year', 'Ohne TSB ({year})', { year: m.year })) + '</span><strong>' + esc(unitLkwDay(fmt(m.noTsbLkw)) + ' · ' + m.noTsbLoad + ' %') + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('mw_with_tsb_year', 'Mit TSB ({year})', { year: m.year })) + '</span><strong>' + esc(unitLkwDay(fmt(m.withTsbLkw)) + ' · ' + m.withTsbLoad + ' %') + '</strong></div>' +
       '</div>' +
       '<div class="bar-section">' +
-      '<div class="bar-block"><div class="bar-row-label"><span>Ohne TSB (' + m.year + ')</span><strong style="color:' + SIM.loadColor(m.noTsbLoad) + '">' + m.noTsbLoad + ' %</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + noPct + '%;background:' + SIM.loadColor(m.noTsbLoad) + ';"></div><span class="bar-threshold"></span></div><div class="bar-caption">' + fmt(m.noTsbLkw) + ' LKW/Tag · ' + esc(SIM.loadLabel(m.noTsbLoad)) + '</div></div>' +
-      '<div class="bar-block"><div class="bar-row-label"><span>Mit TSB-Backbone (' + m.year + ')</span><strong style="color:' + m.color + '">' + m.withTsbLoad + ' %</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + withPct + '%;background:' + m.color + ';"></div><span class="bar-threshold"></span></div><div class="bar-caption">' + fmt(m.withTsbLkw) + ' LKW/Tag · ' + esc(m.statusLabel) + '</div></div>' +
+      '<div class="bar-block"><div class="bar-row-label"><span>' + esc(tr('mw_without_tsb_year', 'Ohne TSB ({year})', { year: m.year })) + '</span><strong style="color:' + SIM.loadColor(m.noTsbLoad) + '">' + m.noTsbLoad + ' %</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + noPct + '%;background:' + SIM.loadColor(m.noTsbLoad) + ';"></div><span class="bar-threshold"></span></div><div class="bar-caption">' + esc(unitLkwDay(fmt(m.noTsbLkw)) + ' · ' + loadStatusLabel(m.noTsbLoad)) + '</div></div>' +
+      '<div class="bar-block"><div class="bar-row-label"><span>' + esc(tr('mw_with_tsb_backbone_year', 'Mit TSB-Backbone ({year})', { year: m.year })) + '</span><strong style="color:' + m.color + '">' + m.withTsbLoad + ' %</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + withPct + '%;background:' + m.color + ';"></div><span class="bar-threshold"></span></div><div class="bar-caption">' + esc(unitLkwDay(fmt(m.withTsbLkw)) + ' · ' + statusLabel) + '</div></div>' +
       '</div>' +
       '<div class="popup-meta-grid">' +
-      '<div class="popup-meta-item"><span>Verlagerter Fluss</span><strong>' + fmt(m.servedLkw) + ' LKW/Tag</strong></div>' +
-      '<div class="popup-meta-item"><span>Trichter / Backpressure / Rebound</span><strong>+' + fmt(m.funnelLkw) + ' / +' + fmt(m.backpressureLkw) + ' / +' + fmt(m.reboundLkw) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('mw_shifted_flow', 'Verlagerter Fluss')) + '</span><strong>' + esc(unitLkwDay(fmt(m.servedLkw))) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('mw_extra_parts_label', 'Trichter / Backpressure / Rebound')) + '</span><strong>+' + fmt(m.funnelLkw) + ' / +' + fmt(m.backpressureLkw) + ' / +' + fmt(m.reboundLkw) + '</strong></div>' +
       '</div>' +
-      '<div class="popup-text">' + routeNote + (m.spilledLkw > 0 ? ' · Rückfall auf Straße: ' + fmt(m.spilledLkw) + ' LKW/Tag' : '') + '</div>' +
+      '<div class="popup-text">' + routeNote + (m.spilledLkw > 0 ? esc(tr('mw_spill_suffix', ' · Rückfall auf Straße: {value} LKW/Tag', { value: fmt(m.spilledLkw) })) : '') + '</div>' +
       trendBanner + '<div class="popup-sources">' + citeHtml(['src_15', 'src_09']) + '</div></div>';
   }
 
@@ -724,11 +810,11 @@
     var activeEdges = Object.keys(simResult.edges).filter(function (id) { return simResult.edges[id].layer === c.id && simResult.edges[id].refs.some(function (r) { return r.indexOf('cell:' + c.id + ':') === 0; }); });
     var failed = activeEdges.filter(function (id) { return simResult.edges[id].failed; }).length;
     var overloaded = activeEdges.filter(function (id) { return simResult.edges[id].overloaded; }).length;
-    return '<div class="popup-box"><span class="popup-badge" style="background:' + c.color + '25;color:' + c.color + ';border:1px solid ' + c.color + '66;">Makro-Raute · Stufe ' + c.step + ' · ungefüllt</span>' +
-      '<div class="popup-title">' + esc(c.name) + '</div>' +
-      '<div class="popup-meta-grid"><div class="popup-meta-item"><span>Umfang</span><strong>ca. ' + fmt(c.km) + ' km</strong></div><div class="popup-meta-item"><span>Kantenstatus</span><strong>' + activeEdges.length + ' Kanten · ' + failed + ' Ausfall · ' + overloaded + ' überlastet</strong></div></div>' +
-      '<div class="popup-text">' + esc(c.description || '') + '</div>' +
-      '<div class="savings-banner' + (failed > 0 ? ' none' : '') + '">' + (failed > 0 ? 'N-1-Störung aktiv: Umleitung über die übrigen Ringkanten' : 'N-1-redundante Kettenhemd-Zelle · fillOpacity 0 · keine Flächenbelegung') + '</div>' +
+    return '<div class="popup-box"><span class="popup-badge" style="background:' + c.color + '25;color:' + c.color + ';border:1px solid ' + c.color + '66;">' + esc(tr('cell_badge', 'Makro-Raute · Stufe {step} · ungefüllt', { step: c.step })) + '</span>' +
+      '<div class="popup-title">' + esc(cellName(c)) + '</div>' +
+      '<div class="popup-meta-grid"><div class="popup-meta-item"><span>' + esc(tr('cell_perimeter', 'Umfang')) + '</span><strong>' + esc(approxKm(fmt(c.km))) + '</strong></div><div class="popup-meta-item"><span>' + esc(tr('cell_edge_status', 'Kantenstatus')) + '</span><strong>' + esc(tr('cell_edge_status_value', '{edges} Kanten · {failed} Ausfall · {overloaded} überlastet', { edges: activeEdges.length, failed: failed, overloaded: overloaded })) + '</strong></div></div>' +
+      '<div class="popup-text">' + esc(cellDesc(c)) + '</div>' +
+      '<div class="savings-banner' + (failed > 0 ? ' none' : '') + '">' + esc(failed > 0 ? tr('cell_banner_failed', 'N-1-Störung aktiv: Umleitung über die übrigen Ringkanten') : tr('cell_banner_ok', 'N-1-redundante Kettenhemd-Zelle · fillOpacity 0 · keine Flächenbelegung')) + '</div>' +
       citeHtml(['src_15']) + '</div>';
   }
 
@@ -737,11 +823,12 @@
     data.network.cells.forEach(function (c) {
       if (c.step > step) return;
       var isNew = c.step === step;
+      var cName = cellName(c);
       var poly = L.polygon(c.coords, {
         pane: 'pane-cells', color: c.color, weight: isNew ? 3.8 : 2.2, opacity: isNew ? 1 : 0.72,
         dashArray: isNew ? null : '8 6', fill: false, fillOpacity: 0, interactive: true, className: isNew ? 'cell-new' : ''
       });
-      poly.bindTooltip('<strong>' + esc(c.name) + '</strong><br/>Makro-Raute · Stufe ' + c.step + ' · Umfang ca. ' + fmt(c.km) + ' km' + (state.failureMode ? '<br/><span class="tt-warn">Störungsmodus: Klick auf eine Kante schaltet den Ausfall um</span>' : ''), { sticky: true });
+      poly.bindTooltip('<strong>' + esc(cName) + '</strong><br/>' + esc(tr('cell_tooltip', 'Makro-Raute · Stufe {step} · Umfang ca. {km} km', { step: c.step, km: fmt(c.km) })) + (state.failureMode ? '<br/><span class="tt-warn">' + esc(tr('cell_tooltip_failure_mode', 'Störungsmodus: Klick auf eine Kante schaltet den Ausfall um')) + '</span>' : ''), { sticky: true });
       poly.on('click', function (e) {
         if (state.failureMode) {
           var idx = nearestSegmentIndex(c.coords, e.latlng);
@@ -754,14 +841,14 @@
 
       var labelIcon = L.divIcon({
         className: 'cell-label-icon',
-        html: '<div class="cell-label' + (isNew ? ' is-new' : '') + '" style="--cell-color:' + c.color + ';"><span class="cell-label-id">' + c.id + '</span><span class="cell-label-name">' + esc(c.name.replace(/^Z\d+:\s*/, '')) + '</span></div>',
+        html: '<div class="cell-label' + (isNew ? ' is-new' : '') + '" style="--cell-color:' + c.color + ';"><span class="cell-label-id">' + c.id + '</span><span class="cell-label-name">' + esc(cName.replace(/^Z\d+:\s*/, '')) + '</span></div>',
         iconSize: [0, 0]
       });
       var label = L.marker(c.labelPos, { icon: labelIcon, pane: 'pane-cellLabels', keyboard: false, interactive: true, zIndexOffset: isNew ? 200 : 0 });
-      label.bindTooltip('<strong>' + esc(c.name) + '</strong><br/>' + (state.failureMode ? 'Störungsmodus: Kante der Raute anklicken (N-1)' : 'Klick öffnet Details zur Raute'), { direction: 'top', offset: [0, -10] });
+      label.bindTooltip('<strong>' + esc(cName) + '</strong><br/>' + esc(state.failureMode ? tr('cell_label_tooltip_failure', 'Störungsmodus: Kante der Raute anklicken (N-1)') : tr('cell_label_tooltip', 'Klick öffnet Details zur Raute')), { direction: 'top', offset: [0, -10] });
       label.on('click', function () {
         if (state.failureMode) {
-          showToast('Bitte auf eine Kante der Raute klicken, um sie ausfallen zu lassen.', 'error');
+          showToast(tr('cell_toast_click_edge', 'Bitte auf eine Kante der Raute klicken, um sie ausfallen zu lassen.'), 'error');
           return;
         }
         popupOpen(label, cellPopup(c));
@@ -778,19 +865,22 @@
       var es = edgeForRef(ref);
       var failed = es && es.failed;
       var isNew = b.step === step;
+      var bName = braceName(b);
+      var bNote = braceNote(b);
+      var edgeLoad = es ? tr('edge_load_value', '{load} / {capacity} LKW · {util} %', { load: fmt(es.loadLkw), capacity: fmt(es.capacityLkw), util: fmt(es.utilizationPct, 1) }) : '–';
       var line = L.polyline(b.coords, {
         pane: 'pane-crossBraces', color: failed ? '#ef4444' : '#fbbf24', weight: failed ? 4 : (isNew ? 3.6 : 2.6),
         opacity: failed ? 0.95 : (isNew ? 1 : 0.82), dashArray: failed ? '3 7' : '6 6', lineCap: 'round'
       });
-      line.bindTooltip('<strong>' + esc(b.name) + '</strong><br/>Querstrebe/Zubringer · Stufe ' + b.step + ' · ca. ' + fmt(b.km) + ' km' + (failed ? '<br/><span class="tt-warn">AUSFALL (N-1-Störungstest)</span>' : ''), { sticky: true });
+      line.bindTooltip('<strong>' + esc(bName) + '</strong><br/>' + esc(tr('brace_tooltip', 'Querstrebe/Zubringer · Stufe {step} · ca. {km} km', { step: b.step, km: fmt(b.km) })) + (failed ? '<br/><span class="tt-warn">' + esc(tr('failure_suffix_tooltip', 'AUSFALL (N-1-Störungstest)')) + '</span>' : ''), { sticky: true });
       line.on('click', function (e) {
         if (state.failureMode) { toggleFailureRef(ref); return; }
         popupOpen(line,
-          '<div class="popup-box"><span class="popup-badge" style="background:#fbbf2422;color:#fbbf24;border:1px solid #fbbf2466;">Querstrebe/Zubringer · Stufe ' + b.step + (failed ? ' · AUSFALL' : '') + '</span>' +
-          '<div class="popup-title">' + esc(b.name) + '</div>' +
-          '<div class="popup-meta-grid"><div class="popup-meta-item"><span>Länge</span><strong>ca. ' + fmt(b.km) + ' km</strong></div><div class="popup-meta-item"><span>Kantenlast</span><strong>' + (es ? fmt(es.loadLkw) + ' / ' + fmt(es.capacityLkw) + ' LKW · ' + fmt(es.utilizationPct, 1) + ' %' : '–') + '</strong></div></div>' +
-          '<div class="popup-text">' + esc(b.note || 'Verdichtungs-Querstrebe bzw. Zubringer des TSB-Kettenhemds.') + '</div>' +
-          (es && es.carriedBy.length ? '<div class="savings-banner">Trägt Fluss von ' + esc(es.carriedBy.join(', ')) + '</div>' : '<div class="savings-banner none">Kein Fluss zugeordnet</div>') +
+          '<div class="popup-box"><span class="popup-badge" style="background:#fbbf2422;color:#fbbf24;border:1px solid #fbbf2466;">' + esc(tr('brace_badge', 'Querstrebe/Zubringer · Stufe {step}', { step: b.step })) + (failed ? esc(tr('badge_failed_suffix', ' · AUSFALL')) : '') + '</span>' +
+          '<div class="popup-title">' + esc(bName) + '</div>' +
+          '<div class="popup-meta-grid"><div class="popup-meta-item"><span>' + esc(tr('popup_len', 'Länge')) + '</span><strong>' + esc(approxKm(fmt(b.km))) + '</strong></div><div class="popup-meta-item"><span>' + esc(tr('edge_load', 'Kantenlast')) + '</span><strong>' + esc(edgeLoad) + '</strong></div></div>' +
+          '<div class="popup-text">' + esc(bNote) + '</div>' +
+          (es && es.carriedBy.length ? '<div class="savings-banner">' + esc(tr('brace_carries_flow', 'Trägt Fluss von {list}', { list: es.carriedBy.join(', ') })) + '</div>' : '<div class="savings-banner none">' + esc(tr('brace_no_flow', 'Kein Fluss zugeordnet')) + '</div>') +
           citeHtml(['src_15']) + '</div>', e.latlng);
       });
       line.addTo(layerGroups.crossBraces);
@@ -805,20 +895,22 @@
       var es = edgeForRef(ref);
       var failed = es && es.failed;
       var isNew = p.step === step;
+      var pName = pilotName(p);
+      var edgeLoad = es ? tr('edge_load_value', '{load} / {capacity} LKW · {util} %', { load: fmt(es.loadLkw), capacity: fmt(es.capacityLkw), util: fmt(es.utilizationPct, 1) }) : '–';
       var line = L.polyline(p.coords, {
         pane: 'pane-pilots', color: failed ? '#ef4444' : p.color, weight: failed ? 4.4 : (isNew ? 4.8 : 3.2),
         opacity: failed ? 0.96 : (isNew ? 1 : 0.8), lineCap: 'round', lineJoin: 'round',
         dashArray: failed ? '3 7' : null, className: failed ? 'sim-failed-line' : (isNew ? 'step-new-line' : '')
       });
-      line.bindTooltip('<strong>' + esc(p.name) + '</strong><br/>TSB-Pilottrasse · Stufe ' + p.step + ' · ca. ' + fmt(p.km) + ' km' + (failed ? '<br/><span class="tt-warn">AUSFALL (N-1-Störungstest)</span>' : ''), { sticky: true });
+      line.bindTooltip('<strong>' + esc(pName) + '</strong><br/>' + esc(tr('pilot_tooltip', 'TSB-Pilottrasse · Stufe {step} · ca. {km} km', { step: p.step, km: fmt(p.km) })) + (failed ? '<br/><span class="tt-warn">' + esc(tr('failure_suffix_tooltip', 'AUSFALL (N-1-Störungstest)')) + '</span>' : ''), { sticky: true });
       line.on('click', function (e) {
         if (state.failureMode) { toggleFailureRef(ref); return; }
         popupOpen(line,
-          '<div class="popup-box"><span class="popup-badge" style="background:' + p.color + '22;color:' + p.color + ';border:1px solid ' + p.color + '66;">TSB-Pilottrasse · Stufe ' + p.step + (failed ? ' · AUSFALL' : (es && es.routeType === 'rerouted' ? ' · N-1-Umleitung' : '')) + '</span>' +
-          '<div class="popup-title">' + esc(p.name) + '</div>' +
-          '<div class="popup-meta-grid"><div class="popup-meta-item"><span>Länge</span><strong>ca. ' + fmt(p.km) + ' km</strong></div><div class="popup-meta-item"><span>Kantenlast</span><strong>' + (es ? fmt(es.loadLkw) + ' / ' + fmt(es.capacityLkw) + ' LKW · ' + fmt(es.utilizationPct, 1) + ' %' : '–') + '</strong></div></div>' +
-          '<div class="popup-text">Pilottrasse zwischen realen Umschlagplätzen. Bei Ausfall wird der Fluss über die Nachbarkanten der Makro-Raute umgeleitet oder fällt auf die Autobahn zurück.</div>' +
-          (es && es.carriedBy.length ? '<div class="savings-banner">Trägt Fluss von ' + esc(es.carriedBy.join(', ')) + (es.overloaded ? ' · Kante war überlastet, Flow gedrosselt' : '') + '</div>' : '<div class="savings-banner none">Kein Fluss zugeordnet (Stufe oder Störung)</div>') +
+          '<div class="popup-box"><span class="popup-badge" style="background:' + p.color + '22;color:' + p.color + ';border:1px solid ' + p.color + '66;">' + esc(tr('pilot_badge', 'TSB-Pilottrasse · Stufe {step}', { step: p.step })) + (failed ? esc(tr('badge_failed_suffix', ' · AUSFALL')) : (es && es.routeType === 'rerouted' ? esc(tr('badge_rerouted_suffix', ' · N-1-Umleitung')) : '')) + '</span>' +
+          '<div class="popup-title">' + esc(pName) + '</div>' +
+          '<div class="popup-meta-grid"><div class="popup-meta-item"><span>' + esc(tr('popup_len', 'Länge')) + '</span><strong>' + esc(approxKm(fmt(p.km))) + '</strong></div><div class="popup-meta-item"><span>' + esc(tr('edge_load', 'Kantenlast')) + '</span><strong>' + esc(edgeLoad) + '</strong></div></div>' +
+          '<div class="popup-text">' + esc(tr('pilot_popup_text', 'Pilottrasse zwischen realen Umschlagplätzen. Bei Ausfall wird der Fluss über die Nachbarkanten der Makro-Raute umgeleitet oder fällt auf die Autobahn zurück.')) + '</div>' +
+          (es && es.carriedBy.length ? '<div class="savings-banner">' + esc(tr('brace_carries_flow', 'Trägt Fluss von {list}', { list: es.carriedBy.join(', ') }) + (es.overloaded ? tr('pilot_carried_overloaded_suffix', ' · Kante war überlastet, Flow gedrosselt') : '')) + '</div>' : '<div class="savings-banner none">' + esc(tr('pilot_no_flow', 'Kein Fluss zugeordnet (Stufe oder Störung)')) + '</div>') +
           citeHtml(['src_15']) + '</div>', e.latlng);
       });
       line.addTo(layerGroups.pilots);
@@ -863,7 +955,7 @@
 
   function labelText(t, vis) {
     var txt = t.shortName;
-    if (vis.ts.failed) txt += ' · Ausfall';
+    if (vis.ts.failed) txt += tr('label_suffix_failed', ' · Ausfall');
     else if (vis.ts.backpressure) txt += ' · ⚠';
     return txt;
   }
@@ -886,7 +978,7 @@
     data.network.cells.forEach(function (c) {
       if (c.step > state.currentStep) return;
       var cp = map.latLngToContainerPoint(c.labelPos);
-      var ct = c.id + ' ' + c.name.replace(/^Z\d+:\s*/, '');
+      var ct = c.id + ' ' + cellName(c).replace(/^Z\d+:\s*/, '');
       var cw = Math.ceil(ct.length * 4.85) + 24, ch = 17;
       cellObstacles.push({ left: cp.x - cw / 2, top: cp.y - ch / 2, right: cp.x + cw / 2, bottom: cp.y + ch / 2 });
     });
@@ -944,26 +1036,28 @@
     var color = vis.ringColor;
     var banner, bannerClass = '';
     if (ts.failed) {
-      banner = 'Ausfall simuliert (N-1-Störungstest) – Terminal nimmt nicht am TSB-Umschlag teil. Erneuter Klick hebt den Ausfall auf.';
+      banner = tr('terminal_banner_failed', 'Ausfall simuliert (N-1-Störungstest) – Terminal nimmt nicht am TSB-Umschlag teil. Erneuter Klick hebt den Ausfall auf.');
       bannerClass = ' none';
     } else if (ts.backpressure) {
-      banner = 'Überlastet / Backpressure: ' + fmt(ts.utilizationPct, 1) + ' % Auslastung · ' + fmt(ts.inflowTeu) + ' TEU/Tag TSB-Zufluss bei ' + fmt(ts.capacityTeu) + ' TEU/Tag Kapazität · Überschuss +' + fmt(ts.excessLkw) + ' LKW/Tag auf angrenzende Autobahnen.';
+      banner = tr('terminal_banner_backpressure', 'Überlastet / Backpressure: {util} % Auslastung · {inflow} TEU/Tag TSB-Zufluss bei {capacity} TEU/Tag Kapazität · Überschuss +{excess} LKW/Tag auf angrenzende Autobahnen.', { util: fmt(ts.utilizationPct, 1), inflow: fmt(ts.inflowTeu), capacity: fmt(ts.capacityTeu), excess: fmt(ts.excessLkw) });
       bannerClass = ' none';
     } else if (vis.isConnected) {
-      banner = 'TSB-angeschlossen seit Stufe ' + t.connectStage + ' · Puls −35 % (' + vis.rawPulse + ' → ' + vis.pulseSize + ' px) · Auslastung ' + fmt(ts.utilizationPct, 1) + ' %.';
+      banner = tr('terminal_banner_connected', 'TSB-angeschlossen seit Stufe {stage} · Puls −35 % ({raw} → {pulse} px) · Auslastung {util} %.', { stage: t.connectStage, raw: vis.rawPulse, pulse: vis.pulseSize, util: fmt(ts.utilizationPct, 1) });
     } else {
-      banner = 'Staudruck unentlastet · Warn-Ring ' + vis.rawPulse + ' px (' + (t.pressure >= 4 ? 'Rot' : t.pressure === 3 ? 'Orange' : 'Amber') + ') · geplanter TSB-Anschluss ab Stufe ' + t.connectStage + '.';
+      var ringColorLabel = t.pressure >= 4 ? tr('terminal_color_red', 'Rot') : t.pressure === 3 ? tr('terminal_color_orange', 'Orange') : tr('terminal_color_amber', 'Amber');
+      banner = tr('terminal_banner_unrelieved', 'Staudruck unentlastet · Warn-Ring {raw} px ({color}) · geplanter TSB-Anschluss ab Stufe {stage}.', { raw: vis.rawPulse, color: ringColorLabel, stage: t.connectStage });
       bannerClass = ' none';
     }
+    var suffix = ts.backpressure ? ' · Backpressure' : ts.failed ? tr('popup_suffix_failed', ' · Ausfall') : vis.isConnected ? tr('terminal_suffix_relieved', ' · entlastet') : '';
     return '<div class="popup-box"><span class="popup-badge" style="background:' + color + '22;color:#f8fafc;border:1px solid ' + color + '88;">' + esc(typeLabel) + ' · ' + esc(t.country || '') + '</span>' +
-      '<div class="popup-title">' + esc(t.name) + (t.isSuperHub ? '<span class="super-pin">★ Super-Knoten</span>' : '') + '</div>' +
+      '<div class="popup-title">' + esc(t.name) + (t.isSuperHub ? '<span class="super-pin">' + esc(tr('terminal_super_pin', '★ Super-Knoten')) + '</span>' : '') + '</div>' +
       '<div class="popup-meta-grid">' +
-      '<div class="popup-meta-item"><span>Güterdruck</span><strong>Stufe ' + t.pressure + '/5 · Puls ' + vis.pulseSize + ' px' + (ts.backpressure ? ' · Backpressure' : ts.failed ? ' · Ausfall' : vis.isConnected ? ' · entlastet' : '') + '</strong></div>' +
-      '<div class="popup-meta-item"><span>TSB-Anschluss</span><strong>' + (vis.isConnected ? 'Aktiv seit Stufe ' + t.connectStage : 'Geplant ab Stufe ' + t.connectStage) + '</strong></div>' +
-      '<div class="popup-meta-item"><span>Umschlag heute (Basis)</span><strong>' + fmt(ts.baselineTeu) + ' TEU/Tag</strong></div>' +
-      '<div class="popup-meta-item"><span>TSB-Zufluss / Kapazität</span><strong>+' + fmt(ts.inflowTeu) + ' / ' + fmt(ts.capacityTeu) + ' TEU/Tag</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('terminal_pressure_label', 'Güterdruck')) + '</span><strong>' + esc(tr('terminal_pressure_value', 'Stufe {pressure}/5 · Puls {pulse} px', { pressure: t.pressure, pulse: vis.pulseSize }) + suffix) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('terminal_connect_label', 'TSB-Anschluss')) + '</span><strong>' + esc(vis.isConnected ? tr('terminal_active_since', 'Aktiv seit Stufe {stage}', { stage: t.connectStage }) : tr('terminal_planned_from', 'Geplant ab Stufe {stage}', { stage: t.connectStage })) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('terminal_baseline_label', 'Umschlag heute (Basis)')) + '</span><strong>' + esc(unitTeuDay(fmt(ts.baselineTeu))) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('terminal_inflow_capacity_label', 'TSB-Zufluss / Kapazität')) + '</span><strong>' + esc(unitTeuDay('+' + fmt(ts.inflowTeu) + ' / ' + fmt(ts.capacityTeu))) + '</strong></div>' +
       '</div>' +
-      '<div class="popup-text">' + esc(t.capacityText) + '</div>' +
+      '<div class="popup-text">' + esc(terminalCapacity(t)) + '</div>' +
       '<div class="savings-banner' + bannerClass + '">' + esc(banner) + '</div>' +
       citeHtml(['src_15']) + '</div>';
   }
@@ -983,9 +1077,9 @@
         '<div class="terminal-tile type-' + t.terminalType + superClass + (ts.backpressure ? ' is-backpressure' : '') + (ts.failed ? ' is-failed' : '') + '" style="width:' + vis.tileSize + 'px;height:' + vis.tileSize + 'px;background:' + vis.tileBg + ';">' + terminalSvg(t.terminalType) + '</div>' + labelHtml + '</div>';
       var icon = L.divIcon({ className: 'terminal-div-icon', html: html, iconSize: [vis.wrapSize, vis.wrapSize], iconAnchor: [vis.wrapSize / 2, vis.wrapSize / 2] });
       var marker = L.marker(t.coords, { icon: icon, zIndexOffset: t.pressure * 120 + (t.isSuperHub ? 600 : 0) + (vis.isConnected ? 60 : 0), riseOnHover: true });
-      marker.bindTooltip('<strong>' + esc(t.name) + '</strong><br/>' + esc(termTypeLabel(t.terminalType)) + ' · Druck ' + t.pressure + '/5 · ' +
-        (ts.failed ? 'AUSFALL (Störungstest)' : ts.backpressure ? 'Überlastet / Backpressure (' + fmt(ts.utilizationPct, 1) + ' %)' : vis.isConnected ? 'TSB-entlastet seit Stufe ' + t.connectStage : 'LKW-Staudruck · TSB ab Stufe ' + t.connectStage) +
-        (state.failureMode ? '<br/><span class="tt-warn">Klick schaltet Terminal-Ausfall um</span>' : ''), { direction: 'top', offset: [0, -vis.tileSize / 2 - 2] });
+      marker.bindTooltip('<strong>' + esc(t.name) + '</strong><br/>' + esc(termTypeLabel(t.terminalType)) + ' · ' + esc(tr('terminal_tooltip_pressure', 'Druck {pressure}/5', { pressure: t.pressure })) + ' · ' +
+        esc(ts.failed ? tr('terminal_state_failed_tooltip', 'AUSFALL (Störungstest)') : ts.backpressure ? tr('terminal_state_backpressure_tooltip', 'Überlastet / Backpressure ({util} %)', { util: fmt(ts.utilizationPct, 1) }) : vis.isConnected ? tr('terminal_state_connected_tooltip', 'TSB-entlastet seit Stufe {stage}', { stage: t.connectStage }) : tr('terminal_state_unrelieved_tooltip', 'LKW-Staudruck · TSB ab Stufe {stage}', { stage: t.connectStage })) +
+        (state.failureMode ? '<br/><span class="tt-warn">' + esc(tr('terminal_tooltip_failure_mode', 'Klick schaltet Terminal-Ausfall um')) + '</span>' : ''), { direction: 'top', offset: [0, -vis.tileSize / 2 - 2] });
       marker.on('click', function () {
         if (state.failureMode) { toggleTerminalFailure(t.id); return; }
         popupOpen(marker, terminalPopup(t, terminalVisual(t)));
@@ -999,14 +1093,14 @@
     var i = arr.indexOf(id);
     if (i === -1) arr.push(id); else arr.splice(i, 1);
     renderStep(false);
-    showToast(i === -1 ? 'Terminal-Ausfall simuliert: ' + id : 'Terminal-Ausfall aufgehoben: ' + id, i === -1 ? 'error' : '');
+    showToast(i === -1 ? tr('terminal_toast_failed', 'Terminal-Ausfall simuliert: {id}', { id: id }) : tr('terminal_toast_restored', 'Terminal-Ausfall aufgehoben: {id}', { id: id }), i === -1 ? 'error' : '');
   }
   function toggleFailureRef(ref) {
     var arr = state.failures.edges;
     var i = arr.indexOf(ref);
     if (i === -1) arr.push(ref); else arr.splice(i, 1);
     renderStep(false);
-    showToast(i === -1 ? 'Kanten-Ausfall simuliert: ' + ref : 'Kanten-Ausfall aufgehoben: ' + ref, i === -1 ? 'error' : '');
+    showToast(i === -1 ? tr('edge_toast_failed', 'Kanten-Ausfall simuliert: {ref}', { ref: ref }) : tr('edge_toast_restored', 'Kanten-Ausfall aufgehoben: {ref}', { ref: ref }), i === -1 ? 'error' : '');
   }
 
   /* ------------------------------------------------------------------------
@@ -1018,16 +1112,17 @@
     $('dashStep').textContent = step;
     $('dashYear').textContent = stepInfo.labelYear;
     var savedEl = $('dashLkwSaved');
-    savedEl.textContent = k.savedLkwPerDay > 0 ? '−' + fmt(k.savedLkwPerDay) + ' LKW/Tag' : (k.savedLkwPerDay < 0 ? '+' + fmt(-k.savedLkwPerDay) + ' LKW/Tag' : '0 LKW/Tag');
+    var savedValue = k.savedLkwPerDay > 0 ? '−' + fmt(k.savedLkwPerDay) : (k.savedLkwPerDay < 0 ? '+' + fmt(-k.savedLkwPerDay) : '0');
+    savedEl.textContent = unitLkwDay(savedValue);
     savedEl.classList.toggle('has-savings', k.savedLkwPerDay > 0);
     $('dashAvgLoad').innerHTML = '<span class="bad">' + k.avgLoadNoTsb + '%</span><span class="arrow">→</span><span class="' + (k.avgLoadWithTsb < k.avgLoadNoTsb ? 'good' : 'neutral') + '">' + k.avgLoadWithTsb + '%</span>';
-    $('dashTsbKm').textContent = fmt(k.tsbKm) + ' km';
+    $('dashTsbKm').textContent = unitKm(fmt(k.tsbKm));
     $('dashTerminals').textContent = k.connectedTerminals + '/' + k.totalTerminals;
 
     $('storyBadge').textContent = tr('stage_word', 'Stufe') + ' ' + step + ' / 9';
     $('storyYear').textContent = stepInfo.labelYear;
     $('storyTitle').textContent = dataT('stages', step, 'title', stepInfo.title);
-    $('kpiKm').textContent = fmt(k.tsbKm) + ' km';
+    $('kpiKm').textContent = unitKm(fmt(k.tsbKm));
     $('kpiLkw').textContent = k.savedLkwPerDay > 0 ? '−' + fmt(k.savedLkwPerDay) : (k.savedLkwPerDay < 0 ? '+' + fmt(-k.savedLkwPerDay) : '0');
     $('kpiLkw').className = 'story-kpi-val ' + (k.savedLkwPerDay > 0 ? 'is-good' : k.savedLkwPerDay < 0 ? 'is-alert' : 'is-neutral');
     $('kpiTerminals').textContent = k.connectedTerminals + ' / ' + k.totalTerminals;
@@ -1056,10 +1151,16 @@
     $('simReboundOut').textContent = set.reboundElasticityPct + ' %';
     var snap = data.liveSnapshot;
     var liveInfo = dom.simLiveInfo || $('simLiveInfo');
-    if (snap) {
-      var date = snap.generated_at ? new Date(snap.generated_at) : null;
-      var stamp = date && !isNaN(date.getTime()) ? (window.TSBI18n ? window.TSBI18n.formatDate(date, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : date.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) : 'unbekannt';
-      liveInfo.textContent = (snap.summary ? snap.summary.roads_ok + '/' + snap.summary.roads_total + ' Straßen ok · ' + fmt(snap.summary.roadworks_total) + ' Baustellen · ' : '') + 'Stand ' + stamp + ' · Status ' + (snap.status || '–');
+    if (liveInfo) {
+      if (snap) {
+        var date = snap.generated_at ? new Date(snap.generated_at) : null;
+        var stamp = date && !isNaN(date.getTime()) ? (window.TSBI18n ? window.TSBI18n.formatDate(date, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : date.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) : tr('sim_live_unknown', 'unbekannt');
+        var statusText = snap.status === 'ok' ? tr('sim_status_ok', 'OK') : snap.status === 'fallback' ? tr('sim_status_fallback', 'Fallback') : (snap.status || '–');
+        var summaryText = snap.summary ? tr('sim_live_summary', '{ok}/{total} Straßen ok · {works} Baustellen · ', { ok: snap.summary.roads_ok, total: snap.summary.roads_total, works: fmt(snap.summary.roadworks_total) }) : '';
+        liveInfo.textContent = summaryText + tr('sim_live_stamp', 'Stand {stamp} · Status {status}', { stamp: stamp, status: statusText });
+      } else {
+        liveInfo.textContent = tr('map_sim_snapshot_loading', 'Snapshot wird geladen …');
+      }
     }
     $('simImproved').textContent = k.improvedMotorways;
     $('simWorsened').textContent = k.worsenedMotorways;
@@ -1069,7 +1170,7 @@
     failBtn.setAttribute('aria-pressed', String(state.failureMode));
     map.getContainer().classList.toggle('failure-mode', state.failureMode);
     var activeFailures = k.failedEdges + k.failedTerminals;
-    $('simFailInfo').textContent = (state.failureMode ? 'Störungsmodus AN – TSB-Kante oder Terminal anklicken' : 'Störungsmodus aus') + ' · ' + activeFailures + ' aktive Ausfälle' + (k.overloadedEdges ? ' · ' + k.overloadedEdges + ' TSB-Kanten überlastet' : '');
+    $('simFailInfo').textContent = (state.failureMode ? tr('sim_fail_mode_on', 'Störungsmodus AN – TSB-Kante oder Terminal anklicken') : tr('sim_fail_mode_off', 'Störungsmodus aus')) + ' · ' + tr('sim_fail_active', '{n} aktive Ausfälle', { n: activeFailures }) + (k.overloadedEdges ? ' · ' + tr('sim_fail_overloaded', '{n} TSB-Kanten überlastet', { n: k.overloadedEdges }) : '');
   }
 
   function updateCounts() {
@@ -1080,7 +1181,7 @@
     if ($('cnt-water')) $('cnt-water').textContent = data.baseline.waterways.length + data.baseline.shortSea.length;
     if ($('cnt-routes')) $('cnt-routes').textContent = visibleVariantIds().length + '/' + data.routes.variants.length;
     if ($('cnt-nuts')) $('cnt-nuts').textContent = data.nuts.feature_count || data.nuts.features.length;
-    if ($('labelsState')) $('labelsState').textContent = state.labelsEnabled ? 'AN' : 'AUS';
+    if ($('labelsState')) $('labelsState').textContent = state.labelsEnabled ? tr('state_on', 'AN') : tr('state_off', 'AUS');
     if (k) {
       $('cnt-pilots').textContent = k.activePilots + '/' + data.network.pilots.length;
       $('cnt-cells').textContent = k.activeCells + '/' + data.network.cells.length;
@@ -1094,7 +1195,7 @@
       dom.slider.value = String(step);
       dom.slider.style.setProperty('--slider-fill', (step / 9 * 100) + '%');
       var s = data.network.stages[step];
-      dom.slider.setAttribute('aria-valuetext', 'Stufe ' + step + ': ' + s.labelYear + ' – ' + s.title);
+      dom.slider.setAttribute('aria-valuetext', tr('slider_valuetext', 'Stufe {step}: {year} – {title}', { step: step, year: s.labelYear, title: stageTitle(s) }));
     }
     Array.prototype.forEach.call(document.querySelectorAll('.milestone-btn'), function (btn) {
       var b = parseInt(btn.dataset.step, 10);
@@ -1108,14 +1209,15 @@
     if (!state.embed || !dom.embedTopbar) return;
     var s = data.network.stages[state.currentStep];
     var activeLayers = [];
-    if (state.layerVisibility.motorways) activeLayers.push('Autobahnen');
-    if (state.layerVisibility.rail || state.layerVisibility.water) activeLayers.push('Bestand');
+    if (state.layerVisibility.motorways) activeLayers.push(tr('embed_layer_motorways', 'Autobahnen'));
+    if (state.layerVisibility.rail || state.layerVisibility.water) activeLayers.push(tr('embed_layer_baseline', 'Bestand'));
     if (state.layerVisibility.pilots || state.layerVisibility.cells) activeLayers.push('TSB');
     if (state.layerVisibility.hubs) activeLayers.push('Terminals');
-    if (state.layerVisibility.nuts) activeLayers.push(state.nutsMode === 'pull' ? 'NUTS-2 Pull' : 'NUTS-2 BIP');
-    if (state.layerVisibility.routes) activeLayers.push('Varianten ' + visibleVariantIds().join('/'));
-    dom.embedSubtitle.textContent = 'Stufe ' + state.currentStep + ' · ' + s.labelYear + ' · ' + (state.focusKey || 'Europa');
-    dom.embedStatus.textContent = activeLayers.join(' · ') + (simResult && simResult.kpis.failedEdges ? ' · N-1-Ausfall aktiv' : '');
+    if (state.layerVisibility.nuts) activeLayers.push(state.nutsMode === 'pull' ? tr('embed_layer_nuts_pull', 'NUTS-2 Pull') : tr('embed_layer_nuts_gdp', 'NUTS-2 BIP'));
+    if (state.layerVisibility.routes) activeLayers.push(tr('embed_layer_variants', 'Varianten {ids}', { ids: visibleVariantIds().join('/') }));
+    var focusLabel = state.focusKey ? tr('focus_' + state.focusKey, state.focusKey) : tr('focus_europe', 'Europa');
+    dom.embedSubtitle.textContent = tr('embed_subtitle', 'Stufe {step} · {year} · {focus}', { step: state.currentStep, year: s.labelYear, focus: focusLabel });
+    dom.embedStatus.textContent = activeLayers.join(' · ') + (simResult && simResult.kpis.failedEdges ? ' · ' + tr('embed_n1_active', 'N-1-Ausfall aktiv') : '');
     dom.embedFullLink.href = buildFullUrl();
   }
 
@@ -1152,8 +1254,9 @@
       btn.type = 'button';
       btn.className = 'milestone-btn';
       btn.dataset.step = String(s.step);
-      btn.title = 'Stufe ' + s.step + ' (' + s.labelYear + '): ' + s.title;
-      btn.setAttribute('aria-label', 'Stufe ' + s.step + ', ' + s.labelYear + ': ' + s.title);
+      var sTitle = stageTitle(s);
+      btn.title = tr('milestone_title', 'Stufe {step} ({year}): {title}', { step: s.step, year: s.labelYear, title: sTitle });
+      btn.setAttribute('aria-label', tr('milestone_aria', 'Stufe {step}, {year}: {title}', { step: s.step, year: s.labelYear, title: sTitle }));
       btn.innerHTML = '<span class="m-num">' + s.step + '</span><span class="m-year">' + esc(s.shortYear) + '</span>';
       btn.addEventListener('click', function () { stopSlideshow(); goToStep(s.step, true); });
       dom.milestones.appendChild(btn);
@@ -1167,8 +1270,8 @@
 
   function setPlayButton() {
     dom.playIcon.textContent = state.isPlaying ? '⏸' : '▶';
-    dom.playText.textContent = state.isPlaying ? 'Pause' : 'Abspielen';
-    dom.playBtn.setAttribute('aria-label', state.isPlaying ? 'Slideshow pausieren' : 'Slideshow abspielen');
+    dom.playText.textContent = state.isPlaying ? tr('play_pause', 'Pause') : tr('play_start', 'Abspielen');
+    dom.playBtn.setAttribute('aria-label', state.isPlaying ? tr('map_play_aria_pause', 'Slideshow pausieren') : tr('map_play_aria_play', 'Slideshow abspielen'));
     dom.playBtn.setAttribute('aria-pressed', String(state.isPlaying));
   }
 
@@ -1214,7 +1317,7 @@
     dom.storyCard.classList.toggle('collapsed', collapsed);
     dom.toggleStory.textContent = collapsed ? '▸' : '▾';
     dom.toggleStory.setAttribute('aria-expanded', String(!collapsed));
-    dom.toggleStory.setAttribute('aria-label', collapsed ? 'Infokarte ausklappen' : 'Infokarte einklappen');
+    dom.toggleStory.setAttribute('aria-label', collapsed ? tr('map_story_expand_aria', 'Infokarte ausklappen') : tr('map_story_collapse_aria', 'Infokarte einklappen'));
   }
 
   function setLayerVisibility(key, visible) {
@@ -1257,7 +1360,7 @@
       state.autoCamera = !state.autoCamera;
       dom.autoCamBtn.classList.toggle('active', state.autoCamera);
       dom.autoCamBtn.setAttribute('aria-pressed', String(state.autoCamera));
-      dom.autoCamBtn.textContent = tr(state.autoCamera ? 'auto_cam' : 'auto_cam_off', '🎥 Auto-Kamera: ' + (state.autoCamera ? 'AN' : 'AUS'));
+      dom.autoCamBtn.textContent = tr(state.autoCamera ? 'auto_cam' : 'auto_cam_off', state.autoCamera ? '🎥 Auto-Kamera: AN' : '🎥 Auto-Kamera: AUS');
     });
     dom.toggleStory.addEventListener('click', function () { setStoryCollapsed(!dom.storyCard.classList.contains('collapsed')); });
     dom.closeSidebar.addEventListener('click', function () { setSidebarVisible(false); });
@@ -1302,7 +1405,7 @@
     $('failModeBtn').addEventListener('click', function () {
       state.failureMode = !state.failureMode;
       renderStep(false);
-      showToast(state.failureMode ? 'Störungsmodus aktiv: TSB-Kante oder Terminal anklicken.' : 'Störungsmodus beendet. Aktive Ausfälle bleiben bis zum Reset.', state.failureMode ? 'error' : '');
+      showToast(state.failureMode ? tr('toast_failure_mode_on', 'Störungsmodus aktiv: TSB-Kante oder Terminal anklicken.') : tr('toast_failure_mode_off', 'Störungsmodus beendet. Aktive Ausfälle bleiben bis zum Reset.'), state.failureMode ? 'error' : '');
     });
     $('simResetBtn').addEventListener('click', function () {
       state.simSettings = Object.assign({}, SIM.DEFAULT_SETTINGS);
@@ -1310,7 +1413,7 @@
       state.failureMode = false;
       syncControlsFromState();
       renderStep(false);
-      showToast('Standardwerte wiederhergestellt, alle Störungen aufgehoben.');
+      showToast(tr('toast_reset_done', 'Standardwerte wiederhergestellt, alle Störungen aufgehoben.'));
     });
 
     // Variant controls
@@ -1340,7 +1443,7 @@
       var collapsed = box.classList.toggle('collapsed');
       simToggle.textContent = collapsed ? '▸' : '▾';
       simToggle.setAttribute('aria-expanded', String(!collapsed));
-      simToggle.title = collapsed ? 'Simulationsregler ausklappen' : 'Simulationsregler einklappen';
+      simToggle.title = collapsed ? tr('map_sim_expand', 'Simulationsregler ausklappen') : tr('map_sim_collapse', 'Simulationsregler einklappen');
     });
 
     // Modal & docs
@@ -1434,7 +1537,7 @@
     var key = lang + '|' + file;
     if (!state.docCache.has(key)) {
       var p = (function tryNext(i) {
-        if (i >= candidates.length) return Promise.reject(new Error('Dokument nicht gefunden: ' + file));
+        if (i >= candidates.length) return Promise.reject(new Error(tr('doc_not_found', 'Dokument nicht gefunden: {file}', { file: file })));
         var url = candidates[i];
         return fetch(url, { cache: 'no-store' }).then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1465,7 +1568,7 @@
     var token = ++state.docLoadToken;
     docFetch(file).then(function (res) {
       if (token !== state.docLoadToken || !state.modalOpen) return;
-      dom.docSource.textContent = 'Quelle: ' + res.url;
+      dom.docSource.textContent = tr('doc_source_prefix', 'Quelle:') + ' ' + res.url;
       dom.docPanel.innerHTML = '<article class="doc-content">' + renderMarkdown(res.text) + '</article>';
       dom.docPanel.scrollTop = 0;
     }).catch(function (err) {
@@ -1727,8 +1830,8 @@
     return {
       type: 'FeatureCollection',
       name: 'tsb_europa_backbone',
-      title: 'TSB Europa-Backbone (Güterverkehr) – Simulation & Wohlstandsmodell',
-      stage: step, stage_label: 'Stufe ' + step + ' / 9', year: stepInfo.year, period: stepInfo.labelYear, stage_title: stepInfo.title,
+      title: tr('geojson_title', 'TSB Europa-Backbone (Güterverkehr) – Simulation & Wohlstandsmodell'),
+      stage: step, stage_label: tr('geojson_stage_label', 'Stufe {step} / 9', { step: step }), year: stepInfo.year, period: stepInfo.labelYear, stage_title: stageTitle(stepInfo),
       exported_at: new Date().toISOString(), generator: 'TSBSimulation v' + SIM.VERSION,
       settings: Object.assign({}, simResult.settings),
       live: Object.assign({}, simResult.live),
@@ -1758,9 +1861,9 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
-      showToast('GeoJSON exportiert: tsb_europa_backbone.geojson · Stufe ' + state.currentStep + ' · ' + geojson.features.length + ' Objekte');
+      showToast(tr('geojson_export_ok', 'GeoJSON exportiert: {file} · Stufe {step} · {count} Objekte', { file: 'tsb_europa_backbone.geojson', step: state.currentStep, count: geojson.features.length }));
     } catch (err) {
-      showToast('GeoJSON-Export fehlgeschlagen: ' + err.message, 'error');
+      showToast(tr('geojson_export_failed', 'GeoJSON-Export fehlgeschlagen: {message}', { message: err.message }), 'error');
     }
   }
 
