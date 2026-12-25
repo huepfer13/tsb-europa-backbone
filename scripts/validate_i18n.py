@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Deterministischer i18n-Validator für den TSB Europa-Backbone.
+
+Prüft:
+ 1. Alle JSON-Dateien in i18n/ und data/ (inkl. GeoJSON) sind valide.
+ 2. Key-Parität: aktive Sprachen (i18n/languages.json) haben exakt dieselben
+    Keys wie der Default-Master (de) in ui.json, paper.json, data_overlay.json;
+    keine leeren Strings, keine TODO/FIXME/[TODO]-Marker.
+ 3. Quellen-Integrität: alle src_XX-Referenzen aus dem deutschen paper.json
+    sind in jeder aktiven Sprache identisch vorhanden; data-source-id im
+    Paper und in den Dokumenten verweist auf existierende sources.json-IDs.
+ 4. docs/<lang>/ enthält alle 6 Konzeptdokumente, nicht leer.
+ 5. Glossary enthält alle 7 Zielsprachen je Begriff.
+ 6. node --check auf js/i18n.js, js/paper.js, js/app.js, js/simulation.js.
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REQUIRED_DOCS = [
+    "01_Konzept_und_Systemarchitektur.md",
+    "02_Europa_Netztopologie_und_Ausbaustufen.md",
+    "03_Konsortium_und_Governance.md",
+    "04_Simulation_und_Wohlstandsmodell.md",
+    "05_Detailplanung_und_Kostenmodell.md",
+    "06_Multi_Utility_und_Topologie_Trassierung.md",
+]
+GLOSSARY_LANGS = ["de", "en", "cs", "pl", "fr", "it", "nl"]
+OVERLAYS = ["ui.json", "paper.json", "data_overlay.json"]
+BANNED = ("TODO", "FIXME", "[TODO]", "TBD")
+errors: list[str] = []
+warnings: list[str] = []
+
+
+def err(msg: str) -> None:
+    errors.append(msg)
+
+
+def load_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        err(f"JSON ungültig: {path.relative_to(ROOT)}: {exc}")
+        return None
+
+
+def flatten(obj, prefix="") -> dict[str, object]:
+    out: dict[str, object] = {}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            key = f"{prefix}.{k}" if prefix else str(k)
+            out.update(flatten(v, key))
+    elif isinstance(obj, list):
+        out[prefix] = obj
+        for i, v in enumerate(obj):
+            if isinstance(v, (dict, list)):
+                out.update(flatten(v, f"{prefix}[{i}]"))
+    else:
+        out[prefix] = obj
+    return out
+
+
+def check_strings(lang: str, fname: str, data) -> None:
+    for key, val in flatten(data).items():
+        if isinstance(val, str):
+            if not val.strip():
+                err(f"{lang}/{fname}: leerer String bei Key '{key}'")
+            for marker in BANNED:
+                if marker in val:
+                    err(f"{lang}/{fname}: unerlaubter Platzhalter '{marker}' bei '{key}'")
+            if key.endswith("sourceIds"):
+                continue
+
+
+def extract_src_ids(obj) -> list[str]:
+    text = json.dumps(obj, ensure_ascii=False)
+    return sorted(set(re.findall(r"src_\d{2}[a-z]?", text)))
+
+
+def main() -> int:
+    # 1. JSON-Dateien in data/ und i18n/
+    data_files = sorted(list((ROOT / "data").glob("*.json")) + list((ROOT / "data").glob("*.geojson")))
+    i18n_files = sorted((ROOT / "i18n").rglob("*.json"))
+    parsed: dict[Path, object] = {}
+    for p in data_files + i18n_files:
+        obj = load_json(p)
+        if obj is not None:
+            parsed[p] = obj
+    sources = parsed.get(ROOT / "data" / "sources.json") or {}
+    source_ids = {s["id"] for s in sources.get("sources", [])}
+
+    manifest = parsed.get(ROOT / "i18n" / "languages.json")
+    if not isinstance(manifest, dict) or not manifest.get("languages"):
+        err("i18n/languages.json fehlt oder enthält keine Sprachen")
+        print_summary(0, [])
+        return 1
+    default_lang = manifest.get("default") or "de"
+    active = [l["code"] for l in manifest["languages"] if isinstance(l, dict) and l.get("code")]
+    if default_lang not in active:
+        err(f"Default-Sprache '{default_lang}' ist nicht in languages.json aktiv")
+    for code in active:
+        if code not in GLOSSARY_LANGS:
+            err(f"Unbekannter Sprachcode in languages.json: {code}")
+
+    # 2. Key-Parität und Platzhalter
+    master = {}
+    for fname in OVERLAYS:
+        mp = ROOT / "i18n" / default_lang / fname
+        if not mp.exists():
+            err(f"Master fehlt: {mp.relative_to(ROOT)}")
+            master[fname] = {}
+        else:
+            master[fname] = flatten(parsed.get(mp, {}))
+            check_strings(default_lang, fname, parsed.get(mp, {}))
+    for lang in active:
+        if lang == default_lang:
+            continue
+        for fname in OVERLAYS:
+            lp = ROOT / "i18n" / lang / fname
+            if not lp.exists():
+                err(f"Fehlt: {lp.relative_to(ROOT)}")
+                continue
+            obj = parsed.get(lp, {})
+            check_strings(lang, fname, obj)
+            flat = flatten(obj)
+            mkeys = set(master[fname].keys())
+            lkeys = set(flat.keys())
+            missing = sorted(mkeys - lkeys)
+            extra = sorted(lkeys - mkeys)
+            if missing:
+                err(f"{lang}/{fname}: {len(missing)} fehlende Keys, z. B. {missing[:5]}")
+            if extra:
+                err(f"{lang}/{fname}: {len(extra)} zusätzliche Keys, z. B. {extra[:5]}")
+
+    # 3. Quellen-Integrität
+    de_paper = parsed.get(ROOT / "i18n" / default_lang / "paper.json", {})
+    master_src = extract_src_ids(de_paper)
+    if not master_src:
+        err("paper.json (Master) enthält keine src_XX-Referenzen")
+    unknown = sorted(set(master_src) - source_ids)
+    if unknown:
+        err(f"paper.json referenziert unbekannte Quellen: {unknown}")
+    for lang in active:
+        lp = ROOT / "i18n" / lang / "paper.json"
+        if not lp.exists():
+            continue
+        got = extract_src_ids(parsed.get(lp, {}))
+        if got != master_src:
+            err(f"{lang}/paper.json: Quellen-IDs weichen vom Master ab (fehlend: {sorted(set(master_src)-set(got))}, extra: {sorted(set(got)-set(master_src))})")
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html_refs = set()
+    for grp in re.findall(r'data-source-id="([^"]+)"', html):
+        html_refs |= {x.strip() for x in grp.split(",") if x.strip()}
+    missing_html = sorted(html_refs - source_ids)
+    if missing_html:
+        err(f"index.html referenziert unbekannte Quellen: {missing_html}")
+    if master_src != sorted(html_refs):
+        warnings.append(f"paper.json-Quellen ({len(master_src)}) und index.html-Quellen ({len(html_refs)}) sind nicht deckungsgleich")
+
+    # 4. docs/<lang>/ Vollständigkeit
+    for lang in active:
+        for name in REQUIRED_DOCS:
+            dp = ROOT / "docs" / lang / name
+            if not dp.exists():
+                err(f"Fehlendes Dokument: docs/{lang}/{name}")
+            elif not dp.read_text(encoding="utf-8").strip():
+                err(f"Leeres Dokument: docs/{lang}/{name}")
+            elif any(m in dp.read_text(encoding="utf-8") for m in BANNED):
+                err(f"Platzhaltermarker in docs/{lang}/{name}")
+
+    # 5. Glossar
+    glossary = parsed.get(ROOT / "i18n" / "glossary.json", {})
+    terms = glossary.get("terms", []) if isinstance(glossary, dict) else []
+    if not terms:
+        err("i18n/glossary.json enthält keine Begriffe")
+    for term in terms:
+        for lang in GLOSSARY_LANGS:
+            if not str(term.get(lang, "")).strip():
+                err(f"glossary.json: Begriff '{term.get('key')}' fehlt in Sprache '{lang}'")
+
+    # 6. JS-Syntax
+    for js in ["js/i18n.js", "js/paper.js", "js/app.js", "js/simulation.js"]:
+        jp = ROOT / js
+        if not jp.exists():
+            err(f"Fehlende JS-Datei: {js}")
+            continue
+        try:
+            res = subprocess.run(["node", "--check", str(jp)], capture_output=True, text=True, timeout=30)
+            if res.returncode != 0:
+                err(f"node --check {js}: {res.stderr.strip()[:300]}")
+        except FileNotFoundError:
+            warnings.append("node nicht gefunden – JS-Syntaxprüfung übersprungen")
+        except Exception as exc:  # noqa: BLE001
+            err(f"node --check {js}: {exc}")
+
+    print_summary(len(active), master_src)
+    return 1 if errors else 0
+
+
+def print_summary(active_count: int, master_src: list[str]) -> None:
+    print("=== i18n-Validierung ===")
+    print(f"Aktive Sprachen: {active_count}")
+    print(f"Geprüfte Quellen-IDs im Master: {len(master_src)}")
+    if warnings:
+        print(f"Hinweise ({len(warnings)}):")
+        for w in warnings:
+            print("  -", w)
+    if errors:
+        print(f"FEHLER ({len(errors)}):")
+        for e in errors[:80]:
+            print("  -", e)
+        if len(errors) > 80:
+            print(f"  … und {len(errors)-80} weitere")
+    else:
+        print("OK: 0 Fehler – Key-Parität, Quellen, Dokumente, Glossar und JS-Syntax valide.")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

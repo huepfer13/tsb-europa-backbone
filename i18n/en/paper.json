@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "title": "TSB Europe Backbone (freight) · Scientific concept paper",
+    "description": "TSB Europe Backbone (freight) – interactive scientific concept paper with embedded live maps, variant comparison, TCO/BCR calculator, backpressure simulation and NUTS-2 prosperity model."
+  },
+  "selectors": {
+    ".paper-header .kicker": "Interactive scientific concept · As of December 2026",
+    ".paper-header h1": "TSB Europe Backbone: An elevated freight chainmail for Europe",
+    ".subtitle": "Freight-first system architecture, variant comparison, cost and BCR estimates, an honest flow simulation with backpressure and N-1 resilience, and a NUTS-2 gravity model of regional prosperity effects.",
+    ".toc-title": "Contents",
+    ".toc-live-title": "Live data",
+    ".toc-live-link": "Open full-screen map ↗",
+    ".top-link[href=\"#rechner\"]": "Cost calculator",
+    ".top-link[href=\"#quellen\"]": "Sources",
+    ".top-cta": "Open map ↗",
+    ".toc a[href=\"#abstract\"]": "Abstract & key findings",
+    ".toc a[href=\"#kapitel-1\"]": {
+      "html": "<span>1</span> The 2026 problem"
+    },
+    ".toc a[href=\"#kapitel-2\"]": {
+      "html": "<span>2</span> Methodology & architecture"
+    },
+    ".toc a[href=\"#kapitel-3\"]": {
+      "html": "<span>3</span> Flow analysis & modal split"
+    },
+    ".toc a[href=\"#kapitel-4\"]": {
+      "html": "<span>4</span> Route planning P1–P3"
+    },
+    ".toc a[href=\"#kapitel-5\"]": {
+      "html": "<span>5</span> Costs, TCO & BCR"
+    },
+    ".toc a[href=\"#multi-utility\"]": {
+      "html": "<span>5.1</span> Multi-utility corridor"
+    },
+    ".toc a[href=\"#kapitel-6\"]": {
+      "html": "<span>6</span> Simulation & N-1"
+    },
+    ".toc a[href=\"#kapitel-7\"]": {
+      "html": "<span>7</span> Prosperity & pull factor"
+    },
+    ".toc a[href=\"#kapitel-8\"]": {
+      "html": "<span>8</span> Governance & roadmap"
+    },
+    ".toc a[href=\"#quellen\"]": "References",
+    "#abstract h2": "Abstract",
+    "#kapitel-1 h2": "1. The 2026 problem: maintenance backlog, failed urban pilots and the inland gap",
+    "#kapitel-2 h2": "2. Methodology and system architecture: Freight-First and the sub-250 km rule",
+    "#kapitel-3 h2": "3. European flow analysis and modal-split boundaries",
+    "#kapitel-4 h2": "4. Detailed route planning and variant comparison: P1, P2 and P3",
+    "#kapitel-5 h2": "5. Cost estimate, 60-year TCO and socio-economic benefit (BCR)",
+    "#multi-utility h3": "Multi-utility infrastructure corridor",
+    "#kapitel-6 h2": "6. Honest simulation findings: relief, backpressure and N-1 resilience",
+    "#kapitel-7 h2": "7. Regional economic impact: NUTS-2 prosperity and pull factor",
+    "#kapitel-8 h2": "8. Governance, consortium and implementation roadmap",
+    "#quellen h2": "Sources and references",
+    "#rechner h3": "Sensitivity & BCR calculator · P1 reference corridor"
+  },
+  "sourceIds": [
+    "src_01",
+    "src_02",
+    "src_03",
+    "src_04",
+    "src_04b",
+    "src_05",
+    "src_06",
+    "src_07",
+    "src_08",
+    "src_09",
+    "src_10",
+    "src_11",
+    "src_12",
+    "src_13",
+    "src_14",
+    "src_15",
+    "src_16",
+    "src_17",
+    "src_18",
+    "src_19"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "title": "TSB Europa-Backbone (Güterverkehr) · Wissenschaftliches Konzeptpapier",
+    "description": "TSB Europa-Backbone (Güterverkehr) – interaktives wissenschaftliches Konzeptpapier mit eingebetteten Live-Karten, Variantenvergleich, TCO-/NKI-Rechner, Backpressure-Simulation und NUTS-2-Wohlstandsmodell."
+  },
+  "selectors": {
+    ".paper-header .kicker": "Interaktives wissenschaftliches Konzept · Stand Dezember 2026",
+    ".paper-header h1": "TSB Europa-Backbone: Ein eleviertes Güterverkehrs-Kettenhemd für Europa",
+    ".subtitle": "Güter-First-Systemarchitektur, Variantenvergleich, Kosten- und NKI-Hochrechnung, ehrliche Fluss-Simulation mit Backpressure und N-1-Resilienz sowie ein NUTS-2-Gravitationsmodell regionaler Wohlstandseffekte.",
+    ".toc-title": "Inhalt",
+    ".toc-live-title": "Live-Daten",
+    ".toc-live-link": "Interaktive Vollbild-Karte ↗",
+    ".top-link[href=\"#rechner\"]": "Kostenrechner",
+    ".top-link[href=\"#quellen\"]": "Quellen",
+    ".top-cta": "Karte öffnen ↗",
+    ".toc a[href=\"#abstract\"]": "Abstract & Kernaussagen",
+    ".toc a[href=\"#kapitel-1\"]": {
+      "html": "<span>1</span> Problemstellung 2026"
+    },
+    ".toc a[href=\"#kapitel-2\"]": {
+      "html": "<span>2</span> Methodik & Architektur"
+    },
+    ".toc a[href=\"#kapitel-3\"]": {
+      "html": "<span>3</span> Flussanalyse & Modal Split"
+    },
+    ".toc a[href=\"#kapitel-4\"]": {
+      "html": "<span>4</span> Linienplanung P1–P3"
+    },
+    ".toc a[href=\"#kapitel-5\"]": {
+      "html": "<span>5</span> Kosten, TCO & NKI"
+    },
+    ".toc a[href=\"#multi-utility\"]": {
+      "html": "<span>5.1</span> Multi-Utility-Korridor"
+    },
+    ".toc a[href=\"#kapitel-6\"]": {
+      "html": "<span>6</span> Simulation & N-1"
+    },
+    ".toc a[href=\"#kapitel-7\"]": {
+      "html": "<span>7</span> Wohlstand & Pull-Faktor"
+    },
+    ".toc a[href=\"#kapitel-8\"]": {
+      "html": "<span>8</span> Governance & Fahrplan"
+    },
+    ".toc a[href=\"#quellen\"]": "Quellenverzeichnis",
+    "#abstract h2": "Abstract",
+    "#kapitel-1 h2": "1. Problemstellung 2026: Sanierungsstau, urbane Fehlversuche und die Binnenland-Lücke",
+    "#kapitel-2 h2": "2. Methodik und Systemarchitektur: Güter-First und die Unter-250-km-Regel",
+    "#kapitel-3 h2": "3. Europäische Flussanalyse und Modal-Split-Abgrenzung",
+    "#kapitel-4 h2": "4. Detail-Linienplanung und Variantenvergleich: P1, P2 und P3",
+    "#kapitel-5 h2": "5. Kostenhochrechnung, TCO (60 Jahre) und volkswirtschaftlicher Nutzen (NKI)",
+    "#multi-utility h3": "Multi-Utility-Infrastrukturkorridor",
+    "#kapitel-6 h2": "6. Ehrliche Simulationsbefunde: Entlastung, Backpressure und N-1-Resilienz",
+    "#kapitel-7 h2": "7. Regionalökonomische Wirkung: NUTS-2-Wohlstand und Pull-Faktor",
+    "#kapitel-8 h2": "8. Governance, Konsortium und Umsetzungsfahrplan",
+    "#quellen h2": "Quellen- und Literaturverzeichnis",
+    "#rechner h3": "Sensitivitäts- & NKI-Rechner · P1-Referenzkorridor"
+  },
+  "sourceIds": [
+    "src_01",
+    "src_02",
+    "src_03",
+    "src_04",
+    "src_04b",
+    "src_05",
+    "src_06",
+    "src_07",
+    "src_08",
+    "src_09",
+    "src_10",
+    "src_11",
+    "src_12",
+    "src_13",
+    "src_14",
+    "src_15",
+    "src_16",
+    "src_17",
+    "src_18",
+    "src_19"
+  ]
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="light">
+<html lang="de" data-theme="light" data-page="paper">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,7 @@
   <title>TSB Europa-Backbone (Güterverkehr) · Wissenschaftliches Konzeptpapier</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 46h36M19 33h26M25 20h14' stroke='%2314b8a6' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23f43f5e'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/paper.css" />
+  <script defer src="js/i18n.js"></script>
   <script defer src="js/simulation.js"></script>
   <script defer src="js/paper.js"></script>
 </head>
@@ -24,9 +25,10 @@
         <span>TSB Europa-Backbone <small>· Working Paper 1.0</small></span>
       </a>
       <nav class="top-actions" aria-label="Schnellzugriff">
-        <a href="#rechner" class="top-link">Kostenrechner</a>
-        <a href="#quellen" class="top-link">Quellen</a>
-        <a href="map.html" class="top-cta" target="_blank" rel="noopener">Karte öffnen ↗</a>
+        <a href="#rechner" class="top-link" data-i18n="top_rechner">Kostenrechner</a>
+        <a href="#quellen" class="top-link" data-i18n="top_quellen">Quellen</a>
+        <a href="map.html" class="top-cta" target="_blank" rel="noopener" data-i18n="top_map">Karte öffnen ↗</a>
+        <div class="lang-switcher" data-lang-switcher aria-label="Sprache / Language"></div>
         <button id="themeToggle" class="theme-toggle" type="button" aria-label="Dark-/Light-Mode umschalten" title="Dark-/Light-Mode umschalten">◐ Theme</button>
       </nav>
     </div>
@@ -52,11 +54,11 @@
         <li><a href="#quellen">Quellenverzeichnis</a></li>
       </ol>
       <div class="toc-live">
-        <div class="toc-live-title"><span class="pulse-dot" aria-hidden="true"></span> Live-Daten</div>
-        <div class="toc-live-row"><span>Autobahn-API</span><strong data-live="live-roads-ok">–</strong></div>
-        <div class="toc-live-row"><span>Baustellen</span><strong data-live="live-roadworks-total">–</strong></div>
-        <div class="toc-live-row"><span>Warnmeldungen</span><strong data-live="live-warnings-total">–</strong></div>
-        <div class="toc-live-row"><span>Stand</span><strong data-live="live-timestamp">–</strong></div>
+        <div class="toc-live-title"><span class="pulse-dot" aria-hidden="true"></span> <span data-i18n="toc_live">Live-Daten</span></div>
+        <div class="toc-live-row"><span data-i18n="live_api">Autobahn-API</span><strong data-live="live-roads-ok">–</strong></div>
+        <div class="toc-live-row"><span data-i18n="live_roadworks">Baustellen</span><strong data-live="live-roadworks-total">–</strong></div>
+        <div class="toc-live-row"><span data-i18n="live_warnings">Warnmeldungen</span><strong data-live="live-warnings-total">–</strong></div>
+        <div class="toc-live-row"><span data-i18n="live_updated">Stand</span><strong data-live="live-timestamp">–</strong></div>
         <a class="toc-live-link" href="map.html" target="_blank" rel="noopener">Interaktive Vollbild-Karte ↗</a>
       </div>
     </aside>
@@ -75,9 +77,9 @@
           <span>Open-Access-Konzept</span>
         </div>
         <div class="paper-actions">
-          <a class="btn primary" href="map.html" target="_blank" rel="noopener">Interaktive Karte &amp; Simulation öffnen ↗</a>
-          <a class="btn" href="#rechner">Kosten- &amp; NKI-Rechner</a>
-          <a class="btn" href="#kapitel-4">Variantenvergleich P1–P3</a>
+          <a class="btn primary" href="map.html" target="_blank" rel="noopener" data-i18n="paper_btn_map">Interaktive Karte &amp; Simulation öffnen ↗</a>
+          <a class="btn" href="#rechner" data-i18n="paper_btn_calc">Kosten- &amp; NKI-Rechner</a>
+          <a class="btn" href="#kapitel-4" data-i18n="paper_btn_variants">Variantenvergleich P1–P3</a>
         </div>
       </header>
 
@@ -261,44 +263,44 @@
           <div class="calc-grid">
             <div class="calc-controls">
               <label class="calc-control">
-                <span>Baukosten TSB <output id="calcCapexOut">22,5 Mio. €/km</output></span>
+                <span><span data-i18n="calc_capex">Baukosten TSB</span> <output id="calcCapexOut">22,5 Mio. €/km</output></span>
                 <input id="calcCapex" type="range" min="18" max="35" step="0.5" value="22.5" />
                 <small>18–35 Mio. €/km; Basisansatz 22,5 <span class="cite" data-source-id="src_12"></span>, kritischer Bestand bis 30 <span class="cite" data-source-id="src_03"></span></small>
               </label>
               <label class="calc-control">
-                <span>Verlagerungsquote <output id="calcShiftOut">70 %</output></span>
+                <span><span data-i18n="calc_shift">Verlagerungsquote</span> <output id="calcShiftOut">70 %</output></span>
                 <input id="calcShift" type="range" min="20" max="85" step="1" value="70" />
                 <small>Anteil der 15.500 LKW/Tag, der auf TSB verlagert wird</small>
               </label>
               <label class="calc-control">
-                <span>CO₂-Preis <output id="calcCo2Out">300 €/t</output></span>
+                <span><span data-i18n="calc_co2">CO₂-Preis</span> <output id="calcCo2Out">300 €/t</output></span>
                 <input id="calcCo2" type="range" min="150" max="400" step="5" value="300" />
                 <small>UBA-Methodenkonvention 3.2: 300 €₂₀₂₄/t; 4.0 vom 11.12.2026 <span class="cite" data-source-id="src_08"></span></small>
               </label>
               <label class="calc-control">
-                <span>Maut-/Trassenpreis <output id="calcPriceOut">26,0 ct/km</output></span>
+                <span><span data-i18n="calc_price">Maut-/Trassenpreis</span> <output id="calcPriceOut">26,0 ct/km</output></span>
                 <input id="calcPrice" type="range" min="15" max="50" step="0.5" value="26" />
                 <small>Vergleichsmaßstab LKW-Maut 34,8 ct/km (2026) <span class="cite" data-source-id="src_07"></span></small>
               </label>
               <fieldset class="calc-options">
-                <legend>Multi-Utility-Optionen <span class="assumption">[Modellannahme]</span> <span class="cite" data-source-id="src_18"></span></legend>
-                <label><input type="checkbox" id="muPv" /> PV-Erträge <small>+19,95 Mio. €/a</small></label>
-                <label><input type="checkbox" id="muHgv" /> HGÜ-Kofinanzierung <small>−300 Mio. € CAPEX</small></label>
-                <label><input type="checkbox" id="muFiber" /> Dark-Fiber-Pacht <small>+6,0 Mio. €/a</small></label>
+                <legend><span data-i18n="calc_mu_legend">Multi-Utility-Optionen</span> <span class="assumption">[Modellannahme]</span> <span class="cite" data-source-id="src_18"></span></legend>
+                <label><input type="checkbox" id="muPv" /> <span data-i18n="calc_pv">PV-Erträge</span> <small data-i18n="calc_pv_hint">+19,95 Mio. €/a</small></label>
+                <label><input type="checkbox" id="muHgv" /> <span data-i18n="calc_hvdc">HGÜ-Kofinanzierung</span> <small data-i18n="calc_hvdc_hint">−300 Mio. € CAPEX</small></label>
+                <label><input type="checkbox" id="muFiber" /> <span data-i18n="calc_fiber">Dark-Fiber-Pacht</span> <small data-i18n="calc_fiber_hint">+6,0 Mio. €/a</small></label>
               </fieldset>
             </div>
             <div class="calc-results" aria-live="polite">
-              <div class="calc-result"><span>CAPEX P1 (brutto)</span><strong id="calcResCapex">–</strong></div>
-              <div class="calc-result"><span>Effektiver Netto-CAPEX</span><strong id="calcResNetCapex">–</strong></div>
-              <div class="calc-result"><span>OPEX p. a. (2,2 %)</span><strong id="calcResOpex">–</strong></div>
-              <div class="calc-result"><span>Erlös p. a. (Trassenpreis)</span><strong id="calcResRevenue">–</strong></div>
-              <div class="calc-result"><span>Betriebsüberschuss p. a.</span><strong id="calcResSurplus">–</strong></div>
-              <div class="calc-result"><span>Einfache Amortisation</span><strong id="calcResPayback">–</strong></div>
-              <div class="calc-result"><span>TCO 60 J. TSB</span><strong id="calcResTco">–</strong></div>
-              <div class="calc-result"><span>TCO 60 J. Schienen-Referenz</span><strong id="calcResTcoRail">–</strong></div>
-              <div class="calc-result"><span>TCO-Vorteil 60 J.</span><strong id="calcResTcoAdv">–</strong></div>
-              <div class="calc-result"><span>CO₂-Einsparung p. a.</span><strong id="calcResCo2">–</strong></div>
-              <div class="calc-result highlight"><span>NKI-Barwert 60 J.</span><strong id="calcResNki">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_gross">CAPEX P1 (brutto)</span><strong id="calcResCapex">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_net">Effektiver Netto-CAPEX</span><strong id="calcResNetCapex">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_opex">OPEX p. a. (2,2 %)</span><strong id="calcResOpex">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_rev">Erlös p. a. (Trassenpreis)</span><strong id="calcResRevenue">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_surplus">Betriebsüberschuss p. a.</span><strong id="calcResSurplus">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_payback">Einfache Amortisation</span><strong id="calcResPayback">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco">TCO 60 J. TSB</span><strong id="calcResTco">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco_rail">TCO 60 J. Schienen-Referenz</span><strong id="calcResTcoRail">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_tco_adv">TCO-Vorteil 60 J.</span><strong id="calcResTcoAdv">–</strong></div>
+              <div class="calc-result"><span data-i18n="calc_res_co2">CO₂-Einsparung p. a.</span><strong id="calcResCo2">–</strong></div>
+              <div class="calc-result highlight"><span data-i18n="calc_res_nki">NKI-Barwert 60 J.</span><strong id="calcResNki">–</strong></div>
             </div>
           </div>
           <p class="calc-note" id="calcNote">–</p>

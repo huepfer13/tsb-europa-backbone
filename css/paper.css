@@ -357,3 +357,11 @@ figcaption strong { color: var(--ink); }
   .subchapter { padding: 14px 13px 8px; }
   .calc-options small { white-space: normal; text-align: right; }
 }
+
+/* Sprachumschalter & Quellen-Sprachbadge */
+.lang-switcher { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); }
+.lang-btn { padding: 4px 7px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; line-height: 1.2; }
+.lang-btn:hover { color: var(--ink); background: var(--surface); }
+.lang-btn.active { background: var(--accent); color: #fff; }
+.src-lang { display: inline-block; margin: 0 4px 0 2px; padding: 1px 4px; border-radius: 4px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent); font-family: var(--sans); font-size: 8.5px; font-weight: 800; vertical-align: middle; }
+@media (max-width: 760px) { .lang-switcher { padding: 2px; } .lang-btn { padding: 4px 6px; } }

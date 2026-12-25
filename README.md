@@ -21,6 +21,7 @@ Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbo
   - **GeoJSON-Export** (`tsb_europa_backbone.geojson`) aller aktiven/sichtbaren Layer inkl. Simulations- und Entlastungsmetriken.
   - **Embed-Modus & URL-Parameter:** `map.html?embed=1&stage=9&focus=europe&layers=tsb,nuts2,terminals&routes=p1&nuts2=pull&fail=e_dd_prg`.
 - **Live-Daten-Collector:** `.github/workflows/live-data.yml` startet stündlich `scripts/fetch_live_traffic.py` (Autobahn-API, ohne Key), schreibt `data/live_snapshot.json` mit Kapazitäts-Dämpfungsfaktoren (0,70–1,00) und committet Änderungen; `pages.yml` deployt anschließend automatisch.
+- **Internationalisierung (Batch 1):** `i18n/languages.json` steuert die aktiven Sprachen (`de`, `en`); Overlays unter `i18n/<lang>/` (`ui.json`, `paper.json`, `data_overlay.json`), Glossar `i18n/glossary.json` (7 Zielsprachen), lokalisierte Dokumente unter `docs/de/` und `docs/en/`, zentraler Loader `js/i18n.js` mit `?lang=`, `localStorage`, `Intl.NumberFormat` und Iframe-Sync. `scripts/validate_i18n.py` prüft Key-Parität, Quellen-IDs, Dokumente und JS-Syntax; in `pages.yml` als CI-Gate vor dem Upload verdrahtet.
 - **Quellen- und Referenzpflicht:** `data/sources.json` bündelt Primärquellen (`src_01`–`src_10`, inkl. `src_04b`) und ausgewiesene Modellannahmen (`src_11`–`src_19`, `[Modellannahme]`), u. a. Multi-Utility (`src_18`) und Kontur-Trassierung (`src_19`). Paper-Fußnoten, Rechner und Karten-Popups verweisen auf diese IDs.
 
 ## Verzeichnisstruktur
@@ -38,7 +39,13 @@ tsb-europa-backbone/
 ├── js/
 │   ├── simulation.js                # Graph-, Backpressure-, Rebound-, N-1- & Gravitations-Engine
 │   ├── app.js                       # Karten-Engine, URL-Parameter, Layer, Modal, Export
-│   └── paper.js                     # Paper-Controller: Live-Werte, Fußnoten, Rechner, Lazy-Iframes
+│   ├── paper.js                     # Paper-Controller: Live-Werte, Fußnoten, Rechner, Lazy-Iframes
+│   └── i18n.js                      # i18n-Loader: Sprachen, Intl, Iframe-Sync
+├── i18n/
+│   ├── languages.json               # Aktive Sprachen (Batch 1: de, en; später erweiterbar)
+│   ├── glossary.json                # Verbindliches Fachglossar (7 Zielsprachen)
+│   ├── de/ · en/                    # ui.json, paper.json, data_overlay.json
+├── docs/de/ · docs/en/              # Lokalisierte Fassungen der 6 Konzeptdokumente
 ├── data/
 │   ├── terminals.json               # 41 reale Güterumschlagplätze inkl. baseline_teu_day/max_teu_day
 │   ├── highways.json                # 18 Transit-Autobahnen mit Entlastungsregeln
@@ -58,7 +65,8 @@ tsb-europa-backbone/
 │   └── 06_Multi_Utility_und_Topologie_Trassierung.md
 ├── scripts/
 │   ├── fetch_live_traffic.py        # Live-Collector (nur Python-Standardbibliothek)
-│   └── build_nuts2_data.py          # GISCO/Eurostat-NUTS-2-Builder (+ Fallback-Grid)
+│   ├── build_nuts2_data.py          # GISCO/Eurostat-NUTS-2-Builder (+ Fallback-Grid)
+│   └── validate_i18n.py             # Deterministischer i18n-Validator (CI-Gate)
 ├── reference_map.html               # Lokale Referenzkarte (nicht im Deployment, per .gitignore ausgeschlossen)
 ├── .gitignore
 └── README.md

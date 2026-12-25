@@ -1,0 +1,115 @@
+{
+  "version": "1.0",
+  "languages": [
+    "de",
+    "en",
+    "cs",
+    "pl",
+    "fr",
+    "it",
+    "nl"
+  ],
+  "terms": [
+    {
+      "key": "freight_first",
+      "de": "Güter-First",
+      "en": "Freight-First",
+      "cs": "Nákladní doprava na prvním místě",
+      "pl": "Najpierw towary",
+      "fr": "Fret d'abord",
+      "it": "Merci prima di tutto",
+      "nl": "Goederen eerst"
+    },
+    {
+      "key": "bdf_swap_body",
+      "de": "BDF-Wechselbrücke",
+      "en": "BDF Swap Body",
+      "cs": "Výměnná nástavba BDF",
+      "pl": "Nadwozie wymienne BDF",
+      "fr": "Caisse mobile BDF",
+      "it": "Cassa mobile BDF",
+      "nl": "BDF-wisselbak"
+    },
+    {
+      "key": "chainmail_topology",
+      "de": "Kettenhemd-Topologie",
+      "en": "Chainmail / Mesh Topology",
+      "cs": "Topologie řetězového pletiva",
+      "pl": "Topologia kolczugi / siatki",
+      "fr": "Topologie en chaîne / maillage",
+      "it": "Topologia a maglia / catena",
+      "nl": "Kettinghemel-topologie"
+    },
+    {
+      "key": "corridor_bundling",
+      "de": "Bündelungsgebot",
+      "en": "Corridor Bundling Principle",
+      "cs": "Princip sdružování koridorů",
+      "pl": "Zasada wiązania korytarzy",
+      "fr": "Principe de regroupement des corridors",
+      "it": "Principio di raggruppamento dei corridoi",
+      "nl": "Bundelingsprincipe"
+    },
+    {
+      "key": "bcr",
+      "de": "Nutzen-Kosten-Indikator (NKI)",
+      "en": "Benefit-Cost Ratio (BCR)",
+      "cs": "Poměr přínosů a nákladů (BCR)",
+      "pl": "Wskaźnik korzyści do kosztów (BCR)",
+      "fr": "Ratio avantages-coûts (BCR)",
+      "it": "Rapporto benefici-costi (BCR)",
+      "nl": "Baten-kostenratio (BCR)"
+    },
+    {
+      "key": "hvdc",
+      "de": "HGÜ (Hochspannungs-Gleichstrom-Übertragung)",
+      "en": "HVDC (High-Voltage Direct Current)",
+      "cs": "HVDC / stejnosměrný přenos",
+      "pl": "HVDC / przesył prądem stałym",
+      "fr": "CCHT (courant continu haute tension)",
+      "it": "HVDC / trasmissione a corrente continua",
+      "nl": "HVDC / hoogspanningsgelijkstroom"
+    },
+    {
+      "key": "tsb",
+      "de": "TSB (Transport System Bögl)",
+      "en": "TSB (Transport System Bögl)",
+      "cs": "TSB (Transport System Bögl)",
+      "pl": "TSB (Transport System Bögl)",
+      "fr": "TSB (Transport System Bögl)",
+      "it": "TSB (Transport System Bögl)",
+      "nl": "TSB (Transport System Bögl)"
+    },
+    {
+      "key": "shm",
+      "de": "Structural Health Monitoring (SHM)",
+      "en": "Structural Health Monitoring (SHM)",
+      "cs": "Strukturální monitoring zdraví (SHM)",
+      "pl": "Monitorowanie stanu konstrukcji (SHM)",
+      "fr": "Surveillance de l’état structurel (SHM)",
+      "it": "Monitoraggio strutturale (SHM)",
+      "nl": "Structurele gezondheidsmonitoring (SHM)"
+    },
+    {
+      "key": "n_minus_1",
+      "de": "N-1-Redundanz",
+      "en": "N-1 redundancy",
+      "cs": "Redundance N-1",
+      "pl": "Redundancja N-1",
+      "fr": "Redondance N-1",
+      "it": "Ridondanza N-1",
+      "nl": "N-1-redundantie"
+    },
+    {
+      "key": "upstream_250",
+      "de": "<250-km-E-LKW-Regel",
+      "en": "Sub-250 km e-truck rule",
+      "cs": "Pravidlo elektrických kamionů do 250 km",
+      "pl": "Zasada e-ciężarówek poniżej 250 km",
+      "fr": "Règle des camions électriques < 250 km",
+      "it": "Regola dei camion elettrici sotto i 250 km",
+      "nl": "250-km-regel voor elektrische vrachtwagens"
+    }
+  ],
+  "notes": "Verbindliche Terminologie für alle Sprachfassungen. Aktive Sprachen werden über i18n/languages.json gesteuert."
+}

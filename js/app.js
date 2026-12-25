@@ -12,12 +12,12 @@
   var BASE_PULSE_SIZES = { 1: 14, 2: 24, 3: 36, 4: 52, 5: 72 };
   var TILE_SIZES = { 1: 14, 2: 16, 3: 18, 4: 21, 5: 25 };
   var DOCS = [
-    { id: 'docTab01', url: 'docs/01_Konzept_und_Systemarchitektur.md', label: 'Konzept & Architektur' },
-    { id: 'docTab02', url: 'docs/02_Europa_Netztopologie_und_Ausbaustufen.md', label: 'Netztopologie & Ausbaustufen' },
-    { id: 'docTab03', url: 'docs/03_Konsortium_und_Governance.md', label: 'Konsortium & Governance' },
-    { id: 'docTab04', url: 'docs/04_Simulation_und_Wohlstandsmodell.md', label: 'Simulation & Wohlstand' },
-    { id: 'docTab05', url: 'docs/05_Detailplanung_und_Kostenmodell.md', label: 'Detailplanung & Kosten' },
-    { id: 'docTab06', url: 'docs/06_Multi_Utility_und_Topologie_Trassierung.md', label: 'Multi-Utility & Geologie' }
+    { id: 'docTab01', file: '01_Konzept_und_Systemarchitektur.md', url: 'docs/01_Konzept_und_Systemarchitektur.md', label: 'Konzept & Architektur' },
+    { id: 'docTab02', file: '02_Europa_Netztopologie_und_Ausbaustufen.md', url: 'docs/02_Europa_Netztopologie_und_Ausbaustufen.md', label: 'Netztopologie & Ausbaustufen' },
+    { id: 'docTab03', file: '03_Konsortium_und_Governance.md', url: 'docs/03_Konsortium_und_Governance.md', label: 'Konsortium & Governance' },
+    { id: 'docTab04', file: '04_Simulation_und_Wohlstandsmodell.md', url: 'docs/04_Simulation_und_Wohlstandsmodell.md', label: 'Simulation & Wohlstand' },
+    { id: 'docTab05', file: '05_Detailplanung_und_Kostenmodell.md', url: 'docs/05_Detailplanung_und_Kostenmodell.md', label: 'Detailplanung & Kosten' },
+    { id: 'docTab06', file: '06_Multi_Utility_und_Topologie_Trassierung.md', url: 'docs/06_Multi_Utility_und_Topologie_Trassierung.md', label: 'Multi-Utility & Geologie' }
   ];
   var DATA_URLS = {
     terminals: 'data/terminals.json',
@@ -100,6 +100,7 @@
   }
   function fmt(n, digits) {
     if (n == null || !isFinite(n)) return '–';
+    if (window.TSBI18n) return window.TSBI18n.formatNumber(Number(n), digits == null ? 0 : digits);
     return Number(n).toLocaleString('de-DE', { maximumFractionDigits: digits == null ? 0 : digits });
   }
   function signed(n, digits) {
@@ -113,10 +114,12 @@
     ids.forEach(function (id) {
       var src = sourceIndex.get(id);
       if (!src) return;
-      if (src.type === 'model_assumption') html += '<span class="cite-assumption">[Modellannahme]</span> ';
-      html += '<a class="cite" href="index.html#quelle-' + id + '" target="_top" title="' + esc((src.publisher || '') + ' – ' + (src.title || '')) + '">[' + src.index + ']</a> ';
+      if (src.type === 'model_assumption') html += '<span class="cite-assumption">[' + esc(tr('source_type_model_assumption', 'Modellannahme')) + ']</span> ';
+      var badge = window.TSBI18n ? window.TSBI18n.sourceBadge(id) : '';
+      var ctx = window.TSBI18n ? window.TSBI18n.sourceContext(id) : '';
+      html += '<a class="cite" href="index.html#quelle-' + id + '" target="_top" title="' + esc(badge + ' ' + (src.publisher || '') + ' – ' + (src.title || '') + (ctx ? ' — ' + ctx : '')) + '">[' + src.index + ']</a> ';
     });
-    return html ? '<div class="popup-sources"><span>Quellen:</span> ' + html + '</div>' : '';
+    return html ? '<div class="popup-sources"><span>' + esc(tr('popup_quellen_prefix', 'Quellen:')) + '</span> ' + html + '</div>' : '';
   }
   function popupOpen(layer, html, latlng) {
     layer.unbindPopup();
@@ -139,6 +142,9 @@
     });
   }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function tr(key, fallback, params) { return (window.TSBI18n && window.TSBI18n.t(key, params, fallback)) || fallback || key; }
+  function dataT(section, id, field, fallback) { return (window.TSBI18n && window.TSBI18n.tData(section, id, field, fallback)) || fallback; }
+  function termTypeLabel(type) { return dataT('terminalTypes', type, 'label', TYPE_LABEL[type] || type); }
 
   /* ------------------------------------------------------------------------
      URL-Parameter
@@ -252,6 +258,7 @@
       syncControlsFromState();
       bindEvents();
       renderStep(false);
+      if (window.TSBI18n) window.TSBI18n.onChange(function () { if (simResult) { renderStep(false); } });
       applyInitialView();
       dom.status.hidden = true;
       if (state.embed) setupEmbedMode();
@@ -445,16 +452,16 @@
   function buildNutsPopup(p) {
     var r = simResult && simResult.prosperity ? simResult.prosperity.regions[p.nuts_id] : null;
     var cls = r ? r.classification : 'neutral';
-    var clsLabel = cls === 'pull' ? 'Aufhol-Impuls' : cls === 'sog' ? 'Abwanderungsdruck / Strohhalm' : 'Neutral';
+    var clsLabel = cls === 'pull' ? tr('popup_pull', 'Aufhol-Impuls') : cls === 'sog' ? tr('popup_sog', 'Abwanderungsdruck / Strohhalm') : tr('popup_neutral', 'Neutral');
     var col = cls === 'pull' ? '#34d399' : cls === 'sog' ? '#fb923c' : '#cbd5e1';
     var deltaHtml = r ? '<strong style="color:' + col + '">' + signed(r.delta, 1) + '</strong>' : '–';
     return '<div class="popup-box"><span class="popup-badge" style="background:#0ea5e922;color:#7dd3fc;border:1px solid #0ea5e966;">NUTS-2 · ' + esc(p.country || p.country_code || '') + '</span>' +
       '<div class="popup-title">' + esc(p.name) + '</div>' +
       '<div class="popup-meta-grid">' +
-      '<div class="popup-meta-item"><span>BIP/KKS (% EU-27)</span><strong>' + (p.gdp_pps != null ? fmt(p.gdp_pps, 1) + ' % · ' + esc(p.gdp_year || '–') : 'kein EU-27-Wert') + '</strong></div>' +
-      '<div class="popup-meta-item"><span>Pull-Delta</span>' + deltaHtml + ' <span style="display:inline;font-size:9px;color:' + col + '">' + clsLabel + '</span></div>' +
-      '<div class="popup-meta-item"><span>Nächster aktiver TSB-Hub</span><strong>' + (r && r.distanceKm != null ? fmt(r.distanceKm) + ' km · ' + esc(r.nearestHubName) : 'noch kein Hub aktiv') + '</strong></div>' +
-      '<div class="popup-meta-item"><span>Erreichbare Wirtschaftsmasse</span><strong>' + (r ? fmt(r.networkMass * 100, 1) + ' %' + (r.within250km ? ' · im 250-km-Radius' : ' · außerhalb 250 km') : '–') + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_bip', 'BIP/KKS (% EU-27)')) + '</span><strong>' + (p.gdp_pps != null ? fmt(p.gdp_pps, 1) + ' % · ' + esc(p.gdp_year || '–') : 'kein EU-27-Wert') + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_delta', 'Pull-Delta')) + '</span>' + deltaHtml + ' <span style="display:inline;font-size:9px;color:' + col + '">' + clsLabel + '</span></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_nearest_hub', 'Nächster aktiver TSB-Hub')) + '</span><strong>' + (r && r.distanceKm != null ? fmt(r.distanceKm) + ' km · ' + esc(r.nearestHubName) : 'noch kein Hub aktiv') + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_network_mass', 'Erreichbare Wirtschaftsmasse')) + '</span><strong>' + (r ? fmt(r.networkMass * 100, 1) + ' %' + (r.within250km ? ' · im 250-km-Radius' : ' · außerhalb 250 km') : '–') + '</strong></div>' +
       '</div>' +
       (r && r.note ? '<div class="popup-text">' + esc(r.note) + '</div>' : '') +
       '<div class="savings-banner' + (cls === 'sog' ? ' none' : '') + '">' + (r ? 'Einordnung: ' + clsLabel + (r.secondDistanceKm != null ? ' · zweitnächster Hub ' + fmt(r.secondDistanceKm) + ' km' : '') : 'Keine Daten') + '</div>' +
@@ -508,23 +515,26 @@
   }
 
   function buildRoutePopup(v) {
-    var modeLabel = v.mode === 'tsb' ? 'TSB-Konzept' : v.mode === 'rail' ? 'Schienen-Referenz' : 'Straße + Schiene (Referenz)';
+    var modeLabel = v.mode === 'tsb' ? 'TSB' : v.mode === 'rail' ? tr('popup_rail_ref', 'Schienen-Referenz') : tr('popup_road_ref', 'Straße + Schiene');
+    var vLabel = dataT('variants', v.id, 'label', v.label);
+    var vName = dataT('variants', v.id, 'name', v.name);
+    var vGeo = dataT('variants', v.id, 'geology_advantage', v.geology_advantage || '');
     var pros = (v.pros || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
     var cons = (v.cons || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
-    return '<div class="popup-box popup-route"><span class="popup-badge" style="background:' + v.color + '22;color:' + v.color + ';border:1px solid ' + v.color + '66;">' + esc(v.id) + ' · ' + modeLabel + '</span>' +
-      '<div class="popup-title">' + esc(v.name) + '</div>' +
+    return '<div class="popup-box popup-route"><span class="popup-badge" style="background:' + v.color + '22;color:' + v.color + ';border:1px solid ' + v.color + '66;">' + esc(v.id) + ' · ' + esc(modeLabel) + '</span>' +
+      '<div class="popup-title">' + esc(vName) + '</div>' +
       '<div class="popup-meta-grid">' +
-      '<div class="popup-meta-item"><span>Länge</span><strong>' + fmt(v.length_km) + ' km</strong></div>' +
-      '<div class="popup-meta-item"><span>max. Steigung / Radius</span><strong>' + fmt(v.max_gradient_pct, 1) + ' % · ' + fmt(v.min_radius_m) + ' m</strong></div>' +
-      '<div class="popup-meta-item"><span>CAPEX Basis (Bandbreite)</span><strong>' + fmt(v.capex_base_mio_eur) + ' Mio. € (' + fmt(v.capex_low_mio_eur) + '–' + fmt(v.capex_high_mio_eur) + ')</strong></div>' +
-      '<div class="popup-meta-item"><span>Bauzeit / Tunnel</span><strong>' + fmt(v.construction_years, 1) + ' Jahre · ' + fmt(v.tunnel_km, 1) + ' km Tunnel</strong></div>' +
-      '<div class="popup-meta-item"><span>Genutzter Mindestradius</span><strong>' + fmt(v.min_radius_used_m != null ? v.min_radius_used_m : v.min_radius_m) + ' m</strong></div>' +
-      '<div class="popup-meta-item"><span>Vermiedener Tunnel (ggü. C)</span><strong>' + fmt(v.tunnel_avoided_km || 0, 1) + ' km</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_len', 'Länge')) + '</span><strong>' + fmt(v.length_km) + ' km</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_gradient', 'max. Steigung / Radius')) + '</span><strong>' + fmt(v.max_gradient_pct, 1) + ' % · ' + fmt(v.min_radius_m) + ' m</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_capex', 'CAPEX Basis (Bandbreite)')) + '</span><strong>' + fmt(v.capex_base_mio_eur) + ' Mio. € (' + fmt(v.capex_low_mio_eur) + '–' + fmt(v.capex_high_mio_eur) + ')</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_time', 'Bauzeit / Tunnel')) + '</span><strong>' + fmt(v.construction_years, 1) + ' · ' + fmt(v.tunnel_km, 1) + ' km</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_radius', 'Genutzter Mindestradius')) + '</span><strong>' + fmt(v.min_radius_used_m != null ? v.min_radius_used_m : v.min_radius_m) + ' m</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('popup_tunnel_avoided', 'Vermiedener Tunnel (ggü. C)')) + '</span><strong>' + fmt(v.tunnel_avoided_km || 0, 1) + ' km</strong></div>' +
       '</div>' +
-      '<div class="popup-text"><strong>Geologie-Vorteil:</strong> ' + esc(v.geology_advantage || 'Keine besondere Kontur-Trassierung.') + '</div>' +
-      '<div class="popup-text"><strong>Planungsrecht:</strong> ' + esc(v.planning_status) + ' <em>' + esc(v.planning_assessment) + '</em></div>' +
-      '<div class="route-procon"><div><span>Chancen</span><ul>' + pros + '</ul></div><div><span>Risiken</span><ul>' + cons + '</ul></div></div>' +
-      '<div class="savings-banner">CAPEX inkl. 25 % Risiko-Puffer: ' + fmt(v.capex_with_risk_buffer_mio_eur) + ' Mio. €</div>' +
+      '<div class="popup-text"><strong>' + esc(tr('popup_geology', 'Geologie-Vorteil')) + ':</strong> ' + esc(vGeo) + '</div>' +
+      '<div class="popup-text"><strong>' + esc(tr('popup_planning', 'Planungsrecht')) + ':</strong> ' + esc(v.planning_status) + ' <em>' + esc(v.planning_assessment) + '</em></div>' +
+      '<div class="route-procon"><div><span>' + esc(tr('popup_pros', 'Chancen')) + '</span><ul>' + pros + '</ul></div><div><span>' + esc(tr('popup_cons', 'Risiken')) + '</span><ul>' + cons + '</ul></div></div>' +
+      '<div class="savings-banner">CAPEX+25 %: ' + fmt(v.capex_with_risk_buffer_mio_eur) + ' Mio. €</div>' +
       citeHtml(v.source_ids) + '</div>';
   }
 
@@ -930,7 +940,7 @@
 
   function terminalPopup(t, vis) {
     var ts = vis.ts;
-    var typeLabel = TYPE_LABEL[t.terminalType] || t.terminalType;
+    var typeLabel = termTypeLabel(t.terminalType);
     var color = vis.ringColor;
     var banner, bannerClass = '';
     if (ts.failed) {
@@ -973,7 +983,7 @@
         '<div class="terminal-tile type-' + t.terminalType + superClass + (ts.backpressure ? ' is-backpressure' : '') + (ts.failed ? ' is-failed' : '') + '" style="width:' + vis.tileSize + 'px;height:' + vis.tileSize + 'px;background:' + vis.tileBg + ';">' + terminalSvg(t.terminalType) + '</div>' + labelHtml + '</div>';
       var icon = L.divIcon({ className: 'terminal-div-icon', html: html, iconSize: [vis.wrapSize, vis.wrapSize], iconAnchor: [vis.wrapSize / 2, vis.wrapSize / 2] });
       var marker = L.marker(t.coords, { icon: icon, zIndexOffset: t.pressure * 120 + (t.isSuperHub ? 600 : 0) + (vis.isConnected ? 60 : 0), riseOnHover: true });
-      marker.bindTooltip('<strong>' + esc(t.name) + '</strong><br/>' + esc(TYPE_LABEL[t.terminalType]) + ' · Druck ' + t.pressure + '/5 · ' +
+      marker.bindTooltip('<strong>' + esc(t.name) + '</strong><br/>' + esc(termTypeLabel(t.terminalType)) + ' · Druck ' + t.pressure + '/5 · ' +
         (ts.failed ? 'AUSFALL (Störungstest)' : ts.backpressure ? 'Überlastet / Backpressure (' + fmt(ts.utilizationPct, 1) + ' %)' : vis.isConnected ? 'TSB-entlastet seit Stufe ' + t.connectStage : 'LKW-Staudruck · TSB ab Stufe ' + t.connectStage) +
         (state.failureMode ? '<br/><span class="tt-warn">Klick schaltet Terminal-Ausfall um</span>' : ''), { direction: 'top', offset: [0, -vis.tileSize / 2 - 2] });
       marker.on('click', function () {
@@ -1014,9 +1024,9 @@
     $('dashTsbKm').textContent = fmt(k.tsbKm) + ' km';
     $('dashTerminals').textContent = k.connectedTerminals + '/' + k.totalTerminals;
 
-    $('storyBadge').textContent = 'Stufe ' + step + ' / 9';
+    $('storyBadge').textContent = tr('stage_word', 'Stufe') + ' ' + step + ' / 9';
     $('storyYear').textContent = stepInfo.labelYear;
-    $('storyTitle').textContent = stepInfo.title;
+    $('storyTitle').textContent = dataT('stages', step, 'title', stepInfo.title);
     $('kpiKm').textContent = fmt(k.tsbKm) + ' km';
     $('kpiLkw').textContent = k.savedLkwPerDay > 0 ? '−' + fmt(k.savedLkwPerDay) : (k.savedLkwPerDay < 0 ? '+' + fmt(-k.savedLkwPerDay) : '0');
     $('kpiLkw').className = 'story-kpi-val ' + (k.savedLkwPerDay > 0 ? 'is-good' : k.savedLkwPerDay < 0 ? 'is-alert' : 'is-neutral');
@@ -1024,10 +1034,11 @@
     var avgEl = $('kpiAvgLoad');
     avgEl.textContent = k.avgLoadWithTsb + ' %';
     avgEl.style.color = SIM.loadColor(k.avgLoadWithTsb);
-    $('kpiAvgLoadRef').textContent = 'ohne TSB ' + k.avgLoadNoTsb + ' %';
-    $('storyDesc').textContent = stepInfo.desc;
-    $('storyRelief').textContent = stepInfo.relief;
-    $('growthPill').textContent = 'LKW-Wachstum: ' + signed(Math.round((Math.pow(1.011, stepInfo.year - 2026) - 1) * 100)) + ' % · Rebound ' + state.simSettings.reboundElasticityPct + ' %';
+    $('kpiAvgLoadRef').textContent = tr('popup_without_tsb', 'Ohne TSB') + ' ' + k.avgLoadNoTsb + ' %';
+    $('storyDesc').textContent = dataT('stages', step, 'desc', stepInfo.desc);
+    $('storyRelief').textContent = dataT('stages', step, 'relief', stepInfo.relief);
+    $('growthPill').textContent = (tr('popup_growth', 'LKW-Wachstum') + ': ') + signed(Math.round((Math.pow(1.011, stepInfo.year - 2026) - 1) * 100)) + ' % · Rebound ' + state.simSettings.reboundElasticityPct + ' %';
+    if (dom.autoCamBtn) { dom.autoCamBtn.textContent = tr(state.autoCamera ? 'auto_cam' : 'auto_cam_off', state.autoCamera ? '🎥 Auto-Kamera: AN' : '🎥 Auto-Kamera: AUS'); }
     $('exportStepLabel').textContent = step;
   }
 
@@ -1047,7 +1058,7 @@
     var liveInfo = dom.simLiveInfo || $('simLiveInfo');
     if (snap) {
       var date = snap.generated_at ? new Date(snap.generated_at) : null;
-      var stamp = date && !isNaN(date.getTime()) ? date.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'unbekannt';
+      var stamp = date && !isNaN(date.getTime()) ? (window.TSBI18n ? window.TSBI18n.formatDate(date, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : date.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) : 'unbekannt';
       liveInfo.textContent = (snap.summary ? snap.summary.roads_ok + '/' + snap.summary.roads_total + ' Straßen ok · ' + fmt(snap.summary.roadworks_total) + ' Baustellen · ' : '') + 'Stand ' + stamp + ' · Status ' + (snap.status || '–');
     }
     $('simImproved').textContent = k.improvedMotorways;
@@ -1111,6 +1122,7 @@
   function buildFullUrl() {
     var p = new URLSearchParams();
     p.set('stage', String(state.currentStep));
+    if (window.TSBI18n) p.set('lang', window.TSBI18n.getLang());
     if (state.focusKey) p.set('focus', state.focusKey);
     var tokens = [];
     if (state.layerVisibility.motorways) tokens.push('highways');
@@ -1245,7 +1257,7 @@
       state.autoCamera = !state.autoCamera;
       dom.autoCamBtn.classList.toggle('active', state.autoCamera);
       dom.autoCamBtn.setAttribute('aria-pressed', String(state.autoCamera));
-      dom.autoCamBtn.textContent = '🎥 Auto-Kamera: ' + (state.autoCamera ? 'AN' : 'AUS');
+      dom.autoCamBtn.textContent = tr(state.autoCamera ? 'auto_cam' : 'auto_cam_off', '🎥 Auto-Kamera: ' + (state.autoCamera ? 'AN' : 'AUS'));
     });
     dom.toggleStory.addEventListener('click', function () { setStoryCollapsed(!dom.storyCard.classList.contains('collapsed')); });
     dom.closeSidebar.addEventListener('click', function () { setSidebarVisible(false); });
@@ -1413,10 +1425,33 @@
     if (state.modalTrigger && typeof state.modalTrigger.focus === 'function') state.modalTrigger.focus();
   }
 
+  function docFetch(file) {
+    var lang = window.TSBI18n ? window.TSBI18n.getLang() : 'de';
+    var candidates = ['docs/' + lang + '/' + file];
+    if (lang !== 'en') candidates.push('docs/en/' + file);
+    if (lang !== 'de') candidates.push('docs/de/' + file);
+    candidates.push('docs/' + file);
+    var key = lang + '|' + file;
+    if (!state.docCache.has(key)) {
+      var p = (function tryNext(i) {
+        if (i >= candidates.length) return Promise.reject(new Error('Dokument nicht gefunden: ' + file));
+        var url = candidates[i];
+        return fetch(url, { cache: 'no-store' }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text().then(function (txt) { return { url: url, text: txt }; });
+        }).catch(function () { return tryNext(i + 1); });
+      })(0);
+      p.catch(function () { state.docCache.delete(key); });
+      state.docCache.set(key, p);
+    }
+    return state.docCache.get(key);
+  }
+
   function selectDoc(index) {
     var idx = clamp(index, 0, DOCS.length - 1);
     state.activeDoc = idx;
     var doc = DOCS[idx];
+    var file = doc.file || doc.url.split('/').pop();
     dom.modalTabs.forEach(function (tab, i) {
       var active = i === idx;
       tab.classList.toggle('active', active);
@@ -1424,26 +1459,18 @@
       tab.tabIndex = active ? 0 : -1;
     });
     dom.docPanel.setAttribute('aria-labelledby', doc.id);
-    dom.docSource.textContent = 'Quelle: ' + doc.url;
-    dom.docPanel.innerHTML = '<div class="doc-loading"><span class="spinner" aria-hidden="true"></span> Dokument wird geladen …</div>';
+    dom.docSource.textContent = '… ' + file;
+    dom.docPanel.innerHTML = '<div class="doc-loading"><span class="spinner" aria-hidden="true"></span> ' + esc(tr('doc_loading', 'Dokument wird geladen …')) + '</div>';
     dom.docPanel.scrollTop = 0;
     var token = ++state.docLoadToken;
-    var promise = state.docCache.get(doc.url);
-    if (!promise) {
-      promise = fetch(doc.url, { cache: 'no-store' }).then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.text();
-      });
-      promise.catch(function () { state.docCache.delete(doc.url); });
-      state.docCache.set(doc.url, promise);
-    }
-    promise.then(function (md) {
+    docFetch(file).then(function (res) {
       if (token !== state.docLoadToken || !state.modalOpen) return;
-      dom.docPanel.innerHTML = '<article class="doc-content">' + renderMarkdown(md) + '</article>';
+      dom.docSource.textContent = 'Quelle: ' + res.url;
+      dom.docPanel.innerHTML = '<article class="doc-content">' + renderMarkdown(res.text) + '</article>';
       dom.docPanel.scrollTop = 0;
     }).catch(function (err) {
       if (token !== state.docLoadToken) return;
-      dom.docPanel.innerHTML = '<div class="doc-error"><strong>Dokument konnte nicht geladen werden.</strong><span>' + esc(doc.url) + ' (' + esc(err.message) + ')</span><span>Bitte lokal per HTTP-Server öffnen: <code>python3 -m http.server 8080</code></span></div>';
+      dom.docPanel.innerHTML = '<div class="doc-error"><strong>' + esc(tr('doc_error', 'Dokument konnte nicht geladen werden.')) + '</strong><span>' + esc(doc.url) + ' (' + esc(err.message) + ')</span><span><code>python3 -m http.server 8080</code></span></div>';
     });
   }
 
@@ -1746,6 +1773,10 @@
     updateEmbedTopbar();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  function startApp() {
+    if (window.TSBI18nReady && window.TSBI18nReady.then) window.TSBI18nReady.then(init).catch(init);
+    else init();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startApp);
+  else startApp();
 })();

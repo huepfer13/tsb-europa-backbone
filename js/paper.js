@@ -27,9 +27,12 @@
   }
   function fmt(n, digits) {
     if (n == null || !isFinite(n)) return '–';
+    if (window.TSBI18n) return window.TSBI18n.formatNumber(Number(n), digits == null ? 0 : digits);
     return Number(n).toLocaleString('de-DE', { maximumFractionDigits: digits == null ? 0 : digits, minimumFractionDigits: digits == null ? 0 : digits });
   }
   function signed(n, digits) { return (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n), digits); }
+  function tr(key, fallback, params) { return (window.TSBI18n && window.TSBI18n.t(key, params, fallback)) || fallback || key; }
+  function activeLang() { return (window.TSBI18n && window.TSBI18n.getLang && window.TSBI18n.getLang()) || 'de'; }
   function loadJson(url) {
     return fetch(url, { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error(url + ': HTTP ' + res.status);
@@ -53,6 +56,7 @@
     try { stored = window.localStorage.getItem('tsb-paper-theme'); } catch (e) { stored = null; }
     if (!stored) stored = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     applyTheme(stored);
+    if (window.TSBI18n) window.TSBI18n.onChange(function () { applyTheme(document.documentElement.getAttribute('data-theme') || 'light'); });
     if (btn) btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
@@ -60,7 +64,7 @@
     });
     function applyTheme(theme) {
       root.setAttribute('data-theme', theme);
-      if (btn) btn.textContent = theme === 'dark' ? '☀ Hell' : '◐ Dunkel';
+      if (btn) btn.textContent = theme === 'dark' ? tr('top_theme_light', '☀ Hell') : tr('top_theme_dark', '◐ Dunkel');
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b111c' : '#f6f4ef');
     }
@@ -104,8 +108,10 @@
       ids.forEach(function (id) {
         var s = byId.get(id);
         if (!s) { html.push('<span title="Quelle fehlt: ' + esc(id) + '">[?]</span>'); return; }
-        if (s.type === 'model_assumption') html.push('<span class="assumption">[Modellannahme]</span>');
-        html.push('<a class="cite-link" href="#quelle-' + esc(s.id) + '" title="' + esc((s.publisher || '') + ': ' + (s.title || '')) + '">[' + s.index + ']</a>');
+        if (s.type === 'model_assumption') html.push('<span class="assumption">[' + esc(tr('source_type_model_assumption', 'Modellannahme')) + ']</span>');
+        var badge = window.TSBI18n ? window.TSBI18n.sourceBadge(s.id) : '';
+        var ctx = window.TSBI18n ? window.TSBI18n.sourceContext(s.id) : '';
+        html.push('<a class="cite-link" href="#quelle-' + esc(s.id) + '" title="' + esc(badge + ' ' + (s.publisher || '') + ': ' + (s.title || '') + (ctx ? ' — ' + ctx : '')) + '">[' + s.index + ']</a>');
       });
       if (html.length) el.innerHTML = html.join(' ');
     });
@@ -142,13 +148,13 @@
         var corridor = btn.dataset.corridor;
         var stage = btn.dataset.stage;
         var focus = btn.dataset.focus;
-        var url = 'map.html?embed=1&stage=' + stage + '&focus=' + focus + '&layers=tsb,highways,terminals,routes&routes=' + corridor;
+        var url = 'map.html?embed=1&lang=' + activeLang() + '&stage=' + stage + '&focus=' + focus + '&layers=tsb,highways,terminals,routes&routes=' + corridor;
         frame.dataset.src = url;
         frame.dataset.loaded = '0';
         frame.src = url;
         frame.dataset.loaded = '1';
         var full = $('#fig4FullLink');
-        if (full) full.href = 'map.html?stage=' + stage + '&focus=' + focus + '&layers=tsb,highways,terminals,routes&routes=' + corridor;
+        if (full) full.href = 'map.html?lang=' + activeLang() + '&stage=' + stage + '&focus=' + focus + '&layers=tsb,highways,terminals,routes&routes=' + corridor;
         $all('.fig-route-btn').forEach(function (b) {
           var active = b === btn;
           b.classList.toggle('active', active);
@@ -189,7 +195,7 @@
     var summary = snap.summary || { roads_ok: 0, roads_total: 13, roadworks_total: 0, warnings_total: 0 };
     var dt = snap.generated_at ? new Date(snap.generated_at) : null;
     var stamp = dt && !isNaN(dt.getTime())
-      ? dt.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr'
+      ? (window.TSBI18n ? window.TSBI18n.formatDate(dt) : dt.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }))
       : 'unbekannt';
     setLive('live-roads-ok', summary.roads_ok + ' / ' + summary.roads_total);
     setLive('live-roadworks-total', fmt(summary.roadworks_total));
@@ -312,7 +318,7 @@
       res.opex.textContent = fmt(r.opex, 1) + ' Mio. €';
       res.revenue.textContent = fmt(r.revenue, 1) + ' Mio. €';
       res.surplus.textContent = fmt(r.surplus, 1) + ' Mio. €';
-      res.payback.textContent = r.payback != null ? fmt(r.payback, 1) + ' Jahre' : 'nicht amortisierbar';
+      res.payback.textContent = r.payback != null ? fmt(r.payback, 1) + ' ' + tr('calc_years', 'Jahre') : tr('calc_not_amortizable', 'nicht amortisierbar');
       res.tco.textContent = fmt(r.tcoTsb, 1) + ' Mio. €';
       res.tcoRail.textContent = fmt(r.tcoRail, 1) + ' Mio. €';
       res.tcoAdv.textContent = (r.tcoAdv >= 0 ? '+' : '−') + fmt(Math.abs(r.tcoAdv), 1) + ' Mio. €';
@@ -327,39 +333,54 @@
       }
       res.note.innerHTML = '<strong>[Modellannahme]</strong> P1-Referenz: ' + fmt(r.trips, 0) + ' Fahrten/Jahr, CAPEX brutto ' + fmt(r.gross, 1) + ' Mio. €, OPEX ' + fmt(r.opex, 1) + ' Mio. €/Jahr, jährlicher NKI-Nutzen ' + fmt(r.annualBenefit, 1) + ' Mio. € (CO₂-Wert + externe Kosten), Barwertfaktor ' + fmt(r.pvFactor, 2) + ', PV-Nutzen ' + fmt(r.pvBenefits, 1) + ' Mio. € vs. PV-Kosten ' + fmt(r.pvCosts, 1) + ' Mio. €. TCO-Vergleich gegen Schienenreferenz NBS Dresden–Prag (6.800 Mio. € CAPEX, 4,5 % OPEX).' + muText;
     }
-    Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });
-    Object.keys(boxes).forEach(function (k) { if (boxes[k]) boxes[k].addEventListener('change', update); });
+    if (!inputs.capex.dataset.bound) {
+      Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });
+      Object.keys(boxes).forEach(function (k) { if (boxes[k]) boxes[k].addEventListener('change', update); });
+      inputs.capex.dataset.bound = '1';
+    }
     update();
   }
 
   /* ------------------------------------------------------------------------
      Start
      ------------------------------------------------------------------------ */
+  var lastState = { sources: null, cm: null, liveArgs: null };
+  function refreshDynamic() {
+    if (lastState.sources) renderCitations(lastState.sources);
+    if (lastState.cm) initCosts(lastState.cm);
+    if (lastState.liveArgs) initLive(lastState.liveArgs.live, lastState.liveArgs.sources);
+  }
+
   function init() {
     initTheme();
     initToc();
     initLazyFrames();
     initFigure4();
+    if (window.TSBI18n && !init._hooked) { window.TSBI18n.onChange(refreshDynamic); init._hooked = true; }
 
     Promise.all([
       loadJson(DATA.sources).catch(function (e) { return { error: e }; }),
       loadJson(DATA.cost).catch(function (e) { return { error: e }; })
     ]).then(function (res) {
-      if (res[0] && !res[0].error) renderCitations(res[0]);
-      if (res[1] && !res[1].error) initCosts(res[1]);
+      if (res[0] && !res[0].error) { lastState.sources = res[0]; renderCitations(res[0]); }
+      if (res[1] && !res[1].error) { lastState.cm = res[1]; initCosts(res[1]); }
 
       var livePromise = Promise.all([
         loadJson(DATA.live), loadJson(DATA.terminals), loadJson(DATA.highways),
         loadJson(DATA.baseline), loadJson(DATA.network), loadJson(DATA.nuts)
       ]).then(function (vals) {
-        initLive({
-          live: vals[0], terminals: vals[1], highways: vals[2], baseline: vals[3], network: vals[4], nuts: vals[5]
-        }, res[0] && !res[0].error ? res[0] : { sources: [] });
+        var args = { live: vals[0], terminals: vals[1], highways: vals[2], baseline: vals[3], network: vals[4], nuts: vals[5] };
+        lastState.liveArgs = { live: args, sources: res[0] && !res[0].error ? res[0] : { sources: [] } };
+        initLive(args, lastState.liveArgs.sources);
       }).catch(function (err) { markLiveUnavailable(err.message || String(err)); });
       return livePromise;
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  function start() {
+    if (window.TSBI18nReady && window.TSBI18nReady.then) window.TSBI18nReady.then(init).catch(init);
+    else init();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

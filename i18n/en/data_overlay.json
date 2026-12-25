@@ -1,0 +1,173 @@
+{
+  "terminalTypes": {
+    "seehafen": {
+      "label": "Seaport terminal"
+    },
+    "kv_bahnhof": {
+      "label": "Rail-road terminal / GVZ"
+    },
+    "binnenhafen": {
+      "label": "Inland port terminal"
+    },
+    "autobahn_hub": {
+      "label": "Super-hub GVZ / motorway hub"
+    }
+  },
+  "stages": {
+    "0": {
+      "title": "Status quo 2026 (without TSB backbone)",
+      "desc": "All 41 European freight hubs — from Rotterdam Maasvlakte II to Bayernhafen Nürnberg / GVZ & Feucht — depend on congested truck transit.",
+      "relief": "No TSB relief active yet. Mega-hubs pulse in warning red at 72 px under extreme congestion."
+    },
+    "1": {
+      "title": "First pilots: Ore Mountains & North Sea port bridges",
+      "desc": "Commissioning of P1 (Dresden–Prague), P4a (Hamburg CTA – MegaHub Lehrte) and P4b (Rotterdam Maasvlakte II – Duisburg Logport).",
+      "relief": "A17/D8 in the Ore Mountains immediately loses 70 % truck transit; Maasvlakte II, Hamburg CTA and Duisburg switch to a green TSB pulse (−35 % radius)."
+    },
+    "2": {
+      "title": "Super-hub GVZ Nürnberg/Feucht: P2 & P3",
+      "desc": "P2 links Nürnberg/Feucht via Pilsen-Nýřany to Prague; P3 connects Kornwestheim (Stuttgart) directly.",
+      "relief": "A6/D5 and A6/A81 (Weinsberg junction) drop from >120 % collapse load to smooth <65 %."
+    },
+    "3": {
+      "title": "Z1: Bohemian Diamond (N-1 ring closure)",
+      "desc": "Ring closure via Nürnberg, Dresden, Prague, Vienna, Bratislava, Linz and Munich.",
+      "relief": "A72/A9 and A3/A8/A1 towards Vienna are permanently relieved by over 60 %."
+    },
+    "4": {
+      "title": "Z3 Port–Hinterland & Z10 Danube–Adriatic",
+      "desc": "Duisburg, Antwerp, Lehrte and Frankfurt close Z3; Vienna, BILK Budapest (P9) and Trieste form Z10.",
+      "relief": "Relief on A2, A7, A4 and M1; the Adriatic deep-water port of Trieste feeds directly into Central Europe."
+    },
+    "5": {
+      "title": "Northern feeders Skandinavienkai & Baltic Hub Gdańsk",
+      "desc": "P7 runs from Lübeck via GVZ Berlin Süd and Poznań to Warszawa-Praga; the TSB feeder links Lübeck-Travemünde with Hamburg CTA – no Fehmarn ring. P6 connects Gdańsk via Łódź directly to Warszawa-Praga.",
+      "relief": "A2 (Berlin–Poznań–Warsaw) and S7/A1 (Gdańsk–Łódź–Warsaw) are massively relieved – Fehmarn Belt remains TEN-T rail."
+    },
+    "6": {
+      "title": "Z4 North-East Diamond & Z9 Poland Diamond",
+      "desc": "Berlin Süd, Warszawa-Praga, Sławków, Brno and Prague span two seamless eastern rings.",
+      "relief": "Poland's heaviest truck corridors (A2, S7/A1, D1) drop into the green range."
+    },
+    "7": {
+      "title": "Z2 Rhine–Rhône & Z5 Western Alps (P10 / P8)",
+      "desc": "Frankfurt, Basel, Lyon, Turin, Milan, Genoa and Verona close the western Alpine ring.",
+      "relief": "A43/A32 (Lyon–Turin) and A5/A35 in the Rhine valley lose up to 70 % transit trucks."
+    },
+    "8": {
+      "title": "Z6 France, Z7 Iberia (P5) & Z8 Italy",
+      "desc": "Paris, Marseille-Fos, Barcelona, Valencia, Madrid, Algeciras and Naples join the network.",
+      "relief": "AP-7/A9 (Pyrenees) and A1/A4 (Italy) turn green; the Iberian gauge break disappears in TSB operation."
+    },
+    "9": {
+      "title": "Full chainmail build-out: Balkan–Aegean & cross-braces",
+      "desc": "BILK Budapest, Belgrade, Sofia, Piraeus and Constanța connect South-East Europe; all diagonal cross-braces join the network.",
+      "relief": "All 41 hubs are connected – over 280,000 trucks/day are removed from motorways (simulation incl. rebound & backpressure; base model 326,000)."
+    }
+  },
+  "variants": {
+    "P1-A": {
+      "label": "A · Motorway bundling A17/D8",
+      "name": "Motorway bundling along A17/D8",
+      "geology_advantage": "Bundling along A17/D8 – lowest geological risk, but a detour; 250 m radius."
+    },
+    "P1-B": {
+      "label": "B · Geological-topological contour alignment (Ore Mountains)",
+      "name": "Geological-topological contour alignment Ore Mountains",
+      "geology_advantage": "Contour alignment follows load-bearing contours/rock ridges, locally avoiding Elbe valley flood zones, fault zones, landslides and protected areas – no 30.4 km base tunnel required."
+    },
+    "P1-C": {
+      "label": "C · New rail line with Ore Mountains base tunnel",
+      "name": "Conventional new rail line Dresden–Prague",
+      "geology_advantage": "Conventional rail reference with a 30.4 km base tunnel; straight alignment (3,000 m radius) drives up geological cost risk."
+    },
+    "P2-A": {
+      "label": "A · Motorway bundling A6/D5",
+      "name": "Motorway bundling along A6/D5 via Pilsen",
+      "geology_advantage": "Bundling along A6/D5 – robust alignment, 220 m radius; no tunnel avoidance compared with C."
+    },
+    "P2-B": {
+      "label": "B · Geological-topological contour alignment (Bohemian Forest)",
+      "name": "Geological-topological contour alignment Upper Palatinate – Bohemian Forest",
+      "geology_advantage": "Curved contour alignment along terrain edges and rock ridges; avoids Bohemian Forest fault zones, landslides and protected areas – 35 km of reference C tunnels are avoided."
+    },
+    "P2-C": {
+      "label": "C · New/upgraded rail line Nürnberg–Prague",
+      "name": "Conventional new/upgraded rail line Nürnberg–Prague",
+      "geology_advantage": "Conventional rail reference with 35 km of tunnel; 3,000 m radius and long construction time."
+    },
+    "P3-A": {
+      "label": "A · Motorway bundling A6/A81",
+      "name": "Motorway bundling along A6/A81 via Heilbronn",
+      "geology_advantage": "Bundling along A6/A81 – lowest intervention risk, 220 m radius."
+    },
+    "P3-B": {
+      "label": "B · Geological-topological contour alignment (Franconian Heights)",
+      "name": "Geological-topological contour alignment across the Franconian Heights",
+      "geology_advantage": "Follows terrain edges of the Franconian Heights, locally avoiding landslides, fault zones and protected areas; no tunnels and no long motorway construction sites."
+    },
+    "P3-C": {
+      "label": "C · Six-lane motorway expansion + rail upgrade",
+      "name": "Conventional reference: A6/A81 expansion and rail upgrade",
+      "geology_advantage": "Conventional road and rail reference; 250 m radius, no tunnels."
+    }
+  },
+  "corridors": {
+    "P1": {
+      "title": "P1: Dresden – Prague",
+      "description": "First Ore Mountains port bridge and reference corridor for the variant comparison: motorway bundling, hybrid direct contour alignment or conventional new rail line with base tunnel."
+    },
+    "P2": {
+      "title": "P2: Nürnberg (Feucht/GVZ) – Pilsen – Prague",
+      "description": "Super-hub link via Pilsen to Prague. Variant B shortens the route through the Bohemian Forest; variant C is the conventional rail reference."
+    },
+    "P3": {
+      "title": "P3: Nürnberg – Heilbronn – Stuttgart (Kornwestheim)",
+      "description": "Southern German east–west link between the Nürnberg/Feucht super-hub and DUSS Kornwestheim. Variant B uses the Franconian Heights for a more direct alignment."
+    }
+  },
+  "sourceBadges": {
+    "src_01": "DE",
+    "src_02": "DE",
+    "src_03": "DE",
+    "src_04": "DE",
+    "src_04b": "DE",
+    "src_05": "DE",
+    "src_06": "DE",
+    "src_07": "DE",
+    "src_08": "EN",
+    "src_09": "EN",
+    "src_10": "EN",
+    "src_11": "DE",
+    "src_12": "DE",
+    "src_13": "DE",
+    "src_14": "DE",
+    "src_15": "DE",
+    "src_16": "DE",
+    "src_17": "DE",
+    "src_18": "DE",
+    "src_19": "DE"
+  },
+  "sourceContext": {
+    "src_01": "TSB Cargo technical data: 150 km/h, 10 % gradient, 45 m radius, 180 containers/h, energy and maintenance values.",
+    "src_02": "Nuremberg feasibility study and April 2026 cancellation of the urban TSB line due to forced transfers.",
+    "src_03": "Berlin Senate cost review: Spandau 592.1–888.1 million EUR; critical counterpoint for dense urban areas.",
+    "src_04": "German Federal Government report (May 2026): Dresden–Prague new rail line, 5.6–8.0 bn EUR, 30.4 km tunnel.",
+    "src_04b": "DIE GÜTERBAHNEN assessment of the Dresden–Prague new rail line from a freight perspective.",
+    "src_05": "Franconian–Saxon magistrale: BMDV re-assessment April 2025, BCR 1.06; no continuous planning mandate as of March 2026.",
+    "src_06": "Autobahn GmbH FRP 2025–2029: about 60 % maintenance share; +69 % growth in maintenance needs vs. FRP 2021–2025.",
+    "src_07": "German HGV toll 2026: 34.8 ct/km for a 40 t articulated truck; component breakdown and e-truck exemption until 2031.",
+    "src_08": "German Environment Agency climate cost: 300 EUR2024/t CO₂e (Methodology Convention 3.2) and Convention 4.0 (11 Dec 2026).",
+    "src_09": "Autobahn GmbH open data API for roadworks and warnings; no API key required.",
+    "src_10": "Eurostat GISCO NUTS-2 geometries and regional GDP/PPS (tgs00006); 279 regions, 226 with GDP values.",
+    "src_11": "[Model assumption] 150 million EUR per automated super-terminal/junction node (range 120–180).",
+    "src_12": "[Model assumption] TSB infrastructure CAPEX 22.5 million EUR/km (range 20–25; +25 % in mountainous terrain).",
+    "src_13": "[Model assumption] 25 % risk buffer on CAPEX.",
+    "src_14": "[Model assumption] TSB OPEX 2.2 % p.a., conventional reference 4.5 % p.a. of CAPEX.",
+    "src_15": "[Model assumption] Flow, terminal and capacity parameters of the simulation.",
+    "src_16": "[Model assumption] Gravity/pull model with 250 km radius on NUTS-2 GDP/PPS.",
+    "src_17": "[Model assumption] TCO/BCR calculator assumptions (60 years, 1.8 % discounting, external costs).",
+    "src_18": "[Model assumption] Multi-utility co-financing: PV, HVDC, dark fibre, local heat, SHM.",
+    "src_19": "[Model assumption] Geological-topological contour alignment (variant B, 45 m radius, 10 % gradient)."
+  }
+}

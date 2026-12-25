@@ -1,0 +1,22 @@
+{
+  "default": "de",
+  "fallback": "de",
+  "languages": [
+    {
+      "code": "de",
+      "label": "Deutsch",
+      "locale": "de-DE",
+      "badge": "DE",
+      "dir": "ltr",
+      "batch": 1
+    },
+    {
+      "code": "en",
+      "label": "English",
+      "locale": "en-GB",
+      "badge": "EN",
+      "dir": "ltr",
+      "batch": 1
+    }
+  ]
+}
