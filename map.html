@@ -251,6 +251,19 @@
           </label>
 
           <label class="layer-card">
+            <input type="checkbox" id="toggle-baulos0" checked />
+            <span class="layer-switch" aria-hidden="true"></span>
+            <span class="layer-info">
+              <span class="layer-top">
+                <span class="layer-name" data-i18n="map_layer_baulos0_name">Baulos 0: Nukleus Bayern</span>
+                <span class="count-badge" id="cnt-baulos0">0a + 0b</span>
+              </span>
+              <span class="layer-desc" data-i18n="map_layer_baulos0_desc">Sengenthal ↔ Feucht-Loop ↔ Nürnberg / Regensburg · Vor-Kopf-Bau · SCE-Referenz</span>
+            </span>
+            <span class="swatch-line" style="background: linear-gradient(90deg, #22d3ee, #14b8a6, #f59e0b);" aria-hidden="true"></span>
+          </label>
+
+          <label class="layer-card">
             <input type="checkbox" id="toggle-cells" checked />
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
@@ -336,6 +349,24 @@
             <span class="swatch-line" style="background:#0ea5e9;" aria-hidden="true"></span>
           </label>
 
+        </div>
+      </section>
+
+      <!-- Baulos 0: Nukleus Bayern (additiver Pilot-/Bauphasen-Layer) -->
+      <section aria-labelledby="baulos0PhaseTitle">
+        <div class="section-label" id="baulos0PhaseTitle" data-i18n="map_baulos0_box_title">Baulos 0 · Nukleus Bayern</div>
+        <div class="baulos0-box" id="baulos0Box">
+          <div class="baulos0-head">
+            <span class="baulos0-kicker" data-i18n="map_baulos0_badge">Pilot 0a/0b</span>
+            <span id="baulos0PhaseState" class="baulos0-state" data-i18n="map_baulos0_state_all">Gesamt-Nukleus</span>
+          </div>
+          <div class="baulos0-phase-bar" role="group" aria-label="Baulos-0-Bauphase wählen" data-i18n-label="map_baulos0_phase_aria">
+            <button class="baulos0-phase-btn active" type="button" data-baulos0-phase="all" aria-pressed="true" data-i18n="map_baulos0_phase_all">Gesamt</button>
+            <button class="baulos0-phase-btn" type="button" data-baulos0-phase="0a" aria-pressed="false" data-i18n="map_baulos0_phase_0a">0a Pilot</button>
+            <button class="baulos0-phase-btn" type="button" data-baulos0-phase="0b" aria-pressed="false" data-i18n="map_baulos0_phase_0b">0b Regensburg</button>
+          </div>
+          <div id="baulos0PhaseInfo" class="baulos0-phase-info"></div>
+          <p class="baulos0-note" data-i18n="map_baulos0_note">Additiver Pilot-Layer: Sengenthal ↔ Feucht-Loop ↔ Nürnberg / Regensburg; die 10 Ausbaustufen und 41 Terminals bleiben unverändert.</p>
         </div>
       </section>
 
@@ -446,6 +477,17 @@
               <span class="scale-chip power-chip power-chip-fail" data-i18n="map_legend_power_fail">N-1-Ausfall</span>
             </div>
             <div class="legend-caption" data-i18n="map_legend_power_caption">Fluss über DC-Leistungsfluss-Approximation (B-theta); Warn-Magenta ab &gt; 100 % Konverter- oder Kuppelleitungsauslastung.</div>
+          </div>
+
+          <div>
+            <div class="legend-subhead" data-i18n="map_legend_baulos0_title">Baulos 0 · Nukleus Bayern</div>
+            <div class="legend-scale" aria-label="Baulos-0-Layer und Bauphasen" data-i18n-label="map_legend_baulos0_aria">
+              <span class="scale-chip baulos0-chip baulos0-chip-0a" data-i18n="map_legend_baulos0_0a">0a Sengenthal–Feucht-Loop–Nürnberg</span>
+              <span class="scale-chip baulos0-chip baulos0-chip-0b" data-i18n="map_legend_baulos0_0b">0b Sengenthal–A3–Regensburg</span>
+              <span class="scale-chip baulos0-chip baulos0-chip-loop" data-i18n="map_legend_baulos0_loop">Offline-Loop Feucht/A6</span>
+              <span class="scale-chip baulos0-chip baulos0-chip-hub" data-i18n="map_legend_baulos0_hub">Werk-/Hafen-Hub</span>
+            </div>
+            <div class="legend-caption" data-i18n="map_legend_baulos0_caption">Vorbelasteter Bündelungskorridor mit reduziertem Klagerisiko; Vor-Kopf-Bau ab Sengenthal in beide Richtungen.</div>
           </div>
 
           <p class="legend-note" data-i18n="map_legend_note">Bestand ist Tabu-Layer: TSB ergänzt TEN-T-Schiene, Wasserstraßen und Short Sea, ohne ihnen Konkurrenz zu machen. Der Fehmarnbelttunnel bleibt strikt TEN-T-Schiene – kein TSB-Ring über den Belt.</p>

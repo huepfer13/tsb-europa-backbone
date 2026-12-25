@@ -47,6 +47,9 @@ jobs:
       - name: UMD-Adapter-Drift prüfen (Single Source of Truth)
         run: node scripts/build_power_umd.mjs --check
 
+      - name: Provenance-, Annahmen- & Pilot-Trennungs-Check
+        run: python3 scripts/check_provenance.py
+
       - name: SCE-Genossenschaftsmodell Tests (Welle 4)
         run: node --test tests/cooperative_model.test.mjs
 

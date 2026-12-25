@@ -769,7 +769,7 @@
   "interpretation_limits": [
     "Monte-Carlo-Pfade sind bedingte Szenario-Wahrscheinlichkeiten unter Annahmen, keine frequentistische Prognose.",
     "Das Verkehrsmodell ist eine transparente Szenario-Heuristik (kein Wardrop-/Queuing-Gleichgewicht).",
-    "PTDF-basierte DC-Netzberechnung, N-1-LODF, EENS/VoLL und die Kopplungsrente folgen in M2.",
+    "PTDF-basierte DC-Netzberechnung, N-1-LODF, EENS/VoLL und die Kopplungsrente sind in M2 umgesetzt (js/power_core.mjs, Tests tests/power_simulation.test.mjs).",
     "Die Bahnreferenz (CAPEX 6.800 Mio. €, 4,5 % OPEX) bleibt als deterministischer Vergleichspunkt gesetzt."
   ]
 }

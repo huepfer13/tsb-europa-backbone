@@ -94,13 +94,21 @@ Disjunktní základny zamezují dvojímu započtení: redispečink se oceňuje p
 
 Jediný zdroj pravdy (Vlna 3): `js/power_simulation.js` je deterministicky generován z `js/power_core.mjs` (`node scripts/build_power_umd.mjs`); CI krok `node scripts/build_power_umd.mjs --check` selže při driftu. `map.html` stále načítá adaptér synchronně jako klasický `<script>`, bez bundleru nebo build kroku webu.
 
+### 3.6 MAUP, snapshot a hranice modelu (rozsah pro peer-review)
+
+- **MAUP (Modifiable Areal Unit Problem):** Model DC/PTDF/LODF agreguje evropskou síť na **23 síťových zón** (`data/power_grid.json`). Absolutní toky linek, pořadí úzkých míst a alokace závisí na této zonální agregaci a shlukování uzlů a nelze je přenést na plně rozlišenou přenosovou síť. **Robustní** zůstávají identity (KCL, součet ledgeru, identita vazební renty `ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`, konzervace poolu/fondů) a **relativní rozdíly režimů** mezi čtyřmi kontrafaktuály, pokud všechny běhy používají stejnou agregaci. Zonální hranice jsou modelové předpoklady; citlivost na sub-zóny/uzly zůstává otevřeným výzkumem.
+- **Sémantika snapshotu vs. roční simulace:** `power_snapshot` (Energy-Charts `public_power`/`cbet`, `src_20`) je **jeden časový snapshot toku zátěže** (poslední platný časový údaj na zemi), nikoli 8760hodinová časová řada. Živý FV výkon používá solar snapshotu; EENS se explicitně přepočítává s `eens_hours` (výchozí 8760 h) a náklady na redispečink s `redispatchHoursPerYear` (výchozí 1200 h). Chronologie, rampy, dispatch úložišť, klimatické roky a vnitrodenní trhy nejsou zobrazeny; roční extrapolace je škálovaný ukazatel, nikoli chronologická simulace.
+- **`cbet`/`cbpf` fallback smlouva:** `cbpf` (fyzický hraniční tok) je primární referencí pro tepelné limity, `cbet` (obchodní tok) slouží jako tržní reference. Při HTTP 503, timeoutu, odchylce schématu, chybějících polích nebo zaměněných jednotkách platí striktně: `status = "fallback"`, nastaveno `fallback_reason`, `show_live_badge = false`, `reference_flow_type = "cbpf"`, simulace běží na fallback hodnotách. Fallback hodnoty jsou `[Modelový předpoklad]`, **nikoli pozorování**.
+- **Non-claims síťového modelu:** Model je bezztátový **DC/PTDF/LODF plánovací výpočet**, nikoli AC tok zátěže ani OPF. Výslovně **nejsou** zobrazeny: jalový výkon, napěťové/jalové limity, zkratový výkon, ochranné systémy, přechodová/úhlová stabilita, subsekundová dynamika frekvence a vyrovnávání, síťové tarify/tržní rovnováhy, optimalizace redispečinku ani plná síť TSO. EENS a VoLL jsou explicitní plánovací předpoklady s pásmem citlivosti; absolutní hodnoty `cost_ledger` na nich závisí, zatímco testované identity a rozklady platí přesně nezávisle na nich.
+- **Reprodukce & provenance:** Přesné příkazy, runtime prostředí, očekávané ukazatele a oddělení zdrojů od předpokladů jsou v `REPRODUCIBILITY.md`; `scripts/check_provenance.py` automaticky v CI kontroluje zdroje, markery předpokladů, oddělení `pilot_only` stavebního úseku 0 a geometrie.
+
 ## 4. Falzifikovatelnost a omezení
 
 - **Monte Carlo cesty nejsou frequentistická prognóza:** pravděpodobnosti jsou podmíněné scénářové váhy za předpokladů; tvary rozdělení a korelace jsou nastavitelné a zveřejněné v `config/model_runs.json`.
 - **Riziko doby výstavby a povolení:** Kalkulačka nemodeluje zpoždění výstavby ani dodatečné financování; 25 % buffer je řádová velikost, nikoli důkaz.
 - **Kanibalizace železnice:** Železniční reference zůstává fixní; vytěsňovací efekty, kapacitní interakce a ztráty přestupem nejsou endogenizovány.
 - **Rebound:** Důkazy DfT (kapacitní elasticita ~0,2; 10 % kapacity → 1–4 % indukované dopravy; `src_26`) podporují pásmo 5–25 %, ale nenahrazují behaviorální model.
-- **Žádná fyzika sítě v současném stavu:** Tvrzení o kruhových tocích, redispečinku nebo EENS mají až do implementace M2 výslovně charakter prognózy/scénáře, nikoli výsledků toku zátěže.
+- **Plánovací model místo toku zátěže provozovatele sítě:** Výpočet M2 PTDF/LODF používá zaokrouhlené kapacity a syntetické reaktance (`[Modelový předpoklad]`); nenahrazuje operativní výpočet toku zátěže ani bezpečnostní výpočet přenosových soustav.
 - **Kvalita dat:** Energy-Charts může vrátit 503; cbet/cbpf se mohou lišit; rizika monopolu/rozhraní a otázky správy jsou kvalitativně řešeny v dokumentu 03.
 
 ## 5. Zdroje metodiky (doplnění)

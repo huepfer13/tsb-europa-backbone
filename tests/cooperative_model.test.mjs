@@ -557,6 +557,64 @@ test('Welle 5 / Baulos 0: deterministisches SCE-Referenzsegment ohne Double-Coun
   }
 });
 
+test('Welle 6: Baulos-0-Kartenlayer – additiver Vertrag, i18n-Parität und Embed-Kommunikation', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'map.html'), 'utf8');
+  const app = fs.readFileSync(path.join(ROOT, 'js', 'app.js'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'css', 'style.css'), 'utf8');
+  const i18n = fs.readFileSync(path.join(ROOT, 'js', 'i18n.js'), 'utf8');
+
+  assert.match(html, /id="toggle-baulos0"/);
+  assert.match(html, /id="baulos0Box"/);
+  assert.match(html, /id="baulos0PhaseInfo"/);
+  assert.match(html, /data-baulos0-phase="all"/);
+  assert.match(html, /data-baulos0-phase="0a"/);
+  assert.match(html, /data-baulos0-phase="0b"/);
+  assert.match(html, /data-i18n="map_layer_baulos0_name"/);
+  assert.match(html, /data-i18n="map_legend_baulos0_title"/);
+  assert.match(html, /data-i18n-label="map_legend_baulos0_aria"/);
+  assert.match(app, /function renderBaulos0\(/);
+  assert.match(app, /cooperativeModel: 'data\/cooperative_model\.json'/);
+  assert.match(app, /b0\.main_axis/);
+  assert.match(app, /b0\.offline_loop/);
+  assert.match(app, /b0\.expansion_0b/);
+  assert.match(app, /dataset\.baulos0Phase/);
+  assert.match(app, /baulos0Phase/);
+  assert.match(app, /layer: 'baulos0_line'/);
+  assert.match(app, /layer: 'baulos0_anchor'/);
+  assert.equal(/49\.2167|11\.4667|49\.386|11\.115/.test(app), false, 'Baulos-0-Koordinaten dürfen nicht in js/app.js hartcodiert sein');
+  assert.match(css, /\.baulos0-box/);
+  assert.match(css, /\.baulos0-marker/);
+  assert.match(css, /\.baulos0-phase-btn/);
+  assert.match(i18n, /postMessage\(\{ type: 'tsb-lang', lang: state\.lang \}/);
+  assert.match(i18n, /addEventListener\('message'/);
+
+  const htmlKeys = Array.from(html.matchAll(/data-i18n(?:-title|-label)?="((?:map_(?:layer_|legend_)?baulos0)[^"]+)"/g)).map((m) => m[1]);
+  assert.ok(htmlKeys.length >= 15);
+  const dynamicKeys = [
+    'map_baulos0_state_0a', 'map_baulos0_state_0b', 'map_baulos0_phase_info_0a', 'map_baulos0_phase_info_0b', 'map_baulos0_phase_info_all',
+    'baulos0_anchor_seng_werk_name', 'baulos0_anchor_nue_hafen_gvz_name', 'baulos0_anchor_feucht_loop_name', 'baulos0_anchor_regensburg_hafen_name',
+    'baulos0_axis_0a_text', 'baulos0_axis_0b_text', 'baulos0_loop_text', 'baulos0_anchor_seng_werk_text', 'baulos0_anchor_nue_text',
+    'baulos0_anchor_feucht_text', 'baulos0_anchor_regensburg_text', 'baulos0_meta_sce_share', 'baulos0_meta_rail_siding', 'baulos0_p2_prague',
+    'embed_layer_baulos0', 'focus_baulos0', 'baulos0_phase_toast'
+  ];
+  const literalAppKeys = Array.from(app.matchAll(/tr\('((?:map_)?baulos0[a-z0-9_]+)'/g))
+    .map((m) => m[1])
+    .filter((key) => !key.endsWith('_'));
+  const requiredKeys = Array.from(new Set(htmlKeys.concat(dynamicKeys, literalAppKeys)));
+  for (const lang of ['de', 'en', 'cs', 'pl', 'fr', 'it', 'nl']) {
+    const ui = readJson(`i18n/${lang}/ui.json`);
+    for (const key of requiredKeys) {
+      assert.equal(typeof ui[key], 'string', `${lang}/ui.json: Key ${key} fehlt`);
+      assert.ok(ui[key].trim().length > 0, `${lang}/ui.json: Key ${key} leer`);
+    }
+  }
+  // Bestehende Datenverträge bleiben unverändert.
+  const network = readJson('data/tsb_network.json');
+  assert.equal(network.stages.length, 10);
+  assert.equal(network.pilots.length, 11);
+  assert.equal(readJson('data/terminals.json').length, 41);
+});
+
 test('Welle 4: Determinismus und CI-Gate für cooperative_model.test.mjs', () => {
   const a = computeCooperativeDistribution({ model, ledger: powerResult });
   const b = computeCooperativeDistribution({ model, ledger: powerResult });

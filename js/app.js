@@ -31,6 +31,7 @@
     routes: 'data/route_variants.json',
     sources: 'data/sources.json',
     costModel: 'data/cost_model.json',
+    cooperativeModel: 'data/cooperative_model.json',
     powerGrid: 'data/power_grid.json',
     nuts: 'data/nuts2_prosperity.geojson'
   };
@@ -38,8 +39,10 @@
     seehafen: 'Seehafen-Terminal', kv_bahnhof: 'KV-Bahnhof / GVZ',
     binnenhafen: 'Binnenhafen-Terminal', autobahn_hub: 'Super-Knoten GVZ / Autobahn-Hub'
   };
+  var BAULOS0_PHASES = ['all', '0a', '0b'];
   var FOCUS_PRESETS = {
     europe: [[36.0, -5.8], [55.8, 29.2]],
+    baulos0: [[48.85, 10.85], [49.48, 12.25]],
     p1: [[49.15, 12.85], [51.45, 15.1]],
     p2: [[48.75, 10.75], [50.75, 15.05]],
     p3: [[48.55, 8.85], [49.65, 11.55]],
@@ -53,6 +56,14 @@
     e_dd_prg: 'pilot:P1', dd_prg: 'pilot:P1', dresden_prag: 'pilot:P1',
     e_dd_nue: 'cell:Z1:0', e_dresden_nuernberg: 'cell:Z1:0'
   };
+
+  function normalizeBaulos0Phase(raw) {
+    var v = String(raw || '').toLowerCase();
+    if (v === '0a' || v === 'a' || v === 'pilot') return '0a';
+    if (v === '0b' || v === 'b' || v === 'regensburg') return '0b';
+    if (v === 'all' || v === 'gesamt' || v === 'full' || v === 'both') return 'all';
+    return 'all';
+  }
 
   var params = new URLSearchParams(window.location.search);
   var state = {
@@ -70,11 +81,12 @@
     nutsMode: 'ist',
     activeCorridor: 'P1',
     powerPreset: POWER_PRESETS.indexOf((params.get('power_preset') || 'live').toLowerCase()) !== -1 ? (params.get('power_preset') || 'live').toLowerCase() : 'live',
+    baulos0Phase: normalizeBaulos0Phase(params.get('baulos0_phase') || 'all'),
     variantFilter: null,
     routeShowAll: false,
     layerVisibility: {
       water: true, rail: true, motorways: true, cells: true, crossBraces: true,
-      pilots: true, hubs: true, nuts: false, routes: false, labels: true, power: false
+      pilots: true, hubs: true, nuts: false, routes: false, labels: true, power: false, baulos0: true
     },
     simSettings: SIM ? Object.assign({}, SIM.DEFAULT_SETTINGS) : {},
     failures: { edges: [], terminals: [], powerEdges: [], powerConverters: [] },
@@ -324,7 +336,7 @@
     var layersParam = params.get('layers');
     if (layersParam != null) {
       var tokens = layersParam.toLowerCase().split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-      var keys = ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power'];
+      var keys = ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power', 'baulos0'];
       keys.forEach(function (k) { state.layerVisibility[k] = false; });
       tokens.forEach(function (t) {
         if (t === 'highways' || t === 'motorways') state.layerVisibility.motorways = true;
@@ -335,9 +347,16 @@
         else if (t === 'routes' || t === 'variants') state.layerVisibility.routes = true;
         else if (t === 'labels') state.layerVisibility.labels = true;
         else if (t === 'power' || t === 'strom' || t === 'grid' || t === 'hvdc' || t === 'hgv') state.layerVisibility.power = true;
+        else if (t === 'baulos0' || t === 'baulos_0' || t === 'nukleus' || t === 'nucleus') state.layerVisibility.baulos0 = true;
         else if (t === 'all') keys.forEach(function (k) { state.layerVisibility[k] = true; });
       });
     }
+    var baulos0Param = (params.get('baulos0') || '').toLowerCase();
+    if (baulos0Param === '0' || baulos0Param === 'off' || baulos0Param === 'false') state.layerVisibility.baulos0 = false;
+    else if (baulos0Param === '1' || baulos0Param === 'on' || baulos0Param === 'true' || params.get('baulos0_phase')) {
+      if (layersParam == null) state.layerVisibility.baulos0 = true;
+    }
+    if (params.get('baulos0_phase')) state.baulos0Phase = normalizeBaulos0Phase(params.get('baulos0_phase'));
     var powerPresetParam = (params.get('power_preset') || '').toLowerCase();
     if (POWER_PRESETS.indexOf(powerPresetParam) !== -1) {
       state.powerPreset = powerPresetParam;
@@ -433,7 +452,8 @@
       modal: $('conceptModal'), closeModal: $('closeModalBtn'), docPanel: $('docPanel'),
       docSource: $('docSourceLabel'), modalTabs: Array.prototype.slice.call(document.querySelectorAll('.modal-tab')),
       embedTopbar: $('embedTopbar'), embedSubtitle: $('embedSubtitle'), embedStatus: $('embedStatus'), embedFullLink: $('embedFullLink'),
-      variantChips: $('variantChips'), nutsLegend: $('nutsLegend'), simSection: $('simSection')
+      variantChips: $('variantChips'), nutsLegend: $('nutsLegend'), simSection: $('simSection'),
+      baulos0PhaseInfo: $('baulos0PhaseInfo'), baulos0PhaseState: $('baulos0PhaseState')
     };
     if (!window.L || !SIM || !PG) { showFatal(tr('leaflet_missing', 'Leaflet oder die Simulations-Engine konnten nicht geladen werden.')); return; }
     loadAll().then(function (loaded) {
@@ -497,7 +517,7 @@
     });
     L.control.zoom({ position: 'topright', zoomInTitle: tr('zoom_in', 'Vergrößern'), zoomOutTitle: tr('zoom_out', 'Verkleinern') }).addTo(map);
     map.attributionControl.setPrefix(false);
-    var panes = { nuts: 405, water: 410, rail: 420, motorways: 430, cells: 440, crossBraces: 450, cellLabels: 460, pilots: 470, power: 475, routes: 480, failures: 485, powerNodes: 650 };
+    var panes = { nuts: 405, water: 410, rail: 420, motorways: 430, cells: 440, crossBraces: 450, cellLabels: 460, pilots: 470, power: 475, baulos0: 478, routes: 480, failures: 485, baulos0Nodes: 648, powerNodes: 650 };
     Object.keys(panes).forEach(function (name) {
       var pane = map.createPane('pane-' + name);
       pane.style.zIndex = String(panes[name]);
@@ -536,7 +556,7 @@
   }
 
   function initLayerGroups() {
-    ['nuts', 'water', 'rail', 'motorways', 'power', 'cells', 'crossBraces', 'pilots', 'routes', 'hubs'].forEach(function (key) {
+    ['nuts', 'water', 'rail', 'motorways', 'power', 'baulos0', 'cells', 'crossBraces', 'pilots', 'routes', 'hubs'].forEach(function (key) {
       layerGroups[key] = L.layerGroup();
       if (state.layerVisibility[key]) layerGroups[key].addTo(map);
     });
@@ -858,6 +878,7 @@
     renderCrossBraces(step);
     renderPilots(step);
     renderPower();
+    renderBaulos0();
     renderFailureOverlay();
     renderTerminals();
     updateKpis(stepInfo);
@@ -1310,6 +1331,272 @@
   }
 
   /* ------------------------------------------------------------------------
+     Baulos 0 – Nukleus Bayern (strikt additiver Pilot-/Bauphasen-Layer)
+     ------------------------------------------------------------------------ */
+  function baulos0Context() {
+    var b0 = data && data.network && data.network.baulos0;
+    if (!b0) return null;
+    return {
+      b0: b0,
+      route: (data.routes && data.routes.baulos0_route) || {},
+      logistics: (data.costModel && data.costModel.baulos0_logistics) || {},
+      reference: (data.cooperativeModel && data.cooperativeModel.baulos0_reference) || {}
+    };
+  }
+  function baulos0PhaseLabel(phase) {
+    if (phase === '0a') return tr('map_baulos0_phase_0a', '0a Pilot');
+    if (phase === '0b') return tr('map_baulos0_phase_0b', '0b Regensburg');
+    return tr('map_baulos0_phase_all', 'Gesamt');
+  }
+  function baulos0AnchorKey(id) { return String(id || '').toLowerCase().replace(/[^a-z0-9]+/g, '_'); }
+  function baulos0AnchorName(anchor) {
+    if (!anchor) return '';
+    return tr('baulos0_anchor_' + baulos0AnchorKey(anchor.id) + '_name', anchor.name_de || anchor.name_en || anchor.id);
+  }
+  function baulos0AnchorNameById(ctx, id) {
+    var anchors = (ctx && ctx.b0 && ctx.b0.anchors) || [];
+    var hit = anchors.find(function (a) { return a.id === id; });
+    return hit ? baulos0AnchorName(hit) : String(id || '');
+  }
+  function baulos0ValidCoord(c) {
+    return Array.isArray(c) && c.length >= 2 && isFinite(c[0]) && isFinite(c[1]) &&
+      Math.abs(c[0]) <= 90 && Math.abs(c[1]) <= 180;
+  }
+  function baulos0ValidLine(coords) {
+    return Array.isArray(coords) && coords.length >= 2 && coords.every(baulos0ValidCoord);
+  }
+  function baulos0Segment(ctx, segmentId) {
+    var segs = (ctx && ctx.reference && ctx.reference.segments) || [];
+    return segs.find(function (s) { return s.id === segmentId; }) || null;
+  }
+  function baulos0SceShareText(segment) {
+    if (!segment) return tr('baulos0_meta_sce_na', 'kein Referenzsegment');
+    return tr('baulos0_meta_sce_share', 'SCE: {goods} % Güter / {energy} % Energie', {
+      goods: fmt(Number(segment.goods_ledger_share || 0) * 100, 0),
+      energy: fmt(Number(segment.energy_ledger_share || 0) * 100, 0)
+    });
+  }
+  function baulos0Meta(label, value) {
+    return '<div class="popup-meta-item"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong></div>';
+  }
+  function baulos0PhaseInfoText(ctx) {
+    if (!ctx) return '';
+    var axisKm = Number(ctx.b0.axis_length_km || 0);
+    var loopKm = Number(ctx.b0.loop_length_km || 0);
+    var regKm = Number(ctx.b0.expansion_0b && ctx.b0.expansion_0b.approx_length_km || 0);
+    var phase = state.baulos0Phase;
+    var params = { axis: fmt(axisKm, 0), loop: fmt(loopKm, 1), reg: fmt(regKm, 0) };
+    if (phase === '0a') return tr('map_baulos0_phase_info_0a', '{axis} km Achse + {loop} km Loop · Sengenthal ↔ Feucht-Loop ↔ Bayernhafen Nürnberg/GVZ', params);
+    if (phase === '0b') return tr('map_baulos0_phase_info_0b', '{reg} km A3-Achse · Sengenthal ↔ Bayernhafen Regensburg · Doppel-Hub / Donau-Resilienz', params);
+    return tr('map_baulos0_phase_info_all', '{axis} km Achse 0a + {loop} km Loop + {reg} km A3 nach Regensburg · Vor-Kopf-Bau ab Sengenthal in beide Richtungen', params);
+  }
+  function updateBaulos0UI() {
+    Array.prototype.forEach.call(document.querySelectorAll('.baulos0-phase-btn'), function (btn) {
+      var active = normalizeBaulos0Phase(btn.dataset.baulos0Phase) === state.baulos0Phase;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    var ctx = baulos0Context();
+    if (ctx) {
+      if (dom.baulos0PhaseState) {
+        dom.baulos0PhaseState.textContent = tr('map_baulos0_state_' + state.baulos0Phase,
+          state.baulos0Phase === '0a' ? 'Pilot 0a · Nordwest' : state.baulos0Phase === '0b' ? 'Südost 0b · Regensburg' : 'Gesamt-Nukleus 0a + 0b');
+      }
+      if (dom.baulos0PhaseInfo) dom.baulos0PhaseInfo.textContent = baulos0PhaseInfoText(ctx);
+    }
+    if ($('cnt-baulos0')) {
+      $('cnt-baulos0').textContent = state.baulos0Phase === 'all' ? tr('map_baulos0_count_all', '0a + 0b') : state.baulos0Phase.toUpperCase();
+    }
+  }
+  function baulos0LineTooltip(kind) {
+    var ctx = baulos0Context();
+    if (!ctx) return '';
+    var b0 = ctx.b0;
+    if (kind === '0b') {
+      var exp = b0.expansion_0b || {};
+      var range = Array.isArray(exp.length_range_km) ? exp.length_range_km : [65, 70];
+      return '<strong>' + esc(tr('baulos0_axis_0b_name', 'Baulos 0b: Sengenthal → A3 → bayernhafen Regensburg')) + '</strong><br/>' +
+        esc(tr('baulos0_meta_axis_0b_length', '{km} km ({range} km) · A3', { km: fmt(exp.approx_length_km || 68, 0), range: fmt(range[0], 0) + '–' + fmt(range[1], 0) })) +
+        '<br/><span class="tt-warn">' + esc(tr('baulos0_tooltip_0b', 'Donau-Oberstrom-Umgehung · bayerischer Doppel-Hub')) + '</span>';
+    }
+    if (kind === 'loop') {
+      return '<strong>' + esc(tr('baulos0_loop_name', 'Offline-Loop Gewerbepark Feucht / A6')) + '</strong><br/>' +
+        esc(tr('baulos0_meta_loop_length', '{km} km Loop', { km: fmt(b0.loop_length_km || 6.5, 1) })) +
+        '<br/><span class="tt-warn">' + esc(tr('baulos0_tooltip_loop', 'Ausfahrtsweiche · automatisches Be-/Entladen · Slot-Merging')) + '</span>';
+    }
+    return '<strong>' + esc(tr('baulos0_axis_0a_name', 'Baulos 0a: Sengenthal → Feucht-Loop → Bayernhafen Nürnberg/GVZ')) + '</strong><br/>' +
+      esc(tr('baulos0_meta_length', '{km} km Achse', { km: fmt(b0.axis_length_km || 38, 0) })) + ' + ' +
+      esc(tr('baulos0_meta_loop_length', '{km} km Loop', { km: fmt(b0.loop_length_km || 6.5, 1) })) +
+      '<br/><span class="tt-warn">' + esc(tr('baulos0_tooltip_0a', 'Transit-Bypass · Werk-Gleisanschluss · Vor-Kopf-Bau')) + '</span>';
+  }
+  function buildBaulos0AxisPopup(kind) {
+    var ctx = baulos0Context();
+    if (!ctx) return '';
+    var b0 = ctx.b0;
+    var title, badge, color, meta = '', text, banner, segmentId;
+    if (kind === '0b') {
+      var exp = b0.expansion_0b || {};
+      var range = Array.isArray(exp.length_range_km) ? exp.length_range_km : [65, 70];
+      color = '#f59e0b';
+      badge = tr('baulos0_badge_0b', 'Baulos 0b · Südost-Ast Regensburg');
+      title = tr('baulos0_axis_0b_name', exp.name_de || 'Baulos 0b: Sengenthal → A3 → bayernhafen Regensburg');
+      segmentId = 'B0B_REGENSBURG';
+      meta += baulos0Meta(tr('baulos0_meta_length_label', 'Länge'), tr('baulos0_meta_axis_0b_length', '{km} km ({range} km) · A3', { km: fmt(exp.approx_length_km || 68, 0), range: fmt(range[0], 0) + '–' + fmt(range[1], 0) }));
+      meta += baulos0Meta(tr('baulos0_meta_destination_label', 'Ziel'), tr('baulos0_anchor_regensburg_hafen_name', 'bayernhafen Regensburg'));
+      meta += baulos0Meta(tr('baulos0_meta_role_label', 'Rolle'), tr('baulos0_role_double_hub', 'Doppel-Hub Nürnberg + Regensburg'));
+      meta += baulos0Meta(tr('baulos0_meta_resilience_label', 'Resilienz'), tr('baulos0_meta_resilience_value', 'Umgehung Donau-Oberstrom / Main-Donau-Kanal'));
+      meta += baulos0Meta(tr('baulos0_meta_sce_label', 'SCE-Referenz'), baulos0SceShareText(baulos0Segment(ctx, segmentId)));
+      text = tr('baulos0_axis_0b_text', exp.resilience_case || 'Wetterunabhängige Umgehung des niedrigwasser- und schleusenanfälligen Donau-Oberstroms inkl. Main-Donau-Kanal; koppelt Nürnberg und Regensburg zum Doppel-Hub.');
+      banner = tr('baulos0_banner_0b', 'Fester Südost-Ast ab Sengenthal · ~65–70 km entlang A3 · bayerischer Doppel-Hub');
+    } else if (kind === 'loop') {
+      var loop = b0.offline_loop || {};
+      var sw = loop.switch_in || {};
+      var buf = loop.buffer || {};
+      color = '#22d3ee';
+      badge = tr('baulos0_badge_loop', 'Baulos 0a · Offline-Loop Feucht / A6');
+      title = tr('baulos0_loop_name', loop.name_de || 'Offline-Loop Gewerbepark Feucht / A6');
+      segmentId = 'B0_FEUCHT_LOOP';
+      meta += baulos0Meta(tr('baulos0_meta_length_label', 'Länge'), tr('baulos0_meta_loop_length', '{km} km Loop', { km: fmt(b0.loop_length_km || 6.5, 1) }));
+      meta += baulos0Meta(tr('baulos0_meta_operation_label', 'Betrieb'), tr('baulos0_meta_loop_operation', 'geschlossene Einbahn-Schleife · automatisches Be-/Entladen'));
+      meta += baulos0Meta(tr('baulos0_meta_ramp_label', 'Einfahrtsweiche'), tr('baulos0_meta_ramp_value', '{m} m Beschleunigungsrampe · digitales Slot-Merging', { m: fmt(sw.acceleration_ramp_m || 0, 0) }));
+      meta += baulos0Meta(tr('baulos0_meta_buffer_label', 'Puffer'), tr('baulos0_meta_buffer_value', sw.slot_merging && buf.buffer_siding ? 'Pufferstich / weitere Loop-Runde · Hauptkorridor frei' : 'Loop-Runde ohne Blockade des Hauptkorridors'));
+      meta += baulos0Meta(tr('baulos0_meta_sce_label', 'SCE-Referenz'), baulos0SceShareText(baulos0Segment(ctx, segmentId)));
+      text = tr('baulos0_loop_text', 'Lokale Container werden über die Ausfahrtsweiche in die geschlossene Schleife geführt, automatisch an den Stakeholder-Stationen be- und entladen und über die Einfahrtsweiche mit Slot-Merging zurück in den Transitstrom geführt.');
+      banner = tr('baulos0_banner_loop', 'Offline-Betrieb · kein Bremsen des Transit-Bypasses · Pufferstich oder weitere Runde');
+    } else {
+      var axis = b0.main_axis || {};
+      var rail = axis.werk_gleisanschluss || {};
+      var pre = axis.vor_kopf_bau || {};
+      color = '#14b8a6';
+      badge = tr('baulos0_badge_0a', 'Baulos 0a · Pilot-Nukleus');
+      title = tr('baulos0_axis_0a_name', axis.name_de || 'Baulos 0a: Sengenthal → Feucht-Loop → Bayernhafen Nürnberg/GVZ');
+      segmentId = 'B0_AXIS';
+      meta += baulos0Meta(tr('baulos0_meta_length_label', 'Länge'), tr('baulos0_meta_length', '{km} km Achse', { km: fmt(b0.axis_length_km || 38, 0) }));
+      meta += baulos0Meta(tr('baulos0_meta_loop_label', 'Offline-Loop'), tr('baulos0_meta_loop_length', '{km} km Loop', { km: fmt(b0.loop_length_km || 6.5, 1) }));
+      meta += baulos0Meta(tr('baulos0_meta_rail_siding_label', 'Werk-Gleisanschluss'), tr('baulos0_meta_rail_siding', 'seit {year} · {station}', { year: rail.existing_since || 1992, station: rail.station || 'Neumarkt (Oberpfalz)' }));
+      meta += baulos0Meta(tr('baulos0_meta_test_track_label', 'Teststrecke'), tr('baulos0_meta_test_track', '{m} m seit {year}', { m: fmt(pre.existing_test_track_m || 860, 0), year: pre.test_track_since || 2012 }));
+      meta += baulos0Meta(tr('baulos0_meta_sce_label', 'SCE-Referenz'), baulos0SceShareText(baulos0Segment(ctx, segmentId)));
+      text = tr('baulos0_axis_0a_text', 'Hauptachse als Transit-Bypass von Sengenthal über A6/Südwesttangente zum bayernhafen Nürnberg/GVZ; die Offline-Loop Feucht/A6 verteilt lokale Container automatisch, ohne den Durchgangsverkehr zu bremsen.');
+      banner = tr('baulos0_banner_0a', 'Sofort-Entlastung Hafen ↔ Containerbahnhof ↔ Gewerbepark · Extended Gate Rotterdam');
+    }
+    return '<div class="popup-box popup-baulos0">' +
+      '<span class="popup-badge" style="background:' + color + '22;color:' + color + ';border:1px solid ' + color + '88;">' + esc(badge) + '</span>' +
+      '<div class="popup-title">' + esc(title) + '</div>' +
+      '<div class="popup-meta-grid">' + meta + '</div>' +
+      '<div class="popup-text">' + esc(text) + '</div>' +
+      '<div class="savings-banner">' + esc(banner) + '</div>' +
+      citeHtml(b0.source_ids || ['src_01', 'src_18']) + '</div>';
+  }
+  function buildBaulos0AnchorPopup(anchor) {
+    var ctx = baulos0Context();
+    if (!ctx || !anchor) return '';
+    var b0 = ctx.b0;
+    var color = anchor.id === 'SENG_WERK' ? '#14b8a6' : anchor.id === 'REGENSBURG_HAFEN' ? '#f59e0b' : '#22d3ee';
+    var badge = anchor.id === 'SENG_WERK' ? tr('baulos0_badge_plant', 'Baulos 0 · Zentraler Bau-Hub') : tr('baulos0_badge_anchor', 'Baulos 0 · Nukleus-Anker');
+    var meta = '';
+    var text = '';
+    var banner = tr('baulos0_banner_hub', 'Additiver Pilot-Layer · unveränderte 10 Ausbaustufen und 41 Terminals');
+    if (anchor.id === 'SENG_WERK') {
+      var axis = b0.main_axis || {};
+      var rail = axis.werk_gleisanschluss || {};
+      var pre = axis.vor_kopf_bau || {};
+      var ports = ((b0.bulk_supply_from_ports || {}).ports || []).map(function (p) { return baulos0AnchorNameById(ctx, p.anchor_id); });
+      var site = ((b0.precast_delivery_from_plant || {}).construction_sites || [])[0];
+      meta += baulos0Meta(tr('baulos0_meta_rail_siding_label', 'Werk-Gleisanschluss'), tr('baulos0_meta_rail_siding', 'seit {year} · {station}', { year: rail.existing_since || 1992, station: rail.station || 'Neumarkt (Oberpfalz)' }));
+      meta += baulos0Meta(tr('baulos0_meta_test_track_label', 'Teststrecke'), tr('baulos0_meta_test_track', '{m} m seit {year}', { m: fmt(pre.existing_test_track_m || 860, 0), year: pre.test_track_since || 2012 }));
+      meta += baulos0Meta(tr('baulos0_meta_bulk_ports_label', 'Schüttgut aus Häfen'), ports.length ? ports.join(' · ') : tr('baulos0_meta_bulk_ports_value', 'Nürnberg/GVZ und Regensburg'));
+      meta += baulos0Meta(tr('baulos0_meta_construction_label', 'Elemente zu Baustellen'), site ? tr('baulos0_p2_prague', 'Strecke nach Prag (P2: GVZ Nürnberg/Feucht – Pilsen – Praha)') : tr('baulos0_p2_prague', 'Strecke nach Prag (P2: GVZ Nürnberg/Feucht – Pilsen – Praha)'));
+      meta += baulos0Meta(tr('baulos0_meta_sce_label', 'SCE-Referenz'), baulos0SceShareText(baulos0Segment(ctx, 'B0_AXIS')));
+      text = tr('baulos0_anchor_seng_werk_text', 'Zentraler Bau-Hub: Serienfertigung für Fahrwegträger und Stützen, Werk-Gleisanschluss, 860-m-Teststrecke und zweistufiger Vor-Kopf-Bau nach Nordwesten (0a) und Südosten (0b). Beide bayernhäfen liefern Schüttgut; das Werk liefert Elemente an die Baustellen, z. B. P2 nach Prag.');
+      banner = tr('baulos0_banner_plant', 'Vor-Kopf-Bau in beide Richtungen · keine Schwerlast-LKW-Lawine');
+    } else if (anchor.id === 'FEUCHT_LOOP') {
+      var loop = b0.offline_loop || {};
+      var sw = loop.switch_in || {};
+      meta += baulos0Meta(tr('baulos0_meta_length_label', 'Länge'), tr('baulos0_meta_loop_length', '{km} km Loop', { km: fmt(b0.loop_length_km || 6.5, 1) }));
+      meta += baulos0Meta(tr('baulos0_meta_ramp_label', 'Einfahrtsweiche'), tr('baulos0_meta_ramp_value', '{m} m Beschleunigungsrampe · digitales Slot-Merging', { m: fmt(sw.acceleration_ramp_m || 0, 0) }));
+      meta += baulos0Meta(tr('baulos0_meta_buffer_label', 'Puffer'), tr('baulos0_meta_buffer_value', 'Pufferstich / weitere Loop-Runde · Hauptkorridor frei'));
+      meta += baulos0Meta(tr('baulos0_meta_sce_label', 'SCE-Referenz'), baulos0SceShareText(baulos0Segment(ctx, 'B0_FEUCHT_LOOP')));
+      text = tr('baulos0_anchor_feucht_text', 'Offline-Loop im Gewerbepark Feucht/A6: automatisches Abklappern der Stakeholder-Stationen, Pufferstich bzw. weitere Runde bei vollen Stationen und Slot-Merging zurück in den Transitstrom.');
+    } else if (anchor.id === 'REGENSBURG_HAFEN') {
+      var exp = b0.expansion_0b || {};
+      var rangeReg = Array.isArray(exp.length_range_km) ? exp.length_range_km : [65, 70];
+      meta += baulos0Meta(tr('baulos0_meta_length_label', 'Länge'), tr('baulos0_meta_axis_0b_length', '{km} km ({range} km) · A3', { km: fmt(exp.approx_length_km || 68, 0), range: fmt(rangeReg[0], 0) + '–' + fmt(rangeReg[1], 0) }));
+      meta += baulos0Meta(tr('baulos0_meta_role_label', 'Rolle'), tr('baulos0_role_double_hub', 'Doppel-Hub Nürnberg + Regensburg'));
+      meta += baulos0Meta(tr('baulos0_meta_resilience_label', 'Resilienz'), tr('baulos0_meta_resilience_value', 'Umgehung Donau-Oberstrom / Main-Donau-Kanal'));
+      meta += baulos0Meta(tr('baulos0_meta_sce_label', 'SCE-Referenz'), baulos0SceShareText(baulos0Segment(ctx, 'B0B_REGENSBURG')));
+      text = tr('baulos0_anchor_regensburg_text', 'Fester 0b-Südost-Anker: witterungsunabhängige TSB-Brücke zwischen Nürnberg und Regensburg, umgeht Donau-Oberstrom und Main-Donau-Kanal-Schleusen und bildet den gekoppelten bayerischen Doppel-Hub.');
+    } else {
+      meta += baulos0Meta(tr('baulos0_meta_role_label', 'Rolle'), tr('baulos0_role_extended_gate', 'Trimodaler Anker · Extended Gate Rotterdam'));
+      meta += baulos0Meta(tr('baulos0_meta_operation_label', 'Betrieb'), tr('baulos0_meta_pendulum', 'Container-Pendel Hafen ↔ Containerbahnhof ↔ Gewerbepark-Hubs'));
+      meta += baulos0Meta(tr('baulos0_meta_loop_label', 'Offline-Loop'), tr('baulos0_anchor_feucht_loop_name', 'Offline-Loop Gewerbepark Feucht / A6'));
+      meta += baulos0Meta(tr('baulos0_meta_sce_label', 'SCE-Referenz'), baulos0SceShareText(baulos0Segment(ctx, 'B0_AXIS')));
+      text = tr('baulos0_anchor_nue_text', 'Südlicher trimodaler Anker: bayernhafen Nürnberg/GVZ bündelt Binnenschiff, Schiene und Autobahn, bedient den Container-Pendelverkehr und positioniert sich als Extended Gate Rotterdam.');
+      banner = tr('baulos0_banner_nue', 'Extended Gate Rotterdam · Container-Pendel · unveränderte 41-Terminal-Liste');
+    }
+    return '<div class="popup-box popup-baulos0">' +
+      '<span class="popup-badge" style="background:' + color + '22;color:' + color + ';border:1px solid ' + color + '88;">' + esc(badge) + '</span>' +
+      '<div class="popup-title">' + esc(baulos0AnchorName(anchor)) + '</div>' +
+      '<div class="popup-meta-grid">' + meta + '</div>' +
+      (text ? '<div class="popup-text">' + esc(text) + '</div>' : '') +
+      '<div class="savings-banner">' + esc(banner) + '</div>' +
+      citeHtml(b0.source_ids || ['src_01', 'src_11', 'src_12', 'src_18']) + '</div>';
+  }
+  function renderBaulos0() {
+    updateBaulos0UI();
+    if (!layerGroups.baulos0) return;
+    layerGroups.baulos0.clearLayers();
+    var ctx = baulos0Context();
+    if (!ctx || !state.layerVisibility.baulos0) return;
+    var b0 = ctx.b0;
+    var show0a = state.baulos0Phase !== '0b';
+    var show0b = state.baulos0Phase !== '0a';
+    function addLine(coords, kind, style) {
+      if (!baulos0ValidLine(coords)) return;
+      var line = L.polyline(toLngLat(coords), Object.assign({
+        pane: 'pane-baulos0', lineCap: 'round', lineJoin: 'round', className: 'baulos0-line baulos0-line-' + kind
+      }, style || {}));
+      bindGeneratedTooltip(line, function () { return baulos0LineTooltip(kind); }, { sticky: true });
+      line.on('click', function (ev) { popupOpen(line, function () { return buildBaulos0AxisPopup(kind); }, ev.latlng); });
+      line.addTo(layerGroups.baulos0);
+    }
+    if (show0a) {
+      var axisCoords = (b0.main_axis && b0.main_axis.coords) || ctx.route.coords;
+      var loopCoords = (b0.offline_loop && b0.offline_loop.coords) || ctx.route.loop_coords;
+      addLine(axisCoords, '0a', { color: '#14b8a6', weight: 5.2, opacity: 0.95 });
+      addLine(loopCoords, 'loop', { color: '#22d3ee', weight: 4.0, opacity: 0.95, dashArray: '7 5' });
+    }
+    if (show0b) {
+      var regCoords = (b0.expansion_0b && b0.expansion_0b.coords) || ctx.route.south_east_coords ||
+        (ctx.route.extension_0b && ctx.route.extension_0b.coords);
+      addLine(regCoords, '0b', { color: '#f59e0b', weight: 5.2, opacity: 0.95 });
+    }
+    ((b0.anchors) || []).forEach(function (anchor) {
+      if (!anchor || !baulos0ValidCoord(anchor.coords)) return;
+      if (anchor.id === 'REGENSBURG_HAFEN' && !show0b) return;
+      if ((anchor.id === 'NUE_HAFEN_GVZ' || anchor.id === 'FEUCHT_LOOP') && !show0a) return;
+      var kind = anchor.id === 'SENG_WERK' ? 'plant' : anchor.id === 'FEUCHT_LOOP' ? 'loop' : anchor.id === 'REGENSBURG_HAFEN' ? 'south' : 'port';
+      var glyph = kind === 'plant' ? '⚙' : kind === 'loop' ? '⟳' : kind === 'south' ? '★' : '◆';
+      var size = kind === 'plant' ? 30 : 24;
+      var icon = L.divIcon({
+        className: 'baulos0-div-icon',
+        html: '<div class="baulos0-marker baulos0-marker-' + kind + '"><span class="baulos0-marker-glyph">' + glyph + '</span></div>',
+        iconSize: [size, size], iconAnchor: [size / 2, size / 2]
+      });
+      var marker = L.marker([anchor.coords[0], anchor.coords[1]], {
+        pane: 'pane-baulos0Nodes', icon: icon, keyboard: false,
+        zIndexOffset: kind === 'plant' ? 520 : (kind === 'south' ? 420 : 300),
+        title: baulos0AnchorName(anchor)
+      });
+      bindGeneratedTooltip(marker, function () {
+        return '<strong>' + esc(baulos0AnchorName(anchor)) + '</strong><br/>' +
+          esc(tr('baulos0_badge_anchor', 'Baulos 0 · Nukleus-Anker')) + ' · ' + esc(baulos0PhaseLabel(state.baulos0Phase));
+      }, { direction: 'top', offset: [0, -size / 2 - 2] });
+      marker.on('click', function () { popupOpen(marker, function () { return buildBaulos0AnchorPopup(anchor); }); });
+      marker.addTo(layerGroups.baulos0);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Terminal-Marker, Druckpuls, Backpressure & Labels
      ------------------------------------------------------------------------ */
   function terminalSvg(type) {
@@ -1588,6 +1875,7 @@
       $('cnt-braces').textContent = k.activeBraces + '/' + data.network.crossBraces.length;
     }
     if ($('cnt-power') && powerResult) $('cnt-power').textContent = String(powerResult.edgeList.length);
+    if ($('cnt-baulos0')) $('cnt-baulos0').textContent = state.baulos0Phase === 'all' ? tr('map_baulos0_count_all', '0a + 0b') : state.baulos0Phase.toUpperCase();
   }
 
   function updateTimelineUI() {
@@ -1617,6 +1905,7 @@
     if (state.layerVisibility.nuts) activeLayers.push(state.nutsMode === 'pull' ? tr('embed_layer_nuts_pull', 'NUTS-2 Pull') : tr('embed_layer_nuts_gdp', 'NUTS-2 BIP'));
     if (state.layerVisibility.routes) activeLayers.push(tr('embed_layer_variants', 'Varianten {ids}', { ids: visibleVariantIds().join('/') }));
     if (state.layerVisibility.power) activeLayers.push(tr('embed_layer_power', 'Stromverbund'));
+    if (state.layerVisibility.baulos0) activeLayers.push(tr('embed_layer_baulos0', 'Baulos 0'));
     var focusLabel = state.focusKey ? tr('focus_' + state.focusKey, state.focusKey) : tr('focus_europe', 'Europa');
     dom.embedSubtitle.textContent = tr('embed_subtitle', 'Stufe {step} · {year} · {focus}', { step: state.currentStep, year: s.labelYear, focus: focusLabel });
     var anyFail = (simResult && simResult.kpis.failedEdges) || (powerResult && (powerResult.failures.powerEdges.length || powerResult.failures.powerConverters.length));
@@ -1637,6 +1926,7 @@
     if (!data) return;
     buildMilestones();
     updateVariantControls();
+    if (data.network && data.network.baulos0) renderBaulos0();
     refreshLayerLanguage();
     if (simResult) {
       updateKpis(data.network.stages[state.currentStep]);
@@ -1676,7 +1966,9 @@
     if (state.layerVisibility.routes) tokens.push('routes');
     if (state.layerVisibility.labels) tokens.push('labels');
     if (state.layerVisibility.power) tokens.push('power');
+    if (state.layerVisibility.baulos0) tokens.push('baulos0');
     p.set('layers', tokens.join(','));
+    if (state.layerVisibility.baulos0 && state.baulos0Phase !== 'all') p.set('baulos0_phase', state.baulos0Phase);
     if (state.layerVisibility.nuts) p.set('nuts2', state.nutsMode);
     if (state.layerVisibility.power || state.powerPreset !== 'live') p.set('power_preset', state.powerPreset);
     if (state.layerVisibility.routes) {
@@ -1779,17 +2071,19 @@
     if (key === 'labels' && simResult) renderTerminals();
     if (key === 'routes' && visible) renderRoutes();
     if (key === 'power' && visible) renderPower();
+    if (key === 'baulos0' && visible) renderBaulos0();
     if (key === 'nuts' && visible) { updateNutsStyles(); }
     updateEmbedTopbar();
     updateCounts();
   }
 
   function syncControlsFromState() {
-    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power'].forEach(function (key) {
+    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power', 'baulos0'].forEach(function (key) {
       var cb = $('toggle-' + key);
       if (cb) cb.checked = !!state.layerVisibility[key];
     });
     setLayerVisibility('labels', !!state.layerVisibility.labels);
+    updateBaulos0UI();
     updateNutsMode(state.nutsMode);
     updateVariantControls();
     var growth = state.simSettings.goodsGrowthPct, shift = state.simSettings.tsbShiftPct,
@@ -1829,9 +2123,20 @@
       });
     });
 
-    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power'].forEach(function (key) {
+    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power', 'baulos0'].forEach(function (key) {
       var cb = $('toggle-' + key);
       if (cb) cb.addEventListener('change', function () { setLayerVisibility(key, cb.checked); });
+    });
+
+    // Baulos-0-Bauphasen (0a / 0b / Gesamt)
+    Array.prototype.forEach.call(document.querySelectorAll('.baulos0-phase-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var phase = normalizeBaulos0Phase(btn.dataset.baulos0Phase);
+        state.baulos0Phase = phase;
+        if (!state.layerVisibility.baulos0) setLayerVisibility('baulos0', true);
+        renderBaulos0();
+        showToast(tr('baulos0_phase_toast', 'Baulos 0: {phase}', { phase: baulos0PhaseLabel(phase) }));
+      });
     });
 
     // Power-Presets (Lastszenarien)
@@ -2337,12 +2642,54 @@
       });
     }
 
+    if (lv.baulos0) {
+      var b0Ctx = baulos0Context();
+      if (b0Ctx) {
+        var b0 = b0Ctx.b0;
+        var show0aGeo = state.baulos0Phase !== '0b';
+        var show0bGeo = state.baulos0Phase !== '0a';
+        function pushBaulos0Line(coords, kind, role, km, stroke) {
+          if (!baulos0ValidLine(coords)) return;
+          features.push({
+            type: 'Feature',
+            properties: {
+              id: 'baulos0-' + role, name: tr('baulos0_' + role + '_name', role), layer: 'baulos0_line',
+              baulos0_phase: kind, role: role, length_km: km, stroke: stroke, source_ids: b0.source_ids || ['src_01', 'src_12', 'src_18']
+            },
+            geometry: { type: 'LineString', coordinates: toLngLat(coords) }
+          });
+        }
+        if (show0aGeo) {
+          pushBaulos0Line((b0.main_axis && b0.main_axis.coords) || b0Ctx.route.coords, '0a', 'axis_0a', b0.axis_length_km, '#14b8a6');
+          pushBaulos0Line((b0.offline_loop && b0.offline_loop.coords) || b0Ctx.route.loop_coords, '0a', 'loop', b0.loop_length_km, '#22d3ee');
+        }
+        if (show0bGeo) {
+          pushBaulos0Line((b0.expansion_0b && b0.expansion_0b.coords) || b0Ctx.route.south_east_coords, '0b', 'axis_0b', b0.expansion_0b && b0.expansion_0b.approx_length_km, '#f59e0b');
+        }
+        ((b0.anchors) || []).forEach(function (anchor) {
+          if (!anchor || !baulos0ValidCoord(anchor.coords)) return;
+          if (anchor.id === 'REGENSBURG_HAFEN' && !show0bGeo) return;
+          if ((anchor.id === 'NUE_HAFEN_GVZ' || anchor.id === 'FEUCHT_LOOP') && !show0aGeo) return;
+          features.push({
+            type: 'Feature',
+            properties: {
+              id: anchor.id, name: baulos0AnchorName(anchor), layer: 'baulos0_anchor', role: anchor.role,
+              terminal_id: anchor.terminal_id || null, baulos0_phase: state.baulos0Phase,
+              source_ids: b0.source_ids || ['src_01', 'src_11', 'src_12', 'src_18']
+            },
+            geometry: { type: 'Point', coordinates: [anchor.coords[1], anchor.coords[0]] }
+          });
+        });
+      }
+    }
+
     return {
       type: 'FeatureCollection',
       name: 'tsb_europa_backbone',
       title: tr('geojson_title', 'TSB Europa-Backbone (Güterverkehr) – Simulation & Wohlstandsmodell'),
       stage: step, stage_label: tr('geojson_stage_label', 'Stufe {step} / 9', { step: step }), year: stepInfo.year, period: stepInfo.labelYear, stage_title: stageTitle(stepInfo),
       exported_at: new Date().toISOString(), generator: 'TSBSimulation v' + SIM.VERSION + (PG ? ' + TSBPowerSimulation v' + PG.VERSION : ''),
+      baulos0_phase: state.baulos0Phase,
       power_preset: powerResult ? powerResult.preset : null,
       power_kpis: powerResult ? Object.assign({}, powerResult.kpis) : null,
       power_sector: powerResult ? Object.assign({}, powerResult.sector) : null,

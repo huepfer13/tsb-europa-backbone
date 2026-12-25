@@ -804,5 +804,16 @@
       "planning_advantage": "Geringere neue Landschaftszerschneidung und beschleunigungsfähige UVP durch Bündelung mit bestehender Bundesfernstraßeninfrastruktur",
       "limitation": "Kein genehmigungsfreier Korridor; § 9 FStrG, AMbG-Fachplanfeststellung mit UVP, Schutzgebiete und Knotenpunkte bleiben vollständige Prüf- und Genehmigungstatbestände."
     }
-  }
+  },
+  "source_ids": [
+    "src_01",
+    "src_11",
+    "src_12",
+    "src_14",
+    "src_17",
+    "src_18",
+    "src_23",
+    "src_24",
+    "src_25"
+  ]
 }
