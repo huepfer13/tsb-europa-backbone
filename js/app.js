@@ -65,6 +65,13 @@
     return 'all';
   }
 
+  function normalizeSceCap(raw) {
+    var n = Number(raw);
+    if (Number.isFinite(n) && n > 0 && n <= 1) n = n * 100;
+    if (n === 5 || n === 10 || n === 15) return n;
+    return 10;
+  }
+
   var params = new URLSearchParams(window.location.search);
   var state = {
     embed: params.get('embed') === '1' || params.get('embed') === 'true',
@@ -82,6 +89,10 @@
     activeCorridor: 'P1',
     powerPreset: POWER_PRESETS.indexOf((params.get('power_preset') || 'live').toLowerCase()) !== -1 ? (params.get('power_preset') || 'live').toLowerCase() : 'live',
     baulos0Phase: normalizeBaulos0Phase(params.get('baulos0_phase') || 'all'),
+    sceCoreCapPct: normalizeSceCap(params.get('sce_cap') || '10'),
+    sceSensitivity: null,
+    sceSensitivityKey: '',
+    sceLedger: null,
     variantFilter: null,
     routeShowAll: false,
     layerVisibility: {
@@ -105,6 +116,7 @@
 
   var map, basemaps, currentBasemapKey = 'esriDark', currentBasemap;
   var layerGroups = {};
+  var coopEnginePromise = null;
   var data, simResult, powerResult, catalog;
   var sourceIndex = new Map();
   var dom = {};
@@ -885,6 +897,7 @@
     updateNutsStyles();
     updateNutsLegend();
     updatePowerUI();
+    renderSceDashboard();
     updateSimUI();
     updateTimelineUI();
     updateCounts();
@@ -1597,6 +1610,210 @@
   }
 
   /* ------------------------------------------------------------------------
+     SCE-Finanzierung: Tranchen, Anti-Finanzhai-Schutz & Core-Cap-Sensitivität
+     ------------------------------------------------------------------------ */
+  function getCoopEngine() {
+    if (!coopEnginePromise) {
+      try {
+        var moduleUrl = new URL('js/cooperative_model.mjs', window.location.href).href;
+        coopEnginePromise = import(moduleUrl);
+      } catch (err) {
+        coopEnginePromise = Promise.reject(err);
+      }
+    }
+    return coopEnginePromise;
+  }
+
+  function sceStateKey() {
+    return 'canonical-v1';
+  }
+
+  function sceCanonicalLedger() {
+    if (state.sceLedger) return state.sceLedger;
+    if (!PG || typeof PG.computePowerSimulation !== 'function' || !data || !data.powerGrid || !data.costModel) return null;
+    state.sceLedger = PG.computePowerSimulation({
+      grid: data.powerGrid,
+      costModel: data.costModel,
+      trafficState: { kpis: { tsbKm: 150 }, motorways: {}, edges: {}, terminals: {} },
+      snapshot: data.liveSnapshot,
+      preset: 'wind_north',
+      contingencies: [],
+      options: { stage: 5, discountRate: 0.018, computeN1: false },
+      regime: 'joint',
+      n1Mode: 'lodf'
+    });
+    return state.sceLedger;
+  }
+
+  function sceFixtureRow(sensitivity, fixtureId, capPct) {
+    var fixture = sensitivity && sensitivity.fixtures && sensitivity.fixtures[fixtureId];
+    if (!fixture || !Array.isArray(fixture.results)) return null;
+    for (var i = 0; i < fixture.results.length; i++) {
+      if (Math.abs(Number(fixture.results[i].cap_pct) - Number(capPct)) < 1e-6) return fixture.results[i];
+    }
+    return null;
+  }
+
+  function sceFmtMio(value, digits) {
+    return tr('unit_mio_eur', '{value} Mio. €', { value: fmt(value, digits == null ? 2 : digits) });
+  }
+
+  function paintSceDashboard(sensitivity) {
+    var dashboard = $('sceDashboard');
+    if (!dashboard) return;
+    var guardEl = $('sceGuardState');
+    var guardOk = true;
+    var guardFailures = 0;
+    Object.keys(sensitivity.fixtures || {}).forEach(function (fid) {
+      (sensitivity.fixtures[fid].results || []).forEach(function (row) {
+        if (!row.guard_ok) {
+          guardOk = false;
+          guardFailures += (row.guard_failures && row.guard_failures.length) ? row.guard_failures.length : 1;
+        }
+      });
+    });
+    if (guardEl) {
+      guardEl.textContent = guardOk
+        ? tr('map_sce_guard_ok', 'Guard OK')
+        : tr('map_sce_guard_fail', 'Guard verletzt ({n})', { n: guardFailures });
+      guardEl.classList.toggle('is-fail', !guardOk);
+      guardEl.classList.toggle('sce-guard-ok', guardOk);
+    }
+
+    var model = data && data.cooperativeModel ? data.cooperativeModel : {};
+    var tranches = Array.isArray(model.tranches) ? model.tranches : [];
+    var baselineCap = sensitivity.baseline_cap_pct || 10;
+    var baseRow = sceFixtureRow(sensitivity, 'baulos0_reference', baselineCap) || {};
+    var trancheShares = baseRow.tranche_points_share_pct || {};
+    var tranchePayouts = baseRow.tranche_total_payouts_mio_eur || {};
+    var grid = $('sceTrancheGrid');
+    if (grid) {
+      grid.innerHTML = tranches.map(function (t) {
+        var idl = String(t.id || '').toLowerCase();
+        var share = trancheShares[t.id];
+        var payout = tranchePayouts[t.id];
+        var name = tr('map_sce_tranche_' + idl + '_name', t.label_de || t.id);
+        var holding = Number(t.min_holding_years || 0) > 0
+          ? tr('map_sce_tranche_holding', 'Mindesthaltedauer {years} J.', { years: fmt(t.min_holding_years, 0) })
+          : tr('map_sce_tranche_base', 'Basis · kein Risiko-Bonus');
+        var effect = (share !== undefined && payout !== undefined)
+          ? tr('map_sce_tranche_effect', '{share} % der Punkte · {payout} Mio. €', { share: fmt(share, 1), payout: fmt(payout, 2) })
+          : '';
+        return '<div class="sce-tranche sce-tranche-' + esc(idl) + '">' +
+          '<div class="sce-tranche-top"><span class="sce-tranche-id">' + esc(t.id) + '</span><strong class="sce-tranche-mult">' + esc(fmt(t.multiplier, 2) + '×') + '</strong></div>' +
+          '<div class="sce-tranche-name">' + esc(name) + '</div>' +
+          '<div class="sce-tranche-meta">' + esc(holding) + '</div>' +
+          '<div class="sce-tranche-effect">' + esc(effect) + '</div>' +
+          '</div>';
+      }).join('');
+    }
+
+    var rules = model.anti_takeover_rules || {};
+    var votingCfg = rules.voting_cap || {};
+    var holdByTranche = {};
+    tranches.forEach(function (t) { holdByTranche[t.id] = Number(t.min_holding_years || 0); });
+    if ($('sceAntiTransfer')) {
+      $('sceAntiTransfer').textContent = tr('map_sce_anti_transfer_desc',
+        '{t0} J. / {t1} J. Mindesthaltedauer · Weiterverkauf an Dritte → m = 1,00',
+        { t0: fmt(holdByTranche.T0 || 0, 0), t1: fmt(holdByTranche.T1 || 0, 0) });
+    }
+    if ($('sceAntiVoting')) {
+      var votingMode = votingCfg.one_member_one_vote
+        ? tr('map_sce_voting_one_member', '1 Mitglied = 1 Stimme')
+        : tr('map_sce_voting_capped', 'Mehrstimmrechte gedeckelt');
+      $('sceAntiVoting').textContent = tr('map_sce_anti_voting_desc',
+        'Art. 59 SCE-VO · {mode} · max. {votes} Stimmen · kein T2-Durchgriff',
+        { mode: votingMode, votes: fmt(votingCfg.max_votes_per_member || 5, 0) });
+    }
+    if ($('sceAntiCore')) {
+      $('sceAntiCore').textContent = tr('map_sce_anti_core_desc',
+        'T0/T1 zuerst im Energie-Topf · T2 max. {cap} % · Überschuss pro rata an T0/T1',
+        { cap: fmt(state.sceCoreCapPct, 0) });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.sce-cap-btn'), function (btn) {
+      var val = normalizeSceCap(btn.dataset.sceCap);
+      var active = val === state.sceCoreCapPct;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    var detail = $('sceCapDetail');
+    if (detail) {
+      var fixtureCard = function (fixtureId, labelKey, fallback) {
+        var row = sceFixtureRow(sensitivity, fixtureId, state.sceCoreCapPct);
+        if (!row) return '';
+        var guardTxt = row.guard_ok
+          ? tr('map_sce_guard_ok', 'Guard OK')
+          : tr('map_sce_guard_fail_short', 'Guard verletzt');
+        var bindingTxt = row.cap_binding
+          ? tr('map_sce_cap_binding_yes', 'Cap bindet')
+          : tr('map_sce_cap_binding_no', 'Cap nicht bindend');
+        var segChips = Object.keys(row.segments || {}).map(function (sid) {
+          var seg = row.segments[sid];
+          return '<span class="sce-seg-chip">' + esc(sid) + ' · ' + esc(sceFmtMio(seg.total_payout_mio_eur, 2)) + '</span>';
+        }).join('');
+        return '<div class="sce-cap-card' + (row.cap_binding ? ' is-binding' : '') + '">' +
+          '<div class="sce-cap-card-head"><strong>' + esc(tr(labelKey, fallback)) + '</strong>' +
+            '<span class="sce-cap-chip' + (row.cap_binding ? ' is-binding' : '') + '">' + esc(bindingTxt) + '</span></div>' +
+          '<div class="sce-cap-metrics">' +
+            '<div><span>' + esc(tr('map_sce_cap_t2_label', 'T2-Energie')) + '</span><strong>' + esc(sceFmtMio(row.t2_energy_payout_mio_eur, 3)) + '</strong></div>' +
+            '<div><span>' + esc(tr('map_sce_cap_excess_label', 'Umverteilt an T0/T1')) + '</span><strong>' + esc(sceFmtMio(row.excess_redistributed_mio_eur, 3)) + '</strong></div>' +
+            '<div><span>' + esc(tr('map_sce_cap_total_label', 'Gesamtausschüttung')) + '</span><strong>' + esc(sceFmtMio(row.total_payout_mio_eur, 3)) + '</strong></div>' +
+            '<div><span>' + esc(tr('map_sce_cap_guard_label', 'Guard')) + '</span><strong>' + esc(guardTxt) + '</strong></div>' +
+          '</div>' +
+          '<div class="sce-seg-chips">' + segChips + '</div>' +
+          '</div>';
+      };
+      detail.innerHTML = '<div class="sce-cap-summary">' +
+        esc(tr('map_sce_cap_selected', 'Gewählter Core-Cap: {cap} % (T2 im direkten Energie-Topf)', { cap: fmt(state.sceCoreCapPct, 0) })) +
+        '</div>' +
+        fixtureCard('baulos0_reference', 'map_sce_fixture_baulos0', 'Baulos 0 (Nukleus Bayern)') +
+        fixtureCard('worked_example', 'map_sce_fixture_worked', 'Referenzfixture P1 / Alpen');
+    }
+  }
+
+  function renderSceDashboard() {
+    var dashboard = $('sceDashboard');
+    if (!dashboard) return;
+    var guardEl = $('sceGuardState');
+    var ledger = sceCanonicalLedger();
+    if (!data || !data.cooperativeModel || !ledger) {
+      if (guardEl) guardEl.textContent = tr('map_sce_loading', 'SCE-Kennzahlen werden berechnet …');
+      return;
+    }
+    var key = sceStateKey();
+    if (state.sceSensitivity && state.sceSensitivityKey === key) {
+      paintSceDashboard(state.sceSensitivity);
+      return;
+    }
+    if (guardEl && !state.sceSensitivity) {
+      guardEl.textContent = tr('map_sce_loading', 'SCE-Kennzahlen werden berechnet …');
+    }
+    getCoopEngine().then(function (engine) {
+      if (!engine || !data || !data.cooperativeModel) return;
+      try {
+        var sens = engine.runCoreCapSensitivity(data.cooperativeModel, [0.05, 0.10, 0.15], { ledger: ledger });
+        state.sceSensitivity = sens;
+        state.sceSensitivityKey = sceStateKey();
+        paintSceDashboard(sens);
+      } catch (err) {
+        if (window.console && console.error) console.error(err);
+        if (guardEl) {
+          guardEl.textContent = tr('map_sce_unavailable', 'SCE-Modell nicht verfügbar');
+          guardEl.classList.add('is-fail');
+        }
+      }
+    }).catch(function (err) {
+      if (window.console && console.error) console.error(err);
+      if (guardEl) {
+        guardEl.textContent = tr('map_sce_unavailable', 'SCE-Modell nicht verfügbar');
+        guardEl.classList.add('is-fail');
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Terminal-Marker, Druckpuls, Backpressure & Labels
      ------------------------------------------------------------------------ */
   function terminalSvg(type) {
@@ -1932,6 +2149,7 @@
       updateKpis(data.network.stages[state.currentStep]);
       updateNutsLegend();
       updatePowerUI();
+      renderSceDashboard();
       updateSimUI();
       updateTimelineUI();
       updateCounts();
@@ -2136,6 +2354,15 @@
         if (!state.layerVisibility.baulos0) setLayerVisibility('baulos0', true);
         renderBaulos0();
         showToast(tr('baulos0_phase_toast', 'Baulos 0: {phase}', { phase: baulos0PhaseLabel(phase) }));
+      });
+    });
+
+    // SCE Core-Cap-Umschalter (5 % / 10 % / 15 %)
+    Array.prototype.forEach.call(document.querySelectorAll('.sce-cap-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        state.sceCoreCapPct = normalizeSceCap(btn.dataset.sceCap);
+        renderSceDashboard();
+        showToast(tr('map_sce_cap_toast', 'SCE Core-Cap: {cap} %', { cap: fmt(state.sceCoreCapPct, 0) }));
       });
     });
 

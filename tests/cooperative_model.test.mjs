@@ -11,7 +11,8 @@ import {
   resolveTranche,
   resolveTrancheMultiplier,
   resolveTrancheTransfer,
-  resolveVotingRights
+  resolveVotingRights,
+  runCoreCapSensitivity
 } from '../js/cooperative_model.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -837,6 +838,128 @@ test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln',
   const badCashflowConfig = clone(model);
   badCashflowConfig.anti_takeover_rules.cashflow_precedence.core_cap.max_share_of_segment_energy_direct = 0;
   assert.equal(validateCooperativeModel(badCashflowConfig).ok, false);
+});
+
+test('Welle 8: Deterministische Core-Cap-Sensitivität 5 % / 10 % / 15 %', () => {
+  const sensitivity = runCoreCapSensitivity(model, [0.05, 0.10, 0.15], powerResult);
+  assert.equal(sensitivity.baseline_cap, 0.1);
+  assert.equal(sensitivity.baseline_cap_pct, 10);
+  assert.deepEqual(sensitivity.caps, [0.05, 0.1, 0.15]);
+  assert.deepEqual(Object.keys(sensitivity.fixtures).sort(), ['baulos0_reference', 'worked_example']);
+
+  for (const fixtureId of ['baulos0_reference', 'worked_example']) {
+    const fixture = sensitivity.fixtures[fixtureId];
+    assert.equal(fixture.results.length, 3);
+    const byCap = Object.fromEntries(fixture.results.map((r) => [r.cap_pct, r]));
+    assert.equal(byCap[5].is_baseline, false);
+    assert.equal(byCap[10].is_baseline, true);
+    assert.equal(byCap[15].is_baseline, false);
+    for (const pct of [5, 10, 15]) {
+      const row = byCap[pct];
+      assert.equal(row.guard_ok, true, `${fixtureId} ${pct}%: ${row.guard_failures.join(', ')}`);
+      assert.equal(row.total_payout_mio_eur, 130.494);
+      assert.equal(row.pool_mio_eur, 45.6729);
+      assert.ok(Math.abs(row.conservation_residual_meur) < 1e-6);
+      const segSum = Object.values(row.segments).reduce((sum, seg) => sum + seg.total_payout_mio_eur, 0);
+      assert.ok(Math.abs(segSum - 130.494) < 1e-3, `${fixtureId} ${pct}%: Segment-Summe`);
+      assert.ok(row.t2_energy_payout_mio_eur >= 0);
+      assert.ok(row.excess_redistributed_mio_eur >= 0);
+    }
+    // Monotonie: strengerer Cap -> geringere/gleiche T2-Energie, höhere/gleiche T0/T1-Umverteilung.
+    assert.ok(byCap[5].t2_energy_payout_mio_eur <= byCap[10].t2_energy_payout_mio_eur + 1e-9);
+    assert.ok(byCap[10].t2_energy_payout_mio_eur <= byCap[15].t2_energy_payout_mio_eur + 1e-9);
+    assert.ok(byCap[5].excess_redistributed_mio_eur >= byCap[10].excess_redistributed_mio_eur - 1e-9);
+    assert.ok(byCap[10].excess_redistributed_mio_eur >= byCap[15].excess_redistributed_mio_eur - 1e-9);
+    assert.ok(byCap[5].priority_energy_payout_mio_eur >= byCap[10].priority_energy_payout_mio_eur - 1e-9);
+    assert.ok(byCap[10].priority_energy_payout_mio_eur >= byCap[15].priority_energy_payout_mio_eur - 1e-9);
+  }
+
+  // Referenzfixture P1/ALPS: 5 % bindet den T2-Anteil, 10 % / 15 % nicht.
+  const worked = sensitivity.fixtures.worked_example.results;
+  const worked5 = worked.find((r) => r.cap_pct === 5);
+  const worked10 = worked.find((r) => r.cap_pct === 10);
+  const worked15 = worked.find((r) => r.cap_pct === 15);
+  assert.equal(worked5.cap_binding, true);
+  assert.equal(worked10.cap_binding, false);
+  assert.equal(worked15.cap_binding, false);
+  assert.ok(worked5.t2_energy_payout_mio_eur < worked10.t2_energy_payout_mio_eur);
+  assert.ok(worked5.excess_redistributed_mio_eur > 0);
+  assert.equal(worked5.excess_redistributed_mio_eur, worked10.excess_redistributed_mio_eur + (worked10.t2_energy_payout_mio_eur - worked5.t2_energy_payout_mio_eur));
+  assert.equal(worked5.segments.ALPS.cashflow_core_cap_applied, true);
+  assert.equal(worked10.segments.ALPS.cashflow_core_cap_applied, false);
+  assert.equal(worked5.segments.ALPS.total_payout_mio_eur, worked10.segments.ALPS.total_payout_mio_eur);
+
+  // Baulos-0-Referenz bleibt bei 5 % / 10 % / 15 % konserviert; Cap ist dort nicht bindend.
+  const b0 = sensitivity.fixtures.baulos0_reference.results;
+  for (const row of b0) {
+    assert.equal(row.cap_binding, false);
+    assert.equal(row.excess_redistributed_mio_eur, 0);
+    assert.equal(row.segments.B0_AXIS.total_payout_mio_eur, 66.190524);
+    assert.equal(row.segments.B0_FEUCHT_LOOP.total_payout_mio_eur, 25.026762);
+    assert.equal(row.segments.B0B_REGENSBURG.total_payout_mio_eur, 39.276714);
+  }
+
+  // Default-Argumente und Alternativ-Signatur (options.ledger).
+  const defaultSens = runCoreCapSensitivity(model, undefined, { ledger: powerResult });
+  assert.deepEqual(defaultSens.caps, [0.05, 0.1, 0.15]);
+  assert.equal(defaultSens.fixtures.baulos0_reference.results[1].is_baseline, true);
+
+  // Fault-Injection: ungültiger Cap (<= 0, > 1, nicht endlich, leer) -> deterministischer Abbruch.
+  for (const badCaps of [[0], [-0.05], [1.01], [0.1, 0], [NaN], ['abc'], []]) {
+    assert.throws(
+      () => runCoreCapSensitivity(model, badCaps, powerResult),
+      /Core-Cap/
+    );
+  }
+  const badModel = clone(model);
+  badModel.anti_takeover_rules.cashflow_precedence.core_cap.max_share_of_segment_energy_direct = 0;
+  assert.throws(
+    () => runCoreCapSensitivity(badModel, [0.05, 0.1, 0.15], powerResult),
+    /ungültiges Modell/
+  );
+
+  // SCE-Dashboard-Vertrag: additiv im Karten-Sidebar, Core-Cap-Umschalter, 7-Sprachen-Keys.
+  const mapHtml = fs.readFileSync(path.join(ROOT, 'map.html'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'js', 'app.js'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'css', 'style.css'), 'utf8');
+  assert.match(mapHtml, /id="sceDashboard"/);
+  assert.match(mapHtml, /id="sceTrancheGrid"/);
+  assert.match(mapHtml, /id="sceAntiTransfer"/);
+  assert.match(mapHtml, /id="sceAntiVoting"/);
+  assert.match(mapHtml, /id="sceAntiCore"/);
+  assert.match(mapHtml, /id="sceCapDetail"/);
+  assert.match(mapHtml, /data-sce-cap="5"/);
+  assert.match(mapHtml, /data-sce-cap="10"/);
+  assert.match(mapHtml, /data-sce-cap="15"/);
+  assert.match(appJs, /runCoreCapSensitivity\(/);
+  assert.match(appJs, /function renderSceDashboard\(/);
+  assert.match(appJs, /function paintSceDashboard\(/);
+  assert.match(appJs, /\.sce-cap-btn/);
+  assert.match(appJs, /js\/cooperative_model\.mjs/);
+  assert.match(css, /\.sce-box/);
+  assert.match(css, /\.sce-tranche-grid/);
+  assert.match(css, /\.sce-cap-btn\.active/);
+  const htmlSceKeys = Array.from(mapHtml.matchAll(/data-i18n(?:-title|-label)?="(map_sce_[^"]+)"/g)).map((m) => m[1]);
+  assert.ok(htmlSceKeys.length >= 10);
+  const dynamicSceKeys = [
+    'map_sce_guard_ok', 'map_sce_guard_fail', 'map_sce_guard_fail_short',
+    'map_sce_tranche_t0_name', 'map_sce_tranche_t1_name', 'map_sce_tranche_t2_name',
+    'map_sce_tranche_holding', 'map_sce_tranche_base', 'map_sce_tranche_effect',
+    'map_sce_anti_transfer_desc', 'map_sce_anti_voting_desc', 'map_sce_voting_one_member',
+    'map_sce_voting_capped', 'map_sce_anti_core_desc', 'map_sce_cap_binding_yes',
+    'map_sce_cap_binding_no', 'map_sce_cap_t2_label', 'map_sce_cap_excess_label',
+    'map_sce_cap_total_label', 'map_sce_cap_guard_label', 'map_sce_cap_selected',
+    'map_sce_fixture_baulos0', 'map_sce_fixture_worked', 'map_sce_unavailable',
+    'map_sce_cap_toast'
+  ];
+  const requiredSceKeys = Array.from(new Set(htmlSceKeys.concat(dynamicSceKeys)));
+  for (const lang of ['de', 'en', 'cs', 'pl', 'fr', 'it', 'nl']) {
+    const ui = readJson(`i18n/${lang}/ui.json`);
+    for (const key of requiredSceKeys) {
+      assert.equal(typeof ui[key], 'string', `${lang}/ui.json: SCE-Key ${key} fehlt`);
+      assert.ok(ui[key].trim().length > 0, `${lang}/ui.json: SCE-Key ${key} leer`);
+    }
+  }
 });
 
 test('Welle 4: Determinismus und CI-Gate für cooperative_model.test.mjs', () => {

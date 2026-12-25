@@ -2593,6 +2593,90 @@ body.embed-mode .sidebar-contact { display: none !important; }
 .baulos0-line-loop { filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.6)); }
 .popup-baulos0 .popup-title { color: #ecfeff; }
 
+/* SCE-Finanzierung: Tranchen, Anti-Finanzhai-Schutz & Core-Cap-Sensitivität */
+.sce-box {
+  margin: 8px 0 9px;
+  padding: 9px 9px 8px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(49, 46, 129, 0.48), rgba(8, 13, 25, 0.7));
+  border: 1px solid rgba(129, 140, 248, 0.32);
+}
+.sce-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 7px; }
+.sce-kicker, .sce-guard-ok, .sce-guard-ok.is-fail {
+  padding: 2px 6px; border-radius: 999px; font-size: 7.8px; font-weight: 800; letter-spacing: 0.03em;
+  background: rgba(99, 102, 241, 0.16); border: 1px solid rgba(129, 140, 248, 0.45); color: #c7d2fe;
+}
+.sce-guard-ok {
+  background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.45); color: #a7f3d0;
+}
+.sce-guard-ok.is-fail, .sce-guard-ok.is-fail:not(.sce-guard-ok) {
+  background: rgba(244, 63, 94, 0.16); border-color: rgba(251, 113, 133, 0.5); color: #fecdd3;
+}
+.sce-subhead {
+  margin: 7px 0 4px; font-size: 8.2px; font-weight: 800; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #a5b4fc;
+}
+.sce-tranche-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.sce-tranche {
+  padding: 6px 6px 5px; border-radius: 8px; background: rgba(8, 13, 25, 0.58);
+  border: 1px solid rgba(148, 163, 184, 0.16); min-width: 0;
+}
+.sce-tranche-t0 { border-color: rgba(52, 211, 153, 0.45); }
+.sce-tranche-t1 { border-color: rgba(251, 191, 36, 0.4); }
+.sce-tranche-t2 { border-color: rgba(148, 163, 184, 0.28); }
+.sce-tranche-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+.sce-tranche-id { font-size: 10px; font-weight: 850; color: #e0e7ff; letter-spacing: 0.03em; }
+.sce-tranche-mult { font-size: 11px; font-weight: 850; color: #f8fafc; font-variant-numeric: tabular-nums; }
+.sce-tranche-name { margin-top: 3px; font-size: 8.1px; font-weight: 700; color: #cbd5e1; line-height: 1.3; }
+.sce-tranche-meta { margin-top: 2px; font-size: 7.6px; color: #94a3b8; line-height: 1.3; }
+.sce-tranche-effect { margin-top: 3px; font-size: 7.8px; color: #c7d2fe; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.sce-anti-list { display: flex; flex-direction: column; gap: 4px; }
+.sce-anti-badge {
+  padding: 5px 7px; border-radius: 7px; background: rgba(8, 13, 25, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.12); display: flex; flex-direction: column; gap: 2px;
+}
+.sce-anti-badge strong { font-size: 8.2px; color: #e2e8f0; font-weight: 800; }
+.sce-anti-badge span { font-size: 7.8px; color: #a5b4fc; line-height: 1.35; }
+.sce-cap-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-bottom: 6px; }
+.sce-cap-btn {
+  padding: 5px 5px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(23, 33, 54, 0.72); color: #cbd5e1; font-size: 8.8px; font-weight: 800;
+  cursor: pointer; line-height: 1.25; text-align: center;
+}
+.sce-cap-btn:hover { background: rgba(51, 65, 85, 0.9); color: #fff; }
+.sce-cap-btn.active {
+  background: rgba(99, 102, 241, 0.24); border-color: rgba(129, 140, 248, 0.72);
+  color: #eef2ff; box-shadow: inset 0 -2px 0 #818cf8;
+}
+.sce-cap-summary {
+  padding: 4px 7px; margin-bottom: 5px; border-radius: 7px; background: rgba(8, 13, 25, 0.55);
+  border: 1px solid rgba(129, 140, 248, 0.22); color: #c7d2fe; font-size: 8.1px; line-height: 1.35;
+}
+.sce-cap-detail { display: flex; flex-direction: column; gap: 5px; }
+.sce-cap-card {
+  padding: 6px 7px; border-radius: 8px; background: rgba(8, 13, 25, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+.sce-cap-card.is-binding { border-color: rgba(52, 211, 153, 0.42); }
+.sce-cap-card-head { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-bottom: 4px; }
+.sce-cap-card-head strong { font-size: 8.2px; color: #e2e8f0; font-weight: 800; }
+.sce-cap-chip {
+  padding: 1px 5px; border-radius: 999px; font-size: 7.2px; font-weight: 800;
+  background: rgba(148, 163, 184, 0.14); border: 1px solid rgba(148, 163, 184, 0.28); color: #cbd5e1; white-space: nowrap;
+}
+.sce-cap-chip.is-binding { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.48); color: #a7f3d0; }
+.sce-cap-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; }
+.sce-cap-metrics > div { min-width: 0; }
+.sce-cap-metrics span { display: block; font-size: 7.2px; color: #8fa0b8; line-height: 1.25; }
+.sce-cap-metrics strong { display: block; font-size: 8.6px; color: #f8fafc; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.sce-seg-chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+.sce-seg-chip {
+  padding: 1px 5px; border-radius: 5px; background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16); color: #cbd5e1; font-size: 7.2px; font-weight: 650;
+  font-variant-numeric: tabular-nums; line-height: 1.35;
+}
+.sce-note { margin: 5px 0 0; color: #7f90a8; font-size: 8px; line-height: 1.4; }
+
 /* Konverter-Marker auf der Karte */
 .converter-div-icon { background: transparent; border: none; }
 .converter-marker {

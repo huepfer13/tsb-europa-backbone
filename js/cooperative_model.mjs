@@ -1053,6 +1053,139 @@ export function computeCooperativeDistribution({
   };
 }
 
+function normalizeCoreCaps(caps) {
+  const raw = Array.isArray(caps) ? caps : [caps];
+  if (!raw.length) throw new Error('cooperative_model: Core-Cap-Liste darf nicht leer sein');
+  return raw.map((value) => {
+    const cap = Number(value);
+    if (!Number.isFinite(cap) || cap <= 0 || cap > 1) {
+      throw new Error(`cooperative_model: ungültiger Core-Cap ${value} (erwartet 0 < cap <= 1)`);
+    }
+    return cap;
+  });
+}
+
+function summarizeSensitivityResult(res, cap, baselineCap) {
+  const members = Object.values(res.participants);
+  const cappedTranche = (res.anti_takeover_rules && res.anti_takeover_rules.cashflow_precedence &&
+    res.anti_takeover_rules.cashflow_precedence.capped_tranche) || BASE_TRANCHE_ID;
+  const priorityTranches = (res.anti_takeover_rules && res.anti_takeover_rules.cashflow_precedence &&
+    res.anti_takeover_rules.cashflow_precedence.priority_tranches) || ['T0', 'T1'];
+  const trancheEnergy = {};
+  const trancheTotalPayout = {};
+  const tranchePoints = {};
+  for (const id of EXPECTED_TRANCHE_IDS) {
+    const rows = members.filter((p) => p.tranche === id);
+    trancheEnergy[id] = round6(sumFinite(rows.map((p) => p.direct_energy_payout_mio_eur)));
+    trancheTotalPayout[id] = round6(sumFinite(rows.map((p) => p.total_payout_mio_eur)));
+    tranchePoints[id] = round6(sumFinite(rows.map((p) => p.total_points)));
+  }
+  const totalPoints = sumFinite(Object.values(tranchePoints));
+  const tranchePointsSharePct = {};
+  for (const id of EXPECTED_TRANCHE_IDS) {
+    tranchePointsSharePct[id] = totalPoints > 0 ? round((tranchePoints[id] / totalPoints) * 100, 2) : 0;
+  }
+  const priorityEnergy = round6(sumFinite(priorityTranches.map((id) => trancheEnergy[id] || 0)));
+  let directEnergyTotal = 0;
+  const segments = {};
+  let excessRedistributed = 0;
+  let capBinding = false;
+  for (const [id, seg] of Object.entries(res.segments)) {
+    const segMembers = members.filter((p) => p.segment_id === id);
+    const segT2 = round6(sumFinite(segMembers.filter((p) => p.tranche === cappedTranche)
+      .map((p) => p.direct_energy_payout_mio_eur)));
+    const segPriority = round6(sumFinite(segMembers.filter((p) => priorityTranches.includes(p.tranche))
+      .map((p) => p.direct_energy_payout_mio_eur)));
+    const segExcess = round6(finiteOr(seg.cashflow_excess_redistributed_mio_eur, 0));
+    directEnergyTotal += finiteOr(seg.direct_energy_pot_mio_eur, 0);
+    excessRedistributed += segExcess;
+    if (seg.cashflow_core_cap_applied || segExcess > 1e-12) capBinding = true;
+    segments[id] = {
+      total_payout_mio_eur: round6(seg.total_payout_mio_eur),
+      direct_payout_mio_eur: round6(seg.direct_payout_mio_eur),
+      direct_energy_pot_mio_eur: round6(seg.direct_energy_pot_mio_eur),
+      t2_energy_payout_mio_eur: segT2,
+      priority_energy_payout_mio_eur: segPriority,
+      excess_redistributed_mio_eur: segExcess,
+      cashflow_core_cap_applied: !!seg.cashflow_core_cap_applied
+    };
+  }
+  return {
+    cap: round(cap, 6),
+    cap_pct: round(cap * 100, 2),
+    is_baseline: Math.abs(cap - baselineCap) < 1e-12,
+    guard_ok: res.guard.ok === true,
+    guard_failures: (res.guard.failures || []).slice(),
+    cap_binding: capBinding,
+    total_payout_mio_eur: round6(res.pool.distributed_total_payouts_mio_eur),
+    pool_mio_eur: round6(res.pool.total_mio_eur),
+    conservation_residual_meur: round6(res.pool.conservation_residual_meur),
+    t2_energy_payout_mio_eur: trancheEnergy[cappedTranche] || 0,
+    priority_energy_payout_mio_eur: priorityEnergy,
+    excess_redistributed_mio_eur: round6(excessRedistributed),
+    t2_energy_share_of_direct_energy: directEnergyTotal > 0
+      ? round6((trancheEnergy[cappedTranche] || 0) / directEnergyTotal) : 0,
+    tranche_energy_payouts_mio_eur: trancheEnergy,
+    tranche_total_payouts_mio_eur: trancheTotalPayout,
+    tranche_points_share_pct: tranchePointsSharePct,
+    segments
+  };
+}
+
+export function runCoreCapSensitivity(model, caps = [0.05, 0.10, 0.15], options = {}) {
+  if (!model || typeof model !== 'object') {
+    throw new Error('cooperative_model: Modell für Core-Cap-Sensitivität erforderlich');
+  }
+  const capList = normalizeCoreCaps(caps);
+  const input = options && typeof options === 'object' ? options : {};
+  const ledger = input.ledger !== undefined ? input.ledger : options;
+  if (!ledger || typeof ledger !== 'object') {
+    throw new Error('cooperative_model: ledger für Core-Cap-Sensitivität erforderlich');
+  }
+  const modelCheck = validateCooperativeModel(model);
+  if (!modelCheck.ok) {
+    throw new Error(`cooperative_model: ungültiges Modell: ${modelCheck.errors.join('; ')}`);
+  }
+  const baselineCap = num(
+    model.anti_takeover_rules.cashflow_precedence.core_cap.max_share_of_segment_energy_direct,
+    0.10
+  );
+  const fixtureDefs = [
+    ['baulos0_reference', model.baulos0_reference],
+    ['worked_example', model.worked_example]
+  ];
+  const fixtures = {};
+  for (const [fixtureId, fixture] of fixtureDefs) {
+    if (!fixture || !Array.isArray(fixture.segments) || !Array.isArray(fixture.contributions)) continue;
+    const results = capList.map((cap) => {
+      const variant = JSON.parse(JSON.stringify(model));
+      variant.anti_takeover_rules.cashflow_precedence.core_cap.max_share_of_segment_energy_direct = cap;
+      const res = computeCooperativeDistribution({
+        model: variant,
+        ledger,
+        segments: fixture.segments,
+        pillars: fixture.pillars,
+        contributions: fixture.contributions
+      });
+      return summarizeSensitivityResult(res, cap, baselineCap);
+    });
+    fixtures[fixtureId] = {
+      id: fixtureId,
+      name_de: fixture.name_de || fixture.name || fixtureId,
+      name_en: fixture.name_en || fixture.name || fixtureId,
+      results
+    };
+  }
+  return {
+    schema_version: '1.0',
+    model_version: COOPERATIVE_VERSION,
+    baseline_cap: round(baselineCap, 6),
+    baseline_cap_pct: round(baselineCap * 100, 2),
+    caps: capList.map((c) => round(c, 6)),
+    fixtures
+  };
+}
+
 export {
   COOPERATIVE_VERSION,
   EXPECTED_LEDGER_LINES

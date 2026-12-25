@@ -370,6 +370,42 @@
         </div>
       </section>
 
+      <!-- SCE-Finanzierung: Tranchen, Anti-Finanzhai-Schutz & Core-Cap-Sensitivität -->
+      <section aria-labelledby="sceTitle">
+        <div class="section-label" id="sceTitle" data-i18n="map_sce_title">SCE-Finanzierung · Tranchen &amp; Schutzregeln</div>
+        <div class="sce-box" id="sceDashboard">
+          <div class="sce-head">
+            <span class="sce-kicker" data-i18n="map_sce_badge">Genossenschaftsmodell</span>
+            <span id="sceGuardState" class="sce-guard-ok" data-i18n="map_sce_loading">SCE-Kennzahlen werden berechnet …</span>
+          </div>
+          <div class="sce-subhead" data-i18n="map_sce_tranches_title">Tranchen-Staffel im Baulos-0-Referenzsegment</div>
+          <div id="sceTrancheGrid" class="sce-tranche-grid"></div>
+          <div class="sce-subhead" data-i18n="map_sce_anti_title">Anti-Finanzhai-Schutzregeln</div>
+          <div class="sce-anti-list">
+            <div class="sce-anti-badge">
+              <strong data-i18n="map_sce_anti_transfer_title">Transfer-Reset (Anti-Aufkauf)</strong>
+              <span id="sceAntiTransfer"></span>
+            </div>
+            <div class="sce-anti-badge">
+              <strong data-i18n="map_sce_anti_voting_title">SCE-Stimmrechtsdeckel</strong>
+              <span id="sceAntiVoting"></span>
+            </div>
+            <div class="sce-anti-badge">
+              <strong data-i18n="map_sce_anti_core_title">Cashflow-Vorrang &amp; Core-Cap</strong>
+              <span id="sceAntiCore"></span>
+            </div>
+          </div>
+          <div class="sce-subhead" data-i18n="map_sce_cap_title">Core-Cap-Sensitivität (T2 im Energie-Topf)</div>
+          <div class="sce-cap-bar" role="group" aria-label="Core-Cap für T2 im Energie-Topf wählen" data-i18n-label="map_sce_cap_aria">
+            <button class="sce-cap-btn" type="button" data-sce-cap="5" aria-pressed="false" data-i18n="map_sce_cap_5">5 %</button>
+            <button class="sce-cap-btn active" type="button" data-sce-cap="10" aria-pressed="true" data-i18n="map_sce_cap_10">10 %</button>
+            <button class="sce-cap-btn" type="button" data-sce-cap="15" aria-pressed="false" data-i18n="map_sce_cap_15">15 %</button>
+          </div>
+          <div id="sceCapDetail" class="sce-cap-detail" aria-live="polite"></div>
+          <p class="sce-note" data-i18n="map_sce_note">Deterministische Core-Cap-Sensitivität: 5 % / 10 % / 15 %; der Cap begrenzt T2 im direkten Energie-Topf je Segment, die 100-%-Pool-Konservierung bleibt erhalten.</p>
+        </div>
+      </section>
+
       <!-- Hintergrundkarten -->
       <section aria-labelledby="basemapTitle">
         <div class="section-label" id="basemapTitle" data-i18n="map_basemap_title">Hintergrundkarte · Esri ArcGIS</div>

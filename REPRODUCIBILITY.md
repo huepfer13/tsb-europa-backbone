@@ -58,7 +58,7 @@ diff -q /tmp/opencode/uncertainty_check.json data/uncertainty_summary.json
 - `node --check`: 0 Fehler.
 - `build_power_umd.mjs --check`: Exit 0, keine Drift-Meldung (SHA-256-Präfix `540b3fa31364`).
 - `tests/power_simulation.test.mjs`: **15/15 pass** unter `0.018` und **15/15 pass** unter `0.030`.
-- `tests/cooperative_model.test.mjs`: **14/14 pass** (12 Fach-/Mutations-/Karten-Tests + Tranchen-/Anti-Finanzhai-Test inkl. Fault-Injection + Determinismus-CI-Gate).
+- `tests/cooperative_model.test.mjs`: **15/15 pass** (Fach-/Mutations-/Karten-Tests, Tranchen-/Anti-Finanzhai-Test inkl. Fault-Injection, Core-Cap-Sensitivität 5 % / 10 % / 15 % inkl. Fault-Injection + Determinismus-CI-Gate).
 - `scripts/check_provenance.py`: Exit 0 –
   `Quellen: 27 | referenziert: 27 | verwaist: 0 | ungenutzt: 0`,
   `Baulos-0-Geometrien valide: 3/3 | pilot_only getrennt: True | Regel-CAPEX: 22.5`,
@@ -135,6 +135,28 @@ Die Baulogistik (`data/cost_model.json#baulos0_logistics`) ist strikt `pilot_onl
 `regular_network_capex_untouched = true`; die Regel-CAPEX (`22.5` Mio. €/km Default) bleibt
 unverändert. Bestehende Verträge bleiben fixiert: 10 Ausbaustufen, 41 Terminals,
 11 Pilottrassen, bestehende `postMessage`-/Embed-Synchronisation.
+
+### 3.4 Core-Cap-Sensitivität (5 % / 10 % / 15 %)
+
+`runCoreCapSensitivity(model, [0.05, 0.10, 0.15], { ledger })` in `js/cooperative_model.mjs`
+rechnet beide Fixtures deterministisch durch; ungültige Caps (`<= 0`, `> 1`, nicht endlich,
+leer) brechen mit Fehler ab. Baseline ist `10 %` (`data/cooperative_model.json`); über alle
+Stufen bleiben Gesamtausschüttung `130.494` Mio. €, Netzpool `45.6729` Mio. €, Pool-Residuum
+`0` und `guard_ok = true` exakt erhalten.
+
+| Fixture | Cap | T2-Energie (Mio. €) | T0/T1-Energie (Mio. €) | Umverteilt an T0/T1 (Mio. €) | Cap bindet | Segment-Summen (Mio. €) |
+|---|---:|---:|---:|---:|---|---|
+| `baulos0_reference` | 5 % | `0.204352` | `12.763149` | `0` | nein | `B0_AXIS 66.190524`, `B0_FEUCHT_LOOP 25.026762`, `B0B_REGENSBURG 39.276714` |
+| `baulos0_reference` | 10 % (Baseline) | `0.204352` | `12.763149` | `0` | nein | `B0_AXIS 66.190524`, `B0_FEUCHT_LOOP 25.026762`, `B0B_REGENSBURG 39.276714` |
+| `baulos0_reference` | 15 % | `0.204352` | `12.763149` | `0` | nein | `B0_AXIS 66.190524`, `B0_FEUCHT_LOOP 25.026762`, `B0B_REGENSBURG 39.276714` |
+| `worked_example` | 5 % | `0.162094` | `12.805406` | `0.125673` | ja (`ALPS`) | `P1 84.783931`, `ALPS 45.710069` |
+| `worked_example` | 10 % (Baseline) | `0.287767` | `12.679733` | `0` | nein | `P1 84.783931`, `ALPS 45.710069` |
+| `worked_example` | 15 % | `0.287767` | `12.679733` | `0` | nein | `P1 84.783931`, `ALPS 45.710069` |
+
+Monotonie: strengerer Cap senkt bzw. hält die T2-Energieausschüttung und erhöht bzw. hält
+die T0/T1-Umverteilung. Das SCE-Dashboard in `map.html`/`js/app.js` zeigt Tranchen,
+Anti-Finanzhai-Badges und den interaktiven Umschalter `5 % / 10 % / 15 %` (live berechnet
+über `runCoreCapSensitivity`, Werte in allen 7 Sprachen über `i18n/*/ui.json`).
 
 ## 4. Daten-Provenance und Annahmen-Trennung
 
