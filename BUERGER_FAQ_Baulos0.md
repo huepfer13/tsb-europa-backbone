@@ -36,4 +36,4 @@ Ja, denn das Projekt ist als **Europäische Genossenschaft (SCE)** angelegt. Dor
 ---
 
 **Alles transparent nachprüfbar:** Das gesamte Rechenmodell, die interaktive Baulos-0-Karte und alle Schutzregeln sind öffentlich und ohne Bezahlschranke einsehbar unter:
-[GitHub Release v1.2.0](https://github.com/huepfer13/tsb-europa-backbone/releases/tag/v1.2.0) · [Interaktive Karte / SCE-Dashboard](https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5) · [Unverbindliche Interessenbekundung](https://github.com/huepfer13/tsb-europa-backbone/blob/main/LOI_INTERESSENBEKUNDUNG_Baulos0.md)
+[GitHub Release v1.2.0](https://github.com/huepfer13/tsb-europa-backbone/releases/tag/v1.2.0) · [Interaktive Karte / SCE-Dashboard](https://huepfer13.github.io/tsb-europa-backbone/map.html?lang=de&focus=baulos0&sce_cap=5) · [Unverbindliche Interessenbekundung](https://github.com/huepfer13/tsb-europa-backbone/blob/main/LOI_MUSTER_Baulos0.md)

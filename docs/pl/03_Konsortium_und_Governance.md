@@ -193,4 +193,4 @@ Dla wkładu: `P_energy = units × energy_factor(aktor) × early_bonus(miesiące)
 
 > **Ramowanie M7: `reliefRules` i `tsbShiftPct` to egzogeniczne wejścia przeniesienia (scenariusza), nie endogeniczny model popytu, wyboru trasy czy elastyczności; model deterministycznie sprawdza routing, łączenie, fizyczną przepustowość krawędzi, wąskie gardła i przeciwciśnienie.**
 
-> **Artefakty governance/prawne (nie porada prawna): `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.**
+> **Artefakty governance/prawne (nie porada prawna): `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_MUSTER_Baulos0.md`.**

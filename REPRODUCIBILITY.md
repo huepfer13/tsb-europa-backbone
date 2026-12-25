@@ -242,7 +242,7 @@ und dem stufenweisen Pilotstart (Baulos 0).
   `computed_results` des Regelnetzes einfließen; 10 Ausbaustufen, 11 Pilottrassen, 41 Terminals,
   `tsb_pilot`-Modus und geschlossene Feucht-Loop sind im Provenance-Gate fixiert.
 - **Governance-/Regulatory-Artefakte:** `GOVERNANCE_SCE_ECKPOINTS.md`,
-  `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md` (jeweils ausdrücklich
+  `REGULATORY_ROADMAP_Baulos0.md`, `LOI_MUSTER_Baulos0.md` (jeweils ausdrücklich
   keine Rechtsberatung).
 
 ## 5. MAUP-, Snapshot-, M7- und Modellgrenzen (Non-Claims)
@@ -304,4 +304,4 @@ und dem stufenweisen Pilotstart (Baulos 0).
 - `docs/08` (7 Sprachen + Root) enthält Stand der Forschung, M7-Framing, NUTS-Bereinigung und
   die deterministischen Zielwerte; `docs/02`, `docs/04`, `docs/05`, `docs/06` sind synchronisiert.
 - Governance-/Regulatory-Artefakte: `GOVERNANCE_SCE_ECKPOINTS.md`,
-  `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.
+  `REGULATORY_ROADMAP_Baulos0.md`, `LOI_MUSTER_Baulos0.md`.

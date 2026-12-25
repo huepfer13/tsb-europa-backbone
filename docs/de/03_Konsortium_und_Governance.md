@@ -193,4 +193,4 @@ Pro Beitrag gilt: `P_energy = units × energy_factor(Akteur) × early_bonus(Mona
 
 > **M7-Framing: `reliefRules` und `tsbShiftPct` sind exogene Verlagerungsvorgaben (Szenario-Inputs), kein endogenes Nachfrage-, Routenwahl- oder Elastizitätsmodell; geprüft werden Routing, Bündelung, physikalische Kantenkapazität, Engpässe und Backpressure.**
 
-> **Governance-/Rechtsartefakte (keine Rechtsberatung): `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.**
+> **Governance-/Rechtsartefakte (keine Rechtsberatung): `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_MUSTER_Baulos0.md`.**

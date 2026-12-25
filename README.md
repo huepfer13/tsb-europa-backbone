@@ -93,7 +93,8 @@ tsb-europa-backbone/
 ├── CITATION.cff                     # CFF-1.2-Zitiermetadaten (Working Paper 2.0)
 ├── GOVERNANCE_SCE_ECKPOINTS.md      # Satzungs-/Governance-Eckpunkte (keine Rechtsberatung)
 ├── REGULATORY_ROADMAP_Baulos0.md    # Rechts- & Genehmigungslandkarte Baulos 0
-├── LOI_INTERESSENBEKUNDUNG_Baulos0.md # Unverbindliche Interessenbekundung
+├── LOI_MUSTER_Baulos0.md          # Unverbindliche Interessenbekundung (Muster)
+├── OUTREACH_ENTWUERFE_Baulos0.md  # Öffentliche Anschreiben-Entwürfe (nicht versendet, Gate gesperrt)
 ├── tests/
 │   ├── simulation.test.mjs          # Welle-B/C-Gates (Kapazität, N-1, NKI/BCR, TCO, NUTS no_data/250 km)
 │   ├── power_simulation.test.mjs    # M2/Welle-2/Welle-3-Gates (PTDF, LODF, Ledger, UMD-Drift)
@@ -161,7 +162,7 @@ PY
 python3 -m http.server 8099 >/dev/null 2>&1 &
 SERVER_PID=$!
 sleep 1
-for p in index.html paper.html map.html css/portal.css css/paper.css css/style.css js/i18n.js js/portal.js js/paper.js js/app.js js/simulation.js js/economics.js js/power_simulation.js EXECUTIVE_BRIEF_Baulos0.md BUERGER_FAQ_Baulos0.md REPRODUCIBILITY.md CHANGELOG.md CITATION.cff GOVERNANCE_SCE_ECKPOINTS.md REGULATORY_ROADMAP_Baulos0.md LOI_INTERESSENBEKUNDUNG_Baulos0.md \
+for p in index.html paper.html map.html css/portal.css css/paper.css css/style.css js/i18n.js js/portal.js js/paper.js js/app.js js/simulation.js js/economics.js js/power_simulation.js EXECUTIVE_BRIEF_Baulos0.md BUERGER_FAQ_Baulos0.md REPRODUCIBILITY.md CHANGELOG.md CITATION.cff GOVERNANCE_SCE_ECKPOINTS.md REGULATORY_ROADMAP_Baulos0.md LOI_MUSTER_Baulos0.md OUTREACH_ENTWUERFE_Baulos0.md \
          data/terminals.json data/highways.json data/baseline_infra.json data/tsb_network.json \
          data/route_variants.json data/cost_model.json data/power_grid.json data/live_snapshot.json data/sources.json \
          data/nuts2_prosperity.geojson docs/01_Konzept_und_Systemarchitektur.md \
@@ -210,7 +211,7 @@ gh run list --workflow=pages.yml --limit 3
 ## Kommunikationsartefakte
 
 - **`EXECUTIVE_BRIEF_Baulos0.md`:** Kompakter 2-Seiten-Executive-Brief für Politik, Kommunen, Kammern und Verbände (Baulos 0 / Nukleus Bayern, SCE-Finanzierung, Tranchen-Staffel, Anti-Finanzhai-Schutzregeln, ehrliche NKI-Einordnung, Reproduzierbarkeit Release `v1.2.0`).
-- **`GOVERNANCE_SCE_ECKPOINTS.md` / `REGULATORY_ROADMAP_Baulos0.md` / `LOI_INTERESSENBEKUNDUNG_Baulos0.md`:** Governance-, Rechts- und Interessenbekundungs-Arbeitsgrundlagen (keine Rechtsberatung).
+- **`GOVERNANCE_SCE_ECKPOINTS.md` / `REGULATORY_ROADMAP_Baulos0.md` / `LOI_MUSTER_Baulos0.md` / `OUTREACH_ENTWUERFE_Baulos0.md`:** Governance-, Rechts-, Interessenbekundungs- und öffentliche Outreach-Entwurfs-Arbeitsgrundlagen (keine Rechtsberatung; Versand gesperrt bis 8-Punkte-Gate + Re-Review mit 0 Major-Befunden).
 - **`BUERGER_FAQ_Baulos0.md`:** 1-Seiten-Bürger- und Landwirte-FAQ mit den 8 häufigsten Fragen zu Lärm, Land, Haftung, Baustellenverkehr, Dividende, Anti-Finanzhai-Schutz, Umwelt und Mitsprache.
 
 ## Wissenschaftliche Methodik & Unsicherheit (M1)
@@ -234,4 +235,4 @@ gh run list --workflow=pages.yml --limit 3
 Konzept- und Planungsarbeit für Diskussionszwecke. Externe Daten und Karten unterliegen den Bedingungen der jeweiligen Anbieter (Esri, Autobahn GmbH, Eurostat); Quellen siehe `data/sources.json` und Literaturverzeichnis in `paper.html`.
 
 ## Mission & Positionierung
-**Europäisch · Open Source · Genossenschaft:** Das TSB Europa-Backbone ist eine europäische Open-Source-Genossenschaftsinitiative für nachhaltige, automatisierte Güter- und Stromkorridore entlang bestehender Autobahnen. Alle Zahlen, Simulationen und Schutzregeln sind offen nachprüfbar; Bürger, Landwirte, Kommunen und lokale Betriebe sind Miteigentümer statt Bittsteller. Satzungs-Präambel, drei Säulen und Presse-Boilerplate stehen in `GOVERNANCE_SCE_ECKPOINTS.md`; die Rechts- und Genehmigungslandkarte in `REGULATORY_ROADMAP_Baulos0.md`, die unverbindliche Interessenbekundung in `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.
+**Europäisch · Open Source · Genossenschaft:** Das TSB Europa-Backbone ist eine europäische Open-Source-Genossenschaftsinitiative für nachhaltige, automatisierte Güter- und Stromkorridore entlang bestehender Autobahnen. Alle Zahlen, Simulationen und Schutzregeln sind offen nachprüfbar; Bürger, Landwirte, Kommunen und lokale Betriebe sind Miteigentümer statt Bittsteller. Satzungs-Präambel, drei Säulen und Presse-Boilerplate stehen in `GOVERNANCE_SCE_ECKPOINTS.md`; die Rechts- und Genehmigungslandkarte in `REGULATORY_ROADMAP_Baulos0.md`, die unverbindliche Interessenbekundung in `LOI_MUSTER_Baulos0.md`.

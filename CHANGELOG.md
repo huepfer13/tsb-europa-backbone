@@ -2,6 +2,11 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [Unreleased]
+
+### Added
+- **Öffentliche Outreach-Entwürfe (nicht versendet):** `OUTREACH_ENTWUERFE_Baulos0.md` mit vier Anschreiben (Politik/Kommunen, Wirtschaft/Häfen, Landwirte/Eigentümer, Presse) und Statusheader; `LOI_MUSTER_Baulos0.md` als Muster der unverbindlichen Interessenbekundung. Der Versand bleibt gesperrt, bis die verbindliche 8-Punkte-Outreach-Gate-Liste abgearbeitet und das unabhängige Re-Review gegen `v1.2.0` mit 0 Major-Befunden abgeschlossen ist.
+
 ## [v1.2.0] - 2026-12-25
 
 ### Added
@@ -13,7 +18,7 @@ Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. D
 - **Testsuite `tests/simulation.test.mjs` & CI-Gate:** 10 deterministische Tests für physikalische Kapazität, Backpressure, N-1 `DRS|PRG`, NKI/BCR, ehrlichen Modus, diskontierten TCO, symmetrische OPEX, Risikopuffer, NUTS-`no_data` und 250-km-Stetigkeit; `node --test tests/simulation.test.mjs` als Pflicht-Gate in `pages.yml` und `REPRODUCIBILITY.md`.
 - **Welle C – M7, NUTS-Pull & Kommunikations-Sync:** M7-Framing (`reliefRules`/`tsbShiftPct` = exogene Szenario-Inputs) in Papier, 7-Sprachen-Doku und `REPRODUCIBILITY.md`; NUTS-2-Pull ohne stillen `g = 100`-Fallback (53 `no_data`/`unclassified`: UK 41, CH 7, PT 3, NL 2; Klassifikationsbasis n = 226 von 279), stetige Cosinus-Rampe 200–300 km um 250 km, Einheit PPS-Indexpunkte (Niveau-Effekt); Kommunikationsartefakte, Portal-Faktenbox/Boilerplate und Deeplink `map.html?lang=de&focus=baulos0&sce_cap=5` synchronisiert.
 - **Academic Upgrade:** `CITATION.cff` (CFF 1.2.0, Working Paper 2.0); 10 neue kanonische Quellen in `data/sources.json` (BVWP 2030, Flyvbjerg, Ostrom, UBA Texte 50/2022, SVR-Jahresgutachten 2024/25, PyPSA-Eur, TEN-V 2024/1679, Canal Seine-Nord Europe, Rail Baltica, JASPERS Ukraine/Moldau) inkl. 7-Sprachen-Overlays und `0` ungenutzten Quellen; neues Kapitel „Stand der Forschung & wissenschaftliche Abgrenzung" mit Vergleichsmatrix, 4-Punkte-Forschungslücke und europäischer Komplementaritätsregel/TEN-V-Perspektive in `paper.html` und `docs/08` (alle 7 Sprachen + Root-Mirror).
-- **Governance-/Regulatory-Artefakte:** `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md` als ausdrücklich unverbindliche Arbeitsgrundlagen (keine Rechtsberatung).
+- **Governance-/Regulatory-Artefakte:** `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_MUSTER_Baulos0.md` als ausdrücklich unverbindliche Arbeitsgrundlagen (keine Rechtsberatung).
 
 ### Changed
 - `data/cost_model.json`: `calculator.realism`, `honest_reference`, `discounted_tco_reference`, einheitliche Risikopuffer-Werte und aktualisierte `computed_results`; `scripts/run_uncertainty.py` und `config/model_runs.json` auf volle Pufferbasis umgestellt (P1 4.593,75 Mio. €), `data/uncertainty_summary.json` byte-identisch reproduziert.

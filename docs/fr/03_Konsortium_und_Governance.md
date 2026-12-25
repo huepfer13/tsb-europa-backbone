@@ -193,4 +193,4 @@ Par contribution : `P_energy = units × energy_factor(acteur) × early_bonus(moi
 
 > **Cadrage M7 : `reliefRules` et `tsbShiftPct` sont des entrées exogènes de report modal (scénario), pas un modèle endogène de demande, de choix d’itinéraire ou d’élasticité ; le modèle teste de manière déterministe routage, groupement, capacité physique des arêtes, goulets et contre-pression.**
 
-> **Artefacts gouvernance/juridiques (pas un conseil juridique) : `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.**
+> **Artefacts gouvernance/juridiques (pas un conseil juridique) : `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_MUSTER_Baulos0.md`.**

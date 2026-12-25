@@ -39,7 +39,7 @@ Die in `data/cooperative_model.json`, `js/cooperative_model.mjs` und `tests/coop
 3. Rechtsaufsichtsbehörden (Landratsämter/Regierungen) frühzeitig zu Art. 87 BayGO einbinden.
 4. Muster-Gestattungsvertrag inkl. Rückbaubürgschaft und Bank-Cashflow-Wasserfall ausarbeiten.
 
-*Siehe ergänzend `REGULATORY_ROADMAP_Baulos0.md` und die unverbindliche Interessenbekundung `LOI_INTERESSENBEKUNDUNG_Baulos0.md`.*
+*Siehe ergänzend `REGULATORY_ROADMAP_Baulos0.md` und die unverbindliche Interessenbekundung `LOI_MUSTER_Baulos0.md`.*
 
 ## 7. Mission, drei Säulen, Satzungs-Präambel & Presse-Boilerplate
 
