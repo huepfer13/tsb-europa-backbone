@@ -10,7 +10,9 @@
    Open-Access- und Beihilfe-Leitplanken werden deterministisch geprüft.
    ========================================================================== */
 
-const COOPERATIVE_VERSION = '1.0.0';
+const COOPERATIVE_VERSION = '1.1.0';
+const EXPECTED_TRANCHE_IDS = ['T0', 'T1', 'T2'];
+const BASE_TRANCHE_ID = 'T2';
 
 function num(value, fallback) {
   if (value === null || value === undefined || value === '') return fallback !== undefined ? fallback : 0;
@@ -71,6 +73,84 @@ export function resolveEarlyBonusMultiplier(schedule, signingMonths) {
     if (months <= max + 1e-12) return num(entry.multiplier, 1);
   }
   return 1;
+}
+
+export function resolveTranche(tranches, trancheId) {
+  const entries = Array.isArray(tranches) ? tranches : [];
+  const entry = entries.find((t) => t && t.id === trancheId);
+  if (!entry) throw new Error(`cooperative_model: unbekannte Tranche '${trancheId}'`);
+  const multiplier = num(entry.multiplier, NaN);
+  if (!Number.isFinite(multiplier) || multiplier < 1.0) {
+    throw new Error(`cooperative_model: Tranche '${trancheId}' hat ungültigen Multiplikator ${entry.multiplier}`);
+  }
+  return {
+    id: entry.id,
+    multiplier,
+    min_holding_years: Math.max(0, finiteOr(entry.min_holding_years, 0)),
+    entry_phase: entry.entry_phase || null
+  };
+}
+
+export function resolveTrancheMultiplier(tranches, trancheId) {
+  return resolveTranche(tranches, trancheId).multiplier;
+}
+
+export function resolveTrancheTransfer({
+  tranches,
+  trancheId,
+  holdingYears = 0,
+  toThirdParty = true
+} = {}) {
+  const source = resolveTranche(tranches, trancheId);
+  const base = resolveTranche(tranches, BASE_TRANCHE_ID);
+  const holding = Math.max(0, finiteOr(holdingYears, 0));
+  if (toThirdParty === false) {
+    return {
+      tranche_id: source.id,
+      multiplier: source.multiplier,
+      previous_tranche_id: source.id,
+      previous_multiplier: source.multiplier,
+      holding_years: holding,
+      min_holding_years: source.min_holding_years,
+      to_third_party: false,
+      bonus_forfeited: false,
+      reset_applied: false
+    };
+  }
+  // Der Risiko-Bonus ist personengebunden: Bei Weiterverkauf an Dritte geht
+  // nur der Basisanteil (m_tranche = 1.00) über, unabhaengig von der Haltedauer.
+  return {
+    tranche_id: base.id,
+    multiplier: base.multiplier,
+    previous_tranche_id: source.id,
+    previous_multiplier: source.multiplier,
+    holding_years: holding,
+    min_holding_years: source.min_holding_years,
+    to_third_party: true,
+    bonus_forfeited: source.multiplier > base.multiplier + 1e-12,
+    reset_applied: true
+  };
+}
+
+export function resolveVotingRights(rule, { capitalSharePct = 0, requestedVotes = 1 } = {}) {
+  const cfg = rule && rule.voting_cap ? rule.voting_cap : (rule || {});
+  const oneMember = cfg.one_member_one_vote !== false;
+  const maxVotesRaw = num(cfg.max_votes_per_member, oneMember ? 1 : 5);
+  const maxVotes = Math.max(1, Math.floor(maxVotesRaw));
+  const requested = Math.max(1, Math.floor(finiteOr(requestedVotes, 1)));
+  const effectiveVotes = oneMember ? 1 : Math.min(maxVotes, requested);
+  const capViolated = oneMember ? effectiveVotes > 1 : effectiveVotes > maxVotes;
+  return {
+    one_member_one_vote: oneMember,
+    multiple_voting_rights_capped: cfg.multiple_voting_rights_capped === true,
+    art_59_sce_vo: cfg.art_59_sce_vo === true,
+    capital_share_pct: round(finiteOr(capitalSharePct, 0), 6),
+    effective_votes: effectiveVotes,
+    max_votes_per_member: maxVotes,
+    additional_votes: effectiveVotes - 1,
+    control_over_statutes_slots_maut_open_access: false,
+    cap_enforced: !capViolated
+  };
 }
 
 function unwrapCostLedger(input) {
@@ -182,6 +262,92 @@ export function validateCooperativeModel(model) {
     }
     if (cfg.maintenance_liability !== undefined && cfg.maintenance_liability !== 'SCE') {
       errors.push(`actor_class ${actor}: Wartung/Haftung muss bei der SCE liegen`);
+    }
+  }
+
+  const trancheMap = {};
+  const tranches = model.tranches;
+  if (!Array.isArray(tranches) || !tranches.length) {
+    errors.push('tranches fehlt');
+  } else {
+    for (const t of tranches) {
+      if (!t || !t.id) {
+        errors.push('tranche ohne id');
+        continue;
+      }
+      if (trancheMap[t.id]) errors.push(`doppelte Tranchen-ID ${t.id}`);
+      trancheMap[t.id] = t;
+      const mult = Number(t.multiplier);
+      if (!Number.isFinite(mult) || mult < 1.0) {
+        errors.push(`Tranche ${t.id}: Multiplikator muss endlich und >= 1.0 sein`);
+      }
+      if (t.min_holding_years !== undefined &&
+          (!Number.isFinite(Number(t.min_holding_years)) || Number(t.min_holding_years) < 0)) {
+        errors.push(`Tranche ${t.id}: ungültige min_holding_years`);
+      }
+    }
+    for (const id of EXPECTED_TRANCHE_IDS) {
+      if (!trancheMap[id]) errors.push(`Tranche ${id} fehlt`);
+    }
+    if (trancheMap.T0 && trancheMap.T1 && trancheMap.T2) {
+      const m0 = Number(trancheMap.T0.multiplier);
+      const m1 = Number(trancheMap.T1.multiplier);
+      const m2 = Number(trancheMap.T2.multiplier);
+      if (!(m0 > m1 && m1 > m2)) {
+        errors.push('Tranchen-Multiplikatoren müssen strikt T0 > T1 > T2 sein');
+      }
+      if (Math.abs(m2 - 1.0) > 1e-9) {
+        errors.push('Tranche T2: Basis-Multiplikator muss 1.00 sein');
+      }
+    }
+  }
+
+  const anti = model.anti_takeover_rules || {};
+  const transferReset = anti.transfer_reset || {};
+  const antiTransferOk = transferReset.enabled === true &&
+    transferReset.bonus_personal === true &&
+    transferReset.no_bonus_carry_over === true &&
+    transferReset.on_resale_to_third_party === 'reset_to_base_multiplier' &&
+    transferReset.base_tranche_id === BASE_TRANCHE_ID &&
+    Math.abs(num(transferReset.reset_multiplier, NaN) - 1.0) < 1e-9;
+  if (!antiTransferOk) errors.push('anti_takeover_rules.transfer_reset unvollständig');
+
+  const votingCap = anti.voting_cap || {};
+  const votingModeOk = votingCap.one_member_one_vote === true ||
+    (votingCap.multiple_voting_rights_capped === true &&
+      num(votingCap.max_votes_per_member, 0) >= 1 && num(votingCap.max_votes_per_member, 0) <= 5);
+  const antiVotingOk = votingCap.enabled === true &&
+    votingCap.art_59_sce_vo === true &&
+    votingCap.t2_capital_share_no_control === true &&
+    votingCap.control_over_statutes_slots_maut_open_access_forbidden === true &&
+    votingModeOk;
+  if (!antiVotingOk) errors.push('anti_takeover_rules.voting_cap unvollständig');
+
+  const cashflow = anti.cashflow_precedence || {};
+  const coreCap = cashflow.core_cap || {};
+  const maxT2Share = num(coreCap.max_share_of_segment_energy_direct, NaN);
+  const antiCashflowOk = cashflow.enabled === true &&
+    cashflow.pot === 'energy' &&
+    Array.isArray(cashflow.priority_tranches) &&
+    cashflow.priority_tranches.includes('T0') &&
+    cashflow.priority_tranches.includes('T1') &&
+    cashflow.capped_tranche === BASE_TRANCHE_ID &&
+    Number.isFinite(maxT2Share) && maxT2Share > 0 && maxT2Share <= 1 &&
+    coreCap.excess_redistribution === 'pro_rata_to_priority_tranches';
+  if (!antiCashflowOk) errors.push('anti_takeover_rules.cashflow_precedence/core_cap unvollständig');
+
+  for (const [fixtureName, fixture] of [
+    ['worked_example', model.worked_example],
+    ['baulos0_reference', model.baulos0_reference]
+  ]) {
+    if (!fixture || !Array.isArray(fixture.contributions)) continue;
+    for (const contribution of fixture.contributions) {
+      if (!contribution || !contribution.id) continue;
+      if (!contribution.tranche) {
+        errors.push(`${fixtureName}.contributions[${contribution.id}]: tranche fehlt`);
+      } else if (!trancheMap[contribution.tranche]) {
+        errors.push(`${fixtureName}.contributions[${contribution.id}]: unbekannte Tranche ${contribution.tranche}`);
+      }
     }
   }
 
@@ -315,6 +481,11 @@ export function computeCooperativeDistribution({
 
   const actorClasses = model.point_system.actor_classes;
   const bonusSchedule = model.point_system.early_signing_bonus.schedule;
+  const trancheDefs = model.tranches;
+  const trancheMap = {};
+  trancheDefs.forEach((t) => { trancheMap[t.id] = t; });
+  const antiTakeover = model.anti_takeover_rules;
+  const cashflowCfg = antiTakeover.cashflow_precedence;
   const openAccess = model.open_access;
   const participantMap = {};
   const globalTotals = {
@@ -354,10 +525,19 @@ export function computeCooperativeDistribution({
       throw new Error(`cooperative_model: Beitrag ${c.id} darf keine Instandhaltungshaftung auf Eigentümer übertragen`);
     }
     const bonus = resolveEarlyBonusMultiplier(bonusSchedule, signingMonths);
+    const trancheId = c.tranche || BASE_TRANCHE_ID;
+    const trancheCfg = trancheMap[trancheId];
+    if (!trancheCfg) throw new Error(`cooperative_model: Beitrag ${c.id} referenziert unbekannte Tranche ${trancheId}`);
+    let trancheMultiplier = resolveTrancheMultiplier(trancheDefs, trancheId);
+    if (Object.keys(participantMap).length === 0 && fi === 'invalid_tranche_multiplier') {
+      trancheMultiplier = 0.5;
+    } else if (Object.keys(participantMap).length === 0 && fi === 'negative_tranche_multiplier') {
+      trancheMultiplier = -1;
+    }
     const energyFactor = num(actorCfg.energy_factor, 0);
     const goodsFactor = num(actorCfg.goods_factor, 0);
-    const energyPoints = units * energyFactor * bonus;
-    const goodsPoints = units * goodsFactor * bonus;
+    const energyPoints = units * energyFactor * bonus * trancheMultiplier;
+    const goodsPoints = units * goodsFactor * bonus * trancheMultiplier;
     const totalPoints = energyPoints + goodsPoints;
     const entry = {
       contribution_id: c.id,
@@ -366,6 +546,10 @@ export function computeCooperativeDistribution({
       actor_label_en: actorCfg.label_en || c.actor_type,
       segment_id: c.segment_id,
       pillar_id: c.pillar_id || null,
+      tranche: trancheId,
+      tranche_label_de: trancheCfg.label_de || trancheId,
+      tranche_label_en: trancheCfg.label_en || trancheId,
+      tranche_multiplier: round(trancheMultiplier, 6),
       units: round(units, 6),
       signing_months: round(signingMonths, 3),
       early_bonus_multiplier: round(bonus, 6),
@@ -423,6 +607,8 @@ export function computeCooperativeDistribution({
     seg.network_pool_allocation_mio_eur = 0;
     seg.direct_payout_mio_eur = 0;
     seg.total_payout_mio_eur = 0;
+    seg.cashflow_core_cap_applied = false;
+    seg.cashflow_excess_redistributed_mio_eur = 0;
   });
 
   const poolLeakFault = fi === 'pool_leak';
@@ -440,6 +626,58 @@ export function computeCooperativeDistribution({
       p.direct_goods_payout_mio_eur = directGoods;
     });
   });
+
+  // Cashflow-Vorrang im Energie-Topf: T0/T1 werden vorrangig bedient;
+  // T2 (spaetes Finanzkapital) ist auf den Core-Cap begrenzt, der Ueberschuss
+  // wird innerhalb desselben Segments pro rata an T0/T1 umverteilt.
+  const precedenceActive = cashflowCfg.enabled === true;
+  const priorityTranches = new Set(cashflowCfg.priority_tranches || []);
+  const cappedTranche = cashflowCfg.capped_tranche || BASE_TRANCHE_ID;
+  const coreCapCfg = cashflowCfg.core_cap || {};
+  const maxT2Share = num(coreCapCfg.max_share_of_segment_energy_direct, 0.1);
+  const cashflowSummary = {
+    enabled: precedenceActive,
+    pot: cashflowCfg.pot || 'energy',
+    priority_tranches: Array.from(priorityTranches),
+    capped_tranche: cappedTranche,
+    max_share_of_segment_energy_direct: round(maxT2Share, 6),
+    excess_redistribution: coreCapCfg.excess_redistribution || 'pro_rata_to_priority_tranches',
+    capped_segment_ids: [],
+    total_excess_redistributed_mio_eur: 0
+  };
+  const coreCapFault = fi === 'core_cap_violation';
+  if (precedenceActive && !coreCapFault) {
+    Object.values(segmentMap).forEach((seg) => {
+      if (seg.direct_energy_mio_eur <= 0) return;
+      const members = seg.participants.map((pid) => participantMap[pid]);
+      const cappedMembers = members.filter((p) => p.tranche === cappedTranche);
+      const priorityMembers = members.filter((p) => priorityTranches.has(p.tranche));
+      if (!cappedMembers.length || !priorityMembers.length) return;
+      const prelimCapped = sumFinite(cappedMembers.map((p) => p.direct_energy_payout_mio_eur));
+      const capAmount = maxT2Share * seg.direct_energy_mio_eur;
+      if (prelimCapped <= capAmount + 1e-12) return;
+      const scale = prelimCapped > 0 ? capAmount / prelimCapped : 0;
+      cappedMembers.forEach((p) => {
+        p.direct_energy_payout_mio_eur *= scale;
+      });
+      const excess = prelimCapped - capAmount;
+      const priorityEnergyBase = sumFinite(priorityMembers.map((p) => p.direct_energy_payout_mio_eur));
+      const priorityPointsBase = sumFinite(priorityMembers.map((p) => p.energy_points));
+      priorityMembers.forEach((p) => {
+        let weight;
+        if (priorityEnergyBase > 0) weight = p.direct_energy_payout_mio_eur / priorityEnergyBase;
+        else if (priorityPointsBase > 0) weight = p.energy_points / priorityPointsBase;
+        else weight = 1 / priorityMembers.length;
+        p.direct_energy_payout_mio_eur += excess * weight;
+      });
+      seg.cashflow_core_cap_applied = true;
+      seg.cashflow_excess_redistributed_mio_eur = excess;
+      cashflowSummary.capped_segment_ids.push(seg.id);
+      cashflowSummary.total_excess_redistributed_mio_eur += excess;
+    });
+  }
+  cashflowSummary.total_excess_redistributed_mio_eur = round6(cashflowSummary.total_excess_redistributed_mio_eur);
+
   Object.values(participantMap).forEach((p) => {
     p.network_pool_payout_mio_eur = globalTotals.total_points > 0
       ? poolTotalForDistribution * (p.total_points / globalTotals.total_points) : 0;
@@ -463,6 +701,8 @@ export function computeCooperativeDistribution({
         contribution_id: p.contribution_id,
         actor_type: p.actor_type,
         pillar_id: p.pillar_id,
+        tranche: p.tranche,
+        tranche_multiplier: p.tranche_multiplier,
         energy_points: round(p.energy_points, 6),
         goods_points: round(p.goods_points, 6),
         total_points: round(p.total_points, 6),
@@ -498,6 +738,8 @@ export function computeCooperativeDistribution({
       network_pool_allocation_mio_eur: round6(segPool),
       total_payout_mio_eur: round6(segTotal),
       solidarity_transfer_mio_eur: round6(solidarityTransfer),
+      cashflow_core_cap_applied: seg.cashflow_core_cap_applied,
+      cashflow_excess_redistributed_mio_eur: round6(seg.cashflow_excess_redistributed_mio_eur),
       energy_points_total: round(seg.energy_points_total, 6),
       goods_points_total: round(seg.goods_points_total, 6),
       total_points: round(seg.total_points, 6),
@@ -516,6 +758,10 @@ export function computeCooperativeDistribution({
       actor_label_en: p.actor_label_en,
       segment_id: p.segment_id,
       pillar_id: p.pillar_id,
+      tranche: p.tranche,
+      tranche_label_de: p.tranche_label_de,
+      tranche_label_en: p.tranche_label_en,
+      tranche_multiplier: p.tranche_multiplier,
       units: p.units,
       signing_months: p.signing_months,
       early_bonus_multiplier: p.early_bonus_multiplier,
@@ -614,6 +860,74 @@ export function computeCooperativeDistribution({
     note: model.financing_layer.note || ''
   };
 
+  const t2CapViolations = [];
+  if (precedenceActive) {
+    Object.values(segmentMap).forEach((seg) => {
+      if (seg.direct_energy_mio_eur <= 0) return;
+      const members = seg.participants.map((pid) => participantMap[pid]);
+      const cappedMembers = members.filter((p) => p.tranche === cappedTranche);
+      const priorityMembers = members.filter((p) => priorityTranches.has(p.tranche));
+      if (!cappedMembers.length || !priorityMembers.length) return;
+      const cappedEnergy = sumFinite(cappedMembers.map((p) => p.direct_energy_payout_mio_eur));
+      if (cappedEnergy > maxT2Share * seg.direct_energy_mio_eur + 1e-6) t2CapViolations.push(seg.id);
+    });
+  }
+  const trancheConfigOk = Array.isArray(trancheDefs) &&
+    EXPECTED_TRANCHE_IDS.every((id) => {
+      const t = trancheMap[id];
+      return !!t && Number.isFinite(Number(t.multiplier)) && Number(t.multiplier) >= 1.0;
+    }) &&
+    num(trancheMap.T0 && trancheMap.T0.multiplier, 0) > num(trancheMap.T1 && trancheMap.T1.multiplier, 0) &&
+    num(trancheMap.T1 && trancheMap.T1.multiplier, 0) > num(trancheMap.T2 && trancheMap.T2.multiplier, 0) &&
+    Math.abs(num(trancheMap.T2 && trancheMap.T2.multiplier, 0) - 1.0) < 1e-9;
+  const participantTrancheOk = Object.values(participantMap).every((p) =>
+    Number.isFinite(p.tranche_multiplier) && p.tranche_multiplier >= 1.0);
+  let transferProbeOk = true;
+  try {
+    for (const tid of ['T0', 'T1']) {
+      const probe = resolveTrancheTransfer({
+        tranches: trancheDefs,
+        trancheId: tid,
+        holdingYears: 0,
+        toThirdParty: true
+      });
+      if (!probe.reset_applied || Math.abs(probe.multiplier - 1.0) > 1e-9) transferProbeOk = false;
+    }
+  } catch (err) {
+    transferProbeOk = false;
+  }
+  const transferCfg = antiTakeover.transfer_reset || {};
+  const transferResetEnforced = transferProbeOk &&
+    transferCfg.enabled === true &&
+    transferCfg.bonus_personal === true &&
+    transferCfg.no_bonus_carry_over === true &&
+    fi !== 'transfer_reset_violation';
+  let votingProbe = null;
+  let votingProbeOk = true;
+  try {
+    votingProbe = resolveVotingRights(antiTakeover.voting_cap, { capitalSharePct: 30, requestedVotes: 999 });
+    const maxVotes = Math.max(1, num(antiTakeover.voting_cap && antiTakeover.voting_cap.max_votes_per_member, 1));
+    if (!(votingProbe.effective_votes >= 1 && votingProbe.effective_votes <= maxVotes && votingProbe.effective_votes <= 5)) {
+      votingProbeOk = false;
+    }
+    if (votingProbe.control_over_statutes_slots_maut_open_access !== false) votingProbeOk = false;
+    if (votingProbe.cap_enforced !== true) votingProbeOk = false;
+  } catch (err) {
+    votingProbeOk = false;
+  }
+  const votingCfg = antiTakeover.voting_cap || {};
+  const votingCapEnforced = votingProbeOk &&
+    votingCfg.enabled === true &&
+    votingCfg.art_59_sce_vo === true &&
+    votingCfg.t2_capital_share_no_control === true &&
+    votingCfg.control_over_statutes_slots_maut_open_access_forbidden === true &&
+    fi !== 'voting_cap_violation';
+  const cashflowConfigOk = precedenceActive &&
+    cashflowCfg.pot === 'energy' &&
+    priorityTranches.has('T0') && priorityTranches.has('T1') &&
+    cappedTranche === BASE_TRANCHE_ID &&
+    Number.isFinite(maxT2Share) && maxT2Share > 0 && maxT2Share <= 1;
+
   const poolLeakResidual = round6(totalDistributable - distributedTotal);
   const invariants = {
     line_disposition_unique: EXPECTED_LEDGER_LINES.every((line) => !!bridge.line_disposition[line]) &&
@@ -636,7 +950,11 @@ export function computeCooperativeDistribution({
       !usedLineSet.has('grid_redispatch_cost') &&
       !usedLineSet.has('grid_eens_cost') &&
       !usedLineSet.has('shared_corridor_cost_synergy') &&
-      financingOut.capex_reference_mio_eur >= 0
+      financingOut.capex_reference_mio_eur >= 0,
+    tranche_multiplier_valid: trancheConfigOk && participantTrancheOk,
+    transfer_reset_enforced: transferResetEnforced,
+    voting_cap_enforced: votingCapEnforced,
+    cashflow_precedence_enforced: cashflowConfigOk && t2CapViolations.length === 0 && fi !== 'core_cap_violation'
   };
   const failures = Object.keys(invariants).filter((key) => !invariants[key]);
   const guard = {
@@ -695,6 +1013,13 @@ export function computeCooperativeDistribution({
     },
     participants: participantsOut,
     actors_summary: actorsSummary,
+    tranches: trancheDefs.map((t) => Object.assign({}, t)),
+    anti_takeover_rules: {
+      transfer_reset: Object.assign({}, antiTakeover.transfer_reset),
+      voting_cap: Object.assign({}, antiTakeover.voting_cap),
+      cashflow_precedence: Object.assign({}, cashflowCfg, { applied: Object.assign({}, cashflowSummary) }),
+      voting_cap_probe_30pct: votingProbe
+    },
     pillar_principle: {
       pillar_map: pillarMap,
       unique_pillar_id_required: model.pillar_principle.unique_pillar_id_required === true,

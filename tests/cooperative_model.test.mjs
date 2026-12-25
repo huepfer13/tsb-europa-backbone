@@ -7,7 +7,11 @@ import { computePowerSimulation } from '../js/power_core.mjs';
 import {
   computeCooperativeDistribution,
   validateCooperativeModel,
-  resolveEarlyBonusMultiplier
+  resolveEarlyBonusMultiplier,
+  resolveTranche,
+  resolveTrancheMultiplier,
+  resolveTrancheTransfer,
+  resolveVotingRights
 } from '../js/cooperative_model.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -232,15 +236,21 @@ test('Welle 4: Punktesystem, Faktoren, Vorrang und Schnellausbau-Bonus', () => {
   const res = computeCooperativeDistribution({ model, ledger: powerResult });
   const land = res.participants.c_land_p1;
   assert.ok(Math.abs(land.early_bonus_multiplier - 1.25) < 1e-9);
-  assert.ok(Math.abs(land.energy_points - 100 * 2.5 * 1.25) < 1e-6);
-  assert.ok(Math.abs(land.goods_points - 100 * 1.0 * 1.25) < 1e-6);
+  assert.equal(land.tranche, 'T0');
+  assert.ok(Math.abs(land.tranche_multiplier - 1.5) < 1e-9);
+  assert.ok(Math.abs(land.energy_points - 100 * 2.5 * 1.25 * 1.5) < 1e-6);
+  assert.ok(Math.abs(land.goods_points - 100 * 1.0 * 1.25 * 1.5) < 1e-6);
   const ff = res.participants.c_ff_p1;
   assert.ok(ff.goods_points > ff.energy_points, 'Spedition muss Güter-Schwerpunkt haben');
   assert.ok(ff.rebate_eligible === true && ff.rebate_channel === 'goods_pot_points');
   const publicAnchor = res.participants.c_public_alps;
   assert.ok(Math.abs(publicAnchor.early_bonus_multiplier - 1.1) < 1e-9);
+  assert.equal(publicAnchor.tranche, 'T1');
+  assert.ok(Math.abs(publicAnchor.tranche_multiplier - 1.25) < 1e-9);
   const bank = res.participants.c_bank_alps;
   assert.ok(Math.abs(bank.early_bonus_multiplier - 1.0) < 1e-9);
+  assert.equal(bank.tranche, 'T2');
+  assert.ok(Math.abs(bank.tranche_multiplier - 1.0) < 1e-9);
   assert.ok(land.energy_points / land.units > bank.energy_points / bank.units,
     'Landbesitzer-Energiepunkte müssen überproportional sein');
   assert.ok(land.goods_points / land.units >= bank.goods_points / bank.units,
@@ -518,8 +528,14 @@ test('Welle 5 / Baulos 0: deterministisches SCE-Referenzsegment ohne Double-Coun
   const mb = res.participants.c_b0_mb_anchor;
   assert.ok(mb && mb.actor_type === 'industrial_anchor');
   assert.equal(mb.early_bonus_multiplier, 1.25);
+  assert.equal(mb.tranche, 'T0');
+  assert.equal(mb.tranche_multiplier, 1.5);
   assert.equal(mb.pillar_id, 'SENG-WERK-S001');
   assert.ok(mb.total_payout_mio_eur > 0);
+  assert.equal(res.participants.c_b0_public_axis.tranche, 'T1');
+  assert.equal(res.participants.c_b0_public_axis.tranche_multiplier, 1.25);
+  assert.equal(res.participants.c_b0_bank_axis.tranche, 'T2');
+  assert.equal(res.participants.c_b0_bank_axis.tranche_multiplier, 1.0);
   assert.ok(res.actors_summary.industrial_anchor);
   assert.ok(res.actors_summary.highway_partner);
   assert.ok(res.participants.c_b0_highway_axis.total_payout_mio_eur >= 0);
@@ -613,6 +629,214 @@ test('Welle 6: Baulos-0-Kartenlayer – additiver Vertrag, i18n-Parität und Emb
   assert.equal(network.stages.length, 10);
   assert.equal(network.pilots.length, 11);
   assert.equal(readJson('data/terminals.json').length, 41);
+});
+
+test('Welle 7: Risikogerechte Tranchen-Staffel und Anti-Finanzhai-Schutzregeln', () => {
+  const trancheMap = Object.fromEntries(model.tranches.map((t) => [t.id, t]));
+  assert.equal(trancheMap.T0.multiplier, 1.5);
+  assert.equal(trancheMap.T1.multiplier, 1.25);
+  assert.equal(trancheMap.T2.multiplier, 1.0);
+  assert.equal(trancheMap.T0.min_holding_years, 10);
+  assert.equal(trancheMap.T1.min_holding_years, 7);
+  assert.equal(resolveTranche(model.tranches, 'T0').multiplier, 1.5);
+  assert.equal(resolveTrancheMultiplier(model.tranches, 'T1'), 1.25);
+  assert.equal(resolveTrancheMultiplier(model.tranches, 'T2'), 1.0);
+  assert.equal(model.anti_takeover_rules.transfer_reset.bonus_personal, true);
+  assert.equal(model.anti_takeover_rules.transfer_reset.no_bonus_carry_over, true);
+  assert.equal(model.anti_takeover_rules.voting_cap.one_member_one_vote, true);
+  assert.equal(model.anti_takeover_rules.voting_cap.art_59_sce_vo, true);
+  assert.equal(model.anti_takeover_rules.cashflow_precedence.pot, 'energy');
+  assert.deepEqual(model.anti_takeover_rules.cashflow_precedence.priority_tranches, ['T0', 'T1']);
+  assert.equal(model.anti_takeover_rules.cashflow_precedence.capped_tranche, 'T2');
+  for (const fixture of [model.worked_example, model.baulos0_reference]) {
+    for (const contribution of fixture.contributions) {
+      assert.ok(trancheMap[contribution.tranche], `Beitrag ${contribution.id} braucht gültige Tranche`);
+    }
+  }
+
+  // Positiv: T0 > T1 > T2 bei identischer Basis-Einlage und identischem Akteursfaktor.
+  const singleSegment = [{
+    id: 'TEST',
+    name_de: 'Testsegment',
+    name_en: 'Test segment',
+    goods_ledger_share: 1,
+    energy_ledger_share: 1
+  }];
+  const testPillars = ['T0', 'T1', 'T2'].map((t, i) => ({
+    id: `TEST-S00${i + 1}`,
+    segment_id: 'TEST',
+    containers_per_day: 100,
+    mwh_per_day: 100
+  }));
+  const testContribs = ['T0', 'T1', 'T2'].map((t, i) => ({
+    id: `c_${t}`,
+    actor_type: 'landowner',
+    segment_id: 'TEST',
+    pillar_id: `TEST-S00${i + 1}`,
+    units: 100,
+    signing_months: 0,
+    tranche: t,
+    contribution: 'Grunddienstbarkeit Test'
+  }));
+  const res = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    segments: singleSegment,
+    pillars: testPillars,
+    contributions: testContribs
+  });
+  assert.equal(res.guard.ok, true, res.guard.failures.join(', '));
+  assert.ok(res.participants.c_T0.total_points > res.participants.c_T1.total_points);
+  assert.ok(res.participants.c_T1.total_points > res.participants.c_T2.total_points);
+  assert.ok(Math.abs(res.participants.c_T0.tranche_multiplier / res.participants.c_T1.tranche_multiplier - 1.5 / 1.25) < 1e-9);
+  assert.ok(Math.abs(res.participants.c_T1.tranche_multiplier / res.participants.c_T2.tranche_multiplier - 1.25) < 1e-9);
+  // 100-%-Pool-Konservierung trotz Tranchen-Multiplikatoren (kein künstlich erzeugtes Geld).
+  assert.ok(Math.abs(res.ledger_bridge.totals.total_distributable_mio_eur - 130.494) < 1e-6);
+  assert.ok(Math.abs(totalParticipantPayout(res) - 130.494) < 1e-3);
+  assert.ok(Math.abs(res.pool.conservation_residual_meur) < 1e-6);
+  assert.ok(Math.abs(res.pool.distributed_total_payouts_mio_eur - res.pool.expected_total_distributable_mio_eur) < 1e-6);
+  assert.equal(res.invariants.tranche_multiplier_valid, true);
+
+  // Transfer-Reset (Anti-Aufkauf): T0/T1 fallen bei Weiterverkauf auf m = 1.00 zurück.
+  const resetT0 = resolveTrancheTransfer({
+    tranches: model.tranches,
+    trancheId: 'T0',
+    holdingYears: 12,
+    toThirdParty: true
+  });
+  assert.equal(resetT0.tranche_id, 'T2');
+  assert.equal(resetT0.multiplier, 1.0);
+  assert.equal(resetT0.reset_applied, true);
+  assert.equal(resetT0.bonus_forfeited, true);
+  const resetT1 = resolveTrancheTransfer({
+    tranches: model.tranches,
+    trancheId: 'T1',
+    holdingYears: 2,
+    toThirdParty: true
+  });
+  assert.equal(resetT1.tranche_id, 'T2');
+  assert.equal(resetT1.multiplier, 1.0);
+  assert.equal(resetT1.bonus_forfeited, true);
+  const keepT0 = resolveTrancheTransfer({
+    tranches: model.tranches,
+    trancheId: 'T0',
+    holdingYears: 12,
+    toThirdParty: false
+  });
+  assert.equal(keepT0.multiplier, 1.5);
+  assert.equal(keepT0.reset_applied, false);
+
+  // SCE-Stimmrechtsdeckel: 30 % T2-Kapital erhalten keinen Durchgriff.
+  const votes30 = resolveVotingRights(model.anti_takeover_rules.voting_cap, {
+    capitalSharePct: 30,
+    requestedVotes: 999
+  });
+  assert.equal(votes30.effective_votes, 1);
+  assert.ok(votes30.effective_votes <= votes30.max_votes_per_member);
+  assert.ok(votes30.effective_votes <= 5);
+  assert.equal(votes30.control_over_statutes_slots_maut_open_access, false);
+  assert.equal(votes30.cap_enforced, true);
+  assert.equal(res.anti_takeover_rules.voting_cap_probe_30pct.control_over_statutes_slots_maut_open_access, false);
+
+  // Cashflow-Vorrang & Core-Cap: T2-Energieanteil wird auf 10 % begrenzt und an T0 umverteilt.
+  const capContribs = [
+    {
+      id: 'c_cap_t0',
+      actor_type: 'landowner',
+      segment_id: 'TEST',
+      pillar_id: 'TEST-S001',
+      units: 10,
+      signing_months: 0,
+      tranche: 'T0',
+      contribution: 'Grunddienstbarkeit Test'
+    },
+    {
+      id: 'c_cap_t2',
+      actor_type: 'financial_investor',
+      segment_id: 'TEST',
+      units: 1000,
+      signing_months: 0,
+      tranche: 'T2',
+      contribution: 'Spätes Finanzkapital Test'
+    }
+  ];
+  const capRes = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    segments: singleSegment,
+    pillars: [testPillars[0]],
+    contributions: capContribs
+  });
+  assert.equal(capRes.guard.ok, true, capRes.guard.failures.join(', '));
+  assert.equal(capRes.segments.TEST.cashflow_core_cap_applied, true);
+  assert.ok(capRes.segments.TEST.cashflow_excess_redistributed_mio_eur > 0);
+  const t2EnergyShare = capRes.participants.c_cap_t2.direct_energy_payout_mio_eur /
+    capRes.segments.TEST.direct_energy_pot_mio_eur;
+  assert.ok(t2EnergyShare <= 0.10 + 1e-5, `T2-Energieanteil ${t2EnergyShare} > Core-Cap`);
+  assert.ok(Math.abs(totalParticipantPayout(capRes) - 130.494) < 1e-3);
+  assert.ok(Math.abs(capRes.pool.conservation_residual_meur) < 1e-6);
+
+  // Fault-Injection: ungültiger/negativer Tranchen-Multiplikator (m < 1.0).
+  const invalidMult = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    faultInjection: 'invalid_tranche_multiplier'
+  });
+  assert.equal(invalidMult.guard.ok, false);
+  assert.ok(invalidMult.guard.failures.includes('tranche_multiplier_valid'));
+  const negativeMult = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    faultInjection: 'negative_tranche_multiplier'
+  });
+  assert.equal(negativeMult.guard.ok, false);
+  assert.ok(negativeMult.guard.failures.includes('tranche_multiplier_valid'));
+
+  // Fault-Injection: Transfer-Reset verletzt (Bonus wird bei Sekundärmarktkauf mitübertragen).
+  const transferFault = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    faultInjection: 'transfer_reset_violation'
+  });
+  assert.equal(transferFault.guard.ok, false);
+  assert.ok(transferFault.guard.failures.includes('transfer_reset_enforced'));
+
+  // Fault-Injection: SCE-Stimmrechtsdeckel verletzt / T2-Übernahmeversuch.
+  const votingFault = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    faultInjection: 'voting_cap_violation'
+  });
+  assert.equal(votingFault.guard.ok, false);
+  assert.ok(votingFault.guard.failures.includes('voting_cap_enforced'));
+
+  // Fault-Injection: Core-Cap umgangen.
+  const capFault = computeCooperativeDistribution({
+    model,
+    ledger: powerResult,
+    faultInjection: 'core_cap_violation'
+  });
+  assert.equal(capFault.guard.ok, false);
+  assert.ok(capFault.guard.failures.includes('cashflow_precedence_enforced'));
+
+  // Modellmutationen: negative/ungültige Multiplikatoren und kaputte Schutzregeln werden validiert.
+  for (const badMultiplier of [-0.5, 0.9, 0]) {
+    const badModel = clone(model);
+    badModel.tranches.find((t) => t.id === 'T0').multiplier = badMultiplier;
+    const check = validateCooperativeModel(badModel);
+    assert.equal(check.ok, false, `Multiplikator ${badMultiplier} muss abgelehnt werden`);
+    assert.ok(check.errors.some((e) => e.includes('T0')));
+    assert.throws(() => computeCooperativeDistribution({ model: badModel, ledger: powerResult }), /ungültiges Modell/);
+  }
+  const badTransferConfig = clone(model);
+  badTransferConfig.anti_takeover_rules.transfer_reset.bonus_personal = false;
+  assert.equal(validateCooperativeModel(badTransferConfig).ok, false);
+  const badVotingConfig = clone(model);
+  badVotingConfig.anti_takeover_rules.voting_cap.t2_capital_share_no_control = false;
+  assert.equal(validateCooperativeModel(badVotingConfig).ok, false);
+  const badCashflowConfig = clone(model);
+  badCashflowConfig.anti_takeover_rules.cashflow_precedence.core_cap.max_share_of_segment_energy_direct = 0;
+  assert.equal(validateCooperativeModel(badCashflowConfig).ok, false);
 });
 
 test('Welle 4: Determinismus und CI-Gate für cooperative_model.test.mjs', () => {

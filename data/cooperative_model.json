@@ -183,8 +183,8 @@
     "anti_cherry_picking_rule": "Hochrentable Korridore zahlen in den globalen Netzpool ein; alle Anteile partizipieren nach ihren Gesamtpunkten am Pool. Rosinenpickerei nur auf Top-Segmenten senkt den solidarischen Poolanteil und wird im Dashboard/Test explizit ausgewiesen."
   },
   "point_system": {
-    "formula_energy": "P_energy(i,s) = units_i * energy_factor(actor_type) * early_bonus_multiplier(signing_months)",
-    "formula_goods": "P_goods(i,s) = units_i * goods_factor(actor_type) * early_bonus_multiplier(signing_months)",
+    "formula_energy": "P_energy(i,s) = units_i * energy_factor(actor_type) * early_bonus_multiplier(signing_months) * tranche_multiplier(tranche)",
+    "formula_goods": "P_goods(i,s) = units_i * goods_factor(actor_type) * early_bonus_multiplier(signing_months) * tranche_multiplier(tranche)",
     "distribution_formula": "A_i,s = (P_energy(i,s) / sum_j P_energy(j,s)) * E_netto_s + (P_goods(i,s) / sum_j P_goods(j,s)) * G_netto_s + Pool_Total * P_total_i / sum_global P_total",
     "pots": {
       "energy": {
@@ -350,6 +350,123 @@
           "multiplier": 1.0
         }
       ]
+    },
+    "effective_points_formula": "P_eff = P_basis * f_akteur * m_tranche; P_basis = units_i * early_bonus_multiplier(signing_months); Verteilung normiert ueber sum(P_eff) mit 100-%-Pool-Konservierung"
+  },
+  "tranches": [
+    {
+      "id": "T0",
+      "label_de": "Tranche 0 – Initiatoren: Planung & Baulos 0 (vor Planfeststellung/Baubeginn)",
+      "label_en": "Tranche 0 – Initiators: planning & Package 0 (before plan approval/construction start)",
+      "entry_phase": "planning_and_baulos0_before_construction",
+      "entry_phase_de": "Planung & Baulos 0 vor Planfeststellung / Baubeginn",
+      "entry_phase_en": "Planning & Package 0 before plan approval / construction start",
+      "risk_de": "Genehmigungs-, Technologie- und First-Mover-Risiko",
+      "risk_en": "Permitting, technology and first-mover risk",
+      "multiplier": 1.5,
+      "bonus_pct": 50,
+      "min_holding_years": 10,
+      "target_groups": [
+        "Gemeinden",
+        "Pionier-Landwirte",
+        "Erst-Speditionen",
+        "Max Bögl / Bayern"
+      ],
+      "target_groups_en": [
+        "municipalities",
+        "pioneer landowners",
+        "first forwarders",
+        "Max Bögl / Bavaria"
+      ]
+    },
+    {
+      "id": "T1",
+      "label_de": "Tranche 1 – Früheinsteiger: Bauphase (Genehmigung liegt vor, Bau läuft)",
+      "label_en": "Tranche 1 – Early entrants: construction phase (permit granted, construction running)",
+      "entry_phase": "construction_phase",
+      "entry_phase_de": "Bauphase (Genehmigung liegt vor, Bau läuft)",
+      "entry_phase_en": "Construction phase (permit granted, construction running)",
+      "risk_de": "Bau-, Termin- und Anlaufrisiko",
+      "risk_en": "Construction, schedule and ramp-up risk",
+      "multiplier": 1.25,
+      "bonus_pct": 25,
+      "min_holding_years": 7,
+      "target_groups": [
+        "Nachziehende Anwohner",
+        "Regionale Betriebe",
+        "Frühe Verlader"
+      ],
+      "target_groups_en": [
+        "follow-on residents",
+        "regional businesses",
+        "early shippers"
+      ]
+    },
+    {
+      "id": "T2",
+      "label_de": "Tranche 2 – Regelbetrieb: ab Inbetriebnahme / Refinanzierung",
+      "label_en": "Tranche 2 – Regular operation: from commissioning / refinancing",
+      "entry_phase": "regular_operation_refinancing",
+      "entry_phase_de": "Ab Inbetriebnahme / Refinanzierung",
+      "entry_phase_en": "From commissioning / refinancing",
+      "risk_de": "Kein Bau- oder Entwicklungsrisiko mehr",
+      "risk_en": "No construction or development risk remaining",
+      "multiplier": 1.0,
+      "bonus_pct": 0,
+      "min_holding_years": 0,
+      "target_groups": [
+        "Institutionelle Investoren",
+        "Fonds",
+        "Späte Finanzkapitalgeber"
+      ],
+      "target_groups_en": [
+        "institutional investors",
+        "funds",
+        "late financial capital providers"
+      ]
+    }
+  ],
+  "anti_takeover_rules": {
+    "note": "[Modellannahme] Harte Schutzregeln gegen eine nachträgliche Übernahme von Pionier-Boni und Governance-Rechten durch spätes Finanzkapital; die rechtliche Umsetzung (SCE-Statut, Art. 59 SCE-VO) bleibt Counsel-vorbehalten.",
+    "transfer_reset": {
+      "enabled": true,
+      "bonus_personal": true,
+      "no_bonus_carry_over": true,
+      "on_resale_to_third_party": "reset_to_base_multiplier",
+      "base_tranche_id": "T2",
+      "reset_multiplier": 1.0,
+      "min_holding_years_source": "tranches[*].min_holding_years (T0: 10, T1: 7)",
+      "rule_de": "Der Tranchen-Bonus (T0 1,50 / T1 1,25) ist personengebunden und an die Mindesthaltedauer gekoppelt; bei Weiterverkauf an Dritte fällt der Anteil auf den Basis-Multiplikator 1,00 zurück.",
+      "rule_en": "The tranche bonus (T0 1.50 / T1 1.25) is personal and tied to the minimum holding period; on resale to third parties the share resets to the base multiplier 1.00."
+    },
+    "voting_cap": {
+      "enabled": true,
+      "one_member_one_vote": true,
+      "art_59_sce_vo": true,
+      "multiple_voting_rights_capped": true,
+      "max_votes_per_member": 5,
+      "t2_capital_share_no_control": true,
+      "control_over_statutes_slots_maut_open_access_forbidden": true,
+      "rule_de": "SCE-Stimmrechtsdeckel: Ein Mitglied, eine Stimme bzw. streng gedeckelte Mehrstimmrechte nach Art. 59 SCE-VO (maximal 5 Stimmen); T2-Kapital (z. B. 30 % Kapitalanteil) erhält keinen Durchgriff auf Satzung, Maut, Slot-Vergabe oder Open Access.",
+      "rule_en": "SCE voting cap: one member, one vote or strictly capped multiple voting rights under Art. 59 SCE Regulation (max. 5 votes); T2 capital (e.g. 30 % capital share) gains no control over statutes, tolls, slot allocation or open access."
+    },
+    "cashflow_precedence": {
+      "enabled": true,
+      "pot": "energy",
+      "priority_tranches": [
+        "T0",
+        "T1"
+      ],
+      "capped_tranche": "T2",
+      "core_cap": {
+        "basis": "share_of_segment_direct_energy_pot",
+        "max_share_of_segment_energy_direct": 0.1,
+        "excess_redistribution": "pro_rata_to_priority_tranches",
+        "target_return_label": "infrastructure_core_cap",
+        "note": "[Modellannahme] Core-Cap als 10-%-Anteilsobergrenze am direkten Energie-Topf je Segment (Proxy für eine gedeckelte infrastrukturtypische Zielrendite); Überrenditen fließen innerhalb des Segments pro rata an T0/T1 (Initiatoren, Landbesitzer, aktive Speditionen)."
+      },
+      "rule_de": "Im stabilen Energie-Topf werden T0/T1 vorrangig bedient; T2 ist auf den Core-Cap begrenzt, der Überschuss wird an T0/T1 im selben Segment umverteilt (100-%-Konservierung).",
+      "rule_en": "In the stable energy pot T0/T1 are served first; T2 is capped at the core cap and the excess is redistributed to T0/T1 in the same segment (100 % conservation)."
     }
   },
   "pillar_principle": {
@@ -541,7 +658,8 @@
         "pillar_id": "P1-S001",
         "units": 100,
         "signing_months": 3,
-        "contribution": "Grunddienstbarkeit/Erbbaurecht"
+        "contribution": "Grunddienstbarkeit/Erbbaurecht",
+        "tranche": "T0"
       },
       {
         "id": "c_ff_p1",
@@ -550,7 +668,8 @@
         "pillar_id": "P1-S002",
         "units": 80,
         "signing_months": 2,
-        "contribution": "Vorab-Kapazitätsabnahme"
+        "contribution": "Vorab-Kapazitätsabnahme",
+        "tranche": "T0"
       },
       {
         "id": "c_tso_p1",
@@ -559,7 +678,8 @@
         "pillar_id": "P1-S001",
         "units": 50,
         "signing_months": 4,
-        "contribution": "Netzanschluss-/Mitnutzung"
+        "contribution": "Netzanschluss-/Mitnutzung",
+        "tranche": "T0"
       },
       {
         "id": "c_land_alps",
@@ -568,7 +688,8 @@
         "pillar_id": "ALPS-S001",
         "units": 70,
         "signing_months": 5,
-        "contribution": "Grunddienstbarkeit/Erbbaurecht"
+        "contribution": "Grunddienstbarkeit/Erbbaurecht",
+        "tranche": "T0"
       },
       {
         "id": "c_public_alps",
@@ -577,7 +698,8 @@
         "pillar_id": "ALPS-S001",
         "units": 60,
         "signing_months": 10,
-        "contribution": "Bestandstrassen-Randstreifen/Bürgschaft"
+        "contribution": "Bestandstrassen-Randstreifen/Bürgschaft",
+        "tranche": "T1"
       },
       {
         "id": "c_bank_alps",
@@ -586,7 +708,8 @@
         "pillar_id": "ALPS-S002",
         "units": 40,
         "signing_months": 24,
-        "contribution": "Bau-Liquidität"
+        "contribution": "Bau-Liquidität",
+        "tranche": "T2"
       }
     ]
   },
@@ -671,7 +794,8 @@
         "pillar_id": "A6-SUD-S001",
         "units": 120,
         "signing_months": 2,
-        "contribution": "Grunddienstbarkeit/Erbbaurecht Stützenstandorte Achse"
+        "contribution": "Grunddienstbarkeit/Erbbaurecht Stützenstandorte Achse",
+        "tranche": "T0"
       },
       {
         "id": "c_b0_mb_anchor",
@@ -680,7 +804,8 @@
         "pillar_id": "SENG-WERK-S001",
         "units": 100,
         "signing_months": 1,
-        "contribution": "Werk Sengenthal/Teststrecke/Werk-Gleisanschluss/Vor-Kopf-Bau/Anker-Startfinanzierung"
+        "contribution": "Werk Sengenthal/Teststrecke/Werk-Gleisanschluss/Vor-Kopf-Bau/Anker-Startfinanzierung",
+        "tranche": "T0"
       },
       {
         "id": "c_b0_ff_harbor",
@@ -689,7 +814,8 @@
         "pillar_id": "NUE-HAFEN-S001",
         "units": 110,
         "signing_months": 2,
-        "contribution": "Vorab-Kapazitätsabnahme Container-Pendel Hafen/GVZ"
+        "contribution": "Vorab-Kapazitätsabnahme Container-Pendel Hafen/GVZ",
+        "tranche": "T0"
       },
       {
         "id": "c_b0_tso_axis",
@@ -698,7 +824,8 @@
         "pillar_id": "NUE-HAFEN-S001",
         "units": 60,
         "signing_months": 4,
-        "contribution": "Netzanschluss/Mitnutzung Energie-Topf am Hafen/GVZ"
+        "contribution": "Netzanschluss/Mitnutzung Energie-Topf am Hafen/GVZ",
+        "tranche": "T0"
       },
       {
         "id": "c_b0_public_axis",
@@ -707,7 +834,8 @@
         "pillar_id": "NUE-HAFEN-S001",
         "units": 55,
         "signing_months": 8,
-        "contribution": "Bestandstrassen-Randstreifen/Bürgschaft Bayern"
+        "contribution": "Bestandstrassen-Randstreifen/Bürgschaft Bayern",
+        "tranche": "T1"
       },
       {
         "id": "c_b0_ff_loop",
@@ -716,7 +844,8 @@
         "pillar_id": "FEUCHT-LOOP-S001",
         "units": 90,
         "signing_months": 3,
-        "contribution": "Loop-Anschluss und Mindestmenge Gewerbepark Feucht"
+        "contribution": "Loop-Anschluss und Mindestmenge Gewerbepark Feucht",
+        "tranche": "T0"
       },
       {
         "id": "c_b0_land_loop",
@@ -725,7 +854,8 @@
         "pillar_id": "FEUCHT-LOOP-S002",
         "units": 65,
         "signing_months": 5,
-        "contribution": "Grunddienstbarkeit/Erbbaurecht Loop-Station Gewerbepark"
+        "contribution": "Grunddienstbarkeit/Erbbaurecht Loop-Station Gewerbepark",
+        "tranche": "T0"
       },
       {
         "id": "c_b0_bank_axis",
@@ -734,7 +864,8 @@
         "pillar_id": "SENG-WERK-S001",
         "units": 45,
         "signing_months": 24,
-        "contribution": "Bau-Liquidität Vorzugsanteil/grüne Anleihe"
+        "contribution": "Bau-Liquidität Vorzugsanteil/grüne Anleihe",
+        "tranche": "T2"
       },
       {
         "id": "c_b0b_land_a3",
@@ -743,7 +874,8 @@
         "pillar_id": "A3-SENG-S001",
         "units": 85,
         "signing_months": 4,
-        "contribution": "Grunddienstbarkeit/Erbbaurecht Stützenstandorte A3-Ast"
+        "contribution": "Grunddienstbarkeit/Erbbaurecht Stützenstandorte A3-Ast",
+        "tranche": "T0"
       },
       {
         "id": "c_b0b_ff_regensburg",
@@ -752,7 +884,8 @@
         "pillar_id": "REGENSBURG-HAFEN-S001",
         "units": 95,
         "signing_months": 3,
-        "contribution": "Vorab-Kapazitätsabnahme Hafen Regensburg/Doppel-Hub"
+        "contribution": "Vorab-Kapazitätsabnahme Hafen Regensburg/Doppel-Hub",
+        "tranche": "T0"
       },
       {
         "id": "c_b0b_tso_regensburg",
@@ -761,7 +894,8 @@
         "pillar_id": "REGENSBURG-HAFEN-S001",
         "units": 45,
         "signing_months": 6,
-        "contribution": "Netzanschluss/Mitnutzung Energie-Topf Regensburg"
+        "contribution": "Netzanschluss/Mitnutzung Energie-Topf Regensburg",
+        "tranche": "T1"
       },
       {
         "id": "c_b0_highway_axis",
@@ -770,7 +904,8 @@
         "pillar_id": "A6-SUD-S001",
         "units": 70,
         "signing_months": 2,
-        "contribution": "Randstreifen/Bündelungsflächen A6/Südwesttangente + § 9 FStrG Anbauverbotszonen-Koordination"
+        "contribution": "Randstreifen/Bündelungsflächen A6/Südwesttangente + § 9 FStrG Anbauverbotszonen-Koordination",
+        "tranche": "T0"
       },
       {
         "id": "c_b0b_highway_a3",
@@ -779,7 +914,8 @@
         "pillar_id": "A3-SENG-S001",
         "units": 50,
         "signing_months": 3,
-        "contribution": "Randstreifen/Bündelungsflächen A3 + Wartungszugänge/Anprallschutz-Koordination"
+        "contribution": "Randstreifen/Bündelungsflächen A3 + Wartungszugänge/Anprallschutz-Koordination",
+        "tranche": "T0"
       }
     ],
     "logistics_roles": {

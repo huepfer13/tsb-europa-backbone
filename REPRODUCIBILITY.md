@@ -58,7 +58,7 @@ diff -q /tmp/opencode/uncertainty_check.json data/uncertainty_summary.json
 - `node --check`: 0 Fehler.
 - `build_power_umd.mjs --check`: Exit 0, keine Drift-Meldung (SHA-256-Präfix `540b3fa31364`).
 - `tests/power_simulation.test.mjs`: **15/15 pass** unter `0.018` und **15/15 pass** unter `0.030`.
-- `tests/cooperative_model.test.mjs`: **13/13 pass** (12 Fach-/Mutations-/Karten-Tests + Determinismus-CI-Gate).
+- `tests/cooperative_model.test.mjs`: **14/14 pass** (12 Fach-/Mutations-/Karten-Tests + Tranchen-/Anti-Finanzhai-Test inkl. Fault-Injection + Determinismus-CI-Gate).
 - `scripts/check_provenance.py`: Exit 0 –
   `Quellen: 27 | referenziert: 27 | verwaist: 0 | ungenutzt: 0`,
   `Baulos-0-Geometrien valide: 3/3 | pilot_only getrennt: True | Regel-CAPEX: 22.5`,
@@ -99,13 +99,26 @@ Die Audit-Metadaten im Offline-Lauf weisen `reference_flow_type = "cbpf"` und
 - Güter-Topf netto `G_netto = 110.544` Mio. €, Energie-Topf netto `E_netto = 19.950` Mio. €,
   gesamt `130.494` Mio. € (Topf-/Pool-Konservierung, Residuum `0`).
 - Netzpool `45.6729` Mio. € (35 % Zwei-Stufen-Pool); Direktanteile 65 %.
-- Segmente: `P1` direkt `56.430465` Mio. €, Solidarität `−3.104328` Mio. €, Gesamtauszahlung
-  `83.711772` Mio. €; `ALPS` direkt `28.390635` Mio. €, Solidarität `+3.104328` Mio. €,
-  Gesamtauszahlung `46.782228` Mio. €.
+- Segmente: `P1` direkt `56.430465` Mio. €, Solidarität `−2.032169` Mio. €, Gesamtauszahlung
+  `84.783931` Mio. €; `ALPS` direkt `28.390635` Mio. €, Solidarität `+2.032169` Mio. €,
+  Gesamtauszahlung `45.710069` Mio. €.
+- **Tranchen-Staffel (`tranches`):** `T0 = 1.50`, `T1 = 1.25`, `T2 = 1.00`; effektive Punkte
+  `P_eff = P_basis × f_Akteur × m_tranche` (Basis inkl. `early_bonus`), normiert über
+  `Σ P_eff`; dadurch exakt 100-%-Topf-/Pool-Konservierung. Referenzfixture: `P1`-Beiträge
+  `T0`, `c_public_alps` `T1`, `c_bank_alps` `T2`; Max Bögl in Baulos 0 `T0` (`1.5`),
+  `c_b0_public_axis` `T1` (`1.25`), `c_b0_bank_axis` `T2` (`1.0`).
+- **Anti-Finanzhai-Regeln (`anti_takeover_rules`):** Transfer-Reset (T0/T1-Bonus
+  personengebunden, Mindesthaltedauer 10/7 J., bei Verkauf an Dritte `m = 1.00`),
+  SCE-Stimmrechtsdeckel (1 Mitglied/1 Stimme bzw. max. 5 Stimmen nach Art. 59 SCE-VO,
+  kein T2-Durchgriff), Cashflow-Vorrang (T0/T1 zuerst im Energie-Topf; T2 Core-Cap 10 % des
+  direkten Energie-Topfs je Segment, Überschuss pro rata an T0/T1).
 - `guard.ok = true`; alle Invarianten (eindeutige Ledger-Disposition, einmalige Nutzung,
   Topf-/Pool-Konservierung, Poolgrenzen, Nichtnegativität, Open Access, Säulenprinzip,
-  Finanzierungstrennung) wahr. Fault-Injection (`ledger_double_count`, `pool_leak`,
-  `open_access_exclusive`) löst den Guard aus.
+  Finanzierungstrennung, `tranche_multiplier_valid`, `transfer_reset_enforced`,
+  `voting_cap_enforced`, `cashflow_precedence_enforced`) wahr. Fault-Injection
+  (`ledger_double_count`, `pool_leak`, `open_access_exclusive`,
+  `invalid_tranche_multiplier`, `negative_tranche_multiplier`,
+  `transfer_reset_violation`, `voting_cap_violation`, `core_cap_violation`) löst den Guard aus.
 
 ### 3.3 Baulos 0 – Nukleus Bayern (deterministische Referenzsegmente)
 
@@ -114,9 +127,9 @@ Aus `data/cooperative_model.json#baulos0_reference` (Segmente `B0_AXIS`, `B0_FEU
 
 | Segment | Netto-Erlös (Mio. €) | Direktanteil (Mio. €) | Poolbeitrag (Mio. €) | Gesamtauszahlung (Mio. €) | Solidarität (Mio. €) |
 |---|---:|---:|---:|---:|---:|
-| `B0_AXIS` | `64.2495` | `41.762175` | `22.487325` | `66.388412` | `+2.138912` |
-| `B0_FEUCHT_LOOP` | `26.0988` | `16.964220` | `9.134580` | `24.836193` | `−1.262607` |
-| `B0B_REGENSBURG` | `40.1457` | `26.094705` | `14.050995` | `39.269394` | `−0.876306` |
+| `B0_AXIS` | `64.2495` | `41.762175` | `22.487325` | `66.190524` | `+1.941024` |
+| `B0_FEUCHT_LOOP` | `26.0988` | `16.964220` | `9.134580` | `25.026762` | `−1.072038` |
+| `B0B_REGENSBURG` | `40.1457` | `26.094705` | `14.050995` | `39.276714` | `−0.868986` |
 
 Die Baulogistik (`data/cost_model.json#baulos0_logistics`) ist strikt `pilot_only` und
 `regular_network_capex_untouched = true`; die Regel-CAPEX (`22.5` Mio. €/km Default) bleibt
@@ -191,8 +204,9 @@ deployt nur bei Erfolg:
 2. `node --check` für alle Produktions-, Skript- und Test-JS/MJS-Dateien.
 3. `node scripts/build_power_umd.mjs --check` (Core/UMD-Drift).
 4. `python3 scripts/check_provenance.py` (Quellen, Annahmen, Pilot-Trennung, Geometrie, M1).
-5. `node --test tests/cooperative_model.test.mjs` (SCE, Anti-Double-Counting, Baulos 0,
-   additiver Kartenvertrag, 7-Sprachen-Key-Parität).
+5. `node --test tests/cooperative_model.test.mjs` (SCE, Anti-Double-Counting, Tranchen-Staffel
+   und Anti-Finanzhai-Fault-Injection, Baulos 0, additiver Kartenvertrag,
+   7-Sprachen-Key-Parität).
 6. `node --test tests/power_simulation.test.mjs` mit `COUPLING_DISCOUNT_RATE=0.018` und
    `0.030`, inkl. `coupling-rent-audit-*.json` und `double_counting_guard_ok`.
 7. Kopplungsrenten-Identität, Zerlegung, Diskontsatz-Delta und Monotonie aus den
