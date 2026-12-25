@@ -2187,7 +2187,7 @@
         "schema_version": "1.0",
         "uncertainty_summary_sha256": "3386c041ec57face340eb952df7b305f510f8633bcfb5466c18fdc2dc9008c8e",
         "commit_sha": "c50c498",
-      "power_umd_sha256": "f37db625c2195a0c52139f9c1801d23352bccb53c247b72dae98f8673a85ad43",
+      "power_umd_sha256": "4b0da535cce961296a291ebff612e7cd847147fdcfc9a2d3320be7cac77b6a51",
         "chart_series_path": "data/chart_series.json",
         "chart_svg_dir": "assets/charts",
         "note": "P0 deterministischer Chart-Export; check_provenance.py prueft Schema-, SHA-256- und Header-Gleichheit."

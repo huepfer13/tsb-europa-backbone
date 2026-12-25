@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -1052,10 +1053,18 @@ test('route_variants_flag_unverified_h2_and_length_delta', () => {
   for (const id of ['P1-B', 'P2-B', 'P3-B']) {
     const v = rv.variants.find((x) => x.id === id);
     assert.ok(v, id);
-    assert.equal(v.geometry_status, 'illustrative_contour_sketch_without_dem_gis');
-    assert.equal(v.dem_gis_validated, false);
-    const delta = v.geometry_length_km - v.length_km;
-    assert.ok(Math.abs(delta) > 0.05, `${id}: Längendelta muss offen ausgewiesen bleiben`);
+    // v1.3.0 B1: DEM/GIS-Profil verifiziert (EU-DEM 25 m); H2 bleibt dennoch offene Forschungsfrage.
+    assert.equal(v.dem_gis_validated, true);
+    assert.equal(v.geometry_status, 'dem_gis_validated_profile');
+    assert.ok(typeof v.dem_profile_length_km === 'number');
+    assert.ok(typeof v.max_gradient_pct === 'number');
+    assert.ok(v.dem_profile_provenance && /EU-DEM/.test(v.dem_profile_provenance.source));
+    const delta = v.dem_profile_length_km - v.nominal_length_km;
+    assert.ok(Math.abs(delta) > 0.05, `${id}: DEM-Laengendelta muss offen ausgewiesen bleiben`);
+    const prof = readJson(`data/dem_profiles/${id}.json`);
+    assert.equal(prof.validated, true);
+    assert.equal(prof._fixture.is_test_stub, false);
+    assert.ok(prof.points.length > 50);
   }
 });
 
@@ -1074,4 +1083,55 @@ test('n1_reporting_distinguishes_topology_from_capacity_reserve', () => {
   const hw = readJson('data/highways.json');
   assert.ok(hw.every((h) => /Modellannahme/.test(h.assumptions_status || '')));
   assert.ok(hw.every((h) => /heuristisch/i.test(h.live_damping_heuristic || '')));
+});
+
+test('v13_b1_geometry_baselines_and_highway_coverage_ledger', () => {
+  const rv = readJson('data/route_variants.json');
+  assert.equal(rv.msf_corridor_km, 3720);
+  assert.equal(rv.geometry_baselines.msf_corridor_km, 3720);
+  for (const v of rv.variants) {
+    assert.ok('nominal_length_km' in v, `${v.id}: nominal_length_km fehlt`);
+    assert.ok('dem_profile_length_km' in v, `${v.id}: dem_profile_length_km fehlt`);
+    if (v.dem_gis_validated === true) assert.ok(v.dem_profile_length_km != null);
+  }
+  const hw = readJson('data/highways.json');
+  assert.equal(hw.length, 18);
+  for (const h of hw) {
+    assert.ok(h.coverage_source && h.coverage_source.trim().length > 0, `${h.id}: coverage_source fehlt`);
+    assert.ok(['measured_damping_heuristic_mapping', 'model_extrapolation'].includes(h.coverage_mode), `${h.id}: coverage_mode`);
+    assert.ok(Array.isArray(h.damping_sensitivity_band_pct));
+  }
+  assert.equal(hw.filter((h) => h.coverage_mode === 'measured_damping_heuristic_mapping').length, 9);
+  assert.equal(hw.filter((h) => h.coverage_mode === 'model_extrapolation').length, 9);
+  const res = runStage(5);
+  assert.equal(res.live_damping_semantics.measured_corridors, 9);
+  assert.equal(res.live_damping_semantics.extrapolated_corridors, 9);
+  assert.deepEqual(res.live_damping_semantics.extrapolation_sensitivity_band_pct, [-15, 15]);
+});
+
+test('dem_profile_importer_fail_closed_and_fixture_guard', () => {
+  const script = path.join(ROOT, 'scripts/import_dem_profile.py');
+  const fixture = path.join(ROOT, 'tests/fixtures/dem_profile_stub.json');
+  const tmpRv = path.join('/tmp/opencode', 'route_variants_importer_test.json');
+  fs.writeFileSync(tmpRv, fs.readFileSync(path.join(ROOT, 'data/route_variants.json')));
+  // 1) Test-Fixture ohne Flag -> Exit 1 (fail closed)
+  assert.throws(() => execFileSync('python3', [script, fixture, '--route-variants', tmpRv], { stdio: 'pipe' }));
+  // 2) Fixture mit --allow-test-stub im Temp-Target -> Schema OK, Produktion unberuehrt
+  execFileSync('python3', [script, fixture, '--allow-test-stub', '--route-variants', tmpRv], { stdio: 'pipe' });
+  const imported = JSON.parse(fs.readFileSync(tmpRv, 'utf8'));
+  const p1b = imported.variants.find((v) => v.id === 'P1-B');
+  assert.equal(p1b.dem_gis_validated, true);
+  assert.equal(p1b.dem_profile_length_km, 124.5);
+  assert.equal(p1b.max_gradient_pct, 4.2);
+  assert.equal(p1b.min_radius_m, 450);
+  const prod = readJson('data/route_variants.json');
+  const prodP1b = prod.variants.find((v) => v.id === 'P1-B');
+  assert.equal(prodP1b.dem_gis_validated, true);
+  assert.ok(prodP1b.dem_profile_length_km > 150 && prodP1b.dem_profile_length_km < 180, 'Produktionsprofil P1-B bleibt unveraendert');
+  // 3) Negativfall validated=false -> Exit 1
+  const badPath = '/tmp/opencode/bad_profile.json';
+  const bad = JSON.parse(fs.readFileSync(fixture, 'utf8'));
+  bad.validated = false;
+  fs.writeFileSync(badPath, JSON.stringify(bad));
+  assert.throws(() => execFileSync('python3', [script, badPath, '--allow-test-stub', '--route-variants', tmpRv], { stdio: 'pipe' }));
 });

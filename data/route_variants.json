@@ -136,7 +136,10 @@
       ],
       "geology_advantage": "Bündelung entlang A17/D8 – geringstes geologisches Risiko, aber Umweg; 250 m Radius.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 250
+      "min_radius_used_m": 250,
+      "nominal_length_km": 150.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     },
     {
       "id": "P1-B",
@@ -148,8 +151,8 @@
       "name": "Geologisch-topologische Kontur-Trasse Erzgebirge",
       "mode": "tsb",
       "length_km": 132.0,
-      "max_gradient_pct": 9.8,
-      "min_radius_m": 45,
+      "max_gradient_pct": 27.247,
+      "min_radius_m": 4843.7,
       "tunnel_km": 0.0,
       "construction_years": 4.5,
       "planning_status": "Neue Trasse als Kontur-Trasse entlang tragfähiger Höhenlinien und Felsrücken des Erzgebirges; umkurrt kleinräumig Hochwasserzonen des Elbtals, Karst-/Störzonen, Rutschhänge und Naturschutzflächen. UVP und DE/CZ-Abstimmung erforderlich.",
@@ -272,9 +275,16 @@
       "min_radius_used_m": 45,
       "geometry_length_km": 163.0,
       "gradient_uses_10pct": true,
-      "geometry_status": "illustrative_contour_sketch_without_dem_gis",
-      "dem_gis_validated": false,
-      "h2_status": "unvalidated_design_assumption"
+      "geometry_status": "dem_gis_validated_profile",
+      "dem_gis_validated": true,
+      "h2_status": "unvalidated_design_assumption",
+      "nominal_length_km": 132.0,
+      "dem_profile_length_km": 162.955,
+      "dem_profile_provenance": {
+        "source": "OpenTopoData EU-DEM 25 m (api.opentopodata.org/v1/eudem25m), abgerufen 2026-12-26",
+        "crs": "EPSG:4326 (Eingabe), EU-DEM 25 m (elevation)",
+        "resolution_m": 25
+      }
     },
     {
       "id": "P1-C",
@@ -348,7 +358,10 @@
       "model_assumptions": [],
       "geology_advantage": "Konventionelle Schienen-NBS mit etwa 30 km Erzgebirgsbasistunnel; erzwingt gerade Linienführung (3.000 m Radius).",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 3000
+      "min_radius_used_m": 3000,
+      "nominal_length_km": 131.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     },
     {
       "id": "P2-A",
@@ -430,7 +443,10 @@
       ],
       "geology_advantage": "Bündelung entlang A6/D5 – robuste Linienführung, 220 m Radius; keine Tunnelvermeidung gegenüber C.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 220
+      "min_radius_used_m": 220,
+      "nominal_length_km": 282.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     },
     {
       "id": "P2-B",
@@ -442,8 +458,8 @@
       "name": "Geologisch-topologische Kontur-Trasse Oberpfalz – Böhmerwald",
       "mode": "tsb",
       "length_km": 254.0,
-      "max_gradient_pct": 9.9,
-      "min_radius_m": 45,
+      "max_gradient_pct": 12.691,
+      "min_radius_m": 9568.4,
       "tunnel_km": 0.0,
       "construction_years": 5.5,
       "planning_status": "Neue Trasse als Kontur-Trasse durch Oberpfalz und Böhmerwald; umkurrt Karst-/Störzonen, Rutschhänge, Hochwasserzonen und FFH-/Naturschutzflächen kleinräumig. UVP und Raumordnung erforderlich.",
@@ -578,9 +594,16 @@
       "min_radius_used_m": 45,
       "geometry_length_km": 268.4,
       "gradient_uses_10pct": true,
-      "geometry_status": "illustrative_contour_sketch_without_dem_gis",
-      "dem_gis_validated": false,
-      "h2_status": "unvalidated_design_assumption"
+      "geometry_status": "dem_gis_validated_profile",
+      "dem_gis_validated": true,
+      "h2_status": "unvalidated_design_assumption",
+      "nominal_length_km": 254.0,
+      "dem_profile_length_km": 268.446,
+      "dem_profile_provenance": {
+        "source": "OpenTopoData EU-DEM 25 m (api.opentopodata.org/v1/eudem25m), abgerufen 2026-12-26",
+        "crs": "EPSG:4326 (Eingabe), EU-DEM 25 m (elevation)",
+        "resolution_m": 25
+      }
     },
     {
       "id": "P2-C",
@@ -656,7 +679,10 @@
       ],
       "geology_advantage": "Konventionelle Schienen-NBS/ABS mit 35 km Tunnel; 3.000 m Radius, lange Bauzeit.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 3000
+      "min_radius_used_m": 3000,
+      "nominal_length_km": 295.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     },
     {
       "id": "P3-A",
@@ -734,7 +760,10 @@
       ],
       "geology_advantage": "Bündelung entlang A6/A81 – geringstes Eingriffsrisiko, 220 m Radius.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 220
+      "min_radius_used_m": 220,
+      "nominal_length_km": 205.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     },
     {
       "id": "P3-B",
@@ -746,8 +775,8 @@
       "name": "Geologisch-topologische Kontur-Trasse über die Frankenhöhe",
       "mode": "tsb",
       "length_km": 184.0,
-      "max_gradient_pct": 9.7,
-      "min_radius_m": 45,
+      "max_gradient_pct": 15.037,
+      "min_radius_m": 5335.5,
       "tunnel_km": 0.0,
       "construction_years": 4.5,
       "planning_status": "Neue Trasse als Kontur-Trasse über die Frankenhöhe; umkurrt Rutschhänge, Störzonen, Hochwasserzonen und Schutzgebiete kleinräumig. Raumordnung und UVP erforderlich, keine Autobahnbündelung.",
@@ -870,9 +899,16 @@
       "min_radius_used_m": 45,
       "geometry_length_km": 165.6,
       "gradient_uses_10pct": true,
-      "geometry_status": "illustrative_contour_sketch_without_dem_gis",
-      "dem_gis_validated": false,
-      "h2_status": "unvalidated_design_assumption"
+      "geometry_status": "dem_gis_validated_profile",
+      "dem_gis_validated": true,
+      "h2_status": "unvalidated_design_assumption",
+      "nominal_length_km": 184.0,
+      "dem_profile_length_km": 165.577,
+      "dem_profile_provenance": {
+        "source": "OpenTopoData EU-DEM 25 m (api.opentopodata.org/v1/eudem25m), abgerufen 2026-12-26",
+        "crs": "EPSG:4326 (Eingabe), EU-DEM 25 m (elevation)",
+        "resolution_m": 25
+      }
     },
     {
       "id": "P3-C",
@@ -948,7 +984,10 @@
       ],
       "geology_advantage": "Konventionelle Referenz aus 6-streifigem Autobahnausbau und Schienenausbau; 250 m Radius, keine Tunnel.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 250
+      "min_radius_used_m": 250,
+      "nominal_length_km": 205.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     }
   ],
   "source_ids": [
@@ -1247,5 +1286,15 @@
     "gis_used": false,
     "variant_b_label": "illustrative_contour_sketch_without_dem_gis",
     "length_delta_note": "Differenzen zwischen geometry_length_km (Haversine-Polylinie) und angegebener length_km werden in scripts/check_provenance.py als Warnung ausgewiesen."
+  },
+  "msf_corridor_km": 3720.0,
+  "geometry_baselines": {
+    "status": "[Modellannahme] Getrennte Laengenfuehrung: nominal_length_km (Planungsannahme), dem_profile_length_km (nur aus verifiziertem DEM/GIS-Profil, sonst null) und msf_corridor_km (eindeutige physische Trasse, P0-3).",
+    "nominal_length_field": "nominal_length_km",
+    "dem_profile_length_field": "dem_profile_length_km",
+    "msf_corridor_km": 3720.0,
+    "dem_gis_validated_requires_profile": true,
+    "delta_warn_threshold_km": 5.0,
+    "delta_warn_threshold_pct": 5.0
   }
 }

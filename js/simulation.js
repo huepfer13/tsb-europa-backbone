@@ -850,7 +850,10 @@
         mode: 'heuristic_coverage',
         covered_motorways_de: 13,
         covered_corridors: '9/18',
-        note: 'Live-Daempfung ist eine unkalibrierte Heuristik, keine Verkehrslagenprognose.'
+        measured_corridors: 9,
+        extrapolated_corridors: 9,
+        extrapolation_sensitivity_band_pct: [-15, 15],
+        note: '9 Korridore mit heuristisch gemappter Live-Daempfung (13 DE-Autobahnen); 9 Korridore Modell-Extrapolation mit Sensitivitaetsband +/-15 % (kein Korridor ohne coverage_source).'
       },
       nuts_pull_label: 'illustrative_heuristic',
       hypotheses_status: {
