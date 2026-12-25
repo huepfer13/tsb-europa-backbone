@@ -425,6 +425,70 @@
         "alegro_gw": 1.0,
         "inelfe_gw": 2.0
       }
+    },
+    {
+      "id": "src_23",
+      "type": "primary",
+      "title": "Connecting Europe Facility (CEF) – CINEA Guide on economic appraisal for CEF-T transport projects",
+      "publisher": "CINEA / European Commission",
+      "date": "2022-07-11",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/cef/guidance/cinea-guidance-on-economic-appraisal_cef-t_en.pdf",
+      "additional_urls": [],
+      "claims": "CEF-T-Leitfaden zur ökonomischen Bewertung: inkrementelle Analyse mit Fakten- und Kontrafaktualszenario, ENPV/ERR, nachvollziehbarer Diskontsatz und Referenzzeitraum; Checkliste für Abweichungen.",
+      "values": {
+        "economic_discount_rate_benchmark_pct": 3.0,
+        "financial_discount_rate_benchmark_pct": 4.0
+      }
+    },
+    {
+      "id": "src_24",
+      "type": "primary",
+      "title": "EC Guide to Cost-Benefit Analysis of Investment Projects / Economic Appraisal Vademecum 2021–2027",
+      "publisher": "European Commission (DG REGIO)",
+      "date": "2021-09",
+      "url": "https://ec.europa.eu/regional_policy/sources/guides/vademecum_2127/vademecum_2127_en.pdf",
+      "additional_urls": [
+        "https://ec.europa.eu/regional_policy/en/information/publications/guides/2019/guide-to-cost-benefit-analysis-of-investment-projects"
+      ],
+      "claims": "Ökonomische Projektbewertung mit ENPV, ERR und B/C-Verhältnis; Referenz-Diskontsätze: 3 % ökonomisch, 4 % finanziell (Abweichungen begründen).",
+      "values": {
+        "economic_discount_rate_pct": 3.0,
+        "financial_discount_rate_pct": 4.0
+      }
+    },
+    {
+      "id": "src_25",
+      "type": "primary",
+      "title": "ENTSO-E TYNDP 2024 – CBA Implementation Guidelines & Scenarios Methodology Report",
+      "publisher": "ENTSO-E / ENTSOG",
+      "date": "2025-01-28",
+      "url": "https://eepublicdownloads.blob.core.windows.net/public-cdn-container/tyndp-documents/TYNDP2024/forconsultation/CBA_Implementation_Guidelines.pdf",
+      "additional_urls": [
+        "https://2024.entsos-tyndp-scenarios.eu/scenarios-methodology-report"
+      ],
+      "claims": "DC-Lastfluss mit PTDF-Sensitivitätsfaktoren ist zulässig, wenn AC zu komplex ist; (N-1)-Überlastungen >100 % begründen Redispatch; EENS wird per Monte-Carlo (z. B. 35 Klimajahre × 15 Ausfallmuster = 525 Jahre) und VoLL monetarisiert.",
+      "values": {
+        "mc_climate_years": 35,
+        "mc_outage_patterns": 15,
+        "mc_years_total": 525
+      }
+    },
+    {
+      "id": "src_26",
+      "type": "primary",
+      "title": "Latest Evidence on Induced Travel Demand: An Evidence Review (DfT, May 2018)",
+      "publisher": "UK Department for Transport / WSP",
+      "date": "2018-05",
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/TR010044-001512-wsp-2018-latest-evidence-on-induced-travel-demand-an-evidence-review-6791-7.pdf",
+      "additional_urls": [],
+      "claims": "Induzierte Nachfrage als Mehrverkehr durch Kapazitätserhöhung; Kapazitätselastizität auf Netzebene ca. 0,2 (10 % mehr Kapazität → 1–4 % induzierter Verkehr), langfristige VMT-Elastizität ca. 0,16–0,19.",
+      "values": {
+        "capacity_elasticity_central": 0.2,
+        "capacity_induced_range_pct": [
+          1,
+          4
+        ]
+      }
     }
   ]
 }

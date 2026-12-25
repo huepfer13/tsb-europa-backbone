@@ -149,7 +149,11 @@
     "src_19": "DE",
     "src_20": "EN",
     "src_21": "DE",
-    "src_22": "EN"
+    "src_22": "EN",
+    "src_23": "EN",
+    "src_24": "EN",
+    "src_25": "EN",
+    "src_26": "EN"
   },
   "sourceContext": {
     "src_01": "TSB Cargo: bis 150 km/h (Rekord 181 km/h, Chengdu 2024), bis 10 % Steigung, 45 m Mindestradius, bis 180 Container/h und Richtung im 20-s-Takt, Energie…",
@@ -174,6 +178,372 @@
     "src_19": "[Modellannahme] Variante B folgt als geschwungene Kontur-Trasse tragfähigen Höhenlinien und Geländekanten, umkurrt kleinräumig Hochwasserzonen (z. B. …",
     "src_20": "Energy-Charts API ohne Key: public_power?country=de|cz|pl|fr|nl|at|ch (Wind/Solar GW) und cbet?country=de (Grenzflüsse); stündlicher power_snapshot mit Fallback.",
     "src_21": "Bundesnetzagentur/NEP: gerundete HGÜ-Baseline (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) und 380-kV-Kuppelleitungen; Netzmodellparameter sind [Modellannahme].",
-    "src_22": "ENTSO-E TYNDP: europäische Interkonnektoren (NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) und Grenzkuppelstellen."
+    "src_22": "ENTSO-E TYNDP: europäische Interkonnektoren (NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) und Grenzkuppelstellen.",
+    "src_23": "CINEA-Leitfaden: ENPV & Kontrafaktual",
+    "src_24": "EC-CBA-Leitfaden: 3 % Diskontsatz",
+    "src_25": "ENTSO-E TYNDP: PTDF, N-1, EENS",
+    "src_26": "DfT: induzierte Nachfrage, Elastizität ~0,2"
+  },
+  "powerNames": {
+    "hvdc_suedlink": {
+      "name": "SuedLink (Brunsbüttel – Bergrheinfeld/Grainau)"
+    },
+    "hvdc_suedostlink": {
+      "name": "SuedOstLink (Wolmirstedt – Landshut/Isar, 2–4 GW)"
+    },
+    "hvdc_anord_ultranet": {
+      "name": "A-Nord / Ultranet (Nordsee – Osterath – Philippsburg)"
+    },
+    "hvdc_nordlink": {
+      "name": "NordLink (Büsum – Tonstad, NO)"
+    },
+    "hvdc_norned": {
+      "name": "NorNed (Eemshaven, NL – Fedafjord, NO)"
+    },
+    "hvdc_baltic_cable": {
+      "name": "Baltic Cable (Lübeck – Arrie, SE)"
+    },
+    "hvdc_alegro": {
+      "name": "ALEGrO (Oberzier – Lixhe, BE)"
+    },
+    "hvdc_inelfe": {
+      "name": "INELFE (Baixas, FR – Santa Llogaia, ES)"
+    },
+    "ac_de_pl": {
+      "name": "380-kV-Grenzkupplung DE–PL (Eisenhüttenstadt – Plewiska)"
+    },
+    "ac_de_cz": {
+      "name": "380-kV-Grenzkupplung DE–CZ (Etzenricht – Hradec)"
+    },
+    "ac_de_at": {
+      "name": "380-kV-Grenzkupplung DE–AT (Simbach – Pocking)"
+    },
+    "ac_de_nl": {
+      "name": "380-kV-Grenzkupplung DE–NL (Emmerich – Meeden)"
+    },
+    "ac_de_fr": {
+      "name": "380-kV-Grenzkupplung DE–FR (Kehl – Strasbourg)"
+    },
+    "ac_de_ch": {
+      "name": "380-kV-Kupplung DE–CH (Tiengen – Laufenburg)"
+    },
+    "ac_cz_pl": {
+      "name": "380-kV-Kupplung CZ–PL (Nošovice – Wielopole)"
+    },
+    "ac_cz_at": {
+      "name": "380-kV-Kupplung CZ–AT (Slavětice – Dürnrohr)"
+    },
+    "ac_at_it": {
+      "name": "380-kV-Kupplung AT–IT (Lienz – Soverzene)"
+    },
+    "ac_at_hu": {
+      "name": "380-kV-Kupplung AT–HU (Wien – Győr)"
+    },
+    "ac_ch_it": {
+      "name": "380-kV-Kupplung CH–IT (Airolo – Rondissone)"
+    },
+    "ac_ch_fr": {
+      "name": "380-kV-Kupplung CH–FR (Bassecourt – Mambelin)"
+    },
+    "ac_fr_be": {
+      "name": "380-kV-Kupplung FR–BE (Avelin – Mouscron)"
+    },
+    "ac_be_nl": {
+      "name": "380-kV-Kupplung BE–NL (Zandvliet – Rilland)"
+    },
+    "ac_be_de": {
+      "name": "380-kV-Kupplung BE–DE (Lixhe – Oberzier)"
+    },
+    "ac_dk_de": {
+      "name": "380-kV-Kupplung DK–DE (Kassø – Flensburg)"
+    },
+    "ac_dk_se": {
+      "name": "380-kV-Kupplung DK–SE (Kassø – Malmö)"
+    },
+    "ac_se_no": {
+      "name": "380-kV-Kupplung SE–NO (Hasle – Oslo)"
+    },
+    "ac_es_fr": {
+      "name": "380-kV-Kupplung ES–FR (Santa Llogaia – Baixas)"
+    },
+    "ac_hu_ro": {
+      "name": "380-kV-Kupplung HU–RO (Békéscsaba – Arad)"
+    },
+    "ac_hu_rs": {
+      "name": "380-kV-Kupplung HU–RS (Subotica – Sombor)"
+    },
+    "ac_ro_bg": {
+      "name": "380-kV-Kupplung RO–BG (Cernavodă – Dobrudja)"
+    },
+    "ac_rs_bg": {
+      "name": "380-kV-Kupplung RS–BG (Niš – Sofia)"
+    },
+    "ac_bg_gr": {
+      "name": "380-kV-Kupplung BG–GR (Blagoevgrad – Thessaloniki)"
+    },
+    "ac_ro_rs": {
+      "name": "380-kV-Kupplung RO–RS (Porțile de Fier – Đerdap)"
+    },
+    "ac_de_n_e": {
+      "name": "380-kV-Backbone DE Nord–Ost"
+    },
+    "ac_de_n_w": {
+      "name": "380-kV-Backbone DE Nord–West"
+    },
+    "ac_de_w_s": {
+      "name": "380-kV-Backbone DE West–Süd"
+    },
+    "ac_de_e_s": {
+      "name": "380-kV-Backbone DE Ost–Süd"
+    },
+    "ac_pl_n_c": {
+      "name": "380-kV-Backbone PL Nord–Mitte"
+    },
+    "ac_it_n_s": {
+      "name": "380-kV-Backbone IT Nord–Süd"
+    },
+    "tsb_p1_drs_prg": {
+      "name": "TSB-HGÜ P1: Dresden–Prag (525 kV)"
+    },
+    "tsb_p4b_rtm_dui": {
+      "name": "TSB-HGÜ P4b: Rotterdam–Duisburg (525 kV)"
+    },
+    "tsb_p2_nue_prg": {
+      "name": "TSB-HGÜ P2: Nürnberg–Pilsen–Prag (525 kV)"
+    },
+    "tsb_p3_nue_str": {
+      "name": "TSB-HGÜ P3: Nürnberg–Stuttgart (525 kV)"
+    },
+    "tsb_z1_nue_drs": {
+      "name": "TSB-HGÜ Z1: Nürnberg–Dresden (525 kV)"
+    },
+    "tsb_z1_prg_vie": {
+      "name": "TSB-HGÜ Z1: Prag–Wien (525 kV)"
+    },
+    "tsb_z1_vie_nue": {
+      "name": "TSB-HGÜ Z1: Wien–Nürnberg (525 kV)"
+    },
+    "tsb_z3_lnz_muc": {
+      "name": "TSB-HGÜ Z1/Z3: Linz–München (525 kV)"
+    },
+    "tsb_z3_fra_dui": {
+      "name": "TSB-HGÜ Z3: Frankfurt–Duisburg (525 kV)"
+    },
+    "tsb_z3_dui_ham": {
+      "name": "TSB-HGÜ Z3: Duisburg–Hamburg (525 kV)"
+    },
+    "tsb_z10_vie_bud": {
+      "name": "TSB-HGÜ P9/Z10: Wien–Budapest (525 kV)"
+    },
+    "tsb_z10_vie_trs": {
+      "name": "TSB-HGÜ Z10: Wien–Triest (525 kV)"
+    },
+    "tsb_p7_ham_ber": {
+      "name": "TSB-HGÜ P7: Hamburg–Berlin (525 kV)"
+    },
+    "tsb_p7_ber_waw": {
+      "name": "TSB-HGÜ P7: Berlin–Warschau (525 kV)"
+    },
+    "tsb_p6_gdn_waw": {
+      "name": "TSB-HGÜ P6: Danzig–Warschau (525 kV)"
+    },
+    "tsb_z4_ber_brq": {
+      "name": "TSB-HGÜ Z4: Berlin–Brünn (525 kV)"
+    },
+    "tsb_z9_ktw_prg": {
+      "name": "TSB-HGÜ Z9: Kattowitz–Prag (525 kV)"
+    },
+    "tsb_z2_fra_bsl": {
+      "name": "TSB-HGÜ Z2: Frankfurt–Basel (525 kV)"
+    },
+    "tsb_z2_bsl_lys": {
+      "name": "TSB-HGÜ Z2: Basel–Lyon (525 kV)"
+    },
+    "tsb_p10_lys_trn": {
+      "name": "TSB-HGÜ P10: Lyon–Turin (525 kV)"
+    },
+    "tsb_z5_bsl_mil": {
+      "name": "TSB-HGÜ Z5: Basel–Mailand (525 kV)"
+    },
+    "tsb_z5_vrn_vie": {
+      "name": "TSB-HGÜ Z5: Verona–Wien (525 kV)"
+    },
+    "tsb_p5_bcn_mrs": {
+      "name": "TSB-HGÜ P5: Barcelona–Marseille (525 kV)"
+    },
+    "tsb_z6_par_fra": {
+      "name": "TSB-HGÜ Z6: Paris–Frankfurt (525 kV)"
+    },
+    "tsb_z8_mil_nap": {
+      "name": "TSB-HGÜ Z8: Mailand–Neapel (525 kV)"
+    },
+    "tsb_p9_bud_beg": {
+      "name": "TSB-HGÜ B3/P9: Budapest–Belgrad (525 kV)"
+    },
+    "tsb_b3_beg_sof": {
+      "name": "TSB-HGÜ B3: Belgrad–Sofia (525 kV)"
+    },
+    "tsb_b3_sof_pir": {
+      "name": "TSB-HGÜ B3: Sofia–Piräus (525 kV)"
+    },
+    "tsb_b4_bud_cnd": {
+      "name": "TSB-HGÜ B4: Budapest–Constanța (525 kV)"
+    },
+    "tsb_b4_cnd_sof": {
+      "name": "TSB-HGÜ B4: Constanța–Sofia (525 kV)"
+    },
+    "tsb_b5_brq_ktw": {
+      "name": "TSB-HGÜ B5: Brünn–Kattowitz (525 kV)"
+    },
+    "tsb_b6_fra_haj": {
+      "name": "TSB-HGÜ B6: Frankfurt–Lehrte (525 kV)"
+    },
+    "tsb_b8_par_dui": {
+      "name": "TSB-HGÜ B8: Paris–Duisburg (525 kV)"
+    },
+    "cv_sl_n": {
+      "name": "SuedLink – Brunsbüttel (DE Nord)"
+    },
+    "cv_sl_s": {
+      "name": "SuedLink – Bergrheinfeld/Grainau (DE Süd)"
+    },
+    "cv_sol_n": {
+      "name": "SuedOstLink – Wolmirstedt"
+    },
+    "cv_sol_s": {
+      "name": "SuedOstLink – Landshut/Isar"
+    },
+    "cv_anord_n": {
+      "name": "A-Nord/Ultranet – Nordsee/Wilhelmshaven"
+    },
+    "cv_ultranet_s": {
+      "name": "A-Nord/Ultranet – Philippsburg"
+    },
+    "cv_nordlink_de": {
+      "name": "NordLink – Büsum"
+    },
+    "cv_nordlink_no": {
+      "name": "NordLink – Tonstad (NO)"
+    },
+    "cv_norned_nl": {
+      "name": "NorNed – Eemshaven (NL)"
+    },
+    "cv_norned_no": {
+      "name": "NorNed – Fedafjord (NO)"
+    },
+    "cv_baltic_de": {
+      "name": "Baltic Cable – Lübeck-Herrenwyk"
+    },
+    "cv_baltic_se": {
+      "name": "Baltic Cable – Arrie (SE)"
+    },
+    "cv_alegro_de": {
+      "name": "ALEGrO – Oberzier"
+    },
+    "cv_alegro_be": {
+      "name": "ALEGrO – Lixhe (BE)"
+    },
+    "cv_inelfe_fr": {
+      "name": "INELFE – Baixas (FR)"
+    },
+    "cv_inelfe_es": {
+      "name": "INELFE – Santa Llogaia (ES)"
+    },
+    "cv_nue": {
+      "name": "Multi-Terminal-Konverter Nürnberg-Feucht"
+    },
+    "cv_drs": {
+      "name": "Multi-Terminal-Konverter Dresden-Friedrichstadt"
+    },
+    "cv_prg": {
+      "name": "Multi-Terminal-Konverter Praha-Uhříněves"
+    },
+    "cv_ham": {
+      "name": "Multi-Terminal-Konverter Hamburg CTA"
+    },
+    "cv_rtm": {
+      "name": "Multi-Terminal-Konverter Rotterdam Maasvlakte II"
+    },
+    "cv_gdn": {
+      "name": "Multi-Terminal-Konverter Baltic Hub Gdańsk"
+    },
+    "cv_vie": {
+      "name": "Multi-Terminal-Konverter WienCont / Wien Süd"
+    },
+    "cv_lys": {
+      "name": "Multi-Terminal-Konverter Lyon Vénissieux"
+    },
+    "cv_mil": {
+      "name": "Multi-Terminal-Konverter Milano Melzo"
+    },
+    "cv_str": {
+      "name": "Multi-Terminal-Konverter Stuttgart Kornwestheim"
+    },
+    "cv_haj": {
+      "name": "Multi-Terminal-Konverter MegaHub Lehrte"
+    },
+    "cv_dui": {
+      "name": "Multi-Terminal-Konverter Duisburg Logport"
+    },
+    "cv_fra": {
+      "name": "Multi-Terminal-Konverter Frankfurt Ost"
+    },
+    "cv_ber": {
+      "name": "Multi-Terminal-Konverter Berlin Süd / Großbeeren"
+    },
+    "cv_waw": {
+      "name": "Multi-Terminal-Konverter Warszawa-Praga"
+    },
+    "cv_ktw": {
+      "name": "Multi-Terminal-Konverter Sławków (Kattowitz)"
+    },
+    "cv_brq": {
+      "name": "Multi-Terminal-Konverter Brno-Heršpice"
+    },
+    "cv_lnz": {
+      "name": "Multi-Terminal-Konverter Linz-Stadthafen"
+    },
+    "cv_muc": {
+      "name": "Multi-Terminal-Konverter München-Riem"
+    },
+    "cv_bud": {
+      "name": "Multi-Terminal-Konverter BILK Budapest"
+    },
+    "cv_bsl": {
+      "name": "Multi-Terminal-Konverter Basel / Weil am Rhein"
+    },
+    "cv_trn": {
+      "name": "Multi-Terminal-Konverter Torino Orbassano"
+    },
+    "cv_trs": {
+      "name": "Multi-Terminal-Konverter Trieste Molo VII"
+    },
+    "cv_vrn": {
+      "name": "Multi-Terminal-Konverter Quadrante Europa Verona"
+    },
+    "cv_par": {
+      "name": "Multi-Terminal-Konverter Gennevilliers Paris"
+    },
+    "cv_mrs": {
+      "name": "Multi-Terminal-Konverter Marseille-Fos"
+    },
+    "cv_bcn": {
+      "name": "Multi-Terminal-Konverter Barcelona BEST"
+    },
+    "cv_nap": {
+      "name": "Multi-Terminal-Konverter Napoli / Nola"
+    },
+    "cv_beg": {
+      "name": "Multi-Terminal-Konverter Beograd Makiš"
+    },
+    "cv_sof": {
+      "name": "Multi-Terminal-Konverter Sofia-West"
+    },
+    "cv_pir": {
+      "name": "Multi-Terminal-Konverter Piraeus PCT"
+    },
+    "cv_cnd": {
+      "name": "Multi-Terminal-Konverter Constanța CSCT"
+    }
   }
 }

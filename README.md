@@ -177,6 +177,13 @@ gh run list --workflow=pages.yml --limit 3
 - **Datenschutz-Kurzhinweis:** Keine Cookies, kein Tracking, keine externen Kontaktformular-Drittanbieter. Hosting über GitHub Pages (Server-Logs), Kartenkacheln über Esri ArcGIS. Bei Kontaktaufnahme per E-Mail oder GitHub gelten die Bedingungen des jeweiligen Anbieters.
 - **Einordnung:** Unabhängiges, nicht-kommerzielles Open-Source-Forschungs- und Planungskonzept; keine offizielle Publikation von Max Bögl, DB InfraGO, der Autobahn GmbH des Bundes oder der Europäischen Union.
 
+
+## Wissenschaftliche Methodik & Unsicherheit (M1)
+
+- **`docs/08_Wissenschaftliche_Methodik_und_Unsicherheit.md`** (Root, `docs/de/08_…`, `docs/en/08_…`): Modell-Taxonomie (observed state / engineering design / scenario heuristics), Diskontsatz-Begründung (1,8 % vs. EC/CINEA 3 %), M2-Spezifikation für PTDF-DC-Netz, LODF/N-1, EENS/VoLL, `cbet`/`cbpf`-Snapshot und Kopplungsrente `ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`.
+- **`config/model_runs.json`** + **`scripts/run_uncertainty.py`**: Monte-Carlo-Pipeline (N = 10.000, Seed 20261225, Latin Hypercube + Gauß-Copula, Python-Standardbibliothek), reproduziert die Punktwerte aus `data/cost_model.json` (inkl. `all_on_with_risk_buffer` NKI −619,8 Mio. €) und erzeugt `data/uncertainty_summary.json` mit P10/P50/P90, `P(NKI>0)`, Break-even-Schwellen und Spearman-Treibern. Zweiter Lauf ist byte-identisch.
+- **Quellen `src_23`–`src_26`**: CINEA CEF-T-Leitfaden, EC CBA/Vademecum, ENTSO-E TYNDP 2024 CBA Guidelines & Scenarios Methodology, DfT (2018) Induced Travel Demand; in `data/sources.json` und `i18n/*/data_overlay.json` synchronisiert.
+
 ## Daten- und Modellhinweise
 
 - **Referenzkarte:** `reference_map.html` (aus `TSB Europa Backbone Karte.html`) diente als Koordinaten- und Strukturquelle für Terminals, Autobahnen, Rauten und Stufen. Sie bleibt lokal erhalten, wird aber weder versioniert noch deployt.

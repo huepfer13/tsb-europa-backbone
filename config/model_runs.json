@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0",
+  "title": "M1 Monte-Carlo-Unsicherheitsanalyse P1-Referenzkorridor (TSB Europa-Backbone)",
+  "seed": 20261225,
+  "n_samples": 10000,
+  "sampling": "latin_hypercube_mit_gaussian_copula (korrelierte Ränge, feste Permutation aus Seed)",
+  "corridor": "P1 Dresden–Prag, Variante A, 150 km, 2 Knoten, 60 Jahre",
+  "sources": [
+    "src_23",
+    "src_24",
+    "src_25",
+    "src_26",
+    "src_17",
+    "src_18"
+  ],
+  "variables": {
+    "capex_mio_per_km": {
+      "dist": "triangular",
+      "low": 18.0,
+      "mode": 22.5,
+      "high": 35.0,
+      "unit": "Mio. €/km",
+      "rationale": "Basis 22,5; Bandbreite 20–25 (src_12), dichter Bestand/kritische Kostenschätzung bis 30–35 (src_03)."
+    },
+    "opex_pct": {
+      "dist": "triangular",
+      "low": 1.6,
+      "mode": 2.2,
+      "high": 3.0,
+      "unit": "% des Netto-CAPEX p. a.",
+      "rationale": "Basissatz 2,2 % (src_14), Sensitivitätsband 1,6–3,0 %."
+    },
+    "mu_hvdc_factor": {
+      "dist": "triangular",
+      "low": 0.5,
+      "mode": 1.0,
+      "high": 1.5,
+      "unit": "Faktor auf 2,0 Mio. €/km",
+      "rationale": "HGÜ-Kofinanzierung 1,0–3,0 Mio. €/km (src_18)."
+    },
+    "shift_pct": {
+      "dist": "beta",
+      "alpha": 14.8,
+      "beta": 6.4,
+      "scale": 100.0,
+      "clip": [
+        0.2,
+        0.85
+      ],
+      "unit": "%",
+      "rationale": "Beta(14,8; 6,4): Mittel ca. 0,70, 90-%-Intervall ca. 0,50–0,82; Slider-Grenzen 20–85 %."
+    },
+    "route_price_ct_per_km": {
+      "dist": "triangular",
+      "low": 20.0,
+      "mode": 26.0,
+      "high": 35.0,
+      "unit": "ct/km",
+      "rationale": "Trassenpreis 20–35 ct/km; Vergleichsmaßstab Lkw-Maut 34,8 ct/km (src_07)."
+    },
+    "co2_price_eur_per_t": {
+      "dist": "triangular",
+      "low": 150.0,
+      "mode": 300.0,
+      "high": 400.0,
+      "unit": "€/t CO₂",
+      "rationale": "UBA-Klimakostensatz 300 €/t (src_08), Sensitivitätsband 150–400."
+    },
+    "discount_rate": {
+      "dist": "uniform",
+      "low": 0.018,
+      "high": 0.03,
+      "unit": "p. a.",
+      "rationale": "Rechner 1,8 % vs. EC/CINEA-Benchmark 3 % (src_23, src_24)."
+    },
+    "mu_pv_factor": {
+      "dist": "triangular",
+      "low": 0.8,
+      "mode": 1.0,
+      "high": 1.2,
+      "unit": "Faktor auf 1,0 MWp/km",
+      "rationale": "PV-Potenzial 0,8–1,2 MWp/km (src_18, src_01)."
+    },
+    "mu_fiber_factor": {
+      "dist": "triangular",
+      "low": 0.625,
+      "mode": 1.0,
+      "high": 1.75,
+      "unit": "Faktor auf 40.000 €/km/a",
+      "rationale": "Dark-Fiber-Pacht 25.000–70.000 €/km/a (src_18)."
+    }
+  },
+  "correlation_order": [
+    "capex_mio_per_km",
+    "opex_pct",
+    "mu_hvdc_factor",
+    "shift_pct",
+    "route_price_ct_per_km",
+    "co2_price_eur_per_t",
+    "discount_rate",
+    "mu_pv_factor",
+    "mu_fiber_factor"
+  ],
+  "correlation_matrix": [
+    [
+      1.0,
+      0.35,
+      0.25,
+      0.0,
+      0.1,
+      0.0,
+      0.1,
+      0.0,
+      0.0
+    ],
+    [
+      0.35,
+      1.0,
+      0.15,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.25,
+      0.15,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -0.35,
+      0.1,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.1,
+      0.0,
+      0.0,
+      -0.35,
+      1.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.2,
+      1.0,
+      0.0,
+      0.1,
+      0.0
+    ],
+    [
+      0.1,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      1.0,
+      0.05
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.05,
+      1.0
+    ]
+  ],
+  "scenarios": {
+    "base": {
+      "label": "Basis (reiner Verkehr, ohne Multi-Utility, ohne Risiko-Puffer)",
+      "pv": false,
+      "hvdc": false,
+      "fiber": false,
+      "risk_buffer": 1.0
+    },
+    "pv": {
+      "label": "nur PV-Erträge",
+      "pv": true,
+      "hvdc": false,
+      "fiber": false,
+      "risk_buffer": 1.0
+    },
+    "hvdc": {
+      "label": "nur HGÜ-Kofinanzierung",
+      "pv": false,
+      "hvdc": true,
+      "fiber": false,
+      "risk_buffer": 1.0
+    },
+    "fiber": {
+      "label": "nur Dark-Fiber-Pacht",
+      "pv": false,
+      "hvdc": false,
+      "fiber": true,
+      "risk_buffer": 1.0
+    },
+    "all_on": {
+      "label": "alle drei Multi-Utility-Optionen",
+      "pv": true,
+      "hvdc": true,
+      "fiber": true,
+      "risk_buffer": 1.0
+    },
+    "base_risk_buffer": {
+      "label": "Basis + 25 % Risiko-Puffer",
+      "pv": false,
+      "hvdc": false,
+      "fiber": false,
+      "risk_buffer": 1.25
+    },
+    "all_on_risk_buffer": {
+      "label": "alle drei Multi-Utility-Optionen + 25 % Risiko-Puffer",
+      "pv": true,
+      "hvdc": true,
+      "fiber": true,
+      "risk_buffer": 1.25
+    }
+  },
+  "deterministic_reference": "data/cost_model.json → computed_results",
+  "deterministic_checks": [
+    {
+      "scenario": "base",
+      "ref": "p1_reference_default",
+      "expected": {
+        "capex_net_mio_eur": "capex_mio_eur",
+        "simple_payback_years": "simple_payback_years",
+        "tco_tsb_60_mio_eur": "tco_tsb_60_mio_eur",
+        "nki_pv_60_mio_eur": "nki_pv_60_mio_eur"
+      }
+    },
+    {
+      "scenario": "all_on",
+      "ref": "multi_utility.all_on",
+      "expected": {
+        "capex_net_mio_eur": "capex_net_mio_eur",
+        "simple_payback_years": "simple_payback_years",
+        "tco_tsb_60_mio_eur": "tco_tsb_60_mio_eur",
+        "nki_pv_60_mio_eur": "nki_pv_60_mio_eur"
+      }
+    },
+    {
+      "scenario": "all_on_risk_buffer",
+      "ref": "multi_utility.all_on_with_risk_buffer",
+      "expected": {
+        "capex_net_mio_eur": "capex_net_mio_eur",
+        "simple_payback_years": "simple_payback_years",
+        "tco_tsb_60_mio_eur": "tco_tsb_60_mio_eur",
+        "nki_pv_60_mio_eur": "nki_pv_60_mio_eur"
+      }
+    }
+  ],
+  "output": "data/uncertainty_summary.json",
+  "notes": "Eigene Simulationsparameter sind [Modellannahme] (src_17, src_18, src_23–src_26). Monte-Carlo-Pfade sind Szenario-Wahrscheinlichkeiten unter Annahmen, keine frequentistischen Prognosen. PTDF/EENS/VoLL und Wardrop/Queuing bleiben M2."
+}

@@ -39,6 +39,7 @@ REQUIRED_DOCS = [
     "07_Stromverbund_und_HGUE_Simulation.md",
 ]
 REQUIRED_POWER_SOURCE_IDS = ["src_20", "src_21", "src_22"]
+REQUIRED_METHOD_SOURCE_IDS = ["src_23", "src_24", "src_25", "src_26"]
 GLOSSARY_LANGS = ["de", "en", "cs", "pl", "fr", "it", "nl"]
 OVERLAYS = ["ui.json", "paper.json", "data_overlay.json"]
 BANNED = ("TODO", "FIXME", "[TODO]", "TBD")
@@ -227,6 +228,9 @@ def main() -> int:
     missing_html = sorted(html_refs - source_ids)
     if missing_html:
         err(f"index.html referenziert unbekannte Quellen: {missing_html}")
+    missing_method_sources = sorted(set(REQUIRED_METHOD_SOURCE_IDS) - source_ids)
+    if missing_method_sources:
+        err(f"Methodik-Quellen fehlen in data/sources.json: {missing_method_sources}")
     missing_power_sources = sorted(set(REQUIRED_POWER_SOURCE_IDS) - source_ids)
     if missing_power_sources:
         err(f"data/sources.json: Pflichtquellen fehlen: {missing_power_sources}")
