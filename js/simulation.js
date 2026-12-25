@@ -838,6 +838,27 @@
       stageTitle: stageInfo.title,
       settings: settings,
       teuPerLkw: TEU_PER_LKW,
+      capacity_semantics: {
+        theoretical_upper_bound_lkw_per_day: 5760,
+        note: '[Modellannahme] 5.760 LKW-Aeq./Tag je Doppelspur ist theoretische Obergrenze (180 Container/h·Richtung × 24 h × 2 / 1,5 TEU) ohne Wartung, Stationszeiten und Ein-/Ausfaedeln; entspricht P0-1-Kapazitaetsdeckel.'
+      },
+      n1_semantics: {
+        label: 'topologische Ring-Konnektivitaet (topologische N-1-Konnektivitaet, keine kapazitative N-1-Sicherheit)',
+        capacity_reserve_note: 'Beispiel DRS|PRG Stufe 5: 627 von 12.508 LKW/Tag bedient, 11.881 gespillt; Restreserve wird offen ausgewiesen.'
+      },
+      live_damping_semantics: {
+        mode: 'heuristic_coverage',
+        covered_motorways_de: 13,
+        covered_corridors: '9/18',
+        note: 'Live-Daempfung ist eine unkalibrierte Heuristik, keine Verkehrslagenprognose.'
+      },
+      nuts_pull_label: 'illustrative_heuristic',
+      hypotheses_status: {
+        H1: 'anecdotal_question_requires_falsification',
+        H2: 'open_research_question_unvalidated_design_assumption',
+        H3: 'design_assumption_circular',
+        H4: 'design_assumption_circular'
+      },
       live: {
         enabled: settings.useLiveSnapshot,
         generatedAt: liveSnapshot ? liveSnapshot.generated_at || null : null,

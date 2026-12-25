@@ -1041,3 +1041,37 @@ test('chart_series_export_is_deterministic_and_matches_core', () => {
   assert.ok(m.nki_without_external_costs.p50 < m.nki_pv_60_mio_eur.p50);
   for (const k of ['p05', 'p25', 'p50', 'p75', 'p95']) assert.ok(Number.isFinite(m.nki_pv_60_mio_eur[k]));
 });
+
+test('route_variants_flag_unverified_h2_and_length_delta', () => {
+  const rv = readJson('data/route_variants.json');
+  assert.equal(rv.h2_assessment.hypothesis_status, 'open_research_question');
+  assert.equal(rv.h2_assessment.physical_validation, 'unvalidated');
+  assert.match(rv.h2_assessment.note, /3,9 g|Querbeschleunigung/);
+  assert.equal(rv.geometry_assessment.dem_used, false);
+  assert.equal(rv.geometry_assessment.gis_used, false);
+  for (const id of ['P1-B', 'P2-B', 'P3-B']) {
+    const v = rv.variants.find((x) => x.id === id);
+    assert.ok(v, id);
+    assert.equal(v.geometry_status, 'illustrative_contour_sketch_without_dem_gis');
+    assert.equal(v.dem_gis_validated, false);
+    const delta = v.geometry_length_km - v.length_km;
+    assert.ok(Math.abs(delta) > 0.05, `${id}: Längendelta muss offen ausgewiesen bleiben`);
+  }
+});
+
+test('n1_reporting_distinguishes_topology_from_capacity_reserve', () => {
+  const res = runStage(5);
+  assert.match(res.n1_semantics.label, /topologisch/);
+  assert.match(res.n1_semantics.label, /keine kapazitative/);
+  assert.match(res.n1_semantics.capacity_reserve_note, /627/);
+  assert.equal(res.capacity_semantics.theoretical_upper_bound_lkw_per_day, 5760);
+  assert.match(res.capacity_semantics.note, /theoretische Obergrenze/);
+  assert.equal(res.live_damping_semantics.mode, 'heuristic_coverage');
+  assert.equal(res.live_damping_semantics.covered_motorways_de, 13);
+  assert.equal(res.live_damping_semantics.covered_corridors, '9/18');
+  assert.equal(res.nuts_pull_label, 'illustrative_heuristic');
+  assert.equal(res.hypotheses_status.H2, 'open_research_question_unvalidated_design_assumption');
+  const hw = readJson('data/highways.json');
+  assert.ok(hw.every((h) => /Modellannahme/.test(h.assumptions_status || '')));
+  assert.ok(hw.every((h) => /heuristisch/i.test(h.live_damping_heuristic || '')));
+});

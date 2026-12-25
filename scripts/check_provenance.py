@@ -290,6 +290,18 @@ def main() -> int:
                     errors.append(f"Chart-Gate: unerwartete SVG-Dateien in assets/charts: {sorted(extras)}")
         except Exception as exc:
             errors.append(f"Chart-Gate: Fehler beim Pruefen der Chart-Artefakte: {exc}")
+    # P0-4: Geometrie-Laengendeltas als Warnung melden (ohne blinde Korrektur)
+    for v in (routes.get("variants") or []):
+        if isinstance(v, dict) and v.get("geometry_length_km") is not None and v.get("length_km") is not None:
+            delta = round(float(v["geometry_length_km"]) - float(v["length_km"]), 2)
+            if abs(delta) > 0.05:
+                warnings.append(f"Geometrie-Delta {v.get('id')}: geometry_length_km {v['geometry_length_km']} vs. length_km {v['length_km']} (Delta {delta:+.2f} km; Skizze ohne DEM/GIS)")
+    h2a = routes.get("h2_assessment") or {}
+    if h2a.get("hypothesis_status") != "open_research_question" or h2a.get("physical_validation") != "unvalidated":
+        errors.append("P0-4: route_variants.h2_assessment muss H2 als offene Forschungsfrage/unvalidierte Design-Annahme markieren")
+    ga = routes.get("geometry_assessment") or {}
+    if ga.get("dem_used") is not False or ga.get("gis_used") is not False:
+        errors.append("P0-4: route_variants.geometry_assessment muss DEM/GIS-Nutzung false markieren")
     print("=== Provenance-/Annahmen-Check ===")
     print(f"Quellen: {len(source_ids)} | referenziert: {len(used)} | verwaist: {len(broken)} | ungenutzt: {len(unused)}")
     print(f"Baulos-0-Geometrien valide: {valid_lines}/3 | pilot_only getrennt: {b0_cost.get('pilot_only') is True} | Regel-CAPEX: {reg_capex}")

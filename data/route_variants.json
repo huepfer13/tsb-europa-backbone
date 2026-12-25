@@ -271,7 +271,10 @@
       "tunnel_avoided_km": 30.0,
       "min_radius_used_m": 45,
       "geometry_length_km": 163.0,
-      "gradient_uses_10pct": true
+      "gradient_uses_10pct": true,
+      "geometry_status": "illustrative_contour_sketch_without_dem_gis",
+      "dem_gis_validated": false,
+      "h2_status": "unvalidated_design_assumption"
     },
     {
       "id": "P1-C",
@@ -574,7 +577,10 @@
       "tunnel_avoided_km": 35.0,
       "min_radius_used_m": 45,
       "geometry_length_km": 268.4,
-      "gradient_uses_10pct": true
+      "gradient_uses_10pct": true,
+      "geometry_status": "illustrative_contour_sketch_without_dem_gis",
+      "dem_gis_validated": false,
+      "h2_status": "unvalidated_design_assumption"
     },
     {
       "id": "P2-C",
@@ -863,7 +869,10 @@
       "tunnel_avoided_km": 0.0,
       "min_radius_used_m": 45,
       "geometry_length_km": 165.6,
-      "gradient_uses_10pct": true
+      "gradient_uses_10pct": true,
+      "geometry_status": "illustrative_contour_sketch_without_dem_gis",
+      "dem_gis_validated": false,
+      "h2_status": "unvalidated_design_assumption"
     },
     {
       "id": "P3-C",
@@ -1224,5 +1233,19 @@
         "economic_effect": "Beschleunigungsfähiger Bündelungskorridor mit reduziertem Klagerisiko; minimiert neue Landschaftszerschneidung, ohne Genehmigungsfreiheit zu behaupten"
       }
     ]
+  },
+  "h2_assessment": {
+    "status": "[Modellannahme] Unvalidierte Design-Annahme / offene technische Forschungsfrage",
+    "hypothesis_status": "open_research_question",
+    "physical_validation": "unvalidated",
+    "reference_origin": "Passagier-/Strassenbahn-Referenzwerte (src_01); nicht als TSB-Cargo-Spezifikation belegt.",
+    "note": "45 m Radius, 10 % Steigung und 150 km/h sind in Kombination physikalisch ungeprueft (bei 45 m/150 km/h ca. 3,9 g Querbeschleunigung; Hubleistung bei 10 % Steigung und 150 km/h offen). Keine DEM-/GIS-Trassierung vorhanden."
+  },
+  "geometry_assessment": {
+    "status": "[Modellannahme] Polylinien sind illustrative Skizzen ohne DEM-/GIS-Hoehenmodell",
+    "dem_used": false,
+    "gis_used": false,
+    "variant_b_label": "illustrative_contour_sketch_without_dem_gis",
+    "length_delta_note": "Differenzen zwischen geometry_length_km (Haversine-Polylinie) und angegebener length_km werden in scripts/check_provenance.py als Warnung ausgewiesen."
   }
 }
