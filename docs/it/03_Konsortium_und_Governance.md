@@ -1,0 +1,159 @@
+# TSB Europa-Backbone – Consorzio e governance
+
+> **Principio guida:** Una rete aperta per molti – l'infrastruttura appartiene a una società di gestione neutrale, la tecnologia proviene da Max Bögl, la domanda da caricatori e spedizionieri, la mano pubblica garantisce bene comune, finanziamento e autorizzazioni.
+
+## 1. Perché un consorzio?
+
+Un backbone merci europeo non è né un puro progetto infrastrutturale né un puro progetto tecnologico. Ha bisogno contemporaneamente di:
+
+- una **tecnologia** solida e vie di corsa standardizzate,
+- **domanda** sotto forma di impegni a lungo termine su volumi e qualità,
+- **raccordo** con ferrovia, vie navigabili, porti e strada,
+- **energia** in potenza sufficiente e a prezzi competitivi,
+- **autorizzazioni, superfici e co-finanziamento**,
+- **integrazione europea** in TEN-T e CEF nonché il coinvolgimento della Svizzera.
+
+Il consorzio raggruppa questi ruoli senza sovraccaricare singoli partner con il rischio complessivo. È concepito come **partenariato aperto**: nuovi caricatori, operatori, comuni e partner infrastrutturali possono aderire purché accettino le regole di governance e di accesso.
+
+## 2. Architettura del consorzio
+
+| Pilastro | Partner | Contributo principale | Ruolo nell'esercizio |
+|---|---|---|---|
+| Tecnologia e via di corsa | **Max Bögl** (TSB) e altri fornitori di sistemi | Via di corsa TSB, veicoli, automazione, procedure costruttive, **licenza Open Access** per la rete | Partner tecnologico; non gestore di rete esclusivo |
+| Domanda ed esercizio | **Grandi spedizionieri**, operatori logistici conto terzi, caricatori, operatori KV | Impegni a lungo termine su volumi, servizio e slot; esercizio di shuttle in accesso aperto | Clienti àncora e operatori autorizzati |
+| Ferrovia | **DB InfraGO**, **DB Cargo** e altre imprese ferroviarie | Collegamento ai corridoi TEN-T, terminal intermodali, infrastrutture di stazione e trasbordo, raccordi ferroviari | Partner della rete esistente; pianificazione congiunta dei nodi |
+| Strada | **Autobahn GmbH des Bundes** e autorità stradali subordinate | Dati su utilizzo, cantieri e corridoi; interfacce con aree di servizio e GVZ; monitoraggio dell'alleggerimento | Partner di osservazione e coordinamento, nessuna tratta concorrente |
+| Energia | **Fornitori di energia**, gestori di reti di trasmissione e distribuzione, produttori | Allacciamenti di rete, sottostazioni, PPA da fonti rinnovabili, accumuli, infrastruttura di ricarica ai terminal | Fornitore di energia e partner di rete |
+| Mano pubblica | **Stato federale, Länder, comuni**, Bayernhafen, regioni | Diritto di pianificazione, superfici, autorizzazioni, co-finanziamento, sviluppo dei siti, partecipazione dei cittadini | Abilitatore e co-socio |
+| UE e Svizzera | **Unione europea (TEN-T/CEF)**, **Confederazione Svizzera** | Co-finanziamento, governance di corridoio, standard transfrontalieri, collegamento a NEAT e ai terminal svizzeri | Partner strategici e co-finanziatori |
+| Standard e scienza | TÜV, Eisenbahn-Bundesamt, università, organismi di normazione | Prove di sicurezza, interoperabilità, bilancio di ciclo di vita ed emissioni, ricerca di accompagnamento | Organismo di verifica e consulenza |
+
+### 2.1 Max Bögl e Open Access
+
+Max Bögl introduce il **Transport System Bögl (TSB)** e mette a disposizione la tecnologia protetta senza discriminazioni. La **licenza Open Access** comprende:
+
+- l'uso delle interfacce di via di corsa e veicolo da parte della società di gestione,
+- l'ammissione di altri costruttori di veicoli e operatori a condizioni eque e trasparenti,
+- la divulgazione delle interfacce necessarie per esercizio, manutenzione e collegamento,
+- la separazione tra fornitura tecnologica ed esercizio di rete: Max Bögl può fornire prestazioni di costruzione e manutenzione, ma non decide sull'assegnazione delle tracce.
+
+La società di gestione resta neutrale. Società tecnologica e società di esercizio sono separate sul piano organizzativo e contabile, affinché non sorgano sovvenzioni incrociate o preferenze per offerte proprie.
+
+### 2.2 Grandi spedizionieri e caricatori
+
+Grandi spedizionieri, operatori logistici conto terzi e caricatori industriali garantiscono il carico. Portano volumi da relazioni esistenti, definiscono livelli di servizio (tempo di percorrenza, cadenza, dimensione della spedizione, trasparenza) e possono gestire shuttle propri nella rete aperta. In cambio ricevono opzioni di capacità a lungo termine e voce in capitolo nella pianificazione dell'offerta. La regola `<250-km-E-LKW` resta un consenso: le relazioni brevi restano al camion elettrico, TSB assume gli assi lunghi.
+
+### 2.3 DB InfraGO, DB Cargo e altre imprese ferroviarie
+
+La ferrovia non è un concorrente, bensì **raccordo e spina dorsale** per treni completi e merci alla rinfusa. DB InfraGO coordina il collegamento ai corridoi TEN-T, alle stazioni e ai punti di incrocio; DB Cargo e altre EVU gestiscono traffici di raccordo e di terminal. Standard comuni garantiscono il passaggio tra ferrovia e TSB presso un terminale intermodale (unità di carico, finestre di trasbordo, trasferimento dati). Il tunnel del Fehmarn Belt resta esclusivamente di competenza della ferrovia TEN-T.
+
+### 2.4 Autobahn GmbH des Bundes
+
+La Autobahn GmbH è un partner centrale per dati e coordinamento: le sue stazioni di conteggio, i dati sui cantieri e le previsioni di corridoio forniscono la base per il monitoraggio dell'alleggerimento. Le tratte TSB non vengono pianificate come sostituti delle autostrade, ma come ponti terrestri paralleli ed elevati che alleggeriscono relazioni selezionate. Una task force congiunta verifica i conflitti con opere, intersezioni e aree di servizio.
+
+### 2.5 Fornitori di energia
+
+L'esercizio è completamente elettrificato. I fornitori di energia garantiscono gli allacciamenti di rete per le sottostazioni, forniscono PPA da fonti rinnovabili e coordinano l'espansione con le fasi di sviluppo. Recupero energetico e gestione dei carichi aumentano l'efficienza del sistema; le congestioni di rete vengono inserite precocemente come criterio di localizzazione nella pianificazione delle tratte.
+
+### 2.6 Stato federale, Länder, comuni e regioni
+
+Lo Stato federale definisce il quadro giuridico, il sostegno e le priorità TEN-T. Länder e comuni governano superfici, diritti edilizi, sviluppo dei siti e partecipazione dei cittadini. Il **super-nodo Bayernhafen Nürnberg / GVZ & Gewerbepark Feucht** è un progetto congiunto di città e regione di Norimberga, Libero Stato di Baviera, Bayernhafen e consorzio. I comuni traggono vantaggio da meno camion in transito, nuove superfici logistiche e valore aggiunto – ma devono essere coinvolti precocemente nelle decisioni su tratte e nodi.
+
+### 2.7 UE TEN-T/CEF e Svizzera
+
+L'UE ancora il progetto ai corridoi TEN-T e consente il co-finanziamento tramite la **Connecting Europe Facility (CEF)** – in particolare per tratti transfrontalieri, piloti e nodi. La Svizzera è indispensabile per il corridoio Reno-Alpi, il nodo di Basilea, gli accessi NEAT e il collegamento delle Alpi occidentali (Lione–Torino). Un apposito **capitolo Svizzera** regola standard tecnici, compatibilità di scartamento/container (TSB circola indipendentemente dallo scartamento largo iberico), procedure autorizzative e integrazione dell'infrastruttura svizzera dei terminal e ferroviaria.
+
+## 3. Struttura di governance
+
+```
+Consorzio / assemblea dei portatori (caricatori, operatori, mano pubblica, tecnologia)
+        │
+        ├── Consiglio di sorveglianza (maggioranza indipendente, commissione benessere pubblico, finanze e sicurezza)
+        │
+        ├── TSB Europa Backbone GmbH (società neutrale per infrastruttura e rete)
+        │        ├── Mercato di tratte e slot (Open Access)
+        │        ├── Esercizio di rete, centrale di controllo, manutenzione, sicurezza
+        │        └── Società di terminal e nodi (per sito)
+        │
+        ├── Partner tecnologici e di costruzione (tra cui Max Bögl, fornitori di sistemi)
+        ├── Operatori e caricatori (contratto di accesso, livello di servizio)
+        └── Comitato consultivo: UE/TEN-T, Stato federale/Länder/comuni, Svizzera, scienza, forum dei cittadini
+```
+
+**Principi di buona governance**
+
+1. **Accesso senza discriminazioni:** modelli di accesso e di prezzo unitari e pubblicati; nessuna preferenza per imprese collegate.
+2. **Trasparenza:** rapporto annuale di rete con domanda, disponibilità, effetto di alleggerimento, costi, incidenti di sicurezza e reclami.
+3. **Bilancio separato:** infrastruttura, esercizio, energia e fornitura tecnologica sono contabilizzati separatamente.
+4. **Composizione indipendente delle controversie:** autorità di regolazione o arbitrato per conflitti di accesso e slot.
+5. **Sicurezza prima di tutto:** apposita autorità di sicurezza o organismo di verifica riconosciuto, indagine indipendente sugli incidenti, audit regolari.
+6. **Sussidiarietà e partecipazione dei cittadini:** partecipazione pubblica precoce a livello di Länder e regioni, format vincolanti di reclamo e dialogo.
+
+## 4. Finanziamento e modello di business
+
+| Strumento | Fonte | Scopo |
+|---|---|---|
+| Capitale proprio / mezzi consortili | Caricatori, spedizionieri, gestore, partner tecnologici, Länder/comuni | Finanziamento di base, impianti pilota, costi di pianificazione |
+| Contributi pubblici | UE (CEF/TEN-T), Stato federale, Länder, eventualmente Svizzera | Tratti transfrontalieri, nodi, primo avvio |
+| Prestiti / obbligazioni | BEI, banche commerciali, mercato dei capitali | Finanziamento infrastrutturale a lungo termine |
+| Canoni utente | Prezzi di tratta, canoni di terminal, tasse di trasbordo | Esercizio, manutenzione, servizio del capitale |
+| Altri ricavi | Commercializzazione di energia/recupero energetico, uso secondario opzionale, sviluppo di superfici ai nodi | Riduzione del rischio, rifinanziamento |
+
+**Nucleo della logica di finanziamento:** l'elevato CAPEX iniziale è sostenuto da finanziamento pubblico di avvio e co-investimenti privati; l'esercizio corrente è attrattivo grazie a bassi OPEX, automazione ed efficienza energetica. Ogni fase di espansione riceve uno **Stage-Gate** con verifica di finanziamento, domanda e tecnologia. L'alleggerimento massimo del 75 % nel modello autostradale corrisponde all'ipotesi che TSB non assuma l'intero traffico di camion, bensì la parte più adatta alla lunga percorrenza.
+
+**Ripartizione dei rischi:** i rischi di pianificazione e autorizzazione sono portati dalla società di progetto insieme alla mano pubblica; i rischi di domanda e utilizzo sono condivisi tramite quantità minime e contratti di slot tra caricatori, operatori e società; i rischi tecnologici sono limitati tramite garanzie, esercizio pilota e verifiche indipendenti.
+
+## 5. Quadro giuridico e standard
+
+- **Nuovo sistema di trasporto:** TSB non è né ferrovia classica né veicolo stradale. Per l'esercizio ordinario vanno creati una chiara classificazione giuridica, un quadro di sicurezza e un'autorità autorizzativa a livello federale e UE.
+- **Approvazione del progetto e verifica ambientale:** per ogni tratta vengono esaminate pianificazione territoriale, VIA, tutela della natura, protezione dal rumore e bilancio climatico; la costruzione elevata riduce il consumo di suolo, ma non sostituisce alcuna verifica.
+- **Conformità TEN-T/CEF:** orientamento ai corridoi TEN-T e ai criteri di finanziamento CEF; i tratti transfrontalieri sono trattati in via prioritaria.
+- **Interoperabilità:** interfacce uniformi per container ISO e casse mobili BDF, trasferimento dati standardizzato a terminal, ferrovia, porti e dogana.
+- **Aiuti di Stato e concorrenza:** finanziamento trasparente, contabilità separata, accesso aperto e gare eque garantiscono la compatibilità con il diritto UE sugli aiuti di Stato.
+- **Svizzera:** coordinamento bilaterale su tecnica, sicurezza, finanziamento ed esercizio; riconoscimento delle verifiche e sdoganamento congiunto alla frontiera.
+
+## 6. Bilanciamento degli interessi e linee di conflitto
+
+| Ambito di tensione | Rischio | Compensazione nel consorzio |
+|---|---|---|
+| Ferrovia vs. TSB | Distorsione della concorrenza, cannibalizzazione | TSB solo per lunghi corridoi di merci varie/container; ferrovia per treni completi/rinfuse; nodi comuni; DB InfraGO/DB Cargo nella governance |
+| Strada vs. TSB | Conflitti politici, cantieri, concorrenza sull'uso del suolo | Nessuna tratta concorrente, monitoraggio dell'alleggerimento con Autobahn GmbH, corridoi di costruzione concentrati (principio di concentrazione dei corridoi) |
+| Via navigabile vs. TSB | Espulsione della navigazione interna | TSB come ponte terrestre in caso di bassi livelli idrici, nessun trasferimento di merci alla rinfusa; porti come partner |
+| Mar Baltico/Fehmarn Belt | Concorrenza con traghetti e ferrovia | Nessun anello TSB attraverso il Belt; raccordi Lubecca–Amburgo e Danzica–Varsavia |
+| Comuni vs. tratta | Rumore, paesaggio, consumo di suolo | Partecipazione precoce, tratta elevata e stretta, misure compensative, valore aggiunto locale |
+| Tecnologia vs. apertura | Lock-in, posizione di monopolio | Licenza Open Access, separazione tra rete e tecnica, strategia multi-fornitore |
+| Caricatori vs. gestore | Prezzi, capacità, preferenze | Prezzi di tratta pubblicati, regole di asta/prenotazione, punto di reclamo |
+
+## 7. Roadmap e punti decisionali
+
+| Fase | Periodo | Traguardo | Base decisionale |
+|---|---|---|---|
+| 0 | 2026 | MoU del consorzio, carta di governance, codice Open Access | Dichiarazioni d'intenti, quadro di finanziamento, spazio dati |
+| 1 | 2027–2030 | Piloti P1, P4a, P4b; super-nodo Norimberga/Feucht (P2/P3) | Collaudo tecnico, prova di sicurezza, misurazione dell'alleggerimento dei camion, costo per km-container |
+| 2 | 2030–2036 | Rombo boemo Z1, Porto–entroterra Z3, Danubio–Adriatico Z10 | Stabilità di esercizio, domanda, valutazione CEF, chiusura del finanziamento |
+| 3 | 2036–2048 | Asse nord (P6/P7/B1), rombo polacco/nord-orientale, Reno-Rodano, Alpi occidentali | Esperienza di scalatura, autorizzazioni transfrontaliere, effetti di rete |
+| 4 | 2048–2055 | Francia, Iberia, Italia, Balcani–Egeo, Mar Nero, traverse | Espansione completa, raggiungimento degli obiettivi di riparto modale, finanziamento di lungo periodo |
+
+**Criteri di interruzione e correzione per ciascuno Stage-Gate:** il mancato raggiungimento degli obiettivi di alleggerimento per oltre il 25 %, carenze di sicurezza ripetute, aumenti di costi non pianificati oltre soglie stabilite, mancati impegni di domanda o autorizzazioni assenti portano a correzione, ritardo o arresto della rispettiva fase – non automaticamente all'interruzione del programma complessivo.
+
+## 8. Rischi centrali e contromisure
+
+| Rischio | Effetto | Contromisura |
+|---|---|---|
+| Sforamento del CAPEX | Lacuna di finanziamento, perdita di fiducia | Prefabbricati modulari, design-to-cost, verifica indipendente dei costi, stage-gate, riserve di rischio |
+| Autorizzazioni lunghe | Ritardo nella chiusura della rete | Procedure standardizzate, coinvolgimento precoce di autorità e cittadini, prioritizzazione TEN-T, aree pilota |
+| Maturità tecnologica / perturbazioni di esercizio | Disponibilità inferiore | Esercizio pilota con KPI chiari, ridondanze nella centrale di controllo, concetto di manutenzione, garanzie del costruttore |
+| Domanda inferiore alle attese | Rischio di utilizzo e finanziario | Quantità minime dei grandi spedizionieri, accesso aperto ad altri operatori, cadenza flessibile |
+| Allacciamento di rete non tempestivo | Ritardo nell'esercizio | Fornitori di energia come partner del consorzio, verifica precoce della rete, soluzioni intermedie con accumuli |
+| Conflitti di accettazione locali | Fermi alla pianificazione | Informazioni trasparenti, forum dei cittadini, protezione dal rumore, superfici compensative, valore aggiunto locale |
+| Incertezza giuridica | Responsabilità, distorsione della concorrenza | Chiara classificazione legislativa, contabilità separata, accesso aperto, verifica degli aiuti di Stato |
+| Shock geopolitici / di politica commerciale | Volatilità dei flussi di merci | Corridoi diversificati (cotta di maglia), base clienti mista, concetti resilienti di magazzino e buffer |
+
+## 9. Prossimi passi
+
+1. **Costituzione dell'iniziativa consortile** con la firma di un MoU da parte di partner tecnologici, caricatori, partner infrastrutturali e enti pubblici.
+2. **Nomina di un comitato direttivo interinale** per tecnica, finanze, diritto e comunicazione.
+3. **Pubblicare il codice Open Access e la specifica del mercato degli slot** e concordarli con gli operatori.
+4. **Preparare il finanziamento pilota** per P1, P4a, P4b e il super-nodo Norimberga/Feucht; verificare la domanda CEF e il quadro di sostegno nazionale.
+5. **Avviare il concetto di dati e monitoraggio** con Autobahn GmbH, DB InfraGO, porti e Länder, affinché ogni fase di espansione resti misurabile.
+6. **Istituzionalizzare il dialogo con la Svizzera** e concordare standard transfrontalieri con UE/TEN-T.

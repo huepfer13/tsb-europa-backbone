@@ -35,6 +35,33 @@
       "badge": "PL",
       "dir": "ltr",
       "batch": 2
+    },
+    {
+      "code": "fr",
+      "label": "Français",
+      "name": "Français",
+      "locale": "fr-FR",
+      "badge": "FR",
+      "dir": "ltr",
+      "batch": 3
+    },
+    {
+      "code": "it",
+      "label": "Italiano",
+      "name": "Italiano",
+      "locale": "it-IT",
+      "badge": "IT",
+      "dir": "ltr",
+      "batch": 3
+    },
+    {
+      "code": "nl",
+      "label": "Nederlands",
+      "name": "Nederlands",
+      "locale": "nl-NL",
+      "badge": "NL",
+      "dir": "ltr",
+      "batch": 3
     }
   ]
 }

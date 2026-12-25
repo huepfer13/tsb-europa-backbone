@@ -1,0 +1,106 @@
+# TSB Europa-Backbone – Wetenschappelijke methodiek, onzekerheid en falsifieerbaarheid
+
+> **Status:** M1 (methodiek, Monte-Carlo-onzekerheid, bronnen) en M2 (PTDF-/LODF-/EENS-kern in `js/power_core.mjs`, UMD-laag `js/power_simulation.js`, fixture-suite `tests/power_simulation.test.mjs`, CI-audit `coupling-rent-audits`) zijn geïmplementeerd.
+
+## 1. Modeltaxonomie: wat waargenomen, gepland en aangenomen is
+
+| Niveau | Inhoud in het project | Onderbouwing |
+|---|---|---|
+| **Observed State** | Snelwegwerkzaamheden/-waarschuwingen (`src_09`), Energy-Charts-snapshot (`src_20`, `cbet` vs. `cbpf`, opwekking in MW, uitwisseling in GW, fallback bij 503), Eurostat-bbp/KKS (`src_10`), bronnen `src_01`–`src_10` | waargenomen/gemeten; live-API's met tijdstempel, eenheden en fallback |
+| **Engineering Design** | Kettinghemel-topologie, 525-kV-meelegging, 380-kV-koppelleidingen, converter-/batterijlocaties, PV op de geleidingsbaan, contourtracé | ontwerpbeslissingen, geen prognoses |
+| **Scenario Heuristics** | Verleggingsquotes, ankerrandstroom, trechtereffect, tegendruk, rebound, NUTS-2-pull, stroompresets, kosten-/BCR-parameters | transparante aannames ([Modelaanname]); geen evenwichts- of netwerkfysische bewering |
+
+**Verduidelijking:** Het verkeersmodel (`js/simulation.js`) is een **deterministische scenario- en communicatieheuristiek** – geen Wardrop-user-equilibrium, geen queuingmodel (M/D/c) en geen stochastisch vraagmodel. Het stroommodel (`js/power_core.mjs` met UMD-compatibiliteitslaag `js/power_simulation.js`) gebruikt sinds M2 een PTDF-gebaseerde DC-netberekening via `B_red`, LODF-/rebuild-N-1, EENS/VoLL-beveiliging en vier contrafeitelijke scenario's; het blijft een deterministisch planningsmodel, geen load-flowberekening van netbeheerders. De 1,8 %-discontering van de rekenmachine is een bewust lage reële tijdsvoorkeur; de EC/CINEA-benchmark van 3 % (economisch) resp. 4 % (financieel) wordt als sensitiviteitsband 1,8–3,0 % weergegeven (`src_23`, `src_24`).
+
+## 2. Monte-Carlo-onzekerheidsanalyse (M1)
+
+`scripts/run_uncertainty.py` (Python-standaardbibliotheek) leest `config/model_runs.json` en `data/cost_model.json`, trekt **N = 10.000** samples met vaste seed `20261225` (Latin Hypercube + Gauss-copula, Cholesky-gecorreleerde rangen) en schrijft `data/uncertainty_summary.json`.
+
+**Verdelingen en correlaties (selectie):** CAPEX/km driehoek (18; 22,5; 35) mln. €; verleggingsquote Beta(14,8; 6,4) begrensd op 20–85 % (gemiddelde ≈ 0,70, P05/P95 ≈ 52,7/84,7 %); CO₂-prijs driehoek (150; 300; 400) €/t; disconteringsvoet uniform 1,8–3,0 %; tracéprijs driehoek (20; 26; 35) ct/km; OPEX-percentage driehoek (1,6; 2,2; 3,0) %; multi-utility-factoren voor HVDC-cofinanciering (0,5–1,5), PV (0,8–1,2) en dark fiber (0,625–1,75). Correlaties o.a. CAPEX↔OPEX (+0,35), CAPEX↔HVDC-factor (+0,25), verlegging↔tracéprijs (−0,35), CO₂-prijs↔tracéprijs (+0,20).
+
+**Deterministische reproductiecontrole (geslaagd):** basis-CAPEX 3.675,0 mln. €, terugverdientijd 54,6 jr., TCO 8.526,0 mln. €, BCR +360,6 mln. €; alle drie multi-utility-opties: netto-CAPEX 3.375,0 mln. €, terugverdientijd 33,8 jr., TCO 6.273,0 mln. €, BCR +901,6 mln. €; alle drie opties + 25 % risicobuffer: netto-CAPEX 4.218,75 mln. €, terugverdientijd 51,9 jr., TCO 8.230,5 mln. €, **BCR −619,8 mln. €**.
+
+### Resultaten (netto contante waarde (BCR) 60 jaar, mln. €; P10 / P50 / P90)
+
+| Scenario | P10 | P50 | P90 | P(BCR > 0) | Terugverdientijd P50 | TCO P50 |
+|---|---:|---:|---:|---:|---:|---:|
+| Basis (zonder multi-utility, zonder buffer) | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 66,6 jr. | 9.456,3 |
+| alleen PV-opbrengsten | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 50,0 jr. | 8.409,3 |
+| alleen HVDC-cofinanciering | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 55,5 jr. | 8.760,3 |
+| alleen dark-fiber-pacht | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 60,0 jr. | 9.096,3 |
+| alle drie multi-utility-opties | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 39,6 jr. | 7.142,0 |
+| basis + 25 % risicobuffer | −5.201,0 | −2.711,4 | −578,1 | 5,0 % | 125,0 jr. | 11.711,4 |
+| **alle drie opties + 25 % risicobuffer** | **−4.626,3** | **−2.209,0** | **−76,9** | **8,9 %** | **63,7 jr.** | **9.327,4** |
+
+*Opmerking:* De deterministische puntinvoer (70 % verlegging, 22,5 mln. €/km, 300 €/t, 1,8 %) ligt aan de bovenrand van de verdeling; daarom vallen de P50-waarden pessimistischer uit dan de puntwaarde. Dat is gewild: de puntwaarden zijn geen verwachtingswaarde.
+
+### Break-even-drempels (overige parameters op baseline)
+
+| Drempelwaarde | Basis | alle drie opties | alle drie + 25 % buffer |
+|---|---:|---:|---:|
+| max. CAPEX/km voor BCR = 0 | 23,83 mln. € | 25,83 mln. € | 20,67 mln. € |
+| min. verleggingsquote voor BCR = 0 | 66,39 % | 60,97 % | 76,21 % |
+| min. CO₂-prijs voor BCR = 0 | 275,91 €/t | 239,78 €/t | 341,40 €/t |
+| max. disconteringsvoet voor BCR = 0 | 2,19 % | 2,81 % | 1,18 % |
+| min. tracéprijs voor terugverdientijd ≤ 60 jr. | 24,95 ct/km | 18,35 ct/km | 24,08 ct/km |
+
+**Drijvende factoren (Spearman-rangcorrelatie met BCR, basis):** CAPEX/km −0,66; verleggingsquote +0,52; CO₂-prijs +0,45; OPEX-percentage −0,41. In het bufferscenario domineren CAPEX/km (−0,73), verlegging (+0,47) en OPEX (−0,44).
+
+## 3. M2-implementatie: PTDF-DC-net, N-1, EENS/VoLL en koppelingsrente
+
+### 3.1 PTDF-kern in `js/power_core.mjs` (UMD-laag `js/power_simulation.js`)
+
+- **Knooppunten/injecties:** 23 netzones; netto-injectie `P_inj,i` uit wind/PV, conventionele opwekking/belasting, actief HVDC-transfersaldo en TSB-sectorkoppeling (tractie, kranen, MCS-laadpunten minus geleidingsbaan-PV en batterijen). Referentieknooppunt (slack) wordt gereduceerd.
+- **AC-net:** susceptanties `b_e = 1/x_e`; gereduceerde Laplace-matrix `B_red`; inversie via Gauss-Jordan/LU, gecacht; `PTDF ∈ R^{E×(N−1)}`, `f_AC = PTDF · P_inj,red`.
+- **HVDC:** baseline-HVDC (SuedLink 4 GW, SuedOstLink, A-Nord/Ultranet, NordLink, NorNed, Baltic Cable, ALEGrO, INELFE) en TSB-gekoppelde 525-kV-aders werken als **stuurbare injectie-/transferparen** aan converterknooppunten, begrensd door `converter_gw`/`hvdc_capacity_gw`; thermische overbelasting tempert de transfer iteratief → curtailment/Redispatch.
+- **Eenheden/tekens:** intern MW (passend bij Energy-Charts `public_power`), UI-KPI's in GW; `cbet`/`cbpf`: import positief, export negatief.
+
+### 3.2 N-1, LODF, EENS/VoLL
+
+- **LODF:** post-contingency-stromen bij uitval van een AC-rand `k` via LODF of het opnieuw oplossen van `B_red^{(-k)}`; eilanden/aftakkingen geven een schone eiland-/EENS-vlag in plaats van `NaN`.
+- **Contingency-screening:** `max_e |f_e^{(c)}|/F_e^max` per uitval; > 100 % → Redispatch-behoefte (MW).
+- **EENS:** `EENS = Σ_{s,c} w_s · p_c · ΔP_unserved(s,c) · Δt`; monetarisering via VoLL (expliciete modelaanname met sensitiviteitsband) plus vermeden Redispatch-kosten. Oriëntatie op TYNDP 2024: DC-loadflow, PTDF, N-1, EENS/VoLL, Monte-Carlo-klimaat-/uitvalscenario's (`src_25`).
+
+### 3.3 Snapshot-schema `cbet`/`cbpf` en fallback
+
+`power_snapshot` scheidt `generated_at`, `source`, `api_version`, `status`, `units` (`generation: MW`, `exchange_cbet: GW`, `physical_flow_cbpf: GW`), `sign_convention` (`import_positive_export_negative`), `countries` (`wind_mw`, `solar_mw`, `cbet_net_gw`, `cbpf_net_gw`, `neighbors_cbpf_gw`) en `fallback_reason`. Bij HTTP 503, timeout, schema-afwijking of verwisselde eenheden: `status: "fallback"`, `fallback_reason` gezet, **geen live-badge**; thermische grenswaarden kalibreren primair op `cbpf`, `cbet` dient als handelsreferentie (bronnen `src_20`, `src_25`).
+
+### 3.4 Vier contrafeitelijke scenario's en koppelingsrente
+
+| Run | Verkeer | Stroomnet | Doel |
+|---|---|---|---|
+| Baseline `W_0` | bestaand/referentie | bestaand/NEP-baseline | contrafeitelijk vergelijkingspunt |
+| `W_TSB` | uitbouwfase actief | zonder nieuwe TSB-HVDC-aders | geïsoleerd verkeers-/sectoreffect |
+| `W_HVDC` | zonder TSB-verlegging | met HVDC-corridor | geïsoleerd net-/Redispatch-/EENS-effect |
+| `W_joint` | uitbouwfase actief | gekoppelde 525-kV-HVDC + PV | gezamenlijke systeemrun |
+
+`ΔW_TSB = W_TSB − W_0`, `ΔW_HVDC = W_HVDC − W_0`, `ΔW_joint = W_joint − W_0` en **`ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`**. `ΔW_syn > 0`: echte synergie (gedeeld tracé, lagere vaste kosten, vermeden dubbele ingrepen); `ΔW_syn < 0`: kannibalisering/knelpuntversterking. Horizont, disconteringsvoet (1,8 % vs. 3,0 %) en seed zijn in alle vier runs identiek.
+
+### 3.5 Module-interface en fixture-suite (`node --test`)
+
+Pure functie `computePowerSimulation({ grid, costModel, trafficState, snapshot, preset, contingencies, options, regime, n1Mode })` zonder DOM-toegang; deterministisch, locale-ontkoppeld (ruwe waarden identiek onder `de-DE`/`en-US`/`cs-CZ`/`pl-PL`). Fixtures:
+1. **Mini-ruit (4 knooppunten, parallelle rand `AC_12A/B`):** KCL `|Δ| < 1e-6` GW; PTDF-lineariteit `f(2P)=2f(P)` en superpositie; LODF vs. opnieuw oplossen `max|Δf| < 1e-4` GW; `isFinite()` voor stromen en EENS.
+2. **Volledig net (23 zones):** presets `wind_north`, `solar_south`, `dunkelflaute`, `fallback`; N-1 op `hvdc_suedlink` + converteruitval.
+3. **Snapshot-/fallback-contract:** 503/timeout/ontbrekende velden/verwisselde eenheden → `status: "fallback"`, `show_live_badge: false`, `reference_flow_type: "cbpf"`, draaiende simulatie.
+4. **Convertersaturatie:** toestroom > `converter_gw`/`hvdc_capacity_gw` → tempering, curtailment > 0, energiebalans exact.
+5. **Contrafeitelijke scenario's:** koppelingsrente-identiteit `< 1e-3` mln. €; monotoniciteit bij disconteringsvoet 1,8 % → 3,0 %.
+
+CI-reproductie: `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs`; `artifacts/` wordt niet geversioneerd, de audit-JSON's worden als workflow-artefact `coupling-rent-audits` geüpload.
+
+## 4. Falsifieerbaarheid en beperkingen
+
+- **Monte-Carlo-paden zijn geen frequentistische prognose:** waarschijnlijkheden zijn conditionele scenariogewichten onder aannames; verdelingsvormen en correlaties zijn instelbaar en in `config/model_runs.json` openbaar gemaakt.
+- **Bouwtijd- en vergunningsrisico:** De rekenmachine modelleert geen bouwtijdvertragingen of nafinanciering; 25 % buffer is een orde van grootte, geen bewijs.
+- **Spoor-kannibalisering:** De spoorreferentie blijft vast; verdringingseffecten, capaciteitswisselwerkingen en overstapverliezen zijn niet geëndogeniseerd.
+- **Rebound:** De DfT-evidentie (capaciteitselasticiteit ~0,2; 10 % capaciteit → 1–4 % geïnduceerd verkeer; `src_26`) ondersteunt de band 5–25 %, maar vervangt geen gedragsmodel.
+- **Planningsmodel in plaats van netbeheerder-loadflow:** De M2-PTDF-/LODF-berekening gebruikt afgeronde capaciteiten en synthetische reactanties ([Modelaanname]); zij vervangt geen operationele load-flow- of netveiligheidsberekening van de transmissienetbeheerders.
+- **Datakwaliteit:** Energy-Charts kan 503 leveren; cbet/cbpf kunnen afwijken; monopolie-/interface-risico's en governancevragen worden kwalitatief behandeld in document 03.
+
+## 5. Bronnen van de methodiek (aanvulling)
+
+- `src_23`: CINEA Guide on economic appraisal for CEF-T transport projects (incrementele analyse, contrafeitelijk, ENPV/ERR)
+- `src_24`: EC CBA Guide / Economic Appraisal Vademecum 2021–2027 (3 % economische, 4 % financiële referentievoet)
+- `src_25`: ENTSO-E TYNDP 2024 CBA Implementation Guidelines & Scenarios Methodology (PTDF, N-1, EENS/VoLL, Monte-Carlo)
+- `src_26`: DfT (2018), Latest Evidence on Induced Travel Demand (capaciteitselasticiteit ~0,2)
+
+Reproductie: `python3 scripts/run_uncertainty.py` → `data/uncertainty_summary.json` (seed 20261225, N = 10.000, deterministisch identiek bij herhaling).

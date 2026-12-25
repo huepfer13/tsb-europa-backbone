@@ -1,0 +1,549 @@
+{
+  "terminalTypes": {
+    "seehafen": {
+      "label": "Zeehaventerminal"
+    },
+    "kv_bahnhof": {
+      "label": "KV-station / GVZ"
+    },
+    "binnenhafen": {
+      "label": "Binnenhaventerminal"
+    },
+    "autobahn_hub": {
+      "label": "Superknooppunt GVZ / snelweghub"
+    }
+  },
+  "stages": {
+    "0": {
+      "title": "Huidige situatie 2026 (zonder TSB-backbone)",
+      "desc": "Alle 41 Europese goederenoverslagplaatsen — van Rotterdam Maasvlakte II tot Bayernhafen Nürnberg / GVZ & Feucht — zijn in het achterland afhankelijk van overbelast vrachtwagentransit.",
+      "relief": "Nog geen TSB-ontlasting actief. Mega-hubs pulseren met 72 px waarschuwingsrood onder extreme opstuwing."
+    },
+    "1": {
+      "title": "Eerste pilots: Ertsgebergte & Noordzee-havenbruggen",
+      "desc": "Ingebruikname van P1 (DUSS Dresden-Friedrichstadt – Metrans Praha-Uhříněves), P4a (Hamburg CTA – MegaHub Lehrte) en P4b (Rotterdam Maasvlakte II – Duisburg Logport).",
+      "relief": "A17/D8 in het Ertsgebergte verliest direct 70 % vrachtwagentransit; Maasvlakte II, Hamburg CTA en Duisburg Logport schakelen over op groene TSB-puls (-35 % radius)."
+    },
+    "2": {
+      "title": "Superknooppunt GVZ Nürnberg/Feucht: P2 & P3",
+      "desc": "P2 verbindt Bayernhafen Nürnberg / GVZ & Feucht via Pilsen-Nýřany met Praha-Uhříněves; P3 sluit DUSS Kornwestheim (Stuttgart) rechtstreeks aan.",
+      "relief": "De A6/D5 en A6/A81 (Weinsberger Kreuz) vallen van >120 % instortingsbezetting naar een vlotte <65 %."
+    },
+    "3": {
+      "title": "Z1: Boheemse ruit (N-1-ringsluiting)",
+      "desc": "Ringsluiting via Bayernhafen Nürnberg, Dresden-Friedrichstadt, Praha-Uhříněves, WienCont, Bratislava-ÚNS, Linz-Stadthafen en München-Riem.",
+      "relief": "A72/A9 en A3/A8/A1 richting Wenen worden structureel met meer dan 60 % ontlast."
+    },
+    "4": {
+      "title": "Z3 Haven–achterland & Z10 Donau–Adriatisch",
+      "desc": "Duisburg Logport, Antwerpen Deurganckdok, MegaHub Lehrte en Frankfurt Ost sluiten Z3; WienCont, BILK Budapest (P9) en Porto di Trieste Molo VII vormen Z10.",
+      "relief": "Ontlasting op A2, A7, A4 en M1; de Adriatische diepwaterhaven Triëst voedt rechtstreeks het Midden-Europese netwerk in."
+    },
+    "5": {
+      "title": "Noordelijke aanvoer Skandinavienkai & Baltic Hub Gdańsk",
+      "desc": "P7 loopt van Skandinavienkai (Lübeck-Travemünde) via GVZ Berlin Süd (Großbeeren) en Poznań naar Warszawa-Praga; de TSB-aanvoer verbindt Lübeck-Travemünde met Hamburg CTA – zonder Fehmarn-ring. P6 koppelt Baltic Hub Gdańsk via Łódź-Olechów rechtstreeks aan Warszawa-Praga.",
+      "relief": "A2 (Berlijn–Poznań–Warschau) en S7/A1 (Gdańsk–Łódź–Warschau) worden fors ontlast – Fehmarnbelt blijft TEN-T-spoor, geen concurrentie met Oostzee-veerboten."
+    },
+    "6": {
+      "title": "Z4 Noordoost-ruit & Z9 Polen-ruit",
+      "desc": "GVZ Berlin Süd, Warszawa-Praga, Euroterminal Sławków (Katowice), Brno Heršpice en Praha-Uhříněves spannen twee naadloze oostelijke ruiten op.",
+      "relief": "De zwaarste vrachtwagencorridors van Polen (A2, S7/A1, D1) zakken naar het groene bereik."
+    },
+    "7": {
+      "title": "Z2 Rijn–Rhône & Z5 Westelijke Alpen (P10 / P8)",
+      "desc": "Frankfurt Ost, DUSS Basel/Weil, Lyon Vénissieux, Interporto SITO Orbassano (Turijn), Milano Melzo, Genova PSA Pra' en Quadrante Europa (Verona) sluiten de westelijke Alpenring.",
+      "relief": "A43/A32 (Lyon–Turijn) en A5/A35 in het Rijndal verliezen tot 70 % transitvrachtwagens."
+    },
+    "8": {
+      "title": "Z6 Frankrijk, Z7 Iberië (P5) & Z8 Italië",
+      "desc": "Port de Gennevilliers (Parijs), Marseille-Fos 2XL, Barcelona BEST (P5 Pyreneeënbrug), Valencia CSP, Madrid Vicálvaro, Algeciras en Napoli/Nola sluiten zich bij het netwerk aan.",
+      "relief": "AP-7/A9 (Pyreneeën) en A1/A4 (Italië) kleuren groen; de Iberische spoorwijdtebreuk vervalt in TSB-exploitatie."
+    },
+    "9": {
+      "title": "Volledige uitbouw kettinghemd: Balkan–Egeïsche Zee & dwarsverbindingen",
+      "desc": "BILK Budapest, Beograd Makiš, Sofia-West, Port of Piraeus (PCT) en Constanța CSCT sluiten Zuidoost-Europa aan; alle diagonale verdichtingsdwarsverbindingen gaan het netwerk in.",
+      "relief": "Alle 41 overslagplaatsen zijn aangesloten – bij volledige uitbouw worden meer dan 280.000 vrachtwagens/dag van de snelweg gehaald (simulatiewaarde incl. rebound & terugslag; basismodel 326.000)."
+    }
+  },
+  "variants": {
+    "P1-A": {
+      "label": "A · Snelwegbundeling A17/D8",
+      "name": "Snelwegbundeling langs A17/D8",
+      "geology_advantage": "Bundeling langs A17/D8 – het kleinste geologische risico, maar omweg; 250 m radius."
+    },
+    "P1-B": {
+      "label": "B · Geologisch-topologisch contourtracé (Ertsgebergte)",
+      "name": "Geologisch-topologisch contourtracé Ertsgebergte",
+      "geology_advantage": "Contourvoering volgt haalbare hoogtelijnen/rotsrichels en buigt kleinschalig om hoogwaterzones van het Elbedal, storingszones, aardverschuivingshellingen en beschermde gebieden – geen Ertsgebergte-basistunnel nodig."
+    },
+    "P1-C": {
+      "label": "C · NBS Ertsgebergte-basistunnel (spoor)",
+      "name": "Conventionele nieuwe spoorlijn Dresden–Praag",
+      "geology_advantage": "Conventionele spoor-NBS met 30,4 km Ertsgebergte-basistunnel; dwingt een recht tracé af (3.000 m radius)."
+    },
+    "P2-A": {
+      "label": "A · Snelwegbundeling A6/D5",
+      "name": "Snelwegbundeling langs A6/D5 via Pilsen",
+      "geology_advantage": "Bundeling langs A6/D5 – robuust tracé, 220 m radius; geen tunnelvermijding ten opzichte van C."
+    },
+    "P2-B": {
+      "label": "B · Geologisch-topologisch contourtracé (Bohemer Woud)",
+      "name": "Geologisch-topologisch contourtracé Opper-Palts – Bohemer Woud",
+      "geology_advantage": "Kronkelend contourtracé langs terreinranden en rotsrichels; omzeilt storingszones, aardverschuivingshellingen en beschermde gebieden in het Bohemer Woud – 35 km tunnel van referentie C vervallen."
+    },
+    "P2-C": {
+      "label": "C · NBS/ABS Neurenberg–Praag (spoor)",
+      "name": "Conventionele nieuwe spoorlijn/uitbouwlijn Neurenberg–Praag",
+      "geology_advantage": "Conventionele spoor-NBS/ABS met 35 km tunnel; 3.000 m radius, lange bouwtijd."
+    },
+    "P3-A": {
+      "label": "A · Snelwegbundeling A6/A81",
+      "name": "Snelwegbundeling langs A6/A81 via Heilbronn",
+      "geology_advantage": "Bundeling langs A6/A81 – kleinste ingrijpingsrisico, 220 m radius."
+    },
+    "P3-B": {
+      "label": "B · Geologisch-topologisch contourtracé (Frankenhöhe)",
+      "name": "Geologisch-topologisch contourtracé over de Frankenhöhe",
+      "geology_advantage": "Volgt terreinranden van de Frankenhöhe en buigt om aardverschuivingshellingen, storingszones en beschermde gebieden; geen tunnels, geen langdurige snelweguitbouw-werkzaamheden."
+    },
+    "P3-C": {
+      "label": "C · 6-strooks snelweguitbouw + spooruitbouw",
+      "name": "Conventionele referentie: A6/A81-uitbouw en spooruitbouw",
+      "geology_advantage": "Conventionele referentie bestaande uit 6-strooks snelweguitbouw en spooruitbouw; 250 m radius, geen tunnels."
+    }
+  },
+  "corridors": {
+    "P1": {
+      "title": "P1: Dresden – Praag",
+      "description": "Eerste Ertsgebergte-havenbrug en referentiecorridor voor de variantenvergelijking: snelwegbundeling, hybride directe oversteek door het middelgebergte of conventionele NBS met Ertsgebergte-basistunnel."
+    },
+    "P2": {
+      "title": "P2: Neurenberg (Feucht/GVZ) – Pilsen – Praag",
+      "description": "Aansluiting van het superknooppunt via Pilsen naar Praag. Variant B verkort het traject door het Bohemer Woud, variant C is de conventionele spoorreferentie."
+    },
+    "P3": {
+      "title": "P3: Neurenberg – Heilbronn – Stuttgart (Kornwestheim)",
+      "description": "Zuid-Duitse oost-westverbinding tussen het superknooppunt Neurenberg/Feucht en DUSS Kornwestheim. Variant B gebruikt de Frankenhöhe voor een directere lijnvoering."
+    }
+  },
+  "sourceBadges": {
+    "src_01": "DE",
+    "src_02": "DE",
+    "src_03": "DE",
+    "src_04": "DE",
+    "src_04b": "DE",
+    "src_05": "DE",
+    "src_06": "DE",
+    "src_07": "DE",
+    "src_08": "EN",
+    "src_09": "EN",
+    "src_10": "EN",
+    "src_11": "DE",
+    "src_12": "DE",
+    "src_13": "DE",
+    "src_14": "DE",
+    "src_15": "DE",
+    "src_16": "DE",
+    "src_17": "DE",
+    "src_18": "DE",
+    "src_19": "DE",
+    "src_20": "EN",
+    "src_21": "DE",
+    "src_22": "EN",
+    "src_23": "EN",
+    "src_24": "EN",
+    "src_25": "EN",
+    "src_26": "EN"
+  },
+  "sourceContext": {
+    "src_01": "TSB Cargo: tot 150 km/u (record 181 km/u, Chengdu 2024), tot 10 % helling, minimale radius 45 m, tot 180 containers/uur en richting in een 20-secondetakt, energie…",
+    "src_02": "Binnenstedelijke TSB-lijn Bauernfeindstraße–Klinikum Süd: intentieverklaring 2024, ~71,1 mln. € vs. 68,1 mln. € voor de tram; in april 2026 wegens overstapdwang stopgezet…",
+    "src_03": "Kritische kosteninschatting in dichtbebouwd gebied: voor Spandau noemt de senaatsverkeersadministratie (februari 2026) 592,1 tot 888,1 mln. € bij gebrek aan neutrale…",
+    "src_04": "NBS Dresden–Praag (Ertsgebergte-basistunnel, 30,4 km tunnel): 5,6 mrd. € basisprognose tot 8,0 mrd. € risicoprognose maximaal; bouwstart december 2032, tun…",
+    "src_04b": "Aanvullende duiding van de NBS Dresden–Praag vanuit goederenvervoerperspectief (bouwstart dec. 2032, ingebruikname dec. 2044).",
+    "src_05": "BMDV-herbeoordeling april 2025: baten-kostenverhouding 1,06; realisatie onder voorbehoud van begroting; stand maart 2026 nog steeds geen doorlopende planop…",
+    "src_06": "FRP 2025–2029 (p. 13): circa 60 % van de totale behoefte gaat naar louter onderhoud; de onderhoudsbehoefte stijgt ten opzichte van het FRP 2021–2025 met +69 % (toe…",
+    "src_07": "Tolttarief 2026: 34,8 ct/km voor 40-t-trekker met oplegger (5 assen, Euro 6, CO₂-klasse 1): 15,5 ct infrastructuur, 15,8 ct CO₂, 2,3 ct lucht, 1,2 ct geluid; e-vrachtwagens tot…",
+    "src_08": "UBA-klimaatkostenprijs 300 €2024/t CO₂-equivalent (methodeconventie 3.2); methodeconventie 4.0 op 11.12.2026 gepubliceerd en als geactualiseerde ref…",
+    "src_09": "Open REST-API zonder API-sleutel voor Roadworks en Warnings per snelweg; basis van de uurlijkse live-snapshot (scripts/fetch_live_traffic.py).",
+    "src_10": "NUTS-2-regio's (279 in continentaal Europa gefilterd) en bbp per inwoner in KKS in % van het EU-27-gemiddelde (tgs00006, waarden 2013–2024, nieuwste bes…",
+    "src_11": "[Modelaanname] 120–180 mln. € per grote terminal/wisselknooppunt, basiswaarde 150 mln. €; variabel in de sensitiviteitsrekentool.",
+    "src_12": "[Modelaanname] Basisbenadering 22,5 mln. €/km voor reguliere tweesporige TSB Cargo-exploitatie (bandbreedte 20–25 mln. €/km, +25 % in middelgebergte/tunnel). Flanker…",
+    "src_13": "[Modelaanname] Forfaitaire risicobuffer van 25 % op de basis-CAPEX voor vergunnings-, bouw- en inflatierisico's.",
+    "src_14": "[Modelaanname] TSB-OPEX 2,2 % van de CAPEX per jaar (onderhoud 0,8 %, energie/exploitatie 0,9 %, verzekering/overhead 0,5 %); conventionele referentie 4,5…",
+    "src_15": "[Modelaanname] 1 vrachtwagenequivalent = 1,5 TEU; TSB-randcapaciteit 15.000 + 52 × km vrachtwagens/dag; trechterpercentages 30 % (leaf) / 12 % (graad 2); rebound-standaard…",
+    "src_16": "[Modelaanname] Pull-delta = 22 × toegangsgraad × local bonus × inhaalfactor × massa-amplitude × netwerkvolwassenheid, minus transitkorting; buiten 250 …",
+    "src_17": "[Modelaanname] P1-referentiecorridor: 150 km, 15.500 vrachtwagens/dag basis, 350 exploitatiëdagen, 70 % verschuivingsaandeel, 0,72 kg CO₂-besparing per vrachtwagen-km, 0,12 €/…",
+    "src_18": "[Modelaanname] PV langs de rijweg: 1,0 MWp/km (bandbreedte 0,8–1,2), 950 volllasturen, 0,14 €/kWh → ca. 19,95 mln. €/jaar op 150 km; HVDC-525-kV-medefinancie…",
+    "src_19": "[Modelaanname] Variant B volgt als kronkelend contourtracé haalbare hoogtelijnen en terreinranden en buigt kleinschalig om hoogwaterzones (bijv. …",
+    "src_20": "Energy-Charts-API zonder sleutel: public_power?country=de|cz|pl|fr|nl|at|ch (wind/zonne-GW) en cbet?country=de (grensstromen); uurlijkse power_snapshot met fallback.",
+    "src_21": "Bundesnetzagentur/NEP: afgeronde HVDC-basis (SuedLink 4 GW, SuedOstLink 2–4 GW, A-Nord/Ultranet 2 GW) en 380-kV-koppelverbindingen; netmodelparameters zijn [Modelaanname].",
+    "src_22": "ENTSO-E TYNDP: Europese interconnectoren (NordLink 1,4 GW, NorNed 0,7 GW, Baltic Cable 0,6 GW, ALEGrO 1,0 GW, INELFE 2,0 GW) en grenskoppelpunten.",
+    "src_23": "CINEA-leidraad: ENPV & contrafeitelijke situatie",
+    "src_24": "EC-CBA-leidraad: 3 % discontovoet",
+    "src_25": "ENTSO-E TYNDP: PTDF-, N-1- en EENS-methodiek",
+    "src_26": "DfT: geïnduceerde vraag, elasticiteit ~0,2"
+  },
+  "powerNames": {
+    "hvdc_suedlink": {
+      "name": "SuedLink (Brunsbüttel–Bergrheinfeld/Grainau)"
+    },
+    "hvdc_suedostlink": {
+      "name": "SuedOstLink (Wolmirstedt–Landshut/Isar, 2–4 GW)"
+    },
+    "hvdc_anord_ultranet": {
+      "name": "A-Nord / Ultranet (Noordzee – Osterath – Philippsburg)"
+    },
+    "hvdc_nordlink": {
+      "name": "NordLink (Büsum – Tonstad, NO)"
+    },
+    "hvdc_norned": {
+      "name": "NorNed (Eemshaven, NL – Fedafjord, NO)"
+    },
+    "hvdc_baltic_cable": {
+      "name": "Baltic Cable (Lübeck – Arrie, SE)"
+    },
+    "hvdc_alegro": {
+      "name": "ALEGrO (Oberzier – Lixhe, BE)"
+    },
+    "hvdc_inelfe": {
+      "name": "INELFE (Baixas, FR – Santa Llogaia, ES)"
+    },
+    "ac_de_pl": {
+      "name": "380-kV-grensverbinding DE–PL (Eisenhüttenstadt – Plewiska)"
+    },
+    "ac_de_cz": {
+      "name": "380-kV-grensverbinding DE–CZ (Etzenricht – Hradec)"
+    },
+    "ac_de_at": {
+      "name": "380-kV-grensverbinding DE–AT (Simbach – Pocking)"
+    },
+    "ac_de_nl": {
+      "name": "380-kV-grensverbinding DE–NL (Emmerich – Meeden)"
+    },
+    "ac_de_fr": {
+      "name": "380-kV-grensverbinding DE–FR (Kehl – Straatsburg)"
+    },
+    "ac_de_ch": {
+      "name": "380-kV-koppeling DE–CH (Tiengen – Laufenburg)"
+    },
+    "ac_cz_pl": {
+      "name": "380-kV-koppeling CZ–PL (Nošovice – Wielopole)"
+    },
+    "ac_cz_at": {
+      "name": "380-kV-koppeling CZ–AT (Slavětice – Dürnrohr)"
+    },
+    "ac_at_it": {
+      "name": "380-kV-koppeling AT–IT (Lienz – Soverzene)"
+    },
+    "ac_at_hu": {
+      "name": "380-kV-koppeling AT–HU (Wenen – Győr)"
+    },
+    "ac_ch_it": {
+      "name": "380-kV-koppeling CH–IT (Airolo – Rondissone)"
+    },
+    "ac_ch_fr": {
+      "name": "380-kV-koppeling CH–FR (Bassecourt – Mambelin)"
+    },
+    "ac_fr_be": {
+      "name": "380-kV-koppeling FR–BE (Avelin – Mouscron)"
+    },
+    "ac_be_nl": {
+      "name": "380-kV-koppeling BE–NL (Zandvliet – Rilland)"
+    },
+    "ac_be_de": {
+      "name": "380-kV-koppeling BE–DE (Lixhe – Oberzier)"
+    },
+    "ac_dk_de": {
+      "name": "380-kV-koppeling DK–DE (Kassø – Flensburg)"
+    },
+    "ac_dk_se": {
+      "name": "380-kV-koppeling DK–SE (Kassø – Malmö)"
+    },
+    "ac_se_no": {
+      "name": "380-kV-koppeling SE–NO (Hasle – Oslo)"
+    },
+    "ac_es_fr": {
+      "name": "380-kV-koppeling ES–FR (Santa Llogaia – Baixas)"
+    },
+    "ac_hu_ro": {
+      "name": "380-kV-koppeling HU–RO (Békéscsaba – Arad)"
+    },
+    "ac_hu_rs": {
+      "name": "380-kV-koppeling HU–RS (Subotica – Sombor)"
+    },
+    "ac_ro_bg": {
+      "name": "380-kV-koppeling RO–BG (Cernavodă – Dobrudja)"
+    },
+    "ac_rs_bg": {
+      "name": "380-kV-koppeling RS–BG (Niš – Sofia)"
+    },
+    "ac_bg_gr": {
+      "name": "380-kV-koppeling BG–GR (Blagoevgrad – Thessaloniki)"
+    },
+    "ac_ro_rs": {
+      "name": "380-kV-koppeling RO–RS (Porțile de Fier – Đerdap)"
+    },
+    "ac_de_n_e": {
+      "name": "380-kV-ruggengraat DE Noord–Oost"
+    },
+    "ac_de_n_w": {
+      "name": "380-kV-ruggengraat DE Noord–West"
+    },
+    "ac_de_w_s": {
+      "name": "380-kV-ruggengraat DE West–Zuid"
+    },
+    "ac_de_e_s": {
+      "name": "380-kV-ruggengraat DE Oost–Zuid"
+    },
+    "ac_pl_n_c": {
+      "name": "380-kV-ruggengraat PL Noord–Midden"
+    },
+    "ac_it_n_s": {
+      "name": "380-kV-ruggengraat IT Noord–Zuid"
+    },
+    "tsb_p1_drs_prg": {
+      "name": "TSB-HVDC P1: Dresden–Praag (525 kV)"
+    },
+    "tsb_p4b_rtm_dui": {
+      "name": "TSB-HVDC P4b: Rotterdam–Duisburg (525 kV)"
+    },
+    "tsb_p2_nue_prg": {
+      "name": "TSB-HVDC P2: Neurenberg–Pilsen–Praag (525 kV)"
+    },
+    "tsb_p3_nue_str": {
+      "name": "TSB-HVDC P3: Neurenberg–Stuttgart (525 kV)"
+    },
+    "tsb_z1_nue_drs": {
+      "name": "TSB-HVDC Z1: Neurenberg–Dresden (525 kV)"
+    },
+    "tsb_z1_prg_vie": {
+      "name": "TSB-HVDC Z1: Praag–Wenen (525 kV)"
+    },
+    "tsb_z1_vie_nue": {
+      "name": "TSB-HVDC Z1: Wenen–Neurenberg (525 kV)"
+    },
+    "tsb_z3_lnz_muc": {
+      "name": "TSB-HVDC Z1/Z3: Linz–München (525 kV)"
+    },
+    "tsb_z3_fra_dui": {
+      "name": "TSB-HVDC Z3: Frankfurt–Duisburg (525 kV)"
+    },
+    "tsb_z3_dui_ham": {
+      "name": "TSB-HVDC Z3: Duisburg–Hamburg (525 kV)"
+    },
+    "tsb_z10_vie_bud": {
+      "name": "TSB-HVDC P9/Z10: Wenen–Boedapest (525 kV)"
+    },
+    "tsb_z10_vie_trs": {
+      "name": "TSB-HVDC Z10: Wenen–Triëst (525 kV)"
+    },
+    "tsb_p7_ham_ber": {
+      "name": "TSB-HVDC P7: Hamburg–Berlijn (525 kV)"
+    },
+    "tsb_p7_ber_waw": {
+      "name": "TSB-HVDC P7: Berlijn–Warschau (525 kV)"
+    },
+    "tsb_p6_gdn_waw": {
+      "name": "TSB-HVDC P6: Gdańsk–Warschau (525 kV)"
+    },
+    "tsb_z4_ber_brq": {
+      "name": "TSB-HVDC Z4: Berlijn–Brno (525 kV)"
+    },
+    "tsb_z9_ktw_prg": {
+      "name": "TSB-HVDC Z9: Katowice–Praag (525 kV)"
+    },
+    "tsb_z2_fra_bsl": {
+      "name": "TSB-HVDC Z2: Frankfurt–Bazel (525 kV)"
+    },
+    "tsb_z2_bsl_lys": {
+      "name": "TSB-HVDC Z2: Bazel–Lyon (525 kV)"
+    },
+    "tsb_p10_lys_trn": {
+      "name": "TSB-HVDC P10: Lyon–Turijn (525 kV)"
+    },
+    "tsb_z5_bsl_mil": {
+      "name": "TSB-HVDC Z5: Bazel–Milaan (525 kV)"
+    },
+    "tsb_z5_vrn_vie": {
+      "name": "TSB-HVDC Z5: Verona–Wenen (525 kV)"
+    },
+    "tsb_p5_bcn_mrs": {
+      "name": "TSB-HVDC P5: Barcelona–Marseille (525 kV)"
+    },
+    "tsb_z6_par_fra": {
+      "name": "TSB-HVDC Z6: Parijs–Frankfurt (525 kV)"
+    },
+    "tsb_z8_mil_nap": {
+      "name": "TSB-HVDC Z8: Milaan–Napels (525 kV)"
+    },
+    "tsb_p9_bud_beg": {
+      "name": "TSB-HVDC B3/P9: Boedapest–Belgrado (525 kV)"
+    },
+    "tsb_b3_beg_sof": {
+      "name": "TSB-HVDC B3: Belgrado–Sofia (525 kV)"
+    },
+    "tsb_b3_sof_pir": {
+      "name": "TSB-HVDC B3: Sofia–Piraeus (525 kV)"
+    },
+    "tsb_b4_bud_cnd": {
+      "name": "TSB-HVDC B4: Boedapest–Constanța (525 kV)"
+    },
+    "tsb_b4_cnd_sof": {
+      "name": "TSB-HVDC B4: Constanța–Sofia (525 kV)"
+    },
+    "tsb_b5_brq_ktw": {
+      "name": "TSB-HVDC B5: Brno–Katowice (525 kV)"
+    },
+    "tsb_b6_fra_haj": {
+      "name": "TSB-HVDC B6: Frankfurt–Lehrte (525 kV)"
+    },
+    "tsb_b8_par_dui": {
+      "name": "TSB-HVDC B8: Parijs–Duisburg (525 kV)"
+    },
+    "cv_sl_n": {
+      "name": "SuedLink – Brunsbüttel (DE Noord)"
+    },
+    "cv_sl_s": {
+      "name": "SuedLink – Bergrheinfeld/Grainau (DE Zuid)"
+    },
+    "cv_sol_n": {
+      "name": "SuedOstLink – Wolmirstedt"
+    },
+    "cv_sol_s": {
+      "name": "SuedOstLink – Landshut/Isar"
+    },
+    "cv_anord_n": {
+      "name": "A-Nord/Ultranet – Noordzee/Wilhelmshaven"
+    },
+    "cv_ultranet_s": {
+      "name": "A-Nord/Ultranet – Philippsburg"
+    },
+    "cv_nordlink_de": {
+      "name": "NordLink – Büsum"
+    },
+    "cv_nordlink_no": {
+      "name": "NordLink – Tonstad (NO)"
+    },
+    "cv_norned_nl": {
+      "name": "NorNed – Eemshaven (NL)"
+    },
+    "cv_norned_no": {
+      "name": "NorNed – Fedafjord (NO)"
+    },
+    "cv_baltic_de": {
+      "name": "Baltic Cable – Lübeck-Herrenwyk"
+    },
+    "cv_baltic_se": {
+      "name": "Baltic Cable – Arrie (SE)"
+    },
+    "cv_alegro_de": {
+      "name": "ALEGrO – Oberzier"
+    },
+    "cv_alegro_be": {
+      "name": "ALEGrO – Lixhe (BE)"
+    },
+    "cv_inelfe_fr": {
+      "name": "INELFE – Baixas (FR)"
+    },
+    "cv_inelfe_es": {
+      "name": "INELFE – Santa Llogaia (ES)"
+    },
+    "cv_nue": {
+      "name": "Multi-terminal-HVDC-omvormer Neurenberg-Feucht"
+    },
+    "cv_drs": {
+      "name": "Multi-terminal-HVDC-omvormer Dresden-Friedrichstadt"
+    },
+    "cv_prg": {
+      "name": "Multi-terminal-HVDC-omvormer Praha-Uhříněves"
+    },
+    "cv_ham": {
+      "name": "Multi-terminal-HVDC-omvormer Hamburg CTA"
+    },
+    "cv_rtm": {
+      "name": "Multi-terminal-HVDC-omvormer Rotterdam Maasvlakte II"
+    },
+    "cv_gdn": {
+      "name": "Multi-terminal-HVDC-omvormer Baltic Hub Gdańsk"
+    },
+    "cv_vie": {
+      "name": "Multi-terminal-HVDC-omvormer WienCont / Wien Süd"
+    },
+    "cv_lys": {
+      "name": "Multi-terminal-HVDC-omvormer Lyon Vénissieux"
+    },
+    "cv_mil": {
+      "name": "Multi-terminal-HVDC-omvormer Milano Melzo"
+    },
+    "cv_str": {
+      "name": "Multi-terminal-HVDC-omvormer Stuttgart Kornwestheim"
+    },
+    "cv_haj": {
+      "name": "Multi-terminal-HVDC-omvormer MegaHub Lehrte"
+    },
+    "cv_dui": {
+      "name": "Multi-terminal-HVDC-omvormer Duisburg Logport"
+    },
+    "cv_fra": {
+      "name": "Multi-terminal-HVDC-omvormer Frankfurt Ost"
+    },
+    "cv_ber": {
+      "name": "Multi-terminal-HVDC-omvormer Berlin Süd / Großbeeren"
+    },
+    "cv_waw": {
+      "name": "Multi-terminal-HVDC-omvormer Warszawa-Praga"
+    },
+    "cv_ktw": {
+      "name": "Multi-terminal-HVDC-omvormer Sławków (Katowice)"
+    },
+    "cv_brq": {
+      "name": "Multi-terminal-HVDC-omvormer Brno-Heršpice"
+    },
+    "cv_lnz": {
+      "name": "Multi-terminal-HVDC-omvormer Linz-Stadthafen"
+    },
+    "cv_muc": {
+      "name": "Multi-terminal-HVDC-omvormer München-Riem"
+    },
+    "cv_bud": {
+      "name": "Multi-terminal-HVDC-omvormer BILK Budapest"
+    },
+    "cv_bsl": {
+      "name": "Multi-terminal-HVDC-omvormer Basel / Weil am Rhein"
+    },
+    "cv_trn": {
+      "name": "Multi-terminal-HVDC-omvormer Torino Orbassano"
+    },
+    "cv_trs": {
+      "name": "Multi-terminal-HVDC-omvormer Trieste Molo VII"
+    },
+    "cv_vrn": {
+      "name": "Multi-terminal-HVDC-omvormer Quadrante Europa Verona"
+    },
+    "cv_par": {
+      "name": "Multi-terminal-HVDC-omvormer Gennevilliers Parijs"
+    },
+    "cv_mrs": {
+      "name": "Multi-terminal-HVDC-omvormer Marseille-Fos"
+    },
+    "cv_bcn": {
+      "name": "Multi-terminal-HVDC-omvormer Barcelona BEST"
+    },
+    "cv_nap": {
+      "name": "Multi-terminal-HVDC-omvormer Napoli / Nola"
+    },
+    "cv_beg": {
+      "name": "Multi-terminal-HVDC-omvormer Beograd Makiš"
+    },
+    "cv_sof": {
+      "name": "Multi-terminal-HVDC-omvormer Sofia-West"
+    },
+    "cv_pir": {
+      "name": "Multi-terminal-HVDC-omvormer Piraeus PCT"
+    },
+    "cv_cnd": {
+      "name": "Multi-terminal-HVDC-omvormer Constanța CSCT"
+    }
+  }
+}

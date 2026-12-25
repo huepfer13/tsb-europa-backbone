@@ -1,0 +1,105 @@
+# TSB Europa-Backbone – Planification détaillée et modèle de coûts
+
+> **Objet :** planification détaillée transparente des trois corridors centraux P1, P2 et P3 avec comparaison de variantes (A : regroupement le long de l'autoroute, B : raccourci hybride par les moyennes montagnes, C : référence conventionnelle) ainsi qu'une estimation CAPEX, OPEX, TCO et ratio avantages-coûts (BCR) traçable sur la base de données publiques de référence (état 2026). Chaque chiffre est rattaché via `data/sources.json` à une source ou expressément marqué **[Hypothèse de modèle]**.
+
+## 1. Base de référence empirique et publique
+
+| Référence | Valeur caractéristique | Source-ID | Signification pour le projet |
+|---|---|---|---|
+| TSB & TSB Cargo (magnetbahn.de) | exploitation normale 150 km/h, record 181 km/h (Chengdu 2024), pente 10 %, rayon minimal 45 m, 180 conteneurs/h et par sens à cadence de 20 s, 3,3 vs 4,2 kWh/km, maintenance 0,27 vs 0,87 €/km | `src_01` | Faisabilité technique des variantes hybrides B sans tunnel de base ; avantage OPEX |
+| TSB Nürnberg (ville de Nuremberg) | Bauernfeindstraße–Klinikum Süd : ~71,1 M€ vs 68,1 M€ pour le tram, LOI 2024, **abandon en avril 2026 en raison de l'obligation de correspondance** | `src_02` | Prouve que le TSB comme système urbain isolé échoue – thèse centrale « backbone fret intermodal longue distance » |
+| TSB Spandau (Senatsverwaltung Berlin, accès au dossier févr./oct. 2026) | estimation de coûts 592,1–888,1 M€ en tissu dense, aucune étude de faisabilité neutre | `src_03` | Contre-point critique : risque de coût en tissu dense, 20–30 M€/km |
+| Nouvelle ligne Dresde–Prague (NBS) (rapport du gouvernement fédéral 12.05.2026 ; DIE GÜTERBAHNEN 21.05.2026) | 5,6 Md€ en base, 8,0 Md€ prévision maximale de risque ; 30,4 km de tunnel de base des monts Métallifères ; début des travaux déc. 2032, mise en service du tunnel déc. 2044 | `src_04`, `src_04b` | Référence ferroviaire pour P1 C : CAPEX élevé, ~12 ans de travaux |
+| Magistrale francs-saxonne (IHK Oberfranken Bayreuth 07/2025 ; état mars 2026) | réévaluation BMDV avril 2025 : ratio avantages-coûts de 1,06 ; réalisation sous réserve budgétaire ; aucun mandat de planification continu ; LGV Wendlingen–Ulm ~67 M€/km | `src_05` | Lacune ferroviaire structurelle Nuremberg–Dresde–Prague |
+| Autobahn GmbH FRP 2025–2029 (p. 13) | près de **60 %** du besoin total relèvent de la maintenance pure ; le besoin de maintenance croît de **+69 %** par rapport au FRP 2021–2025 | `src_06` | retard de rénovation et pression OPEX de la route ; +69 % est la croissance, et non la part totale |
+| Péage poids lourds Allemagne 2026 (BFStrMG annexe 1, Toll Collect) | 34,8 ct/km (5 essieux, Euro 6, classe CO₂ 1) : 15,5 infrastructure, 15,8 CO₂, 2,3 air, 1,2 bruit ; 34 800 €/an pour 100 000 km ; camions électriques exonérés jusqu'au 30.06.2031 | `src_07` | disposition à payer et référence concurrentielle pour le prix du tracé TSB |
+| Coûts climatiques UBA | 300 €2024/t CO₂-éq. (convention méthodologique 3.2) ; convention méthodologique 4.0 publiée le 11.12.2026 | `src_08` | évaluation BCR des économies de CO₂ ; sensibilité 150–400 €/t |
+| API Open Data autoroutes | `verkehr.autobahn.de` (Roadworks/Warnings, sans clé) | `src_09` | snapshot en direct et atténuation de capacité |
+| Eurostat GISCO / `tgs00006` | NUTS 2 2021 (1:20 Mio.), PIB/SPA en % UE-27 | `src_10` | modèle de prospérité et d'attraction |
+
+## 2. Comparaison des variantes P1, P2 et P3
+
+Toutes les variantes sont documentées dans `data/route_variants.json` avec coordonnées, fourchette CAPEX, durée des travaux, état de planification et identifiants de sources, et peuvent être activées sur la carte comme couche « Variantes de tracé A/B/C ».
+
+### P1 : Dresde – Prague
+
+| Variante | Longueur | Pente max. | Rayon | Tunnel | CAPEX base (fourchette) | Durée des travaux | Évaluation au regard du droit de l'aménagement |
+|---|---|---|---|---|---|---|---|
+| **A · Regroupement le long de l'autoroute A17/D8** | 150 km | 4,0 % | 250 m | 0 km | 3 675 M€ (3 240–4 110) | 3,5 ans | regroupement, risque d'emprise le plus faible, concertation DE/CZ |
+| **B · Traversée directe des monts Métallifères** | 132 km | 9,8 % | 45 m | 0 km | 4 013 M€ (3 540–4 485) | 4,5 ans | nouveau tracé, EIE/protection de la nature, exploite la pente de 10 % |
+| **C · Nouvelle ligne ferroviaire avec tunnel de base des monts Métallifères** | 131 km | 2,5 % | 3 000 m | 30,4 km | 6 800 M€ (5 600–8 000) | 12 ans | référence ferroviaire, travaux à partir de 2032, état de planification ouvert |
+
+Les variantes TSB A/B coûtent, y compris deux grands nœuds (base 150 M€/nœud, `src_11`, [Hypothèse de modèle]) et 22,5 M€/km (`src_12`, [Hypothèse de modèle], fourchette 20–25 M€/km), environ 3,7–4,0 Md€ – nettement moins que la référence ferroviaire C (5,6–8,0 Md€), mais avec des profils de risque différents. Avec 25 % de réserve de risque (`src_13`, [Hypothèse de modèle]), P1 A atteint 4 594 M€.
+
+### P2 : Nuremberg (Feucht/GVZ) – Pilsen – Prague
+
+| Variante | Longueur | Pente max. | CAPEX base (fourchette) | Durée des travaux | Évaluation |
+|---|---|---|---|---|---|
+| **A · Regroupement A6/D5** | 282 km | 4,5 % | 6 795 M€ (6 000–7 590) | 5,0 ans | trois nœuds incl. Pilsen, regroupement robuste |
+| **B · Raccourci Haut-Palatinat–Forêt de Bohême** | 254 km | 9,9 % | 7 594 M€ (6 710–8 478) | 5,5 ans | ~28 km de moins, mais risque FFH/protection de la nature et +25 % de CAPEX/km |
+| **C · Nouvelle ligne/aménagement Nuremberg–Prague (rail)** | 295 km | 2,0 % | 11 000 M€ (9 500–12 500) | 12 ans | coûteux et lent ; état de planification incertain (`src_05`, `src_04`) |
+
+### P3 : Nuremberg – Heilbronn – Stuttgart (Kornwestheim)
+
+| Variante | Longueur | Pente max. | CAPEX base (fourchette) | Durée des travaux | Évaluation |
+|---|---|---|---|---|---|
+| **A · Regroupement A6/A81** | 205 km | 4,5 % | 4 913 M€ (4 340–5 485) | 4,0 ans | planification la plus simple, synergie avec l'autoroute |
+| **B · Tracé direct Frankenhöhe** | 184 km | 9,7 % | 5 475 M€ (4 840–6 110) | 4,5 ans | ~21 km de moins, nouveau tracé dans un paysage sensible |
+| **C · Élargissement autoroutier à 6 voies + développement ferroviaire** | 205 km | 4,5 % | 3 000 M€ (2 400–3 600) | 9 ans | moins cher en CAPEX, mais chantiers permanents, rebond et coûts d'entretien élevés |
+
+**Classement au regard de la planification :** **Principe de regroupement des corridors** : la variante A est, pour cette raison, la plus rapide et la moins conflictuelle sur le plan du droit de l'aménagement, mais coûte de la longueur en raison de détours. La variante B utilise la pente de 10 % et le rayon de 45 m propres au TSB pour des tracés directs sans tunnel de base, mais doit pour cela réussir les procédures d'EIE et de protection de la nature dans des moyennes montagnes sensibles. La variante C est la référence conventionnelle et sert de benchmark – et non d'alternative TSB.
+
+## 3. Estimation CAPEX
+
+**Formule :** `CAPEX = Longueur × Coût_construction/km × Facteur_terrain + Nœuds × Coût_nœud`.
+
+- Coûts de construction TSB : 22,5 M€/km en base, fourchette 20–25 M€/km (`src_12`, [Hypothèse de modèle] ; approche constructeur/études, contre-point critique 20–30 M€/km en tissu dense selon `src_03`).
+- Facteur de terrain : 1,0 avec regroupement le long de l'autoroute, 1,25 en moyenne montagne (`src_12`, [Hypothèse de modèle]).
+- Nœuds : 150 M€ par grand terminal/nœud d'aiguillage entièrement automatisé, fourchette 120–180 M€ (`src_11`, [Hypothèse de modèle]).
+- Réserve de risque : 25 % sur le CAPEX de base (`src_13`, [Hypothèse de modèle]).
+- Durée de vie de la voie : 60–80 ans, service du capital environ 24 % inférieur à celui des systèmes conventionnels (`src_01`, `src_12`).
+
+| Corridor | Longueur | Nœuds | CAPEX base | Fourchette | incl. réserve de risque 25 % | OPEX p. a. (2,2 %) | TCO 60 ans |
+|---|---|---|---|---|---|---|---|
+| P1 Dresde–Prague (A) | 150 km | 2 | 3 675,0 M€ | 3 240–4 110 | 4 593,8 M€ | 80,8 M€ | 8 526,0 M€ |
+| P2 Nuremberg–Pilsen–Prague (A) | 282 km | 3 | 6 795,0 M€ | 6 000–7 590 | 8 493,8 M€ | 149,5 M€ | 15 764,4 M€ |
+| P3 Nuremberg–Stuttgart (A) | 205 km | 2 | 4 912,5 M€ | 4 340–5 485 | 6 140,6 M€ | 108,1 M€ | 11 397,0 M€ |
+| Losange de Bohême Z1 | 1 120 km | 5 | 29 730,0 M€ | 26 360–33 100 | 37 162,5 M€ | 654,1 M€ | 68 973,6 M€ |
+| Déploiement complet UE (borne supérieure) | 21 810 km | 41 | 570 483,8 M€ | 506 550–634 418 | 713 104,7 M€ | 12 550,6 M€ | 1 323 522,3 M€ |
+
+*Remarque :* le déploiement complet UE additionne tous les tracés pilotes, périmètres de losanges et traverses (indicateur réseau 21 810 km) et constitue donc une **borne supérieure**, et non une longueur unique de tracés nettoyée des doublons. Le losange de Bohême contient des recoupements avec P1/P2/P3. Toutes les valeurs figurent dans `data/cost_model.json` (`source_ids` par position).
+
+## 4. OPEX, TCO (60 ans) et sensibilité
+
+- **OPEX TSB :** 2,2 % du CAPEX p. a. (maintenance 0,8 %, énergie/exploitation 0,9 %, assurance/frais généraux 0,5 % ; `src_14`, [Hypothèse de modèle]). En raison du fonctionnement sans contact, de l'automatisation et de la longue durée de vie, les charges courantes sont nettement inférieures aux références routières/ferroviaires (référence 4,5 % p. a., [Hypothèse de modèle]).
+- **TCO 60 ans :** `CAPEX + 60 × OPEX_an`. Pour P1 A : 3 675 + 60 × 80,85 = **8 526 M€**. La référence ferroviaire conventionnelle P1 C atteint 6 800 + 60 × 306 = **25 160 M€** – un avantage TCO d'environ **16,6 Md€** en faveur du TSB-Backbone, avec une durée des travaux nettement plus courte.
+- **Service du capital :** la longue durée de vie (60–80 ans) réduit le service annuel du capital ; l'estimation de coûts berlinoise (`src_03`) et l'échec nurembourgeois (`src_02`) montrent toutefois que ces avantages ne peuvent être réalisés qu'avec un choix de tracé approprié (corridors longue distance plutôt que lignes urbaines isolées) et une maîtrise des coûts solide.
+
+**Sensibilité (référence P1, calculateur du paper) :**
+
+| Variable | Fourchette | Effet (exemples) |
+|---|---|---|
+| Coûts de construction TSB | 18–35 M€/km | amortissement 36,5 ans (18 €/km) à 213,4 ans (35 €/km) pour un prix de tracé de 26 ct/km |
+| Taux de report | 20–85 % | valeur actualisée du BCR −4 630 M€ (20 %) à +1 858 M€ (85 %) |
+| Prix du CO₂ | 150–400 €/t | valeur actualisée du BCR −1 885 M€ (150 €/t) à +1 858 M€ (400 €/t) |
+| Péage/prix du tracé | 15–50 ct/km | amortissement 800 ans (15 ct/km) à 18 ans (50 ct/km) |
+
+## 5. Évaluation socio-économique : Ratio avantages-coûts (BCR)
+
+**Ratio avantages-coûts (BCR).** Le calculateur du paper évalue le corridor de référence P1 sur 60 ans avec un taux d'actualisation de 1,8 % (`src_17`, [Hypothèse de modèle]) :
+
+- **Trajets/an :** 15 500 poids lourds/jour × 350 jours × 70 % de report = 3 797 500 trajets.
+- **Économies de CO₂ :** 0,72 kg CO₂ par poids lourd-km × 150 km × 3 797 500 = **410 130 t CO₂/an** ; à 300 €/t (`src_08`), cela correspond à 123,0 M€/an.
+- **Coûts externes (hors CO₂) :** 0,12 €/poids lourd-km pour les coûts d'accident, de congestion, de bruit et d'usure (`src_17`, [Hypothèse de modèle]) → 68,4 M€/an.
+- **Bénéfice annuel du BCR :** 191,4 M€ ; valeur actualisée sur 60 ans (facteur 36,51) : 6 986 M€.
+- **Valeur actualisée des coûts :** CAPEX 3 675 + OPEX 80,85 × 36,51 = 6 626 M€.
+- **Valeur actualisée du BCR :** **+360,6 M€** dans le scénario de base. Avec 25 % de réserve de risque, la valeur actualisée du BCR devient négative (−1 160,8 M€) ; le projet est donc sensible au CAPEX, au taux de report et au prix du CO₂. C'est précisément ce qui rend le calcul de sensibilité solide face à la critique.
+- **Classement FRP :** l'Autobahn GmbH prévoit pour 2025–2029 près de 60 % de son besoin total pour la maintenance pure ; le besoin de maintenance croît de +69 % par rapport à 2021–2025 (`src_06`). La comparaison avec la route doit donc intégrer les trajectoires de maintenance et d'externalités à long terme, et non seulement les investissements initiaux.
+
+## 6. Limites et points ouverts
+
+- Toutes les valeurs CAPEX sont des hypothèses de planification ; les résultats d'appels d'offres et les examens géotechniques/de protection de la nature propres au site peuvent s'en écarter sensiblement. L'amplitude de 20–35 M€/km dans le calculateur rend ce risque visible.
+- Le calculateur BCR est un calcul coûts-bénéfices simplifié et transparent, et non une évaluation BVWP complète (pas d'effets de temps de parcours, d'accessibilité ou induits, pas de prix fictifs pour le travail/le sol).
+- L'effet de rebond n'est pas déduit comme perte de bien-être dans le calculateur BCR ; la simulation le montre séparément.
+- Le déploiement complet UE doit être lu comme une borne supérieure (somme de tous les segments du réseau) et non comme un programme unique finançable.
+- La critique des coûts en milieu urbain (`src_03`) et l'arrêt du projet de Nuremberg (`src_02`) sont délibérément documentés comme contre-positions ; elles renforcent la focalisation sur les corridors intermodaux longue distance plutôt que sur des systèmes urbains isolés.

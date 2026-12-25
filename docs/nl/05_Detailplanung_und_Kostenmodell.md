@@ -1,0 +1,105 @@
+# TSB Europa-Backbone – Detailplanning en kostenmodel
+
+> **Doel:** Transparante detailplanning van de drie kerncorridors P1, P2 en P3 met variantenvergelijking (A: bundeling met de autosnelweg, B: hybride verkorting door het middelgebergte, C: conventionele referentie) evenals een navolgbare CAPEX-, OPEX-, TCO- en BCR-raming op basis van openbare referentiegegevens (stand 2026). Elk getal is via `data/sources.json` aan een bron of uitdrukkelijk als **[Modelaanname]** gekenmerkt.
+
+## 1. Empirische en openbare referentiebasis
+
+| Referentie | Kernwaarde | Source-ID | Betekenis voor het project |
+|---|---|---|---|
+| TSB & TSB Cargo (magnetbahn.de) | 150 km/h reguliere exploitatie, 181 km/h record (Chengdu 2024), 10 % helling, 45 m minimale radius, 180 containers/h en richting in 20-s-interval, 3,3 vs. 4,2 kWh/km, onderhoud 0,27 vs. 0,87 €/km | `src_01` | Technische haalbaarheid van de hybride varianten B zonder basistunnel; OPEX-voordeel |
+| TSB Nürnberg (stad Neurenberg) | Bauernfeindstraße–Klinikum Süd: ca. 71,1 mln. € vs. 68,1 mln. € tram, LOI 2024, **afwijzing april 2026 wegens overstapdwang** | `src_02` | Aantoont: TSB als stedelijk eilandsysteem faalt – kernthese „intermodale langeafstands-goederenbackbone" |
+| TSB Spandau (Senaatsadministratie Berlijn, dossierinzage feb./okt. 2026) | 592,1–888,1 mln. € kostenraming in dichte bestaande bebouwing, geen neutrale haalbaarheidsstudie | `src_03` | Kritisch tegenwicht: kostenrisico in dichte bestaande bebouwing, 20–30 mln. €/km |
+| NBS Dresde–Praag (rapport federale regering 12.05.2026; DIE GÜTERBAHNEN 21.05.2026) | 5,6 mld. € basis, 8,0 mld. € risicomaximumprognose; 30,4 km Ertsgebergte-basistunnel; bouwstart dec. 2032, ingebruikname tunnel dec. 2044 | `src_04`, `src_04b` | Spoorreferentie voor P1 C: hoge CAPEX, ca. 12 jaar bouwtijd |
+| Franken-Sachsen-Magistrale (IHK Oberfranken Bayreuth 07/2025; stand maart 2026) | BMDV-herbeoordeling april 2025: NKV 1,06; realisatie onder begrotingsvoorbehoud; geen doorlopende planningsopdracht; SFS Wendlingen–Ulm ca. 67 mln. €/km | `src_05` | Structurele spoorlacune Neurenberg–Dresde–Praag |
+| Autobahn GmbH FRP 2025–2029 (p. 13) | Rond **60 %** van de totale behoefte valt op louter instandhouding; de instandhoudingsbehoefte groeit met **+69 %** ten opzichte van FRP 2021–2025 | `src_06` | Achterstallig onderhoud en OPEX-druk van de weg; +69 % is de groei, niet het totale aandeel |
+| Vrachtwagentol Duitsland 2026 (BFStrMG bijlage 1, Toll Collect) | 34,8 ct/km (5 assen, Euro 6, CO₂-klasse 1): 15,5 infrastructuur, 15,8 CO₂, 2,3 lucht, 1,2 geluid; 34.800 €/jaar bij 100.000 km; E-vrachtwagen vrijgesteld tot 30.06.2031 | `src_07` | Betalingsbereidheid en concurrentiemaatstaf voor de TSB-tracéprijs |
+| UBA-klimaatkosten | 300 €2024/t CO₂-eq. (methodenconventie 3.2); methodenconventie 4.0 gepubliceerd op 11.12.2026 | `src_08` | BCR-waardering van de CO₂-besparing; sensitiviteit 150–400 €/t |
+| Autobahn Open Data API | `verkehr.autobahn.de` (wegwerkzaamheden/waarschuwingen, geen key) | `src_09` | Live-snapshot en capaciteitsdemping |
+| Eurostat GISCO / `tgs00006` | NUTS-2 2021 (1:20 mln.), bbp/KKS in % EU-27 | `src_10` | Welvaarts- en pullmodel |
+
+## 2. Variantenvergelijking P1, P2 en P3
+
+Alle varianten zijn in `data/route_variants.json` vastgelegd met coördinaten, CAPEX-bandbreedte, bouwtijd, planningsstatus en bron-ID's en op de kaart als laag „Tracévarianten A/B/C" selecteerbaar.
+
+### P1: Dresde – Praag
+
+| Variant | Lengte | max. helling | Radius | Tunnel | CAPEX basis (bandbreedte) | Bouwtijd | Planologisch-juridische beoordeling |
+|---|---|---|---|---|---|---|---|
+| **A · Bundeling autosnelweg A17/D8** | 150 km | 4,0 % | 250 m | 0 km | 3.675 mln. € (3.240–4.110) | 3,5 jaar | Bundeling, geringste ingrijpingsrisico, DE/CZ-afstemming |
+| **B · Ertsgebergte-directe oversteek** | 132 km | 9,8 % | 45 m | 0 km | 4.013 mln. € (3.540–4.485) | 4,5 jaar | Nieuw tracé, MER/natuurbescherming, benut 10 % helling |
+| **C · NBS Ertsgebergte-basistunnel** | 131 km | 2,5 % | 3.000 m | 30,4 km | 6.800 mln. € (5.600–8.000) | 12 jaar | Spoorreferentie, bouwstart vanaf 2032, planningsstatus open |
+
+De TSB-varianten A/B kosten inclusief twee grote knooppunten (basis 150 mln. €/knooppunt, `src_11`, [Modelaanname]) en 22,5 mln. €/km (`src_12`, [Modelaanname], bandbreedte 20–25 mln. €/km) circa 3,7–4,0 mld. € – duidelijk onder de spoorreferentie C (5,6–8,0 mld. €), maar met andere risicoprofielen. Met 25 % risicobuffer (`src_13`, [Modelaanname]) ligt P1 A op 4.594 mln. €.
+
+### P2: Neurenberg (Feucht/GVZ) – Pilsen – Praag
+
+| Variant | Lengte | max. helling | CAPEX basis (bandbreedte) | Bouwtijd | Beoordeling |
+|---|---|---|---|---|---|
+| **A · A6/D5-bundeling** | 282 km | 4,5 % | 6.795 mln. € (6.000–7.590) | 5,0 jaar | Drie knooppunten incl. Pilsen, robuuste bundeling |
+| **B · Boven-Palts-Bohemerwoud-verkorting** | 254 km | 9,9 % | 7.594 mln. € (6.710–8.478) | 5,5 jaar | ca. 28 km korter, maar FFH-/natuurbeschermingsrisico en +25 % CAPEX/km |
+| **C · NBS/ABS Neurenberg–Praag (spoor)** | 295 km | 2,0 % | 11.000 mln. € (9.500–12.500) | 12 jaar | Duur en traag; planningsstatus niet gegarandeerd (`src_05`, `src_04`) |
+
+### P3: Neurenberg – Heilbronn – Stuttgart (Kornwestheim)
+
+| Variant | Lengte | max. helling | CAPEX basis (bandbreedte) | Bouwtijd | Beoordeling |
+|---|---|---|---|---|---|
+| **A · A6/A81-bundeling** | 205 km | 4,5 % | 4.913 mln. € (4.340–5.485) | 4,0 jaar | Eenvoudigste planning, synergie met autosnelweg |
+| **B · Direct tracé Frankenhöhe** | 184 km | 9,7 % | 5.475 mln. € (4.840–6.110) | 4,5 jaar | ca. 21 km korter, nieuw tracé in gevoelig landschap |
+| **C · 6-strooks uitbouw van de autosnelweg + spooruitbouw** | 205 km | 4,5 % | 3.000 mln. € (2.400–3.600) | 9 jaar | Goedkoper in CAPEX, maar langdurige bouwplaatsen, rebound en hoge instandhoudingskosten |
+
+**Planologische indeling:** Variant A volgt het Bundelingsprincipe en is planologisch het snelst en het minst conflictgevoelig, maar kost door omwegen lengte. Variant B benut de TSB-specifieke 10 % helling en 45 m radius voor directe trajecten zonder basistunnel, maar moet daarvoor MER- en natuurbeschermingsprocedures in gevoelige middelgebergten doorstaan. Variant C is de conventionele referentie en dient als benchmark – niet als TSB-alternatief.
+
+## 3. CAPEX-raming
+
+**Formule:** `CAPEX = Lengte × Bouwkosten/km × Terreinfactor + Knooppunten × Knooppuntkosten`.
+
+- Bouwkosten TSB: 22,5 mln. €/km basis, bandbreedte 20–25 mln. €/km (`src_12`, [Modelaanname]; fabrikanten-/studiebenadering, kritisch tegenwicht 20–30 mln. €/km in dichte bestaande bebouwing volgens `src_03`).
+- Terreinfactor: 1,0 bij bundeling met de autosnelweg, 1,25 in het middelgebergte (`src_12`, [Modelaanname]).
+- Knooppunt: 150 mln. € per volautomatisch grote terminal/wisselknooppunt, bandbreedte 120–180 mln. € (`src_11`, [Modelaanname]).
+- Risicobuffer: 25 % op de basis-CAPEX (`src_13`, [Modelaanname]).
+- Levensduur geleidingsbaan: 60–80 jaar, kapitaaldienst circa 24 % lager dan bij conventionele systemen (`src_01`, `src_12`).
+
+| Corridor | Lengte | Knooppunten | CAPEX basis | Bandbreedte | incl. 25 % risicobuffer | OPEX p.j. (2,2 %) | TCO 60 jaar |
+|---|---|---|---|---|---|---|---|
+| P1 Dresde–Praag (A) | 150 km | 2 | 3.675,0 mln. € | 3.240–4.110 | 4.593,8 mln. € | 80,8 mln. € | 8.526,0 mln. € |
+| P2 Neurenberg–Pilsen–Praag (A) | 282 km | 3 | 6.795,0 mln. € | 6.000–7.590 | 8.493,8 mln. € | 149,5 mln. € | 15.764,4 mln. € |
+| P3 Neurenberg–Stuttgart (A) | 205 km | 2 | 4.912,5 mln. € | 4.340–5.485 | 6.140,6 mln. € | 108,1 mln. € | 11.397,0 mln. € |
+| Boheemse ruit Z1 | 1.120 km | 5 | 29.730,0 mln. € | 26.360–33.100 | 37.162,5 mln. € | 654,1 mln. € | 68.973,6 mln. € |
+| EU-volledige uitbouw (bovengrens) | 21.810 km | 41 | 570.483,8 mln. € | 506.550–634.418 | 713.104,7 mln. € | 12.550,6 mln. € | 1.323.522,3 mln. € |
+
+*Opmerking:* De EU-volledige uitbouw somt alle pilottracés, ruiteomtrekken en dwarsverbindingen (netwerkkengetal 21.810 km) en is daarom een **bovengrens**, geen opgeschoonde unieke tracélengte. De Boheemse ruit bevat overlappingen met P1/P2/P3. Alle waarden in `data/cost_model.json` (`source_ids` per positie).
+
+## 4. OPEX, TCO (60 jaar) en sensitiviteit
+
+- **TSB-OPEX:** 2,2 % van de CAPEX per jaar (onderhoud 0,8 %, energie/exploitatie 0,9 %, verzekering/overhead 0,5 %; `src_14`, [Modelaanname]). Door de contactloze rijwijze, automatisering en lange levensduur ligt de lopende inspanning duidelijk onder weg-/spoorreferenties (referentie 4,5 % per jaar, [Modelaanname]).
+- **TCO 60 jaar:** `CAPEX + 60 × OPEX_jaar`. Voor P1 A: 3.675 + 60 × 80,85 = **8.526 mln. €**. De conventionele spoorreferentie P1 C komt op 6.800 + 60 × 306 = **25.160 mln. €** – een TCO-voordeel van circa **16,6 mld. €** ten gunste van de TSB-backbone, bij aanzienlijk kortere bouwtijd.
+- **Kapitaaldienst:** De lange levensduur (60–80 jaar) verlaagt de jaarlijkse kapitaaldienst; de Berlijnse kostenraming (`src_03`) en het Neurenbergse debacle (`src_02`) tonen echter dat deze voordelen alleen bij geschikte tracékeuze (langeafstandscorridors in plaats van stedelijke eilandlijnen) en robuuste kostensturing kunnen worden gerealiseerd.
+
+**Sensitiviteit (P1-referentie, rekenmachine in het paper):**
+
+| Stuurvariabele | Bandbreedte | Effect (voorbeelden) |
+|---|---|---|
+| Bouwkosten TSB | 18–35 mln. €/km | Terugverdientijd 36,5 jaar (18 €/km) tot 213,4 jaar (35 €/km) bij 26 ct/km tracéprijs |
+| Verleggingsquote | 20–85 % | Netto contante waarde (BCR) −4.630 mln. € (20 %) tot +1.858 mln. € (85 %) |
+| CO₂-prijs | 150–400 €/t | Netto contante waarde (BCR) −1.885 mln. € (150 €/t) tot +1.858 mln. € (400 €/t) |
+| Tol-/tracéprijs | 15–50 ct/km | Terugverdientijd 800 jaar (15 ct/km) tot 18 jaar (50 ct/km) |
+
+## 5. Maatschappelijk-economische waardering: Baten-kostenratio (BCR)
+
+De rekenmachine in het paper waardeert de P1-referentiecorridor over 60 jaar met een disconteringsvoet van 1,8 % (`src_17`, [Modelaanname]):
+
+- **Ritten/jaar:** 15.500 vrachtwagens/dag × 350 dagen × 70 % verlegging = 3.797.500 ritten.
+- **CO₂-besparing:** 0,72 kg CO₂ per vrachtwagen-km × 150 km × 3.797.500 = **410.130 t CO₂/jaar**; bij 300 €/t (`src_08`) komt dat overeen met 123,0 mln. €/jaar.
+- **Externe kosten (zonder CO₂):** 0,12 €/vrachtwagen-km voor ongevals-, file-, geluids- en slijtagekosten (`src_17`, [Modelaanname]) → 68,4 mln. €/jaar.
+- **Jaarlijkse BCR-baten:** 191,4 mln. €; contante waarde over 60 jaar (factor 36,51): 6.986 mln. €.
+- **Contante waarde van de kosten:** CAPEX 3.675 + OPEX 80,85 × 36,51 = 6.626 mln. €.
+- **Netto contante waarde (BCR):** **+360,6 mln. €** in het basisscenario. Met 25 % risicobuffer wordt de netto contante waarde (BCR) negatief (−1.160,8 mln. €); het project is dus gevoelig voor CAPEX, verleggingsquote en CO₂-prijs. Juist daardoor is de sensitiviteitsberekening transparant en bestand tegen kritiek.
+- **FRP-indeling:** De Autobahn GmbH plant voor 2025–2029 circa 60 % van haar totale behoefte voor louter instandhouding in; de instandhoudingsbehoefte groeit met +69 % ten opzichte van 2021–2025 (`src_06`). De vergelijking met de weg moet daarom langetermijnpaden voor instandhouding en externaliteiten meenemen, niet alleen de eerste investeringen.
+
+## 6. Grenzen en open punten
+
+- Alle CAPEX-waarden zijn planningsaannames; aanbestedingsresultaten en locatiespecifieke bodem-/natuurbeschermingstoetsen kunnen aanzienlijk afwijken. De spreiding 20–35 mln. €/km in de rekenmachine maakt dit risico zichtbaar.
+- De BCR-rekenmachine is een vereenvoudigde, transparante kosten-baten-schatting, geen volledige BVWP-beoordeling (geen reistijd-, bereikbaarheids- of geïnduceerde effecten, geen schaduwprijzen voor arbeid/grond).
+- Het reboundeffect wordt in de BCR-rekenmachine niet als welvaartsverlies afgetrokken; de simulatie toont het apart.
+- De EU-volledige uitbouw moet als bovengrens (som van alle netwerksegmenten) worden gelezen en niet als financierbaar afzonderlijk programma.
+- De stedelijke kostenkritiek (`src_03`) en de stopzetting van het Neurenbergse project (`src_02`) zijn bewust als tegenposities gedocumenteerd; zij versterken de focus op intermodale langeafstandscorridors in plaats van stedelijke eilandsystemen.
