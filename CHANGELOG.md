@@ -14,6 +14,15 @@ Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. D
 - **P0-5 `d3b9f4b` / `d093f1a` / `8c17599`:** Quellen-URL-Status, Formel-Negativ-Guard, `LICENSE` (MIT), `CITATION.cff`-Draft-Felder, Outreach-Sync, Impressum-Copy-Gate & Fail-Closed-Impressum-Guard.
 - **Offen vor Tag `v1.2.0`:** unabhängiges Runde-3-Signoff, echte Anbieterdaten in `config/impressum.json` → `impressum.html`.
 
+## [v1.3.0] – in Arbeit (Branch `feat/v1.3.0-backlog`, nicht auf `main`)
+
+### Added
+- **B1 – DEM/GIS-Geometrie:** `geometry_baselines` mit getrennten Feldern `nominal_length_km`, `dem_profile_length_km`, `dem_gis_validated` und `msf_corridor_km` (3.720); `scripts/import_dem_profile.py` (fail-closed, Test-Stub-Guard, flaches/verschachteltes Schema); `scripts/build_dem_profiles.py` + versionierte EU-DEM-25m-Profile `data/dem_profiles/P1-B.json`, `P2-B.json`, `P3-B.json`; reale DEM-Importe: P1-B 162,955 km / max 27,25 %, P2-B 268,446 km / 12,69 %, P3-B 165,577 km / 15,04 %; H2 bleibt `open_research_question`.
+- **B2 – Verkehrsfluss-Kopplung:** `deriveTrafficCoupling()` in `js/power_core.mjs` (`uncoupled_stub` ohne `trafficState`, `coupled_traffic_state` mit `min(requested, 5.760)` und Reserve-Referenz `627 / 12.508`), `traffic_coupling` in Ergebnis/Cost-Ledger; UMD `4b0da535cce9`; Charts/SVGs synchron neu erzeugt.
+- **B3 – DE-Autobahn-Dämpfung:** `coverage_source`, `coverage_mode`, `damping_sensitivity_band_pct` für alle 18 Korridore; live-basiert gemessen: `MW1–MW6, MW8, MW9, MW17` (A9/A72); `model_extrapolation` mit Band `[-15, 15]` für `MW7, MW10–MW16, MW18`; `live_damping_semantics` erweitert.
+- **Quellen-Hygiene:** `src_uba_texte_50_2022` (UBA Texte 50/2022, Publikationsseite + PDF) und `src_scsne_2026` (offizielle Domain `canal-seine-nord-europe.fr`) auf `url_status: "verified"` umgestellt; Provenance-Gate akzeptiert `verified`/`unverified_url`.
+- **Tests:** `traffic_coupling_adapter_coupled_and_stub_fallback`, `v13_b1_geometry_baselines_and_highway_coverage_ledger`, `dem_profile_importer_fail_closed_and_fixture_guard`.
+
 ## [Unreleased]
 
 ### Added
