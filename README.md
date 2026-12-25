@@ -191,6 +191,10 @@ gh run list --workflow=pages.yml --limit 3
 - **Einordnung:** Unabhängiges, nicht-kommerzielles Open-Source-Forschungs- und Planungskonzept; keine offizielle Publikation von Max Bögl, DB InfraGO, der Autobahn GmbH des Bundes oder der Europäischen Union.
 
 
+## Kommunikationsartefakte
+
+- **`EXECUTIVE_BRIEF_Baulos0.md`:** Kompakter 2-Seiten-Executive-Brief für Politik, Kommunen, Kammern und Verbände (Baulos 0 / Nukleus Bayern, SCE-Finanzierung, Tranchen-Staffel, Anti-Finanzhai-Schutzregeln, Reproduzierbarkeit Release `v1.1.0`).
+
 ## Wissenschaftliche Methodik & Unsicherheit (M1)
 
 - **`docs/08_Wissenschaftliche_Methodik_und_Unsicherheit.md`** (Root, `docs/de/08_…`, `docs/en/08_…`): Modell-Taxonomie (observed state / engineering design / scenario heuristics), Diskontsatz-Begründung (1,8 % vs. EC/CINEA 3 %), M2-Umsetzung für PTDF-DC-Netz, LODF/N-1, EENS/VoLL, `cbet`/`cbpf`-Snapshot und Kopplungsrente `ΔW_syn = ΔW_joint − (ΔW_TSB + ΔW_HVDC)`; MAUP-/Snapshot-Abgrenzung in Abschnitt 3.6; Reproduktionspfad in `REPRODUCIBILITY.md`.
