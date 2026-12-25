@@ -525,6 +525,136 @@ test('W4: Eigener Baulos-0-Business-Case ist strikt von P1 getrennt', () => {
   assert.equal(Object.hasOwn(costModel.computed_results, 'baulos0_business_case'), false);
 });
 
+
+test('W5: Bankability-Szenarien – grant_reduces_debt, HGÜ-Pacht, Take-or-Pay & T2-Reife', () => {
+  const baseOpts = { pv: true, hvdc: true, fiber: true, realistic: true };
+  const baseline = ECON.computeProjectEconomics(costModel, baseOpts).financial.honest;
+  assert.equal(baseline.financingMode, 'contract_base');
+  assert.equal(baseline.t2_bond_eligible, false);
+  assert.equal(baseline.pension_fund_core_band, false);
+  assert.equal(baseline.t2RefinancingReady, false);
+  assert.equal(baseline.t2PensionTargetReady, false);
+  approx(baseline.minDscr, 0.941251, 1e-6);
+  approx(baseline.fnpvC, -2457.737674, 1e-5);
+
+  // W1-Referenzformel: grantSharePct allein ändert den DSCR nicht (debtAmount bleibt 40 % totalCapex).
+  for (const g of [10, 30, 50, 70, 85]) {
+    const fin = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { grantSharePct: g })).financial.honest;
+    approx(fin.minDscr, baseline.minDscr, 1e-9, `grant ${g}% ohne Debt-Kopplung`);
+    approx(fin.debtAmount, 1470, 1e-6);
+    approx(fin.annualDebtService, baseline.annualDebtService, 1e-6);
+    assert.equal(fin.t2RefinancingReady, false);
+  }
+
+  // debt_reducing_grant: Zuschuss reduziert die Debt-Basis vor dem Debt-Sizing.
+  const grant50 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, {
+    financingMode: 'debt_reducing_grant', grantSharePct: 50
+  })).financial.honest;
+  assert.equal(grant50.financingMode, 'debt_reducing_grant');
+  // Aliase: grant_reduces_debt = debt_reducing_grant; spec_total_capex = contract_base.
+  const grant50Alias = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, {
+    financingMode: 'grant_reduces_debt', grantSharePct: 50
+  })).financial.honest;
+  assert.equal(grant50Alias.minDscr, grant50.minDscr);
+  assert.equal(grant50Alias.financingMode, 'debt_reducing_grant');
+  const baseAlias = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, {
+    financingMode: 'spec_total_capex'
+  })).financial.honest;
+  assert.equal(baseAlias.financingMode, 'contract_base');
+  assert.equal(baseAlias.minDscr, baseline.minDscr);
+  approx(grant50.debtBase, 1837.5, 1e-6, 'Debt-Basis 50 % von totalCapex');
+  approx(grant50.debtAmount, 735.0, 1e-6, '40 % von 1837,5');
+  approx(grant50.annualDebtService, 42.505123, 0.001);
+  approx(grant50.minDscr, 1.882503, 0.001);
+  assert.equal(grant50.dscrStatus, 'bankable');
+  assert.equal(grant50.t2_bond_eligible, true);
+  assert.equal(grant50.pension_fund_core_band, true);
+  assert.equal(grant50.t2RefinancingReady, true);
+  assert.equal(grant50.t2PensionTargetReady, true);
+  // FNPV/Funding Gap sind Projekt-Cashflows vor Finanzierung und bleiben unverändert.
+  approx(grant50.fnpvC, baseline.fnpvC, 1e-6);
+  approx(grant50.fundingGapPct, baseline.fundingGapPct, 1e-6);
+
+  // Break-even-Zuschussquoten (grant_reduces_debt) für Min-DSCR >= 1,20.
+  const w5 = ECON.computeBankabilitySensitivity(costModel);
+  assert.deepEqual(w5, ECON.computeBankabilitySensitivity(costModel), 'W5 deterministisch');
+  assert.equal(w5.threshold.min_dscr_covenant, 1.2);
+  assert.equal(w5.threshold.pension_target_dscr, 1.25);
+  assert.ok(Array.isArray(w5.cases.p1_all_on_honest.grant_sensitivity.contract_base));
+  assert.ok(Array.isArray(w5.cases.p1_all_on_honest.grant_sensitivity.debt_reducing_grant));
+  assert.equal(w5.cases.p1_all_on_honest.grant_sensitivity.contract_base.length, 5);
+  assert.ok(w5.cases.p1_all_on_honest.grant_sensitivity.debt_reducing_grant.every((row) => row.t2_bond_eligible === (row.minDscr >= 1.2 && !row.distribution_locked)));
+  approx(w5.cases.p1_all_on_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 21.5624, 0.01, 'P1 All-on Break-even-Zuschuss');
+  approx(w5.cases.p1_base_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 56.982, 0.01, 'P1 Basis Break-even-Zuschuss');
+  approx(w5.cases.baulos0_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 75.3305, 0.01, 'Baulos 0 Break-even-Zuschuss');
+  for (const [caseId, opts] of [
+    ['p1_all_on_honest', baseOpts],
+    ['p1_base_honest', { realistic: true }]
+  ]) {
+    const be = w5.cases[caseId].grant_sensitivity.breakeven_grant_pct_dscr_1_2;
+    const at = ECON.computeProjectEconomics(costModel, Object.assign({}, opts, {
+      financingMode: 'debt_reducing_grant', grantSharePct: be
+    })).financial.honest;
+    assert.ok(at.minDscr >= 1.2 - 1e-6, `${caseId}: DSCR am Break-even ${at.minDscr}`);
+    assert.equal(at.t2RefinancingReady, true);
+    const below = ECON.computeProjectEconomics(costModel, Object.assign({}, opts, {
+      financingMode: 'debt_reducing_grant', grantSharePct: be - 0.5
+    })).financial.honest;
+    assert.equal(below.t2RefinancingReady, false);
+  }
+  // Baulos 0: 70 % reicht noch nicht, 85 % ist bankable (ohne HGÜ-Pacht/Take-or-Pay).
+  const b0Be = w5.cases.baulos0_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2;
+  const b0At = ECON.computeBaulos0BusinessCase(costModel, { financingMode: 'debt_reducing_grant', grantSharePct: b0Be }).financial.honest;
+  assert.ok(b0At.minDscr >= 1.2 - 1e-6);
+  assert.equal(b0At.t2RefinancingReady, true);
+  const b0Below = ECON.computeBaulos0BusinessCase(costModel, { financingMode: 'debt_reducing_grant', grantSharePct: 70 }).financial.honest;
+  approx(b0Below.minDscr, 0.986784, 0.001);
+  assert.equal(b0Below.t2RefinancingReady, false);
+
+  // HGÜ-Pacht-Pfad: 30 Mio. €/a hebt den DSCR im Jahr 1 auf 1,294, der Min-DSCR über die Laufzeit liegt aber bei 1,169.
+  const lease30 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { hvdcLeaseRevenueMioEur: 30 })).financial.honest;
+  approx(lease30.dscrYear1, 1.29415, 0.001);
+  approx(lease30.minDscr, 1.168884, 0.001);
+  assert.equal(lease30.t2RefinancingReady, false, 'Min-DSCR über die Laufzeit ist maßgeblich, nicht nur Jahr 1');
+  const lease40 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { hvdcLeaseRevenueMioEur: 40 })).financial.honest;
+  approx(lease40.minDscr, 1.251227, 0.001);
+  approx(lease40.fnpvC, -1761.094681, 0.01);
+  approx(lease40.fundingGapPct, 44.515174, 0.01);
+  assert.equal(lease40.t2RefinancingReady, true);
+  approx(w5.cases.p1_all_on_honest.breakeven_hvdc_lease_mio_eur_dscr_1_2, 33.7789, 0.01);
+  approx(w5.cases.baulos0_honest.breakeven_hvdc_lease_mio_eur_dscr_1_2, 78.1724, 0.01);
+
+  // Take-or-Pay-Floor: +15 % reicht noch nicht, +20 % erreicht Min-DSCR >= 1,20.
+  const topup15 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { takeOrPayUpliftPct: 15 })).financial.honest;
+  approx(topup15.minDscr, 1.167664, 0.001);
+  assert.equal(topup15.t2RefinancingReady, false);
+  const topup20 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { takeOrPayUpliftPct: 20 })).financial.honest;
+  approx(topup20.minDscr, 1.243135, 0.001);
+  approx(topup20.fnpvC, -1986.83827, 0.01);
+  assert.equal(topup20.t2RefinancingReady, true);
+  approx(w5.cases.p1_all_on_honest.breakeven_take_or_pay_uplift_pct_dscr_1_2, 17.1423, 0.01);
+  approx(w5.cases.baulos0_honest.breakeven_take_or_pay_uplift_pct_dscr_1_2, 147.941, 0.01);
+
+  // Combined-Pfad P1: 30 Mio. €/a HGÜ-Pacht + 15 % Take-or-Pay ist T2-reif (Min-DSCR 1,327).
+  const combined = w5.cases.p1_all_on_honest.combined_path.find((row) => row.label === 'lease_30_plus_take_or_pay_15');
+  approx(combined.minDscr, 1.327373, 0.001);
+  assert.equal(combined.t2RefinancingReady, true);
+
+  // Persistierte Daten und W5-MC-Szenarien vorhanden und konsistent.
+  assert.equal(costModel.bankability_sensitivity.cases.baulos0_honest.id, 'baulos0_honest');
+  approx(costModel.computed_results.financial_reference.w5_reference.w5_hvdc_lease_path.minDscr, 1.251227, 0.001);
+  const unc = readJson('data/uncertainty_summary.json');
+  for (const scen of ['w5_grant_reduces_debt', 'w5_hvdc_lease_path', 'w5_take_or_pay_floor']) {
+    assert.ok(unc.scenarios[scen], `W5-MC-Szenario ${scen}`);
+    assert.ok(unc.scenarios[scen].metrics.prob_dscr_ge_1_2 > 0);
+    assert.equal(typeof unc.scenarios[scen].metrics.fnpv_4_mio_eur.p50, 'number');
+  }
+  assert.ok(unc.w5_sensitivity.reference.t2_refinancing_ready === false);
+  approx(unc.w5_sensitivity.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 21.5624, 0.01);
+  assert.equal(unc.w5_sensitivity.reference.t2_bond_eligible, false);
+  assert.equal(unc.w5_sensitivity.reference.pension_fund_core_band, false);
+});
+
 test('Wave C: 250-km-Übergangsfunktion ist stetig (Cosinus-Rampe, kein Modellbruch)', () => {
   assert.equal(SIM.smoothProximityWeight(200), 1);
   assert.equal(SIM.smoothProximityWeight(199), 1);

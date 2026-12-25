@@ -65,6 +65,8 @@
 
 Deterministischer Referenzpunkt: P1 Basis ehrlich (Bauzeit + 13,36 %) ENPV −644,4 Mio. € (BCR 0,899); All-on ehrlich ENPV −123,4 Mio. € (BCR 0,979), FNPV(C) @ 4 % −2.457,7 Mio. €, Min-DSCR 0,941 (breach, Distribution gesperrt), Funding Gap 62,124 % (2.457,7 Mio. €). Die Funding-Gap-Prozentwerte sind auf 0–100 begrenzt; `P(DSCR >= 1,2)` ist in allen ehrlichen Szenarien klein (< 11 %), d. h. regelkonforme Bankfinanzierung ohne öffentliche De-Risking-Brücke ist unwahrscheinlich.
 
+**W5-Bankability-Nachtrag:** Die Break-even-Schwellen für `Min-DSCR >= 1,20` liegen bei P1 All-on ehrlich bei 21,56 % Zuschuss im separaten Modus `debt_reducing_grant`, 33,78 Mio. €/a HGÜ-Pacht und 17,14 % Take-or-Pay-Uplift; die W1-Zuschussquote `contract_base` allein lässt den DSCR unverändert bei 0,941. Baulos 0 benötigt 75,33 % Zuschuss (`debt_reducing_grant`), 78,17 Mio. €/a Pacht oder 147,94 % Take-or-Pay-Uplift für die 1,20-Schwelle und bleibt damit ein Förder-/Pilotkorridor ohne T2-Bond-Case. Die W5-MC-Szenarien ergeben `P(DSCR >= 1,2)` von 70,3 % (`w5_grant_reduces_debt`), 44,8 % (`w5_hvdc_lease_path`, 40 Mio. €/a) und 32,0 % (`w5_take_or_pay_floor`, +20 %). Details in docs/05 Abschnitt 5.2a und `data/uncertainty_summary.json#w5_sensitivity`.
+
 ## 3. M2-Umsetzung: PTDF-DC-Netz, N-1, EENS/VoLL und Kopplungsrente
 
 ### 3.1 PTDF-Kern in `js/power_core.mjs` (UMD-Schicht `js/power_simulation.js`)

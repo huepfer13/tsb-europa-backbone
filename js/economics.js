@@ -19,7 +19,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '2.0.0';
+  var VERSION = '2.1.0';
 
   function num(value, fallback) {
     var n = Number(value);
@@ -28,6 +28,12 @@
 
   function round6(value) {
     return Math.round((Number(value) + Number.EPSILON) * 1e6) / 1e6;
+  }
+
+  function normalizeFinancingMode(value) {
+    var mode = String(value === undefined || value === null ? '' : value);
+    if (mode === 'debt_reducing_grant' || mode === 'grant_reduces_debt') return 'debt_reducing_grant';
+    return 'contract_base';
   }
 
   function normalizeCurve(curve) {
@@ -48,9 +54,15 @@
     var grossInfraCapex = params.grossInfraCapex;
     var netInfraCapex = params.netInfraCapex;
     var fleetCapex = params.fleetCapex;
-    var grantAmount = totalCapex * (params.grantSharePct / 100);
-    var debtAmount = totalCapex * (params.debtSharePct / 100);
-    var equityAndAnchorAmount = totalCapex - grantAmount - debtAmount;
+    var grantSharePct = Math.max(0, Math.min(100, num(params.grantSharePct, 10)));
+    var debtSharePct = Math.max(0, Math.min(100, num(params.debtSharePct, 40)));
+    var financingMode = normalizeFinancingMode(params.financingMode);
+    var grantAmount = totalCapex * (grantSharePct / 100);
+    var debtBase = financingMode === 'debt_reducing_grant'
+      ? Math.max(0, totalCapex - grantAmount)
+      : totalCapex;
+    var debtAmount = debtBase * (debtSharePct / 100);
+    var equityAndAnchorAmount = Math.max(0, totalCapex - grantAmount - debtAmount);
     var rDebt = params.debtInterestRate;
     var tenor = Math.max(0, Math.floor(params.debtTenorYears));
     var annuity = 0;
@@ -237,6 +249,15 @@
     var fundingGapPctR = round6(fundingGapPct);
     var shortfallR = round6(debtServiceShortfall);
     return {
+      financingMode: financingMode,
+      financing_mode: financingMode,
+      debtBase: round6(debtBase),
+      t2_bond_eligible: bankable && !anyLocked,
+      pension_fund_core_band: minDscr !== null ? (minDscr >= 1.25 - 1e-12 && !anyLocked) : true,
+      t2RefinancingReady: bankable && !anyLocked,
+      t2_refinancing_ready: bankable && !anyLocked,
+      t2PensionTargetReady: minDscr !== null ? (minDscr >= 1.25 - 1e-12 && !anyLocked) : true,
+      t2_pension_target_ready: minDscr !== null ? (minDscr >= 1.25 - 1e-12 && !anyLocked) : true,
       dscrStatus: summaryStatus,
       dscr_status: summaryStatus,
       distributionLocked: anyLocked,
@@ -272,6 +293,8 @@
       pvCapex: round6(pvCapex),
       pvNetRevenue: round6(pvNetRevenue),
       ebitdaYear1: firstOp ? round6(firstOp.ebitda) : null,
+      dscrYear1: firstOp ? round6(firstOp.dscr) : null,
+      dscr_year1: firstOp ? round6(firstOp.dscr) : null,
       cfadsYear1: firstOp ? round6(firstOp.cfads) : null,
       fcfeYear1: firstOp ? round6(firstOp.fcfe) : null,
       fcfeDebtPeriod: round6(totalFcfeDebtPeriod),
@@ -320,6 +343,11 @@
       construction: o.construction === true,
       rampUp: o.rampUp === true
     };
+    var financingMode = normalizeFinancingMode(o.financingMode !== undefined ? o.financingMode : o.financing_mode);
+    var takeOrPayUpliftPct = Math.max(0, o.takeOrPayUpliftPct !== undefined
+      ? num(o.takeOrPayUpliftPct, 0)
+      : num(o.take_or_pay_uplift_pct, 0));
+    var takeOrPayFactor = 1 + takeOrPayUpliftPct / 100;
 
     var length = num(c.length_km, 150);
     var nodes = num(c.nodes, 2);
@@ -359,7 +387,7 @@
       return trucksPerDay * operatingDays * (shift / 100);
     }
     function revenueFor(trips) {
-      var baseRev = trips * length * (routePrice / 100) / 1e6;
+      var baseRev = trips * length * (routePrice / 100) / 1e6 * takeOrPayFactor;
       return baseRev + pvRev + fiberRev + hvdcLeaseRev;
     }
     function annualBenefitFor(trips) {
@@ -368,7 +396,7 @@
 
     // --- Volkswirtschaft: Brutto-Referenzfall (ohne Abzüge, ohne Bauzeit, ohne Ramp-up) ---
     var grossTrips = tripsFor(shiftPct);
-    var tollRevenueGross = grossTrips * length * (routePrice / 100) / 1e6;
+    var tollRevenueGross = grossTrips * length * (routePrice / 100) / 1e6 * takeOrPayFactor;
     var revenue = revenueFor(grossTrips);
     var surplus = revenue - opex;
     var payback = surplus > 0 ? netCapex / surplus : null;
@@ -463,6 +491,9 @@
       minDscrCovenant: o.minDscrCovenant !== undefined ? num(o.minDscrCovenant, 1.20) : num(finCfg.min_dscr_covenant, 1.20),
       lockupDscrThreshold: num(finCfg.lockup_dscr_threshold, 1.00),
       corporateTaxRate: o.corporateTaxRate !== undefined ? num(o.corporateTaxRate, 0.30) : num(finCfg.corporate_tax_rate, 0.30),
+      financingMode: financingMode,
+      takeOrPayUpliftPct: takeOrPayUpliftPct,
+      hvdcLeaseRevenueMioEur: hvdcLeaseRev,
       constructionYears: curve.length,
       fleetCapexMioEur: fleetCapex,
       opexPctCapex: tsbOpexPct,
@@ -479,6 +510,7 @@
         fleetCapex: fleetCapex,
         fleetLifespanYears: num(fleetCfg.fleet_lifespan_years, 20),
         grantSharePct: finAssumptions.grantSharePct,
+        financingMode: finAssumptions.financingMode,
         debtSharePct: finAssumptions.debtSharePct,
         debtInterestRate: finAssumptions.debtInterestRate,
         debtTenorYears: finAssumptions.debtTenorYears,
@@ -708,10 +740,181 @@
     return result;
   }
 
+  function summarizeBankabilityFinancial(fin, meta) {
+    var out = {
+      totalCapex: fin.totalCapex,
+      debtBase: fin.debtBase,
+      debtAmount: fin.debtAmount,
+      grantAmount: fin.grantAmount,
+      equityAndAnchorAmount: fin.equityAndAnchorAmount,
+      annualDebtService: fin.annualDebtService,
+      ebitdaYear1: fin.ebitdaYear1,
+      dscrYear1: fin.dscrYear1,
+      minDscr: fin.minDscr,
+      dscrStatus: fin.dscrStatus,
+      bankable: fin.bankable,
+      distributionLocked: fin.distributionLocked,
+      covenantBreach: fin.covenantBreach,
+      t2_bond_eligible: fin.t2_bond_eligible,
+      pension_fund_core_band: fin.pension_fund_core_band,
+      t2RefinancingReady: fin.t2RefinancingReady,
+      t2PensionTargetReady: fin.t2PensionTargetReady,
+      fnpvC: fin.fnpvC,
+      firrPct: fin.firrPct,
+      fundingGapMioEur: fin.fundingGapMioEur,
+      fundingGapPct: fin.fundingGapPct,
+      debtServiceShortfallMioEur: fin.debtServiceShortfallMioEur,
+      fcfeYear1: fin.fcfeYear1
+    };
+    if (meta) {
+      Object.keys(meta).forEach(function (k) { out[k] = meta[k]; });
+    }
+    return out;
+  }
+
+  function computeBankabilitySensitivity(costModel, input) {
+    if (!costModel || !costModel.calculator) {
+      throw new Error('economics: costModel.calculator erforderlich');
+    }
+    var o = input || {};
+    var finCfg = costModel.calculator.financial || {};
+    var covenant = num(finCfg.min_dscr_covenant, 1.20);
+    var lockThreshold = num(finCfg.lockup_dscr_threshold, 1.00);
+    var pensionTarget = num(o.pensionTargetDscr, 1.25);
+    var grantGrid = Array.isArray(o.grantSharePcts) ? o.grantSharePcts.slice() : [10, 30, 50, 70, 85];
+    var leaseGrid = Array.isArray(o.hvdcLeaseMioEurGrid) ? o.hvdcLeaseMioEurGrid.slice() : [0, 30, 60];
+    var topupGrid = Array.isArray(o.takeOrPayUpliftPctGrid) ? o.takeOrPayUpliftPctGrid.slice() : [0, 10, 15, 20];
+    var b0 = costModel.baulos0_business_case || {};
+    var b0LeaseDefault = num(b0.multi_utility && b0.multi_utility.hgdc_lease_mio_per_km_year, 0) * num(b0.length_km, 112.5);
+
+    function ceil4(value) {
+      return Math.ceil(value * 10000 - 1e-9) / 10000;
+    }
+
+    function bisectPercent(pred, lo, hi, maxIter) {
+      if (pred(hi)) {
+        if (pred(lo)) return lo;
+        var a = lo;
+        var b = hi;
+        for (var i = 0; i < (maxIter || 80); i++) {
+          var mid = (a + b) / 2;
+          if (pred(mid)) b = mid; else a = mid;
+        }
+        return b;
+      }
+      return null;
+    }
+
+    function buildCase(caseId, label, isB0, baseOpts, defaultLease) {
+      function finWith(overrides) {
+        if (isB0) return computeBaulos0BusinessCase(costModel, overrides).financial.honest;
+        return computeProjectEconomics(costModel, Object.assign({}, baseOpts, overrides)).financial.honest;
+      }
+      function metaFor(overrides) {
+        var merged = Object.assign({
+          grantSharePct: 10,
+          financingMode: 'contract_base',
+          hvdcLeaseRevenueMioEur: defaultLease,
+          takeOrPayUpliftPct: 0
+        }, overrides || {});
+        return {
+          grant_share_pct: merged.grantSharePct,
+          financing_mode: merged.financingMode,
+          hvdc_lease_mio_eur: merged.hvdcLeaseRevenueMioEur,
+          take_or_pay_uplift_pct: merged.takeOrPayUpliftPct
+        };
+      }
+      function row(overrides, extra) {
+        var merged = Object.assign({
+          grantSharePct: 10,
+          financingMode: 'contract_base',
+          hvdcLeaseRevenueMioEur: defaultLease,
+          takeOrPayUpliftPct: 0
+        }, overrides || {});
+        return summarizeBankabilityFinancial(finWith(merged), Object.assign(metaFor(merged), extra || {}));
+      }
+      function ready(overrides) {
+        return finWith(overrides).t2RefinancingReady === true;
+      }
+      var reference = row({}, { scenario: 'reference' });
+      var specRows = grantGrid.map(function (g) {
+        return row({ grantSharePct: g, financingMode: 'contract_base' }, { scenario: 'grant_share_contract_base' });
+      });
+      var debtRows = grantGrid.map(function (g) {
+        return row({ grantSharePct: g, financingMode: 'debt_reducing_grant' }, { scenario: 'debt_reducing_grant' });
+      });
+      var breakevenGrant = bisectPercent(function (g) {
+        return ready({ grantSharePct: g, financingMode: 'debt_reducing_grant' });
+      }, 0, 100, 80);
+      var leaseRows = leaseGrid.map(function (l) {
+        return row({ hvdcLeaseRevenueMioEur: l }, { scenario: 'hvdc_lease_path' });
+      });
+      var breakevenLease = bisectPercent(function (l) {
+        return ready({ hvdcLeaseRevenueMioEur: l });
+      }, 0, 500, 80);
+      var topupRows = topupGrid.map(function (t) {
+        return row({ takeOrPayUpliftPct: t }, { scenario: 'take_or_pay_floor' });
+      });
+      var breakevenTopup = bisectPercent(function (t) {
+        return ready({ takeOrPayUpliftPct: t });
+      }, 0, 300, 80);
+      var combinedDefs = isB0
+        ? [
+          { label: 'default_lease_plus_take_or_pay_15', overrides: { hvdcLeaseRevenueMioEur: defaultLease, takeOrPayUpliftPct: 15 } },
+          { label: 'lease_30_plus_take_or_pay_15', overrides: { hvdcLeaseRevenueMioEur: 30, takeOrPayUpliftPct: 15 } },
+          { label: 'debt_reducing_grant_70_plus_lease_30_plus_take_or_pay_15', overrides: { financingMode: 'debt_reducing_grant', grantSharePct: 70, hvdcLeaseRevenueMioEur: 30, takeOrPayUpliftPct: 15 } },
+          { label: 'debt_reducing_grant_85_plus_lease_60_plus_take_or_pay_20', overrides: { financingMode: 'debt_reducing_grant', grantSharePct: 85, hvdcLeaseRevenueMioEur: 60, takeOrPayUpliftPct: 20 } }
+        ]
+        : [
+          { label: 'lease_30_plus_take_or_pay_15', overrides: { hvdcLeaseRevenueMioEur: 30, takeOrPayUpliftPct: 15 } },
+          { label: 'lease_60_plus_take_or_pay_20', overrides: { hvdcLeaseRevenueMioEur: 60, takeOrPayUpliftPct: 20 } },
+          { label: 'debt_reducing_grant_50_plus_lease_30_plus_take_or_pay_15', overrides: { financingMode: 'debt_reducing_grant', grantSharePct: 50, hvdcLeaseRevenueMioEur: 30, takeOrPayUpliftPct: 15 } }
+        ];
+      var combinedRows = combinedDefs.map(function (def) {
+        return row(def.overrides, { scenario: 'combined', label: def.label });
+      });
+      return {
+        id: caseId,
+        label: label,
+        default_hvdc_lease_mio_eur: round6(defaultLease),
+        reference: reference,
+        grant_sensitivity: {
+          contract_base: specRows,
+          debt_reducing_grant: debtRows,
+          breakeven_grant_pct_dscr_1_2: breakevenGrant !== null ? ceil4(breakevenGrant) : null,
+          note: 'contract_base: debtAmount = totalCapex x debtSharePct (W1-Referenz, Zuschuss hebt DSCR nicht). debt_reducing_grant: debtBase = max(0, totalCapex - grantAmount); debtAmount = debtBase x debtSharePct. Aliase: spec_total_capex = contract_base, grant_reduces_debt = debt_reducing_grant.'
+        },
+        hvdc_lease_path: leaseRows,
+        breakeven_hvdc_lease_mio_eur_dscr_1_2: breakevenLease !== null ? ceil4(breakevenLease) : null,
+        take_or_pay_floor: topupRows,
+        breakeven_take_or_pay_uplift_pct_dscr_1_2: breakevenTopup !== null ? ceil4(breakevenTopup) : null,
+        combined_path: combinedRows
+      };
+    }
+
+    return {
+      version: VERSION,
+      threshold: {
+        min_dscr_covenant: covenant,
+        lockup_dscr_threshold: lockThreshold,
+        pension_target_dscr: pensionTarget,
+        t2_rule: 'minDscr >= min_dscr_covenant && distribution_locked === false',
+        t2_pension_rule: 'minDscr >= pension_target_dscr && distribution_locked === false'
+      },
+      cases: {
+        p1_base_honest: buildCase('p1_base_honest', 'P1 Basis ehrlich (ohne Multi-Utility)', false, { realistic: true }, 0),
+        p1_all_on_honest: buildCase('p1_all_on_honest', 'P1 All-on ehrlich (PV + HVDC-Kofinanzierung + Fiber)', false, { pv: true, hvdc: true, fiber: true, realistic: true }, 0),
+        baulos0_honest: buildCase('baulos0_honest', 'Baulos 0 ehrlich (112,5 km, inkl. Default-HGÜ-Pacht)', true, {}, b0LeaseDefault)
+      },
+      note: '[Modellannahme] W5-Sensitivitaetsmatrix fuer die DSCR-Schwelle 1,20 (Bankability) und 1,25 (Pensionsfonds-/T2-Zielband). Alle Werte deterministisch aus js/economics.js; debt_reducing_grant ist eine separate Finanzierungsvariante, die W1-Referenzformel contract_base bleibt unveraendert.'
+    };
+  }
+
   return {
     VERSION: VERSION,
     computeProjectEconomics: computeProjectEconomics,
     buildCashflowLedger: buildCashflowLedger,
-    computeBaulos0BusinessCase: computeBaulos0BusinessCase
+    computeBaulos0BusinessCase: computeBaulos0BusinessCase,
+    computeBankabilitySensitivity: computeBankabilitySensitivity
   };
 });

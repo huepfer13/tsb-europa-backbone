@@ -19,7 +19,7 @@ Python-Standardbibliothek. Zitierfähigkeit: `CITATION.cff` (CFF 1.2.0, Working 
 Die Website ist rein statisch (`index.html` Portal, `paper.html` Arbeitspapier, `map.html`
 Karte, `css/`, `js/`, `data/`, `docs/`, `i18n/`). `js/power_simulation.js` ist ein generierter,
 synchroner UMD-Adapter gegen `js/power_core.mjs` (Quelle der Wahrheit). Reine Rechenkerne:
-`js/simulation.js` (Verkehr/Backpressure/NUTS), `js/economics.js` (ENPV/NKI/BCR/TCO + Betriebswirtschaft FNPV/FIRR/DSCR/Funding Gap + `buildCashflowLedger`),
+`js/simulation.js` (Verkehr/Backpressure/NUTS), `js/economics.js` v2.1.0 (ENPV/NKI/BCR/TCO + Betriebswirtschaft FNPV/FIRR/DSCR/Funding Gap + `buildCashflowLedger` + `computeBankabilitySensitivity`),
 `js/power_core.mjs` (DC-OPF/PTDF/Ledger), `js/cooperative_model.mjs` (SCE).
 
 ## 2. Deterministische Verifikation (alle Gates)
@@ -67,12 +67,12 @@ for num in 01 02 03 04 05 06 07 08; do b=$(ls docs/${num}_*.md); diff -q "$b" "d
 
 - `node --check`: 0 Fehler.
 - `build_power_umd.mjs --check`: Exit 0, keine Drift-Meldung (SHA-256-Präfix `540b3fa31364`).
-- `tests/simulation.test.mjs`: **17/17 pass** (physikalische Kantenkapazität 5.760 LKW-Äq./Tag,
+- `tests/simulation.test.mjs`: **18/18 pass** (physikalische Kantenkapazität 5.760 LKW-Äq./Tag,
   Engpass-/Backpressure-Bindung, N-1 `DRS|PRG`, NKI/BCR-Trennung, ehrlicher Modus inkl.
   Bauzeit-S-Kurve/OPEX-Verzögerung, diskontierter TCO + symmetrische OPEX-Sensitivität,
   Risikopuffer, **5 neue Finanztests** `financial_waterfall_separates_enpv_and_fnpv`,
   `recapex_cycles_applied`, `dscr_and_lockup_enforced`, `funding_gap_monotonicity`,
-  `firr_deterministic_bounds`, W4-Baulos-0-Business-Case, NUTS-`no_data`, 250-km-Stetigkeit).
+  `firr_deterministic_bounds`, W4-Baulos-0-Business-Case, W5-Bankability-Szenarien (`debt_reducing_grant`, HGÜ-Pacht, Take-or-Pay, T2-Reife), NUTS-`no_data`, 250-km-Stetigkeit).
 - `tests/power_simulation.test.mjs`: **15/15 pass** unter `0.018` und **15/15 pass** unter `0.030`.
 - `tests/cooperative_model.test.mjs`: **17/17 pass** (Cashflow-Bridge statt Welfare-Payout,
   `no_welfare_shadow_payout`/`senior_debt_precedence`/`fcfe_conservation`, Mutation
@@ -210,6 +210,29 @@ DSCR-Zonen: < 1,00 `breach` + Cash-Trap (`fcfe = 0`); 1,00–1,19 `watch_below_c
 (weder bankable noch gesperrt); ≥ 1,20 `bankable` (Test mit 20 % Debt-Share: Min-DSCR 1,883).
 `fundingGapPct` ist Prozentwert 0–100 und entspricht `max(0, −FNPV)`.
 
+### 3.4ab W5-Bankability-Szenarien (DSCR-Schwelle 1,20, T2-Reife)
+
+- **W1-Referenz unverändert:** `debtAmount = 40 % × totalCapex`; `grant_share` 10–85 % im Modus
+  `contract_base` ändert DSCR/FNPV nicht (P1 All-on ehrlich bleibt 0,941 / −2.457,738 Mio. €).
+- **`debt_reducing_grant`:** `debtBase = max(0, totalCapex − grantAmount)`; Break-even-Zuschussquote
+  für `Min-DSCR >= 1,20`: P1 All-on **21,5624 %**, P1 Basis **56,9820 %**, Baulos 0 **75,3305 %**
+  (70 % → 0,987 nicht reif; 85 % → 1,974 reif). Projekt-FNPV/Funding Gap bleiben unverändert.
+- **HGÜ-Pacht:** Break-even P1 All-on **33,7789 Mio. €/a**; 30 Mio. €/a → DSCR Jahr 1 1,294,
+  Min-DSCR über Laufzeit 1,169 (`watch`, nicht T2-reif); 40 Mio. €/a → Min-DSCR 1,251 (T2-reif);
+  60 Mio. €/a → 1,416. Baulos 0 Break-even **78,1724 Mio. €/a** (Default 11,25 Mio. €/a).
+- **Take-or-Pay-Uplift:** Break-even P1 All-on **17,1423 %**; 15 % → 1,168 (nicht reif), 20 % → 1,243
+  (T2-reif). Baulos 0 Break-even **147,941 %** (allein nicht realistisch).
+- **Kombiniert P1:** HGÜ-Pacht 30 + Take-or-Pay 15 % → Min-DSCR **1,327** (T2-reif);
+  `debt_reducing_grant` 50 % + Pacht 30 + Take-or-Pay 15 % → **2,643**.
+- **Baulos 0:** bleibt ohne Förderung/De-Risking kein T2-Bond-Case; kombiniert
+  `debt_reducing_grant` 70 % + Pacht 30 + Take-or-Pay 15 % → Min-DSCR 2,356 (T2-reif).
+- **T2-Regel:** `t2RefinancingReady = minDscr >= 1,20 && distribution_locked === false`;
+  Pensionsfonds-Zielband `minDscr >= 1,25`.
+- **MC (P1 All-on ehrliche Basisvariablen):** `w5_grant_reduces_debt` (50 %) `P(DSCR>=1,2)=70,3 %`,
+  FNPV-P50 −2.929,2 Mio. €; `w5_hvdc_lease_path` (40 Mio. €/a) 44,8 %, −2.174,3 Mio. €;
+  `w5_take_or_pay_floor` (+20 %) 32,0 %, −2.422,1 Mio. €. Daten:
+  `data/cost_model.json#bankability_sensitivity`, `data/uncertainty_summary.json#w5_sensitivity`.
+
 ### 3.4b Eigener Baulos-0-Business-Case (W4, 112,5 km)
 
 - 112,5 km = 38,0 km 0a + 6,5 km Feucht-Loop + 68,0 km 0b Regensburg; 8.500 LKW/Tag
@@ -258,8 +281,9 @@ und dem stufenweisen Pilotstart (Baulos 0).
 | `honest_all_on_rampup` | −5.265,4 / −3.110,9 / −1.278,7 | 1,2 % | −4.551,4 | 0,0 % | +9.612,3 |
 
 Der TSB- und der Bahn-TCO werden je Pfad mit demselben Diskontsatz symmetrisch diskontiert;
-die 7 deterministischen Checks (`base`, `all_on`, `all_on_risk_buffer`, `base_risk_buffer`,
-`honest_base` ENPV/BCR, `honest_base`/`honest_all_on` FNPV/DSCR) sind bestanden.
+die 10 deterministischen Checks (`base`, `all_on`, `all_on_risk_buffer`, `base_risk_buffer`,
+`honest_base` ENPV/BCR, `honest_base`/`honest_all_on` FNPV/DSCR sowie die drei W5-Szenarien
+`w5_grant_reduces_debt`, `w5_hvdc_lease_path`, `w5_take_or_pay_floor`) sind bestanden.
 
 ### 3.6 NUTS-2-Pull-Modell: `no_data`-Ausschluss, 250-km-Stetigkeit & Einheit (Welle C)
 

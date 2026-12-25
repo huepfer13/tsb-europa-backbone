@@ -331,6 +331,70 @@
         0.15
       ],
       "ramp_up_years": 3
+    },
+    "w5_grant_reduces_debt": {
+      "label": "W5: P1 All-on ehrlich + debt_reducing_grant 50 % (Zuschuss reduziert Debt-Basis)",
+      "pv": true,
+      "hvdc": true,
+      "fiber": true,
+      "risk_buffer": 1.0,
+      "honest": true,
+      "deduction_pct": 13.36,
+      "rebound_pct": 10.0,
+      "funnel_backpressure_pct": 3.36,
+      "construction": true,
+      "construction_years": 3.5,
+      "construction_curve": [
+        0.2,
+        0.35,
+        0.3,
+        0.15
+      ],
+      "ramp_up_years": 0,
+      "financing_mode": "debt_reducing_grant",
+      "grant_share_pct": 50
+    },
+    "w5_hvdc_lease_path": {
+      "label": "W5: P1 All-on ehrlich + HGÜ-Pacht 40 Mio. €/a",
+      "pv": true,
+      "hvdc": true,
+      "fiber": true,
+      "risk_buffer": 1.0,
+      "honest": true,
+      "deduction_pct": 13.36,
+      "rebound_pct": 10.0,
+      "funnel_backpressure_pct": 3.36,
+      "construction": true,
+      "construction_years": 3.5,
+      "construction_curve": [
+        0.2,
+        0.35,
+        0.3,
+        0.15
+      ],
+      "ramp_up_years": 0,
+      "hvdc_lease_mio_eur": 40
+    },
+    "w5_take_or_pay_floor": {
+      "label": "W5: P1 All-on ehrlich + Take-or-Pay-Uplift 20 %",
+      "pv": true,
+      "hvdc": true,
+      "fiber": true,
+      "risk_buffer": 1.0,
+      "honest": true,
+      "deduction_pct": 13.36,
+      "rebound_pct": 10.0,
+      "funnel_backpressure_pct": 3.36,
+      "construction": true,
+      "construction_years": 3.5,
+      "construction_curve": [
+        0.2,
+        0.35,
+        0.3,
+        0.15
+      ],
+      "ramp_up_years": 0,
+      "take_or_pay_uplift_pct": 20
     }
   },
   "deterministic_reference": "data/cost_model.json → computed_results",
@@ -403,6 +467,37 @@
         "funding_gap_pct": "fundingGapPct",
         "ebitda_year1_mio_eur": "ebitdaYear1",
         "total_capex_mio_eur": "totalCapex"
+      }
+    },
+    {
+      "scenario": "w5_grant_reduces_debt",
+      "ref": "financial_reference.w5_reference.w5_grant_reduces_debt",
+      "expected": {
+        "min_dscr": "minDscr",
+        "fnpv_4_mio_eur": "fnpvC",
+        "funding_gap_pct": "fundingGapPct",
+        "ebitda_year1_mio_eur": "ebitdaYear1",
+        "debt_amount_mio_eur": "debtAmount"
+      }
+    },
+    {
+      "scenario": "w5_hvdc_lease_path",
+      "ref": "financial_reference.w5_reference.w5_hvdc_lease_path",
+      "expected": {
+        "min_dscr": "minDscr",
+        "fnpv_4_mio_eur": "fnpvC",
+        "funding_gap_pct": "fundingGapPct",
+        "ebitda_year1_mio_eur": "ebitdaYear1"
+      }
+    },
+    {
+      "scenario": "w5_take_or_pay_floor",
+      "ref": "financial_reference.w5_reference.w5_take_or_pay_floor",
+      "expected": {
+        "min_dscr": "minDscr",
+        "fnpv_4_mio_eur": "fnpvC",
+        "funding_gap_pct": "fundingGapPct",
+        "ebitda_year1_mio_eur": "ebitdaYear1"
       }
     }
   ],

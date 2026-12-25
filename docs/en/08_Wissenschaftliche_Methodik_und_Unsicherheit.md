@@ -65,6 +65,8 @@ The deterministic point input (70 % shift, 22.5m EUR/km, 300 EUR/t, 1.8 %) sits 
 
 Deterministic reference: P1 honest base (construction + 13.36 %) ENPV −€644.4m (BCR 0.899); all-on honest ENPV −€123.4m (BCR 0.979), FNPV(C) @ 4 % −€2,457.7m, min DSCR 0.941 (breach, distribution locked), funding gap 62.124 % (€2,457.7m). Funding-gap percentages are bounded to 0–100; `P(DSCR >= 1.2)` is small in all honest scenarios (< 11 %), i.e. compliant bank financing without a public de-risking bridge is unlikely.
 
+**W5 bankability addendum:** P1 All-on honest break-even thresholds for `Min-DSCR >= 1.20` are 21.56 % grant in the separate `debt_reducing_grant` mode, 33.78 Mio. €/a HGÜ lease and 17.14 % Take-or-Pay uplift; the W1 `contract_base` grant share alone leaves DSCR unchanged at 0.941. Baulos 0 needs 75.33 % grant (`debt_reducing_grant`), 78.17 Mio. €/a lease or 147.94 % Take-or-Pay uplift for the 1.20 threshold, so it remains a grant/pilot corridor without a T2 bond case. MC W5 scenarios yield `P(DSCR >= 1.2)` of 70.3 % (`w5_grant_reduces_debt`), 44.8 % (`w5_hvdc_lease_path`, 40 Mio. €/a) and 32.0 % (`w5_take_or_pay_floor`, +20 %). Details in docs/05 section 5.2a and `data/uncertainty_summary.json#w5_sensitivity`.
+
 ## 3. M2 implementation: PTDF DC grid, N-1, EENS/VoLL and coupling rent
 
 ### 3.1 PTDF core in `js/power_core.mjs` (UMD layer `js/power_simulation.js`)

@@ -153,8 +153,14 @@ def compute_financial(calc: dict, mu: dict, v: dict, scen: dict, *,
     fleet_capex = float(fleet_cfg.get("fleet_capex_mio_eur",
                         float(fleet_cfg.get("fleet_units_base", 500)) * float(fleet_cfg.get("fleet_unit_cost_mio_eur", 0.6))))
     total_capex = net + fleet_capex
-    debt_amount = total_capex * float(fin_cfg.get("debt_share_pct", 40.0)) / 100.0
-    grant_amount = total_capex * float(fin_cfg.get("grant_share_pct", 10.0)) / 100.0
+    grant_share_pct = max(0.0, min(100.0, float(scen.get("grant_share_pct", fin_cfg.get("grant_share_pct", 10.0)))))
+    raw_financing_mode = str(scen.get("financing_mode", "contract_base"))
+    financing_mode = "debt_reducing_grant" if raw_financing_mode in ("debt_reducing_grant", "grant_reduces_debt") else "contract_base"
+    grant_amount = total_capex * grant_share_pct / 100.0
+    debt_base = max(0.0, total_capex - grant_amount) if financing_mode == "debt_reducing_grant" else total_capex
+    debt_amount = debt_base * float(fin_cfg.get("debt_share_pct", 40.0)) / 100.0
+    hvdc_lease = float(scen.get("hvdc_lease_mio_eur", 0.0))
+    take_or_pay_uplift_pct = max(0.0, float(scen.get("take_or_pay_uplift_pct", 0.0)))
     r_debt = float(fin_cfg.get("debt_interest_rate", 0.04))
     tenor = max(0, int(fin_cfg.get("debt_tenor_years", 30)))
     annuity = _annuity(debt_amount, r_debt, tenor)
@@ -170,7 +176,7 @@ def compute_financial(calc: dict, mu: dict, v: dict, scen: dict, *,
     covenant = float(fin_cfg.get("min_dscr_covenant", 1.2))
     deduction_pct = float(scen.get("deduction_pct", scen.get("rebound_pct", 0.0)))
     shift_factor = max(0.0, 1.0 - deduction_pct / 100.0)
-    toll_revenue = base_toll_rev * shift_factor
+    toll_revenue = base_toll_rev * shift_factor * (1.0 + take_or_pay_uplift_pct / 100.0)
     ramp_years = float(scen.get("ramp_up_years", 0) or 0)
     rows = []
     for t in range(n_build):
@@ -178,6 +184,7 @@ def compute_financial(calc: dict, mu: dict, v: dict, scen: dict, *,
     debt_balance = debt_amount
     loss_cf = 0.0
     min_dscr = None
+    dscr_y1 = None
     any_locked = False
     debt_shortfall = 0.0
     pv_capex = sum((total_capex * curve[t]) / ((1.0 + r_fin) ** t) for t in range(n_build))
@@ -187,7 +194,7 @@ def compute_financial(calc: dict, mu: dict, v: dict, scen: dict, *,
     for op_y in range(1, horizon + 1):
         t = n_build + op_y - 1
         ramp_weight = min(1.0, op_y / ramp_years) if ramp_years > 0 else 1.0
-        revenue = toll_revenue * ramp_weight + pv_rev + fiber_rev
+        revenue = toll_revenue * ramp_weight + pv_rev + fiber_rev + hvdc_lease
         ebitda = revenue - opex
         recapex = 0.0
         if op_y == 20 or op_y == 40:
@@ -238,6 +245,7 @@ def compute_financial(calc: dict, mu: dict, v: dict, scen: dict, *,
         if op_y == 1:
             ebitda_y1 = ebitda
             fcfe_y1 = fcfe
+            dscr_y1 = dscr
     funding_gap = max(0.0, pv_capex - pv_net_rev)
     funding_gap_pct = max(0.0, min(100.0, (funding_gap / pv_capex * 100.0) if pv_capex > 0 else 0.0))
     if min_dscr is None:
@@ -253,16 +261,26 @@ def compute_financial(calc: dict, mu: dict, v: dict, scen: dict, *,
         status = "bankable"
         bankable = True
     return {
+        "financing_mode": financing_mode,
+        "grant_share_pct": grant_share_pct,
+        "hvdc_lease_mio_eur": hvdc_lease,
+        "take_or_pay_uplift_pct": take_or_pay_uplift_pct,
         "total_capex_mio_eur": total_capex,
         "fleet_capex_mio_eur": fleet_capex,
+        "debt_base_mio_eur": debt_base,
         "debt_amount_mio_eur": debt_amount,
         "grant_amount_mio_eur": grant_amount,
         "annual_debt_service_mio_eur": annuity,
         "ebitda_year1_mio_eur": ebitda_y1,
+        "dscr_year1": dscr_y1,
         "fcfe_year1_mio_eur": fcfe_y1,
         "min_dscr": min_dscr,
         "dscr_status": status,
         "bankable": bankable,
+        "t2_bond_eligible": bankable and not any_locked,
+        "pension_fund_core_band": (min_dscr is not None and min_dscr >= 1.25 and not any_locked) if min_dscr is not None else True,
+        "t2_refinancing_ready": bankable and not any_locked,
+        "t2_pension_target_ready": (min_dscr is not None and min_dscr >= 1.25 and not any_locked) if min_dscr is not None else True,
         "distribution_locked": any_locked,
         "fnpv_4_mio_eur": fnpv,
         "funding_gap_mio_eur": funding_gap,
@@ -285,7 +303,9 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     pv_rev = (length * mu["pv"]["mwp_per_km"] * v["mu_pv_factor"] * mu["pv"]["full_load_hours"] * mu["pv"]["value_eur_per_kwh"] / 1000.0) if scen["pv"] else 0.0
     fiber_rev = (length * mu["dark_fiber"]["lease_eur_per_km_year"] * v["mu_fiber_factor"] / 1e6) if scen["fiber"] else 0.0
     base_rev = trips * length * (v["route_price_ct_per_km"] / 100.0) / 1e6
-    revenue = base_rev + pv_rev + fiber_rev
+    take_or_pay_uplift_pct = max(0.0, float(scen.get("take_or_pay_uplift_pct", 0.0)))
+    hvdc_lease = float(scen.get("hvdc_lease_mio_eur", 0.0))
+    revenue = base_rev * (1.0 + take_or_pay_uplift_pct / 100.0) + pv_rev + fiber_rev + hvdc_lease
     surplus = revenue - opex
     payback = net / surplus if surplus > 0 else None
     tco = net + calc["horizon_years"] * opex - calc["horizon_years"] * (pv_rev + fiber_rev)
@@ -316,8 +336,8 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
         deduction_pct = float(scen.get("deduction_pct", scen.get("rebound_pct", 0.0)))
         shift_factor = max(0.0, 1.0 - deduction_pct / 100.0)
         honest_trips = trips * shift_factor
-        honest_toll_rev = base_rev * shift_factor
-        honest_revenue = honest_toll_rev + pv_rev + fiber_rev
+        honest_toll_rev = base_rev * shift_factor * (1.0 + take_or_pay_uplift_pct / 100.0)
+        honest_revenue = honest_toll_rev + pv_rev + fiber_rev + hvdc_lease
         honest_surplus = honest_revenue - opex
         payback = net / honest_surplus if honest_surplus > 0 else None
         honest_benefit = honest_trips * length * (calc["co2_saved_t_per_truck_km"] * v["co2_price_eur_per_t"] + calc["external_cost_saved_eur_per_truck_km"]) / 1e6
@@ -571,7 +591,7 @@ def main() -> int:
         "capex_net_mio_eur", "simple_payback_years", "tco_tsb_60_mio_eur", "nki_pv_60_mio_eur",
         "bcr_60", "tco_advantage_mio_eur",
         "tco_tsb_60_discounted_mio_eur", "tco_rail_60_discounted_mio_eur", "tco_advantage_discounted_mio_eur",
-        "fnpv_4_mio_eur", "min_dscr", "funding_gap_pct", "funding_gap_mio_eur",
+        "fnpv_4_mio_eur", "min_dscr", "dscr_year1", "funding_gap_pct", "funding_gap_mio_eur",
         "ebitda_year1_mio_eur", "fcfe_year1_mio_eur"
     )
     for sname, scen in cfg["scenarios"].items():
@@ -590,6 +610,7 @@ def main() -> int:
                 **m,
                 "fnpv_4_mio_eur": fin["fnpv_4_mio_eur"],
                 "min_dscr": fin["min_dscr"] if fin["min_dscr"] is not None else 0.0,
+                "dscr_year1": fin["dscr_year1"] if fin["dscr_year1"] is not None else 0.0,
                 "funding_gap_pct": fin["funding_gap_pct"],
                 "funding_gap_mio_eur": fin["funding_gap_mio_eur"],
                 "ebitda_year1_mio_eur": fin["ebitda_year1_mio_eur"],
@@ -624,7 +645,7 @@ def main() -> int:
         stats = {}
         for k, vals in metrics.items():
             sv = sorted(vals)
-            digits = 3 if k in ("min_dscr", "bcr_60") else 1
+            digits = 3 if k in ("min_dscr", "dscr_year1", "bcr_60") else 1
             stats[k] = {"p10": round(pct(sv, 0.10), digits), "p50": round(pct(sv, 0.50), digits),
                         "p90": round(pct(sv, 0.90), digits), "mean": round(sum(vals) / n, digits)}
         stats["simple_payback_years"]["share_not_amortizable"] = round(not_amortizable / n, 4)
@@ -658,6 +679,73 @@ def main() -> int:
         if honest_scen in cfg["scenarios"]:
             be[honest_scen] = break_even(calc, mu, base, cfg["scenarios"][honest_scen])
 
+    # W5: deterministische Bankability-Sensitivitaet P1 All-on ehrlich (DSCR-Schwelle 1,20 / T2 1,25)
+    w5_base = dict(cfg["scenarios"]["honest_all_on"])
+
+    def w5_eval(over):
+        sc = dict(w5_base)
+        sc.update(over)
+        return compute_metrics(calc, mu, base, sc)
+
+    def w5_fin_summary(m):
+        f = m["financial"]
+        return {
+            "grant_share_pct": f["grant_share_pct"], "financing_mode": f["financing_mode"],
+            "hvdc_lease_mio_eur": f["hvdc_lease_mio_eur"], "take_or_pay_uplift_pct": f["take_or_pay_uplift_pct"],
+            "debt_base_mio_eur": round(f["debt_base_mio_eur"], 3),
+            "debt_amount_mio_eur": round(f["debt_amount_mio_eur"], 3),
+            "annual_debt_service_mio_eur": round(f["annual_debt_service_mio_eur"], 3),
+            "ebitda_year1_mio_eur": round(f["ebitda_year1_mio_eur"], 3),
+            "dscr_year1": round(f["dscr_year1"], 6) if f["dscr_year1"] is not None else None,
+            "min_dscr": round(f["min_dscr"], 6) if f["min_dscr"] is not None else None,
+            "dscr_status": f["dscr_status"], "distribution_locked": f["distribution_locked"],
+            "t2_bond_eligible": f["t2_bond_eligible"],
+            "pension_fund_core_band": f["pension_fund_core_band"],
+            "t2_refinancing_ready": f["t2_refinancing_ready"],
+            "t2_pension_target_ready": f["t2_pension_target_ready"],
+            "fnpv_4_mio_eur": round(f["fnpv_4_mio_eur"], 3),
+            "funding_gap_pct": round(f["funding_gap_pct"], 3),
+        }
+
+    def w5_bisect(pred, lo, hi, iterations=70):
+        if not pred(hi):
+            return None
+        if pred(lo):
+            return lo
+        a, b = lo, hi
+        for _ in range(iterations):
+            mid = (a + b) / 2.0
+            if pred(mid):
+                b = mid
+            else:
+                a = mid
+        return math.ceil(b * 10000 - 1e-9) / 10000.0
+
+    grant_grid = [10, 30, 50, 70, 85]
+    lease_grid = [0, 30, 60]
+    topup_grid = [0, 10, 15, 20]
+    w5_sensitivity = {
+        "case": "P1 All-on ehrlich (Basisvariablen)",
+        "threshold": {"min_dscr_covenant": 1.2, "lockup_dscr_threshold": 1.0,
+                      "t2_rule": "minDscr >= 1.20 && distribution_locked === false",
+                      "t2_pension_target_dscr": 1.25},
+        "reference": w5_fin_summary(w5_eval({})),
+        "grant_sensitivity": {
+            "contract_base": [w5_fin_summary(w5_eval({"grant_share_pct": g, "financing_mode": "contract_base"})) for g in grant_grid],
+            "debt_reducing_grant": [w5_fin_summary(w5_eval({"grant_share_pct": g, "financing_mode": "debt_reducing_grant"})) for g in grant_grid],
+            "breakeven_grant_pct_dscr_1_2": round(w5_bisect(lambda g: w5_eval({"grant_share_pct": g, "financing_mode": "debt_reducing_grant"})["financial"]["t2_bond_eligible"], 0.0, 100.0), 6),
+            "note": "contract_base: debtAmount = totalCapex x debtSharePct (W1-Referenz). debt_reducing_grant: debtBase = max(0, totalCapex - grantAmount); Aliase spec_total_capex = contract_base, grant_reduces_debt = debt_reducing_grant.",
+        },
+        "hvdc_lease_path": [w5_fin_summary(w5_eval({"hvdc_lease_mio_eur": l})) for l in lease_grid],
+        "breakeven_hvdc_lease_mio_eur_dscr_1_2": round(w5_bisect(lambda l: w5_eval({"hvdc_lease_mio_eur": l})["financial"]["t2_bond_eligible"], 0.0, 500.0), 6),
+        "take_or_pay_floor": [w5_fin_summary(w5_eval({"take_or_pay_uplift_pct": t})) for t in topup_grid],
+        "breakeven_take_or_pay_uplift_pct_dscr_1_2": round(w5_bisect(lambda t: w5_eval({"take_or_pay_uplift_pct": t})["financial"]["t2_bond_eligible"], 0.0, 300.0), 6),
+        "combined_path": [
+            {"label": "lease_30_plus_take_or_pay_15", **w5_fin_summary(w5_eval({"hvdc_lease_mio_eur": 30, "take_or_pay_uplift_pct": 15}))},
+            {"label": "debt_reducing_grant_50_plus_lease_30_plus_take_or_pay_15", **w5_fin_summary(w5_eval({"financing_mode": "debt_reducing_grant", "grant_share_pct": 50, "hvdc_lease_mio_eur": 30, "take_or_pay_uplift_pct": 15}))},
+        ],
+    }
+
     summary = {
         "schema_version": cfg["schema_version"], "generated_by": "scripts/run_uncertainty.py",
         "config": "config/model_runs.json", "corridor": cfg["corridor"],
@@ -666,6 +754,7 @@ def main() -> int:
         "input_summary": input_summary,
         "scenarios": scenarios_out,
         "break_even": be,
+        "w5_sensitivity": w5_sensitivity,
         "interpretation_limits": [
             "Monte-Carlo-Pfade sind bedingte Szenario-Wahrscheinlichkeiten unter Annahmen, keine frequentistische Prognose.",
             "Das Verkehrsmodell ist eine transparente Szenario-Heuristik (kein Wardrop-/Queuing-Gleichgewicht).",

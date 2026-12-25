@@ -65,6 +65,8 @@
 
 Riferimento deterministico: P1 base onesto (cantiere + 13,36 %) ENPV −644,4 M€ (BCR 0,899); all-on onesto ENPV −123,4 M€ (BCR 0,979), FNPV(C) @ 4 % −2.457,7 M€, DSCR min 0,941 (breach, distribuzione bloccata), funding gap 62,124 % (2.457,7 M€). Le percentuali di funding gap sono limitate a 0–100; `P(DSCR >= 1,2)` è bassa in tutti gli scenari onesti (< 11 %).
 
+**W5 bankability addendum:** P1 All-on honest break-even thresholds for `Min-DSCR >= 1.20` are 21.56 % grant in the separate `debt_reducing_grant` mode, 33.78 Mio. €/a HGÜ lease and 17.14 % Take-or-Pay uplift; the W1 `contract_base` grant share alone leaves DSCR unchanged at 0.941. Baulos 0 needs 75.33 % grant (`debt_reducing_grant`), 78.17 Mio. €/a lease or 147.94 % Take-or-Pay uplift for the 1.20 threshold, so it remains a grant/pilot corridor without a T2 bond case. MC W5 scenarios yield `P(DSCR >= 1.2)` of 70.3 % (`w5_grant_reduces_debt`), 44.8 % (`w5_hvdc_lease_path`, 40 Mio. €/a) and 32.0 % (`w5_take_or_pay_floor`, +20 %). Details in docs/05 section 5.2a and `data/uncertainty_summary.json#w5_sensitivity`.
+
 ## 3. Implementazione M2: rete DC PTDF, N-1, EENS/VoLL e rendita di accoppiamento
 
 ### 3.1 Nucleo PTDF in `js/power_core.mjs` (strato UMD `js/power_simulation.js`)
