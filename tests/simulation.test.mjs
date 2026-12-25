@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -1098,4 +1099,31 @@ test('v13_b1_geometry_baselines_and_highway_coverage_ledger', () => {
   assert.equal(res.live_damping_semantics.measured_corridors, 9);
   assert.equal(res.live_damping_semantics.extrapolated_corridors, 9);
   assert.deepEqual(res.live_damping_semantics.extrapolation_sensitivity_band_pct, [-15, 15]);
+});
+
+test('dem_profile_importer_fail_closed_and_fixture_guard', () => {
+  const script = path.join(ROOT, 'scripts/import_dem_profile.py');
+  const fixture = path.join(ROOT, 'tests/fixtures/dem_profile_stub.json');
+  const tmpRv = path.join('/tmp/opencode', 'route_variants_importer_test.json');
+  fs.writeFileSync(tmpRv, fs.readFileSync(path.join(ROOT, 'data/route_variants.json')));
+  // 1) Test-Fixture ohne Flag -> Exit 1 (fail closed)
+  assert.throws(() => execFileSync('python3', [script, fixture, '--route-variants', tmpRv], { stdio: 'pipe' }));
+  // 2) Fixture mit --allow-test-stub im Temp-Target -> Schema OK, Produktion unberuehrt
+  execFileSync('python3', [script, fixture, '--allow-test-stub', '--route-variants', tmpRv], { stdio: 'pipe' });
+  const imported = JSON.parse(fs.readFileSync(tmpRv, 'utf8'));
+  const p1b = imported.variants.find((v) => v.id === 'P1-B');
+  assert.equal(p1b.dem_gis_validated, true);
+  assert.equal(p1b.dem_profile_length_km, 124.5);
+  assert.equal(p1b.max_gradient_pct, 4.2);
+  assert.equal(p1b.min_radius_m, 450);
+  const prod = readJson('data/route_variants.json');
+  const prodP1b = prod.variants.find((v) => v.id === 'P1-B');
+  assert.equal(prodP1b.dem_gis_validated, false);
+  assert.equal(prodP1b.dem_profile_length_km, null);
+  // 3) Negativfall validated=false -> Exit 1
+  const badPath = '/tmp/opencode/bad_profile.json';
+  const bad = JSON.parse(fs.readFileSync(fixture, 'utf8'));
+  bad.validated = false;
+  fs.writeFileSync(badPath, JSON.stringify(bad));
+  assert.throws(() => execFileSync('python3', [script, badPath, '--allow-test-stub', '--route-variants', tmpRv], { stdio: 'pipe' }));
 });

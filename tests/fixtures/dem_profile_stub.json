@@ -1,0 +1,22 @@
+{
+  "_fixture": {
+    "is_test_stub": true,
+    "synthetic_data_only": true,
+    "target_branch": "feat/v1.3.0-backlog",
+    "base_commit": "028452a",
+    "note": "Synthetisches Schema-Beispiel für Unit/Importer-Tests; keine realen DEM-/GIS-Messdaten."
+  },
+  "variant_id": "P1-B",
+  "corridor_id": "corr_stub_01",
+  "validated": true,
+  "provenance": {
+    "source": "fixture://synthetic-dem-stub",
+    "crs": "EPSG:3035",
+    "resolution_m": 25
+  },
+  "profile": {
+    "length_km": 124.5,
+    "max_grade_pct": 4.2,
+    "min_curve_radius_m": 450
+  }
+}
