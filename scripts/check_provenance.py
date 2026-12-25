@@ -243,6 +243,8 @@ def main() -> int:
         for rel in ["OUTREACH_ENTWUERFE_Baulos0.md", "LOI_MUSTER_Baulos0.md", "GOVERNANCE_SCE_ECKPOINTS.md", "REGULATORY_ROADMAP_Baulos0.md"]:
             if rel not in wt:
                 errors.append(f"Portal-/Outreach-Gate: {rel} fehlt im Pages-Copy-Schritt")
+        if "impressum.html" not in wt:
+            errors.append("Portal-/Outreach-Gate: impressum.html fehlt im Pages-Copy-Schritt")
     # 8a. Quellen-URL-Hygiene (m1/P0-5)
     src_text = (ROOT / "data" / "sources.json").read_text(encoding="utf-8")
     if "tsb-europa-backbone/tsb-europa-backbone" in src_text:
