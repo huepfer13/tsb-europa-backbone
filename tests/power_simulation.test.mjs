@@ -390,3 +390,107 @@ test('UMD-Kompatibilitätsschicht läuft ohne DOM (require/js/power_simulation.j
   assert.ok(result.edges.hvdc_suedlink.failed);
   assert.ok(result.converters.cv_sl_n.failed);
 });
+
+// ---------------------------------------------------------------------------
+// Welle 1 (F1/F3): Parität Core <-> UMD, Fallback-Override, Null-Injektion
+// ---------------------------------------------------------------------------
+test('F1: Core/UMD-Parität (computePowerSimulation vs. legacy.computePowerSimulation) auf Mini-Raute & Vollnetz', async () => {
+  const { createRequire } = await import('node:module');
+  const require = createRequire(import.meta.url);
+  const legacy = require(path.join(ROOT, 'js', 'power_simulation.js'));
+  assert.equal(typeof legacy.computePowerSimulation, 'function');
+
+  const cases = [
+    {
+      name: 'mini-diamond-lodf',
+      input: {
+        grid: miniDiamondGrid(), costModel, trafficState: null, snapshot: liveSnapshot,
+        preset: 'wind_north', contingencies: ['AC_12A'], options: { discountRate: DISCOUNT_RATE },
+        regime: 'joint', n1Mode: 'lodf'
+      }
+    },
+    {
+      name: 'mini-diamond-rebuild',
+      input: {
+        grid: miniDiamondGrid(), costModel, trafficState: null, snapshot: liveSnapshot,
+        preset: 'solar_south', contingencies: ['AC_12A'], options: { discountRate: DISCOUNT_RATE },
+        regime: 'joint', n1Mode: 'rebuild_b_red'
+      }
+    },
+    ...['live', 'wind_north', 'solar_south', 'dunkelflaute', 'fallback'].map((preset) => ({
+      name: `full-grid-${preset}`,
+      input: {
+        grid: powerGrid, costModel, trafficState: null, snapshot: liveSnapshot,
+        preset, contingencies: [], options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+        regime: 'joint', n1Mode: 'lodf'
+      }
+    }))
+  ];
+
+  for (const { name, input } of cases) {
+    const core = computePowerSimulation(input);
+    const umd = legacy.computePowerSimulation(input);
+    for (const key of ['status', 'show_live_badge', 'reference_flow_type', 'preset', 'regime', 'n1_mode']) {
+      assert.equal(umd[key], core[key], `${name}: ${key}`);
+    }
+    for (const key of ['dW_TSB', 'dW_HVDC', 'dW_joint', 'coupling_rent_meur', 'coupling_rent_mio_eur', 'curtailment_mw', 'eens_mwh', 'kcl_residual_gw']) {
+      if (core[key] === undefined && umd[key] === undefined) continue;
+      assert.ok(Number.isFinite(Number(core[key])) && Number.isFinite(Number(umd[key])), `${name}: ${key} endlich`);
+      assert.ok(Math.abs(Number(core[key]) - Number(umd[key])) <= 1e-9, `${name}: Drift ${key}`);
+    }
+    for (const key of ['curtailmentMw', 'selfSupplyPct', 'avgHvdcUtilizationPct']) {
+      assert.ok(Math.abs(Number(core.kpis[key]) - Number(umd.kpis[key])) <= 1e-9, `${name}: kpis.${key}`);
+    }
+    assert.deepEqual(Object.keys(umd.flows).sort(), Object.keys(core.flows).sort(), `${name}: Kantenmenge`);
+    for (const edgeId of Object.keys(core.flows)) {
+      assert.ok(Math.abs(Number(core.flows[edgeId]) - Number(umd.flows[edgeId])) <= 1e-9, `${name}: Fluss ${edgeId}`);
+    }
+    const n1Core = core.n1?.results || {};
+    const n1Umd = umd.n1?.results || {};
+    assert.deepEqual(Object.keys(n1Umd).sort(), Object.keys(n1Core).sort(), `${name}: N-1-Ergebnismenge`);
+    for (const cid of Object.keys(n1Core)) {
+      assert.ok(Math.abs(Number(n1Core[cid].eens_mwh) - Number(n1Umd[cid].eens_mwh)) <= 1e-9, `${name}: N-1 EENS ${cid}`);
+    }
+  }
+});
+
+test('F1.3-override: Fallback-Vertrag kappt cbet-Referenz auf cbpf (Core & UMD identisch)', async () => {
+  const { createRequire } = await import('node:module');
+  const require = createRequire(import.meta.url);
+  const legacy = require(path.join(ROOT, 'js', 'power_simulation.js'));
+  const snapshotOverride = {
+    status: 'fallback', http_status: 503, reference_flow_type: 'cbet',
+    fallback_reason: 'HTTP 503 Service Unavailable'
+  };
+  const input = {
+    grid: miniDiamondGrid(), costModel, trafficState: null, snapshot: snapshotOverride,
+    preset: 'live', contingencies: [], options: { discountRate: DISCOUNT_RATE },
+    regime: 'baseline', n1Mode: 'lodf'
+  };
+  for (const res of [computePowerSimulation(input), legacy.computePowerSimulation(input)]) {
+    assert.equal(res.status, 'fallback');
+    assert.equal(res.show_live_badge, false);
+    assert.equal(res.reference_flow_type, 'cbpf');
+    assert.ok(Number.isFinite(Number(res.coupling_rent_meur)));
+    for (const value of Object.values(res.flows)) assert.ok(Number.isFinite(Number(value)));
+  }
+});
+
+test('F3.4: Null-Injektion liefert Null-Flüsse, Null-Curtailment und Null-Kopplungsrente', () => {
+  const zeroGrid = miniDiamondGrid({ N1: 0, N2: 0, N3: 0, N4: 0 });
+  const res = computePowerSimulation({
+    grid: zeroGrid, costModel, trafficState: null, snapshot: liveSnapshot,
+    preset: 'wind_north', contingencies: [], options: { discountRate: DISCOUNT_RATE },
+    regime: 'joint', n1Mode: 'lodf'
+  });
+  for (const [id, flow] of Object.entries(res.flows)) {
+    assert.ok(Math.abs(Number(flow)) <= 1e-9, `Null-Injektion: Fluss ${id} = ${flow}`);
+  }
+  assert.ok(Math.abs(Number(res.curtailment_mw)) <= 1e-9, `curtailment ${res.curtailment_mw}`);
+  assert.ok(Math.abs(Number(res.coupling_rent_meur)) <= 1e-9, `coupling_rent ${res.coupling_rent_meur}`);
+  // dW-Einzelterme dürfen Capex-/PV-/Sektor-Effekte enthalten; die Kopplungsrente muss bei Null-Injektion dennoch 0 sein.
+  const identityResidual = Number(res.coupling_rent_meur) - (Number(res.dW_joint) - (Number(res.dW_TSB) + Number(res.dW_HVDC)));
+  assert.ok(Math.abs(identityResidual) <= 1e-3, `Identitätsresiduum ${identityResidual}`);
+  assert.ok(Number.isFinite(Number(res.eens_mwh)));
+  assert.equal(res.kcl_max_residual_gw < 1e-6, true);
+});
