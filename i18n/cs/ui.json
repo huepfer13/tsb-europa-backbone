@@ -1035,7 +1035,7 @@
   "calc_dscr_status_no_debt": "bez dluhové služby",
   "calc_note_financial_template": " Podnikatelsko-finanční pohled (4 %): celkový CAPEX {total} mil. €, dluh {debt} mil. € (anuita {annuity} mil. €/rok), dotace {grant} mil. €, EBITDA rok 1 {ebitda} mil. €, min DSCR {dscr} ({status}), FNPV(C) {fnpv} mil. €, funding gap {gap} mil. € ({gapPct} % PV CAPEX).",
   "calc_shipper_title": "Kontejnerový tarif pro spedice",
-  "calc_shipper_note": "26 ct/km je pouze infrastrukturní slot (mýto SCE), nikoli all-in cena: all-in = slot + trakce/řízení + překlad na terminálu (rozloženo na délku koridoru); osvobození e-trucků od mýta do 30. 6. 2031, sleva jen přes zbožové body.",
+  "calc_shipper_note": "26 ct/km je pouze infrastrukturní slot (mýto SCE), nikoli all-in cena: all-in = slot + trakce/řízení + překlad na terminálu (rozloženo na délku koridoru); osvobození e-trucků od mýta do 30. 6. 2031, sleva jen přes zbožové body. Od 01.07.2031 citlivost post-window (výchozí otevřeno, referenční třída 4 26,9 ct/km).",
   "calc_shipper_slot": "Infrastrukturní slot (spot, 150 km)",
   "calc_shipper_allin": "All-in kontejner-km (spot)",
   "calc_shipper_components": "Podíl trakce + překladu",
@@ -1044,5 +1044,7 @@
   "calc_shipper_channel": "Rabat",
   "calc_shipper_etruck_value": "0 ct/km do {date} · výhoda {adv} ct/km",
   "calc_shipper_etruck_inactive": "Osvobození od mýta skončilo",
+  "calc_shipper_etruck_after_value": "od 07/2031 post-window {toll} ct/km (citlivost)",
+  "calc_shipper_etruck_after_pending": "od 07/2031 post-window otevřeno · citlivost {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · bez paralelního nákladu"
 }

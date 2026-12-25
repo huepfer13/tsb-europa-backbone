@@ -941,18 +941,29 @@
     var dieselTollClass4 = num(road.toll_euro6_co2_class4_ct_per_km, 26.9);
     var eTruckToll = num(road.e_truck_toll_ct_per_km, 0);
     var eTruckTollUntil = road.e_truck_toll_until || '2031-06-30';
+    var eTruckAfterRaw = o.afterWindowTollCtPerKm !== undefined ? o.afterWindowTollCtPerKm : road.e_truck_toll_after_window_ct_per_km;
+    var eTruckTollAfterWindow = (eTruckAfterRaw === null || eTruckAfterRaw === undefined) ? null : num(eTruckAfterRaw, dieselTollClass1);
     var asOfDate = o.asOfDate !== undefined ? String(o.asOfDate) : '2026-12-25';
     var eTruckTollAdvantageActive = eTruckToll < dieselTollClass1 && asOfDate <= eTruckTollUntil;
-    var eTruckLow = roadLow - dieselTollClass1 / 100;
-    var eTruckHigh = roadHigh - dieselTollClass1 / 100;
-    var eTruckMid = (eTruckLow + eTruckHigh) / 2;
+    var postWindowTollPending = !eTruckTollAdvantageActive && eTruckTollAfterWindow === null;
+    var eTruckBenchmarkMode = eTruckTollAdvantageActive ? 'toll_exempt' : (postWindowTollPending ? 'pending' : 'post_window_sensitivity');
+    var eTruckTollEffective = eTruckTollAdvantageActive ? eTruckToll : eTruckTollAfterWindow;
+    var eTruckLow = eTruckTollEffective === null ? null : roadLow - (dieselTollClass1 - eTruckTollEffective) / 100;
+    var eTruckHigh = eTruckTollEffective === null ? null : roadHigh - (dieselTollClass1 - eTruckTollEffective) / 100;
+    var eTruckMid = eTruckLow === null ? null : (eTruckLow + eTruckHigh) / 2;
     var p1Length = num(costModel.calculator && costModel.calculator.length_km, 150);
     var b0Length = num(costModel.baulos0_business_case && costModel.baulos0_business_case.length_km, 112.5);
 
     function breakEven(roadEurPerKm, effectiveSlotCt, tractionCt, handlingEur) {
+      if (roadEurPerKm === null || roadEurPerKm === undefined) return null;
       var denominator = roadEurPerKm - (effectiveSlotCt + tractionCt) / 100;
       if (denominator <= 0) return null;
       return round6(handlingEur / denominator);
+    }
+
+    function savingsPct(allInCt, benchmarkEurPerKm) {
+      if (benchmarkEurPerKm === null || benchmarkEurPerKm === undefined || benchmarkEurPerKm <= 0) return null;
+      return round6((1 - (allInCt / 100) / benchmarkEurPerKm) * 100);
     }
 
     function corridorFor(lengthKm) {
@@ -992,15 +1003,18 @@
           allInEurPerKm: round6(allInCt / 100),
           deltaVsRoadToll2026CtPerKm: round6(effectiveSlot - dieselTollClass1),
           deltaVsRoadToll2026Class4CtPerKm: round6(effectiveSlot - dieselTollClass4),
-          deltaVsETruckTollCtPerKm: round6(effectiveSlot - eTruckToll),
+          deltaVsETruckTollCtPerKm: eTruckTollEffective === null ? null : round6(effectiveSlot - eTruckTollEffective),
           eTruckTollAdvantageActive: eTruckTollAdvantageActive,
+          postWindowTollPending: postWindowTollPending,
+          e_truck_benchmark: eTruckBenchmarkMode,
           line_haul_eur_per_container: round6(lineHaulEur),
           terminal_handling_eur_per_container: round6(handlingDefault),
           total_eur_per_container: round6(totalEur),
           totalEurPerContainer: round6(totalEur),
-          savings_vs_diesel_mid_pct: round6((1 - (allInCt / 100) / roadMid) * 100),
-          savings_vs_e_truck_toll_exempt_mid_pct: round6((1 - (allInCt / 100) / eTruckMid) * 100),
-          break_even_distance_km: { diesel: dieselBe, e_truck_toll_exempt: eTruckBe }
+          savings_vs_diesel_mid_pct: savingsPct(allInCt, roadMid),
+          savings_vs_e_truck_toll_exempt_mid_pct: savingsPct(allInCt, eTruckMid),
+          savings_vs_e_truck_benchmark_mid_pct: savingsPct(allInCt, eTruckMid),
+          break_even_distance_km: { diesel: dieselBe, e_truck_toll_exempt: eTruckBe, e_truck_benchmark: eTruckBe }
         });
       }
       var defaultRow = tierRows.find(function (r) { return r.tier === 'spot'; }) || tierRows[0];
@@ -1023,6 +1037,8 @@
         deltaVsRoadToll2026Class4CtPerKm: defaultRow ? defaultRow.deltaVsRoadToll2026Class4CtPerKm : null,
         deltaVsETruckTollCtPerKm: defaultRow ? defaultRow.deltaVsETruckTollCtPerKm : null,
         eTruckTollAdvantageActive: eTruckTollAdvantageActive,
+        postWindowTollPending: postWindowTollPending,
+        e_truck_benchmark: eTruckBenchmarkMode,
         all_in_spot_ct_per_km: defaultRow ? defaultRow.all_in_ct_per_km : null,
         all_in_spot_eur_per_km: defaultRow ? defaultRow.all_in_eur_per_km : null,
         tiers: tierRows
@@ -1076,6 +1092,12 @@
       deltaVsRoadToll2026Class4CtPerKm: flatCorridor.deltaVsRoadToll2026Class4CtPerKm,
       deltaVsETruckTollCtPerKm: flatCorridor.deltaVsETruckTollCtPerKm,
       eTruckTollAdvantageActive: eTruckTollAdvantageActive,
+      postWindowTollPending: postWindowTollPending,
+      eTruckTollAdvantageCtPerKm: eTruckTollEffective === null ? null : round6(dieselTollClass1 - eTruckTollEffective),
+      eTruckTollEffectiveCtPerKm: eTruckTollEffective === null ? null : round6(eTruckTollEffective),
+      eTruckTollAfterWindowCtPerKm: eTruckTollAfterWindow === null ? null : round6(eTruckTollAfterWindow),
+      eTruckBenchmarkMode: eTruckBenchmarkMode,
+      horizon_treatment: tariff.horizon_treatment ? JSON.parse(JSON.stringify(tariff.horizon_treatment)) : null,
       eTruckTollUntil: eTruckTollUntil,
       asOfDate: asOfDate,
       tiers: flatCorridor.tiers,
@@ -1101,28 +1123,41 @@
         toll_euro6_co2_class4_ct_per_km: dieselTollClass4,
         e_truck_toll_until: eTruckTollUntil,
         e_truck_toll_ct_per_km: eTruckToll,
+        e_truck_toll_after_window_ct_per_km: eTruckTollAfterWindow === null ? null : round6(eTruckTollAfterWindow),
+        e_truck_toll_after_window_sensitivity_ct_per_km: road.e_truck_toll_after_window_sensitivity_ct_per_km !== undefined ? num(road.e_truck_toll_after_window_sensitivity_ct_per_km, dieselTollClass4) : null,
         eTruckTollAdvantageActive: eTruckTollAdvantageActive,
-        eTruckTollAdvantageCtPerKm: round6(dieselTollClass1 - eTruckToll),
+        postWindowTollPending: postWindowTollPending,
+        eTruckBenchmarkMode: eTruckBenchmarkMode,
+        eTruckTollEffectiveCtPerKm: eTruckTollEffective === null ? null : round6(eTruckTollEffective),
+        eTruckTollAdvantageCtPerKm: eTruckTollEffective === null ? null : round6(dieselTollClass1 - eTruckTollEffective),
         all_in_truck_indicative_eur_per_km: [roadLow, roadHigh],
-        e_truck_toll_exempt_all_in_derived_eur_per_km: [round6(eTruckLow), round6(eTruckHigh)],
+        e_truck_benchmark_all_in_derived_eur_per_km: eTruckLow === null ? null : [round6(eTruckLow), round6(eTruckHigh)],
+        e_truck_toll_exempt_all_in_derived_eur_per_km: eTruckLow === null ? null : [round6(eTruckLow), round6(eTruckHigh)],
         note: road.note || ''
       },
       e_truck_counter_check: {
         e_truck_toll_exempt_until: eTruckTollUntil,
         eTruckTollAdvantageActive: eTruckTollAdvantageActive,
+        postWindowTollPending: postWindowTollPending,
+        e_truck_benchmark: eTruckBenchmarkMode,
+        e_truck_toll_effective_ct_per_km: eTruckTollEffective === null ? null : round6(eTruckTollEffective),
+        e_truck_toll_after_window_ct_per_km: eTruckTollAfterWindow === null ? null : round6(eTruckTollAfterWindow),
         tsb_slot_default_ct_per_km: round6(slotDefault),
         slot_minus_diesel_toll_class1_ct_per_km: round6(slotDefault - dieselTollClass1),
         slot_minus_diesel_toll_class4_ct_per_km: round6(slotDefault - dieselTollClass4),
-        slot_minus_e_truck_toll_ct_per_km: round6(slotDefault - eTruckToll),
-        derived_e_truck_all_in_eur_per_km_range: [round6(eTruckLow), round6(eTruckHigh)],
-        assumption: '[Modellannahme] E-Lkw-All-in = Lkw-All-in − Diesel-Maut Klasse 1 (Mautbefreiung wirkt 1:1 auf die Gesamtkosten); kein separates E-Lkw-Gesamtkostenmodell.'
+        slot_minus_e_truck_toll_ct_per_km: eTruckTollEffective === null ? null : round6(slotDefault - eTruckTollEffective),
+        derived_e_truck_all_in_eur_per_km_range: eTruckLow === null ? null : [round6(eTruckLow), round6(eTruckHigh)],
+        post_window_sensitivity_ct_per_km: road.e_truck_toll_after_window_sensitivity_ct_per_km !== undefined ? num(road.e_truck_toll_after_window_sensitivity_ct_per_km, dieselTollClass4) : null,
+        assumption: '[Modellannahme] E-Lkw-All-in = Lkw-All-in − (Diesel-Maut Klasse 1 − effektiver E-Lkw-Mautsatz); im Fenster bis 2031-06-30 ist der E-Lkw-Satz 0, danach gilt der Post-Window-Satz (Default null = offen, Delta/Break-even null); kein separates E-Lkw-Gesamtkostenmodell.'
       },
       break_even_distance_km: {
         formula: 'd = terminal_handling_eur_per_container / (road_all_in_eur_per_km − (effective_slot_ct + traction_ct) / 100)',
         note: '[Modellannahme] Korridor-Distanz, ab der der TSB-All-in-Tarif je Container-km unter dem Lkw-All-in liegt; ohne Vor-/Nachlauf, externe Effekte und Slot-Garantiebewertung.',
         sensitivity_envelope_all_tiers: {
           diesel: { min: dieselMin === Infinity ? null : round6(dieselMin), max: dieselMax === -Infinity ? null : round6(dieselMax) },
-          e_truck_toll_exempt: { min: eTruckMin === Infinity ? null : round6(eTruckMin), max: eTruckMax === -Infinity ? null : round6(eTruckMax) }
+          e_truck_toll_exempt: { min: eTruckMin === Infinity ? null : round6(eTruckMin), max: eTruckMax === -Infinity ? null : round6(eTruckMax) },
+          e_truck_benchmark: { min: eTruckMin === Infinity ? null : round6(eTruckMin), max: eTruckMax === -Infinity ? null : round6(eTruckMax) },
+          benchmark_mode: eTruckBenchmarkMode
         }
       }
     };

@@ -1035,7 +1035,7 @@
   "calc_dscr_status_no_debt": "pas de service de dette",
   "calc_note_financial_template": " Vue financière (4 %) : totalCapex {total} M€, dette {debt} M€ (annuité {annuity} M€/an), subvention {grant} M€, EBITDA an 1 {ebitda} M€, DSCR min {dscr} ({status}), FNPV(C) {fnpv} M€, funding gap {gap} M€ ({gapPct} % du PV CAPEX).",
   "calc_shipper_title": "Tarif conteneur pour transitaires",
-  "calc_shipper_note": "26 ct/km correspond uniquement au slot d’infrastructure (péage SCE), pas au prix all-in : all-in = slot + traction/conduite + manutention terminal (répartie sur la longueur du corridor) ; exonération de péage poids lourds électriques jusqu’au 30.06.2031, remise uniquement via les points marchandises.",
+  "calc_shipper_note": "26 ct/km correspond uniquement au slot d’infrastructure (péage SCE), pas au prix all-in : all-in = slot + traction/conduite + manutention terminal (répartie sur la longueur du corridor) ; exonération de péage poids lourds électriques jusqu’au 30.06.2031, remise uniquement via les points marchandises. À partir du 01.07.2031, sensibilité post-fenêtre (défaut ouvert, référence classe 4 26,9 ct/km).",
   "calc_shipper_slot": "Slot d’infrastructure (spot, 150 km)",
   "calc_shipper_allin": "All-in conteneur-km (spot)",
   "calc_shipper_components": "Part traction + manutention",
@@ -1044,5 +1044,7 @@
   "calc_shipper_channel": "Remise",
   "calc_shipper_etruck_value": "0 ct/km jusqu’au {date} · avantage {adv} ct/km",
   "calc_shipper_etruck_inactive": "Exonération de péage terminée",
+  "calc_shipper_etruck_after_value": "à partir de 07/2031 post-fenêtre {toll} ct/km (sensibilité)",
+  "calc_shipper_etruck_after_pending": "à partir de 07/2031 post-fenêtre ouvert · sensibilité {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · sans charge parallèle"
 }

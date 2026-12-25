@@ -1035,7 +1035,7 @@
   "calc_dscr_status_no_debt": "brak obsługi długu",
   "calc_note_financial_template": " Ujęcie biznesowo-finansowe (4 %): totalCapex {total} mln €, dług {debt} mln € (annuita {annuity} mln €/rok), dotacja {grant} mln €, EBITDA rok 1 {ebitda} mln €, min DSCR {dscr} ({status}), FNPV(C) {fnpv} mln €, funding gap {gap} mln € ({gapPct} % PV CAPEX).",
   "calc_shipper_title": "Taryfa kontenerowa dla spedytorów",
-  "calc_shipper_note": "26 ct/km to wyłącznie slot infrastrukturalny (myto dla SCE), a nie cena all-in: all-in = slot + trakcja/sterowanie + przeładunek terminalowy (rozłożony na długość korytarza); zwolnienie e-ciężarówek z myta do 30.06.2031, rabat tylko przez punkty towarowe.",
+  "calc_shipper_note": "26 ct/km to wyłącznie slot infrastrukturalny (myto dla SCE), a nie cena all-in: all-in = slot + trakcja/sterowanie + przeładunek terminalowy (rozłożony na długość korytarza); zwolnienie e-ciężarówek z myta do 30.06.2031, rabat tylko przez punkty towarowe. Od 01.07.2031 wrażliwość post-window (domyślnie otwarte, referencja klasa 4 26,9 ct/km).",
   "calc_shipper_slot": "Slot infrastrukturalny (spot, 150 km)",
   "calc_shipper_allin": "All-in kontener-km (spot)",
   "calc_shipper_components": "Udział trakcji + przeładunku",
@@ -1044,5 +1044,7 @@
   "calc_shipper_channel": "Rabat",
   "calc_shipper_etruck_value": "0 ct/km do {date} · przewaga {adv} ct/km",
   "calc_shipper_etruck_inactive": "Zwolnienie z myta zakończone",
+  "calc_shipper_etruck_after_value": "od 07/2031 post-window {toll} ct/km (wrażliwość)",
+  "calc_shipper_etruck_after_pending": "od 07/2031 post-window otwarte · wrażliwość {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · bez równoległego kosztu"
 }

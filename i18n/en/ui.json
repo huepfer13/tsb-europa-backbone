@@ -1035,7 +1035,7 @@
   "calc_dscr_status_no_debt": "no debt service",
   "calc_note_financial_template": " Business-financial view (4 %): total capex {total} €m, debt {debt} €m (annuity {annuity} €m/yr), grant {grant} €m, EBITDA year 1 {ebitda} €m, min DSCR {dscr} ({status}), FNPV(C) {fnpv} €m, funding gap {gap} €m ({gapPct} % of PV CAPEX).",
   "calc_shipper_title": "Freight forwarder container tariff",
-  "calc_shipper_note": "26 ct/km is only the infrastructure slot (toll to the SCE), not the all-in price: all-in = slot + traction/control + terminal handling (allocated over corridor length); e-truck toll exemption until 30 June 2031, rebate only via goods points.",
+  "calc_shipper_note": "26 ct/km is only the infrastructure slot (toll to the SCE), not the all-in price: all-in = slot + traction/control + terminal handling (allocated over corridor length); e-truck toll exemption until 30 June 2031, rebate only via goods points. From 1 July 2031 post-window sensitivity (default open, class-4 reference 26.9 ct/km).",
   "calc_shipper_slot": "Infrastructure slot (spot, 150 km)",
   "calc_shipper_allin": "All-in container-km (spot)",
   "calc_shipper_components": "Traction + handling share",
@@ -1044,5 +1044,7 @@
   "calc_shipper_channel": "Rebate",
   "calc_shipper_etruck_value": "0 ct/km until {date} · advantage {adv} ct/km",
   "calc_shipper_etruck_inactive": "Toll exemption ended",
+  "calc_shipper_etruck_after_value": "from 07/2031 post-window {toll} ct/km (sensitivity)",
+  "calc_shipper_etruck_after_pending": "from 07/2031 post-window open · sensitivity {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · no parallel expense"
 }

@@ -1035,7 +1035,7 @@
   "calc_dscr_status_no_debt": "nessun servizio del debito",
   "calc_note_financial_template": " Vista economico-finanziaria (4 %): totalCapex {total} M€, debito {debt} M€ (annualità {annuity} M€/anno), contributo {grant} M€, EBITDA anno 1 {ebitda} M€, DSCR min {dscr} ({status}), FNPV(C) {fnpv} M€, funding gap {gap} M€ ({gapPct} % del PV CAPEX).",
   "calc_shipper_title": "Tariffa container per spedizionieri",
-  "calc_shipper_note": "26 ct/km è solo lo slot infrastrutturale (pedaggio alla SCE), non il prezzo all-in: all-in = slot + trazione/controllo + movimentazione terminal (ripartita sulla lunghezza del corridoio); esenzione pedaggio per e-truck fino al 30.06.2031, sconto solo tramite punti merce.",
+  "calc_shipper_note": "26 ct/km è solo lo slot infrastrutturale (pedaggio alla SCE), non il prezzo all-in: all-in = slot + trazione/controllo + movimentazione terminal (ripartita sulla lunghezza del corridoio); esenzione pedaggio per e-truck fino al 30.06.2031, sconto solo tramite punti merce. Dal 01.07.2031 sensibilità post-finestra (default aperto, riferimento classe 4 26,9 ct/km).",
   "calc_shipper_slot": "Slot infrastrutturale (spot, 150 km)",
   "calc_shipper_allin": "All-in container-km (spot)",
   "calc_shipper_components": "Quota trazione + movimentazione",
@@ -1044,5 +1044,7 @@
   "calc_shipper_channel": "Sconto",
   "calc_shipper_etruck_value": "0 ct/km fino al {date} · vantaggio {adv} ct/km",
   "calc_shipper_etruck_inactive": "Esenzione pedaggio terminata",
+  "calc_shipper_etruck_after_value": "da 07/2031 post-finestra {toll} ct/km (sensibilità)",
+  "calc_shipper_etruck_after_pending": "da 07/2031 post-finestra aperto · sensibilità {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · senza costo parallelo"
 }

@@ -1035,7 +1035,7 @@
   "calc_dscr_status_no_debt": "geen schuldendienst",
   "calc_note_financial_template": " Bedrijfseconomische blik (4 %): totalCapex {total} mln €, schuld {debt} mln € (annuïteit {annuity} mln €/jr), subsidie {grant} mln €, EBITDA jaar 1 {ebitda} mln €, min DSCR {dscr} ({status}), FNPV(C) {fnpv} mln €, funding gap {gap} mln € ({gapPct} % van PV-CAPEX).",
   "calc_shipper_title": "Container-tarief voor expediteurs",
-  "calc_shipper_note": "26 ct/km is alleen de infrastructureslot (tol aan de SCE), niet de all-in prijs: all-in = slot + tractie/leiding + terminalafhandeling (omgeslagen over corridorlengte); e-truck tolvrijstelling tot 30.06.2031, korting alleen via goederenpunten.",
+  "calc_shipper_note": "26 ct/km is alleen de infrastructureslot (tol aan de SCE), niet de all-in prijs: all-in = slot + tractie/leiding + terminalafhandeling (omgeslagen over corridorlengte); e-truck tolvrijstelling tot 30.06.2031, korting alleen via goederenpunten. Vanaf 01.07.2031 post-venster sensitiviteit (default open, klasse-4 referentie 26,9 ct/km).",
   "calc_shipper_slot": "Infrastructuurslot (spot, 150 km)",
   "calc_shipper_allin": "All-in container-km (spot)",
   "calc_shipper_components": "Aandeel tractie + afhandeling",
@@ -1044,5 +1044,7 @@
   "calc_shipper_channel": "Korting",
   "calc_shipper_etruck_value": "0 ct/km tot {date} · voordeel {adv} ct/km",
   "calc_shipper_etruck_inactive": "Tolvrijstelling beëindigd",
+  "calc_shipper_etruck_after_value": "vanaf 07/2031 post-venster {toll} ct/km (sensitiviteit)",
+  "calc_shipper_etruck_after_pending": "vanaf 07/2031 post-venster open · sensitiviteit {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · geen parallelle kosten"
 }

@@ -246,12 +246,21 @@ DSCR-Zonen: < 1,00 `breach` + Cash-Trap (`fcfe = 0`); 1,00–1,19 `watch_below_c
 - **E-Lkw-Gegenprobe:** Diesel-Maut 2026 Klasse 1/4 `34,8`/`26,9 ct/km`; E-Lkw `0 ct/km` bis `2031-06-30`
   (`eTruckTollAdvantageActive = true`; nach Fenster `false`). Abgeleitetes E-Lkw-All-in `1,002–1,052 €/km`
   unter der Annahme, dass die Mautbefreiung 1:1 wirkt (`[Modellannahme]`).
+- **Zeitscheibe statt Dauerrabatt:** `horizon_treatment` verankert die Befreiung als Ramp-up-Sensitivität
+  (Jahre 1–5) mit `affects_fcfe = false`, `affects_dscr = false` und ohne Abzug auf
+  `route_price_ct_per_km`. Nach `2031-06-30` ist `e_truck_toll_after_window_ct_per_km = null` (Default):
+  `deltaVsETruckTollCtPerKm`, `slot_minus_e_truck_toll_ct_per_km`, abgeleitetes E-Lkw-All-in und
+  E-Lkw-Break-even bleiben `null`, `postWindowTollPending = true` (kein stiller `0,0`-Fallback).
+  Sensitivitäten: `afterWindowTollCtPerKm` bzw. Modellfeld z. B. `26,9 ct/km` (Klasse 4, Delta `−0,9`,
+  E-Lkw-Break-even-Mitte `40,89 km`) oder `34,8 ct/km` (voller Mautanker, Delta `−8,8`, Break-even = Diesel).
 - **Break-even-Korridordistanz:** Spot Diesel `36,5–38,5 km` (Mitte 37,43 km), mautfreier E-Lkw
   `57,2–62,3 km` (Mitte 59,63 km); Sensitivitätshülle über Handling-/Traktions-/Straßenbänder
   `24,4–67,9 km` (Diesel) bzw. `36,9–119,0 km` (E-Lkw). Formel:
   `d = Handling_EUR / (road_all_in_EUR_per_km − (slotNet + traction) / 100)`.
-- **UI:** Kennzahlbox „Speditions-Container-Tarif“ in `paper.html`/`js/paper.js` (7 Sprachen),
-  Textbaustein in `OUTREACH_ENTWUERFE_Baulos0.md`; Test `shipper_tariff_and_etruck_toll_exemption`.
+- **UI:** Kennzahlbox „Speditions-Container-Tarif“ in `paper.html`/`js/paper.js` (7 Sprachen; ab
+  `2031-07-01` Post-Window-Sensitivitätsanzeige statt „Mautbefreiung beendet“),
+  Textbaustein in `OUTREACH_ENTWUERFE_Baulos0.md`; Test `shipper_tariff_and_etruck_toll_exemption`
+  inkl. Stichtag `2031-07-01` (null/pending, Sensitivität `26,9`, voller Anker `34,8`).
 
 ### 3.4b Eigener Baulos-0-Business-Case (W4, 112,5 km)
 

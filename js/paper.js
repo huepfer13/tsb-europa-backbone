@@ -403,9 +403,12 @@
         res.shipperSlot.textContent = fmt(tariff.slotNetCtPerKm, 1) + ' ct/km';
         res.shipperAllIn.textContent = fmt(tariff.allInCtPerKm, 1) + ' ct/km';
         res.shipperComponents.textContent = fmt(tariff.tractionCtPerKm, 1) + ' + ' + fmt(tariff.handlingCtPerKm, 1) + ' ct/km';
+        var rb = tariff.road_benchmark || {};
         res.shipperEtruck.textContent = tariff.eTruckTollAdvantageActive
           ? tr('calc_shipper_etruck_value', '0 ct/km bis {date} · Vorteil {adv} ct/km', { date: '30.06.2031', adv: fmt(tariff.road_benchmark.eTruckTollAdvantageCtPerKm, 1) })
-          : tr('calc_shipper_etruck_inactive', 'Mautbefreiung beendet');
+          : (rb.e_truck_toll_after_window_ct_per_km !== null && rb.e_truck_toll_after_window_ct_per_km !== undefined
+            ? tr('calc_shipper_etruck_after_value', 'ab 07/2031 Post-Window {toll} ct/km (Sensitivität)', { toll: fmt(rb.e_truck_toll_after_window_ct_per_km, 1) })
+            : tr('calc_shipper_etruck_after_pending', 'ab 07/2031 Post-Window offen · Sensitivität {sens} ct/km', { sens: fmt(rb.e_truck_toll_after_window_sensitivity_ct_per_km, 1) }));
         var topTier = (tariff.tiers || []).find(function (t) { return t.tier === 'multi_year_take_or_pay'; });
         res.shipperTop.textContent = topTier ? fmt(topTier.allInCtPerKm, 1) + ' ct/km' : '–';
         res.shipperChannel.textContent = tr('calc_shipper_channel_value', 'goods_pot_points · ohne Parallelexpense');

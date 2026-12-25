@@ -659,9 +659,13 @@ test('W5: Bankability-Szenarien – grant_reduces_debt, HGÜ-Pacht, Take-or-Pay 
 test('shipper_tariff_and_etruck_toll_exemption', () => {
   const st = costModel.calculator.shipper_tariff;
   assert.ok(st, 'calculator.shipper_tariff fehlt');
-  assert.equal(st.schema_version, '1.0');
+  assert.equal(st.schema_version, '1.1');
   assert.equal(st.unit, 'per_container_km');
   assert.equal(st.status.includes('Modellannahme'), true);
+  assert.equal(st.horizon_treatment.window_until, '2031-06-30');
+  assert.equal(st.horizon_treatment.affects_fcfe, false);
+  assert.equal(st.horizon_treatment.affects_dscr, false);
+  assert.equal(st.horizon_treatment.affects_route_price_ct_per_km, false);
   assert.equal(st.slot_ct_per_km.default, 26.0);
   assert.deepEqual(st.slot_ct_per_km.range, [20.0, 35.0]);
   assert.equal(st.slot_ct_per_km.pot, 'goods_pot_cash');
@@ -721,12 +725,52 @@ test('shipper_tariff_and_etruck_toll_exemption', () => {
   const afterWindow = ECON.computeShipperTariff(costModel, { asOfDate: '2031-07-01' });
   assert.equal(afterWindow.eTruckTollAdvantageActive, false);
   assert.equal(afterWindow.tiers[0].eTruckTollAdvantageActive, false);
+  // Post-2031-Lücke: Default null → kein stiller 0,0-Fallback, Delta/Break-even null, pending-Flag gesetzt.
+  assert.equal(afterWindow.eTruckBenchmarkMode, 'pending');
+  assert.equal(afterWindow.postWindowTollPending, true);
+  assert.equal(afterWindow.deltaVsETruckTollCtPerKm, null);
+  assert.equal(afterWindow.tiers[0].deltaVsETruckTollCtPerKm, null);
+  assert.equal(afterWindow.eTruckTollEffectiveCtPerKm, null);
+  assert.equal(afterWindow.eTruckTollAdvantageCtPerKm, null);
+  assert.equal(afterWindow.road_benchmark.postWindowTollPending, true);
+  assert.equal(afterWindow.road_benchmark.e_truck_toll_after_window_ct_per_km, null);
+  assert.equal(afterWindow.road_benchmark.e_truck_toll_after_window_sensitivity_ct_per_km, 26.9);
+  assert.equal(afterWindow.e_truck_counter_check.slot_minus_e_truck_toll_ct_per_km, null);
+  assert.equal(afterWindow.e_truck_counter_check.derived_e_truck_all_in_eur_per_km_range, null);
+  assert.equal(afterWindow.e_truck_counter_check.post_window_sensitivity_ct_per_km, 26.9);
+  assert.deepEqual(afterWindow.corridors.p1_150_km.tiers[0].break_even_distance_km.e_truck_toll_exempt, { low: null, mid: null, high: null });
+  assert.deepEqual(afterWindow.break_even_distance_km.sensitivity_envelope_all_tiers.e_truck_toll_exempt, { min: null, max: null });
+  assert.equal(afterWindow.break_even_distance_km.sensitivity_envelope_all_tiers.benchmark_mode, 'pending');
+
+  // Post-2031 mit gesetztem Sensitivitätswert (Klasse-4-Referenz 26,9 ct/km): Delta -0,9 ct/km, kein pending.
+  const afterSens = ECON.computeShipperTariff(costModel, { asOfDate: '2031-07-01', afterWindowTollCtPerKm: 26.9 });
+  assert.equal(afterSens.eTruckBenchmarkMode, 'post_window_sensitivity');
+  assert.equal(afterSens.postWindowTollPending, false);
+  approx(afterSens.eTruckTollEffectiveCtPerKm, 26.9, 1e-9);
+  approx(afterSens.eTruckTollAdvantageCtPerKm, 34.8 - 26.9, 1e-9);
+  approx(afterSens.deltaVsETruckTollCtPerKm, 26.0 - 26.9, 1e-9);
+  approx(afterSens.e_truck_counter_check.slot_minus_e_truck_toll_ct_per_km, -0.9, 1e-9);
+  assert.deepEqual(afterSens.road_benchmark.e_truck_benchmark_all_in_derived_eur_per_km, [1.271, 1.321]);
+  approx(afterSens.corridors.p1_150_km.tiers[0].break_even_distance_km.e_truck_benchmark.mid, 40.88785, 0.01);
+  // Derselbe Sensitivitätswert direkt im Modell (Feld statt Input-Override) ist äquivalent.
+  const cmSens = JSON.parse(JSON.stringify(costModel));
+  cmSens.calculator.shipper_tariff.road_benchmark_2026.e_truck_toll_after_window_ct_per_km = 26.9;
+  const afterModelSens = ECON.computeShipperTariff(cmSens, { asOfDate: '2031-07-01' });
+  assert.deepEqual(afterModelSens.tiers, afterSens.tiers);
+  // Voller Mautanker 34,8 ct/km: E-Lkw-Benchmark kollabiert auf den Diesel-Benchmark.
+  const afterFull = ECON.computeShipperTariff(costModel, { asOfDate: '2031-07-01', afterWindowTollCtPerKm: 34.8 });
+  approx(afterFull.deltaVsETruckTollCtPerKm, 26.0 - 34.8, 1e-9);
+  assert.deepEqual(afterFull.corridors.p1_150_km.tiers[0].break_even_distance_km.e_truck_benchmark, afterFull.corridors.p1_150_km.tiers[0].break_even_distance_km.diesel);
 
   // E-Lkw-Gegenprobe: Mautbefreiung bis 30.06.2031.
   assert.equal(fresh.road_benchmark.e_truck_toll_until, '2031-06-30');
   assert.equal(fresh.road_benchmark.toll_euro6_5ax_co2_class1_ct_per_km, 34.8);
   assert.equal(fresh.road_benchmark.toll_euro6_co2_class4_ct_per_km, 26.9);
   assert.equal(fresh.road_benchmark.e_truck_toll_ct_per_km, 0);
+  assert.equal(fresh.postWindowTollPending, false);
+  assert.equal(fresh.eTruckBenchmarkMode, 'toll_exempt');
+  assert.equal(fresh.road_benchmark.e_truck_toll_after_window_ct_per_km, null);
+  assert.equal(fresh.road_benchmark.e_truck_toll_after_window_sensitivity_ct_per_km, 26.9);
   assert.deepEqual(fresh.road_benchmark.e_truck_toll_exempt_all_in_derived_eur_per_km, [1.002, 1.052]);
   approx(fresh.e_truck_counter_check.slot_minus_diesel_toll_class1_ct_per_km, -8.8, 1e-9);
   approx(fresh.e_truck_counter_check.slot_minus_diesel_toll_class4_ct_per_km, -0.9, 1e-9);

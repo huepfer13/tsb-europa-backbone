@@ -696,10 +696,22 @@
       "note": "[Modellannahme] Finanzanalyse nach EC CBA Guide (4 % realer Finanzdiskontsatz, src_24); 4 diskrete Baujahre (S-Kurve), OPEX, Erlöse, Steuern, Rücklagen und Schuldendienst starten erst ab Betriebsjahr 1 (t = 4). contract_base: debtAmount = totalCapex × debt_share_pct/100 (Default 40 % = 1.590 Mio. € bei P1 inkl. Flotte); grantAmount = totalCapex × grant_share_pct/100 (Default 10 %, inkl. Flotte und nach HGÜ-Kofinanzierung); equityAndAnchorAmount = totalCapex − debtAmount − grantAmount. fundingGapPct ist als Prozentwert 0–100 definiert. W5: debt_reducing_grant (Alias grant_reduces_debt) nutzt debtBase = max(0, totalCapex − grantAmount) und debtAmount = debtBase × debt_share_pct/100; hvdcLeaseRevenueMioEur und takeOrPayUpliftPct ergänzen Sektorkopplungs-/Abnahme-Szenarien; t2_bond_eligible = minDscr >= 1,20 && !distributionLocked; pension_fund_core_band = minDscr >= 1,25."
     },
     "shipper_tariff": {
-      "schema_version": "1.0",
+      "schema_version": "1.1",
       "currency": "EUR",
       "unit": "per_container_km",
       "status": "[Modellannahme] Speditions-Kalkulationsschema; trennt Infrastruktur-Slot von Traktion/Handling und Rückvergütung.",
+      "horizon_treatment": {
+        "status": "[Modellannahme] Die E-LKW-Mautbefreiung ist eine befristete Ramp-up-Sensitivität, kein 60-Jahres-Abschlag auf den Slot.",
+        "window": "ramp_up_2026_2031",
+        "window_until": "2031-06-30",
+        "long_run_from": "2031-07-01",
+        "long_run_road_anchor": "road_benchmark_2026.toll_euro6_5ax_co2_class1_ct_per_km",
+        "long_run_rule": "Im Fenster bis 2031-06-30 gilt der mautfreie E-Lkw (0 ct/km) als kurzfristsensitives Ramp-up-Risiko; ab 2031-07-01 ist der Post-Window-Satz offen (null) und wird als explizite Sensitivität geführt (z. B. Klasse-4-Referenz 26,9 ct/km oder voller Mautanker 34,8 ct/km), nie still gegen 0,0 gerechnet.",
+        "affects_fcfe": false,
+        "affects_dscr": false,
+        "affects_route_price_ct_per_km": false,
+        "note": "Zeitscheibe statt Dauerrabatt: Die Befreiung wirkt nur im Fenster bis 2031-06-30 als Gegenwind für Zahlungsbereitschaft und Ramp-up; FCFE/DSCR und route_price_ct_per_km werden zu keinem Zeitpunkt pauschal gekürzt. Kurzfristiges Ramp-up-Risiko (Jahre 1–5) wird über Take-or-Pay, HGÜ-Pacht und Zuschüsse abgefedert; die 30–60-jährige Rendite hängt an Durchsatz, OPEX, HGÜ-Pacht und Schuldendienst."
+      },
       "slot_ct_per_km": {
         "default": 26.0,
         "range": [
@@ -754,11 +766,22 @@
         "toll_euro6_co2_class4_ct_per_km": 26.9,
         "e_truck_toll_until": "2031-06-30",
         "e_truck_toll_ct_per_km": 0.0,
+        "e_truck_toll_after_window_ct_per_km": null,
+        "e_truck_toll_after_window_sensitivity_ct_per_km": 26.9,
+        "e_truck_toll_after_window_note": "[Modellannahme] Post-Window-Satz ist politisch offen (Default null → Delta/Break-even bleiben null, postWindowTollPending=true). Sensitivität: 26,9 ct/km (CO₂-Klasse 4) oder voller Mautanker 34,8 ct/km (Klasse 1); kein separates E-Lkw-Gesamtkostenmodell.",
+        "e_truck_toll_window": {
+          "start": "2026-01-01",
+          "end": "2031-06-30",
+          "phase": "ramp_up",
+          "applies_to": "benchmark_only",
+          "affects_fcfe": false,
+          "affects_dscr": false
+        },
         "all_in_truck_indicative_eur_per_km": [
           1.35,
           1.4
         ],
-        "note": "E-LKW-Mautbefreiung bis 2031 verkürzt den Kostenvorteil im reinen Mautvergleich."
+        "note": "E-LKW-Mautbefreiung bis 2031 verkürzt den Kostenvorteil im reinen Mautvergleich nur im Ramp-up-Fenster; ab 2031-07-01 ist der Post-Window-Satz offen (null) und wird als Sensitivität geführt."
       },
       "computed": {
         "version": "2.2.0",
@@ -781,6 +804,23 @@
         "deltaVsRoadToll2026Class4CtPerKm": -0.9,
         "deltaVsETruckTollCtPerKm": 26,
         "eTruckTollAdvantageActive": true,
+        "postWindowTollPending": false,
+        "eTruckTollAdvantageCtPerKm": 34.8,
+        "eTruckTollEffectiveCtPerKm": 0,
+        "eTruckTollAfterWindowCtPerKm": null,
+        "eTruckBenchmarkMode": "toll_exempt",
+        "horizon_treatment": {
+          "status": "[Modellannahme] Die E-LKW-Mautbefreiung ist eine befristete Ramp-up-Sensitivität, kein 60-Jahres-Abschlag auf den Slot.",
+          "window": "ramp_up_2026_2031",
+          "window_until": "2031-06-30",
+          "long_run_from": "2031-07-01",
+          "long_run_road_anchor": "road_benchmark_2026.toll_euro6_5ax_co2_class1_ct_per_km",
+          "long_run_rule": "Im Fenster bis 2031-06-30 gilt der mautfreie E-Lkw (0 ct/km) als kurzfristsensitives Ramp-up-Risiko; ab 2031-07-01 ist der Post-Window-Satz offen (null) und wird als explizite Sensitivität geführt (z. B. Klasse-4-Referenz 26,9 ct/km oder voller Mautanker 34,8 ct/km), nie still gegen 0,0 gerechnet.",
+          "affects_fcfe": false,
+          "affects_dscr": false,
+          "affects_route_price_ct_per_km": false,
+          "note": "Zeitscheibe statt Dauerrabatt: Die Befreiung wirkt nur im Fenster bis 2031-06-30 als Gegenwind für Zahlungsbereitschaft und Ramp-up; FCFE/DSCR und route_price_ct_per_km werden zu keinem Zeitpunkt pauschal gekürzt. Kurzfristiges Ramp-up-Risiko (Jahre 1–5) wird über Take-or-Pay, HGÜ-Pacht und Zuschüsse abgefedert; die 30–60-jährige Rendite hängt an Durchsatz, OPEX, HGÜ-Pacht und Schuldendienst."
+        },
         "eTruckTollUntil": "2031-06-30",
         "asOfDate": "2026-12-25",
         "tiers": [
@@ -802,12 +842,15 @@
             "deltaVsRoadToll2026Class4CtPerKm": -0.9,
             "deltaVsETruckTollCtPerKm": 26,
             "eTruckTollAdvantageActive": true,
+            "postWindowTollPending": false,
+            "e_truck_benchmark": "toll_exempt",
             "line_haul_eur_per_container": 66,
             "terminal_handling_eur_per_container": 35,
             "total_eur_per_container": 101,
             "totalEurPerContainer": 101,
             "savings_vs_diesel_mid_pct": 51.030303,
             "savings_vs_e_truck_toll_exempt_mid_pct": 34.436871,
+            "savings_vs_e_truck_benchmark_mid_pct": 34.436871,
             "break_even_distance_km": {
               "diesel": {
                 "low": 38.461538,
@@ -815,6 +858,11 @@
                 "high": 36.458333
               },
               "e_truck_toll_exempt": {
+                "low": 62.27758,
+                "mid": 59.625213,
+                "high": 57.189542
+              },
+              "e_truck_benchmark": {
                 "low": 62.27758,
                 "mid": 59.625213,
                 "high": 57.189542
@@ -839,12 +887,15 @@
             "deltaVsRoadToll2026Class4CtPerKm": -2.2,
             "deltaVsETruckTollCtPerKm": 24.7,
             "eTruckTollAdvantageActive": true,
+            "postWindowTollPending": false,
+            "e_truck_benchmark": "toll_exempt",
             "line_haul_eur_per_container": 64.05,
             "terminal_handling_eur_per_container": 35,
             "total_eur_per_container": 99.05,
             "totalEurPerContainer": 99.05,
             "savings_vs_diesel_mid_pct": 51.975758,
             "savings_vs_e_truck_toll_exempt_mid_pct": 35.702694,
+            "savings_vs_e_truck_benchmark_mid_pct": 35.702694,
             "break_even_distance_km": {
               "diesel": {
                 "low": 37.919827,
@@ -852,6 +903,11 @@
                 "high": 35.971223
               },
               "e_truck_toll_exempt": {
+                "low": 60.869565,
+                "mid": 58.333333,
+                "high": 56
+              },
+              "e_truck_benchmark": {
                 "low": 60.869565,
                 "mid": 58.333333,
                 "high": 56
@@ -876,12 +932,15 @@
             "deltaVsRoadToll2026Class4CtPerKm": -3.5,
             "deltaVsETruckTollCtPerKm": 23.4,
             "eTruckTollAdvantageActive": true,
+            "postWindowTollPending": false,
+            "e_truck_benchmark": "toll_exempt",
             "line_haul_eur_per_container": 62.1,
             "terminal_handling_eur_per_container": 35,
             "total_eur_per_container": 97.1,
             "totalEurPerContainer": 97.1,
             "savings_vs_diesel_mid_pct": 52.921212,
             "savings_vs_e_truck_toll_exempt_mid_pct": 36.968517,
+            "savings_vs_e_truck_benchmark_mid_pct": 36.968517,
             "break_even_distance_km": {
               "diesel": {
                 "low": 37.393162,
@@ -889,6 +948,11 @@
                 "high": 35.496957
               },
               "e_truck_toll_exempt": {
+                "low": 59.52381,
+                "mid": 57.096248,
+                "high": 54.858934
+              },
+              "e_truck_benchmark": {
                 "low": 59.52381,
                 "mid": 57.096248,
                 "high": 54.858934
@@ -953,6 +1017,8 @@
             "deltaVsRoadToll2026Class4CtPerKm": -0.9,
             "deltaVsETruckTollCtPerKm": 26,
             "eTruckTollAdvantageActive": true,
+            "postWindowTollPending": false,
+            "e_truck_benchmark": "toll_exempt",
             "all_in_spot_ct_per_km": 67.333333,
             "all_in_spot_eur_per_km": 0.673333,
             "tiers": [
@@ -974,12 +1040,15 @@
                 "deltaVsRoadToll2026Class4CtPerKm": -0.9,
                 "deltaVsETruckTollCtPerKm": 26,
                 "eTruckTollAdvantageActive": true,
+                "postWindowTollPending": false,
+                "e_truck_benchmark": "toll_exempt",
                 "line_haul_eur_per_container": 66,
                 "terminal_handling_eur_per_container": 35,
                 "total_eur_per_container": 101,
                 "totalEurPerContainer": 101,
                 "savings_vs_diesel_mid_pct": 51.030303,
                 "savings_vs_e_truck_toll_exempt_mid_pct": 34.436871,
+                "savings_vs_e_truck_benchmark_mid_pct": 34.436871,
                 "break_even_distance_km": {
                   "diesel": {
                     "low": 38.461538,
@@ -987,6 +1056,11 @@
                     "high": 36.458333
                   },
                   "e_truck_toll_exempt": {
+                    "low": 62.27758,
+                    "mid": 59.625213,
+                    "high": 57.189542
+                  },
+                  "e_truck_benchmark": {
                     "low": 62.27758,
                     "mid": 59.625213,
                     "high": 57.189542
@@ -1011,12 +1085,15 @@
                 "deltaVsRoadToll2026Class4CtPerKm": -2.2,
                 "deltaVsETruckTollCtPerKm": 24.7,
                 "eTruckTollAdvantageActive": true,
+                "postWindowTollPending": false,
+                "e_truck_benchmark": "toll_exempt",
                 "line_haul_eur_per_container": 64.05,
                 "terminal_handling_eur_per_container": 35,
                 "total_eur_per_container": 99.05,
                 "totalEurPerContainer": 99.05,
                 "savings_vs_diesel_mid_pct": 51.975758,
                 "savings_vs_e_truck_toll_exempt_mid_pct": 35.702694,
+                "savings_vs_e_truck_benchmark_mid_pct": 35.702694,
                 "break_even_distance_km": {
                   "diesel": {
                     "low": 37.919827,
@@ -1024,6 +1101,11 @@
                     "high": 35.971223
                   },
                   "e_truck_toll_exempt": {
+                    "low": 60.869565,
+                    "mid": 58.333333,
+                    "high": 56
+                  },
+                  "e_truck_benchmark": {
                     "low": 60.869565,
                     "mid": 58.333333,
                     "high": 56
@@ -1048,12 +1130,15 @@
                 "deltaVsRoadToll2026Class4CtPerKm": -3.5,
                 "deltaVsETruckTollCtPerKm": 23.4,
                 "eTruckTollAdvantageActive": true,
+                "postWindowTollPending": false,
+                "e_truck_benchmark": "toll_exempt",
                 "line_haul_eur_per_container": 62.1,
                 "terminal_handling_eur_per_container": 35,
                 "total_eur_per_container": 97.1,
                 "totalEurPerContainer": 97.1,
                 "savings_vs_diesel_mid_pct": 52.921212,
                 "savings_vs_e_truck_toll_exempt_mid_pct": 36.968517,
+                "savings_vs_e_truck_benchmark_mid_pct": 36.968517,
                 "break_even_distance_km": {
                   "diesel": {
                     "low": 37.393162,
@@ -1061,6 +1146,11 @@
                     "high": 35.496957
                   },
                   "e_truck_toll_exempt": {
+                    "low": 59.52381,
+                    "mid": 57.096248,
+                    "high": 54.858934
+                  },
+                  "e_truck_benchmark": {
                     "low": 59.52381,
                     "mid": 57.096248,
                     "high": 54.858934
@@ -1087,6 +1177,8 @@
             "deltaVsRoadToll2026Class4CtPerKm": -0.9,
             "deltaVsETruckTollCtPerKm": 26,
             "eTruckTollAdvantageActive": true,
+            "postWindowTollPending": false,
+            "e_truck_benchmark": "toll_exempt",
             "all_in_spot_ct_per_km": 75.111111,
             "all_in_spot_eur_per_km": 0.751111,
             "tiers": [
@@ -1108,12 +1200,15 @@
                 "deltaVsRoadToll2026Class4CtPerKm": -0.9,
                 "deltaVsETruckTollCtPerKm": 26,
                 "eTruckTollAdvantageActive": true,
+                "postWindowTollPending": false,
+                "e_truck_benchmark": "toll_exempt",
                 "line_haul_eur_per_container": 49.5,
                 "terminal_handling_eur_per_container": 35,
                 "total_eur_per_container": 84.5,
                 "totalEurPerContainer": 84.5,
                 "savings_vs_diesel_mid_pct": 45.373737,
                 "savings_vs_e_truck_toll_exempt_mid_pct": 26.863572,
+                "savings_vs_e_truck_benchmark_mid_pct": 26.863572,
                 "break_even_distance_km": {
                   "diesel": {
                     "low": 38.461538,
@@ -1121,6 +1216,11 @@
                     "high": 36.458333
                   },
                   "e_truck_toll_exempt": {
+                    "low": 62.27758,
+                    "mid": 59.625213,
+                    "high": 57.189542
+                  },
+                  "e_truck_benchmark": {
                     "low": 62.27758,
                     "mid": 59.625213,
                     "high": 57.189542
@@ -1145,12 +1245,15 @@
                 "deltaVsRoadToll2026Class4CtPerKm": -2.2,
                 "deltaVsETruckTollCtPerKm": 24.7,
                 "eTruckTollAdvantageActive": true,
+                "postWindowTollPending": false,
+                "e_truck_benchmark": "toll_exempt",
                 "line_haul_eur_per_container": 48.0375,
                 "terminal_handling_eur_per_container": 35,
                 "total_eur_per_container": 83.0375,
                 "totalEurPerContainer": 83.0375,
                 "savings_vs_diesel_mid_pct": 46.319192,
                 "savings_vs_e_truck_toll_exempt_mid_pct": 28.129395,
+                "savings_vs_e_truck_benchmark_mid_pct": 28.129395,
                 "break_even_distance_km": {
                   "diesel": {
                     "low": 37.919827,
@@ -1158,6 +1261,11 @@
                     "high": 35.971223
                   },
                   "e_truck_toll_exempt": {
+                    "low": 60.869565,
+                    "mid": 58.333333,
+                    "high": 56
+                  },
+                  "e_truck_benchmark": {
                     "low": 60.869565,
                     "mid": 58.333333,
                     "high": 56
@@ -1182,12 +1290,15 @@
                 "deltaVsRoadToll2026Class4CtPerKm": -3.5,
                 "deltaVsETruckTollCtPerKm": 23.4,
                 "eTruckTollAdvantageActive": true,
+                "postWindowTollPending": false,
+                "e_truck_benchmark": "toll_exempt",
                 "line_haul_eur_per_container": 46.575,
                 "terminal_handling_eur_per_container": 35,
                 "total_eur_per_container": 81.575,
                 "totalEurPerContainer": 81.575,
                 "savings_vs_diesel_mid_pct": 47.264646,
                 "savings_vs_e_truck_toll_exempt_mid_pct": 29.395218,
+                "savings_vs_e_truck_benchmark_mid_pct": 29.395218,
                 "break_even_distance_km": {
                   "diesel": {
                     "low": 37.393162,
@@ -1195,6 +1306,11 @@
                     "high": 35.496957
                   },
                   "e_truck_toll_exempt": {
+                    "low": 59.52381,
+                    "mid": 57.096248,
+                    "high": 54.858934
+                  },
+                  "e_truck_benchmark": {
                     "low": 59.52381,
                     "mid": 57.096248,
                     "high": 54.858934
@@ -1209,21 +1325,34 @@
           "toll_euro6_co2_class4_ct_per_km": 26.9,
           "e_truck_toll_until": "2031-06-30",
           "e_truck_toll_ct_per_km": 0,
+          "e_truck_toll_after_window_ct_per_km": null,
+          "e_truck_toll_after_window_sensitivity_ct_per_km": 26.9,
           "eTruckTollAdvantageActive": true,
+          "postWindowTollPending": false,
+          "eTruckBenchmarkMode": "toll_exempt",
+          "eTruckTollEffectiveCtPerKm": 0,
           "eTruckTollAdvantageCtPerKm": 34.8,
           "all_in_truck_indicative_eur_per_km": [
             1.35,
             1.4
           ],
+          "e_truck_benchmark_all_in_derived_eur_per_km": [
+            1.002,
+            1.052
+          ],
           "e_truck_toll_exempt_all_in_derived_eur_per_km": [
             1.002,
             1.052
           ],
-          "note": "E-LKW-Mautbefreiung bis 2031 verkürzt den Kostenvorteil im reinen Mautvergleich."
+          "note": "E-LKW-Mautbefreiung bis 2031 verkürzt den Kostenvorteil im reinen Mautvergleich nur im Ramp-up-Fenster; ab 2031-07-01 ist der Post-Window-Satz offen (null) und wird als Sensitivität geführt."
         },
         "e_truck_counter_check": {
           "e_truck_toll_exempt_until": "2031-06-30",
           "eTruckTollAdvantageActive": true,
+          "postWindowTollPending": false,
+          "e_truck_benchmark": "toll_exempt",
+          "e_truck_toll_effective_ct_per_km": 0,
+          "e_truck_toll_after_window_ct_per_km": null,
           "tsb_slot_default_ct_per_km": 26,
           "slot_minus_diesel_toll_class1_ct_per_km": -8.8,
           "slot_minus_diesel_toll_class4_ct_per_km": -0.9,
@@ -1232,7 +1361,8 @@
             1.002,
             1.052
           ],
-          "assumption": "[Modellannahme] E-Lkw-All-in = Lkw-All-in − Diesel-Maut Klasse 1 (Mautbefreiung wirkt 1:1 auf die Gesamtkosten); kein separates E-Lkw-Gesamtkostenmodell."
+          "post_window_sensitivity_ct_per_km": 26.9,
+          "assumption": "[Modellannahme] E-Lkw-All-in = Lkw-All-in − (Diesel-Maut Klasse 1 − effektiver E-Lkw-Mautsatz); im Fenster bis 2031-06-30 ist der E-Lkw-Satz 0, danach gilt der Post-Window-Satz (Default null = offen, Delta/Break-even null); kein separates E-Lkw-Gesamtkostenmodell."
         },
         "break_even_distance_km": {
           "formula": "d = terminal_handling_eur_per_container / (road_all_in_eur_per_km − (effective_slot_ct + traction_ct) / 100)",
@@ -1245,7 +1375,12 @@
             "e_truck_toll_exempt": {
               "min": 36.873156,
               "max": 119.047619
-            }
+            },
+            "e_truck_benchmark": {
+              "min": 36.873156,
+              "max": 119.047619
+            },
+            "benchmark_mode": "toll_exempt"
           }
         }
       }
