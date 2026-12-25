@@ -1,6 +1,6 @@
 # TSB Europe Backbone – Scientific Methodology, Uncertainty and Falsifiability
 
-> **Status:** M1 (methodology, Monte Carlo uncertainty, sources) and M2 (PTDF/LODF/EENS core in `js/power_core.mjs`, UMD layer `js/power_simulation.js`, fixture suite `tests/power_simulation.test.mjs`, CI audit `coupling-rent-audits`) are implemented. Wave 2 adds an unambiguous signed cost ledger with disjoint physical bases, coupling-rent decomposition (cost synergy vs. physical network interaction) and an anti-double-counting guard with fault-injection evidence.
+> **Status:** M1 (methodology, Monte Carlo uncertainty, sources) and M2 (PTDF/LODF/EENS core in `js/power_core.mjs`, UMD layer `js/power_simulation.js`, fixture suite `tests/power_simulation.test.mjs`, CI audit `coupling-rent-audits`) are implemented. Wave 2 adds an unambiguous signed cost ledger with disjoint physical bases, coupling-rent decomposition (cost synergy vs. physical network interaction) and an anti-double-counting guard with fault-injection evidence. Wave 3 generates the UMD adapter deterministically from the ESM core and checks drift in CI.
 
 ## 1. Model taxonomy
 
@@ -93,6 +93,8 @@ Pure function `computePowerSimulation({ grid, costModel, trafficState, snapshot,
 6. **Cost ledger & fault injection:** ledger identities `< 1e-3`m EUR, `double_counting_guard.ok === true`, exact coupling-rent decomposition; fault injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) must trip the guard.
 
 CI reproduction: `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs`; `artifacts/` is ignored by git and the audit JSON files are uploaded as workflow artifact `coupling-rent-audits`.
+
+Single source of truth (Wave 3): `js/power_simulation.js` is deterministically generated from `js/power_core.mjs` (`node scripts/build_power_umd.mjs`); the CI step `node scripts/build_power_umd.mjs --check` fails on drift. `map.html` still loads the adapter synchronously as a classic `<script>`, without a bundler or site build step.
 
 ## 4. Falsifiability and limitations
 

@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Vědecká metodika, nejistota a falzifikovatelnost
 
-> **Stav:** M1 (metodika, Monte Carlo nejistota, zdroje) a M2 (PTDF/LODF/EENS jádro v `js/power_core.mjs`, UMD vrstva `js/power_simulation.js`, sada fixture `tests/power_simulation.test.mjs`, CI audit `coupling-rent-audits`) jsou implementovány. Vlna 2 doplňuje jednoznačný znaménkový nákladový ledger s oddělenými fyzikálními základnami, rozkladem vazební renty (nákladová synergie vs. fyzikální síťová interakce) a double-counting guard včetně fault-injection důkazu.
+> **Stav:** M1 (metodika, Monte Carlo nejistota, zdroje) a M2 (PTDF/LODF/EENS jádro v `js/power_core.mjs`, UMD vrstva `js/power_simulation.js`, sada fixture `tests/power_simulation.test.mjs`, CI audit `coupling-rent-audits`) jsou implementovány. Vlna 2 doplňuje jednoznačný znaménkový nákladový ledger s oddělenými fyzikálními základnami, rozkladem vazební renty (nákladová synergie vs. fyzikální síťová interakce) a double-counting guard včetně fault-injection důkazu. Vlna 3 generuje UMD adaptér deterministicky z ESM jádra a v CI kontroluje drift.
 
 ## 1. Taxonomie modelu: co je pozorováno, plánováno a předpokládáno
 
@@ -91,6 +91,8 @@ Disjunktní základny zamezují dvojímu započtení: redispečink se oceňuje p
 4. **Saturace měniče:** příliv > `converter_gw`/`hvdc_capacity_gw` → tlumení, curtailment > 0, energetická bilance přesně.
 5. **Kontrafaktuály:** identita vazební renty `< 1e-3` mil. €; monotonie při diskontní sazbě 1,8 % → 3,0 %.
 6. **Nákladový ledger & fault injection:** identity ledgeru `< 1e-3` mil. €, `double_counting_guard.ok === true`, přesný rozklad vazební renty; fault injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) musí spustit guard.
+
+Jediný zdroj pravdy (Vlna 3): `js/power_simulation.js` je deterministicky generován z `js/power_core.mjs` (`node scripts/build_power_umd.mjs`); CI krok `node scripts/build_power_umd.mjs --check` selže při driftu. `map.html` stále načítá adaptér synchronně jako klasický `<script>`, bez bundleru nebo build kroku webu.
 
 ## 4. Falzifikovatelnost a omezení
 

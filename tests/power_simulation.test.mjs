@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { computePowerSimulation } from '../js/power_core.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -656,4 +657,37 @@ test('Welle 2: PV-Energiewert = MWp × Volllaststunden, getrennt vom Verkehrsnut
     res.coupling_rent_meur -
     (res.coupling_rent_cost_synergy_meur + res.coupling_rent_physical_interaction_meur + res.coupling_rent_transport_capex_residual_meur)
   ) < 1e-3);
+});
+
+// ---------------------------------------------------------------------------
+// Welle 3: Single Source of Truth – deterministischer Core->UMD-Generator
+// ---------------------------------------------------------------------------
+test('Welle 3: UMD-Adapter ist deterministisch aus power_core.mjs generiert (kein Drift)', async () => {
+  const generator = await import(pathToFileURL(path.join(ROOT, 'scripts', 'build_power_umd.mjs')).href);
+  const check = generator.checkUmdDrift();
+  assert.equal(check.ok, true, check.message);
+  assert.equal(check.expectedHash, check.actualHash);
+
+  const coreSource = fs.readFileSync(path.join(ROOT, 'js', 'power_core.mjs'), 'utf8');
+  const builtA = generator.buildUmdSource(coreSource);
+  const builtB = generator.buildUmdSource(coreSource);
+  assert.equal(builtA, builtB, 'Generatorausgabe muss deterministisch sein');
+  assert.ok(builtA.includes('AUTOGENERIERT aus js/power_core.mjs'));
+  assert.ok(builtA.includes(`SHA-256(js/power_core.mjs): ${check.coreHash}`));
+  assert.ok(!/^\s*export\s/m.test(builtA), 'UMD-Adapter enthält keine ESM-Exporte');
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tsb-umd-drift-'));
+  try {
+    const tampered = path.join(tmpDir, 'power_simulation.js');
+    const original = fs.readFileSync(path.join(ROOT, 'js', 'power_simulation.js'), 'utf8');
+    fs.writeFileSync(tampered, original + '\n// absichtlicher Drift\n', 'utf8');
+    const drift = generator.checkUmdDrift({ umdPath: tampered });
+    assert.equal(drift.ok, false, 'Manipulierter Adapter muss als Drift erkannt werden');
+    assert.match(drift.message, /DRIFT/);
+    assert.notEqual(drift.actualHash, drift.expectedHash);
+    assert.equal(generator.checkUmdDrift({ umdPath: path.join(tmpDir, 'fehlt.js') }).ok, false);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+  assert.equal(generator.checkUmdDrift().ok, true, 'Echter Adapter bleibt unverändert');
 });

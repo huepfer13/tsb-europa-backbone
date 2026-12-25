@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Wissenschaftliche Methodik, Unsicherheit und Falsifizierbarkeit
 
-> **Status:** M1 (Methodik, Monte-Carlo-Unsicherheit, Quellen) und M2 (PTDF-/LODF-/EENS-Kern in `js/power_core.mjs`, UMD-Schicht `js/power_simulation.js`, Fixture-Suite `tests/power_simulation.test.mjs`, CI-Audit `coupling-rent-audits`) sind umgesetzt. Welle 2 ergänzt ein eindeutiges, signiertes Kosten-Ledger mit getrennten physischen Basen, Kopplungsrenten-Zerlegung (Kostensynergie vs. physische Netzinteraktion) und Double-Counting-Guard inkl. Fault-Injection-Nachweis.
+> **Status:** M1 (Methodik, Monte-Carlo-Unsicherheit, Quellen) und M2 (PTDF-/LODF-/EENS-Kern in `js/power_core.mjs`, UMD-Schicht `js/power_simulation.js`, Fixture-Suite `tests/power_simulation.test.mjs`, CI-Audit `coupling-rent-audits`) sind umgesetzt. Welle 2 ergänzt ein eindeutiges, signiertes Kosten-Ledger mit getrennten physischen Basen, Kopplungsrenten-Zerlegung (Kostensynergie vs. physische Netzinteraktion) und Double-Counting-Guard inkl. Fault-Injection-Nachweis. Welle 3 erzeugt den UMD-Adapter deterministisch aus dem ESM-Kern und prüft Drift im CI.
 
 ## 1. Modell-Taxonomie: was beobachtet, geplant und angenommen ist
 
@@ -93,6 +93,8 @@ Reine Funktion `computePowerSimulation({ grid, costModel, trafficState, snapshot
 6. **Kosten-Ledger & Fault-Injection:** Ledger-Identitäten `< 1e-3` Mio. €, `double_counting_guard.ok === true`, Kopplungsrenten-Zerlegung exakt; Fault-Injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) muss den Guard auslösen.
 
 CI-Reproduktion: `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs`; `artifacts/` wird nicht versioniert, die Audit-JSONs werden als Workflow-Artefakt `coupling-rent-audits` hochgeladen.
+
+Single Source of Truth (Welle 3): `js/power_simulation.js` wird deterministisch aus `js/power_core.mjs` erzeugt (`node scripts/build_power_umd.mjs`); der CI-Schritt `node scripts/build_power_umd.mjs --check` bricht bei Drift ab. `map.html` lädt den Adapter weiterhin synchron als klassisches `<script>`, ohne Bundler oder Build-Schritt für die Site.
 
 ## 4. Falsifizierbarkeit und Limitationen
 

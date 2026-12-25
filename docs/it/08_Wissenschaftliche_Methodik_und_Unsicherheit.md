@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Metodologia scientifica, incertezza e falsificabilità
 
-> **Stato:** M1 (metodologia, incertezza Monte-Carlo, fonti) e M2 (nucleo PTDF/LODF/EENS in `js/power_core.mjs`, strato UMD `js/power_simulation.js`, suite di fixture `tests/power_simulation.test.mjs`, audit CI `coupling-rent-audits`) sono implementati. L'Ondata 2 aggiunge un ledger dei costi firmato e univoco con basi fisiche disgiunte, decomposizione della rendita di accoppiamento (sinergia di costo vs. interazione fisica di rete) e guardia anti-double-counting con prova di fault-injection.
+> **Stato:** M1 (metodologia, incertezza Monte-Carlo, fonti) e M2 (nucleo PTDF/LODF/EENS in `js/power_core.mjs`, strato UMD `js/power_simulation.js`, suite di fixture `tests/power_simulation.test.mjs`, audit CI `coupling-rent-audits`) sono implementati. L'Ondata 2 aggiunge un ledger dei costi firmato e univoco con basi fisiche disgiunte, decomposizione della rendita di accoppiamento (sinergia di costo vs. interazione fisica di rete) e guardia anti-double-counting con prova di fault-injection. L'Ondata 3 genera l'adattatore UMD in modo deterministico dal nucleo ESM e verifica la deriva in CI.
 
 ## 1. Tassonomia del modello: cosa è osservato, pianificato e ipotizzato
 
@@ -93,6 +93,8 @@ Funzione pura `computePowerSimulation({ grid, costModel, trafficState, snapshot,
 6. **Ledger dei costi & fault injection:** identità ledger `< 1e-3` Mio. €, `double_counting_guard.ok === true`, decomposizione esatta della rendita di accoppiamento; fault injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) deve attivare la guardia.
 
 Riproduzione CI: `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs`; `artifacts/` non è versionato, i JSON di audit vengono caricati come artefatto del workflow `coupling-rent-audits`.
+
+Fonte unica di verità (Ondata 3): `js/power_simulation.js` è generato deterministicamente da `js/power_core.mjs` (`node scripts/build_power_umd.mjs`); il passo CI `node scripts/build_power_umd.mjs --check` fallisce in caso di deriva. `map.html` carica ancora l'adattatore in modo sincrono come `<script>` classico, senza bundler né fase di build del sito.
 
 ## 4. Falsificabilità e limitazioni
 

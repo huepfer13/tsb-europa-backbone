@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Méthodologie scientifique, incertitude et falsifiabilité
 
-> **Statut :** M1 (méthodologie, incertitude Monte-Carlo, sources) et M2 (noyau PTDF/LODF/EENS dans `js/power_core.mjs`, couche UMD `js/power_simulation.js`, suite de fixtures `tests/power_simulation.test.mjs`, audit CI `coupling-rent-audits`) sont mis en œuvre. La vague 2 ajoute un ledger de coûts signé univoque avec bases physiques disjointes, décomposition de la rente de couplage (synergie de coûts vs. interaction physique du réseau) et garde anti-double-comptage avec preuve par injection de faute.
+> **Statut :** M1 (méthodologie, incertitude Monte-Carlo, sources) et M2 (noyau PTDF/LODF/EENS dans `js/power_core.mjs`, couche UMD `js/power_simulation.js`, suite de fixtures `tests/power_simulation.test.mjs`, audit CI `coupling-rent-audits`) sont mis en œuvre. La vague 2 ajoute un ledger de coûts signé univoque avec bases physiques disjointes, décomposition de la rente de couplage (synergie de coûts vs. interaction physique du réseau) et garde anti-double-comptage avec preuve par injection de faute. La vague 3 génère l'adaptateur UMD de manière déterministe à partir du noyau ESM et contrôle la dérive en CI.
 
 ## 1. Taxonomie du modèle : ce qui est observé, planifié et supposé
 
@@ -93,6 +93,8 @@ Fonction pure `computePowerSimulation({ grid, costModel, trafficState, snapshot,
 6. **Ledger de coûts & injection de faute :** identités du ledger `< 1e-3` M€, `double_counting_guard.ok === true`, décomposition exacte de la rente de couplage ; l'injection de faute (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) doit déclencher le garde.
 
 Reproduction CI : `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs` ; `artifacts/` n'est pas versionné, les JSON d'audit sont téléversés comme artefact de workflow `coupling-rent-audits`.
+
+Source unique de vérité (vague 3) : `js/power_simulation.js` est généré de manière déterministe depuis `js/power_core.mjs` (`node scripts/build_power_umd.mjs`) ; l'étape CI `node scripts/build_power_umd.mjs --check` échoue en cas de dérive. `map.html` charge toujours l'adaptateur de manière synchrone comme `<script>` classique, sans bundler ni étape de build du site.
 
 ## 4. Falsifiabilité et limitations
 

@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Wetenschappelijke methodiek, onzekerheid en falsifieerbaarheid
 
-> **Status:** M1 (methodiek, Monte-Carlo-onzekerheid, bronnen) en M2 (PTDF-/LODF-/EENS-kern in `js/power_core.mjs`, UMD-laag `js/power_simulation.js`, fixture-suite `tests/power_simulation.test.mjs`, CI-audit `coupling-rent-audits`) zijn geïmplementeerd. Golf 2 voegt een eenduidig ondertekend kosten-ledger toe met disjuncte fysieke bases, koppelingsrente-decompositie (kostensynergie vs. fysieke netinteractie) en een anti-double-counting-guard met fault-injection-bewijs.
+> **Status:** M1 (methodiek, Monte-Carlo-onzekerheid, bronnen) en M2 (PTDF-/LODF-/EENS-kern in `js/power_core.mjs`, UMD-laag `js/power_simulation.js`, fixture-suite `tests/power_simulation.test.mjs`, CI-audit `coupling-rent-audits`) zijn geïmplementeerd. Golf 2 voegt een eenduidig ondertekend kosten-ledger toe met disjuncte fysieke bases, koppelingsrente-decompositie (kostensynergie vs. fysieke netinteractie) en een anti-double-counting-guard met fault-injection-bewijs. Golf 3 genereert de UMD-adapter deterministisch uit de ESM-kern en controleert drift in CI.
 
 ## 1. Modeltaxonomie: wat waargenomen, gepland en aangenomen is
 
@@ -93,6 +93,8 @@ Pure functie `computePowerSimulation({ grid, costModel, trafficState, snapshot, 
 6. **Kosten-ledger & fault injection:** ledger-identiteiten `< 1e-3` mln. €, `double_counting_guard.ok === true`, exacte koppelingsrente-decompositie; fault injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) moet de guard doen afgaan.
 
 CI-reproductie: `COUPLING_DISCOUNT_RATE=0.018|0.030 COUPLING_AUDIT_OUT=artifacts/coupling-rent-audit-*.json node --test tests/power_simulation.test.mjs`; `artifacts/` wordt niet geversioneerd, de audit-JSON's worden als workflow-artefact `coupling-rent-audits` geüpload.
+
+Single source of truth (Golf 3): `js/power_simulation.js` wordt deterministisch gegenereerd uit `js/power_core.mjs` (`node scripts/build_power_umd.mjs`); de CI-stap `node scripts/build_power_umd.mjs --check` faalt bij drift. `map.html` laadt de adapter nog steeds synchroon als klassiek `<script>`, zonder bundler of buildstap voor de site.
 
 ## 4. Falsifieerbaarheid en beperkingen
 

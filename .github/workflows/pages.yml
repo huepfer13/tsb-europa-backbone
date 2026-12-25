@@ -39,7 +39,11 @@ jobs:
           node --check js/power_simulation.js
           node --check js/app.js
           node --check js/paper.js
+          node --check scripts/build_power_umd.mjs
           node --check tests/power_simulation.test.mjs
+
+      - name: UMD-Adapter-Drift prüfen (Single Source of Truth)
+        run: node scripts/build_power_umd.mjs --check
 
       - name: M2-Stromkern Tests (Diskontsatz 1,8 %)
         env:

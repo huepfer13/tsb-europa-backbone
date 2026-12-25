@@ -39,7 +39,8 @@ tsb-europa-backbone/
 │   └── style.css                    # Karten-UI, Leaflet-Anpassungen, Embed-Modus
 ├── js/
 │   ├── simulation.js                # Graph-, Backpressure-, Rebound-, N-1- & Gravitations-Engine
-│   ├── power_simulation.js          # Stromverbund: DC-Fluss (B-theta), Sektorkopplung, Curtailment, Redispatch
+│   ├── power_core.mjs               # Reiner ESM-Kern (M2/Welle 2): PTDF/B_red, LODF, EENS, Kosten-Ledger
+│   ├── power_simulation.js          # Autogenerierter UMD-/Browser-Adapter (Quelle: power_core.mjs)
 │   ├── app.js                       # Karten-Engine, URL-Parameter, Layer, Modal, Export
 │   ├── paper.js                     # Paper-Controller: Live-Werte, Fußnoten, Rechner, Lazy-Iframes
 │   └── i18n.js                      # i18n-Loader: Sprachen, Intl, Iframe-Sync
@@ -72,6 +73,7 @@ tsb-europa-backbone/
 │   ├── fetch_live_traffic.py        # Live-Verkehrs-Collector (nur Python-Standardbibliothek)
 │   ├── fetch_live_power.py          # Live-Strom-Collector Energy-Charts (nur Python-Standardbibliothek, Fallback)
 │   ├── build_nuts2_data.py          # GISCO/Eurostat-NUTS-2-Builder (+ Fallback-Grid)
+│   ├── build_power_umd.mjs          # Deterministischer Core->UMD-Generator inkl. --check (CI-Drift-Gate)
 │   └── validate_i18n.py             # Deterministischer i18n-Validator (CI-Gate)
 ├── reference_map.html               # Lokale Referenzkarte (nicht im Deployment, per .gitignore ausgeschlossen)
 ├── .gitignore

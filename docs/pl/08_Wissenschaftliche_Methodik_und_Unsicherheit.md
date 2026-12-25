@@ -1,6 +1,6 @@
 # TSB Europa-Backbone – Metodyka naukowa, niepewność i falsyfikowalność
 
-> **Status:** M1 (metodyka, niepewność Monte Carlo, źródła) oraz M2 (rdzeń PTDF/LODF/EENS w `js/power_core.mjs`, warstwa UMD `js/power_simulation.js`, zestaw fixture `tests/power_simulation.test.mjs`, audyt CI `coupling-rent-audits`) są wdrożone. Fala 2 dodaje jednoznaczny znakowany ledger kosztowy z rozłącznymi podstawami fizycznymi, rozkładem renty sprzężenia (synergia kosztowa vs. fizyczna interakcja sieci) oraz strażnik anty-double-counting z dowodem fault-injection.
+> **Status:** M1 (metodyka, niepewność Monte Carlo, źródła) oraz M2 (rdzeń PTDF/LODF/EENS w `js/power_core.mjs`, warstwa UMD `js/power_simulation.js`, zestaw fixture `tests/power_simulation.test.mjs`, audyt CI `coupling-rent-audits`) są wdrożone. Fala 2 dodaje jednoznaczny znakowany ledger kosztowy z rozłącznymi podstawami fizycznymi, rozkładem renty sprzężenia (synergia kosztowa vs. fizyczna interakcja sieci) oraz strażnik anty-double-counting z dowodem fault-injection. Fala 3 generuje adapter UMD deterministycznie z rdzenia ESM i sprawdza dryf w CI.
 
 ## 1. Taksonomia modelu: co jest obserwowane, planowane i założone
 
@@ -91,6 +91,8 @@ Czysta funkcja `computePowerSimulation({ grid, costModel, trafficState, snapshot
 4. **Nasycenie konwertera:** dopływ > `converter_gw`/`hvdc_capacity_gw` → dławienie, curtailment > 0, bilans energii dokładny.
 5. **Kontrfakty:** tożsamość renty sprzężenia `< 1e-3` mln €; monotoniczność przy stopie dyskontowej 1,8 % → 3,0 %.
 6. **Ledger kosztowy & fault injection:** tożsamości ledgeru `< 1e-3` mln €, `double_counting_guard.ok === true`, dokładny rozkład renty sprzężenia; fault injection (`island_double_count`, `shared_corridor_all_runs`, `pv_in_traffic`) musi uruchomić guard.
+
+Jedno źródło prawdy (Fala 3): `js/power_simulation.js` jest deterministycznie generowany z `js/power_core.mjs` (`node scripts/build_power_umd.mjs`); krok CI `node scripts/build_power_umd.mjs --check` przerywa przy dryfie. `map.html` nadal ładuje adapter synchronicznie jako klasyczny `<script>`, bez bundlera ani kroku budowania strony.
 
 ## 4. Falsyfikowalność i ograniczenia
 

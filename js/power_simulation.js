@@ -1,10 +1,14 @@
 /* ==========================================================================
    TSB Europa-Backbone – Stromverbund- & Sektorkopplungs-Simulation (UMD)
+   AUTOGENERIERT aus js/power_core.mjs – nicht manuell editieren.
+   Generator: node scripts/build_power_umd.mjs
+   SHA-256(js/power_core.mjs): a6876efea2be99109219e2a97fa6311ffbb8f18be5e1974732c5a9f806181c88
+
    Browser-/Kompatibilitätsschicht für map.html und js/app.js.
-   Der reine M2-Kern (PTDF/B_red, LODF, N-1, cbet/cbpf-Fallback, vier
-   Kontrafaktuale, Kopplungsrente) liegt in js/power_core.mjs; diese Datei
-   bündelt denselben Kern ohne Build-Step für klassische <script>-Einbindung
-   und stellt die bestehende API (run, solveDcPower, PRESETS, ...) bereit.
+   Der reine M2/Welle-2-Kern (PTDF/B_red, LODF, N-1, cbet/cbpf-Fallback,
+   vier Kontrafaktuale, Kosten-Ledger, Kopplungsrente) liegt in
+   js/power_core.mjs; diese Datei wird deterministisch daraus erzeugt und
+   stellt die bestehende UMD-/CJS-API (run, solveDcPower, PRESETS, ...) bereit.
    ========================================================================== */
 (function (root, factory) {
   'use strict';
@@ -2632,7 +2636,6 @@ function computePowerSimulation({
 
   return result;
 }
-
 
   function solveDcPower(nodeIds, edges, injectionsInput) {
     var list = (edges || []).map(function (e) {
