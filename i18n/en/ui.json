@@ -887,7 +887,7 @@
   "portal_btn_map": "Interactive map (Package 0 Bavaria)",
   "portal_btn_paper": "To the full working paper",
   "portal_stat_1": "Rollout stages & terminals",
-  "portal_stat_2": "Payout in the honest P1 reference case (DSCR 0.516 < 1.0)",
+  "portal_stat_2": "Payout in the honest P1 reference case (DSCR −0.024 < 1.0)",
   "portal_stat_3": "Languages & open tests",
   "portal_stake_kicker": "Quick start",
   "portal_stake_title": "Four ways into the project",
@@ -920,7 +920,7 @@
   "portal_press_status": "Project status note: open concept and simulation project (open source) – not a political decision, but a verifiable basis for discussion.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Nuremberg and A3 ↔ Regensburg",
   "portal_fact_2": "Regular CAPEX; construction logistics strictly pilot_only",
-  "portal_fact_3": "Median NKI (p50) in the honest all-on case (incl. sector coupling), BCR 0.765 – distribution locked in 71 % of model worlds",
+  "portal_fact_3": "Median NKI (p50) in the honest all-on case (capacity-capped P0-1), BCR 0.472 – distribution locked in 99.99 % of model worlds",
   "portal_fact_4": "Languages, deterministic tests & provenance gate",
   "portal_press_link_map": "Interactive map",
   "portal_press_link_paper": "Working paper & export views",
@@ -1078,5 +1078,6 @@
   "calc_shipper_etruck_inactive": "Toll exemption ended",
   "calc_shipper_etruck_after_value": "from 07/2031 post-window {toll} ct/km (sensitivity)",
   "calc_shipper_etruck_after_pending": "from 07/2031 post-window open · sensitivity {sens} ct/km",
-  "calc_shipper_channel_value": "goods_pot_points · no parallel expense"
+  "calc_shipper_channel_value": "goods_pot_points · no parallel expense",
+  "calc_note_capacity_template": " Capacity cap (P0-1): requested {req} trucks/day, served {served} trucks/day of {cap} truck equivalents/day per double track (utilisation {util} %, spill {spill} trucks/day); NKI/BCR before P0-1 (+€360.6m / 1.054) are superseded."
 }

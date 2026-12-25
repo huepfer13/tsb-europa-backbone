@@ -887,7 +887,7 @@
   "portal_btn_map": "Carte interactive (lot 0 Bavière)",
   "portal_btn_paper": "Vers le document de travail complet",
   "portal_stat_1": "Étapes de déploiement et terminaux",
-  "portal_stat_2": "Distribution dans le cas de référence P1 honnête (DSCR 0,516 < 1,0)",
+  "portal_stat_2": "Distribution dans le cas de référence P1 honnête (DSCR −0,024 < 1,0)",
   "portal_stat_3": "Langues et tests ouverts",
   "portal_stake_kicker": "Accès rapide",
   "portal_stake_title": "Quatre entrées dans le projet",
@@ -920,7 +920,7 @@
   "portal_press_status": "Note sur le statut du projet : projet ouvert de conception et de simulation (open source) – pas une décision politique, mais une base de discussion vérifiable.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Nuremberg et A3 ↔ Ratisbonne",
   "portal_fact_2": "CAPEX régulier ; logistique de chantier strictement pilot_only",
-  "portal_fact_3": "Médiane NKI (p50) dans le cas all-on honnête (avec couplage sectoriel), BCR 0,765 – distribution bloquée dans 71 % des mondes modèles",
+  "portal_fact_3": "Médiane NKI (p50) dans le cas all-on honnête (plafonné capacité P0-1), BCR 0,472 – distribution bloquée dans 99,99 % des mondes modèles",
   "portal_fact_4": "Langues, tests déterministes et porte de provenance",
   "portal_press_link_map": "Carte interactive",
   "portal_press_link_paper": "Document de travail et vues d'export",
@@ -1078,5 +1078,6 @@
   "calc_shipper_etruck_inactive": "Exonération de péage terminée",
   "calc_shipper_etruck_after_value": "à partir de 07/2031 post-fenêtre {toll} ct/km (sensibilité)",
   "calc_shipper_etruck_after_pending": "à partir de 07/2031 post-fenêtre ouvert · sensibilité {sens} ct/km",
-  "calc_shipper_channel_value": "goods_pot_points · sans charge parallèle"
+  "calc_shipper_channel_value": "goods_pot_points · sans charge parallèle",
+  "calc_note_capacity_template": " Plafond de capacité (P0-1) : demande {req} PL/jour, servis {served} PL/jour sur {cap} équivalents PL/jour par double voie (utilisation {util} %, report {spill} PL/jour) ; NKI/BCR avant P0-1 (+360,6 M€ / 1,054) sont obsolètes."
 }

@@ -19,7 +19,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '2.2.0';
+  var VERSION = '2.3.0';
 
   function num(value, fallback) {
     var n = Number(value);
@@ -359,6 +359,13 @@
     var externalFactor = num(c.external_cost_saved_eur_per_truck_km, 0.12);
     var trucksPerDay = num(c.trucks_per_day_2026, 15500);
     var operatingDays = num(c.operating_days_per_year, 350);
+    var capCfg = c.capacity_coupling || {};
+    var edgeCapacityLkwPerDay = num(capCfg.edge_capacity_trucks_per_day, 5760);
+    var capacityTracks = Math.max(1, num(o.tracks !== undefined ? o.tracks : capCfg.tracks, 1));
+    var availabilityFactor = Math.max(0, num(o.availabilityFactor !== undefined ? o.availabilityFactor : capCfg.availability_factor, 1));
+    var effectiveCapacityLkwPerDay = edgeCapacityLkwPerDay * capacityTracks * availabilityFactor;
+    var capacityCouplingMode = o.capacityCouplingMode !== undefined ? String(o.capacityCouplingMode) : (capCfg.capacity_coupling_mode || 'capped_to_effective_capacity');
+    var unconstrainedDemandLabel = capCfg.unconstrained_demand_label || 'unconstrained_theoretical_demand';
 
     var pvFactor = (1 - Math.pow(1 + r, -horizon)) / r;
 
@@ -383,8 +390,29 @@
       ? num(o.hvdcLeaseRevenueMioEur, 0)
       : length * hvdcLeasePerKm;
 
+    function demandState(shift) {
+      var requestedLkw = trucksPerDay * (shift / 100);
+      var uncapped = capacityCouplingMode === 'unconstrained';
+      var servedLkw = uncapped ? requestedLkw : Math.min(requestedLkw, effectiveCapacityLkwPerDay);
+      var spillLkw = Math.max(0, requestedLkw - effectiveCapacityLkwPerDay);
+      if (uncapped) spillLkw = Math.max(0, requestedLkw - effectiveCapacityLkwPerDay);
+      var utilizationPct = effectiveCapacityLkwPerDay > 0 ? (servedLkw / effectiveCapacityLkwPerDay) * 100 : null;
+      var demandToCapacityPct = effectiveCapacityLkwPerDay > 0 ? (requestedLkw / effectiveCapacityLkwPerDay) * 100 : null;
+      return {
+        requestedLkwPerDay: requestedLkw,
+        servedLkwPerDay: servedLkw,
+        spilledLkwPerDay: spillLkw,
+        tripsPerYear: servedLkw * operatingDays,
+        capacityUtilizationPct: utilizationPct,
+        demandToCapacityPct: demandToCapacityPct,
+        spillSharePct: requestedLkw > 0 ? (spillLkw / requestedLkw) * 100 : 0
+      };
+    }
+    function tollForServed(demand) {
+      return demand.tripsPerYear * length * (routePrice / 100) / 1e6 * takeOrPayFactor;
+    }
     function tripsFor(shift) {
-      return trucksPerDay * operatingDays * (shift / 100);
+      return demandState(shift).tripsPerYear;
     }
     function revenueFor(trips) {
       var baseRev = trips * length * (routePrice / 100) / 1e6 * takeOrPayFactor;
@@ -395,8 +423,9 @@
     }
 
     // --- Volkswirtschaft: Brutto-Referenzfall (ohne Abzüge, ohne Bauzeit, ohne Ramp-up) ---
-    var grossTrips = tripsFor(shiftPct);
-    var tollRevenueGross = grossTrips * length * (routePrice / 100) / 1e6 * takeOrPayFactor;
+    var grossDemand = demandState(shiftPct);
+    var grossTrips = grossDemand.tripsPerYear;
+    var tollRevenueGross = tollForServed(grossDemand);
     var revenue = revenueFor(grossTrips);
     var surplus = revenue - opex;
     var payback = surplus > 0 ? netCapex / surplus : null;
@@ -424,8 +453,9 @@
     }
     var shiftFactor = Math.max(0, 1 - deductionPct / 100);
     var honestShiftPct = shiftPct * shiftFactor;
-    var honestTrips = tripsFor(honestShiftPct);
-    var honestTollRevenue = tollRevenueGross * shiftFactor;
+    var honestDemand = demandState(honestShiftPct);
+    var honestTrips = honestDemand.tripsPerYear;
+    var honestTollRevenue = tollForServed(honestDemand);
     var honestRevenue = revenueFor(honestTrips);
     var honestSurplus = honestRevenue - opex;
     var honestPayback = honestSurplus > 0 ? netCapex / honestSurplus : null;
@@ -500,6 +530,7 @@
       constructionCurve: curve.slice()
     };
     function buildFinancial(dedPct, rampYears) {
+      var finDemand = demandState(shiftPct * Math.max(0, 1 - dedPct / 100));
       return computeFinancialScenario({
         horizon: horizon,
         discountRateFin: finAssumptions.discountRateFin,
@@ -523,7 +554,7 @@
           : num(finCfg.decommissioning_reserve_pct_infra_capex, 0.15),
         ctrlShare: num(fleetCfg.control_power_electronics_share_infra_capex, 0.10),
         statorShare: num(fleetCfg.stator_components_share_infra_capex, 0.08),
-        tollRevenue: tollRevenueGross * Math.max(0, 1 - dedPct / 100),
+        tollRevenue: tollForServed(finDemand),
         pvRevenue: pvRev,
         fiberRevenue: fiberRev,
         hvdcLeaseRevenue: hvdcLeaseRev,
@@ -546,6 +577,26 @@
         routePriceCtPerKm: routePrice
       },
       options: opts,
+      capacity: {
+        couplingMode: capacityCouplingMode,
+        unconstrainedDemandLabel: unconstrainedDemandLabel,
+        edgeCapacityLkwPerDay: edgeCapacityLkwPerDay,
+        tracks: capacityTracks,
+        availabilityFactor: availabilityFactor,
+        effectiveCapacityLkwPerDay: effectiveCapacityLkwPerDay,
+        operatingDaysPerYear: operatingDays,
+        annualCapacityTrips: effectiveCapacityLkwPerDay * operatingDays,
+        requestedShiftedLkwPerDay: grossDemand.requestedLkwPerDay,
+        servedLkwPerDay: grossDemand.servedLkwPerDay,
+        spilledLkwPerDay: grossDemand.spilledLkwPerDay,
+        capacityUtilizationPct: grossDemand.capacityUtilizationPct,
+        demandToCapacityPct: grossDemand.demandToCapacityPct,
+        spillSharePct: grossDemand.spillSharePct
+      },
+      requestedShiftedLkwPerDay: grossDemand.requestedLkwPerDay,
+      servedLkwPerDay: grossDemand.servedLkwPerDay,
+      spilledLkwPerDay: grossDemand.spilledLkwPerDay,
+      capacityUtilizationPct: grossDemand.capacityUtilizationPct,
       gross: {
         capex: grossCapex,
         cofinancing: cofin,
@@ -553,6 +604,13 @@
         netCapexPerKm: netCapex / length,
         opex: opex,
         trips: grossTrips,
+        requestedLkwPerDay: grossDemand.requestedLkwPerDay,
+        servedLkwPerDay: grossDemand.servedLkwPerDay,
+        spilledLkwPerDay: grossDemand.spilledLkwPerDay,
+        effectiveCapacityLkwPerDay: effectiveCapacityLkwPerDay,
+        capacityUtilizationPct: grossDemand.capacityUtilizationPct,
+        demandToCapacityPct: grossDemand.demandToCapacityPct,
+        spillSharePct: grossDemand.spillSharePct,
         revenue: revenue,
         tollRevenue: tollRevenueGross,
         surplus: surplus,
@@ -576,6 +634,13 @@
         rampUpYears: rampUpYears,
         effectiveShiftPct: honestShiftPct,
         trips: honestTrips,
+        requestedLkwPerDay: honestDemand.requestedLkwPerDay,
+        servedLkwPerDay: honestDemand.servedLkwPerDay,
+        spilledLkwPerDay: honestDemand.spilledLkwPerDay,
+        effectiveCapacityLkwPerDay: effectiveCapacityLkwPerDay,
+        capacityUtilizationPct: honestDemand.capacityUtilizationPct,
+        demandToCapacityPct: honestDemand.demandToCapacityPct,
+        spillSharePct: honestDemand.spillSharePct,
         revenue: honestRevenue,
         tollRevenue: honestTollRevenue,
         surplus: honestSurplus,

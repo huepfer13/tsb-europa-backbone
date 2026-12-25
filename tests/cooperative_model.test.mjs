@@ -71,9 +71,9 @@ const cashflowFixture = {
 const FIXTURE_FCFE = 65.95;
 const FIXTURE_POOL = 23.0825;
 
-const econGrossAllOn = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true, realistic: false });
+const econGrossAllOn = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true, routePriceCtPerKm: 47, realistic: false });
 const cashflowGrossAllOn = ECON.buildCashflowLedger(econGrossAllOn, { scenario: 'gross' });
-const econHonestAllOn = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true, realistic: true });
+const econHonestAllOn = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true, routePriceCtPerKm: 47, realistic: true, rampUp: true });
 const cashflowHonestAllOn = ECON.buildCashflowLedger(econHonestAllOn, { scenario: 'honest' });
 
 function ledgerWithLine(line, newValue) {
@@ -403,7 +403,7 @@ test('Welle W2: fcfe_100pct_conservation – Pool, Tranchen und pro_rata-Wasserf
 });
 
 test('Welle W2: economics cashflow bridge (gross watch_below_covenant vs. honest breach)', () => {
-  assert.ok(Math.abs(cashflowGrossAllOn.toll_revenue - 148.1025) < 1e-6);
+  assert.ok(Math.abs(cashflowGrossAllOn.toll_revenue - 142.128) < 1e-6);
   assert.ok(Math.abs(cashflowGrossAllOn.transport_opex + 74.25) < 1e-6);
   assert.ok(Math.abs(cashflowGrossAllOn.pv_energy_value - 19.95) < 1e-6);
   assert.ok(Math.abs(cashflowGrossAllOn.dark_fiber_revenue - 6.0) < 1e-6);
@@ -418,15 +418,15 @@ test('Welle W2: economics cashflow bridge (gross watch_below_covenant vs. honest
   assert.equal(grossRes.cashflow_waterfall.distribution_locked, false);
   assert.equal(grossRes.cashflow_waterfall.bankable, false);
   assert.equal(grossRes.cashflow_waterfall.covenant_breach, true);
-  assert.ok(Math.abs(grossRes.cashflow_waterfall.fcfe_distributable_mio_eur - 9.279754) < 1e-5);
-  assert.ok(Math.abs(totalParticipantPayout(grossRes) - 9.279754) < 1e-3);
+  assert.ok(Math.abs(grossRes.cashflow_waterfall.fcfe_distributable_mio_eur - 3.305254) < 1e-5);
+  assert.ok(Math.abs(totalParticipantPayout(grossRes) - 3.305254) < 1e-3);
   // goods_first: Güter-Cash 79,8525 < Vorrangabzug 90,522746 → Energie-Topf trägt Rest (9,279754).
   assert.ok(Math.abs(grossRes.cashflow_waterfall.goods_pot_distributable_mio_eur) < 1e-9);
-  assert.ok(Math.abs(grossRes.cashflow_waterfall.energy_pot_distributable_mio_eur - 9.279754) < 1e-5);
+  assert.ok(Math.abs(grossRes.cashflow_waterfall.energy_pot_distributable_mio_eur - 3.305254) < 1e-5);
 
   assert.equal(cashflowHonestAllOn.dscr_status, 'breach');
   assert.equal(cashflowHonestAllOn.distribution_locked, true);
-  assert.ok(Math.abs(cashflowHonestAllOn.dscr - 0.941251) < 1e-5);
+  assert.ok(Math.abs(cashflowHonestAllOn.dscr - (-0.010869)) < 1e-5);
   const honestRes = computeCooperativeDistribution({ model, ledger: powerResult, cashflowLedger: cashflowHonestAllOn });
   assert.equal(honestRes.guard.ok, true, honestRes.guard.failures.join(', '));
   assert.equal(honestRes.cashflow_waterfall.fcfe_distributable_mio_eur, 0);

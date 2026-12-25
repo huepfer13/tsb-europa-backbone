@@ -887,7 +887,7 @@
   "portal_btn_map": "Interactieve kaart (bouwdeel 0 Beieren)",
   "portal_btn_paper": "Naar het volledige werkdocument",
   "portal_stat_1": "Uitbouwfasen & terminals",
-  "portal_stat_2": "Uitkering in het eerlijke P1-referentiegeval (DSCR 0,516 < 1,0)",
+  "portal_stat_2": "Uitkering in het eerlijke P1-referentiegeval (DSCR −0,024 < 1,0)",
   "portal_stat_3": "Talen & open tests",
   "portal_stake_kicker": "Snelle start",
   "portal_stake_title": "Vier ingangen in het project",
@@ -920,7 +920,7 @@
   "portal_press_status": "Opmerking over de projectstatus: open concept- en simulatieproject (open source) – geen politiek besluit, maar een controleerbare basis voor discussie.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Neurenberg en A3 ↔ Regensburg",
   "portal_fact_2": "Reguliere CAPEX; bouwlogistiek strikt pilot_only",
-  "portal_fact_3": "NKI-mediaan (p50) in het eerlijke all-on-geval (incl. sectorkoppeling), BCR 0,765 – verdeling in 71 % van de modelwerelden geblokkeerd",
+  "portal_fact_3": "NKI-mediaan (p50) in het eerlijke all-on-geval (capaciteitsgeplafond P0-1), BCR 0,472 – verdeling in 99,99 % van de modelwerelden geblokkeerd",
   "portal_fact_4": "Talen, deterministische tests & provenance-gate",
   "portal_press_link_map": "Interactieve kaart",
   "portal_press_link_paper": "Werkdocument & exportweergaven",
@@ -1078,5 +1078,6 @@
   "calc_shipper_etruck_inactive": "Tolvrijstelling beëindigd",
   "calc_shipper_etruck_after_value": "vanaf 07/2031 post-venster {toll} ct/km (sensitiviteit)",
   "calc_shipper_etruck_after_pending": "vanaf 07/2031 post-venster open · sensitiviteit {sens} ct/km",
-  "calc_shipper_channel_value": "goods_pot_points · geen parallelle kosten"
+  "calc_shipper_channel_value": "goods_pot_points · geen parallelle kosten",
+  "calc_note_capacity_template": " Capaciteitsplafond (P0-1): vraag {req} vrachtwagens/dag, bediend {served} vrachtwagens/dag van {cap} vrachtwagenequivalenten/dag per dubbele baan (benutting {util} %, spill {spill} vrachtwagens/dag); NKI/BCR vóór P0-1 (+€ 360,6 mln / 1,054) is achterhaald."
 }

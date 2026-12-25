@@ -14,27 +14,27 @@
         "reference": "p1_reference_default",
         "fields": {
           "capex_net_mio_eur": {
-            "expected": 3675.0,
+            "expected": 3675,
             "computed": 3675.0,
             "delta": 0.0,
             "ok": true
           },
           "simple_payback_years": {
-            "expected": 54.6,
-            "computed": 54.645,
-            "delta": 0.045,
+            "expected": null,
+            "computed": null,
+            "delta": 0.0,
             "ok": true
           },
           "tco_tsb_60_mio_eur": {
-            "expected": 8526.0,
+            "expected": 8526,
             "computed": 8526.0,
             "delta": 0.0,
             "ok": true
           },
           "nki_pv_60_mio_eur": {
-            "expected": 360.6,
-            "computed": 360.636,
-            "delta": 0.036,
+            "expected": -2917.2,
+            "computed": -2917.245,
+            "delta": -0.045,
             "ok": true
           }
         },
@@ -45,27 +45,27 @@
         "reference": "multi_utility.all_on",
         "fields": {
           "capex_net_mio_eur": {
-            "expected": 3375.0,
+            "expected": 3375,
             "computed": 3375.0,
             "delta": 0.0,
             "ok": true
           },
           "simple_payback_years": {
-            "expected": 33.8,
-            "computed": 33.817,
-            "delta": 0.017,
+            "expected": 111.3,
+            "computed": 111.298,
+            "delta": -0.002,
             "ok": true
           },
           "tco_tsb_60_mio_eur": {
-            "expected": 6273.0,
+            "expected": 6273,
             "computed": 6273.0,
             "delta": 0.0,
             "ok": true
           },
           "nki_pv_60_mio_eur": {
-            "expected": 901.6,
-            "computed": 901.582,
-            "delta": -0.018,
+            "expected": -2376.3,
+            "computed": -2376.298,
+            "delta": 0.002,
             "ok": true
           }
         },
@@ -82,9 +82,9 @@
             "ok": true
           },
           "simple_payback_years": {
-            "expected": 53.9,
-            "computed": 53.948,
-            "delta": 0.048,
+            "expected": 424.6,
+            "computed": 424.64,
+            "delta": 0.04,
             "ok": true
           },
           "tco_tsb_60_mio_eur": {
@@ -94,9 +94,9 @@
             "ok": true
           },
           "nki_pv_60_mio_eur": {
-            "expected": -755.1,
-            "computed": -755.066,
-            "delta": 0.034,
+            "expected": -4032.9,
+            "computed": -4032.947,
+            "delta": -0.047,
             "ok": true
           }
         },
@@ -113,9 +113,9 @@
             "ok": true
           },
           "simple_payback_years": {
-            "expected": 97.7,
-            "computed": 97.656,
-            "delta": -0.044,
+            "expected": null,
+            "computed": null,
+            "delta": 0.0,
             "ok": true
           },
           "tco_tsb_60_mio_eur": {
@@ -125,9 +125,9 @@
             "ok": true
           },
           "nki_pv_60_mio_eur": {
-            "expected": -1296.0,
-            "computed": -1296.013,
-            "delta": -0.013,
+            "expected": -4573.9,
+            "computed": -4573.894,
+            "delta": 0.006,
             "ok": true
           }
         },
@@ -138,14 +138,14 @@
         "reference": "honest_reference",
         "fields": {
           "nki_pv_60_mio_eur": {
-            "expected": -644.4,
-            "computed": -644.406,
-            "delta": -0.006,
+            "expected": -2866.6,
+            "computed": -2866.62,
+            "delta": -0.02,
             "ok": true
           },
           "bcr_60": {
-            "expected": 0.899,
-            "computed": 0.899,
+            "expected": 0.551,
+            "computed": 0.551,
             "delta": 0.0,
             "ok": true
           }
@@ -157,27 +157,27 @@
         "reference": "financial_reference.all_on_honest.financial",
         "fields": {
           "fnpv_4_mio_eur": {
-            "expected": -2457.737674,
-            "computed": -2457.738,
-            "delta": -0.0,
+            "expected": -3457.153248,
+            "computed": -3457.153,
+            "delta": 0.0,
             "ok": true
           },
           "min_dscr": {
-            "expected": 0.941251,
-            "computed": 0.941,
-            "delta": -0.0,
+            "expected": 0.35671,
+            "computed": 0.357,
+            "delta": 0.0,
             "ok": true
           },
           "funding_gap_pct": {
-            "expected": 62.124213,
-            "computed": 62.124,
+            "expected": 87.386431,
+            "computed": 87.386,
             "delta": -0.0,
             "ok": true
           },
           "ebitda_year1_mio_eur": {
-            "expected": 80.016006,
-            "computed": 80.016,
-            "delta": -0.0,
+            "expected": 30.324,
+            "computed": 30.324,
+            "delta": 0.0,
             "ok": true
           },
           "total_capex_mio_eur": {
@@ -194,27 +194,27 @@
         "reference": "financial_reference.base_honest.financial",
         "fields": {
           "fnpv_4_mio_eur": {
-            "expected": -3396.566225,
-            "computed": -3396.566,
-            "delta": 0.0,
+            "expected": -4395.981798,
+            "computed": -4395.982,
+            "delta": -0.0,
             "ok": true
           },
           "min_dscr": {
-            "expected": 0.516216,
-            "computed": 0.516,
-            "delta": -0.0,
+            "expected": -0.024209,
+            "computed": -0.024,
+            "delta": 0.0,
             "ok": true
           },
           "funding_gap_pct": {
-            "expected": 80.101204,
-            "computed": 80.101,
-            "delta": -0.0,
+            "expected": 100,
+            "computed": 100.0,
+            "delta": 0.0,
             "ok": true
           },
           "ebitda_year1_mio_eur": {
-            "expected": 47.466006,
-            "computed": 47.466,
-            "delta": -0.0,
+            "expected": -2.226,
+            "computed": -2.226,
+            "delta": 0.0,
             "ok": true
           },
           "total_capex_mio_eur": {
@@ -231,27 +231,27 @@
         "reference": "financial_reference.w5_reference.w5_grant_reduces_debt",
         "fields": {
           "min_dscr": {
-            "expected": 1.882503,
-            "computed": 1.883,
-            "delta": 0.0,
-            "ok": true
-          },
-          "fnpv_4_mio_eur": {
-            "expected": -2457.737674,
-            "computed": -2457.738,
+            "expected": 0.71342,
+            "computed": 0.713,
             "delta": -0.0,
             "ok": true
           },
+          "fnpv_4_mio_eur": {
+            "expected": -3457.153248,
+            "computed": -3457.153,
+            "delta": 0.0,
+            "ok": true
+          },
           "funding_gap_pct": {
-            "expected": 62.124213,
-            "computed": 62.124,
+            "expected": 87.386431,
+            "computed": 87.386,
             "delta": -0.0,
             "ok": true
           },
           "ebitda_year1_mio_eur": {
-            "expected": 80.016006,
-            "computed": 80.016,
-            "delta": -0.0,
+            "expected": 30.324,
+            "computed": 30.324,
+            "delta": 0.0,
             "ok": true
           },
           "debt_amount_mio_eur": {
@@ -268,27 +268,27 @@
         "reference": "financial_reference.w5_reference.w5_hvdc_lease_path",
         "fields": {
           "min_dscr": {
-            "expected": 1.251227,
-            "computed": 1.251,
+            "expected": 0.827241,
+            "computed": 0.827,
             "delta": -0.0,
             "ok": true
           },
           "fnpv_4_mio_eur": {
-            "expected": -1761.094681,
-            "computed": -1761.095,
-            "delta": -0.0,
+            "expected": -2652.665239,
+            "computed": -2652.665,
+            "delta": 0.0,
             "ok": true
           },
           "funding_gap_pct": {
-            "expected": 44.515174,
-            "computed": 44.515,
+            "expected": 67.051395,
+            "computed": 67.051,
             "delta": -0.0,
             "ok": true
           },
           "ebitda_year1_mio_eur": {
-            "expected": 120.016006,
-            "computed": 120.016,
-            "delta": -0.0,
+            "expected": 70.324,
+            "computed": 70.324,
+            "delta": 0.0,
             "ok": true
           }
         },
@@ -299,27 +299,27 @@
         "reference": "financial_reference.w5_reference.w5_take_or_pay_floor",
         "fields": {
           "min_dscr": {
-            "expected": 1.243135,
-            "computed": 1.243,
-            "delta": -0.0,
-            "ok": true
-          },
-          "fnpv_4_mio_eur": {
-            "expected": -1986.83827,
-            "computed": -1986.838,
+            "expected": 0.541685,
+            "computed": 0.542,
             "delta": 0.0,
             "ok": true
           },
+          "fnpv_4_mio_eur": {
+            "expected": -3140.892922,
+            "computed": -3140.893,
+            "delta": -0.0,
+            "ok": true
+          },
           "funding_gap_pct": {
-            "expected": 50.221293,
-            "computed": 50.221,
+            "expected": 79.392322,
+            "computed": 79.392,
             "delta": -0.0,
             "ok": true
           },
           "ebitda_year1_mio_eur": {
-            "expected": 105.679207,
-            "computed": 105.679,
-            "delta": -0.0,
+            "expected": 46.0488,
+            "computed": 46.049,
+            "delta": 0.0,
             "ok": true
           }
         },
@@ -401,12 +401,12 @@
           "mean": 4075.0
         },
         "simple_payback_years": {
-          "p10": 38.1,
-          "p50": 66.6,
-          "p90": 200.0,
-          "mean": 135.4,
-          "share_not_amortizable": 0.025,
-          "prob_payback_within_60y": 0.4235
+          "p10": 200.0,
+          "p50": 200.0,
+          "p90": 646.7,
+          "mean": 1037.8,
+          "share_not_amortizable": 0.6735,
+          "prob_payback_within_60y": 0.0
         },
         "tco_tsb_60_mio_eur": {
           "p10": 7649.0,
@@ -415,16 +415,16 @@
           "mean": 9647.4
         },
         "nki_pv_60_mio_eur": {
-          "p10": -3278.2,
-          "p50": -1125.9,
-          "p90": 828.3,
-          "mean": -1174.0
+          "p10": -5544.7,
+          "p50": -3786.1,
+          "p90": -2494.7,
+          "mean": -3909.4
         },
         "bcr_60": {
-          "p10": 0.588,
-          "p50": 0.837,
-          "p90": 1.135,
-          "mean": 0.852
+          "p10": 0.34,
+          "p50": 0.447,
+          "p90": 0.576,
+          "mean": 0.454
         },
         "tco_advantage_mio_eur": {
           "p10": 13200.3,
@@ -451,128 +451,128 @@
           "mean": 9501.7
         },
         "fnpv_4_mio_eur": {
-          "p10": -4960.9,
-          "p50": -3481.7,
-          "p90": -2357.3,
-          "mean": -3583.7
+          "p10": -6324.0,
+          "p50": -4881.0,
+          "p90": -3881.3,
+          "mean": -5000.5
         },
         "min_dscr": {
-          "p10": 0.193,
-          "p50": 0.604,
-          "p90": 1.047,
-          "mean": 0.609
+          "p10": -0.357,
+          "p50": -0.093,
+          "p90": 0.163,
+          "mean": -0.094
         },
         "dscr_year1": {
-          "p10": 0.193,
-          "p50": 0.604,
-          "p90": 1.047,
-          "mean": 0.613
+          "p10": -0.357,
+          "p50": -0.093,
+          "p90": 0.163,
+          "mean": -0.094
         },
         "funding_gap_pct": {
-          "p10": 57.0,
-          "p50": 76.2,
-          "p90": 94.2,
-          "mean": 75.8
+          "p10": 95.5,
+          "p50": 100.0,
+          "p90": 100.0,
+          "mean": 98.9
         },
         "funding_gap_mio_eur": {
-          "p10": 2357.3,
-          "p50": 3481.7,
-          "p90": 4960.9,
-          "mean": 3583.7
+          "p10": 3881.3,
+          "p50": 4881.0,
+          "p90": 6324.0,
+          "mean": 5000.5
         },
         "ebitda_year1_mio_eur": {
-          "p10": 21.4,
-          "p50": 60.3,
-          "p90": 97.0,
-          "mean": 59.4
+          "p10": -40.3,
+          "p50": -9.3,
+          "p90": 14.8,
+          "mean": -11.2
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
           "p50": 0.0,
           "p90": 0.0,
-          "mean": 1.3
+          "mean": 0.0
         },
-        "prob_nki_positive": 0.234,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.0326,
-        "prob_dscr_watch_1_0_to_1_2": 0.0949,
-        "prob_dscr_breach_lt_1_0": 0.8725,
-        "share_distribution_locked": 0.8725
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_watch_1_0_to_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.661
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.524
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.451
+          "spearman_rho_nki": -0.898
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.411
+          "spearman_rho_nki": -0.56
         },
         {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.211
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_nki": 0.285
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.16
+          "spearman_rho_nki": -0.227
         },
         {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.135
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.105
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.054
+          "spearman_rho_nki": 0.05
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.028
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.018
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.01
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.853
+          "spearman_rho_fnpv": -0.946
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.49
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.288
+          "spearman_rho_fnpv": -0.527
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.218
+          "spearman_rho_fnpv": -0.241
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.125
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.097
+          "spearman_rho_fnpv": 0.111
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.09
+          "spearman_rho_fnpv": -0.095
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.066
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.027
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.02
+          "spearman_rho_fnpv": 0.023
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.004
+          "spearman_rho_fnpv": 0.005
         }
       ]
     },
@@ -593,12 +593,12 @@
           "mean": 4075.0
         },
         "simple_payback_years": {
-          "p10": 31.5,
-          "p50": 50.0,
-          "p90": 109.2,
-          "mean": 81.2,
-          "share_not_amortizable": 0.0039,
-          "prob_payback_within_60y": 0.6376
+          "p10": 103.1,
+          "p50": 200.0,
+          "p90": 644.0,
+          "mean": 887.2,
+          "share_not_amortizable": 0.3229,
+          "prob_payback_within_60y": 0.004
         },
         "tco_tsb_60_mio_eur": {
           "p10": 6448.3,
@@ -607,16 +607,16 @@
           "mean": 8450.4
         },
         "nki_pv_60_mio_eur": {
-          "p10": -3278.2,
-          "p50": -1125.9,
-          "p90": 828.3,
-          "mean": -1174.0
+          "p10": -5544.7,
+          "p50": -3786.1,
+          "p90": -2494.7,
+          "mean": -3909.4
         },
         "bcr_60": {
-          "p10": 0.588,
-          "p50": 0.837,
-          "p90": 1.135,
-          "mean": 0.852
+          "p10": 0.34,
+          "p50": 0.447,
+          "p90": 0.576,
+          "mean": 0.454
         },
         "tco_advantage_mio_eur": {
           "p10": 14389.5,
@@ -643,128 +643,128 @@
           "mean": 10135.7
         },
         "fnpv_4_mio_eur": {
-          "p10": -4563.2,
-          "p50": -3079.7,
-          "p90": -2002.2,
-          "mean": -3194.7
+          "p10": -5915.6,
+          "p50": -4476.4,
+          "p90": -3473.2,
+          "mean": -4599.2
         },
         "min_dscr": {
-          "p10": 0.371,
-          "p50": 0.805,
-          "p90": 1.206,
-          "mean": 0.796
+          "p10": -0.18,
+          "p50": 0.108,
+          "p90": 0.386,
+          "mean": 0.106
         },
         "dscr_year1": {
-          "p10": 0.371,
-          "p50": 0.805,
-          "p90": 1.268,
-          "mean": 0.813
+          "p10": -0.18,
+          "p50": 0.108,
+          "p90": 0.386,
+          "mean": 0.106
         },
         "funding_gap_pct": {
-          "p10": 48.8,
-          "p50": 67.5,
-          "p90": 86.4,
-          "mean": 67.5
+          "p10": 85.8,
+          "p50": 97.9,
+          "p90": 100.0,
+          "mean": 95.1
         },
         "funding_gap_mio_eur": {
-          "p10": 2002.2,
-          "p50": 3079.7,
-          "p90": 4563.2,
-          "mean": 3194.7
+          "p10": 3473.2,
+          "p50": 4476.4,
+          "p90": 5915.6,
+          "mean": 4599.2
         },
         "ebitda_year1_mio_eur": {
-          "p10": 41.1,
-          "p50": 80.2,
-          "p90": 116.8,
-          "mean": 79.4
+          "p10": -20.6,
+          "p50": 10.6,
+          "p90": 34.8,
+          "mean": 8.7
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
           "p50": 0.0,
-          "p90": 18.6,
-          "mean": 4.5
+          "p90": 0.0,
+          "mean": 0.0
         },
-        "prob_nki_positive": 0.234,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.107,
-        "prob_dscr_watch_1_0_to_1_2": 0.1898,
-        "prob_dscr_breach_lt_1_0": 0.7032,
-        "share_distribution_locked": 0.7032
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_watch_1_0_to_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.661
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.524
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.451
+          "spearman_rho_nki": -0.898
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.411
+          "spearman_rho_nki": -0.56
         },
         {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.211
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_nki": 0.285
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.16
+          "spearman_rho_nki": -0.227
         },
         {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.135
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.105
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.054
+          "spearman_rho_nki": 0.05
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.028
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.018
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.01
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.856
+          "spearman_rho_fnpv": -0.945
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.489
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.286
+          "spearman_rho_fnpv": -0.527
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.218
+          "spearman_rho_fnpv": -0.24
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.122
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.099
+          "spearman_rho_fnpv": 0.111
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.09
+          "spearman_rho_fnpv": -0.095
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.066
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.051
+          "spearman_rho_fnpv": 0.057
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.03
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.005
+          "spearman_rho_fnpv": 0.007
         }
       ]
     },
@@ -785,12 +785,12 @@
           "mean": 3775.0
         },
         "simple_payback_years": {
-          "p10": 33.0,
-          "p50": 55.5,
-          "p90": 144.2,
-          "mean": 107.1,
-          "share_not_amortizable": 0.0126,
-          "prob_payback_within_60y": 0.5587
+          "p10": 162.0,
+          "p50": 200.0,
+          "p90": 690.2,
+          "mean": 887.9,
+          "share_not_amortizable": 0.5523,
+          "prob_payback_within_60y": 0.0
         },
         "tco_tsb_60_mio_eur": {
           "p10": 7017.8,
@@ -799,16 +799,16 @@
           "mean": 8937.9
         },
         "nki_pv_60_mio_eur": {
-          "p10": -2714.9,
-          "p50": -617.0,
-          "p90": 1318.0,
-          "mean": -657.1
+          "p10": -4968.7,
+          "p50": -3262.5,
+          "p90": -2018.0,
+          "mean": -3392.5
         },
         "bcr_60": {
-          "p10": 0.631,
-          "p50": 0.903,
-          "p90": 1.236,
-          "mean": 0.922
+          "p10": 0.365,
+          "p50": 0.483,
+          "p90": 0.627,
+          "mean": 0.491
         },
         "tco_advantage_mio_eur": {
           "p10": 13979.4,
@@ -835,128 +835,128 @@
           "mean": 10018.6
         },
         "fnpv_4_mio_eur": {
-          "p10": -4499.9,
-          "p50": -3062.7,
-          "p90": -1989.1,
-          "mean": -3168.5
+          "p10": -5858.0,
+          "p50": -4459.0,
+          "p90": -3492.7,
+          "mean": -4579.1
         },
         "min_dscr": {
-          "p10": 0.281,
-          "p50": 0.72,
-          "p90": 1.182,
-          "mean": 0.721
+          "p10": -0.304,
+          "p50": -0.027,
+          "p90": 0.245,
+          "mean": -0.028
         },
         "dscr_year1": {
-          "p10": 0.281,
-          "p50": 0.72,
-          "p90": 1.202,
-          "mean": 0.733
+          "p10": -0.304,
+          "p50": -0.027,
+          "p90": 0.245,
+          "mean": -0.028
         },
         "funding_gap_pct": {
-          "p10": 51.6,
-          "p50": 71.6,
-          "p90": 90.6,
-          "mean": 71.2
+          "p10": 92.2,
+          "p50": 100.0,
+          "p90": 100.0,
+          "mean": 98.0
         },
         "funding_gap_mio_eur": {
-          "p10": 1989.1,
-          "p50": 3062.7,
-          "p90": 4499.9,
-          "mean": 3168.5
+          "p10": 3492.7,
+          "p50": 4459.0,
+          "p90": 5858.0,
+          "mean": 4579.1
         },
         "ebitda_year1_mio_eur": {
-          "p10": 29.2,
-          "p50": 67.0,
-          "p90": 103.2,
-          "mean": 66.3
+          "p10": -32.2,
+          "p50": -2.5,
+          "p90": 20.6,
+          "mean": -4.4
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
           "p50": 0.0,
-          "p90": 11.6,
-          "mean": 3.0
+          "p90": 0.0,
+          "mean": 0.0
         },
-        "prob_nki_positive": 0.3468,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.0821,
-        "prob_dscr_watch_1_0_to_1_2": 0.1473,
-        "prob_dscr_breach_lt_1_0": 0.7706,
-        "share_distribution_locked": 0.7706
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_watch_1_0_to_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.649
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.532
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.457
+          "spearman_rho_nki": -0.896
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.391
+          "spearman_rho_nki": -0.54
         },
         {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.224
-        },
-        {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.137
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_nki": 0.294
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.095
+          "spearman_rho_nki": -0.14
+        },
+        {
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.123
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.054
+          "spearman_rho_nki": 0.052
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.029
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.018
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.005
+          "spearman_rho_nki": 0.009
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.849
+          "spearman_rho_fnpv": -0.945
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.473
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.295
+          "spearman_rho_fnpv": -0.511
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.136
+          "spearman_rho_fnpv": -0.152
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.127
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.1
+          "spearman_rho_fnpv": 0.114
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.092
+          "spearman_rho_fnpv": -0.098
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.067
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.029
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.021
+          "spearman_rho_fnpv": 0.024
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.003
+          "spearman_rho_fnpv": 0.005
         }
       ]
     },
@@ -977,12 +977,12 @@
           "mean": 4075.0
         },
         "simple_payback_years": {
-          "p10": 35.5,
-          "p50": 60.0,
-          "p90": 159.4,
-          "mean": 196.2,
-          "share_not_amortizable": 0.0149,
-          "prob_payback_within_60y": 0.5
+          "p10": 166.8,
+          "p50": 200.0,
+          "p90": 747.1,
+          "mean": 868.7,
+          "share_not_amortizable": 0.5476,
+          "prob_payback_within_60y": 0.0
         },
         "tco_tsb_60_mio_eur": {
           "p10": 7241.8,
@@ -991,16 +991,16 @@
           "mean": 9242.4
         },
         "nki_pv_60_mio_eur": {
-          "p10": -3278.2,
-          "p50": -1125.9,
-          "p90": 828.3,
-          "mean": -1174.0
+          "p10": -5544.7,
+          "p50": -3786.1,
+          "p90": -2494.7,
+          "mean": -3909.4
         },
         "bcr_60": {
-          "p10": 0.588,
-          "p50": 0.837,
-          "p90": 1.135,
-          "mean": 0.852
+          "p10": 0.34,
+          "p50": 0.447,
+          "p90": 0.576,
+          "mean": 0.454
         },
         "tco_advantage_mio_eur": {
           "p10": 13608.4,
@@ -1027,128 +1027,128 @@
           "mean": 9716.2
         },
         "fnpv_4_mio_eur": {
-          "p10": -4816.7,
-          "p50": -3347.1,
-          "p90": -2230.3,
-          "mean": -3450.8
+          "p10": -6188.5,
+          "p50": -4746.2,
+          "p90": -3740.8,
+          "mean": -4864.7
         },
         "min_dscr": {
-          "p10": 0.254,
-          "p50": 0.671,
-          "p90": 1.123,
-          "mean": 0.674
+          "p10": -0.298,
+          "p50": -0.025,
+          "p90": 0.239,
+          "mean": -0.027
         },
         "dscr_year1": {
-          "p10": 0.254,
-          "p50": 0.671,
-          "p90": 1.123,
-          "mean": 0.681
+          "p10": -0.298,
+          "p50": -0.025,
+          "p90": 0.239,
+          "mean": -0.027
         },
         "funding_gap_pct": {
-          "p10": 54.0,
-          "p50": 73.3,
-          "p90": 91.5,
-          "mean": 73.0
+          "p10": 92.2,
+          "p50": 100.0,
+          "p90": 100.0,
+          "mean": 98.0
         },
         "funding_gap_mio_eur": {
-          "p10": 2230.3,
-          "p50": 3347.1,
-          "p90": 4816.7,
-          "mean": 3450.8
+          "p10": 3740.8,
+          "p50": 4746.2,
+          "p90": 6188.5,
+          "mean": 4864.7
         },
         "ebitda_year1_mio_eur": {
-          "p10": 28.1,
-          "p50": 67.1,
-          "p90": 104.0,
-          "mean": 66.2
+          "p10": -33.7,
+          "p50": -2.5,
+          "p90": 21.6,
+          "mean": -4.5
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
           "p50": 0.0,
-          "p90": 5.8,
-          "mean": 2.1
+          "p90": 0.0,
+          "mean": 0.0
         },
-        "prob_nki_positive": 0.234,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.0523,
-        "prob_dscr_watch_1_0_to_1_2": 0.1222,
-        "prob_dscr_breach_lt_1_0": 0.8255,
-        "share_distribution_locked": 0.8255
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_watch_1_0_to_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.661
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.524
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.451
+          "spearman_rho_nki": -0.898
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.411
+          "spearman_rho_nki": -0.56
         },
         {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.211
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_nki": 0.285
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.16
+          "spearman_rho_nki": -0.227
         },
         {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.135
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.105
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.054
+          "spearman_rho_nki": 0.05
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.028
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.018
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.01
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.853
+          "spearman_rho_fnpv": -0.945
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.49
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.287
+          "spearman_rho_fnpv": -0.527
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.218
+          "spearman_rho_fnpv": -0.241
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.125
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.098
+          "spearman_rho_fnpv": 0.112
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.09
+          "spearman_rho_fnpv": -0.095
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.066
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.031
+          "spearman_rho_fnpv": 0.035
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.028
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.021
+          "spearman_rho_fnpv": 0.025
         }
       ]
     },
@@ -1169,12 +1169,12 @@
           "mean": 3775.0
         },
         "simple_payback_years": {
-          "p10": 26.0,
-          "p50": 39.6,
-          "p90": 75.5,
-          "mean": 54.7,
-          "share_not_amortizable": 0.0005,
-          "prob_payback_within_60y": 0.8083
+          "p10": 69.3,
+          "p50": 154.4,
+          "p90": 454.2,
+          "mean": 569.1,
+          "share_not_amortizable": 0.147,
+          "prob_payback_within_60y": 0.0487
         },
         "tco_tsb_60_mio_eur": {
           "p10": 5411.5,
@@ -1183,16 +1183,16 @@
           "mean": 7335.9
         },
         "nki_pv_60_mio_eur": {
-          "p10": -2714.9,
-          "p50": -617.0,
-          "p90": 1318.0,
-          "mean": -657.1
+          "p10": -4968.7,
+          "p50": -3262.5,
+          "p90": -2018.0,
+          "mean": -3392.5
         },
         "bcr_60": {
-          "p10": 0.631,
-          "p50": 0.903,
-          "p90": 1.236,
-          "mean": 0.922
+          "p10": 0.365,
+          "p50": 0.483,
+          "p90": 0.627,
+          "mean": 0.491
         },
         "tco_advantage_mio_eur": {
           "p10": 15594.4,
@@ -1219,128 +1219,128 @@
           "mean": 10867.1
         },
         "fnpv_4_mio_eur": {
-          "p10": -3961.7,
-          "p50": -2533.4,
-          "p90": -1569.4,
-          "mean": -2666.0
+          "p10": -5330.0,
+          "p50": -3921.9,
+          "p90": -2952.9,
+          "mean": -4042.1
         },
         "min_dscr": {
-          "p10": 0.535,
-          "p50": 1.011,
-          "p90": 1.332,
-          "mean": 0.971
+          "p10": -0.054,
+          "p50": 0.259,
+          "p90": 0.57,
+          "mean": 0.26
         },
         "dscr_year1": {
-          "p10": 0.535,
-          "p50": 1.011,
-          "p90": 1.526,
-          "mean": 1.016
+          "p10": -0.054,
+          "p50": 0.259,
+          "p90": 0.57,
+          "mean": 0.26
         },
         "funding_gap_pct": {
-          "p10": 41.0,
-          "p50": 59.0,
-          "p90": 79.5,
-          "mean": 59.7
+          "p10": 78.1,
+          "p50": 91.6,
+          "p90": 100.0,
+          "mean": 90.3
         },
         "funding_gap_mio_eur": {
-          "p10": 1569.4,
-          "p50": 2533.4,
-          "p90": 3961.7,
-          "mean": 2666.0
+          "p10": 2952.9,
+          "p50": 3921.9,
+          "p90": 5330.0,
+          "mean": 4042.1
         },
         "ebitda_year1_mio_eur": {
-          "p10": 55.6,
-          "p50": 93.6,
-          "p90": 130.0,
-          "mean": 93.0
+          "p10": -5.8,
+          "p50": 24.3,
+          "p90": 47.5,
+          "mean": 22.3
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
           "p50": 0.0,
-          "p90": 38.2,
-          "mean": 10.9
+          "p90": 0.0,
+          "mean": 0.0
         },
-        "prob_nki_positive": 0.3468,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.2638,
-        "prob_dscr_watch_1_0_to_1_2": 0.2454,
-        "prob_dscr_breach_lt_1_0": 0.4908,
-        "share_distribution_locked": 0.4908
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_watch_1_0_to_1_2": 0.0001,
+        "prob_dscr_breach_lt_1_0": 0.9999,
+        "share_distribution_locked": 0.9999
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.649
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.532
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.457
+          "spearman_rho_nki": -0.896
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.391
+          "spearman_rho_nki": -0.54
         },
         {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.224
-        },
-        {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.137
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_nki": 0.294
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.095
+          "spearman_rho_nki": -0.14
+        },
+        {
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.123
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.054
+          "spearman_rho_nki": 0.052
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.029
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.018
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.005
+          "spearman_rho_nki": 0.009
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.856
+          "spearman_rho_fnpv": -0.943
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.47
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.288
+          "spearman_rho_fnpv": -0.51
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.137
+          "spearman_rho_fnpv": -0.152
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.12
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.1
+          "spearman_rho_fnpv": 0.115
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.093
+          "spearman_rho_fnpv": -0.098
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.067
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.054
+          "spearman_rho_fnpv": 0.061
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.031
+          "spearman_rho_fnpv": 0.037
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.033
         }
       ]
     },
@@ -1361,12 +1361,12 @@
           "mean": 5093.8
         },
         "simple_payback_years": {
-          "p10": 59.2,
-          "p50": 132.7,
-          "p90": 397.7,
-          "mean": 408.2,
-          "share_not_amortizable": 0.1405,
-          "prob_payback_within_60y": 0.1059
+          "p10": 200.0,
+          "p50": 200.0,
+          "p90": 200.0,
+          "mean": 568.4,
+          "share_not_amortizable": 0.9272,
+          "prob_payback_within_60y": 0.0
         },
         "tco_tsb_60_mio_eur": {
           "p10": 9561.3,
@@ -1375,16 +1375,16 @@
           "mean": 12059.2
         },
         "nki_pv_60_mio_eur": {
-          "p10": -5329.4,
-          "p50": -2839.7,
-          "p90": -704.7,
-          "mean": -2929.8
+          "p10": -7675.8,
+          "p50": -5509.5,
+          "p90": -3930.8,
+          "mean": -5665.2
         },
         "bcr_60": {
-          "p10": 0.47,
-          "p50": 0.67,
-          "p90": 0.908,
-          "mean": 0.682
+          "p10": 0.272,
+          "p50": 0.358,
+          "p90": 0.461,
+          "mean": 0.363
         },
         "tco_advantage_mio_eur": {
           "p10": 10210.4,
@@ -1411,40 +1411,40 @@
           "mean": 7745.9
         },
         "fnpv_4_mio_eur": {
-          "p10": -6812.9,
-          "p50": -4987.8,
-          "p90": -3646.1,
-          "mean": -5124.5
+          "p10": -8192.1,
+          "p50": -6392.9,
+          "p90": -5149.7,
+          "mean": -6545.7
         },
         "min_dscr": {
-          "p10": -0.049,
-          "p50": 0.307,
-          "p90": 0.684,
-          "mean": 0.313
+          "p10": -0.501,
+          "p50": -0.258,
+          "p90": -0.027,
+          "mean": -0.261
         },
         "dscr_year1": {
-          "p10": -0.049,
-          "p50": 0.307,
-          "p90": 0.684,
-          "mean": 0.313
+          "p10": -0.501,
+          "p50": -0.258,
+          "p90": -0.027,
+          "mean": -0.261
         },
         "funding_gap_pct": {
-          "p10": 72.7,
-          "p50": 89.2,
+          "p10": 100.0,
+          "p50": 100.0,
           "p90": 100.0,
-          "mean": 87.7
+          "mean": 99.9
         },
         "funding_gap_mio_eur": {
-          "p10": 3646.1,
-          "p50": 4987.8,
-          "p90": 6812.9,
-          "mean": 5124.5
+          "p10": 5149.7,
+          "p50": 6392.9,
+          "p90": 8192.1,
+          "mean": 6545.7
         },
         "ebitda_year1_mio_eur": {
-          "p10": -6.8,
-          "p50": 37.8,
-          "p90": 77.5,
-          "mean": 36.2
+          "p10": -70.0,
+          "p50": -31.8,
+          "p90": -3.1,
+          "mean": -34.4
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
@@ -1452,87 +1452,87 @@
           "p90": 0.0,
           "mean": 0.0
         },
-        "prob_nki_positive": 0.0428,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.0007,
-        "prob_dscr_watch_1_0_to_1_2": 0.0085,
-        "prob_dscr_breach_lt_1_0": 0.9908,
-        "share_distribution_locked": 0.9908
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_watch_1_0_to_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.733
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.464
+          "spearman_rho_nki": -0.914
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.458
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.397
+          "spearman_rho_nki": -0.573
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.179
+          "spearman_rho_nki": -0.232
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_nki": 0.231
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_nki": -0.171
-        },
-        {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.132
+          "spearman_rho_nki": -0.065
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.051
+          "spearman_rho_nki": 0.045
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.03
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.023
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.008
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.89
+          "spearman_rho_fnpv": -0.954
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.506
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.239
+          "spearman_rho_fnpv": -0.529
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.226
+          "spearman_rho_fnpv": -0.241
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.092
+          "spearman_rho_fnpv": -0.095
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.088
+          "spearman_rho_fnpv": 0.073
         },
         {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.078
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.053
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.021
+          "spearman_rho_fnpv": 0.023
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.019
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.004
+          "spearman_rho_fnpv": 0.005
         }
       ]
     },
@@ -1553,12 +1553,12 @@
           "mean": 4793.8
         },
         "simple_payback_years": {
-          "p10": 38.6,
-          "p50": 66.3,
-          "p90": 193.1,
-          "mean": 122.8,
-          "share_not_amortizable": 0.0196,
-          "prob_payback_within_60y": 0.4272
+          "p10": 143.0,
+          "p50": 200.0,
+          "p90": 746.8,
+          "mean": 884.1,
+          "share_not_amortizable": 0.4767,
+          "prob_payback_within_60y": 0.0
         },
         "tco_tsb_60_mio_eur": {
           "p10": 7328.2,
@@ -1567,16 +1567,16 @@
           "mean": 9747.8
         },
         "nki_pv_60_mio_eur": {
-          "p10": -4763.2,
-          "p50": -2338.0,
-          "p90": -201.9,
-          "mean": -2412.9
+          "p10": -7110.8,
+          "p50": -4981.8,
+          "p90": -3458.8,
+          "mean": -5148.3
         },
         "bcr_60": {
-          "p10": 0.498,
-          "p50": 0.711,
-          "p90": 0.971,
-          "mean": 0.726
+          "p10": 0.288,
+          "p50": 0.38,
+          "p90": 0.493,
+          "mean": 0.386
         },
         "tco_advantage_mio_eur": {
           "p10": 12608.5,
@@ -1603,128 +1603,128 @@
           "mean": 9111.4
         },
         "fnpv_4_mio_eur": {
-          "p10": -5818.3,
-          "p50": -4039.1,
-          "p90": -2728.3,
-          "mean": -4171.0
+          "p10": -7190.6,
+          "p50": -5433.0,
+          "p90": -4228.8,
+          "mean": -5587.3
         },
         "min_dscr": {
-          "p10": 0.212,
-          "p50": 0.613,
-          "p90": 1.045,
-          "mean": 0.617
+          "p10": -0.264,
+          "p50": 0.014,
+          "p90": 0.282,
+          "mean": 0.012
         },
         "dscr_year1": {
-          "p10": 0.212,
-          "p50": 0.613,
-          "p90": 1.045,
-          "mean": 0.621
+          "p10": -0.264,
+          "p50": 0.014,
+          "p90": 0.282,
+          "mean": 0.012
         },
         "funding_gap_pct": {
-          "p10": 57.3,
-          "p50": 76.0,
-          "p90": 93.5,
-          "mean": 75.7
+          "p10": 90.5,
+          "p50": 100.0,
+          "p90": 100.0,
+          "mean": 97.3
         },
         "funding_gap_mio_eur": {
-          "p10": 2728.3,
-          "p50": 4039.1,
-          "p90": 5818.3,
-          "mean": 4171.0
+          "p10": 4228.8,
+          "p50": 5433.0,
+          "p90": 7190.6,
+          "mean": 5587.3
         },
         "ebitda_year1_mio_eur": {
-          "p10": 27.7,
-          "p50": 71.1,
-          "p90": 110.3,
-          "mean": 69.7
+          "p10": -35.5,
+          "p50": 1.5,
+          "p90": 29.4,
+          "mean": -0.9
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
           "p50": 0.0,
           "p90": 0.0,
-          "mean": 1.3
+          "mean": 0.0
         },
-        "prob_nki_positive": 0.0744,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.0263,
-        "prob_dscr_watch_1_0_to_1_2": 0.0987,
-        "prob_dscr_breach_lt_1_0": 0.875,
-        "share_distribution_locked": 0.875
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_watch_1_0_to_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.726
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.471
+          "spearman_rho_nki": -0.914
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.441
+          "spearman_rho_nki": -0.558
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.403
-        },
-        {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.183
-        },
-        {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.134
+          "spearman_rho_nki": 0.237
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.122
+          "spearman_rho_nki": -0.162
+        },
+        {
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.078
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.052
+          "spearman_rho_nki": 0.047
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.031
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.024
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.008
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.887
+          "spearman_rho_fnpv": -0.953
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.493
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.244
+          "spearman_rho_fnpv": -0.516
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.159
+          "spearman_rho_fnpv": -0.17
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.095
+          "spearman_rho_fnpv": -0.098
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.089
+          "spearman_rho_fnpv": 0.074
         },
         {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.083
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.054
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.049
+          "spearman_rho_fnpv": 0.053
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.027
+          "spearman_rho_fnpv": 0.03
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.024
         }
       ]
     },
@@ -1758,12 +1758,12 @@
           "mean": 4075.0
         },
         "simple_payback_years": {
-          "p10": 50.0,
-          "p50": 99.7,
-          "p90": 319.9,
-          "mean": 292.8,
-          "share_not_amortizable": 0.0782,
-          "prob_payback_within_60y": 0.1963
+          "p10": 200.0,
+          "p50": 200.0,
+          "p90": 646.8,
+          "mean": 1037.4,
+          "share_not_amortizable": 0.6739,
+          "prob_payback_within_60y": 0.0
         },
         "tco_tsb_60_mio_eur": {
           "p10": 7649.0,
@@ -1772,16 +1772,16 @@
           "mean": 9647.4
         },
         "nki_pv_60_mio_eur": {
-          "p10": -3832.3,
-          "p50": -1904.9,
-          "p90": -222.4,
-          "mean": -1966.6
+          "p10": -5334.5,
+          "p50": -3671.6,
+          "p90": -2449.8,
+          "mean": -3789.0
         },
         "bcr_60": {
-          "p10": 0.498,
-          "p50": 0.709,
-          "p90": 0.963,
-          "mean": 0.722
+          "p10": 0.332,
+          "p50": 0.437,
+          "p90": 0.564,
+          "mean": 0.443
         },
         "tco_advantage_mio_eur": {
           "p10": 13200.3,
@@ -1808,128 +1808,128 @@
           "mean": 9834.4
         },
         "fnpv_4_mio_eur": {
-          "p10": -5349.1,
-          "p50": -3885.1,
-          "p90": -2789.0,
-          "mean": -3988.8
+          "p10": -6325.6,
+          "p50": -4881.8,
+          "p90": -3885.1,
+          "mean": -5001.1
         },
         "min_dscr": {
-          "p10": 0.032,
-          "p50": 0.404,
-          "p90": 0.799,
-          "mean": 0.409
+          "p10": -0.357,
+          "p50": -0.093,
+          "p90": 0.163,
+          "mean": -0.095
         },
         "dscr_year1": {
-          "p10": 0.032,
-          "p50": 0.404,
-          "p90": 0.799,
-          "mean": 0.41
+          "p10": -0.357,
+          "p50": -0.093,
+          "p90": 0.163,
+          "mean": -0.095
         },
         "funding_gap_pct": {
-          "p10": 67.8,
-          "p50": 85.0,
+          "p10": 95.5,
+          "p50": 100.0,
           "p90": 100.0,
-          "mean": 84.1
+          "mean": 98.9
         },
         "funding_gap_mio_eur": {
-          "p10": 2789.0,
-          "p50": 3885.1,
-          "p90": 5349.1,
-          "mean": 3988.8
+          "p10": 3885.1,
+          "p50": 4881.8,
+          "p90": 6325.6,
+          "mean": 5001.1
         },
         "ebitda_year1_mio_eur": {
-          "p10": 3.5,
-          "p50": 40.2,
-          "p90": 73.6,
-          "mean": 39.1
+          "p10": -40.3,
+          "p50": -9.3,
+          "p90": 14.7,
+          "mean": -11.3
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
           "p50": 0.0,
           "p90": 0.0,
-          "mean": 0.1
+          "mean": 0.0
         },
-        "prob_nki_positive": 0.0704,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.0034,
-        "prob_dscr_watch_1_0_to_1_2": 0.0226,
-        "prob_dscr_breach_lt_1_0": 0.974,
-        "share_distribution_locked": 0.974
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_watch_1_0_to_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.715
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.48
+          "spearman_rho_nki": -0.901
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.441
+          "spearman_rho_nki": -0.557
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.412
-        },
-        {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.186
+          "spearman_rho_nki": 0.281
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.174
+          "spearman_rho_nki": -0.227
         },
         {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.133
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.091
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.052
+          "spearman_rho_nki": 0.05
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.029
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.02
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.01
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.878
+          "spearman_rho_fnpv": -0.946
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.501
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.256
+          "spearman_rho_fnpv": -0.527
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.223
+          "spearman_rho_fnpv": -0.24
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.101
+          "spearman_rho_fnpv": 0.111
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.092
+          "spearman_rho_fnpv": -0.095
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.065
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.085
+          "spearman_rho_fnpv": 0.027
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.021
+          "spearman_rho_fnpv": 0.023
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.004
+          "spearman_rho_fnpv": 0.005
         }
       ]
     },
@@ -1963,12 +1963,12 @@
           "mean": 3775.0
         },
         "simple_payback_years": {
-          "p10": 31.5,
-          "p50": 50.5,
-          "p90": 111.2,
-          "mean": 76.6,
-          "share_not_amortizable": 0.0038,
-          "prob_payback_within_60y": 0.6282
+          "p10": 69.4,
+          "p50": 154.7,
+          "p90": 454.2,
+          "mean": 563.7,
+          "share_not_amortizable": 0.1474,
+          "prob_payback_within_60y": 0.0485
         },
         "tco_tsb_60_mio_eur": {
           "p10": 5411.5,
@@ -1977,16 +1977,16 @@
           "mean": 7335.9
         },
         "nki_pv_60_mio_eur": {
-          "p10": -3284.4,
-          "p50": -1424.7,
-          "p90": 250.3,
-          "mean": -1474.1
+          "p10": -4783.0,
+          "p50": -3172.9,
+          "p90": -1998.3,
+          "mean": -3296.6
         },
         "bcr_60": {
-          "p10": 0.534,
-          "p50": 0.765,
-          "p90": 1.047,
-          "mean": 0.781
+          "p10": 0.356,
+          "p50": 0.472,
+          "p90": 0.614,
+          "mean": 0.48
         },
         "tco_advantage_mio_eur": {
           "p10": 15594.4,
@@ -2013,127 +2013,127 @@
           "mean": 11117.8
         },
         "fnpv_4_mio_eur": {
-          "p10": -4355.7,
-          "p50": -2928.4,
-          "p90": -1905.4,
-          "mean": -3043.5
+          "p10": -5330.1,
+          "p50": -3923.4,
+          "p90": -2953.4,
+          "mean": -4042.7
         },
         "min_dscr": {
-          "p10": 0.363,
-          "p50": 0.793,
-          "p90": 1.203,
-          "mean": 0.787
+          "p10": -0.054,
+          "p50": 0.259,
+          "p90": 0.57,
+          "mean": 0.26
         },
         "dscr_year1": {
-          "p10": 0.363,
-          "p50": 0.793,
-          "p90": 1.257,
-          "mean": 0.801
+          "p10": -0.054,
+          "p50": 0.259,
+          "p90": 0.57,
+          "mean": 0.26
         },
         "funding_gap_pct": {
-          "p10": 49.8,
-          "p50": 68.4,
-          "p90": 87.0,
-          "mean": 68.4
+          "p10": 78.2,
+          "p50": 91.6,
+          "p90": 100.0,
+          "mean": 90.4
         },
         "funding_gap_mio_eur": {
-          "p10": 1905.4,
-          "p50": 2928.4,
-          "p90": 4355.7,
-          "mean": 3043.5
+          "p10": 2953.4,
+          "p50": 3923.4,
+          "p90": 5330.1,
+          "mean": 4042.7
         },
         "ebitda_year1_mio_eur": {
-          "p10": 37.8,
-          "p50": 73.6,
-          "p90": 106.5,
-          "mean": 72.6
+          "p10": -5.8,
+          "p50": 24.2,
+          "p90": 47.4,
+          "mean": 22.3
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
           "p50": 0.0,
-          "p90": 16.0,
-          "mean": 3.8
+          "p90": 0.0,
+          "mean": 0.0
         },
-        "prob_nki_positive": 0.1436,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.1038,
-        "prob_dscr_watch_1_0_to_1_2": 0.184,
-        "prob_dscr_breach_lt_1_0": 0.7122,
-        "share_distribution_locked": 0.7122
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_watch_1_0_to_1_2": 0.0001,
+        "prob_dscr_breach_lt_1_0": 0.9999,
+        "share_distribution_locked": 0.9999
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.705
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.489
+          "spearman_rho_nki": -0.899
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.421
+          "spearman_rho_nki": -0.538
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.419
-        },
-        {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.203
-        },
-        {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.136
+          "spearman_rho_nki": 0.29
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.104
+          "spearman_rho_nki": -0.14
+        },
+        {
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.111
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.053
+          "spearman_rho_nki": 0.051
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.03
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.021
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.009
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.875
+          "spearman_rho_fnpv": -0.943
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.483
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.26
+          "spearman_rho_fnpv": -0.51
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.14
+          "spearman_rho_fnpv": -0.151
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.101
+          "spearman_rho_fnpv": 0.114
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.094
+          "spearman_rho_fnpv": -0.098
         },
         {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.09
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.066
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.056
+          "spearman_rho_fnpv": 0.061
         },
         {
           "driver": "mu_fiber_factor",
+          "spearman_rho_fnpv": 0.037
+        },
+        {
+          "driver": "co2_price_eur_per_t",
           "spearman_rho_fnpv": 0.033
         }
       ]
@@ -2168,12 +2168,12 @@
           "mean": 4793.8
         },
         "simple_payback_years": {
-          "p10": 48.6,
-          "p50": 92.4,
-          "p90": 287.1,
-          "mean": 252.0,
-          "share_not_amortizable": 0.0568,
-          "prob_payback_within_60y": 0.2229
+          "p10": 143.4,
+          "p50": 200.0,
+          "p90": 746.2,
+          "mean": 884.5,
+          "share_not_amortizable": 0.4774,
+          "prob_payback_within_60y": 0.0
         },
         "tco_tsb_60_mio_eur": {
           "p10": 7328.2,
@@ -2182,16 +2182,16 @@
           "mean": 9747.8
         },
         "nki_pv_60_mio_eur": {
-          "p10": -5257.6,
-          "p50": -3065.1,
-          "p90": -1196.4,
-          "mean": -3146.7
+          "p10": -6825.9,
+          "p50": -4812.8,
+          "p90": -3371.9,
+          "mean": -4969.2
         },
         "bcr_60": {
-          "p10": 0.421,
-          "p50": 0.603,
-          "p90": 0.824,
-          "mean": 0.615
+          "p10": 0.281,
+          "p50": 0.372,
+          "p90": 0.482,
+          "mean": 0.378
         },
         "tco_advantage_mio_eur": {
           "p10": 12608.5,
@@ -2218,128 +2218,128 @@
           "mean": 9445.2
         },
         "fnpv_4_mio_eur": {
-          "p10": -6205.9,
-          "p50": -4440.7,
-          "p90": -3152.8,
-          "mean": -4575.9
+          "p10": -7191.7,
+          "p50": -5434.4,
+          "p90": -4229.3,
+          "mean": -5588.0
         },
         "min_dscr": {
-          "p10": 0.073,
-          "p50": 0.44,
-          "p90": 0.831,
-          "mean": 0.445
+          "p10": -0.265,
+          "p50": 0.013,
+          "p90": 0.281,
+          "mean": 0.012
         },
         "dscr_year1": {
-          "p10": 0.073,
-          "p50": 0.44,
-          "p90": 0.831,
-          "mean": 0.446
+          "p10": -0.265,
+          "p50": 0.013,
+          "p90": 0.281,
+          "mean": 0.012
         },
         "funding_gap_pct": {
-          "p10": 66.6,
-          "p50": 83.6,
-          "p90": 99.7,
-          "mean": 82.9
+          "p10": 90.6,
+          "p50": 100.0,
+          "p90": 100.0,
+          "mean": 97.3
         },
         "funding_gap_mio_eur": {
-          "p10": 3152.8,
-          "p50": 4440.7,
-          "p90": 6205.9,
-          "mean": 4575.9
+          "p10": 4229.3,
+          "p50": 5434.4,
+          "p90": 7191.7,
+          "mean": 5588.0
         },
         "ebitda_year1_mio_eur": {
-          "p10": 9.5,
-          "p50": 51.1,
-          "p90": 87.1,
-          "mean": 49.4
+          "p10": -35.5,
+          "p50": 1.5,
+          "p90": 29.3,
+          "mean": -1.0
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
           "p50": 0.0,
           "p90": 0.0,
-          "mean": 0.2
+          "mean": 0.0
         },
-        "prob_nki_positive": 0.0145,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.0034,
-        "prob_dscr_watch_1_0_to_1_2": 0.0271,
-        "prob_dscr_breach_lt_1_0": 0.9695,
-        "share_distribution_locked": 0.9695
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_watch_1_0_to_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.773
+          "spearman_rho_nki": -0.916
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.467
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.426
+          "spearman_rho_nki": -0.555
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.363
-        },
-        {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.153
-        },
-        {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.132
+          "spearman_rho_nki": 0.233
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.131
+          "spearman_rho_nki": -0.162
+        },
+        {
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.062
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.05
+          "spearman_rho_nki": 0.046
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.033
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.025
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.008
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.905
+          "spearman_rho_fnpv": -0.953
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.5
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.215
+          "spearman_rho_fnpv": -0.516
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.161
+          "spearman_rho_fnpv": -0.17
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.096
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.072
+          "spearman_rho_fnpv": -0.098
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.068
+          "spearman_rho_fnpv": 0.074
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.053
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.05
+          "spearman_rho_fnpv": 0.053
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.028
+          "spearman_rho_fnpv": 0.03
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.024
         }
       ]
     },
@@ -2373,12 +2373,12 @@
           "mean": 4793.8
         },
         "simple_payback_years": {
-          "p10": 48.6,
-          "p50": 92.4,
-          "p90": 287.1,
-          "mean": 252.0,
-          "share_not_amortizable": 0.0568,
-          "prob_payback_within_60y": 0.2229
+          "p10": 143.4,
+          "p50": 200.0,
+          "p90": 746.2,
+          "mean": 884.5,
+          "share_not_amortizable": 0.4774,
+          "prob_payback_within_60y": 0.0
         },
         "tco_tsb_60_mio_eur": {
           "p10": 7328.2,
@@ -2387,16 +2387,16 @@
           "mean": 9747.8
         },
         "nki_pv_60_mio_eur": {
-          "p10": -5265.4,
-          "p50": -3110.9,
-          "p90": -1278.7,
-          "mean": -3192.1
+          "p10": -6785.2,
+          "p50": -4805.1,
+          "p90": -3390.2,
+          "mean": -4959.0
         },
         "bcr_60": {
-          "p10": 0.414,
-          "p50": 0.591,
-          "p90": 0.809,
-          "mean": 0.603
+          "p10": 0.276,
+          "p50": 0.365,
+          "p90": 0.473,
+          "mean": 0.371
         },
         "tco_advantage_mio_eur": {
           "p10": 12608.5,
@@ -2423,40 +2423,40 @@
           "mean": 9519.7
         },
         "fnpv_4_mio_eur": {
-          "p10": -6313.9,
-          "p50": -4551.4,
-          "p90": -3272.5,
-          "mean": -4687.0
+          "p10": -7258.9,
+          "p50": -5503.6,
+          "p90": -4296.9,
+          "mean": -5656.8
         },
         "min_dscr": {
-          "p10": -0.544,
-          "p50": -0.31,
-          "p90": -0.085,
-          "mean": -0.312
+          "p10": -0.665,
+          "p50": -0.452,
+          "p90": -0.258,
+          "mean": -0.457
         },
         "dscr_year1": {
-          "p10": -0.544,
-          "p50": -0.31,
-          "p90": -0.085,
-          "mean": -0.312
+          "p10": -0.665,
+          "p50": -0.452,
+          "p90": -0.258,
+          "mean": -0.457
         },
         "funding_gap_pct": {
-          "p10": 69.2,
-          "p50": 85.7,
+          "p10": 92.1,
+          "p50": 100.0,
           "p90": 100.0,
-          "mean": 84.8
+          "mean": 97.9
         },
         "funding_gap_mio_eur": {
-          "p10": 3272.5,
-          "p50": 4551.4,
-          "p90": 6313.9,
-          "mean": 4687.0
+          "p10": 4296.9,
+          "p50": 5503.6,
+          "p90": 7258.9,
+          "mean": 5656.8
         },
         "ebitda_year1_mio_eur": {
-          "p10": -72.4,
-          "p50": -35.9,
-          "p90": -8.9,
-          "mean": -38.6
+          "p10": -88.5,
+          "p50": -52.5,
+          "p90": -26.9,
+          "mean": -55.4
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
@@ -2464,7 +2464,7 @@
           "p90": 0.0,
           "mean": 0.0
         },
-        "prob_nki_positive": 0.0116,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
         "prob_dscr_ge_1_2": 0.0,
         "prob_dscr_watch_1_0_to_1_2": 0.0,
@@ -2474,77 +2474,77 @@
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.778
+          "spearman_rho_nki": -0.918
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.466
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.421
+          "spearman_rho_nki": -0.552
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.359
-        },
-        {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.155
+          "spearman_rho_nki": 0.23
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.132
+          "spearman_rho_nki": -0.162
         },
         {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.131
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.061
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.049
+          "spearman_rho_nki": 0.046
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.034
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.024
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.008
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.91
+          "spearman_rho_fnpv": -0.954
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.502
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.207
+          "spearman_rho_fnpv": -0.517
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.162
+          "spearman_rho_fnpv": -0.17
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.096
-        },
-        {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.069
+          "spearman_rho_fnpv": -0.098
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.062
+          "spearman_rho_fnpv": 0.067
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.051
+          "spearman_rho_fnpv": 0.053
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.051
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.028
+          "spearman_rho_fnpv": 0.03
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.023
         }
       ]
     },
@@ -2580,12 +2580,12 @@
           "mean": 3775.0
         },
         "simple_payback_years": {
-          "p10": 31.5,
-          "p50": 50.5,
-          "p90": 111.2,
-          "mean": 76.6,
-          "share_not_amortizable": 0.0038,
-          "prob_payback_within_60y": 0.6282
+          "p10": 69.4,
+          "p50": 154.7,
+          "p90": 454.2,
+          "mean": 563.7,
+          "share_not_amortizable": 0.1474,
+          "prob_payback_within_60y": 0.0485
         },
         "tco_tsb_60_mio_eur": {
           "p10": 5411.5,
@@ -2594,16 +2594,16 @@
           "mean": 7335.9
         },
         "nki_pv_60_mio_eur": {
-          "p10": -3284.4,
-          "p50": -1424.7,
-          "p90": 250.3,
-          "mean": -1474.1
+          "p10": -4783.0,
+          "p50": -3172.9,
+          "p90": -1998.3,
+          "mean": -3296.6
         },
         "bcr_60": {
-          "p10": 0.534,
-          "p50": 0.765,
-          "p90": 1.047,
-          "mean": 0.781
+          "p10": 0.356,
+          "p50": 0.472,
+          "p90": 0.614,
+          "mean": 0.48
         },
         "tco_advantage_mio_eur": {
           "p10": 15594.4,
@@ -2630,128 +2630,128 @@
           "mean": 11117.8
         },
         "fnpv_4_mio_eur": {
-          "p10": -4355.7,
-          "p50": -2929.2,
-          "p90": -1966.3,
-          "mean": -3059.3
+          "p10": -5330.1,
+          "p50": -3923.4,
+          "p90": -2953.4,
+          "mean": -4042.7
         },
         "min_dscr": {
-          "p10": 0.725,
-          "p50": 1.586,
-          "p90": 2.276,
-          "mean": 1.546
+          "p10": -0.108,
+          "p50": 0.517,
+          "p90": 1.14,
+          "mean": 0.52
         },
         "dscr_year1": {
-          "p10": 0.725,
-          "p50": 1.586,
-          "p90": 2.472,
-          "mean": 1.589
+          "p10": -0.108,
+          "p50": 0.517,
+          "p90": 1.14,
+          "mean": 0.52
         },
         "funding_gap_pct": {
-          "p10": 51.5,
-          "p50": 68.4,
-          "p90": 87.0,
-          "mean": 68.8
+          "p10": 78.2,
+          "p50": 91.6,
+          "p90": 100.0,
+          "mean": 90.4
         },
         "funding_gap_mio_eur": {
-          "p10": 1966.3,
-          "p50": 2929.2,
-          "p90": 4355.7,
-          "mean": 3059.3
+          "p10": 2953.4,
+          "p50": 3923.4,
+          "p90": 5330.1,
+          "mean": 4042.7
         },
         "ebitda_year1_mio_eur": {
-          "p10": 37.8,
-          "p50": 73.6,
-          "p90": 106.5,
-          "mean": 72.6
+          "p10": -5.8,
+          "p50": 24.2,
+          "p90": 47.4,
+          "mean": 22.3
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
-          "p50": 21.1,
-          "p90": 56.2,
-          "mean": 24.1
+          "p50": 0.0,
+          "p90": 0.4,
+          "mean": 0.9
         },
-        "prob_nki_positive": 0.1436,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.7033,
-        "prob_dscr_watch_1_0_to_1_2": 0.0942,
-        "prob_dscr_breach_lt_1_0": 0.2025,
-        "share_distribution_locked": 0.2025
+        "prob_dscr_ge_1_2": 0.0796,
+        "prob_dscr_watch_1_0_to_1_2": 0.0872,
+        "prob_dscr_breach_lt_1_0": 0.8332,
+        "share_distribution_locked": 0.8332
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.705
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.489
+          "spearman_rho_nki": -0.899
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.421
+          "spearman_rho_nki": -0.538
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.419
-        },
-        {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.203
-        },
-        {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.136
+          "spearman_rho_nki": 0.29
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.104
+          "spearman_rho_nki": -0.14
+        },
+        {
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.111
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.053
+          "spearman_rho_nki": 0.051
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.03
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.021
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.009
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.879
+          "spearman_rho_fnpv": -0.943
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.481
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.257
+          "spearman_rho_fnpv": -0.51
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.14
+          "spearman_rho_fnpv": -0.151
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.096
+          "spearman_rho_fnpv": 0.114
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.095
+          "spearman_rho_fnpv": -0.098
         },
         {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.089
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.066
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.055
+          "spearman_rho_fnpv": 0.061
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.032
+          "spearman_rho_fnpv": 0.037
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.033
         }
       ]
     },
@@ -2786,12 +2786,12 @@
           "mean": 3775.0
         },
         "simple_payback_years": {
-          "p10": 22.8,
-          "p50": 32.6,
-          "p90": 54.8,
-          "mean": 36.7,
-          "share_not_amortizable": 0.0,
-          "prob_payback_within_60y": 0.9291
+          "p10": 37.3,
+          "p50": 57.9,
+          "p90": 128.3,
+          "mean": 80.6,
+          "share_not_amortizable": 0.002,
+          "prob_payback_within_60y": 0.5299
         },
         "tco_tsb_60_mio_eur": {
           "p10": 5411.5,
@@ -2800,16 +2800,16 @@
           "mean": 7335.9
         },
         "nki_pv_60_mio_eur": {
-          "p10": -3284.4,
-          "p50": -1424.7,
-          "p90": 250.3,
-          "mean": -1474.1
+          "p10": -4783.0,
+          "p50": -3172.9,
+          "p90": -1998.3,
+          "mean": -3296.6
         },
         "bcr_60": {
-          "p10": 0.534,
-          "p50": 0.765,
-          "p90": 1.047,
-          "mean": 0.781
+          "p10": 0.356,
+          "p50": 0.472,
+          "p90": 0.614,
+          "mean": 0.48
         },
         "tco_advantage_mio_eur": {
           "p10": 15594.4,
@@ -2836,128 +2836,128 @@
           "mean": 11117.8
         },
         "fnpv_4_mio_eur": {
-          "p10": -3551.2,
-          "p50": -2174.3,
-          "p90": -1312.4,
-          "mean": -2317.6
+          "p10": -4525.6,
+          "p50": -3118.9,
+          "p90": -2151.2,
+          "mean": -3240.8
         },
         "min_dscr": {
-          "p10": 0.737,
-          "p50": 1.177,
-          "p90": 1.482,
-          "mean": 1.136
+          "p10": 0.315,
+          "p50": 0.691,
+          "p90": 1.06,
+          "mean": 0.689
         },
         "dscr_year1": {
-          "p10": 0.737,
-          "p50": 1.228,
-          "p90": 1.678,
-          "mean": 1.218
+          "p10": 0.315,
+          "p50": 0.691,
+          "p90": 1.06,
+          "mean": 0.691
         },
         "funding_gap_pct": {
-          "p10": 34.5,
-          "p50": 50.7,
-          "p90": 70.7,
-          "mean": 51.7
+          "p10": 57.1,
+          "p50": 72.9,
+          "p90": 89.1,
+          "mean": 72.9
         },
         "funding_gap_mio_eur": {
-          "p10": 1312.4,
-          "p50": 2174.3,
-          "p90": 3551.2,
-          "mean": 2317.6
+          "p10": 2151.2,
+          "p50": 3118.9,
+          "p90": 4525.6,
+          "mean": 3240.8
         },
         "ebitda_year1_mio_eur": {
-          "p10": 77.8,
-          "p50": 113.6,
-          "p90": 146.5,
-          "mean": 112.6
+          "p10": 34.2,
+          "p50": 64.2,
+          "p90": 87.4,
+          "mean": 62.3
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
-          "p50": 14.9,
-          "p90": 50.9,
-          "mean": 20.3
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 0.9
         },
-        "prob_nki_positive": 0.1436,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.4476,
-        "prob_dscr_watch_1_0_to_1_2": 0.2589,
-        "prob_dscr_breach_lt_1_0": 0.2935,
-        "share_distribution_locked": 0.2935
+        "prob_dscr_ge_1_2": 0.0295,
+        "prob_dscr_watch_1_0_to_1_2": 0.1181,
+        "prob_dscr_breach_lt_1_0": 0.8524,
+        "share_distribution_locked": 0.8524
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.705
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.489
+          "spearman_rho_nki": -0.899
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.421
+          "spearman_rho_nki": -0.538
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.419
-        },
-        {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.203
-        },
-        {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.136
+          "spearman_rho_nki": 0.29
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.104
+          "spearman_rho_nki": -0.14
+        },
+        {
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.111
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.053
+          "spearman_rho_nki": 0.051
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.03
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.021
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.009
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.888
+          "spearman_rho_fnpv": -0.943
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.477
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.248
+          "spearman_rho_fnpv": -0.51
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.141
-        },
-        {
-          "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.095
+          "spearman_rho_fnpv": -0.151
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.09
+          "spearman_rho_fnpv": 0.114
         },
         {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.085
+          "driver": "discount_rate",
+          "spearman_rho_fnpv": -0.098
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.066
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.054
+          "spearman_rho_fnpv": 0.061
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.031
+          "spearman_rho_fnpv": 0.037
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.033
         }
       ]
     },
@@ -2992,12 +2992,12 @@
           "mean": 3775.0
         },
         "simple_payback_years": {
-          "p10": 24.7,
-          "p50": 37.2,
-          "p90": 68.9,
-          "mean": 45.1,
-          "share_not_amortizable": 0.0004,
-          "prob_payback_within_60y": 0.8463
+          "p10": 50.8,
+          "p50": 92.4,
+          "p90": 266.5,
+          "mean": 276.0,
+          "share_not_amortizable": 0.0491,
+          "prob_payback_within_60y": 0.2055
         },
         "tco_tsb_60_mio_eur": {
           "p10": 5411.5,
@@ -3006,16 +3006,16 @@
           "mean": 7335.9
         },
         "nki_pv_60_mio_eur": {
-          "p10": -3284.4,
-          "p50": -1424.7,
-          "p90": 250.3,
-          "mean": -1474.1
+          "p10": -4783.0,
+          "p50": -3172.9,
+          "p90": -1998.3,
+          "mean": -3296.6
         },
         "bcr_60": {
-          "p10": 0.534,
-          "p50": 0.765,
-          "p90": 1.047,
-          "mean": 0.781
+          "p10": 0.356,
+          "p50": 0.472,
+          "p90": 0.614,
+          "mean": 0.48
         },
         "tco_advantage_mio_eur": {
           "p10": 15594.4,
@@ -3042,174 +3042,174 @@
           "mean": 11117.8
         },
         "fnpv_4_mio_eur": {
-          "p10": -3846.8,
-          "p50": -2422.1,
-          "p90": -1477.8,
-          "mean": -2558.6
+          "p10": -5002.7,
+          "p50": -3599.4,
+          "p90": -2617.7,
+          "mean": -3714.6
         },
         "min_dscr": {
-          "p10": 0.587,
-          "p50": 1.075,
-          "p90": 1.388,
-          "mean": 1.022
+          "p10": 0.091,
+          "p50": 0.433,
+          "p90": 0.778,
+          "mean": 0.436
         },
         "dscr_year1": {
-          "p10": 0.587,
-          "p50": 1.075,
-          "p90": 1.584,
-          "mean": 1.078
+          "p10": 0.091,
+          "p50": 0.433,
+          "p90": 0.778,
+          "mean": 0.436
         },
         "funding_gap_pct": {
-          "p10": 38.6,
-          "p50": 56.3,
-          "p90": 77.3,
-          "mean": 57.3
+          "p10": 69.2,
+          "p50": 84.0,
+          "p90": 98.9,
+          "mean": 83.6
         },
         "funding_gap_mio_eur": {
-          "p10": 1477.8,
-          "p50": 2422.1,
-          "p90": 3846.8,
-          "mean": 2558.6
+          "p10": 2617.7,
+          "p50": 3599.4,
+          "p90": 5002.7,
+          "mean": 3714.6
         },
         "ebitda_year1_mio_eur": {
-          "p10": 60.8,
-          "p50": 99.5,
-          "p90": 137.0,
-          "mean": 99.0
+          "p10": 9.7,
+          "p50": 40.3,
+          "p90": 65.1,
+          "mean": 38.6
         },
         "fcfe_year1_mio_eur": {
           "p10": 0.0,
-          "p50": 1.0,
-          "p90": 43.5,
-          "mean": 13.7
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 0.0
         },
-        "prob_nki_positive": 0.1436,
+        "prob_nki_positive": 0.0,
         "prob_fnpv_positive": 0.0,
-        "prob_dscr_ge_1_2": 0.3201,
-        "prob_dscr_watch_1_0_to_1_2": 0.2518,
-        "prob_dscr_breach_lt_1_0": 0.4281,
-        "share_distribution_locked": 0.4281
+        "prob_dscr_ge_1_2": 0.0003,
+        "prob_dscr_watch_1_0_to_1_2": 0.0154,
+        "prob_dscr_breach_lt_1_0": 0.9843,
+        "share_distribution_locked": 0.9843
       },
       "drivers_nki": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_nki": -0.705
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_nki": 0.489
+          "spearman_rho_nki": -0.899
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_nki": -0.421
+          "spearman_rho_nki": -0.538
         },
         {
           "driver": "co2_price_eur_per_t",
-          "spearman_rho_nki": 0.419
-        },
-        {
-          "driver": "discount_rate",
-          "spearman_rho_nki": -0.203
-        },
-        {
-          "driver": "route_price_ct_per_km",
-          "spearman_rho_nki": -0.136
+          "spearman_rho_nki": 0.29
         },
         {
           "driver": "mu_hvdc_factor",
-          "spearman_rho_nki": -0.104
+          "spearman_rho_nki": -0.14
+        },
+        {
+          "driver": "discount_rate",
+          "spearman_rho_nki": -0.111
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_nki": 0.053
+          "spearman_rho_nki": 0.051
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_nki": 0.03
+        },
+        {
+          "driver": "route_price_ct_per_km",
+          "spearman_rho_nki": -0.021
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_nki": 0.006
+          "spearman_rho_nki": 0.009
         }
       ],
       "drivers_fnpv": [
         {
           "driver": "capex_mio_per_km",
-          "spearman_rho_fnpv": -0.851
+          "spearman_rho_fnpv": -0.933
         },
         {
           "driver": "opex_pct",
-          "spearman_rho_fnpv": -0.466
-        },
-        {
-          "driver": "shift_pct",
-          "spearman_rho_fnpv": 0.295
-        },
-        {
-          "driver": "mu_hvdc_factor",
-          "spearman_rho_fnpv": -0.136
+          "spearman_rho_fnpv": -0.507
         },
         {
           "driver": "route_price_ct_per_km",
-          "spearman_rho_fnpv": 0.125
+          "spearman_rho_fnpv": 0.153
         },
         {
-          "driver": "co2_price_eur_per_t",
-          "spearman_rho_fnpv": 0.103
+          "driver": "mu_hvdc_factor",
+          "spearman_rho_fnpv": -0.151
         },
         {
           "driver": "discount_rate",
-          "spearman_rho_fnpv": -0.093
+          "spearman_rho_fnpv": -0.098
+        },
+        {
+          "driver": "shift_pct",
+          "spearman_rho_fnpv": -0.079
         },
         {
           "driver": "mu_pv_factor",
-          "spearman_rho_fnpv": 0.053
+          "spearman_rho_fnpv": 0.061
+        },
+        {
+          "driver": "co2_price_eur_per_t",
+          "spearman_rho_fnpv": 0.041
         },
         {
           "driver": "mu_fiber_factor",
-          "spearman_rho_fnpv": 0.031
+          "spearman_rho_fnpv": 0.037
         }
       ]
     }
   },
   "break_even": {
     "base": {
-      "max_capex_mio_per_km_for_nki_zero": 23.83,
-      "min_shift_pct_for_nki_zero": 66.39,
-      "min_co2_price_eur_per_t_for_nki_zero": 275.91,
-      "max_discount_rate_for_nki_zero": 0.0219,
-      "min_route_price_ct_per_km_for_payback_60y": 24.95
+      "max_capex_mio_per_km_for_nki_zero": 11.71,
+      "min_shift_pct_for_nki_zero": null,
+      "min_co2_price_eur_per_t_for_nki_zero": 667.01,
+      "max_discount_rate_for_nki_zero": null,
+      "min_route_price_ct_per_km_for_payback_60y": 46.99
     },
     "all_on": {
-      "max_capex_mio_per_km_for_nki_zero": 25.83,
-      "min_shift_pct_for_nki_zero": 60.97,
-      "min_co2_price_eur_per_t_for_nki_zero": 239.78,
-      "max_discount_rate_for_nki_zero": 0.0281,
-      "min_route_price_ct_per_km_for_payback_60y": 18.35
+      "max_capex_mio_per_km_for_nki_zero": 13.71,
+      "min_shift_pct_for_nki_zero": null,
+      "min_co2_price_eur_per_t_for_nki_zero": 598.96,
+      "max_discount_rate_for_nki_zero": null,
+      "min_route_price_ct_per_km_for_payback_60y": 34.57
     },
     "all_on_risk_buffer": {
-      "max_capex_mio_per_km_for_nki_zero": 20.27,
-      "min_shift_pct_for_nki_zero": 77.56,
-      "min_co2_price_eur_per_t_for_nki_zero": 350.43,
-      "max_discount_rate_for_nki_zero": 0.0105,
-      "min_route_price_ct_per_km_for_payback_60y": 24.59
+      "max_capex_mio_per_km_for_nki_zero": 10.57,
+      "min_shift_pct_for_nki_zero": null,
+      "min_co2_price_eur_per_t_for_nki_zero": 807.38,
+      "max_discount_rate_for_nki_zero": null,
+      "min_route_price_ct_per_km_for_payback_60y": 46.32
     },
     "honest_base": {
-      "max_capex_mio_per_km_for_nki_zero": 20.03,
-      "min_shift_pct_for_nki_zero": 77.86,
-      "min_co2_price_eur_per_t_for_nki_zero": 352.41,
-      "max_discount_rate_for_nki_zero": 0.0108,
-      "min_route_price_ct_per_km_for_payback_60y": 28.79
+      "max_capex_mio_per_km_for_nki_zero": 11.5,
+      "min_shift_pct_for_nki_zero": null,
+      "min_co2_price_eur_per_t_for_nki_zero": 680.47,
+      "max_discount_rate_for_nki_zero": null,
+      "min_route_price_ct_per_km_for_payback_60y": 46.99
     },
     "honest_all_on": {
-      "max_capex_mio_per_km_for_nki_zero": 22.03,
-      "min_shift_pct_for_nki_zero": 71.5,
-      "min_co2_price_eur_per_t_for_nki_zero": 310.03,
-      "max_discount_rate_for_nki_zero": 0.0166,
-      "min_route_price_ct_per_km_for_payback_60y": 21.18
+      "max_capex_mio_per_km_for_nki_zero": 13.5,
+      "min_shift_pct_for_nki_zero": null,
+      "min_co2_price_eur_per_t_for_nki_zero": 611.32,
+      "max_discount_rate_for_nki_zero": null,
+      "min_route_price_ct_per_km_for_payback_60y": 34.57
     },
     "honest_all_on_risk_buffer": {
-      "max_capex_mio_per_km_for_nki_zero": 17.22,
-      "min_shift_pct_for_nki_zero": 90.97,
-      "min_co2_price_eur_per_t_for_nki_zero": 439.8,
+      "max_capex_mio_per_km_for_nki_zero": 10.4,
+      "min_shift_pct_for_nki_zero": null,
+      "min_co2_price_eur_per_t_for_nki_zero": 823.1,
       "max_discount_rate_for_nki_zero": null,
-      "min_route_price_ct_per_km_for_payback_60y": 28.38
+      "min_route_price_ct_per_km_for_payback_60y": 46.32
     }
   },
   "w5_sensitivity": {
@@ -3228,17 +3228,17 @@
       "debt_base_mio_eur": 3675.0,
       "debt_amount_mio_eur": 1470.0,
       "annual_debt_service_mio_eur": 85.01,
-      "ebitda_year1_mio_eur": 80.016,
-      "dscr_year1": 0.941251,
-      "min_dscr": 0.941251,
+      "ebitda_year1_mio_eur": 30.324,
+      "dscr_year1": 0.35671,
+      "min_dscr": 0.35671,
       "dscr_status": "breach",
       "distribution_locked": true,
       "t2_bond_eligible": false,
       "pension_fund_core_band": false,
       "t2_refinancing_ready": false,
       "t2_pension_target_ready": false,
-      "fnpv_4_mio_eur": -2457.738,
-      "funding_gap_pct": 62.124
+      "fnpv_4_mio_eur": -3457.153,
+      "funding_gap_pct": 87.386
     },
     "grant_sensitivity": {
       "contract_base": [
@@ -3250,17 +3250,17 @@
           "debt_base_mio_eur": 3675.0,
           "debt_amount_mio_eur": 1470.0,
           "annual_debt_service_mio_eur": 85.01,
-          "ebitda_year1_mio_eur": 80.016,
-          "dscr_year1": 0.941251,
-          "min_dscr": 0.941251,
+          "ebitda_year1_mio_eur": 30.324,
+          "dscr_year1": 0.35671,
+          "min_dscr": 0.35671,
           "dscr_status": "breach",
           "distribution_locked": true,
           "t2_bond_eligible": false,
           "pension_fund_core_band": false,
           "t2_refinancing_ready": false,
           "t2_pension_target_ready": false,
-          "fnpv_4_mio_eur": -2457.738,
-          "funding_gap_pct": 62.124
+          "fnpv_4_mio_eur": -3457.153,
+          "funding_gap_pct": 87.386
         },
         {
           "grant_share_pct": 30.0,
@@ -3270,17 +3270,17 @@
           "debt_base_mio_eur": 3675.0,
           "debt_amount_mio_eur": 1470.0,
           "annual_debt_service_mio_eur": 85.01,
-          "ebitda_year1_mio_eur": 80.016,
-          "dscr_year1": 0.941251,
-          "min_dscr": 0.941251,
+          "ebitda_year1_mio_eur": 30.324,
+          "dscr_year1": 0.35671,
+          "min_dscr": 0.35671,
           "dscr_status": "breach",
           "distribution_locked": true,
           "t2_bond_eligible": false,
           "pension_fund_core_band": false,
           "t2_refinancing_ready": false,
           "t2_pension_target_ready": false,
-          "fnpv_4_mio_eur": -2457.738,
-          "funding_gap_pct": 62.124
+          "fnpv_4_mio_eur": -3457.153,
+          "funding_gap_pct": 87.386
         },
         {
           "grant_share_pct": 50.0,
@@ -3290,17 +3290,17 @@
           "debt_base_mio_eur": 3675.0,
           "debt_amount_mio_eur": 1470.0,
           "annual_debt_service_mio_eur": 85.01,
-          "ebitda_year1_mio_eur": 80.016,
-          "dscr_year1": 0.941251,
-          "min_dscr": 0.941251,
+          "ebitda_year1_mio_eur": 30.324,
+          "dscr_year1": 0.35671,
+          "min_dscr": 0.35671,
           "dscr_status": "breach",
           "distribution_locked": true,
           "t2_bond_eligible": false,
           "pension_fund_core_band": false,
           "t2_refinancing_ready": false,
           "t2_pension_target_ready": false,
-          "fnpv_4_mio_eur": -2457.738,
-          "funding_gap_pct": 62.124
+          "fnpv_4_mio_eur": -3457.153,
+          "funding_gap_pct": 87.386
         },
         {
           "grant_share_pct": 70.0,
@@ -3310,17 +3310,17 @@
           "debt_base_mio_eur": 3675.0,
           "debt_amount_mio_eur": 1470.0,
           "annual_debt_service_mio_eur": 85.01,
-          "ebitda_year1_mio_eur": 80.016,
-          "dscr_year1": 0.941251,
-          "min_dscr": 0.941251,
+          "ebitda_year1_mio_eur": 30.324,
+          "dscr_year1": 0.35671,
+          "min_dscr": 0.35671,
           "dscr_status": "breach",
           "distribution_locked": true,
           "t2_bond_eligible": false,
           "pension_fund_core_band": false,
           "t2_refinancing_ready": false,
           "t2_pension_target_ready": false,
-          "fnpv_4_mio_eur": -2457.738,
-          "funding_gap_pct": 62.124
+          "fnpv_4_mio_eur": -3457.153,
+          "funding_gap_pct": 87.386
         },
         {
           "grant_share_pct": 85.0,
@@ -3330,17 +3330,17 @@
           "debt_base_mio_eur": 3675.0,
           "debt_amount_mio_eur": 1470.0,
           "annual_debt_service_mio_eur": 85.01,
-          "ebitda_year1_mio_eur": 80.016,
-          "dscr_year1": 0.941251,
-          "min_dscr": 0.941251,
+          "ebitda_year1_mio_eur": 30.324,
+          "dscr_year1": 0.35671,
+          "min_dscr": 0.35671,
           "dscr_status": "breach",
           "distribution_locked": true,
           "t2_bond_eligible": false,
           "pension_fund_core_band": false,
           "t2_refinancing_ready": false,
           "t2_pension_target_ready": false,
-          "fnpv_4_mio_eur": -2457.738,
-          "funding_gap_pct": 62.124
+          "fnpv_4_mio_eur": -3457.153,
+          "funding_gap_pct": 87.386
         }
       ],
       "debt_reducing_grant": [
@@ -3352,17 +3352,17 @@
           "debt_base_mio_eur": 3307.5,
           "debt_amount_mio_eur": 1323.0,
           "annual_debt_service_mio_eur": 76.509,
-          "ebitda_year1_mio_eur": 80.016,
-          "dscr_year1": 1.045835,
-          "min_dscr": 1.045835,
-          "dscr_status": "watch_below_covenant",
-          "distribution_locked": false,
+          "ebitda_year1_mio_eur": 30.324,
+          "dscr_year1": 0.396344,
+          "min_dscr": 0.396344,
+          "dscr_status": "breach",
+          "distribution_locked": true,
           "t2_bond_eligible": false,
           "pension_fund_core_band": false,
           "t2_refinancing_ready": false,
           "t2_pension_target_ready": false,
-          "fnpv_4_mio_eur": -2457.738,
-          "funding_gap_pct": 62.124
+          "fnpv_4_mio_eur": -3457.153,
+          "funding_gap_pct": 87.386
         },
         {
           "grant_share_pct": 30.0,
@@ -3372,17 +3372,17 @@
           "debt_base_mio_eur": 2572.5,
           "debt_amount_mio_eur": 1029.0,
           "annual_debt_service_mio_eur": 59.507,
-          "ebitda_year1_mio_eur": 80.016,
-          "dscr_year1": 1.344645,
-          "min_dscr": 1.344645,
-          "dscr_status": "bankable",
-          "distribution_locked": false,
-          "t2_bond_eligible": true,
-          "pension_fund_core_band": true,
-          "t2_refinancing_ready": true,
-          "t2_pension_target_ready": true,
-          "fnpv_4_mio_eur": -2457.738,
-          "funding_gap_pct": 62.124
+          "ebitda_year1_mio_eur": 30.324,
+          "dscr_year1": 0.509586,
+          "min_dscr": 0.509586,
+          "dscr_status": "breach",
+          "distribution_locked": true,
+          "t2_bond_eligible": false,
+          "pension_fund_core_band": false,
+          "t2_refinancing_ready": false,
+          "t2_pension_target_ready": false,
+          "fnpv_4_mio_eur": -3457.153,
+          "funding_gap_pct": 87.386
         },
         {
           "grant_share_pct": 50.0,
@@ -3392,17 +3392,17 @@
           "debt_base_mio_eur": 1837.5,
           "debt_amount_mio_eur": 735.0,
           "annual_debt_service_mio_eur": 42.505,
-          "ebitda_year1_mio_eur": 80.016,
-          "dscr_year1": 1.882503,
-          "min_dscr": 1.882503,
-          "dscr_status": "bankable",
-          "distribution_locked": false,
-          "t2_bond_eligible": true,
-          "pension_fund_core_band": true,
-          "t2_refinancing_ready": true,
-          "t2_pension_target_ready": true,
-          "fnpv_4_mio_eur": -2457.738,
-          "funding_gap_pct": 62.124
+          "ebitda_year1_mio_eur": 30.324,
+          "dscr_year1": 0.71342,
+          "min_dscr": 0.71342,
+          "dscr_status": "breach",
+          "distribution_locked": true,
+          "t2_bond_eligible": false,
+          "pension_fund_core_band": false,
+          "t2_refinancing_ready": false,
+          "t2_pension_target_ready": false,
+          "fnpv_4_mio_eur": -3457.153,
+          "funding_gap_pct": 87.386
         },
         {
           "grant_share_pct": 70.0,
@@ -3412,17 +3412,17 @@
           "debt_base_mio_eur": 1102.5,
           "debt_amount_mio_eur": 441.0,
           "annual_debt_service_mio_eur": 25.503,
-          "ebitda_year1_mio_eur": 80.016,
-          "dscr_year1": 3.137504,
-          "min_dscr": 3.137504,
-          "dscr_status": "bankable",
+          "ebitda_year1_mio_eur": 30.324,
+          "dscr_year1": 1.189033,
+          "min_dscr": 1.189033,
+          "dscr_status": "watch_below_covenant",
           "distribution_locked": false,
-          "t2_bond_eligible": true,
-          "pension_fund_core_band": true,
-          "t2_refinancing_ready": true,
-          "t2_pension_target_ready": true,
-          "fnpv_4_mio_eur": -2465.891,
-          "funding_gap_pct": 62.33
+          "t2_bond_eligible": false,
+          "pension_fund_core_band": false,
+          "t2_refinancing_ready": false,
+          "t2_pension_target_ready": false,
+          "fnpv_4_mio_eur": -3457.153,
+          "funding_gap_pct": 87.386
         },
         {
           "grant_share_pct": 85.0,
@@ -3432,20 +3432,20 @@
           "debt_base_mio_eur": 551.25,
           "debt_amount_mio_eur": 220.5,
           "annual_debt_service_mio_eur": 12.752,
-          "ebitda_year1_mio_eur": 80.016,
-          "dscr_year1": 6.275009,
-          "min_dscr": 6.080313,
+          "ebitda_year1_mio_eur": 30.324,
+          "dscr_year1": 2.378066,
+          "min_dscr": 2.378066,
           "dscr_status": "bankable",
           "distribution_locked": false,
           "t2_bond_eligible": true,
           "pension_fund_core_band": true,
           "t2_refinancing_ready": true,
           "t2_pension_target_ready": true,
-          "fnpv_4_mio_eur": -2482.068,
-          "funding_gap_pct": 62.739
+          "fnpv_4_mio_eur": -3457.153,
+          "funding_gap_pct": 87.386
         }
       ],
-      "breakeven_grant_pct_dscr_1_2": 21.5624,
+      "breakeven_grant_pct_dscr_1_2": 70.2742,
       "note": "contract_base: debtAmount = totalCapex x debtSharePct (W1-Referenz). debt_reducing_grant: debtBase = max(0, totalCapex - grantAmount); Aliase spec_total_capex = contract_base, grant_reduces_debt = debt_reducing_grant."
     },
     "hvdc_lease_path": [
@@ -3457,17 +3457,17 @@
         "debt_base_mio_eur": 3675.0,
         "debt_amount_mio_eur": 1470.0,
         "annual_debt_service_mio_eur": 85.01,
-        "ebitda_year1_mio_eur": 80.016,
-        "dscr_year1": 0.941251,
-        "min_dscr": 0.941251,
+        "ebitda_year1_mio_eur": 30.324,
+        "dscr_year1": 0.35671,
+        "min_dscr": 0.35671,
         "dscr_status": "breach",
         "distribution_locked": true,
         "t2_bond_eligible": false,
         "pension_fund_core_band": false,
         "t2_refinancing_ready": false,
         "t2_pension_target_ready": false,
-        "fnpv_4_mio_eur": -2457.738,
-        "funding_gap_pct": 62.124
+        "fnpv_4_mio_eur": -3457.153,
+        "funding_gap_pct": 87.386
       },
       {
         "grant_share_pct": 10.0,
@@ -3477,17 +3477,17 @@
         "debt_base_mio_eur": 3675.0,
         "debt_amount_mio_eur": 1470.0,
         "annual_debt_service_mio_eur": 85.01,
-        "ebitda_year1_mio_eur": 110.016,
-        "dscr_year1": 1.29415,
-        "min_dscr": 1.168884,
-        "dscr_status": "watch_below_covenant",
-        "distribution_locked": false,
+        "ebitda_year1_mio_eur": 60.324,
+        "dscr_year1": 0.709609,
+        "min_dscr": 0.709609,
+        "dscr_status": "breach",
+        "distribution_locked": true,
         "t2_bond_eligible": false,
         "pension_fund_core_band": false,
         "t2_refinancing_ready": false,
         "t2_pension_target_ready": false,
-        "fnpv_4_mio_eur": -1916.497,
-        "funding_gap_pct": 48.443
+        "fnpv_4_mio_eur": -2853.787,
+        "funding_gap_pct": 72.135
       },
       {
         "grant_share_pct": 10.0,
@@ -3497,20 +3497,20 @@
         "debt_base_mio_eur": 3675.0,
         "debt_amount_mio_eur": 1470.0,
         "annual_debt_service_mio_eur": 85.01,
-        "ebitda_year1_mio_eur": 140.016,
-        "dscr_year1": 1.611879,
-        "min_dscr": 1.415913,
-        "dscr_status": "bankable",
+        "ebitda_year1_mio_eur": 90.324,
+        "dscr_year1": 1.062507,
+        "min_dscr": 1.062507,
+        "dscr_status": "watch_below_covenant",
         "distribution_locked": false,
-        "t2_bond_eligible": true,
-        "pension_fund_core_band": true,
-        "t2_refinancing_ready": true,
-        "t2_pension_target_ready": true,
-        "fnpv_4_mio_eur": -1475.511,
-        "funding_gap_pct": 37.296
+        "t2_bond_eligible": false,
+        "pension_fund_core_band": false,
+        "t2_refinancing_ready": false,
+        "t2_pension_target_ready": false,
+        "fnpv_4_mio_eur": -2252.128,
+        "funding_gap_pct": 56.927
       }
     ],
-    "breakeven_hvdc_lease_mio_eur_dscr_1_2": 33.7789,
+    "breakeven_hvdc_lease_mio_eur_dscr_1_2": 83.4709,
     "take_or_pay_floor": [
       {
         "grant_share_pct": 10.0,
@@ -3520,17 +3520,17 @@
         "debt_base_mio_eur": 3675.0,
         "debt_amount_mio_eur": 1470.0,
         "annual_debt_service_mio_eur": 85.01,
-        "ebitda_year1_mio_eur": 80.016,
-        "dscr_year1": 0.941251,
-        "min_dscr": 0.941251,
+        "ebitda_year1_mio_eur": 30.324,
+        "dscr_year1": 0.35671,
+        "min_dscr": 0.35671,
         "dscr_status": "breach",
         "distribution_locked": true,
         "t2_bond_eligible": false,
         "pension_fund_core_band": false,
         "t2_refinancing_ready": false,
         "t2_pension_target_ready": false,
-        "fnpv_4_mio_eur": -2457.738,
-        "funding_gap_pct": 62.124
+        "fnpv_4_mio_eur": -3457.153,
+        "funding_gap_pct": 87.386
       },
       {
         "grant_share_pct": 10.0,
@@ -3540,17 +3540,17 @@
         "debt_base_mio_eur": 3675.0,
         "debt_amount_mio_eur": 1470.0,
         "annual_debt_service_mio_eur": 85.01,
-        "ebitda_year1_mio_eur": 92.848,
-        "dscr_year1": 1.092193,
-        "min_dscr": 1.092193,
-        "dscr_status": "watch_below_covenant",
-        "distribution_locked": false,
+        "ebitda_year1_mio_eur": 38.186,
+        "dscr_year1": 0.449198,
+        "min_dscr": 0.449198,
+        "dscr_status": "breach",
+        "distribution_locked": true,
         "t2_bond_eligible": false,
         "pension_fund_core_band": false,
         "t2_refinancing_ready": false,
         "t2_pension_target_ready": false,
-        "fnpv_4_mio_eur": -2206.225,
-        "funding_gap_pct": 55.767
+        "fnpv_4_mio_eur": -3299.023,
+        "funding_gap_pct": 83.389
       },
       {
         "grant_share_pct": 10.0,
@@ -3560,17 +3560,17 @@
         "debt_base_mio_eur": 3675.0,
         "debt_amount_mio_eur": 1470.0,
         "annual_debt_service_mio_eur": 85.01,
-        "ebitda_year1_mio_eur": 99.263,
-        "dscr_year1": 1.167664,
-        "min_dscr": 1.167664,
-        "dscr_status": "watch_below_covenant",
-        "distribution_locked": false,
+        "ebitda_year1_mio_eur": 42.118,
+        "dscr_year1": 0.495441,
+        "min_dscr": 0.495441,
+        "dscr_status": "breach",
+        "distribution_locked": true,
         "t2_bond_eligible": false,
         "pension_fund_core_band": false,
         "t2_refinancing_ready": false,
         "t2_pension_target_ready": false,
-        "fnpv_4_mio_eur": -2094.041,
-        "funding_gap_pct": 52.931
+        "fnpv_4_mio_eur": -3219.958,
+        "funding_gap_pct": 81.391
       },
       {
         "grant_share_pct": 10.0,
@@ -3580,20 +3580,20 @@
         "debt_base_mio_eur": 3675.0,
         "debt_amount_mio_eur": 1470.0,
         "annual_debt_service_mio_eur": 85.01,
-        "ebitda_year1_mio_eur": 105.679,
-        "dscr_year1": 1.243135,
-        "min_dscr": 1.243135,
-        "dscr_status": "bankable",
-        "distribution_locked": false,
-        "t2_bond_eligible": true,
+        "ebitda_year1_mio_eur": 46.049,
+        "dscr_year1": 0.541685,
+        "min_dscr": 0.541685,
+        "dscr_status": "breach",
+        "distribution_locked": true,
+        "t2_bond_eligible": false,
         "pension_fund_core_band": false,
-        "t2_refinancing_ready": true,
+        "t2_refinancing_ready": false,
         "t2_pension_target_ready": false,
-        "fnpv_4_mio_eur": -1986.838,
-        "funding_gap_pct": 50.221
+        "fnpv_4_mio_eur": -3140.893,
+        "funding_gap_pct": 79.392
       }
     ],
-    "breakeven_take_or_pay_uplift_pct_dscr_1_2": 17.1423,
+    "breakeven_take_or_pay_uplift_pct_dscr_1_2": 91.1787,
     "combined_path": [
       {
         "label": "lease_30_plus_take_or_pay_15",
@@ -3604,17 +3604,17 @@
         "debt_base_mio_eur": 3675.0,
         "debt_amount_mio_eur": 1470.0,
         "annual_debt_service_mio_eur": 85.01,
-        "ebitda_year1_mio_eur": 129.263,
-        "dscr_year1": 1.520563,
-        "min_dscr": 1.327373,
-        "dscr_status": "bankable",
-        "distribution_locked": false,
-        "t2_bond_eligible": true,
-        "pension_fund_core_band": true,
-        "t2_refinancing_ready": true,
-        "t2_pension_target_ready": true,
-        "fnpv_4_mio_eur": -1626.904,
-        "funding_gap_pct": 41.123
+        "ebitda_year1_mio_eur": 72.118,
+        "dscr_year1": 0.84834,
+        "min_dscr": 0.84834,
+        "dscr_status": "breach",
+        "distribution_locked": true,
+        "t2_bond_eligible": false,
+        "pension_fund_core_band": false,
+        "t2_refinancing_ready": false,
+        "t2_pension_target_ready": false,
+        "fnpv_4_mio_eur": -2616.592,
+        "funding_gap_pct": 66.14
       },
       {
         "label": "debt_reducing_grant_50_plus_lease_30_plus_take_or_pay_15",
@@ -3625,17 +3625,17 @@
         "debt_base_mio_eur": 1837.5,
         "debt_amount_mio_eur": 735.0,
         "annual_debt_service_mio_eur": 42.505,
-        "ebitda_year1_mio_eur": 129.263,
-        "dscr_year1": 2.839173,
-        "min_dscr": 2.643207,
+        "ebitda_year1_mio_eur": 72.118,
+        "dscr_year1": 1.69668,
+        "min_dscr": 1.69668,
         "dscr_status": "bankable",
         "distribution_locked": false,
         "t2_bond_eligible": true,
         "pension_fund_core_band": true,
         "t2_refinancing_ready": true,
         "t2_pension_target_ready": true,
-        "fnpv_4_mio_eur": -1722.094,
-        "funding_gap_pct": 43.529
+        "fnpv_4_mio_eur": -2616.592,
+        "funding_gap_pct": 66.14
       }
     ]
   },

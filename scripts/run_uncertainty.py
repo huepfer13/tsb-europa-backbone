@@ -174,9 +174,7 @@ def compute_financial(calc: dict, mu: dict, v: dict, scen: dict, *,
     tax_rate = float(fin_cfg.get("corporate_tax_rate", 0.30))
     lockup = float(fin_cfg.get("lockup_dscr_threshold", 1.0))
     covenant = float(fin_cfg.get("min_dscr_covenant", 1.2))
-    deduction_pct = float(scen.get("deduction_pct", scen.get("rebound_pct", 0.0)))
-    shift_factor = max(0.0, 1.0 - deduction_pct / 100.0)
-    toll_revenue = base_toll_rev * shift_factor * (1.0 + take_or_pay_uplift_pct / 100.0)
+    toll_revenue = base_toll_rev * (1.0 + take_or_pay_uplift_pct / 100.0)
     ramp_years = float(scen.get("ramp_up_years", 0) or 0)
     rows = []
     for t in range(n_build):
@@ -299,7 +297,17 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     net = max(1.0, gross - cofin)
     opex_rate = v["opex_pct"] / 100.0
     opex = net * opex_rate
-    trips = calc["trucks_per_day_2026"] * calc["operating_days_per_year"] * (v["shift_pct"] / 100.0)
+    cap_cfg = calc.get("capacity_coupling") or {}
+    edge_cap_day = float(cap_cfg.get("edge_capacity_trucks_per_day", 5760.0)) * float(cap_cfg.get("tracks", 1))
+    availability = float(cap_cfg.get("availability_factor", 1.0))
+    effective_capacity = edge_cap_day * availability
+    requested_lkw_day = calc["trucks_per_day_2026"] * (v["shift_pct"] / 100.0)
+    served_lkw_day = min(requested_lkw_day, effective_capacity)
+    spill_lkw_day = max(0.0, requested_lkw_day - effective_capacity)
+    capacity_utilization_pct = (served_lkw_day / effective_capacity * 100.0) if effective_capacity > 0 else 0.0
+    demand_to_capacity_pct = (requested_lkw_day / effective_capacity * 100.0) if effective_capacity > 0 else 0.0
+    spill_share_pct = (spill_lkw_day / requested_lkw_day * 100.0) if requested_lkw_day > 0 else 0.0
+    trips = served_lkw_day * calc["operating_days_per_year"]
     pv_rev = (length * mu["pv"]["mwp_per_km"] * v["mu_pv_factor"] * mu["pv"]["full_load_hours"] * mu["pv"]["value_eur_per_kwh"] / 1000.0) if scen["pv"] else 0.0
     fiber_rev = (length * mu["dark_fiber"]["lease_eur_per_km_year"] * v["mu_fiber_factor"] / 1e6) if scen["fiber"] else 0.0
     base_rev = trips * length * (v["route_price_ct_per_km"] / 100.0) / 1e6
@@ -335,8 +343,11 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     if honest:
         deduction_pct = float(scen.get("deduction_pct", scen.get("rebound_pct", 0.0)))
         shift_factor = max(0.0, 1.0 - deduction_pct / 100.0)
-        honest_trips = trips * shift_factor
-        honest_toll_rev = base_rev * shift_factor * (1.0 + take_or_pay_uplift_pct / 100.0)
+        honest_requested = requested_lkw_day * shift_factor
+        honest_served = min(honest_requested, effective_capacity)
+        honest_spill = max(0.0, honest_requested - effective_capacity)
+        honest_trips = honest_served * calc["operating_days_per_year"]
+        honest_toll_rev = honest_trips * length * (v["route_price_ct_per_km"] / 100.0) / 1e6 * (1.0 + take_or_pay_uplift_pct / 100.0)
         honest_revenue = honest_toll_rev + pv_rev + fiber_rev + hvdc_lease
         honest_surplus = honest_revenue - opex
         payback = net / honest_surplus if honest_surplus > 0 else None
@@ -372,10 +383,15 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
         pv_capex_honest = net
         pv_factor_honest = pv_factor
 
+    scen_deduction_pct = float(scen.get("deduction_pct", scen.get("rebound_pct", 0.0)))
+    scen_requested = requested_lkw_day * max(0.0, 1.0 - scen_deduction_pct / 100.0)
+    scen_served = min(scen_requested, effective_capacity)
+    scen_trips = scen_served * calc["operating_days_per_year"]
+    scen_base_toll = scen_trips * length * (v["route_price_ct_per_km"] / 100.0) / 1e6
     financial = compute_financial(
         calc, mu, v, scen,
         gross=gross, net=net, opex=opex, pv_rev=pv_rev, fiber_rev=fiber_rev,
-        base_toll_rev=base_rev
+        base_toll_rev=scen_base_toll
     )
     return {
         "capex_gross_mio_eur": gross, "cofinancing_mio_eur": cofin, "capex_net_mio_eur": net,
@@ -393,6 +409,16 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
         "honest_deduction_pct": float(scen.get("deduction_pct", scen.get("rebound_pct", 0.0))) if honest else 0.0,
         "honest_ramp_up_years": float(scen.get("ramp_up_years", 0) or 0) if honest else 0.0,
         "honest_construction_years": float(scen.get("construction_years", 0.0)) if honest else 0.0,
+        "requested_lkw_per_day": requested_lkw_day,
+        "served_lkw_per_day": served_lkw_day,
+        "spilled_lkw_per_day": spill_lkw_day,
+        "effective_capacity_lkw_per_day": effective_capacity,
+        "capacity_utilization_pct": capacity_utilization_pct,
+        "demand_to_capacity_pct": demand_to_capacity_pct,
+        "spill_share_pct": spill_share_pct,
+        "honest_requested_lkw_per_day": honest_requested if honest else None,
+        "honest_served_lkw_per_day": honest_served if honest else None,
+        "honest_spilled_lkw_per_day": honest_spill if honest else None,
         "financial": financial,
     }
 
@@ -557,19 +583,25 @@ def main() -> int:
         flat_got = {**got, **got["financial"]}
         for out_field, ref_field in chk["expected"].items():
             raw_val = flat_got[out_field]
-            exp, act = ref[ref_field], round(raw_val, 3)
-            diff = round(act - exp, 3)
-            if out_field in ("simple_payback_years", "tco_tsb_60_mio_eur", "capex_net_mio_eur"):
-                tol = 0.11
-            elif out_field in ("min_dscr",):
-                tol = 0.002
-            elif out_field in ("fnpv_4_mio_eur", "funding_gap_pct", "ebitda_year1_mio_eur", "funding_gap_mio_eur", "total_capex_mio_eur"):
-                tol = 0.11
-            elif out_field in ("bcr_60",):
-                tol = 0.003
+            exp = ref[ref_field]
+            if raw_val is None or exp is None:
+                act = None
+                diff = 0.0 if raw_val is None and exp is None else None
+                ok = raw_val is None and exp is None
             else:
-                tol = 0.06
-            ok = abs(diff) <= tol
+                act = round(raw_val, 3)
+                diff = round(act - exp, 3)
+                if out_field in ("simple_payback_years", "tco_tsb_60_mio_eur", "capex_net_mio_eur"):
+                    tol = 0.11
+                elif out_field in ("min_dscr",):
+                    tol = 0.002
+                elif out_field in ("fnpv_4_mio_eur", "funding_gap_pct", "ebitda_year1_mio_eur", "funding_gap_mio_eur", "total_capex_mio_eur"):
+                    tol = 0.11
+                elif out_field in ("bcr_60",):
+                    tol = 0.003
+                else:
+                    tol = 0.06
+                ok = abs(diff) <= tol
             ok_all = ok_all and ok
             case["fields"][out_field] = {"expected": exp, "computed": act, "delta": diff, "ok": ok}
         case["passed"] = ok_all

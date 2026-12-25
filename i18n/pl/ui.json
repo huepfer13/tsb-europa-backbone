@@ -887,7 +887,7 @@
   "portal_btn_map": "Interaktywna mapa (odcinek 0 Bawaria)",
   "portal_btn_paper": "Do pełnego dokumentu roboczego",
   "portal_stat_1": "Etapy rozbudowy i terminale",
-  "portal_stat_2": "Wypłata w uczciwym przypadku referencyjnym P1 (DSCR 0,516 < 1,0)",
+  "portal_stat_2": "Wypłata w uczciwym przypadku referencyjnym P1 (DSCR −0,024 < 1,0)",
   "portal_stat_3": "Języki i otwarte testy",
   "portal_stake_kicker": "Szybki start",
   "portal_stake_title": "Cztery drogi do projektu",
@@ -920,7 +920,7 @@
   "portal_press_status": "Uwaga o statusie projektu: otwarty projekt koncepcyjny i symulacyjny (open source) – nie decyzja polityczna, lecz weryfikowalna podstawa do dyskusji.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Norymberga i A3 ↔ Ratyzbona",
   "portal_fact_2": "Regularny CAPEX; logistyka budowy ściśle pilot_only",
-  "portal_fact_3": "Mediana NKI (p50) w uczciwym przypadku all-on (z uwzględnieniem sprzężenia sektorowego), BCR 0,765 – podział zablokowany w 71 % światów modelowych",
+  "portal_fact_3": "Mediana NKI (p50) w uczciwym przypadku all-on (limit przepustowości P0-1), BCR 0,472 – podział zablokowany w 99,99 % światów modelowych",
   "portal_fact_4": "Języki, testy deterministyczne i brama provenance",
   "portal_press_link_map": "Interaktywna mapa",
   "portal_press_link_paper": "Dokument roboczy i widoki eksportu",
@@ -1078,5 +1078,6 @@
   "calc_shipper_etruck_inactive": "Zwolnienie z myta zakończone",
   "calc_shipper_etruck_after_value": "od 07/2031 post-window {toll} ct/km (wrażliwość)",
   "calc_shipper_etruck_after_pending": "od 07/2031 post-window otwarte · wrażliwość {sens} ct/km",
-  "calc_shipper_channel_value": "goods_pot_points · bez równoległego kosztu"
+  "calc_shipper_channel_value": "goods_pot_points · bez równoległego kosztu",
+  "calc_note_capacity_template": " Limit przepustowości (P0-1): popyt {req} ciężarówek/dzień, obsłużono {served} ciężarówek/dzień z {cap} ekwiwalentów ciężarówki/dzień na podwójny tor (wykorzystanie {util} %, spill {spill} ciężarówek/dzień); NKI/BCR przed P0-1 (+360,6 mln € / 1,054) są nieaktualne."
 }

@@ -887,7 +887,7 @@
   "portal_btn_map": "Mappa interattiva (lotto 0 Baviera)",
   "portal_btn_paper": "Al documento di lavoro completo",
   "portal_stat_1": "Fasi di espansione e terminal",
-  "portal_stat_2": "Distribuzione nel caso di riferimento P1 onesto (DSCR 0,516 < 1,0)",
+  "portal_stat_2": "Distribuzione nel caso di riferimento P1 onesto (DSCR −0,024 < 1,0)",
   "portal_stat_3": "Lingue e test aperti",
   "portal_stake_kicker": "Accesso rapido",
   "portal_stake_title": "Quattro vie nel progetto",
@@ -920,7 +920,7 @@
   "portal_press_status": "Nota sullo stato del progetto: progetto aperto di concezione e simulazione (open source) – non una decisione politica, ma una base di discussione verificabile.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Norimberga e A3 ↔ Ratisbona",
   "portal_fact_2": "CAPEX regolare; logistica di cantiere strettamente pilot_only",
-  "portal_fact_3": "Mediana NKI (p50) nel caso all-on onesto (incluso accoppiamento settoriale), BCR 0,765 – distribuzione bloccata nel 71 % dei mondi modello",
+  "portal_fact_3": "Mediana NKI (p50) nel caso all-on onesto (limite capacità P0-1), BCR 0,472 – distribuzione bloccata nel 99,99 % dei mondi modello",
   "portal_fact_4": "Lingue, test deterministici e gate di provenienza",
   "portal_press_link_map": "Mappa interattiva",
   "portal_press_link_paper": "Documento di lavoro e viste di esportazione",
@@ -1078,5 +1078,6 @@
   "calc_shipper_etruck_inactive": "Esenzione pedaggio terminata",
   "calc_shipper_etruck_after_value": "da 07/2031 post-finestra {toll} ct/km (sensibilità)",
   "calc_shipper_etruck_after_pending": "da 07/2031 post-finestra aperto · sensibilità {sens} ct/km",
-  "calc_shipper_channel_value": "goods_pot_points · senza costo parallelo"
+  "calc_shipper_channel_value": "goods_pot_points · senza costo parallelo",
+  "calc_note_capacity_template": " Limite di capacità (P0-1): domanda {req} camion/giorno, serviti {served} camion/giorno su {cap} equivalenti camion/giorno per doppio binario (utilizzo {util} %, spill {spill} camion/giorno); NKI/BCR prima di P0-1 (+360,6 Mio. € / 1,054) sono superati."
 }

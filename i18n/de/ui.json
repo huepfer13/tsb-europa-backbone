@@ -887,7 +887,7 @@
   "portal_btn_map": "Interaktive Karte (Baulos 0 Bayern)",
   "portal_btn_paper": "Zum vollständigen Arbeitspapier",
   "portal_stat_1": "Ausbaustufen & Terminals",
-  "portal_stat_2": "Ausschüttung im ehrlichen P1-Referenzfall (DSCR 0,516 < 1,0)",
+  "portal_stat_2": "Ausschüttung im ehrlichen P1-Referenzfall (DSCR −0,024 < 1,0)",
   "portal_stat_3": "Sprachen & offene Tests",
   "portal_stake_kicker": "Schnelleinstieg",
   "portal_stake_title": "Vier Wege in das Projekt",
@@ -920,7 +920,7 @@
   "portal_press_status": "Hinweis zum Projektstatus: Offenes Konzept- und Simulationsprojekt (Open Source) – kein politischer Beschluss, sondern eine nachrechenbare Diskussionsgrundlage.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Nürnberg und A3 ↔ Regensburg",
   "portal_fact_2": "Regel-CAPEX; Baulogistik strikt pilot_only",
-  "portal_fact_3": "NKI-Median (p50) im ehrlichen All-on-Fall (inkl. Sektorkopplung), BCR 0,765 – Verteilung in 71 % der Modellwelten gesperrt",
+  "portal_fact_3": "NKI-Median (p50) im ehrlichen All-on-Fall (kapazitätsgedeckelt P0-1), BCR 0,472 – Verteilung in 99,99 % der Modellwelten gesperrt",
   "portal_fact_4": "Sprachen, deterministische Tests & Provenance-Gate",
   "portal_press_link_map": "Interaktive Karte",
   "portal_press_link_paper": "Arbeitspapier & Exportansichten",
@@ -1078,5 +1078,6 @@
   "calc_shipper_etruck_inactive": "Mautbefreiung beendet",
   "calc_shipper_etruck_after_value": "ab 07/2031 Post-Window {toll} ct/km (Sensitivität)",
   "calc_shipper_etruck_after_pending": "ab 07/2031 Post-Window offen · Sensitivität {sens} ct/km",
-  "calc_shipper_channel_value": "goods_pot_points · ohne Parallelexpense"
+  "calc_shipper_channel_value": "goods_pot_points · ohne Parallelexpense",
+  "calc_note_capacity_template": " Kapazitätsdeckel (P0-1): Wunschmenge {req} LKW/Tag, bedient {served} LKW/Tag von {cap} LKW-Äq./Tag je Doppelspur (Auslastung {util} %, Spill {spill} LKW/Tag); NKI/BCR vor P0-1 (+360,6 Mio. € / 1,054) sind überholt."
 }

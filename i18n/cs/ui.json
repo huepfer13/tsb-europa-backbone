@@ -887,7 +887,7 @@
   "portal_btn_map": "Interaktivní mapa (stavební úsek 0 Bavorsko)",
   "portal_btn_paper": "K úplnému pracovnímu dokumentu",
   "portal_stat_1": "Etapy výstavby a terminály",
-  "portal_stat_2": "Výplata v poctivém referenčním případě P1 (DSCR 0,516 < 1,0)",
+  "portal_stat_2": "Výplata v poctivém referenčním případě P1 (DSCR −0,024 < 1,0)",
   "portal_stat_3": "Jazyky a otevřené testy",
   "portal_stake_kicker": "Rychlý vstup",
   "portal_stake_title": "Čtyři cesty do projektu",
@@ -920,7 +920,7 @@
   "portal_press_status": "Poznámka ke stavu projektu: otevřený koncepční a simulační projekt (open source) – nikoli politické rozhodnutí, ale ověřitelný podklad pro diskusi.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Norimberk a A3 ↔ Řezno",
   "portal_fact_2": "Pravidelný CAPEX; stavební logistika striktně pilot_only",
-  "portal_fact_3": "Medián NKI (p50) v poctivém případě all-on (včetně sektorového propojení), BCR 0,765 – rozdělení zablokováno v 71 % modelových světů",
+  "portal_fact_3": "Medián NKI (p50) v poctivém případě all-on (kapacitní limit P0-1), BCR 0,472 – rozdělení zablokováno v 99,99 % modelových světů",
   "portal_fact_4": "Jazyky, deterministické testy a provenance gate",
   "portal_press_link_map": "Interaktivní mapa",
   "portal_press_link_paper": "Pracovní dokument a exportní pohledy",
@@ -1078,5 +1078,6 @@
   "calc_shipper_etruck_inactive": "Osvobození od mýta skončilo",
   "calc_shipper_etruck_after_value": "od 07/2031 post-window {toll} ct/km (citlivost)",
   "calc_shipper_etruck_after_pending": "od 07/2031 post-window otevřeno · citlivost {sens} ct/km",
-  "calc_shipper_channel_value": "goods_pot_points · bez paralelního nákladu"
+  "calc_shipper_channel_value": "goods_pot_points · bez paralelního nákladu",
+  "calc_note_capacity_template": " Kapacitní limit (P0-1): poptávka {req} kamionů/den, obslouženo {served} kamionů/den z {cap} ekvivalentů kamionu/den na dvojitou kolej (využití {util} %, spill {spill} kamionů/den); NKI/BCR před P0-1 (+360,6 mil. € / 1,054) jsou překonány."
 }

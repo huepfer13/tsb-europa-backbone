@@ -430,7 +430,10 @@
           fnpv: fmt(fin.fnpvC, 1), gap: fmt(fin.fundingGapMioEur, 1), gapPct: fmt(fin.fundingGapPct, 1)
         });
       }
-      res.note.textContent = noteBase + honestText + tcoText + passengerGap + muText + finText;
+      var capText = tr('calc_note_capacity_template', ' Kapazitätsdeckel (P0-1): Wunschmenge {req} LKW/Tag, bedient {served} LKW/Tag von {cap} LKW-Äq./Tag je Doppelspur (Auslastung {util} %, Spill {spill} LKW/Tag); NKI/BCR vor P0-1 (+360,6 Mio. € / 1,054) sind überholt.', {
+        req: fmt(r.gross.requestedLkwPerDay, 0), served: fmt(r.gross.servedLkwPerDay, 0), cap: fmt(r.gross.effectiveCapacityLkwPerDay, 0), util: fmt(r.gross.capacityUtilizationPct, 1), spill: fmt(r.gross.spilledLkwPerDay, 0)
+      });
+      res.note.textContent = noteBase + honestText + tcoText + passengerGap + muText + finText + capText;
     }
     if (!inputs.capex.dataset.bound) {
       Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });
