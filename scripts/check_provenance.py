@@ -304,12 +304,22 @@ def main() -> int:
                     errors.append(f"Chart-Gate: unerwartete SVG-Dateien in assets/charts: {sorted(extras)}")
         except Exception as exc:
             errors.append(f"Chart-Gate: Fehler beim Pruefen der Chart-Artefakte: {exc}")
-    # P0-4: Geometrie-Laengendeltas als Warnung melden (ohne blinde Korrektur)
+    # B1: getrennte Laengenfuehrung nominal / DEM-Profil / MSF; Deltas nur bei Schwellwert-Überschreitung
+    msf = (routes.get("geometry_baselines") or {}).get("msf_corridor_km")
+    if msf != 3720.0:
+        errors.append("B1: route_variants.geometry_baselines.msf_corridor_km muss 3720.0 sein")
     for v in (routes.get("variants") or []):
-        if isinstance(v, dict) and v.get("geometry_length_km") is not None and v.get("length_km") is not None:
-            delta = round(float(v["geometry_length_km"]) - float(v["length_km"]), 2)
-            if abs(delta) > 0.05:
-                warnings.append(f"Geometrie-Delta {v.get('id')}: geometry_length_km {v['geometry_length_km']} vs. length_km {v['length_km']} (Delta {delta:+.2f} km; Skizze ohne DEM/GIS)")
+        if not isinstance(v, dict):
+            continue
+        nominal = v.get("nominal_length_km", v.get("length_km"))
+        dem = v.get("dem_profile_length_km")
+        if v.get("dem_gis_validated") is True and dem is None:
+            errors.append(f"B1: {v.get('id')} dem_gis_validated=true ohne dem_profile_length_km")
+        if dem is not None and nominal is not None:
+            delta = float(dem) - float(nominal)
+            pct = abs(delta) / float(nominal) * 100 if nominal else 0
+            if abs(delta) > 5.0 or pct > 5.0:
+                warnings.append(f"DEM-Geometrie-Delta {v.get('id')}: dem_profile_length_km {dem} vs. nominal {nominal} (Delta {delta:+.2f} km / {pct:.1f} %)")
     h2a = routes.get("h2_assessment") or {}
     if h2a.get("hypothesis_status") != "open_research_question" or h2a.get("physical_validation") != "unvalidated":
         errors.append("P0-4: route_variants.h2_assessment muss H2 als offene Forschungsfrage/unvalidierte Design-Annahme markieren")

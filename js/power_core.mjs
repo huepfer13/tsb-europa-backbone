@@ -2041,6 +2041,25 @@ function physicalTsbCorridorKm(edges, stageNum) {
   return { physicalKm: round(physical, 6), rawSumKm: round(rawSum, 6), activeEdges: active.length, mstEdges: used };
 }
 
+function deriveTrafficCoupling(trafficState, costModel) {
+  const capCfg = (costModel && costModel.calculator && costModel.calculator.capacity_coupling) || {};
+  const cap = num(capCfg.edge_capacity_trucks_per_day, 5760) * Math.max(1, num(capCfg.tracks, 1)) * Math.max(0, num(capCfg.availability_factor, 1));
+  const reserveRef = { reserve_lkw_per_day: 627, corridor_lkw_per_day: 12508, reserve_share_pct: round(627 / 12508 * 100, 6) };
+  if (!trafficState) {
+    return Object.assign({ mode: 'uncoupled_stub', capacity_lkw_per_day: cap, requested_lkw_per_day: null, served_lkw_per_day: null, spilled_lkw_per_day: null, coupled_traffic_proof_available: false }, reserveRef);
+  }
+  const tc = trafficState.trafficCoupling || {};
+  const requested = num(tc.requested_lkw_per_day !== undefined ? tc.requested_lkw_per_day : trafficState.requestedLkwPerDay, 10850);
+  const served = Math.min(requested, cap);
+  return Object.assign({
+    mode: 'coupled_traffic_state', capacity_lkw_per_day: cap,
+    requested_lkw_per_day: round(requested, 6), served_lkw_per_day: round(served, 6),
+    spilled_lkw_per_day: round(Math.max(0, requested - served), 6),
+    capacity_utilization_pct: cap > 0 ? round(served / cap * 100, 6) : null,
+    coupled_traffic_proof_available: true
+  }, reserveRef);
+}
+
 function computeWelfare(run, flags, ctx, costModel, metrics, faultInjection) {
   const fi = faultInjection ? String(faultInjection) : null;
   const horizon = Math.max(1, num(ctx.options && ctx.options.horizonYears,
@@ -2426,7 +2445,8 @@ export function computePowerSimulation({
       self_supply_pct: runs[key].run.kpis.selfSupplyPct
     }, w);
   });
-  const welfareTrafficMode = trafficState ? 'traffic_state' : 'uncoupled_stub';
+  const trafficCoupling = deriveTrafficCoupling(trafficState, costModel);
+  const welfareTrafficMode = trafficCoupling.mode === 'coupled_traffic_state' ? 'traffic_state' : 'uncoupled_stub';
   const W0 = counterfactuals.baseline.welfare_meur;
   const Wtsb = counterfactuals.tsb_only.welfare_meur;
   const Whvdc = counterfactuals.hvdc_only.welfare_meur;
@@ -2484,8 +2504,9 @@ export function computePowerSimulation({
     schema_version: '2.0',
     title: 'Signed Present-Value Cost Ledger (Mio. €)',
     welfare_traffic_mode: welfareTrafficMode,
+    traffic_coupling: trafficCoupling,
     headline_coupling_rent_eur: null,
-    physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub',
+    physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub' && trafficCoupling.coupled_traffic_proof_available === true,
     unit: 'Mio. € (Barwert, konsistenter Horizont/Diskontsatz je Lauf)',
     boundary: {
       horizon_years: counterfactuals.joint.ledger.horizon_years,
@@ -2640,8 +2661,9 @@ export function computePowerSimulation({
     dW_syn: coupling_rent,
     coupling_rent_meur: coupling_rent,
     welfare_traffic_mode: welfareTrafficMode,
+    traffic_coupling: trafficCoupling,
     headline_coupling_rent_eur: null,
-    physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub',
+    physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub' && trafficCoupling.coupled_traffic_proof_available === true,
     coupling_rent: coupling_rent,
     couplingRentMioEur: coupling_rent,
     coupling_rent_cost_synergy_meur: couplingCostSynergy,
@@ -2650,8 +2672,9 @@ export function computePowerSimulation({
     coupling_rent_transport_capex_residual_meur: couplingNeutralResidual,
     coupling_rent_decomposition_residual_meur: couplingDecompositionResidual,
     welfare_traffic_mode: welfareTrafficMode,
+    traffic_coupling: trafficCoupling,
     headline_coupling_rent_eur: null,
-    physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub',
+    physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub' && trafficCoupling.coupled_traffic_proof_available === true,
     cost_ledger: costLedger,
     ledger: costLedger,
     double_counting_guard: accountingGuard,

@@ -1075,3 +1075,27 @@ test('n1_reporting_distinguishes_topology_from_capacity_reserve', () => {
   assert.ok(hw.every((h) => /Modellannahme/.test(h.assumptions_status || '')));
   assert.ok(hw.every((h) => /heuristisch/i.test(h.live_damping_heuristic || '')));
 });
+
+test('v13_b1_geometry_baselines_and_highway_coverage_ledger', () => {
+  const rv = readJson('data/route_variants.json');
+  assert.equal(rv.msf_corridor_km, 3720);
+  assert.equal(rv.geometry_baselines.msf_corridor_km, 3720);
+  for (const v of rv.variants) {
+    assert.ok('nominal_length_km' in v, `${v.id}: nominal_length_km fehlt`);
+    assert.ok('dem_profile_length_km' in v, `${v.id}: dem_profile_length_km fehlt`);
+    if (v.dem_gis_validated === true) assert.ok(v.dem_profile_length_km != null);
+  }
+  const hw = readJson('data/highways.json');
+  assert.equal(hw.length, 18);
+  for (const h of hw) {
+    assert.ok(h.coverage_source && h.coverage_source.trim().length > 0, `${h.id}: coverage_source fehlt`);
+    assert.ok(['measured_damping_heuristic_mapping', 'model_extrapolation'].includes(h.coverage_mode), `${h.id}: coverage_mode`);
+    assert.ok(Array.isArray(h.damping_sensitivity_band_pct));
+  }
+  assert.equal(hw.filter((h) => h.coverage_mode === 'measured_damping_heuristic_mapping').length, 9);
+  assert.equal(hw.filter((h) => h.coverage_mode === 'model_extrapolation').length, 9);
+  const res = runStage(5);
+  assert.equal(res.live_damping_semantics.measured_corridors, 9);
+  assert.equal(res.live_damping_semantics.extrapolated_corridors, 9);
+  assert.deepEqual(res.live_damping_semantics.extrapolation_sensitivity_band_pct, [-15, 15]);
+});

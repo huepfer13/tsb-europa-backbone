@@ -136,7 +136,10 @@
       ],
       "geology_advantage": "Bündelung entlang A17/D8 – geringstes geologisches Risiko, aber Umweg; 250 m Radius.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 250
+      "min_radius_used_m": 250,
+      "nominal_length_km": 150.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     },
     {
       "id": "P1-B",
@@ -274,7 +277,9 @@
       "gradient_uses_10pct": true,
       "geometry_status": "illustrative_contour_sketch_without_dem_gis",
       "dem_gis_validated": false,
-      "h2_status": "unvalidated_design_assumption"
+      "h2_status": "unvalidated_design_assumption",
+      "nominal_length_km": 132.0,
+      "dem_profile_length_km": null
     },
     {
       "id": "P1-C",
@@ -348,7 +353,10 @@
       "model_assumptions": [],
       "geology_advantage": "Konventionelle Schienen-NBS mit etwa 30 km Erzgebirgsbasistunnel; erzwingt gerade Linienführung (3.000 m Radius).",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 3000
+      "min_radius_used_m": 3000,
+      "nominal_length_km": 131.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     },
     {
       "id": "P2-A",
@@ -430,7 +438,10 @@
       ],
       "geology_advantage": "Bündelung entlang A6/D5 – robuste Linienführung, 220 m Radius; keine Tunnelvermeidung gegenüber C.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 220
+      "min_radius_used_m": 220,
+      "nominal_length_km": 282.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     },
     {
       "id": "P2-B",
@@ -580,7 +591,9 @@
       "gradient_uses_10pct": true,
       "geometry_status": "illustrative_contour_sketch_without_dem_gis",
       "dem_gis_validated": false,
-      "h2_status": "unvalidated_design_assumption"
+      "h2_status": "unvalidated_design_assumption",
+      "nominal_length_km": 254.0,
+      "dem_profile_length_km": null
     },
     {
       "id": "P2-C",
@@ -656,7 +669,10 @@
       ],
       "geology_advantage": "Konventionelle Schienen-NBS/ABS mit 35 km Tunnel; 3.000 m Radius, lange Bauzeit.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 3000
+      "min_radius_used_m": 3000,
+      "nominal_length_km": 295.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     },
     {
       "id": "P3-A",
@@ -734,7 +750,10 @@
       ],
       "geology_advantage": "Bündelung entlang A6/A81 – geringstes Eingriffsrisiko, 220 m Radius.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 220
+      "min_radius_used_m": 220,
+      "nominal_length_km": 205.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     },
     {
       "id": "P3-B",
@@ -872,7 +891,9 @@
       "gradient_uses_10pct": true,
       "geometry_status": "illustrative_contour_sketch_without_dem_gis",
       "dem_gis_validated": false,
-      "h2_status": "unvalidated_design_assumption"
+      "h2_status": "unvalidated_design_assumption",
+      "nominal_length_km": 184.0,
+      "dem_profile_length_km": null
     },
     {
       "id": "P3-C",
@@ -948,7 +969,10 @@
       ],
       "geology_advantage": "Konventionelle Referenz aus 6-streifigem Autobahnausbau und Schienenausbau; 250 m Radius, keine Tunnel.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 250
+      "min_radius_used_m": 250,
+      "nominal_length_km": 205.0,
+      "dem_profile_length_km": null,
+      "dem_gis_validated": false
     }
   ],
   "source_ids": [
@@ -1247,5 +1271,15 @@
     "gis_used": false,
     "variant_b_label": "illustrative_contour_sketch_without_dem_gis",
     "length_delta_note": "Differenzen zwischen geometry_length_km (Haversine-Polylinie) und angegebener length_km werden in scripts/check_provenance.py als Warnung ausgewiesen."
+  },
+  "msf_corridor_km": 3720.0,
+  "geometry_baselines": {
+    "status": "[Modellannahme] Getrennte Laengenfuehrung: nominal_length_km (Planungsannahme), dem_profile_length_km (nur aus verifiziertem DEM/GIS-Profil, sonst null) und msf_corridor_km (eindeutige physische Trasse, P0-3).",
+    "nominal_length_field": "nominal_length_km",
+    "dem_profile_length_field": "dem_profile_length_km",
+    "msf_corridor_km": 3720.0,
+    "dem_gis_validated_requires_profile": true,
+    "delta_warn_threshold_km": 5.0,
+    "delta_warn_threshold_pct": 5.0
   }
 }

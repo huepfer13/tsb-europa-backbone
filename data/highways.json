@@ -34,7 +34,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "measured_damping_heuristic_mapping",
+    "coverage_source": "Autobahn-API Live-Snapshot (13 DE-Autobahnen, data/live_snapshot.json), heuristische Korridorzuordnung",
+    "damping_sensitivity_band_pct": [
+      0.0,
+      0.0
+    ]
   },
   {
     "id": "MW2",
@@ -67,7 +73,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "measured_damping_heuristic_mapping",
+    "coverage_source": "Autobahn-API Live-Snapshot (13 DE-Autobahnen, data/live_snapshot.json), heuristische Korridorzuordnung",
+    "damping_sensitivity_band_pct": [
+      0.0,
+      0.0
+    ]
   },
   {
     "id": "MW3",
@@ -104,7 +116,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "measured_damping_heuristic_mapping",
+    "coverage_source": "Autobahn-API Live-Snapshot (13 DE-Autobahnen, data/live_snapshot.json), heuristische Korridorzuordnung",
+    "damping_sensitivity_band_pct": [
+      0.0,
+      0.0
+    ]
   },
   {
     "id": "MW4",
@@ -145,7 +163,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "measured_damping_heuristic_mapping",
+    "coverage_source": "Autobahn-API Live-Snapshot (13 DE-Autobahnen, data/live_snapshot.json), heuristische Korridorzuordnung",
+    "damping_sensitivity_band_pct": [
+      0.0,
+      0.0
+    ]
   },
   {
     "id": "MW5",
@@ -190,7 +214,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "measured_damping_heuristic_mapping",
+    "coverage_source": "Autobahn-API Live-Snapshot (13 DE-Autobahnen, data/live_snapshot.json), heuristische Korridorzuordnung",
+    "damping_sensitivity_band_pct": [
+      0.0,
+      0.0
+    ]
   },
   {
     "id": "MW6",
@@ -227,7 +257,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "measured_damping_heuristic_mapping",
+    "coverage_source": "Autobahn-API Live-Snapshot (13 DE-Autobahnen, data/live_snapshot.json), heuristische Korridorzuordnung",
+    "damping_sensitivity_band_pct": [
+      0.0,
+      0.0
+    ]
   },
   {
     "id": "MW7",
@@ -260,7 +296,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "measured_damping_heuristic_mapping",
+    "coverage_source": "Autobahn-API Live-Snapshot (13 DE-Autobahnen, data/live_snapshot.json), heuristische Korridorzuordnung",
+    "damping_sensitivity_band_pct": [
+      0.0,
+      0.0
+    ]
   },
   {
     "id": "MW8",
@@ -301,7 +343,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "measured_damping_heuristic_mapping",
+    "coverage_source": "Autobahn-API Live-Snapshot (13 DE-Autobahnen, data/live_snapshot.json), heuristische Korridorzuordnung",
+    "damping_sensitivity_band_pct": [
+      0.0,
+      0.0
+    ]
   },
   {
     "id": "MW9",
@@ -338,7 +386,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "measured_damping_heuristic_mapping",
+    "coverage_source": "Autobahn-API Live-Snapshot (13 DE-Autobahnen, data/live_snapshot.json), heuristische Korridorzuordnung",
+    "damping_sensitivity_band_pct": [
+      0.0,
+      0.0
+    ]
   },
   {
     "id": "MW10",
@@ -375,7 +429,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "model_extrapolation",
+    "coverage_source": "[Modellannahme] keine eigene Zaehlstelle; Extrapolation aus Nachbarkorridoren",
+    "damping_sensitivity_band_pct": [
+      -15.0,
+      15.0
+    ]
   },
   {
     "id": "MW11",
@@ -408,7 +468,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "model_extrapolation",
+    "coverage_source": "[Modellannahme] keine eigene Zaehlstelle; Extrapolation aus Nachbarkorridoren",
+    "damping_sensitivity_band_pct": [
+      -15.0,
+      15.0
+    ]
   },
   {
     "id": "MW12",
@@ -441,7 +507,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "model_extrapolation",
+    "coverage_source": "[Modellannahme] keine eigene Zaehlstelle; Extrapolation aus Nachbarkorridoren",
+    "damping_sensitivity_band_pct": [
+      -15.0,
+      15.0
+    ]
   },
   {
     "id": "MW13",
@@ -482,7 +554,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "model_extrapolation",
+    "coverage_source": "[Modellannahme] keine eigene Zaehlstelle; Extrapolation aus Nachbarkorridoren",
+    "damping_sensitivity_band_pct": [
+      -15.0,
+      15.0
+    ]
   },
   {
     "id": "MW14",
@@ -519,7 +597,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "model_extrapolation",
+    "coverage_source": "[Modellannahme] keine eigene Zaehlstelle; Extrapolation aus Nachbarkorridoren",
+    "damping_sensitivity_band_pct": [
+      -15.0,
+      15.0
+    ]
   },
   {
     "id": "MW15",
@@ -552,7 +636,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "model_extrapolation",
+    "coverage_source": "[Modellannahme] keine eigene Zaehlstelle; Extrapolation aus Nachbarkorridoren",
+    "damping_sensitivity_band_pct": [
+      -15.0,
+      15.0
+    ]
   },
   {
     "id": "MW16",
@@ -585,7 +675,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "model_extrapolation",
+    "coverage_source": "[Modellannahme] keine eigene Zaehlstelle; Extrapolation aus Nachbarkorridoren",
+    "damping_sensitivity_band_pct": [
+      -15.0,
+      15.0
+    ]
   },
   {
     "id": "MW17",
@@ -618,7 +714,13 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "model_extrapolation",
+    "coverage_source": "[Modellannahme] keine eigene Zaehlstelle; Extrapolation aus Nachbarkorridoren",
+    "damping_sensitivity_band_pct": [
+      -15.0,
+      15.0
+    ]
   },
   {
     "id": "MW18",
@@ -651,6 +753,12 @@
       ]
     ],
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
-    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose."
+    "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
+    "coverage_mode": "model_extrapolation",
+    "coverage_source": "[Modellannahme] keine eigene Zaehlstelle; Extrapolation aus Nachbarkorridoren",
+    "damping_sensitivity_band_pct": [
+      -15.0,
+      15.0
+    ]
   }
 ]

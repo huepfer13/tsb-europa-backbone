@@ -745,3 +745,27 @@ test('coupling_rent_rejects_overlapping_stub_as_physical_proof', () => {
   assert.equal(live.physical_coupling_proof_available, true);
   assert.ok(live.cost_ledger.runs.joint.shared_corridor_basis.active_km < live.cost_ledger.runs.joint.shared_corridor_basis.raw_edge_sum_km);
 });
+
+test('traffic_coupling_adapter_coupled_and_stub_fallback', () => {
+  const baseInput = {
+    grid: powerGrid, costModel, trafficState: null, snapshot: liveSnapshot,
+    preset: 'wind_north', contingencies: [],
+    options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+    regime: 'joint', n1Mode: 'lodf'
+  };
+  const stub = computePowerSimulation(baseInput);
+  assert.equal(stub.traffic_coupling.mode, 'uncoupled_stub');
+  assert.equal(stub.traffic_coupling.requested_lkw_per_day, null);
+  assert.equal(stub.traffic_coupling.coupled_traffic_proof_available, false);
+  assert.equal(stub.traffic_coupling.reserve_lkw_per_day, 627);
+  assert.equal(stub.traffic_coupling.corridor_lkw_per_day, 12508);
+  assert.equal(stub.traffic_coupling.capacity_lkw_per_day, 5760);
+  const traffic = { kpis: { tsbKm: 150 }, trafficCoupling: { requested_lkw_per_day: 10850 } };
+  const coupled = computePowerSimulation({ ...baseInput, trafficState: traffic });
+  assert.equal(coupled.traffic_coupling.mode, 'coupled_traffic_state');
+  assert.equal(coupled.traffic_coupling.requested_lkw_per_day, 10850);
+  assert.equal(coupled.traffic_coupling.served_lkw_per_day, 5760);
+  assert.equal(coupled.traffic_coupling.spilled_lkw_per_day, 5090);
+  assert.equal(coupled.traffic_coupling.coupled_traffic_proof_available, true);
+  assert.equal(coupled.physical_coupling_proof_available, true);
+});
