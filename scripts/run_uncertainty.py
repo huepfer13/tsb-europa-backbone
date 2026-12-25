@@ -324,27 +324,41 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     revenue = base_rev * (1.0 + take_or_pay_uplift_pct / 100.0) + pv_rev + fiber_rev + hvdc_lease
     surplus = revenue - opex
     payback = net / surplus if surplus > 0 else None
-    tco = net + calc["horizon_years"] * opex - calc["horizon_years"] * (pv_rev + fiber_rev)
-    co2_t = trips * length * calc["co2_saved_t_per_truck_km"]
-    annual_benefit = trips * length * (calc["co2_saved_t_per_truck_km"] * v["co2_price_eur_per_t"] + calc["external_cost_saved_eur_per_truck_km"]) / 1e6
+    fleet_cfg = calc.get("fleet_and_recapex") or {}
+    fleet_capex = float(fleet_cfg.get("fleet_capex_mio_eur", float(fleet_cfg.get("fleet_units_base", 500)) * float(fleet_cfg.get("fleet_unit_cost_mio_eur", 0.6))))
+    ctrl_share = float(fleet_cfg.get("control_power_electronics_share_infra_capex", 0.10))
+    stator_share = float(fleet_cfg.get("stator_components_share_infra_capex", 0.08))
+    recapex_undisc = 3.0 * fleet_capex + (2.0 * ctrl_share + stator_share) * gross
     r = v["discount_rate"]
-    pv_factor = (1 - (1 + r) ** (-calc["horizon_years"])) / r
+    recapex_disc = fleet_capex + (fleet_capex + ctrl_share * gross) / ((1 + r) ** 20) + (fleet_capex + ctrl_share * gross) / ((1 + r) ** 40) + (stator_share * gross) / ((1 + r) ** 30)
+    horizon = calc["horizon_years"]
+    # TCO inkl. Flotte/Re-CAPEX; private PV-/Fiber-Erloese werden NICHT abgezogen.
+    tco = net + fleet_capex + horizon * opex + recapex_undisc
+    co2_t = trips * length * float(v.get("co2_saved_t_per_truck_km", calc["co2_saved_t_per_truck_km"]))
+    co2_factor = float(v.get("co2_saved_t_per_truck_km", calc["co2_saved_t_per_truck_km"]))
+    ext_factor = float(v.get("external_cost_eur_per_truck_km", calc["external_cost_saved_eur_per_truck_km"]))
+    annual_benefit = trips * length * (co2_factor * v["co2_price_eur_per_t"] + ext_factor) / 1e6
+    annual_benefit_noext = trips * length * (co2_factor * v["co2_price_eur_per_t"]) / 1e6
+    pv_factor = (1 - (1 + r) ** (-horizon)) / r
     pv_benefits = annual_benefit * pv_factor
+    pv_benefits_noext = annual_benefit_noext * pv_factor
     pv_costs = net + opex * pv_factor
     nki = pv_benefits - pv_costs
     bcr = pv_benefits / pv_costs if pv_costs > 0 else None
+    nki_without_external = pv_benefits_noext - pv_costs
+    bcr_without_external = pv_benefits_noext / pv_costs if pv_costs > 0 else None
 
-    # Symmetrisch diskontierter TCO-Vergleich: TSB und Bahnreferenz mit demselben Diskontsatz r.
+    # Infrastruktur-Lebenszykluskosten-Vergleich: NBS-Basis 5.600 Mio. EUR (Risiko-Max 8.000; Mittel 6.800 Sensitivitaet).
     rail_ref = calc["rail_reference"]
-    rail_capex = float(rail_ref.get("capex_base_mio_eur", 6800.0))
+    rail_capex = float(rail_ref.get("capex_base_mio_eur", 5600.0))
     rail_opex_annual = rail_capex * float(rail_ref.get("opex_pct_capex", 4.5)) / 100.0
     if rail_ref.get("tco_60_mio_eur"):
-        derived_annual = (float(rail_ref["tco_60_mio_eur"]) - rail_capex) / calc["horizon_years"]
+        derived_annual = (float(rail_ref["tco_60_mio_eur"]) - rail_capex) / horizon
         if derived_annual > 0:
             rail_opex_annual = derived_annual
-    tco_tsb_discounted = net + opex * pv_factor - (pv_rev + fiber_rev) * pv_factor
+    tco_tsb_discounted = net + fleet_capex + opex * pv_factor + recapex_disc
     tco_rail_discounted = rail_capex + rail_opex_annual * pv_factor
-    tco_rail_60 = rail_capex + rail_opex_annual * calc["horizon_years"]
+    tco_rail_60 = rail_capex + rail_opex_annual * horizon
     tco_adv_discounted = tco_rail_discounted - tco_tsb_discounted
 
     honest = scen.get("honest") is True
@@ -359,7 +373,8 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
         honest_revenue = honest_toll_rev + pv_rev + fiber_rev + hvdc_lease
         honest_surplus = honest_revenue - opex
         payback = net / honest_surplus if honest_surplus > 0 else None
-        honest_benefit = honest_trips * length * (calc["co2_saved_t_per_truck_km"] * v["co2_price_eur_per_t"] + calc["external_cost_saved_eur_per_truck_km"]) / 1e6
+        honest_benefit = honest_trips * length * (co2_factor * v["co2_price_eur_per_t"] + ext_factor) / 1e6
+        honest_benefit_noext = honest_trips * length * (co2_factor * v["co2_price_eur_per_t"]) / 1e6
         curve = _construction_curve(scen)
         construction = scen.get("construction", True)
         n_build = len(curve) if construction else 0
@@ -374,18 +389,19 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
             t_year = n_build + year - 1 if construction else year
             pv_factor_honest += ramp_weight / ((1 + r) ** t_year)
         pv_benefits_honest = honest_benefit * pv_factor_honest
+        pv_benefits_honest_noext = honest_benefit_noext * pv_factor_honest
         pv_opex_honest = opex * pv_factor_honest
         pv_costs_honest = pv_capex_honest + pv_opex_honest
         nki = pv_benefits_honest - pv_costs_honest
         bcr = pv_benefits_honest / pv_costs_honest if pv_costs_honest > 0 else None
+        nki_without_external = pv_benefits_honest_noext - pv_costs_honest
+        bcr_without_external = pv_benefits_honest_noext / pv_costs_honest if pv_costs_honest > 0 else None
         pv_benefits = pv_benefits_honest
         pv_costs = pv_costs_honest
         annual_benefit = honest_benefit
         revenue = honest_revenue
         surplus = honest_surplus
-        # Symmetrisch diskontierter TCO im ehrlichen Modus: TSB mit Bauzeit-Kurve/OPEX ab Betriebsjahr 1,
-        # Bahnreferenz mit demselben Diskontsatz r.
-        tco_tsb_discounted = pv_capex_honest + opex * pv_factor_honest - (pv_rev + fiber_rev) * pv_factor_honest
+        tco_tsb_discounted = pv_capex_honest + fleet_capex + opex * pv_factor_honest + recapex_disc
         tco_adv_discounted = tco_rail_discounted - tco_tsb_discounted
     else:
         pv_capex_honest = net
@@ -414,6 +430,7 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
         "pv_factor": pv_factor, "pv_factor_honest": pv_factor_honest,
         "pv_capex_honest_mio_eur": pv_capex_honest,
         "nki_pv_60_mio_eur": nki, "bcr_60": bcr,
+        "nki_without_external_costs": nki_without_external, "bcr_without_external_costs": bcr_without_external,
         "honest_deduction_pct": float(scen.get("deduction_pct", scen.get("rebound_pct", 0.0))) if honest else 0.0,
         "honest_ramp_up_years": float(scen.get("ramp_up_years", 0) or 0) if honest else 0.0,
         "honest_construction_years": float(scen.get("construction_years", 0.0)) if honest else 0.0,
@@ -633,7 +650,7 @@ def main() -> int:
     scenarios_out = {}
     metric_keys = (
         "capex_net_mio_eur", "simple_payback_years", "tco_tsb_60_mio_eur", "nki_pv_60_mio_eur",
-        "bcr_60", "tco_advantage_mio_eur",
+        "bcr_60", "nki_without_external_costs", "bcr_without_external_costs", "tco_advantage_mio_eur",
         "tco_tsb_60_discounted_mio_eur", "tco_rail_60_discounted_mio_eur", "tco_advantage_discounted_mio_eur",
         "fnpv_4_mio_eur", "min_dscr", "dscr_year1", "funding_gap_pct", "funding_gap_mio_eur",
         "ebitda_year1_mio_eur", "fcfe_year1_mio_eur"
@@ -689,7 +706,7 @@ def main() -> int:
         stats = {}
         for k, vals in metrics.items():
             sv = sorted(vals)
-            digits = 3 if k in ("min_dscr", "dscr_year1", "bcr_60") else 1
+            digits = 3 if k in ("min_dscr", "dscr_year1", "bcr_60", "bcr_without_external_costs") else 1
             stats[k] = {"p10": round(pct(sv, 0.10), digits), "p50": round(pct(sv, 0.50), digits),
                         "p90": round(pct(sv, 0.90), digits), "mean": round(sum(vals) / n, digits)}
         stats["simple_payback_years"]["share_not_amortizable"] = round(not_amortizable / n, 4)

@@ -920,7 +920,7 @@
   "portal_press_status": "Poznámka ke stavu projektu: otevřený koncepční a simulační projekt (open source) – nikoli politické rozhodnutí, ale ověřitelný podklad pro diskusi.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Norimberk a A3 ↔ Řezno",
   "portal_fact_2": "Pravidelný CAPEX; stavební logistika striktně pilot_only",
-  "portal_fact_3": "Medián NKI (p50) v poctivém případě all-on (kapacitní limit P0-1), BCR 0,472 – rozdělení zablokováno v 99,99 % modelových světů",
+  "portal_fact_3": "Medián NKI (p50) v poctivém případě all-on (kapacitní limit, P0-3): −6 089 mil. € s / −7 173 mil. € bez externích nákladů; BCR 0,313 / 0,193 – rozdělení zablokováno v 100 % modelových světů",
   "portal_fact_4": "Jazyky, deterministické testy a provenance gate",
   "portal_press_link_map": "Interaktivní mapa",
   "portal_press_link_paper": "Pracovní dokument a exportní pohledy",
@@ -1020,7 +1020,7 @@
   "calc_res_honest_nki": "NKI poctivě (mil. €)",
   "calc_res_honest_bcr": "BCR poctivě (přínosy / náklady)",
   "calc_note_honest_template": " Poctivý režim: odpočet {ded} % (reference stupně 9 vč. rebound), výstavba {years} let, NKI {nki} mil. €, BCR {bcr}.",
-  "calc_note_tco_template": " Diskontované TCO (1,8 %): TSB {tsb} mil. € vs železnice {rail} mil. € = výhoda +{adv} mld. € (nediskontovaně +{advUnd} mld. €); symetrická citlivost OPEX 2,2 % vs 2,2 % p.a. = +{sym} mld. €.",
+  "calc_note_tco_template": " Srovnání nákladů životního cyklu infrastruktury (1,8 %, základ NBS 5 600 mil. €, vč. flotily/Re-CAPEX, bez přínosů cestujících): TSB {tsb} mil. € vs. železnice {rail} mil. € = rozdíl +{adv} mld. € (nediskontováno +{advUnd} mld. €); symetrická citlivost OPEX 2,2 % vs. 2,2 % p.a. = +{sym} mld. €.",
   "calc_note_passenger_gap": " Hranice srovnání: přínosy osobní železniční dopravy (NBS Drážďany–Praha) nejsou v této nákladní kalkulačce zahrnuty; srovnání TCO není úplným hodnocením železnice.",
   "toc_related_work": "Stav výzkumu",
   "popup_unclassified": "no_data / neklasifikováno",
@@ -1080,5 +1080,6 @@
   "calc_shipper_etruck_after_pending": "od 07/2031 post-window otevřeno · citlivost {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · bez paralelního nákladu",
   "calc_note_capacity_template": " Kapacitní limit (P0-1): poptávka {req} kamionů/den, obslouženo {served} kamionů/den z {cap} ekvivalentů kamionu/den na dvojitou kolej (využití {util} %, spill {spill} kamionů/den); NKI/BCR před P0-1 (+360,6 mil. € / 1,054) jsou překonány.",
-  "calc_note_energy_template": " Energie/OPEX (P0-2): roční potřeba {demand} GWh, výnos PV {pv} GWh (pokrytí {cov} %, unverified_annual_ratio), náklady na elektřinu {ecost} mil. €/rok vs. OPEX {opex} mil. €/rok (hrubý CAPEX; energie > OPEX: {exceeds}); aktivní multi-utility CAPEX {capex} mil. € (PV/baterie/síť/optika)."
+  "calc_note_energy_template": " Energie/OPEX (P0-2): roční potřeba {demand} GWh, výnos PV {pv} GWh (pokrytí {cov} %, unverified_annual_ratio), náklady na elektřinu {ecost} mil. €/rok vs. OPEX {opex} mil. €/rok (hrubý CAPEX; energie > OPEX: {exceeds}); aktivní multi-utility CAPEX {capex} mil. € (PV/baterie/síť/optika).",
+  "calc_note_nki_split_template": " Rozdělení NKI (P0-3): s externími náklady {withExt} mil. € (BCR {bcr}) / bez externích nákladů {withoutExt} mil. € (BCR {bcrNoExt}) – částečný screeningový výpočet, nikoli plná CBA BVWP."
 }

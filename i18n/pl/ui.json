@@ -920,7 +920,7 @@
   "portal_press_status": "Uwaga o statusie projektu: otwarty projekt koncepcyjny i symulacyjny (open source) – nie decyzja polityczna, lecz weryfikowalna podstawa do dyskusji.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Norymberga i A3 ↔ Ratyzbona",
   "portal_fact_2": "Regularny CAPEX; logistyka budowy ściśle pilot_only",
-  "portal_fact_3": "Mediana NKI (p50) w uczciwym przypadku all-on (limit przepustowości P0-1), BCR 0,472 – podział zablokowany w 99,99 % światów modelowych",
+  "portal_fact_3": "Mediana NKI (p50) w uczciwym przypadku all-on (limit przepustowości, P0-3): −6 089 mln € z / −7 173 mln € bez kosztów zewnętrznych; BCR 0,313 / 0,193 – podział zablokowany w 100 % światów modelowych",
   "portal_fact_4": "Języki, testy deterministyczne i brama provenance",
   "portal_press_link_map": "Interaktywna mapa",
   "portal_press_link_paper": "Dokument roboczy i widoki eksportu",
@@ -1020,7 +1020,7 @@
   "calc_res_honest_nki": "NKI uczciwe (mln €)",
   "calc_res_honest_bcr": "BCR uczciwe (korzyści / koszty)",
   "calc_note_honest_template": " Tryb uczciwy: odliczenie {ded} % (referencja etapu 9 z rebound), budowa {years} lat, NKI {nki} mln €, BCR {bcr}.",
-  "calc_note_tco_template": " Zdyskontowane TCO (1,8 %): TSB {tsb} mln € vs kolej {rail} mln € = przewaga +{adv} mld € (bez dyskonta +{advUnd} mld €); symetryczna wrażliwość OPEX 2,2 % vs 2,2 % p.a. = +{sym} mld €.",
+  "calc_note_tco_template": " Porównanie kosztów cyklu życia infrastruktury (1,8 %, baza NBS 5 600 mln €, z flotą/Re-CAPEX, bez korzyści pasażerskich): TSB {tsb} mln € vs. kolej {rail} mln € = różnica +{adv} mld € (bez dyskontowania +{advUnd} mld €); symetryczna wrażliwość OPEX 2,2 % vs. 2,2 % p.a. = +{sym} mld €.",
   "calc_note_passenger_gap": " Granica porównania: korzyści przewozów pasażerskich (NBS Drezno–Praga) nie są uwzględnione w kalkulatorze towarowym; porównanie TCO nie jest pełną oceną kolei.",
   "toc_related_work": "Stan badań",
   "popup_unclassified": "no_data / niesklasyfikowane",
@@ -1080,5 +1080,6 @@
   "calc_shipper_etruck_after_pending": "od 07/2031 post-window otwarte · wrażliwość {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · bez równoległego kosztu",
   "calc_note_capacity_template": " Limit przepustowości (P0-1): popyt {req} ciężarówek/dzień, obsłużono {served} ciężarówek/dzień z {cap} ekwiwalentów ciężarówki/dzień na podwójny tor (wykorzystanie {util} %, spill {spill} ciężarówek/dzień); NKI/BCR przed P0-1 (+360,6 mln € / 1,054) są nieaktualne.",
-  "calc_note_energy_template": " Energia/OPEX (P0-2): zapotrzebowanie roczne {demand} GWh, produkcja PV {pv} GWh (pokrycie {cov} %, unverified_annual_ratio), koszt energii {ecost} mln €/rok vs. OPEX {opex} mln €/rok (CAPEX brutto; energia > OPEX: {exceeds}); aktywny CAPEX multi-utility {capex} mln € (PV/bateria/sieć/światłowód)."
+  "calc_note_energy_template": " Energia/OPEX (P0-2): zapotrzebowanie roczne {demand} GWh, produkcja PV {pv} GWh (pokrycie {cov} %, unverified_annual_ratio), koszt energii {ecost} mln €/rok vs. OPEX {opex} mln €/rok (CAPEX brutto; energia > OPEX: {exceeds}); aktywny CAPEX multi-utility {capex} mln € (PV/bateria/sieć/światłowód).",
+  "calc_note_nki_split_template": " Podział NKI (P0-3): z kosztami zewnętrznymi {withExt} mln € (BCR {bcr}) / bez kosztów zewnętrznych {withoutExt} mln € (BCR {bcrNoExt}) – częściowe obliczenie przesiewowe, nie pełna NKA BVWP."
 }

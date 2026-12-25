@@ -716,3 +716,32 @@ test('pv_energy_value_excluded_from_welfare_core', () => {
   assert.equal(res.double_counting_guard.invariants.private_revenue_not_in_welfare, true);
   assert.equal(joint.pv_basis.included_in_welfare_core, false);
 });
+
+test('coupling_rent_rejects_overlapping_stub_as_physical_proof', () => {
+  const baseInput = {
+    grid: powerGrid, costModel, trafficState: null, snapshot: liveSnapshot,
+    preset: 'wind_north', contingencies: [],
+    options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+    regime: 'joint', n1Mode: 'lodf'
+  };
+  const stub = computePowerSimulation(baseInput);
+  assert.equal(stub.welfare_traffic_mode, 'uncoupled_stub');
+  assert.equal(stub.cost_ledger.welfare_traffic_mode, 'uncoupled_stub');
+  assert.equal(stub.physical_coupling_proof_available, false);
+  assert.equal(stub.headline_coupling_rent_eur, null);
+  assert.equal(stub.cost_ledger.headline_coupling_rent_eur, null);
+  const basis = stub.cost_ledger.runs.joint.shared_corridor_basis;
+  assert.equal(basis.length_mode, 'minimum_spanning_forest_physical_km');
+  assert.ok(basis.active_km < basis.raw_edge_sum_km, 'MST-Laenge muss unter der ueberlappenden Kantensumme liegen');
+  assert.ok(basis.overlap_removed_km > 0);
+  assert.equal(basis.headline_physical_proof_allowed, false);
+  assert.ok(powerGrid.shared_corridor_synergy.default_mio_eur_per_km_year <= 0.02);
+  assert.equal(powerGrid.shared_corridor_synergy.headline_coupling_rent_eur, null);
+  assert.ok(Array.isArray(powerGrid.shared_corridor_synergy.range_mio_eur_per_km_year));
+
+  const trafficWithPv = { kpis: { tsbKm: 150 }, motorways: {}, edges: {}, terminals: {} };
+  const live = computePowerSimulation({ ...baseInput, trafficState: trafficWithPv });
+  assert.equal(live.welfare_traffic_mode, 'traffic_state');
+  assert.equal(live.physical_coupling_proof_available, true);
+  assert.ok(live.cost_ledger.runs.joint.shared_corridor_basis.active_km < live.cost_ledger.runs.joint.shared_corridor_basis.raw_edge_sum_km);
+});

@@ -390,7 +390,7 @@
           ded: fmt(r.honest.deductionPct, 2), years: fmt(r.honest.constructionYears, 1), nki: fmt(r.honest.nki, 1), bcr: r.honest.bcr != null ? fmt(r.honest.bcr, 3) : '–'
         });
       }
-      var tcoText = tr('calc_note_tco_template', ' TCO diskontiert (1,8 %): TSB {tsb} Mio. € vs. Schiene {rail} Mio. € = Vorteil +{adv} Mrd. € (undiskontiert +{advUnd} Mrd. €); symmetrische OPEX-Sensitivität 2,2 % vs. 2,2 % p.a. = +{sym} Mrd. €.', {
+      var tcoText = tr('calc_note_tco_template', ' Infrastruktur-Lebenszykluskosten-Vergleich (1,8 %, NBS-Basis 5.600 Mio. €, inkl. Flotte/Re-CAPEX, ohne Personenverkehrsnutzen): TSB {tsb} Mio. € vs. Schiene {rail} Mio. € = Differenz +{adv} Mrd. € (undiskontiert +{advUnd} Mrd. €); symmetrische OPEX-Sensitivität 2,2 % vs. 2,2 % p.a. = +{sym} Mrd. €.', {
         tsb: fmt(r.tco.tsbDiscounted, 0), rail: fmt(r.tco.railDiscounted, 0), adv: fmt(r.tco.advantageDiscounted / 1000, 1), advUnd: fmt(r.tco.advantageUndiscounted / 1000, 1), sym: fmt(r.tco.advantageSymmetricOpex / 1000, 2)
       });
       var passengerGap = tr('calc_note_passenger_gap', ' Vergleichsgrenze: Der Schienen-Nutzen des Personenverkehrs (NBS Dresden–Prag) ist im Güter-Rechner nicht enthalten; der TCO-Vergleich ist keine vollständige Bahnbewertung.');
@@ -434,10 +434,13 @@
         req: fmt(r.gross.requestedLkwPerDay, 0), served: fmt(r.gross.servedLkwPerDay, 0), cap: fmt(r.gross.effectiveCapacityLkwPerDay, 0), util: fmt(r.gross.capacityUtilizationPct, 1), spill: fmt(r.gross.spilledLkwPerDay, 0)
       });
       var eb = r.energy_balance || {};
+      var nkiSplitText = tr('calc_note_nki_split_template', ' NKI-Split (P0-3): mit externen Kosten {withExt} Mio. € (BCR {bcr}) / ohne externe Kosten {withoutExt} Mio. € (BCR {bcrNoExt}) – partielle Screening-Rechnung, keine vollständige BVWP-CBA.', {
+        withExt: fmt(r.gross.nki, 1), bcr: fmt(r.gross.bcr, 3), withoutExt: fmt(r.gross.nki_without_external_costs, 1), bcrNoExt: fmt(r.gross.bcr_without_external_costs, 3)
+      });
       var energyText = tr('calc_note_energy_template', ' Energie/OPEX (P0-2): Jahresbedarf {demand} GWh, PV-Ertrag {pv} GWh (Deckung {cov} %, unverified_annual_ratio), Stromkosten {ecost} Mio. €/a vs. OPEX {opex} Mio. €/a (Brutto-CAPEX; Energie > OPEX: {exceeds}); Multi-Utility-CAPEX aktiv {capex} Mio. € (PV/Batterie/Netz/Fiber).', {
         demand: fmt((eb.total_demand_kwh_per_year || 0) / 1e6, 1), pv: fmt((eb.pv_yield_kwh_per_year || 0) / 1e6, 1), cov: fmt((eb.annual_coverage_ratio || 0) * 100, 1), ecost: fmt(eb.energy_cost_mio_eur_per_year || 0, 1), opex: fmt(eb.opex_mio_eur_per_year || 0, 1), exceeds: eb.energy_cost_exceeds_opex ? 'ja' : 'nein', capex: fmt(((r.multi_utility_capex || {}).total_active_eur || 0) / 1e6, 1)
       });
-      res.note.textContent = noteBase + honestText + tcoText + passengerGap + muText + finText + capText + energyText;
+      res.note.textContent = noteBase + honestText + nkiSplitText + tcoText + passengerGap + muText + finText + capText + energyText;
     }
     if (!inputs.capex.dataset.bound) {
       Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });

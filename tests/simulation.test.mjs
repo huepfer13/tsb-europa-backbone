@@ -398,19 +398,23 @@ test('construction_curve_and_opex_delay_in_economic_honest_mode', () => {
 
 test('M4: Diskontierter TCO-Vergleich (1,8 %) und symmetrische OPEX-Sensitivität', () => {
   const r = ECON.computeProjectEconomics(costModel, {});
-  approx(r.tco.tsbUndiscounted, 8526, 0.05);
-  approx(r.tco.railUndiscounted, 25160, 0.05);
-  approx(r.tco.advantageUndiscounted, 16634, 0.5);
-  approx(r.tco.tsbDiscounted, 6626.6, 0.2, 'TSB TCO diskontiert');
-  approx(r.tco.railDiscounted, 17971.2, 0.2, 'Bahn TCO diskontiert');
-  approx(r.tco.advantageDiscounted, 11344.6, 0.3, 'TCO-Vorteil diskontiert +11,3 Mrd. €');
-  approx(r.tco.advantageDiscounted / 1000, 11.3, 0.1);
+  approx(r.tco.tsbUndiscounted, 10755, 0.05);
+  approx(r.tco.railUndiscounted, 20720, 0.05);
+  approx(r.tco.advantageUndiscounted, 9965, 0.5);
+  approx(r.tco.tsbDiscounted, 8192.93, 0.2, 'TSB TCO diskontiert inkl. Flotte/Re-CAPEX');
+  approx(r.tco.railDiscounted, 14799.78, 0.2, 'Bahn TCO diskontiert (5.600-Mio.-Basis)');
+  approx(r.tco.advantageDiscounted, 6606.84, 0.3, 'TCO-Differenz diskontiert 6,6 Mrd. €');
+  approx(r.tco.advantageDiscounted / 1000, 6.6, 0.1);
   // Symmetrische OPEX-Sensitivität: TSB und Bahn beide mit 2,2 % p.a. (60-Jahres-Vergleich)
   approx(r.tco.symmetricOpexPct, 2.2, 1e-9);
-  approx(r.tco.advantageSymmetricOpex, 7250, 0.2, 'Symmetrische OPEX-Sensitivität 7,25 Mrd. €');
-  approx(r.tco.advantageSymmetricOpex / 1000, 7.25, 0.01);
-  approx(r.tco.railSymmetricOpex, 6800 + 60 * 6800 * 0.022, 0.01);
-  approx(r.tco.advantageSymmetricOpexDiscounted, 5634.9, 0.2);
+  approx(r.tco.advantageSymmetricOpex, 2237, 0.2, 'Symmetrische OPEX-Sensitivität');
+  approx(r.tco.railSymmetricOpex, 5600 + 60 * 5600 * 0.022, 0.01);
+  approx(r.tco.advantageSymmetricOpexDiscounted, 1904.73, 0.2);
+  assert.equal(r.tco.railBaselineCapex, 5600);
+  assert.equal(r.tco.railCapexMeanSensitivity, 6800);
+  assert.equal(r.tco.railCapexRiskMax, 8000);
+  assert.equal(r.tco.includesFleetAndRecapex, true);
+  assert.equal(r.tco.excludesPrivateRevenues, true);
   // Vergleichsgrenze Personenverkehr ist explizit in den Daten hinterlegt
   assert.ok(costModel.computed_results.discounted_tco_reference.passenger_benefit_boundary.includes('Personenverkehr'));
 });
@@ -425,7 +429,7 @@ test('M2: Einheitlicher Risikopuffer-CAPEX (4.593,75 Mio. €) in Daten, Tabelle
   approx(risk.annual_opex_mio_eur, expectedBase * 0.022, 0.01);
   approx(risk.operating_surplus_mio_eur_per_year, 78.6 - risk.annual_opex_mio_eur, 0.1);
   assert.equal(risk.simple_payback_years, null);
-  approx(risk.tco_tsb_60_mio_eur, 10657.5, 0.1);
+  approx(risk.tco_tsb_60_mio_eur, 13143.8, 0.1);
   approx(risk.nki_pv_60_mio_eur, -4573.9, 0.2);
   assert.ok(Math.abs(risk.capex_mio_eur - 4518.75) > 1);
   const corridorsP1 = costModel.corridors.find((c) => c.id === 'P1');
@@ -434,7 +438,7 @@ test('M2: Einheitlicher Risikopuffer-CAPEX (4.593,75 Mio. €) in Daten, Tabelle
   approx(allOnRisk.capex_gross_mio_eur, 4808.75, 0.001);
   approx(allOnRisk.capex_net_mio_eur, 4508.75, 0.001);
   approx(allOnRisk.annual_opex_mio_eur, 105.79, 0.01);
-  approx(allOnRisk.tco_tsb_60_mio_eur, 9299.3, 0.1);
+  approx(allOnRisk.tco_tsb_60_mio_eur, 13402.8, 0.1);
   approx(allOnRisk.nki_pv_60_mio_eur, -4661.6, 0.2);
   const allOn = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true });
   approx(allOn.gross.netCapex, 3590, 0.01);
@@ -954,4 +958,55 @@ test('energy_balance_consistent_with_served_lkw', () => {
   approx(pv.multi_utility_capex.battery_storage_eur, 120000000, 1e-3);
   approx(pv.multi_utility_capex.grid_connection_eur, 15000000, 1e-3);
   approx(pv.multi_utility_capex.total_active_eur, 210000000, 1e-3);
+});
+
+test('nki_without_external_costs_reported_and_lower_than_gross', () => {
+  const r = ECON.computeProjectEconomics(costModel, {});
+  assert.ok(Number.isFinite(r.gross.nki_without_external_costs));
+  assert.ok(Number.isFinite(r.gross.bcr_without_external_costs));
+  assert.ok(r.gross.nki_without_external_costs < r.gross.nki, 'NKI ohne externe Kosten ist niedriger');
+  assert.ok(r.gross.bcr_without_external_costs < r.gross.bcr, 'BCR ohne externe Kosten ist niedriger');
+  approx(r.gross.nki_without_external_costs, -4242.0, 0.2);
+  approx(r.gross.bcr_without_external_costs, 0.360, 0.002);
+  assert.ok(Number.isFinite(r.honest.nki_without_external_costs));
+  assert.ok(r.honest.nki_without_external_costs < r.honest.nki);
+  const cr = costModel.computed_results.p1_reference_default;
+  assert.equal(typeof cr.nki_without_external_costs, 'number');
+  assert.equal(typeof cr.bcr_without_external_costs, 'number');
+  approx(cr.nki_without_external_costs, -4242.0, 0.2);
+});
+
+test('mc_varies_external_cost_and_co2_factors', () => {
+  const cfg = readJson('config/model_runs.json');
+  for (const k of ['external_cost_eur_per_truck_km', 'co2_saved_t_per_truck_km']) {
+    assert.ok(cfg.variables[k], `${k} fehlt in MC-Konfiguration`);
+    assert.ok(cfg.variables[k].low < cfg.variables[k].mode && cfg.variables[k].mode < cfg.variables[k].high);
+    assert.match(cfg.variables[k].rationale, /Modellannahme/);
+  }
+  assert.ok(cfg.variables.capex_mio_per_km.high >= 68, 'CAPEX-Streuung nicht unter 46–68 Mio. €/km abgeschnitten');
+  const unc = readJson('data/uncertainty_summary.json');
+  for (const s of ['base', 'honest_all_on']) {
+    const m = unc.scenarios[s].metrics;
+    assert.ok(m.nki_without_external_costs, `${s}: nki_without_external_costs fehlt`);
+    assert.ok(m.bcr_without_external_costs, `${s}: bcr_without_external_costs fehlt`);
+    assert.ok(m.nki_without_external_costs.p50 < m.nki_pv_60_mio_eur.p50);
+  }
+  const t = readJson('data/cost_model.json').calculator;
+  assert.match(t.external_cost_saved_eur_per_truck_km_status, /Modellannahme/);
+  assert.match(t.co2_saved_t_per_truck_km_status, /Modellannahme/);
+});
+
+test('tco_rail_baseline_matches_5600m_and_includes_recapex', () => {
+  const r = ECON.computeProjectEconomics(costModel, {});
+  assert.equal(r.tco.railBaselineCapex, 5600);
+  assert.equal(r.tco.railUndiscounted, 20720);
+  assert.equal(r.tco.includesFleetAndRecapex, true);
+  assert.equal(r.tco.excludesPrivateRevenues, true);
+  // Flotte + Re-CAPEX separat nachrechnen
+  const gross = 3675, fleet = 300;
+  const recapexUndisc = 3 * fleet + 0.28 * gross;
+  approx(r.tco.tsbUndiscounted, gross + fleet + 60 * r.gross.opex + recapexUndisc, 0.01);
+  assert.ok(r.tco.tsbDiscounted > 6626.6, 'TCO enthält jetzt Flotte und Re-CAPEX');
+  const withPv = ECON.computeProjectEconomics(costModel, { pv: true });
+  assert.ok(withPv.tco.tsbUndiscounted > r.tco.tsbUndiscounted, 'PV-CAPEX erhöht TCO, private Erträge werden nicht abgezogen');
 });

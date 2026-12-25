@@ -25,7 +25,7 @@ const DEFAULT_OPTIONS = Object.freeze({
   converterInterfaceReactancePu: 0.02,
   vollEurPerMwh: 3000.0,
   eensHours: 8760.0,
-  sharedCorridorSavingMioPerKmYear: 0.02
+  sharedCorridorSavingMioPerKmYear: 0.01
 });
 
 function num(value, fallback) {
@@ -2022,6 +2022,25 @@ function deriveTrafficMetrics(trafficState, costModel, options) {
   };
 }
 
+function physicalTsbCorridorKm(edges, stageNum) {
+  const active = (edges || []).filter((e) => num(e.stage, 0) <= stageNum);
+  const rawSum = active.reduce((sum, e) => sum + num(e.km, 0), 0);
+  const sorted = active.slice().sort((a, b) => num(a.km, 0) - num(b.km, 0));
+  const parent = new Map();
+  const find = (x) => {
+    if (!parent.has(x)) parent.set(x, x);
+    while (parent.get(x) !== x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x); }
+    return x;
+  };
+  let physical = 0;
+  let used = 0;
+  for (const e of sorted) {
+    const a = find(e.from), b = find(e.to);
+    if (a !== b) { parent.set(a, b); physical += num(e.km, 0); used += 1; }
+  }
+  return { physicalKm: round(physical, 6), rawSumKm: round(rawSum, 6), activeEdges: active.length, mstEdges: used };
+}
+
 function computeWelfare(run, flags, ctx, costModel, metrics, faultInjection) {
   const fi = faultInjection ? String(faultInjection) : null;
   const horizon = Math.max(1, num(ctx.options && ctx.options.horizonYears,
@@ -2074,13 +2093,20 @@ function computeWelfare(run, flags, ctx, costModel, metrics, faultInjection) {
   const sharedEligible = sharedScopeFault ? !!flags.tsbEdges : !!(flags.traffic && flags.tsbEdges);
   let sharedCorridorMio = 0;
   let sharedKm = 0;
+  let sharedRawSumKm = 0;
+  let sharedActiveEdges = 0;
+  let sharedMstEdges = 0;
   if (sharedEligible) {
-    const activeTsbKm = finiteOr(run.sectorSummary.activeTsbKm, 0);
-    const fallbackActiveKm = (ctx.grid.tsb_hvdc_edges || [])
-      .filter((e) => num(e.stage, 0) <= ctx.stageNum)
-      .reduce((sum, e) => sum + num(e.km, 0), 0);
-    sharedKm = activeTsbKm > 0 ? activeTsbKm : fallbackActiveKm;
-    const sharedRate = num(ctx.options && ctx.options.sharedCorridorSavingMioPerKmYear, DEFAULT_OPTIONS.sharedCorridorSavingMioPerKmYear);
+    const corridor = physicalTsbCorridorKm(ctx.grid && ctx.grid.tsb_hvdc_edges, ctx.stageNum);
+    sharedKm = corridor.physicalKm;
+    sharedRawSumKm = corridor.rawSumKm;
+    sharedActiveEdges = corridor.activeEdges;
+    sharedMstEdges = corridor.mstEdges;
+    const cfgSyn = (ctx.grid && ctx.grid.shared_corridor_synergy) || {};
+    const defaultRate = cfgSyn.default_mio_eur_per_km_year !== undefined
+      ? num(cfgSyn.default_mio_eur_per_km_year, DEFAULT_OPTIONS.sharedCorridorSavingMioPerKmYear)
+      : DEFAULT_OPTIONS.sharedCorridorSavingMioPerKmYear;
+    const sharedRate = num(ctx.options && ctx.options.sharedCorridorSavingMioPerKmYear, defaultRate);
     sharedCorridorMio = sharedKm * sharedRate;
   }
 
@@ -2164,9 +2190,16 @@ function computeWelfare(run, flags, ctx, costModel, metrics, faultInjection) {
     },
     shared_corridor_basis: {
       scope: sharedScope,
+      length_mode: 'minimum_spanning_forest_physical_km',
       active_km: round(sharedKm, 6),
-      saving_mio_per_km_year: round(num(ctx.options && ctx.options.sharedCorridorSavingMioPerKmYear, DEFAULT_OPTIONS.sharedCorridorSavingMioPerKmYear), 6),
-      annual_saving_mio_eur_per_year: round(sharedCorridorMio, 6)
+      raw_edge_sum_km: round(sharedRawSumKm, 6),
+      active_edges: sharedActiveEdges,
+      mst_edges: sharedMstEdges,
+      overlap_removed_km: round(sharedRawSumKm - sharedKm, 6),
+      saving_mio_per_km_year: round(num(ctx.options && ctx.options.sharedCorridorSavingMioPerKmYear, num(ctx.grid && ctx.grid.shared_corridor_synergy && ctx.grid.shared_corridor_synergy.default_mio_eur_per_km_year, DEFAULT_OPTIONS.sharedCorridorSavingMioPerKmYear)), 6),
+      annual_saving_mio_eur_per_year: round(sharedCorridorMio, 6),
+      sensitivity_range_mio_eur_per_km_year: (ctx.grid && ctx.grid.shared_corridor_synergy && ctx.grid.shared_corridor_synergy.range_mio_eur_per_km_year) || [0.005, 0.01, 0.02],
+      headline_physical_proof_allowed: false
     },
     basis_flags: {
       traffic_benefit_includes_pv: !!(pvInTrafficFault && pvActive),
@@ -2393,6 +2426,7 @@ export function computePowerSimulation({
       self_supply_pct: runs[key].run.kpis.selfSupplyPct
     }, w);
   });
+  const welfareTrafficMode = trafficState ? 'traffic_state' : 'uncoupled_stub';
   const W0 = counterfactuals.baseline.welfare_meur;
   const Wtsb = counterfactuals.tsb_only.welfare_meur;
   const Whvdc = counterfactuals.hvdc_only.welfare_meur;
@@ -2449,6 +2483,9 @@ export function computePowerSimulation({
   const costLedger = {
     schema_version: '2.0',
     title: 'Signed Present-Value Cost Ledger (Mio. €)',
+    welfare_traffic_mode: welfareTrafficMode,
+    headline_coupling_rent_eur: null,
+    physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub',
     unit: 'Mio. € (Barwert, konsistenter Horizont/Diskontsatz je Lauf)',
     boundary: {
       horizon_years: counterfactuals.joint.ledger.horizon_years,
@@ -2602,6 +2639,9 @@ export function computePowerSimulation({
     dW_joint: dW_joint,
     dW_syn: coupling_rent,
     coupling_rent_meur: coupling_rent,
+    welfare_traffic_mode: welfareTrafficMode,
+    headline_coupling_rent_eur: null,
+    physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub',
     coupling_rent: coupling_rent,
     couplingRentMioEur: coupling_rent,
     coupling_rent_cost_synergy_meur: couplingCostSynergy,
@@ -2609,6 +2649,9 @@ export function computePowerSimulation({
     coupling_rent_physical_meur: couplingPhysical,
     coupling_rent_transport_capex_residual_meur: couplingNeutralResidual,
     coupling_rent_decomposition_residual_meur: couplingDecompositionResidual,
+    welfare_traffic_mode: welfareTrafficMode,
+    headline_coupling_rent_eur: null,
+    physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub',
     cost_ledger: costLedger,
     ledger: costLedger,
     double_counting_guard: accountingGuard,

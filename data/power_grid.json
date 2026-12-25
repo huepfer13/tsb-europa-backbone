@@ -32,6 +32,19 @@
       "src_22"
     ]
   },
+  "shared_corridor_synergy": {
+    "status": "[Modellannahme] P0-3 Bottom-up-Sensitivitaet fuer vermiedene separate Trassen-, Genehmigungs- und Grundeigentumskosten; keine physikalische Kopplungsnachweis-Headline.",
+    "default_mio_eur_per_km_year": 0.01,
+    "range_mio_eur_per_km_year": [0.005, 0.01, 0.02],
+    "components_mio_eur_per_km_year": {
+      "separate_route_planning_and_approval": 0.003,
+      "land_access_and_easements": 0.004,
+      "shared_construction_logistics": 0.003
+    },
+    "length_mode": "minimum_spanning_forest_physical_km",
+    "headline_coupling_rent_eur": null,
+    "note": "[Modellannahme] Bottom-up-Bandbreite 0,005-0,02 Mio. EUR/km/a; Laenge als eindeutige physische Trasse (Minimum Spanning Forest der aktiven TSB-Kanten) statt Summe ueberlappender Makro-Routen. trafficState: null wird als uncoupled_stub markiert."
+  },
   "zones": [
     {
       "id": "DE_N",

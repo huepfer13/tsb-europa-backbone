@@ -18,9 +18,9 @@
       "dist": "triangular",
       "low": 18.0,
       "mode": 22.5,
-      "high": 35.0,
+      "high": 68.0,
       "unit": "Mio. €/km",
-      "rationale": "Basis 22,5; Bandbreite 20–25 (src_12), dichter Bestand/kritische Kostenschätzung bis 30–35 (src_03)."
+      "rationale": "Basis 22,5; Bandbreite 20–25 (src_12), kritische Kostenschätzung/Referenzband 46–68 Mio. €/km (src_03, Review Runde 2) nicht abgeschnitten."
     },
     "opex_pct": {
       "dist": "triangular",
@@ -88,6 +88,22 @@
       "high": 1.75,
       "unit": "Faktor auf 40.000 €/km/a",
       "rationale": "Dark-Fiber-Pacht 25.000–70.000 €/km/a (src_18)."
+    },
+    "external_cost_eur_per_truck_km": {
+      "dist": "triangular",
+      "low": 0.06,
+      "mode": 0.12,
+      "high": 0.18,
+      "unit": "EUR/LKW-km",
+      "rationale": "[Modellannahme] 0,12 EUR/LKW-km ohne primären UBA-/TREMOD-/BVWP-Nachweis; MC-Band 0,06–0,18 (P0-3)."
+    },
+    "co2_saved_t_per_truck_km": {
+      "dist": "triangular",
+      "low": 0.0005,
+      "mode": 0.00072,
+      "high": 0.0009,
+      "unit": "t CO2/LKW-km",
+      "rationale": "[Modellannahme] 0,72 kg CO2/LKW-km ohne primären UBA-/TREMOD-/BVWP-Nachweis; MC-Band 0,50–0,90 kg (P0-3)."
     }
   },
   "correlation_order": [
@@ -99,7 +115,9 @@
     "co2_price_eur_per_t",
     "discount_rate",
     "mu_pv_factor",
-    "mu_fiber_factor"
+    "mu_fiber_factor",
+    "external_cost_eur_per_truck_km",
+    "co2_saved_t_per_truck_km"
   ],
   "correlation_matrix": [
     [
@@ -111,12 +129,16 @@
       0.0,
       0.1,
       0.0,
+      0.0,
+      0.0,
       0.0
     ],
     [
       0.35,
       1.0,
       0.15,
+      0.0,
+      0.0,
       0.0,
       0.0,
       0.0,
@@ -133,6 +155,8 @@
       0.0,
       0.0,
       0.0,
+      0.0,
+      0.0,
       0.0
     ],
     [
@@ -142,6 +166,8 @@
       1.0,
       -0.35,
       0.1,
+      0.0,
+      0.0,
       0.0,
       0.0,
       0.0
@@ -155,6 +181,8 @@
       0.2,
       0.0,
       0.0,
+      0.0,
+      0.0,
       0.0
     ],
     [
@@ -166,6 +194,8 @@
       1.0,
       0.0,
       0.1,
+      0.0,
+      0.0,
       0.0
     ],
     [
@@ -177,6 +207,8 @@
       0.0,
       1.0,
       0.0,
+      0.0,
+      0.0,
       0.0
     ],
     [
@@ -188,7 +220,9 @@
       0.1,
       0.0,
       1.0,
-      0.05
+      0.05,
+      0.0,
+      0.0
     ],
     [
       0.0,
@@ -199,6 +233,34 @@
       0.0,
       0.0,
       0.05,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
       1.0
     ]
   ],

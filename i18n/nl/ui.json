@@ -920,7 +920,7 @@
   "portal_press_status": "Opmerking over de projectstatus: open concept- en simulatieproject (open source) – geen politiek besluit, maar een controleerbare basis voor discussie.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Neurenberg en A3 ↔ Regensburg",
   "portal_fact_2": "Reguliere CAPEX; bouwlogistiek strikt pilot_only",
-  "portal_fact_3": "NKI-mediaan (p50) in het eerlijke all-on-geval (capaciteitsgeplafond P0-1), BCR 0,472 – verdeling in 99,99 % van de modelwerelden geblokkeerd",
+  "portal_fact_3": "NKI-mediaan (p50) in het eerlijke all-on-geval (capaciteitsgeplafond, P0-3): −€ 6.089 mln met / −€ 7.173 mln zonder externe kosten; BCR 0,313 / 0,193 – verdeling in 100 % van de modelwerelden geblokkeerd",
   "portal_fact_4": "Talen, deterministische tests & provenance-gate",
   "portal_press_link_map": "Interactieve kaart",
   "portal_press_link_paper": "Werkdocument & exportweergaven",
@@ -1020,7 +1020,7 @@
   "calc_res_honest_nki": "NKI eerlijk (mln €)",
   "calc_res_honest_bcr": "BCR eerlijk (baten / kosten)",
   "calc_note_honest_template": " Eerlijke modus: aftrek {ded} % (fase-9-referentie incl. rebound), bouw {years} jaar, NKI € {nki} mln, BCR {bcr}.",
-  "calc_note_tco_template": " Verdisconteerde TCO (1,8 %): TSB € {tsb} mln vs spoor € {rail} mln = voordeel +€ {adv} mld (niet-verdisconteerd +€ {advUnd} mld); symmetrische OPEX-gevoeligheid 2,2 % vs 2,2 % p.a. = +€ {sym} mld.",
+  "calc_note_tco_template": " Vergelijking infrastructurele levenscycluskosten (1,8 %, NBS-basis € 5.600 mln, incl. vloot/Re-CAPEX, excl. personenvervoer-baten): TSB {tsb} mln. € vs. spoor {rail} mln. € = verschil +{adv} mld. € (onverdisconteerd +{advUnd} mld. €); symmetrische OPEX-sensitiviteit 2,2 % vs. 2,2 % p.a. = +{sym} mld. €.",
   "calc_note_passenger_gap": " Vergelijkingsgrens: reizigersbaten (NBS Dresden–Praag) zijn niet opgenomen in deze goederenrekenmachine; de TCO-vergelijking is geen volledige spoorbeoordeling.",
   "toc_related_work": "Stand van het onderzoek",
   "popup_unclassified": "no_data / niet geclassificeerd",
@@ -1080,5 +1080,6 @@
   "calc_shipper_etruck_after_pending": "vanaf 07/2031 post-venster open · sensitiviteit {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · geen parallelle kosten",
   "calc_note_capacity_template": " Capaciteitsplafond (P0-1): vraag {req} vrachtwagens/dag, bediend {served} vrachtwagens/dag van {cap} vrachtwagenequivalenten/dag per dubbele baan (benutting {util} %, spill {spill} vrachtwagens/dag); NKI/BCR vóór P0-1 (+€ 360,6 mln / 1,054) is achterhaald.",
-  "calc_note_energy_template": " Energie/OPEX (P0-2): jaarbehoefte {demand} GWh, PV-opbrengst {pv} GWh (dekking {cov} %, unverified_annual_ratio), elektriciteitskosten {ecost} mln. €/jr vs. OPEX {opex} mln. €/jr (bruto CAPEX; energie > OPEX: {exceeds}); actieve multi-utility-CAPEX {capex} mln. € (PV/batterij/net/fiber)."
+  "calc_note_energy_template": " Energie/OPEX (P0-2): jaarbehoefte {demand} GWh, PV-opbrengst {pv} GWh (dekking {cov} %, unverified_annual_ratio), elektriciteitskosten {ecost} mln. €/jr vs. OPEX {opex} mln. €/jr (bruto CAPEX; energie > OPEX: {exceeds}); actieve multi-utility-CAPEX {capex} mln. € (PV/batterij/net/fiber).",
+  "calc_note_nki_split_template": " NKI-split (P0-3): met externe kosten {withExt} mln. € (BCR {bcr}) / zonder externe kosten {withoutExt} mln. € (BCR {bcrNoExt}) – gedeeltelijke screeningberekening, geen volledige BVWP-MKBA."
 }

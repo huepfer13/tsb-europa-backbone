@@ -920,7 +920,7 @@
   "portal_press_status": "Hinweis zum Projektstatus: Offenes Konzept- und Simulationsprojekt (Open Source) – kein politischer Beschluss, sondern eine nachrechenbare Diskussionsgrundlage.",
   "portal_fact_1": "Sengenthal ↔ Feucht/Nürnberg und A3 ↔ Regensburg",
   "portal_fact_2": "Regel-CAPEX; Baulogistik strikt pilot_only",
-  "portal_fact_3": "NKI-Median (p50) im ehrlichen All-on-Fall (kapazitätsgedeckelt P0-1), BCR 0,472 – Verteilung in 99,99 % der Modellwelten gesperrt",
+  "portal_fact_3": "NKI-Median (p50) im ehrlichen All-on-Fall (kapazitätsgedeckelt, P0-3): −6.089 Mio. € mit / −7.173 Mio. € ohne externe Kosten; BCR 0,313 / 0,193 – Verteilung in 100 % der Modellwelten gesperrt",
   "portal_fact_4": "Sprachen, deterministische Tests & Provenance-Gate",
   "portal_press_link_map": "Interaktive Karte",
   "portal_press_link_paper": "Arbeitspapier & Exportansichten",
@@ -1020,7 +1020,7 @@
   "calc_res_honest_nki": "NKI ehrlich (Mio. €)",
   "calc_res_honest_bcr": "BCR ehrlich (Nutzen / Kosten)",
   "calc_note_honest_template": " Ehrlicher Modus: Abzug {ded} % (Stufe-9-Referenz inkl. Rebound), Bauzeit {years} J., NKI {nki} Mio. €, BCR {bcr}.",
-  "calc_note_tco_template": " TCO diskontiert (1,8 %): TSB {tsb} Mio. € vs. Schiene {rail} Mio. € = Vorteil +{adv} Mrd. € (undiskontiert +{advUnd} Mrd. €); symmetrische OPEX-Sensitivität 2,2 % vs. 2,2 % p.a. = +{sym} Mrd. €.",
+  "calc_note_tco_template": " Infrastruktur-Lebenszykluskosten-Vergleich (1,8 %, NBS-Basis 5.600 Mio. €, inkl. Flotte/Re-CAPEX, ohne Personenverkehrsnutzen): TSB {tsb} Mio. € vs. Schiene {rail} Mio. € = Differenz +{adv} Mrd. € (undiskontiert +{advUnd} Mrd. €); symmetrische OPEX-Sensitivität 2,2 % vs. 2,2 % p.a. = +{sym} Mrd. €.",
   "calc_note_passenger_gap": " Vergleichsgrenze: Der Schienen-Nutzen des Personenverkehrs (NBS Dresden–Prag) ist im Güter-Rechner nicht enthalten; der TCO-Vergleich ist keine vollständige Bahnbewertung.",
   "toc_related_work": "Stand der Forschung",
   "popup_unclassified": "no_data / nicht klassifiziert",
@@ -1080,5 +1080,6 @@
   "calc_shipper_etruck_after_pending": "ab 07/2031 Post-Window offen · Sensitivität {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · ohne Parallelexpense",
   "calc_note_capacity_template": " Kapazitätsdeckel (P0-1): Wunschmenge {req} LKW/Tag, bedient {served} LKW/Tag von {cap} LKW-Äq./Tag je Doppelspur (Auslastung {util} %, Spill {spill} LKW/Tag); NKI/BCR vor P0-1 (+360,6 Mio. € / 1,054) sind überholt.",
-  "calc_note_energy_template": " Energie/OPEX (P0-2): Jahresbedarf {demand} GWh, PV-Ertrag {pv} GWh (Deckung {cov} %, unverified_annual_ratio), Stromkosten {ecost} Mio. €/a vs. OPEX {opex} Mio. €/a (Brutto-CAPEX; Energie > OPEX: {exceeds}); Multi-Utility-CAPEX aktiv {capex} Mio. € (PV/Batterie/Netz/Fiber)."
+  "calc_note_energy_template": " Energie/OPEX (P0-2): Jahresbedarf {demand} GWh, PV-Ertrag {pv} GWh (Deckung {cov} %, unverified_annual_ratio), Stromkosten {ecost} Mio. €/a vs. OPEX {opex} Mio. €/a (Brutto-CAPEX; Energie > OPEX: {exceeds}); Multi-Utility-CAPEX aktiv {capex} Mio. € (PV/Batterie/Netz/Fiber).",
+  "calc_note_nki_split_template": " NKI-Split (P0-3): mit externen Kosten {withExt} Mio. € (BCR {bcr}) / ohne externe Kosten {withoutExt} Mio. € (BCR {bcrNoExt}) – partielle Screening-Rechnung, keine vollständige BVWP-CBA."
 }

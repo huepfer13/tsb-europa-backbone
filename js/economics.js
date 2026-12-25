@@ -428,6 +428,9 @@
     function annualBenefitFor(trips) {
       return trips * length * (co2Factor * co2Price + externalFactor) / 1e6;
     }
+    function annualBenefitWithoutExternalFor(trips) {
+      return trips * length * (co2Factor * co2Price) / 1e6;
+    }
     var energyCfg = c.energy_balance_params || {};
     var tractionKwhPerKm = num(energyCfg.traction_kwh_per_km, 3.3);
     var auxiliaryPct = num(energyCfg.auxiliary_pct, 15);
@@ -488,10 +491,14 @@
     var payback = surplus > 0 ? netCapex / surplus : null;
     var co2T = grossTrips * length * co2Factor;
     var annualBenefit = annualBenefitFor(grossTrips);
+    var annualBenefitNoExt = annualBenefitWithoutExternalFor(grossTrips);
     var pvBenefits = annualBenefit * pvFactor;
+    var pvBenefitsNoExt = annualBenefitNoExt * pvFactor;
     var pvCosts = netCapex + opex * pvFactor;
     var nki = pvBenefits - pvCosts;
     var bcr = pvCosts > 0 ? pvBenefits / pvCosts : null;
+    var nkiWithoutExternal = pvBenefitsNoExt - pvCosts;
+    var bcrWithoutExternal = pvCosts > 0 ? pvBenefitsNoExt / pvCosts : null;
 
     // --- Ehrlicher Modus (Abzüge, Bauzeit-Kurve, optionaler Ramp-up) ---
     var reboundPctInput = o.reboundPct !== undefined ? Math.max(0, num(o.reboundPct, 0)) : null;
@@ -517,6 +524,7 @@
     var honestSurplus = honestRevenue - opex;
     var honestPayback = honestSurplus > 0 ? netCapex / honestSurplus : null;
     var honestAnnualBenefit = annualBenefitFor(honestTrips);
+    var honestAnnualBenefitNoExt = annualBenefitWithoutExternalFor(honestTrips);
     var constructionYears = opts.construction ? Math.max(0, num(realism.construction_years, 3.5)) : 0;
     var rampUpYears = opts.rampUp ? Math.max(1, num(realism.ramp_up_years, 3)) : 0;
     var curve = normalizeCurve(finCfg.construction_curve);
@@ -540,10 +548,13 @@
       honestPvFactor = pvFactor;
     }
     var pvBenefitsHonest = honestAnnualBenefit * honestPvFactor;
+    var pvBenefitsHonestNoExt = honestAnnualBenefitNoExt * honestPvFactor;
     var pvOpexHonest = opex * honestPvFactor;
     var pvCostsHonest = pvCapexHonest + pvOpexHonest;
     var nkiHonest = pvBenefitsHonest - pvCostsHonest;
     var bcrHonest = pvCostsHonest > 0 ? pvBenefitsHonest / pvCostsHonest : null;
+    var nkiHonestWithoutExternal = pvBenefitsHonestNoExt - pvCostsHonest;
+    var bcrHonestWithoutExternal = pvCostsHonest > 0 ? pvBenefitsHonestNoExt / pvCostsHonest : null;
 
     // --- TCO: undiskontiert vs. diskontiert (1,8 %) und symmetrische OPEX-Sensitivität ---
     var rail = c.rail_reference || {};
@@ -551,17 +562,26 @@
     var railOpexPct = num(rail.opex_pct_capex, 4.5);
     var railOpex = railCapex * (railOpexPct / 100);
     var privateRevenues = pvRev + fiberRev;
-    var tcoTsb = netCapex + horizon * opex - horizon * privateRevenues;
+    var fleetCapexTco = num(fleetCfg.fleet_capex_mio_eur, num(fleetCfg.fleet_units_base, 500) * num(fleetCfg.fleet_unit_cost_mio_eur, 0.6));
+    var ctrlShareTco = num(fleetCfg.control_power_electronics_share_infra_capex, 0.10);
+    var statorShareTco = num(fleetCfg.stator_components_share_infra_capex, 0.08);
+    var recapexUndiscountedTco = 3 * fleetCapexTco + (2 * ctrlShareTco + statorShareTco) * grossCapex;
+    var recapexDiscountedTco = fleetCapexTco
+      + (fleetCapexTco + ctrlShareTco * grossCapex) / Math.pow(1 + r, 20)
+      + (fleetCapexTco + ctrlShareTco * grossCapex) / Math.pow(1 + r, 40)
+      + (statorShareTco * grossCapex) / Math.pow(1 + r, 30);
+    // TCO = Infrastruktur-Lebenszykluskosten-Vergleich inkl. Flotte/Re-CAPEX; private PV-/Fiber-Erloese werden NICHT abgezogen.
+    var tcoTsb = netCapex + fleetCapexTco + horizon * opex + recapexUndiscountedTco;
     var tcoRail = num(rail.tco_60_mio_eur, railCapex + horizon * railOpex);
     var tcoAdv = tcoRail - tcoTsb;
-    var tcoTsbDiscounted = netCapex + opex * pvFactor - privateRevenues * pvFactor;
+    var tcoTsbDiscounted = netCapex + fleetCapexTco + opex * pvFactor + recapexDiscountedTco;
     var tcoRailDiscounted = railCapex + railOpex * pvFactor;
     var tcoAdvDiscounted = tcoRailDiscounted - tcoTsbDiscounted;
     var symRate = tsbOpexPct / 100;
-    var tcoTsbSymmetric = netCapex + horizon * netCapex * symRate - horizon * privateRevenues;
+    var tcoTsbSymmetric = netCapex + fleetCapexTco + horizon * grossCapex * symRate + recapexUndiscountedTco;
     var tcoRailSymmetric = railCapex + horizon * railCapex * symRate;
     var tcoAdvSymmetricOpex = tcoRailSymmetric - tcoTsbSymmetric;
-    var tcoTsbSymmetricDiscounted = netCapex + netCapex * symRate * pvFactor - privateRevenues * pvFactor;
+    var tcoTsbSymmetricDiscounted = netCapex + fleetCapexTco + grossCapex * symRate * pvFactor + recapexDiscountedTco;
     var tcoRailSymmetricDiscounted = railCapex + railCapex * symRate * pvFactor;
     var tcoAdvSymmetricOpexDiscounted = tcoRailSymmetricDiscounted - tcoTsbSymmetricDiscounted;
 
@@ -680,6 +700,9 @@
         pvCosts: pvCosts,
         nki: nki,
         bcr: bcr,
+        nki_without_external_costs: nkiWithoutExternal,
+        bcr_without_external_costs: bcrWithoutExternal,
+        pvBenefits_no_external: pvBenefitsNoExt,
         energy_balance: energyBalanceFor(grossTrips, opex)
       },
       honest: {
@@ -712,6 +735,9 @@
         pvCosts: pvCostsHonest,
         nki: nkiHonest,
         bcr: bcrHonest,
+        nki_without_external_costs: nkiHonestWithoutExternal,
+        bcr_without_external_costs: bcrHonestWithoutExternal,
+        pvBenefits_no_external: pvBenefitsHonestNoExt,
         energy_balance: energyBalanceFor(honestTrips, opex)
       },
       tco: {
@@ -729,7 +755,13 @@
         tsbSymmetricOpexDiscounted: tcoTsbSymmetricDiscounted,
         railSymmetricOpexDiscounted: tcoRailSymmetricDiscounted,
         advantageSymmetricOpexDiscounted: tcoAdvSymmetricOpexDiscounted,
-        privateRevenues: privateRevenues
+        privateRevenues: privateRevenues,
+        railBaselineCapex: railCapex,
+        railCapexMeanSensitivity: num(rail.capex_mean_mio_eur, 6800),
+        railCapexRiskMax: num(rail.capex_risk_max_mio_eur, 8000),
+        includesFleetAndRecapex: true,
+        excludesPrivateRevenues: true,
+        passengerBenefitBoundary: 'Infrastruktur-Lebenszykluskosten-Vergleich ohne Personenverkehrsnutzen der Schiene'
       },
       financial: financial,
       energy_balance: energyBalanceFor(grossTrips, opex),
