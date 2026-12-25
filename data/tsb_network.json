@@ -1293,6 +1293,67 @@
       ],
       "description": "Das Werk Sengenthal liefert Fahrwegträger und Stützen aus der Serienfertigung vor Kopf bzw. per Bahn/TSB an die Baustellen des Backbone, z. B. für die Strecke nach Prag (P2).",
       "pilot_only": true
-    }
+    },
+    "corridor_classification": {
+      "type": "preloaded_bundling_corridor",
+      "label_de": "Vorbelasteter Bündelungskorridor mit reduziertem Klagerisiko – kein genehmigungsfreier Korridor",
+      "label_en": "Pre-loaded bundling corridor with reduced litigation risk – not a permit-free corridor",
+      "planning_basis": "Bündelungsgebot entlang A3, A6, A73 und Südwesttangente; vorbelasteter Raum erleichtert UVP und reduziert neue Landschaftszerschneidung, ersetzt aber weder UVP noch Fachplanfeststellung.",
+      "bundling_axes": [
+        "A3 Richtung Regensburg",
+        "A6 / A73 / Südwesttangente Richtung Feucht/Nürnberg"
+      ],
+      "planning_advantage": "Geringere neue Landschaftszerschneidung und beschleunigungsfähige UVP durch Bündelung mit bestehender Bundesfernstraßeninfrastruktur",
+      "limitation": "Kein genehmigungsfreier Korridor; § 9 FStrG, AMbG-Fachplanfeststellung mit UVP, Schutzgebiete und Knotenpunkte bleiben vollständige Prüf- und Genehmigungstatbestände."
+    },
+    "permitting_hurdles": [
+      {
+        "id": "anbauverbotszone_fstrg",
+        "title_de": "Anbauverbotszone / Baubeschränkung (§ 9 FStrG)",
+        "title_en": "Construction prohibition / restriction zone (§ 9 FStrG)",
+        "legal_reference": "§ 9 Bundesfernstraßengesetz (FStrG): Anbauverbot 40 m, Baubeschränkung 100 m vom Fahrbahnrand",
+        "authority": "Autobahn GmbH des Bundes",
+        "requirement": "Zwingende Zustimmung der Autobahn GmbH; Prüfung Anprallschutz für Stützen, Wartungszugänge und Offenhaltung künftiger Fahrstreifenerweiterungen.",
+        "mitigation": "Frühzeitige Abstimmung, Stützen außerhalb der kritischen Zone bündeln, Anprallschutz und Wartungszugänge nachweisen, Optionen für Fahrstreifenausbau offenhalten."
+      },
+      {
+        "id": "fachplanungsrecht_ambg",
+        "title_de": "Eigenes Fachplanungsrecht (AMbG)",
+        "title_en": "Dedicated sector planning law (AMbG)",
+        "legal_reference": "Allgemeines Magnetschwebebahngesetz (AMbG) bzw. eigenständiges Planfeststellungsverfahren mit UVP",
+        "authority": "zuständige Planfeststellungsbehörde",
+        "requirement": "Magnetbahn fällt weder unter Straßen- noch unter klassisches Eisenbahnrecht; Planfeststellung mit UVP ist auch unmittelbar neben einer Autobahn erforderlich.",
+        "mitigation": "Bündelungskorridor nutzen, Scoping-/UVP-Unterlagen frühzeitig erstellen, Alternativen- und Umweltprüfung integriert vorbereiten."
+      },
+      {
+        "id": "schutzgebiete_reichswald_taeler",
+        "title_de": "Schutzgebiete am Korridor",
+        "title_en": "Protected areas along the corridor",
+        "legal_reference": "Nürnberger Reichswald (Bannwald-/Schutzgebietsstatus) zwischen Sengenthal, Feucht und Bayernhafen Nürnberg; empfindliche Tal- und Waldabschnitte auf der A3-Achse Richtung Regensburg",
+        "authority": "Naturschutz-, Forst- und Planfeststellungsbehörden",
+        "requirement": "Schutzgebiets-, Bannwald-, FFH- und Artenschutzprüfung; Vermeidung, Minderung, Kompensation und Trassenoptimierung.",
+        "mitigation": "Bündelung mit Bestandstrasse, schmale elevierte Bauweise, Minimierung des Stützen-Footprints, gezielte Wald-/Talquerungsprüfung und Kompensationskonzept."
+      },
+      {
+        "id": "knotenpunkte_autobahnkreuze_loop_haefen",
+        "title_de": "Knotenpunkte statt freier Strecke",
+        "title_en": "Nodes rather than open line",
+        "legal_reference": "Autobahnkreuzungen Raum AK Nürnberg-Süd / AK Altdorf, Feucht-Gewerbepark-Loop, Einfahrten in die bayernhäfen Nürnberg und Regensburg",
+        "authority": "Autobahn GmbH des Bundes, bayernhäfen, Kommunen und Planfeststellungsbehörden",
+        "requirement": "Freie Strecke neben der Autobahn ist vergleichsweise einfacher; die eigentliche Genehmigungsarbeit steckt in Autobahnkreuzungen, Offline-Loop und Hafeneinfahrten (Verkehrs-, Sicherheits-, Flächen- und Eigentumsprüfung).",
+        "mitigation": "Knotenpriorisierung, Offline-Loop als getrennte Schleife mit Beschleunigungsrampe/Slot-Merging, frühe Behörden- und Stakeholder-Beteiligung."
+      }
+    ],
+    "infrastructure_partners": [
+      {
+        "actor_type": "highway_partner",
+        "actor_group_de": "Autobahn GmbH des Bundes (Straßeninfrastrukturpartner)",
+        "actor_group_en": "Autobahn GmbH des Bundes (road infrastructure partner)",
+        "role": "infrastructure_partner_bundling_corridor",
+        "contribution": "Randstreifen/Bündelungsflächen entlang A3/A6/A73/Südwesttangente, Koordination Anbauverbotszone § 9 FStrG, Wartungszugänge und Bündelungs-/UVP-Korridor",
+        "consideration": "Backbone-Anteile (gedeckelt) / Korridor-Beteiligung",
+        "economic_effect": "Beschleunigungsfähiger Bündelungskorridor mit reduziertem Klagerisiko; minimiert neue Landschaftszerschneidung, ohne Genehmigungsfreiheit zu behaupten"
+      }
+    ]
   }
 }

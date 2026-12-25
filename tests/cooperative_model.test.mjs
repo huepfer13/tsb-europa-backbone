@@ -68,7 +68,7 @@ test('Welle 4: Modellvertrag, Ledger-Dispositionen, Rechts- und Finanzierungsrah
   assert.equal(model.open_access.exclusive_pillar_rights_forbidden, true);
   assert.equal(model.legal_framework.disclaimer.includes('Keine Rechtsberatung'), true);
   const referenceIds = model.legal_framework.references.map((r) => r.id);
-  for (const id of ['sce_regulation', 'tfeu_state_aid', 'ten_t_cef', 'property_easement']) {
+  for (const id of ['sce_regulation', 'tfeu_state_aid', 'ten_t_cef', 'property_easement', 'fstrg_anbauverbot', 'ambg_fachplanung']) {
     assert.ok(referenceIds.includes(id), `Rechtsreferenz ${id}`);
   }
   assert.ok(model.legal_framework.safeguards.length >= 5);
@@ -76,7 +76,7 @@ test('Welle 4: Modellvertrag, Ledger-Dispositionen, Rechts- und Finanzierungsrah
   const instrumentShare = model.financing_layer.instruments.reduce((sum, i) => sum + Number(i.target_share_pct || 0), 0);
   assert.equal(instrumentShare, 100);
   const actorTypes = Object.keys(model.point_system.actor_classes).sort();
-  assert.deepEqual(actorTypes, ['financial_investor', 'freight_forwarder', 'industrial_anchor', 'landowner', 'public_anchor', 'tso_utility']);
+  assert.deepEqual(actorTypes, ['financial_investor', 'freight_forwarder', 'highway_partner', 'industrial_anchor', 'landowner', 'public_anchor', 'tso_utility']);
   for (const row of model.asset_contribution_matrix) {
     assert.ok(actorTypes.includes(row.actor_type), `Akteur ${row.actor_type} in Matrix`);
     assert.ok(row.contribution && row.consideration && row.economic_effect);
@@ -391,6 +391,32 @@ test('Welle 5 / Baulos 0: Topologie, Offline-Loop, Werk-Gleisanschluss und Koste
   assert.match(pragueSite.name_de, /Strecke nach Prag/);
   assert.match(pragueSite.name_de, /Pilsen/);
   assert.match(pragueSite.name_de, /Praha/);
+
+  assert.equal(b0.corridor_classification.type, 'preloaded_bundling_corridor');
+  assert.match(b0.corridor_classification.label_de, /Bündelungskorridor/);
+  assert.match(b0.corridor_classification.label_de, /reduziertem Klagerisiko/);
+  assert.match(b0.corridor_classification.label_de, /kein genehmigungsfreier Korridor/);
+  assert.match(b0.corridor_classification.limitation, /Kein genehmigungsfreier Korridor/);
+  assert.deepEqual(
+    b0.permitting_hurdles.map((h) => h.id),
+    ['anbauverbotszone_fstrg', 'fachplanungsrecht_ambg', 'schutzgebiete_reichswald_taeler', 'knotenpunkte_autobahnkreuze_loop_haefen']
+  );
+  const hurdleText = JSON.stringify(b0.permitting_hurdles);
+  assert.match(hurdleText, /§ 9 Bundesfernstraßengesetz/);
+  assert.match(hurdleText, /40 m/);
+  assert.match(hurdleText, /100 m/);
+  assert.match(hurdleText, /Allgemeines Magnetschwebebahngesetz/);
+  assert.match(hurdleText, /AMbG/);
+  assert.match(hurdleText, /Nürnberger Reichswald/);
+  assert.match(hurdleText, /Bannwald/);
+  assert.match(hurdleText, /AK Nürnberg-Süd/);
+  assert.match(hurdleText, /AK Altdorf/);
+  assert.match(hurdleText, /Feucht-Gewerbepark-Loop/);
+  assert.match(hurdleText, /bayernhäfen/);
+  assert.equal(b0.infrastructure_partners[0].actor_type, 'highway_partner');
+  assert.match(b0.infrastructure_partners[0].actor_group_de, /Autobahn GmbH des Bundes/);
+  assert.match(b0.infrastructure_partners[0].contribution, /Randstreifen\/Bündelungsflächen/);
+  assert.equal(b0.infrastructure_partners[0].consideration.includes('Backbone-Anteile'), true);
   const loop = b0.offline_loop.coords;
   assert.deepEqual(loop[0], loop[loop.length - 1], 'Offline-Loop muss geschlossen sein');
 
@@ -412,6 +438,9 @@ test('Welle 5 / Baulos 0: Topologie, Offline-Loop, Werk-Gleisanschluss und Koste
     ['NUE_HAFEN_GVZ', 'REGENSBURG_HAFEN']
   );
   assert.equal(routes.baulos0_route.precast_delivery_from_plant.construction_sites[0].target, 'P2_PRG');
+  assert.equal(routes.baulos0_route.corridor_classification.type, 'preloaded_bundling_corridor');
+  assert.equal(routes.baulos0_route.permitting_hurdles.length, 4);
+  assert.equal(routes.baulos0_route.infrastructure_partners[0].actor_type, 'highway_partner');
   assert.deepEqual(routes.baulos0_route.loop_coords[0], routes.baulos0_route.loop_coords[routes.baulos0_route.loop_coords.length - 1]);
 
   const nue = terminals.find((t) => t.id === 'NUE');
@@ -463,9 +492,11 @@ test('Welle 5 / Baulos 0: deterministisches SCE-Referenzsegment ohne Double-Coun
   assert.ok(b0.pillars.some((p) => p.id === 'FEUCHT-LOOP-S001' && p.segment_id === 'B0_FEUCHT_LOOP'));
   assert.ok(b0.pillars.some((p) => p.id === 'REGENSBURG-HAFEN-S001' && p.segment_id === 'B0B_REGENSBURG'));
   const actorTypes = new Set(b0.contributions.map((c) => c.actor_type));
-  for (const actor of ['landowner', 'industrial_anchor', 'freight_forwarder', 'tso_utility', 'public_anchor', 'financial_investor']) {
+  for (const actor of ['landowner', 'industrial_anchor', 'highway_partner', 'freight_forwarder', 'tso_utility', 'public_anchor', 'financial_investor']) {
     assert.equal(actorTypes.has(actor), true, `Baulos-0-Akteur ${actor}`);
   }
+  assert.match(b0.corridor_classification.label_de, /kein genehmigungsfreier Korridor/);
+  assert.equal(b0.logistics_roles.outbound_primary_construction_site, 'P2_PRG');
 
   const res = computeCooperativeDistribution({
     model,
@@ -490,6 +521,11 @@ test('Welle 5 / Baulos 0: deterministisches SCE-Referenzsegment ohne Double-Coun
   assert.equal(mb.pillar_id, 'SENG-WERK-S001');
   assert.ok(mb.total_payout_mio_eur > 0);
   assert.ok(res.actors_summary.industrial_anchor);
+  assert.ok(res.actors_summary.highway_partner);
+  assert.ok(res.participants.c_b0_highway_axis.total_payout_mio_eur >= 0);
+  assert.ok(res.participants.c_b0b_highway_a3.total_payout_mio_eur >= 0);
+  assert.ok(res.pillar_principle.pillar_map['A6-SUD-S001'].assigned_actor_types.includes('highway_partner'));
+  assert.ok(res.pillar_principle.pillar_map['A3-SENG-S001'].assigned_actor_types.includes('highway_partner'));
   assert.ok(res.pillar_principle.pillar_map['SENG-WERK-S001'].assigned_actor_types.includes('industrial_anchor'));
   assert.equal(res.pillar_principle.pillar_map['SENG-WERK-S001'].maintenance_liability, 'SCE');
   assert.ok(res.pillar_principle.pillar_map['FEUCHT-LOOP-S001'].containers_per_day > 0);

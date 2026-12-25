@@ -126,6 +126,19 @@
       ]
     },
     {
+      "actor_type": "highway_partner",
+      "actor_group_de": "Autobahn GmbH des Bundes (Straßeninfrastrukturpartner)",
+      "actor_group_en": "Autobahn GmbH des Bundes (road infrastructure partner)",
+      "contribution": "Randstreifen/Bündelungsflächen entlang A3/A6/A73/Südwesttangente, Koordination Anbauverbotszone § 9 FStrG, Wartungszugänge und Bündelungs-/UVP-Korridor",
+      "consideration": "Backbone-Anteile (gedeckelt) / Korridor-Beteiligung",
+      "economic_effect": "Beschleunigungsfähiger Bündelungskorridor mit reduziertem Klagerisiko; minimiert neue Landschaftszerschneidung, ohne Genehmigungsfreiheit zu behaupten",
+      "instruments": [
+        "Mitnutzungs-/Bündelungsvereinbarung",
+        "gedeckelter Backbone-Anteil",
+        "Anbauverbotszonen- und Wartungszugangskoordination"
+      ]
+    },
+    {
       "actor_type": "public_anchor",
       "actor_group_de": "Bund, Länder, DB InfraGO",
       "actor_group_en": "Federal government, states, DB InfraGO",
@@ -300,6 +313,25 @@
         "capped": true,
         "subordinated": true,
         "maintenance_liability": "SCE"
+      },
+      "highway_partner": {
+        "label_de": "Autobahn GmbH des Bundes (Straßeninfrastrukturpartner)",
+        "label_en": "Autobahn GmbH des Bundes (road infrastructure partner)",
+        "energy_factor": 1.0,
+        "goods_factor": 1.0,
+        "factor_range": [
+          1.0,
+          1.0
+        ],
+        "primary_pot": "balanced",
+        "priority_energy": false,
+        "priority_tier": 2,
+        "full_goods_participation": true,
+        "capped": true,
+        "subordinated": false,
+        "no_control_over_slot_allocation": true,
+        "maintenance_liability": "SCE",
+        "role": "infrastructure_partner_bundling_corridor"
       }
     },
     "early_signing_bonus": {
@@ -428,6 +460,14 @@
       {
         "id": "property_easement",
         "citation": "Nationales Sachenrecht/Erbbaurecht und Dienstbarkeitsrecht (z. B. BGB §§ 1018 ff., 1094 ff.; ErbbauRG)"
+      },
+      {
+        "id": "fstrg_anbauverbot",
+        "citation": "§ 9 Bundesfernstraßengesetz (FStrG) – Anbauverbot 40 m / Baubeschränkung 100 m; Zustimmung der Autobahn GmbH des Bundes"
+      },
+      {
+        "id": "ambg_fachplanung",
+        "citation": "Allgemeines Magnetschwebebahngesetz (AMbG) – eigenständiges Fachplanungs-/Planfeststellungsverfahren mit UVP"
       }
     ],
     "safeguards": [
@@ -436,7 +476,8 @@
       "Marktkonforme Vergütung öffentlicher Bürgschaften/Ankeranteile und transparente Ausschreibungen",
       "Keine Exklusivrechte an Säulen oder Korridoren; Wettbewerberzugang jederzeit möglich",
       "Keine Doppelzählung von Sacheinlagen, Fördermitteln, Erlösen und Welle-2-Ledger-Zeilen",
-      "Vorab-Prüfung von SCE-Statut, Dienstbarkeitsverträgen und Beihilfen durch externe Rechtsberatung und Beihilfereferat"
+      "Vorab-Prüfung von SCE-Statut, Dienstbarkeitsverträgen und Beihilfen durch externe Rechtsberatung und Beihilfereferat",
+      "Frühzeitige Einbindung der Autobahn GmbH des Bundes gemäß § 9 FStrG (Anprallschutz, Wartungszugänge, Fahrstreifenoptionen) und eigenständige AMbG-Planfeststellung mit UVP"
     ],
     "open_issues": [
       "Nationale Umsetzung der SCE-Verordnung und genossenschaftsrechtliche Zulassung von Sacheinlagen",
@@ -552,7 +593,7 @@
   "model_version": "1.1.0",
   "baulos0_reference": {
     "name": "Baulos 0 – Nukleus Bayern: Nürnberg ↔ Feucht-Loop ↔ Sengenthal ↔ Regensburg (Zwei-Richtungs-Ausbau)",
-    "note": "[Modellannahme] Deterministisches Referenzsegment für das SCE-Punkte-/Säulenmodell auf dem bestehenden cost_ledger; umfasst den zentralen Bau-Hub Sengenthal mit Nordwest-Ast 0a (Nürnberg/Feucht-Loop) und festem Südost-Ast 0b (Regensburg). Keine zweite oder parallele Kostenrechnung. Beide Häfen (Nürnberg/GVZ und Regensburg) versorgen das Werk mit Schüttgut; das Werk liefert Elemente an Baustellen, z. B. Strecke nach Prag (P2).",
+    "note": "[Modellannahme] Deterministisches Referenzsegment für das SCE-Punkte-/Säulenmodell auf dem bestehenden cost_ledger; umfasst den zentralen Bau-Hub Sengenthal mit Nordwest-Ast 0a (Nürnberg/Feucht-Loop) und festem Südost-Ast 0b (Regensburg). Keine zweite oder parallele Kostenrechnung. Beide Häfen (Nürnberg/GVZ und Regensburg) versorgen das Werk mit Schüttgut; das Werk liefert Elemente an Baustellen, z. B. Strecke nach Prag (P2). Die Autobahn GmbH des Bundes ist als Infrastrukturpartner für Randstreifen/Bündelungsflächen und § 9 FStrG-Koordination in der Akteursmatrix verankert.",
     "topology_ref": "data/tsb_network.json#baulos0",
     "cost_model_ref": "data/cost_model.json#baulos0_logistics",
     "segments": [
@@ -721,6 +762,24 @@
         "units": 45,
         "signing_months": 6,
         "contribution": "Netzanschluss/Mitnutzung Energie-Topf Regensburg"
+      },
+      {
+        "id": "c_b0_highway_axis",
+        "actor_type": "highway_partner",
+        "segment_id": "B0_AXIS",
+        "pillar_id": "A6-SUD-S001",
+        "units": 70,
+        "signing_months": 2,
+        "contribution": "Randstreifen/Bündelungsflächen A6/Südwesttangente + § 9 FStrG Anbauverbotszonen-Koordination"
+      },
+      {
+        "id": "c_b0b_highway_a3",
+        "actor_type": "highway_partner",
+        "segment_id": "B0B_REGENSBURG",
+        "pillar_id": "A3-SENG-S001",
+        "units": 50,
+        "signing_months": 3,
+        "contribution": "Randstreifen/Bündelungsflächen A3 + Wartungszugänge/Anprallschutz-Koordination"
       }
     ],
     "logistics_roles": {
@@ -732,6 +791,18 @@
       "outbound_primary_construction_site": "P2_PRG",
       "outbound_example_corridor": "Strecke nach Prag (P2: GVZ Nürnberg/Feucht – Pilsen – Praha)",
       "description": "Schüttgut/Rohstoffe aus beiden Häfen Nürnberg und Regensburg zum Werk Sengenthal; Fahrwegträger/Stützen vom Werk zu den Baustellen, z. B. P2 nach Prag."
+    },
+    "corridor_classification": {
+      "type": "preloaded_bundling_corridor",
+      "label_de": "Vorbelasteter Bündelungskorridor mit reduziertem Klagerisiko – kein genehmigungsfreier Korridor",
+      "label_en": "Pre-loaded bundling corridor with reduced litigation risk – not a permit-free corridor",
+      "planning_basis": "Bündelungsgebot entlang A3, A6, A73 und Südwesttangente; vorbelasteter Raum erleichtert UVP und reduziert neue Landschaftszerschneidung, ersetzt aber weder UVP noch Fachplanfeststellung.",
+      "bundling_axes": [
+        "A3 Richtung Regensburg",
+        "A6 / A73 / Südwesttangente Richtung Feucht/Nürnberg"
+      ],
+      "planning_advantage": "Geringere neue Landschaftszerschneidung und beschleunigungsfähige UVP durch Bündelung mit bestehender Bundesfernstraßeninfrastruktur",
+      "limitation": "Kein genehmigungsfreier Korridor; § 9 FStrG, AMbG-Fachplanfeststellung mit UVP, Schutzgebiete und Knotenpunkte bleiben vollständige Prüf- und Genehmigungstatbestände."
     }
   }
 }
