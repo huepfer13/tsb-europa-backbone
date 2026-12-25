@@ -46,6 +46,8 @@ The deterministic point input (70 % shift, 22.5m EUR/km, 300 EUR/t, 1.8 %) sits 
 
 **Drivers (Spearman rank correlation with BCR, base):** CAPEX/km −0.66; modal shift +0.52; CO₂ price +0.45; OPEX rate −0.41. With the risk buffer, CAPEX/km dominates (−0.73), followed by modal shift (+0.47) and OPEX (−0.44).
 
+**Monte Carlo interpretation (M1, N = 10,000, seed 20261225):** The point value +€360.6m (BCR 1.054) sits at the upper edge of the own distribution. Base: NKI p10 −€3,278m, p50 −€1,126m, p90 +€828m; P(NKI > 0) = 23.4 %; median payback 66.6 years (> 60-year service life); median CAPEX €24.69m/km. With 25 % risk buffer: P(NKI > 0) = 5.0 %; all multi-utility options: 34.7 % (with buffer 8.9 %). As an isolated freight project the NKI is negative in the majority of model worlds; economic viability hinges centrally on sector coupling (energy pot/HVDC), bundling and the staged pilot start (Package 0).
+
 ## 3. M2 implementation: PTDF DC grid, N-1, EENS/VoLL and coupling rent
 
 ### 3.1 PTDF core in `js/power_core.mjs` (UMD layer `js/power_simulation.js`)

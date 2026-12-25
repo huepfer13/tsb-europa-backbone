@@ -137,7 +137,9 @@ Etapy časové osy 0 až 9 jsou deseti etapami výstavby. Hodnoty ukazatelů poc
 | 6 | 2042–2045 | Severovýchodní a polský kosočtverec | Z4, Z9 | 24 / 41 | 8 930 | 193 312 | 138 % → 80 % |
 | 7 | 2045–2048 | Rýn–Rhôna & Západní Alpy | Z2, Z5, P8, P10 | 30 / 41 | 11 890 | 243 049 | 144 % → 70 % |
 | 8 | 2048–2052 | Francie, Ibérie & Itálie | Z6, Z7, Z8, P5 | 37 / 41 | 17 790 | 293 338 | 150 % → 61 % |
-| 9 | 2052–2055 | Plná výstavba řetězového pletiva | B3–B8 (Balkán–Egejské moře, Černé moře, příčná spojení) | 41 / 41 | 21 810 | 326 065 | 159 % → 58 % |
+| 9 | 2052–2055 | Plná výstavba řetězového pletiva | B3–B8 (Balkán–Egejské moře, Černé moře, příčná spojení) | 41 / 41 | 21 810 | 282.278 (TSB: 326.060 / 515.887) | 171 % → 77 % |
+
+*Poznámka etapa 9:* simulační hodnota s live tlumením: objem obsluhovaný TSB **326 060 kamionů/den** z 515 887 celkových; ušetřeno **282 278 kamionů/den (−54,7 %)**, průměrné vytížení 171 % → 77 %.
 
 **Nápověda ke čtení:** Etapy 4 a 9 obsahují dodatečná příčná spojení (B2, resp. B3–B8), která nejsou vždy uvedena v krátkém názvu. Etapa 5 obsahuje s P7 a B1 severní architekturu bez okruhu přes Fehmarn. V etapě 9 je 17 z 18 dálničních koridorů zelených (< 70 %), MW7 (Rotterdam–Duisburg) je se 70 % v žlutém pásmu.
 

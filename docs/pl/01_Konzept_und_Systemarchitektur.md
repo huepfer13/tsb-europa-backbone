@@ -10,7 +10,7 @@ Europejski drogowy transport towarowy stale rośnie, podczas gdy kluczowe autost
 
 **Cele do 2055 roku**
 
-- Przeniesienie ponad **326 000 przejazdów ciężarówek dziennie** na szkielet TSB (wartość modelowa etap 9, 2055).
+- Przeniesienie **282 278 przejazdów ciężarówek dziennie** (wolumen obsługiwany przez TSB 326 060 z 515 887 wszystkich ciężarówek/dzień, −54,7 %) na szkielet TSB (wartość symulacyjna etap 9, 2055, z rebound i przeciwciśnieniem).
 - Podłączenie wszystkich **41 rzeczywistych terminali** w 16 krajach.
 - Budowa **10 niewypełnionych makro-rombów**, **11 tras pilotażowych** (P1–P10 w tym P4a/P4b) i **8 poprzeczek/dowiązań** o łącznej dodanej długości tras i obwodów rombów około 21 800 km.
 - **Brak konkurencji** dla kolei TEN-T, dróg wodnych i short sea: sieci te stanowią istniejącą warstwę tabu i są celowo wykorzystywane jako dowiązania.

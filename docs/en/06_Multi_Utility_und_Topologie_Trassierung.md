@@ -64,7 +64,7 @@ Geometries in `data/route_variants.json` are curved, terrain-adapted approximati
 
 | Corridor | Variant B | Radius used | Tunnel avoided vs. C | Geological advantage |
 |---|---|---|---|---|
-| P1 Dresden–Prague | Ore Mountains contour alignment, 132 km, up to 9.8 % gradient, CAPEX 4,013m EUR | 45 m | **30.4 km** (Ore Mountains base tunnel) | Contours/rock ridges instead of straight new rail; locally avoids Elbe flood zones, fault zones, landslides and protected areas |
+| P1 Dresden–Prague | Ore Mountains contour alignment, 132 km, up to 9.8 % gradient, CAPEX 4,013m EUR | 45 m | **about 30 km** (Ore Mountains base tunnel) | Contours/rock ridges instead of straight new rail; locally avoids Elbe flood zones, fault zones, landslides and protected areas |
 | P2 Nürnberg–Pilsen–Prague | Upper Palatinate–Bohemian Forest contour alignment, 254 km, up to 9.9 % gradient, CAPEX 7,594m EUR | 45 m | **35.0 km** | Curved alignment along terrain edges and rock ridges; avoids Bohemian Forest fault zones, landslides and FFH sites |
 | P3 Nürnberg–Stuttgart | Franconian Heights contour alignment, 184 km, up to 9.7 % gradient, CAPEX 5,475m EUR | 45 m | 0 km (reference C is an above-ground road/rail upgrade) | Follows terrain edges, avoids landslides and protected areas; no tunnels and no long motorway construction sites |
 

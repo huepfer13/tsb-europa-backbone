@@ -10,7 +10,7 @@ Der **TSB Europa-Backbone** nutzt das **Transport System Bögl (TSB)** als Träg
 
 **Ziele bis 2055**
 
-- Verlagerung von über **326.000 LKW-Fahrten pro Tag** auf das TSB-Backbone (Modellwert Stufe 9, 2055).
+- Verlagerung von **282.278 LKW-Fahrten pro Tag** (TSB-bediente Menge 326.060 von 515.887 Gesamt-LKW/Tag, −54,7 %) auf das TSB-Backbone (Simulationswert Stufe 9, 2055, inkl. Rebound & Backpressure).
 - Anschluss aller **41 realen Güterumschlagplätze** in 16 Ländern.
 - Aufbau von **10 ungefüllten Makro-Rauten**, **11 Pilottrassen** (P1–P10 inkl. P4a/P4b) und **8 Querstreben/Zubringern** mit rund 21.800 km addierter Trassen- und Rautenumfangslänge.
 - **Keine Konkurrenz** zu TEN-T-Schiene, Wasserstraßen und Short Sea: diese Netze bilden den Tabu-Bestand und werden gezielt als Zubringer genutzt.

@@ -46,6 +46,8 @@
 
 **Facteurs moteurs (corrélation des rangs de Spearman avec le BCR, base) :** CAPEX/km −0,66 ; taux de report +0,52 ; prix du CO₂ +0,45 ; taux OPEX −0,41. Dans le scénario avec réserve, dominent CAPEX/km (−0,73), report (+0,47) et OPEX (−0,44).
 
+**Interprétation Monte-Carlo (M1, N = 10 000, seed 20261225) :** la valeur ponctuelle +360,6 M€ (BCR 1,054) se situe au bord supérieur de la propre distribution. Base : NKI p10 −3 278, p50 −1 126, p90 +828 M€ ; P(NKI > 0) = 23,4 % ; payback médian 66,6 ans (> 60 ans de durée de vie) ; CAPEX médian 24,69 M€/km. Avec coussin de risque 25 % : P(NKI > 0) = 5,0 % ; toutes options multi-utility : 34,7 % (avec coussin 8,9 %). En tant que projet fret isolé, le NKI est négatif dans la majorité des mondes modélisés ; la viabilité économique dépend avant tout du couplage sectoriel (pot énergie/CCHT), du regroupement et du démarrage pilote par étapes (lot 0).
+
 ## 3. Mise en œuvre M2 : réseau DC PTDF, N-1, EENS/VoLL et rente de couplage
 
 ### 3.1 Noyau PTDF dans `js/power_core.mjs` (couche UMD `js/power_simulation.js`)

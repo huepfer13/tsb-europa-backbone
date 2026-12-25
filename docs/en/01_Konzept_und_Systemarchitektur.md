@@ -6,7 +6,7 @@
 
 European road freight keeps growing while core transit motorways are already overloaded in 2026. TEN-T rail, inland waterways and short-sea shipping face their own capacity, maintenance and climate risks. The **TSB Europe Backbone** uses the **Transport System Bögl (TSB)** as carrier technology: slender elevated guideways made of precast concrete, automated transport units and compact interchange modules at existing rail-road terminals, seaports and inland ports. The network is designed as a **chainmail of ten rings (macro diamonds)** with **N-1 redundancy** rather than a radial star.
 
-**Objectives by 2055:** shift more than 326,000 truck trips per day in the base model (about 282,000 in the standard simulation with rebound and backpressure); connect all **41 real freight hubs** in 16 countries; build 10 unfilled macro diamonds, 11 pilot routes (P1–P10 incl. P4a/P4b) and 8 cross-braces; do not compete with TEN-T rail, waterways or short-sea shipping; provide **Open Access** for all licensed operators.
+- Shift **282,278 truck trips per day** (TSB-served volume 326,060 of 515,887 total trucks/day, −54.7 %) onto the TSB backbone (stage 9 simulation value 2055 incl. rebound & backpressure).
 
 ## 2. System architecture
 

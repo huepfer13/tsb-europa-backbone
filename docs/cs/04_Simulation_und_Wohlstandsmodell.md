@@ -44,6 +44,8 @@ Pro každou dálnici `h` a etapu `s` s rokem `Y(s)` platí:
 
 **Obsluha:** V režimu „Otestovat poruchu (N-1)“ kliknutí na pilotní linii nebo příčné spojení vypne fyzickou hranu. Kliknutí na hranu kosočtverce (obrys polygonu) vybere nejbližší hranu okruhu. Kliknutí na terminál přepíná jeho poruchu. Poruchy jsou zobrazeny červeně čárkovaně; další kliknutí nebo „Obnovit výchozí hodnoty a zrušit poruchy“ je resetuje. V embed URL lze poruchu přednastavit přes `fail=e_dd_prg` (Drážďany–Praha), `pilot:P2`, `cell:Z1:0`, `brace:B3` nebo `terminal:NUE`.
 
+**Výchozí N-1 (etapa 5, `fail=e_dd_prg`):** Při `tsbShiftPct = 60` hrany DRS|NUE (85,7 %) a NUE|PRG (91,4 %) zcela přesměrují tok (`spill = 0`, `saved = 140 126` kamionů/den). Teprve od `tsbShiftPct = 70` dosáhne NUE|PRG 100 % a vznikne spill 1 952 kamionů/den.
+
 ## 4. Efekt trychtýře, zpětný tlak a rebound
 
 ### 4.1 Efekt trychtýře při částečné výstavbě

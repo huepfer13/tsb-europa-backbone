@@ -44,6 +44,8 @@ Il **fattore live** proviene da `live_snapshot.json` (modulo A): è compreso tra
 
 **Uso:** nella modalità «Test guasto (N-1)» un clic su una linea pilota o traversa disattiva il lato fisico. Un clic su un lato del rombo (contorno del poligono) seleziona il lato anulare più vicino. Un clic su un terminal commuta il suo guasto. I guasti sono mostrati in rosso tratteggiato; un nuovo clic o «Valori standard e rimuovi tutti i guasti» li azzera. Negli URL embed un guasto può essere preimpostato tramite `fail=e_dd_prg` (Dresda–Praga), `pilot:P2`, `cell:Z1:0`, `brace:B3` o `terminal:NUE`.
 
+**N-1 predefinito (fase 5, `fail=e_dd_prg`):** con `tsbShiftPct = 60`, DRS|NUE (85,7 %) e NUE|PRG (91,4 %) deviano completamente il flusso (`spill = 0`, `saved = 140.126` camion/giorno). Solo da `tsbShiftPct = 70` NUE|PRG raggiunge il 100 % e si verifica uno spill di 1.952 camion/giorno.
+
 ## 4. Effetto imbuto, contropressione e rebound
 
 ### 4.1 Effetto imbuto in caso di espansione parziale

@@ -44,6 +44,8 @@ Dla każdej autostrady `h` i etapu `s` z rokiem `Y(s)` obowiązuje:
 
 **Obsługa:** W trybie „Test awarii (N-1)” kliknięcie linii pilotażowej lub poprzeczki wyłącza krawędź fizyczną. Kliknięcie krawędzi rombu (obrys wielokąta) wybiera najbliższą krawędź pierścienia. Kliknięcie terminala przełącza jego awarię. Awarie są pokazywane czerwonym przerywaniem; ponowne kliknięcie lub „Przywróć ustawienia domyślne i usuń awarie” je resetuje. W URL osadzenia awarię można ustawić wstępnie przez `fail=e_dd_prg` (Drezno–Praga), `pilot:P2`, `cell:Z1:0`, `brace:B3` lub `terminal:NUE`.
 
+**Domyślne N-1 (etap 5, `fail=e_dd_prg`):** Przy `tsbShiftPct = 60` krawędzie DRS|NUE (85,7 %) i NUE|PRG (91,4 %) przekierowują przepływ w pełni (`spill = 0`, `saved = 140 126` ciężarówek/dzień). Dopiero od `tsbShiftPct = 70` NUE|PRG osiąga 100 % i powstaje spill 1 952 ciężarówek/dzień.
+
 ## 4. Efekt lejka, przeciwciśnienie i rebound
 
 ### 4.1 Efekt lejka przy częściowej rozbudowie

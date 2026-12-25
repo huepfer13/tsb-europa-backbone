@@ -137,7 +137,9 @@ Les paliers 0 à 9 de la chronologie sont les dix paliers de déploiement. Les v
 | 6 | 2042–2045 | Losange Nord-Est et Pologne | Z4, Z9 | 24 / 41 | 8 930 | 193 312 | 138 % → 80 % |
 | 7 | 2045–2048 | Rhin–Rhône & Alpes occidentales | Z2, Z5, P8, P10 | 30 / 41 | 11 890 | 243 049 | 144 % → 70 % |
 | 8 | 2048–2052 | France, Ibérie & Italie | Z6, Z7, Z8, P5 | 37 / 41 | 17 790 | 293 338 | 150 % → 61 % |
-| 9 | 2052–2055 | Achèvement complet de la chaîne / du maillage | B3–B8 (Balkans–Égée, mer Noire, traverses) | 41 / 41 | 21 810 | 326 065 | 159 % → 58 % |
+| 9 | 2052–2055 | Achèvement complet de la chaîne / du maillage | B3–B8 (Balkans–Égée, mer Noire, traverses) | 41 / 41 | 21 810 | 282.278 (TSB: 326.060 / 515.887) | 171 % → 77 % |
+
+*Remarque étape 9 :* valeur simulée avec atténuation live : volume desservi par TSB **326 060 poids lourds/jour** sur 515 887 au total ; économisés **282 278 poids lourds/jour (−54,7 %)**, charge moyenne 171 % → 77 %.
 
 **Aide à la lecture :** les paliers 4 et 9 comprennent des traverses supplémentaires (B2 ou B3–B8), qui ne sont pas toujours mentionnées dans le titre court. Le palier 5 inclut, avec P7 et B1, l'architecture nord sans anneau Fehmarn. Au palier 9, 17 des 18 corridors autoroutiers sont verts (< 70 %), MW7 (Rotterdam–Duisbourg) se situe à 70 % dans la zone jaune.
 

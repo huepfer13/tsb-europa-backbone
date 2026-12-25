@@ -137,7 +137,9 @@ Etapy osi czasu 0 do 9 to dziesięć etapów rozbudowy. Wartości wskaźników p
 | 6 | 2042–2045 | Romb północno-wschodni i polski | Z4, Z9 | 24 / 41 | 8 930 | 193 312 | 138 % → 80 % |
 | 7 | 2045–2048 | Ren–Rodan & Alpy Zachodnie | Z2, Z5, P8, P10 | 30 / 41 | 11 890 | 243 049 | 144 % → 70 % |
 | 8 | 2048–2052 | Francja, Półwysep Iberyjski & Włochy | Z6, Z7, Z8, P5 | 37 / 41 | 17 790 | 293 338 | 150 % → 61 % |
-| 9 | 2052–2055 | Pełna rozbudowa kolczugi | B3–B8 (Bałkany–Morze Egejskie, Morze Czarne, poprzeczki) | 41 / 41 | 21 810 | 326 065 | 159 % → 58 % |
+| 9 | 2052–2055 | Pełna rozbudowa kolczugi | B3–B8 (Bałkany–Morze Egejskie, Morze Czarne, poprzeczki) | 41 / 41 | 21 810 | 282.278 (TSB: 326.060 / 515.887) | 171 % → 77 % |
+
+*Uwaga etap 9:* wartość symulacyjna z live tłumieniem: wolumen obsługiwany przez TSB **326 060 ciężarówek/dzień** z 515 887 całkowitych; zaoszczędzone **282 278 ciężarówek/dzień (−54,7 %)**, średnie obciążenie 171 % → 77 %.
 
 **Wskazówka do czytania:** Etapy 4 i 9 zawierają dodatkowe poprzeczki (B2, względnie B3–B8), które nie zawsze są wymienione w krótkiej nazwie. Etap 5 zawiera z P7 i B1 architekturę północną bez pierścienia Fehmarn. W etapie 9 17 z 18 korytarzy autostradowych jest zielonych (< 70 %), MW7 (Rotterdam–Duisburg) z 70 % znajduje się w żółtym zakresie.
 

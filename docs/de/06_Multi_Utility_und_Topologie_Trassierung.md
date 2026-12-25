@@ -77,7 +77,7 @@ Die Geometrien in `data/route_variants.json` sind geschwungene, topografieangepa
 
 | Korridor | Variante B | Genutzter Radius | Vermiedener Tunnel gegenüber C | Geologischer Vorteil |
 |---|---|---|---|---|
-| P1 Dresden–Prag | Kontur-Trasse Erzgebirge, 132 km, bis 9,8 % Steigung, CAPEX 4.013 Mio. € | 45 m | **30,4 km** (Erzgebirgsbasistunnel) | Höhenlinien/Felsrücken statt gerader NBS-Linie; Elbtal-Hochwasserzonen, Störzonen, Rutschhänge und Schutzgebiete werden kleinräumig umkurvt |
+| P1 Dresden–Prag | Kontur-Trasse Erzgebirge, 132 km, bis 9,8 % Steigung, CAPEX 4.013 Mio. € | 45 m | **etwa 30 km** (Erzgebirgsbasistunnel) | Höhenlinien/Felsrücken statt gerader NBS-Linie; Elbtal-Hochwasserzonen, Störzonen, Rutschhänge und Schutzgebiete werden kleinräumig umkurvt |
 | P2 Nürnberg–Pilsen–Prag | Kontur-Trasse Oberpfalz–Böhmerwald, 254 km, bis 9,9 % Steigung, CAPEX 7.594 Mio. € | 45 m | **35,0 km** | Geschwungene Führung an Geländekanten und Felsrücken; umgeht Böhmerwald-Störzonen, Rutschhänge und FFH-Flächen |
 | P3 Nürnberg–Stuttgart | Kontur-Trasse Frankenhöhe, 184 km, bis 9,7 % Steigung, CAPEX 5.475 Mio. € | 45 m | 0 km (Referenz C ist oberirdischer Straßen-/Schienenausbau) | Folgt Geländekanten der Frankenhöhe, umkurrt Rutschhänge und Schutzgebiete; keine Tunnel und keine langjährigen Autobahn-Baustellen |
 

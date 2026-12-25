@@ -62,7 +62,7 @@
     "9": {
       "title": "Vollausbau Kettenhemd: Balkan-Ägäis & Querstreben",
       "desc": "BILK Budapest, Beograd Makiš, Sofia-West, Port of Piraeus (PCT) und Constanța CSCT schließen Südosteuropa an; alle diagonalen Verdichtungs-Querstreben gehen ans Netz.",
-      "relief": "Alle 41 Umschlagplätze sind angeschlossen – im Vollausbau werden über 280.000 LKW/Tag von der Autobahn geholt (Simulationswert inkl. Rebound & Backpressure; Basismodell 326.000)."
+      "relief": "Alle 41 Umschlagplätze sind angeschlossen – im Vollausbau werden 282.278 LKW/Tag von der Autobahn geholt (Simulationswert inkl. Rebound & Backpressure); TSB-bediente Menge: 326.060 LKW/Tag von 515.887 Gesamt-LKW/Tag (−54,7 %)."
     }
   },
   "variants": {
@@ -79,7 +79,7 @@
     "P1-C": {
       "label": "C · NBS Erzgebirgsbasistunnel (Schiene)",
       "name": "Konventionelle Schienen-Neubaustrecke Dresden–Prag",
-      "geology_advantage": "Konventionelle Schienen-NBS mit 30,4 km Erzgebirgsbasistunnel; erzwingt gerade Linienführung (3.000 m Radius)."
+      "geology_advantage": "Konventionelle Schienen-NBS mit etwa 30 km Erzgebirgsbasistunnel; erzwingt gerade Linienführung (3.000 m Radius)."
     },
     "P2-A": {
       "label": "A · Autobahn-Bündelung A6/D5",
@@ -156,15 +156,15 @@
     "src_26": "EN"
   },
   "sourceContext": {
-    "src_01": "TSB Cargo: bis 150 km/h (Rekord 181 km/h, Chengdu 2024), bis 10 % Steigung, 45 m Mindestradius, bis 180 Container/h und Richtung im 20-s-Takt, Energie…",
-    "src_02": "Innerstädtische TSB-Linie Bauernfeindstraße–Klinikum Süd: LOI 2024, ~71,1 Mio. € vs. 68,1 Mio. € für die Tram; im April 2026 wegen Umsteigezwang einge…",
-    "src_03": "Kritische Kosteneinschätzung im dichten Bestand: Für Spandau nennt die Senatsverkehrsverwaltung (Februar 2026) 592,1 bis 888,1 Mio. € mangels neutrale…",
-    "src_04": "NBS Dresden–Prag (Erzgebirgsbasistunnel, 30,4 km Tunnel): 5,6 Mrd. € Basisprognose bis 8,0 Mrd. € Risiko-Maximalprognose; Baubeginn Dezember 2032, Tun…",
+    "src_01": "TSB Cargo: 150 km/h, 180 Container/h je Richtung, dokumentiert bis ~50 km; 10 % Steigung, 45 m Radius, 3,3/4,2 kWh/km und 0,27/0,87 €/km sind Passagier-/Straßenbahn-Referenzwerte – Cargo-Übertragung offen (H2).",
+    "src_02": "Nürnberg: ~71,1 Mio. € Veranstaltungsfall bzw. 63,8 Mio. € Regelbetrieb vs. 68,1 Mio. € Tram; Absage April 2026 wegen geringen Nutzens (nicht allein Umsteigezwang).",
+    "src_03": "Berlin-Spandau: 592,1–888,1 Mio. € auf ~13 km = 46–68 Mio. €/km – urbanes Kostensignal/oberes Risikoband; kein Beleg für 22,5 Mio. €/km Basiskosten.",
+    "src_04": "NBS Dresden–Prag (Erzgebirgsbasistunnel, laut Bericht etwa 30 km): 5,6–8,0 Mrd. €; Baubeginn Dez. 2032, Tunnel-Inbetriebnahme Dez. 2044.",
     "src_04b": "Ergänzende Einordnung der NBS Dresden–Prag aus Güterverkehrssicht (Baubeginn Dez. 2032, Inbetriebnahme Dez. 2044).",
-    "src_05": "BMDV-Neubewertung April 2025: Nutzen-Kosten-Verhältnis 1,06; Realisierung unter Haushaltsvorbehalt; Stand März 2026 weiterhin kein durchgängiger Planu…",
+    "src_05": "BMDV-Neubewertung April 2025: NKV 1,06; Haushaltsvorbehalt; kein durchgängiger Planungsauftrag. IHK-URL ohne abrufbaren Artikelinhalt; 67 Mio. €/km Wendlingen–Ulm nicht belegt.",
     "src_06": "FRP 2025–2029 (S. 13): rund 60 % des Gesamtbedarfs entfallen auf reine Erhaltung; der Erhaltungsbedarf wächst gegenüber dem FRP 2021–2025 um +69 % (Zu…",
     "src_07": "Mautsatz 2026: 34,8 ct/km für 40-t-Sattelzug (5 Achsen, Euro 6, CO₂-Klasse 1): 15,5 ct Infrastruktur, 15,8 ct CO₂, 2,3 ct Luft, 1,2 ct Lärm; E-LKW bis…",
-    "src_08": "UBA-Klimakostensatz 300 €2024/t CO₂-Äquivalent (Methodenkonvention 3.2); Methodenkonvention 4.0 am 11.12.2026 veröffentlicht und als aktualisierte Ref…",
+    "src_08": "UBA MK 3.2: 300 €2024/t (konservativ verwendet); MK 4.0 (11.12.2026): 345 €2025/t bzw. 880 €/t bei 0 % PRTP als Sensitivität.",
     "src_09": "Offene REST-API ohne API-Key für Roadworks und Warnings je Autobahn; Grundlage des stündlichen Live-Snapshots (scripts/fetch_live_traffic.py).",
     "src_10": "NUTS-2-Regionen (279 in Kontinentaleuropa gefiltert) und BIP je Einwohner in KKS in % des EU-27-Durchschnitts (tgs00006, Werte 2013–2024, jüngster ver…",
     "src_11": "[Modellannahme] 120–180 Mio. € je Groß-Terminal/Weichenknoten, Basiswert 150 Mio. €; im Sensitivitätsrechner variierbar.",

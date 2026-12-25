@@ -153,10 +153,10 @@
       "tunnel_km": 0.0,
       "construction_years": 4.5,
       "planning_status": "Neue Trasse als Kontur-Trasse entlang tragfähiger Höhenlinien und Felsrücken des Erzgebirges; umkurrt kleinräumig Hochwasserzonen des Elbtals, Karst-/Störzonen, Rutschhänge und Naturschutzflächen. UVP und DE/CZ-Abstimmung erforderlich.",
-      "planning_assessment": "Nutzt 45 m Mindestradius und bis zu 10 % Steigung für eine geschwungene Linienführung ohne Basistunnel; vermeidet 30,4 km Tunnel der Schienenreferenz C und senkt das geologische Kostenrisiko deutlich.",
+      "planning_assessment": "Nutzt 45 m Mindestradius und bis zu 10 % Steigung für eine geschwungene Linienführung ohne Basistunnel; vermeidet etwa 30 km Tunnel der Schienenreferenz C und senkt das geologische Kostenrisiko deutlich.",
       "pros": [
         "Kürzeste TSB-Verbindung (~132 km)",
-        "Kein 30,4-km-Basistunnel – 45 m Radius, bis 10 % Steigung",
+        "Kein etwa 30-km-Basistunnel – 45 m Radius, bis 10 % Steigung",
         "Geringeres geologisches Kostenrisiko als Variante C"
       ],
       "cons": [
@@ -268,7 +268,7 @@
         "src_19"
       ],
       "geology_advantage": "Konturführung folgt tragfähigen Höhenlinien/Felsrücken, umkurrt Elbtal-Hochwasserzonen, Störzonen, Rutschhänge und Schutzgebiete kleinräumig – kein Erzgebirgsbasistunnel nötig.",
-      "tunnel_avoided_km": 30.4,
+      "tunnel_avoided_km": 30.0,
       "min_radius_used_m": 45,
       "geometry_length_km": 163.0,
       "gradient_uses_10pct": true
@@ -285,7 +285,7 @@
       "length_km": 131.0,
       "max_gradient_pct": 2.5,
       "min_radius_m": 3000,
-      "tunnel_km": 30.4,
+      "tunnel_km": 30.0,
       "construction_years": 12.0,
       "planning_status": "NBS Dresden–Prag (Erzgebirgsbasistunnel): Bericht der Bundesregierung Mai 2026 mit 5,6 Mrd. € Basis bis 8,0 Mrd. € Risiko-Maximalprognose; Baustart ab 2032, ~12 Jahre Bauzeit. Franken-Sachsen-Magistrale (Stand März 2026) weiter ohne durchgängigen Planungsauftrag.",
       "planning_assessment": "Konventionelle Schienen-Referenz mit langer Bauzeit und hohem CAPEX; volkswirtschaftlich bedeutsam, aber keine schnelle Antwort auf den LKW-Transit.",
@@ -343,7 +343,7 @@
         "src_05"
       ],
       "model_assumptions": [],
-      "geology_advantage": "Konventionelle Schienen-NBS mit 30,4 km Erzgebirgsbasistunnel; erzwingt gerade Linienführung (3.000 m Radius).",
+      "geology_advantage": "Konventionelle Schienen-NBS mit etwa 30 km Erzgebirgsbasistunnel; erzwingt gerade Linienführung (3.000 m Radius).",
       "tunnel_avoided_km": 0.0,
       "min_radius_used_m": 3000
     },

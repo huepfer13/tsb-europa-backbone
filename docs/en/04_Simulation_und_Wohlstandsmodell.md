@@ -42,6 +42,8 @@ The **live factor** comes from `live_snapshot.json`: between 0.70 and 1.00, scal
 
 **Operation:** in “Test disruption (N-1)” mode, clicking a pilot line or cross-brace toggles the physical edge; clicking a diamond edge (polygon outline) selects the nearest ring edge; clicking a terminal toggles its failure. Outages are drawn as red dashed lines; clicking again or resetting clears them. Embed URLs can pre-set outages via `fail=e_dd_prg` (Dresden–Prague), `pilot:P2`, `cell:Z1:0`, `brace:B3` or `terminal:NUE`.
 
+**N-1 default (stage 5, `fail=e_dd_prg`):** At `tsbShiftPct = 60`, DRS|NUE (85.7 %) and NUE|PRG (91.4 %) reroute the flow completely (`spill = 0`, `saved = 140,126` trucks/day). Only from `tsbShiftPct = 70` does NUE|PRG reach 100 % and a spill of 1,952 trucks/day occurs.
+
 ## 4. Funnel effect, backpressure and rebound
 
 ### 4.1 Funnel effect in partial build-out

@@ -44,6 +44,8 @@ Der **Live-Faktor** stammt aus `live_snapshot.json` (Modul A): Er liegt zwischen
 
 **Bedienung:** Im Modus „Störung testen (N-1)“ schaltet ein Klick auf eine Pilotlinie oder Querstrebe die physikalische Kante aus. Ein Klick auf eine Rautenkante (Polygonkontur) wählt die nächstgelegene Ringkante. Ein Klick auf ein Terminal schaltet dessen Ausfall um. Ausfälle werden rot gestrichelt dargestellt; erneuter Klick oder „Standardwerte & alle Störungen aufheben“ setzt sie zurück. In Embed-URLs kann ein Ausfall über `fail=e_dd_prg` (Dresden–Prag), `pilot:P2`, `cell:Z1:0`, `brace:B3` oder `terminal:NUE` vorbelegt werden.
 
+**N-1-Default (Stufe 5, `fail=e_dd_prg`):** Bei `tsbShiftPct = 60` leiten DRS|NUE (85,7 %) und NUE|PRG (91,4 %) den Fluss vollständig um (`spill = 0`, `saved = 140.126` LKW/Tag). Erst ab `tsbShiftPct = 70` erreicht NUE|PRG 100 % und es entsteht ein Spill von 1.952 LKW/Tag.
+
 ## 4. Trichter-Effekt, Backpressure und Rebound
 
 ### 4.1 Trichter-Effekt bei Teilausbau

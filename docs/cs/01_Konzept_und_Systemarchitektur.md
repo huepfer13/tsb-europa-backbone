@@ -10,7 +10,7 @@ Evropská silniční nákladní doprava dále roste, zatímco klíčové tranzit
 
 **Cíle do roku 2055**
 
-- Přesun více než **326 000 jízd kamionů denně** na páteř TSB (modelová hodnota etapa 9, 2055).
+- Přesun **282 278 jízd kamionů denně** (objem obsluhovaný TSB 326 060 z 515 887 celkových kamionů/den, −54,7 %) na páteř TSB (simulační hodnota etapa 9, 2055, včetně rebound a zpětného tlaku).
 - Napojení všech **41 skutečných překladišť** v 16 zemích.
 - Vybudování **10 nevyplněných makro-kosočtverců**, **11 pilotních tras** (P1–P10 včetně P4a/P4b) a **8 příčných spojení/přivaděčů** s celkovou přidanou délkou tras a obvodů kosočtverců zhruba 21 800 km.
 - **Žádná konkurence** železnici TEN-T, vodním cestám a short sea: tyto sítě tvoří stávající vrstvu tabu a jsou cíleně využívány jako přivaděče.

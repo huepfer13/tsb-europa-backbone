@@ -62,7 +62,7 @@
     "9": {
       "title": "Full chainmail build-out: Balkan–Aegean & cross-braces",
       "desc": "BILK Budapest, Belgrade, Sofia, Piraeus and Constanța connect South-East Europe; all diagonal cross-braces join the network.",
-      "relief": "All 41 hubs are connected – over 280,000 trucks/day are removed from motorways (simulation incl. rebound & backpressure; base model 326,000)."
+      "relief": "All 41 hubs are connected – in the full build-out 282,278 trucks/day are removed from motorways (simulation incl. rebound & backpressure); TSB-served volume: 326,060 trucks/day out of 515,887 total trucks/day (−54.7 %)."
     }
   },
   "variants": {
@@ -74,12 +74,12 @@
     "P1-B": {
       "label": "B · Geological-topological contour alignment (Ore Mountains)",
       "name": "Geological-topological contour alignment Ore Mountains",
-      "geology_advantage": "Contour alignment follows load-bearing contours/rock ridges, locally avoiding Elbe valley flood zones, fault zones, landslides and protected areas – no 30.4 km base tunnel required."
+      "geology_advantage": "Contour alignment follows load-bearing contours/rock ridges, locally avoiding Elbe valley flood zones, fault zones, landslides and protected areas – no about 30 km base tunnel required."
     },
     "P1-C": {
       "label": "C · New rail line with Ore Mountains base tunnel",
       "name": "Conventional new rail line Dresden–Prague",
-      "geology_advantage": "Conventional rail reference with a 30.4 km base tunnel; straight alignment (3,000 m radius) drives up geological cost risk."
+      "geology_advantage": "Conventional rail reference with a about 30 km base tunnel; straight alignment (3,000 m radius) drives up geological cost risk."
     },
     "P2-A": {
       "label": "A · Motorway bundling A6/D5",
@@ -156,15 +156,15 @@
     "src_26": "EN"
   },
   "sourceContext": {
-    "src_01": "TSB Cargo technical data: 150 km/h, 10 % gradient, 45 m radius, 180 containers/h, energy and maintenance values.",
-    "src_02": "Nuremberg feasibility study and April 2026 cancellation of the urban TSB line due to forced transfers.",
-    "src_03": "Berlin Senate cost review: Spandau 592.1–888.1 million EUR; critical counterpoint for dense urban areas.",
-    "src_04": "German Federal Government report (May 2026): Dresden–Prague new rail line, 5.6–8.0 bn EUR, 30.4 km tunnel.",
+    "src_01": "TSB Cargo: 150 km/h, 180 containers/h per direction, documented up to ~50 km; 10 % gradient, 45 m radius, 3.3/4.2 kWh/km and 0.27/0.87 €/km are passenger/tram reference values – cargo transfer open (H2).",
+    "src_02": "Nuremberg: ~€71.1m event case or €63.8m regular operation vs. €68.1m tram; cancelled April 2026 due to low benefit (not solely forced transfers).",
+    "src_03": "Berlin-Spandau: €592.1–888.1m over ~13 km = €46–68m/km – urban cost signal/upper risk band; no evidence for the €22.5m/km base-cost assumption.",
+    "src_04": "Dresden–Prague new rail line (Ore Mountains base tunnel, about 30 km per report): €5.6–8.0bn; construction Dec 2032, tunnel operation Dec 2044.",
     "src_04b": "DIE GÜTERBAHNEN assessment of the Dresden–Prague new rail line from a freight perspective.",
-    "src_05": "Franconian–Saxon magistrale: BMDV re-assessment April 2025, BCR 1.06; no continuous planning mandate as of March 2026.",
+    "src_05": "BMDV re-assessment April 2025: BCR 1.06; budget reservation; no continuous planning mandate. IHK URL without retrievable article; €67m/km Wendlingen–Ulm unverified.",
     "src_06": "Autobahn GmbH FRP 2025–2029: about 60 % maintenance share; +69 % growth in maintenance needs vs. FRP 2021–2025.",
     "src_07": "German HGV toll 2026: 34.8 ct/km for a 40 t articulated truck; component breakdown and e-truck exemption until 2031.",
-    "src_08": "German Environment Agency climate cost: 300 EUR2024/t CO₂e (Methodology Convention 3.2) and Convention 4.0 (11 Dec 2026).",
+    "src_08": "UBA MK 3.2: €300₂₀₂₄/t (used conservatively); MK 4.0 (11 Dec 2026): €345₂₀₂₅/t or €880/t at 0 % PRTP as sensitivity.",
     "src_09": "Autobahn GmbH open data API for roadworks and warnings; no API key required.",
     "src_10": "Eurostat GISCO NUTS-2 geometries and regional GDP/PPS (tgs00006); 279 regions, 226 with GDP values.",
     "src_11": "[Model assumption] 150 million EUR per automated super-terminal/junction node (range 120–180).",

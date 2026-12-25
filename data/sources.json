@@ -6,12 +6,12 @@
     {
       "id": "src_01",
       "type": "primary",
-      "title": "TSB & TSB Cargo – Technische Kennwerte und Betriebsdaten",
+      "title": "TSB & TSB Cargo – Technische Kennwerte (Cargo- vs. Passagier-Referenz)",
       "publisher": "magnetbahn.de",
       "date": "2025/2026",
       "url": "https://magnetbahn.de/tsb/",
       "additional_urls": [],
-      "claims": "TSB Cargo: bis 150 km/h (Rekord 181 km/h, Chengdu 2024), bis 10 % Steigung, 45 m Mindestradius, bis 180 Container/h und Richtung im 20-s-Takt, Energieverbrauch 3,3 vs. 4,2 kWh/km, Instandhaltung 0,27 vs. 0,87 €/km; universeller Tragrahmen für ISO-Container und BDF-Wechselbrücken.",
+      "claims": "TSB/TSB Cargo: bis 150 km/h (Rekord 181 km/h, Chengdu 2024), 180 Container/h und Richtung im 20-s-Takt; dokumentierte Cargo-Strecken bisher bis etwa 50 km. Die Werte 10 % Steigung, 45 m Mindestradius, 3,3 vs. 4,2 kWh/km und 0,27 vs. 0,87 €/km entstammen Passagier-TSB- bzw. Straßenbahn-Referenzen (magnetbahn.de) und sind für TSB-Cargo auf 150-km-Korridoren nicht belegt – offener technischer Validierungsbedarf (H2).",
       "values": {
         "max_speed_kmh": 150,
         "record_speed_kmh": 181,
@@ -22,7 +22,22 @@
         "energy_kwh_per_km_tsb": 3.3,
         "energy_kwh_per_km_reference": 4.2,
         "maintenance_eur_per_km_tsb": 0.27,
-        "maintenance_eur_per_km_reference": 0.87
+        "maintenance_eur_per_km_reference": 0.87,
+        "cargo_documented_route_length_km_approx": 50,
+        "passenger_or_tram_reference_fields": [
+          "max_gradient_pct",
+          "min_radius_m",
+          "energy_kwh_per_km_tsb",
+          "energy_kwh_per_km_reference",
+          "maintenance_eur_per_km_tsb",
+          "maintenance_eur_per_km_reference"
+        ],
+        "cargo_validation_required": [
+          "max_gradient_pct",
+          "min_radius_m",
+          "energy_kwh_per_km",
+          "maintenance_eur_per_km"
+        ]
       }
     },
     {
@@ -33,13 +48,16 @@
       "date": "2024–2026-04",
       "url": "https://www.nuernberg.de/internet/stadtportal/magnetschwebebahn.html",
       "additional_urls": [],
-      "claims": "Innerstädtische TSB-Linie Bauernfeindstraße–Klinikum Süd: LOI 2024, ~71,1 Mio. € vs. 68,1 Mio. € für die Tram; im April 2026 wegen Umsteigezwang eingestellt. Belegt die These, dass TSB als urbanes Inselsystem scheitert und auf intermodale Fern-Güterkorridore gehört.",
+      "claims": "Innerstädtische TSB-Linie Bauernfeindstraße–Klinikum Süd: LOI 2024; 71,1 Mio. € im Veranstaltungsfall bzw. 63,8 Mio. € im Regelbetrieb gegenüber 68,1 Mio. € für die Tram; im April 2026 wegen geringen Nutzens eingestellt (dokumentierter Absagegrund, nicht allein Umsteigezwang). Belegt, dass TSB als urbanes Inselsystem scheitert und auf intermodale Fern-Güterkorridore gehört.",
       "values": {
         "route": "Bauernfeindstraße–Klinikum Süd",
         "capex_tsb_mio_eur": 71.1,
         "capex_tram_mio_eur": 68.1,
         "cancelled": "2026-04",
-        "reason": "Umsteigezwang"
+        "capex_tsb_event_mio_eur": 71.1,
+        "capex_tsb_regular_mio_eur": 63.8,
+        "reason": "geringer Nutzen (nicht allein Umsteigezwang)",
+        "capex_tsb_mio_eur_event": 71.1
       }
     },
     {
@@ -50,12 +68,14 @@
       "date": "2026-10-21",
       "url": "https://umweltzoneberlin.de/2026/10/21/888-millionen-euro-kosten-oder-mehr-fuer-magnetbahn-statt-tram/",
       "additional_urls": [],
-      "claims": "Kritische Kosteneinschätzung im dichten Bestand: Für Spandau nennt die Senatsverkehrsverwaltung (Februar 2026) 592,1 bis 888,1 Mio. € mangels neutraler Machbarkeitsstudien. Gegenpol zu Hersteller- und Studienansätzen (20–30 Mio. €/km).",
+      "claims": "Kritische Kosteneinschätzung im dichten Bestand: Für Spandau nennt die Senatsverkehrsverwaltung (Februar 2026) 592,1 bis 888,1 Mio. € für rund 13 km – das entspricht etwa 46–68 Mio. €/km; ein Ansatz von 19 Mio. €/km wird ausdrücklich verworfen. Keine neutrale Machbarkeitsstudie; urbanes Kostensignal und oberes Risikoband, nicht Beleg für 46–68 Mio. €/km (oberes Risikoband bei ~13 km in Berlin-Spandau).",
       "values": {
         "spandau_low_mio_eur": 592.1,
         "spandau_high_mio_eur": 888.1,
-        "dense_urban_cost_low_mio_per_km": 20,
-        "dense_urban_cost_high_mio_per_km": 30
+        "length_km_approx": 13,
+        "cost_per_km_low_mio_eur": 46,
+        "cost_per_km_high_mio_eur": 68,
+        "rejected_eur_per_km": 19
       }
     },
     {
@@ -68,14 +88,14 @@
       "additional_urls": [
         "https://die-gueterbahnen.com/news/dresdenprag-eine-neubaustrecke-die-den-gueterverkehr-ernst-nimmt.html"
       ],
-      "claims": "NBS Dresden–Prag (Erzgebirgsbasistunnel, 30,4 km Tunnel): 5,6 Mrd. € Basisprognose bis 8,0 Mrd. € Risiko-Maximalprognose; Baubeginn Dezember 2032, Tunnel-Inbetriebnahme Dezember 2044 (~12 Jahre Bauzeit).",
+      "claims": "NBS Dresden–Prag (Erzgebirgsbasistunnel, laut Bericht etwa 30 km Tunnel): 5,6 Mrd. € Basisprognose bis 8,0 Mrd. € Risiko-Maximalprognose; Baubeginn Dezember 2032, Tunnel-Inbetriebnahme Dezember 2044 (~12 Jahre Bauzeit).",
       "values": {
         "capex_base_mrd_eur": 5.6,
         "capex_risk_max_mrd_eur": 8.0,
-        "tunnel_km": 30.4,
         "construction_start": "2032-12",
         "tunnel_operational": "2044-12",
-        "construction_years": 12
+        "construction_years": 12,
+        "tunnel_km_approx": 30.0
       }
     },
     {
@@ -97,11 +117,12 @@
       "date": "2025-07 / 2026-03",
       "url": "https://www.ihk.de/bayreuth/hauptnavigation/ihk-magazin/region/story1-07-2025-6604946",
       "additional_urls": [],
-      "claims": "BMDV-Neubewertung April 2025: Nutzen-Kosten-Verhältnis 1,06; Realisierung unter Haushaltsvorbehalt; Stand März 2026 weiterhin kein durchgängiger Planungsauftrag. Referenz SFS Wendlingen–Ulm ~67 Mio. €/km.",
+      "claims": "BMDV-Neubewertung April 2025: Nutzen-Kosten-Verhältnis 1,06; Realisierung unter Haushaltsvorbehalt; Stand März 2026 weiterhin kein durchgängiger Planungsauftrag. IHK-URL am 25.12.2026 ohne abrufbaren Artikelinhalt; die Angabe SFS Wendlingen–Ulm ~67 Mio. €/km ist durch src_05 nicht belegt und wird nicht als Kennwert verwendet.",
       "values": {
         "nkv": 1.06,
-        "sfs_wendlingen_ulm_mio_per_km": 67,
-        "planning_order": "nicht durchgängig erteilt (Stand 2026-03)"
+        "planning_order": "nicht durchgängig erteilt (Stand 2026-03)",
+        "url_content_status": "kein abrufbarer Artikelinhalt (2026-12-25)",
+        "sfs_wendlingen_ulm_note": "nicht durch src_05 belegt"
       }
     },
     {
@@ -149,9 +170,13 @@
       "additional_urls": [
         "https://www.umweltbundesamt.de/system/files/medien/479/publikationen/2026-12/Methodological_Convention_4_0_Value_factors_final_20261211.pdf"
       ],
-      "claims": "UBA-Klimakostensatz 300 €2024/t CO₂-Äquivalent (Methodenkonvention 3.2); Methodenkonvention 4.0 am 11.12.2026 veröffentlicht und als aktualisierte Referenz dokumentiert.",
+      "claims": "UBA-Klimakostensatz: 300 €2024/t CO₂-Äq. (Methodenkonvention 3.2, 2024) – konservativ im Rechner verwendet. Methodenkonvention 4.0 am 11.12.2026 veröffentlicht: 345 €2025/t bzw. 880 €/t bei 0 % reiner Zeitpräferenz (PRTP) als Sensitivitätsobergrenze; der Unterschied wird im Rechner bewusst offengelegt.",
       "values": {
         "co2_cost_eur_per_t_2024": 300,
+        "co2_cost_eur_per_t_2025_mk4_0": 345,
+        "co2_cost_eur_per_t_prtp0_mk4_0": 880,
+        "used_eur_per_t": 300,
+        "used_methodology": "MK 3.2",
         "methodology_4_0_date": "2026-12-11"
       }
     },
@@ -195,7 +220,7 @@
       "title": "Modellannahme: CAPEX vollautomatisierter TSB-Groß-Terminal/Weichenknoten",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] 120–180 Mio. € je Groß-Terminal/Weichenknoten, Basiswert 150 Mio. €; im Sensitivitätsrechner variierbar.",
       "values": {
@@ -212,9 +237,9 @@
       "title": "Modellannahme: TSB-Infrastruktur-CAPEX 22,5 Mio. €/km (Bandbreite 20–25, +25 % im Mittelgebirge)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
       "additional_urls": [],
-      "claims": "[Modellannahme] Basisansatz 22,5 Mio. €/km für zweispurigen TSB-Cargo-Regelbetrieb (Bandbreite 20–25 Mio. €/km, +25 % im Mittelgebirge/Tunnel). Flankiert von src_01 (Technik) und src_03 (dichtes Bestandsumfeld 20–30 Mio. €/km).",
+      "claims": "[Modellannahme] Basisansatz 22,5 Mio. €/km für zweispurigen TSB-Cargo-Regelbetrieb (Bandbreite 20–25 Mio. €/km, +25 % im Mittelgebirge/Tunnel). Flankiert von src_01 (Technik) und src_03 (dichtes Bestandsumfeld ~46–68 Mio. €/km bei rund 13 km in Berlin-Spandau; oberes Risikoband).",
       "values": {
         "capex_mio_per_km_base": 22.5,
         "capex_mio_per_km_range": [
@@ -230,7 +255,7 @@
       "title": "Modellannahme: 25 % Risiko-Puffer auf CAPEX",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] Pauschaler Risiko-Puffer von 25 % auf den Basis-CAPEX für Genehmigungs-, Bau- und Inflationsrisiken.",
       "values": {
@@ -243,7 +268,7 @@
       "title": "Modellannahme: laufende OPEX-Sätze (TSB 2,2 % p. a., Straße/Schiene 4,5 % p. a. des CAPEX)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] TSB-OPEX 2,2 % des CAPEX p. a. (Instandhaltung 0,8 %, Energie/Betrieb 0,9 %, Versicherung/Overhead 0,5 %); konventionelle Referenz 4,5 % p. a. Wegen geringeren Fahrbahnverschleißes und Automatisierung sinkt der Kapitaldienst langfristig.",
       "values": {
@@ -257,7 +282,7 @@
       "title": "Modellannahme: Fluss-, Terminal- und Kapazitätsparameter der Simulation",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] 1 LKW-Äquivalent = 1,5 TEU; TSB-Kantenkapazität 15.000 + 52 × km LKW/Tag; Trichter-Raten 30 % (Leaf) / 12 % (Grad 2); Rebound-Standard 10 %; Terminal-Baseline und max_teu_day sind Planungsannahmen.",
       "values": {
@@ -275,7 +300,7 @@
       "title": "Modellannahme: Gravitations-/Pull-Modell (250-km-Radius, NUTS-2-BIP/KKS)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md",
       "additional_urls": [],
       "claims": "[Modellannahme] Pull-Delta = 22 × Zugangsgrad × Local-Bonus × Aufhol-Faktor × Massen-Amplitude × Netzreife, abzüglich Transit-Abschlag; außerhalb 250 km linear ansteigender Sog bis −20; Grenzen −25/+25.",
       "values": {
@@ -291,9 +316,9 @@
       "title": "Modellannahme: TCO-/NKI-Rechner (60 Jahre, Diskontierung, externe Kosten)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
       "additional_urls": [],
-      "claims": "[Modellannahme] P1-Referenzkorridor: 150 km, 15.500 LKW/Tag Basis, 350 Betriebstage, 70 % Verlagerungsquote, 0,72 kg CO₂-Einsparung je LKW-km, 0,12 €/LKW-km externe Kosten (ohne CO₂), Diskontsatz 1,8 %, 60 Jahre; Maut-/Trassenpreis 15–50 ct/km.",
+      "claims": "[Modellannahme] P1-Referenzkorridor: 150 km, 15.500 LKW/Tag Basis, 350 Betriebstage, 70 % Verlagerungsquote, 0,72 kg CO₂-Einsparung je LKW-km, 0,12 €/LKW-km externe Kosten (ohne CO₂; eigene Annahme ohne externe Quelle, trägt rund 36 % des jährlichen NKI-Nutzens), Diskontsatz 1,8 %, 60 Jahre; Maut-/Trassenpreis 15–50 ct/km.",
       "values": {
         "reference_trucks_per_day": 15500,
         "operating_days": 350,
@@ -301,7 +326,8 @@
         "co2_saved_t_per_truck_km": 0.00072,
         "external_cost_saved_eur_per_truck_km": 0.12,
         "discount_rate": 0.018,
-        "horizon_years": 60
+        "horizon_years": 60,
+        "external_cost_note": "eigene Modellannahme ohne externe Quelle; rund 36 % des jährlichen NKI-Nutzens"
       }
     },
     {
@@ -310,7 +336,7 @@
       "title": "Modellannahme: Multi-Utility-Kofinanzierung (PV, HGÜ, Dark Fiber, lokale Wärme, SHM)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/06_Multi_Utility_und_Topologie_Trassierung.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/06_Multi_Utility_und_Topologie_Trassierung.md",
       "additional_urls": [],
       "claims": "[Modellannahme] PV am Fahrweg: 1,0 MWp/km (Bandbreite 0,8–1,2), 950 Volllaststunden, 0,14 €/kWh → ca. 19,95 Mio. €/a auf 150 km; HGÜ-525-kV-Kofinanzierung im Pfeilergraben: 2,0 Mio. €/km (1,0–3,0) → 300 Mio. € auf 150 km; Dark-Fiber-Pacht: 40.000 €/km/a (25.000–70.000) → 6,0 Mio. €/a; lokale kalte Nahwärme nur 5–25 km-Abschnitte (0,8 Mio. €/km/a); SHM-Kosten in OPEX enthalten. Alle Werte sind variierbare Planungsannahmen.",
       "values": {
@@ -346,14 +372,14 @@
       "title": "Modellannahme: Geologisch-topologische Kontur-Trassierung (45 m Radius, 10 % Steigung)",
       "publisher": "TSB Europa-Backbone Projektmodell",
       "date": "2026",
-      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/06_Multi_Utility_und_Topologie_Trassierung.md",
+      "url": "https://github.com/huepfer13/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/06_Multi_Utility_und_Topologie_Trassierung.md",
       "additional_urls": [],
-      "claims": "[Modellannahme] Variante B folgt als geschwungene Kontur-Trasse tragfähigen Höhenlinien und Geländekanten, umkurrt kleinräumig Hochwasserzonen (z. B. Elbtal), Karst-/Störzonen, Rutschhänge und Schutzgebiete und vermeidet Tunnelbauwerke. Technische Grundlage: 45 m Mindestradius und 10 % Steigung (src_01); vermiedene Tunnel: P1 30,4 km, P2 35,0 km, P3 0 km gegenüber der jeweiligen Referenz C.",
+      "claims": "[Modellannahme] Variante B folgt als geschwungene Kontur-Trasse tragfähigen Höhenlinien und Geländekanten, umkurrt kleinräumig Hochwasserzonen (z. B. Elbtal), Karst-/Störzonen, Rutschhänge und Schutzgebiete und vermeidet Tunnelbauwerke. Technische Grundlage: 45 m Mindestradius und 10 % Steigung (src_01); vermiedene Tunnel: P1 etwa 30 km, P2 35,0 km, P3 0 km gegenüber der jeweiligen Referenz C.",
       "values": {
         "min_radius_m": 45,
         "max_gradient_pct": 10,
         "tunnel_avoided_km": {
-          "P1-B": 30.4,
+          "P1-B": 30.0,
           "P2-B": 35.0,
           "P3-B": 0.0
         }

@@ -77,7 +77,7 @@ Geometrie v `data/route_variants.json` jsou zvlněné, topografii přizpůsoben�
 
 | Koridor | Varianta B | Použitý poloměr | Vyhnutý tunel oproti C | Geologická výhoda |
 |---|---|---|---|---|
-| P1 Drážďany–Praha | Vrstevnicová trasa Krušné hory, 132 km, sklon až 9,8 %, CAPEX 4 013 mil. € | 45 m | **30,4 km** (Krušnohorský tunel) | Vrstevnice/skalní hřbety místo přímé linie VRT; záplavové zóny údolí Labe, poruchové zóny, svahy náchylné k sesuvům a chráněná území jsou lokálně obcházeny |
+| P1 Drážďany–Praha | Vrstevnicová trasa Krušné hory, 132 km, sklon až 9,8 %, CAPEX 4 013 mil. € | 45 m | **přibližně 30 km** (Krušnohorský tunel) | Vrstevnice/skalní hřbety místo přímé linie VRT; záplavové zóny údolí Labe, poruchové zóny, svahy náchylné k sesuvům a chráněná území jsou lokálně obcházeny |
 | P2 Norimberk–Plzeň–Praha | Vrstevnicová trasa Horní Falc–Český les, 254 km, sklon až 9,9 %, CAPEX 7 594 mil. € | 45 m | **35,0 km** | Zvlněné vedení po hranách terénu a skalních hřebenech; obchází poruchové zóny Českého lesa, svahy náchylné k sesuvům a plochy FFH |
 | P3 Norimberk–Stuttgart | Vrstevnicová trasa Frankenské výšiny, 184 km, sklon až 9,7 %, CAPEX 5 475 mil. € | 45 m | 0 km (reference C je nadzemní rozšíření silnice/železnice) | Sleduje hrany terénu Frankenských výšin, lokálně obtéká svahy náchylné k sesuvům a chráněná území; žádné tunely a žádná dlouhá dálniční staveniště |
 

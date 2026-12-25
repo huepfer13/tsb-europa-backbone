@@ -46,6 +46,8 @@
 
 **Driver (correlazione di rango di Spearman con BCR, base):** CAPEX/km −0,66; quota di trasferimento +0,52; prezzo CO₂ +0,45; tasso OPEX −0,41. Nello scenario con buffer dominano CAPEX/km (−0,73), trasferimento (+0,47) e OPEX (−0,44).
 
+**Lettura Monte Carlo (M1, N = 10.000, seed 20261225):** il valore puntuale +360,6 Mio. € (BCR 1,054) si trova al margine superiore della distribuzione propria. Base: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; payback mediano 66,6 anni (> 60 anni di vita utile); CAPEX mediano 24,69 Mio. €/km. Con riserva di rischio 25 %: P(NKI > 0) = 5,0 %; tutte le opzioni multi-utility: 34,7 % (con riserva 8,9 %). Come progetto merci isolato il NKI è negativo nella maggioranza dei mondi modellati; la sostenibilità economica dipende centralmente dall’accoppiamento settoriale (fondo energia/HVDC), dal bundling e dall’avvio pilota per fasi (lotto 0).
+
 ## 3. Implementazione M2: rete DC PTDF, N-1, EENS/VoLL e rendita di accoppiamento
 
 ### 3.1 Nucleo PTDF in `js/power_core.mjs` (strato UMD `js/power_simulation.js`)

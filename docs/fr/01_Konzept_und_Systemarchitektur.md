@@ -10,7 +10,7 @@ Le **TSB Europa-Backbone** utilise le **TSB (Transport System Bögl)** comme tec
 
 **Objectifs à l'horizon 2055**
 
-- Transfert de plus de **326 000 trajets de poids lourds par jour** vers le TSB-Backbone (valeur du modèle de niveau 9, 2055).
+- Transfert de **282 278 trajets de poids lourds par jour** (volume desservi par TSB : 326 060 sur 515 887 poids lourds/jour, −54,7 %) vers le TSB-Backbone (valeur simulée étape 9, 2055, incl. rebond et contre-pression).
 - Raccordement des **41 sites réels de transbordement de marchandises** dans 16 pays.
 - Création de **10 macro-losanges non remplis**, de **11 tracés pilotes** (P1–P10 incl. P4a/P4b) et de **8 traverses/raccordements** totalisant environ 21 800 km de longueur cumulée de tracés et de périmètres de losanges.
 - **Aucune concurrence** avec le rail TEN-T, les voies navigables et le short sea : ces réseaux constituent le patrimoine tabou et sont utilisés de manière ciblée comme feeders.

@@ -46,6 +46,8 @@
 
 **Czynniki napędzające (korelacja rang Spearmana z BCR, baza):** CAPEX/km −0,66; wskaźnik przeniesienia +0,52; cena CO₂ +0,45; stopa OPEX −0,41. W scenariuszu z buforem dominują CAPEX/km (−0,73), przeniesienie (+0,47) i OPEX (−0,44).
 
+**Klasyfikacja Monte Carlo (M1, N = 10 000, seed 20261225):** Wartość punktowa +360,6 mln € (BCR 1,054) leży na górnej krawędzi własnego rozkładu. Baza: NKI p10 −3 278, p50 −1 126, p90 +828 mln €; P(NKI > 0) = 23,4 %; mediana zwrotu 66,6 lat (> 60 lat żywotności); mediana CAPEX 24,69 mln €/km. Z 25 % buforem ryzyka: P(NKI > 0) = 5,0 %; wszystkie opcje multi-utility: 34,7 % (z buforem 8,9 %). Jako izolowany projekt towarowy NKI jest ujemny w większości światów modelowych; rentowność zależy centralnie od sprzężenia sektorowego (fundusz energii/HVDC), wiązania i etapowego startu pilotażu (odcinek 0).
+
 ## 3. Specyfikacja M2: sieć PTDF-DC, N-1, EENS/VoLL i renta sprzężenia
 
 ### 3.1 Rdzeń PTDF w `js/power_simulation.js`

@@ -10,7 +10,7 @@ De **TSB Europa-Backbone** gebruikt het **TSB (Transport System Bögl)** als dra
 
 **Doelstellingen tot 2055**
 
-- Verlegging van meer dan **326.000 vrachtwagenritten per dag** naar de TSB-backbone (modelwaarde fase 9, 2055).
+- Verlegging van **282.278 vrachtwagenritten per dag** (door TSB bediend volume: 326.060 van 515.887 totaal vrachtwagens/dag, −54,7 %) naar de TSB-backbone (simulatiewaarde fase 9, 2055, incl. rebound & tegendruk).
 - Aansluiting van alle **41 reële goederenoverslagplaatsen** in 16 landen.
 - Aanleg van **10 ongevulde macroruiten**, **11 pilottracés** (P1–P10 incl. P4a/P4b) en **8 dwarsverbindingen/aanvoerlijnen** met circa 21.800 km opgetelde lengte van tracés en ruiteomtrekken.
 - **Geen concurrentie** met het TEN-T-spoor, waterwegen en short sea: deze netwerken vormen het taboe-bestand en worden gericht als aanvoerlijn gebruikt.

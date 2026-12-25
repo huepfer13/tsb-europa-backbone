@@ -62,7 +62,7 @@
     "9": {
       "title": "Déploiement complet du maillage : Balkans–Égée et traverses",
       "desc": "BILK Budapest, Beograd Makiš, Sofia-West, Port of Piraeus (PCT) et Constanța CSCT raccordent l’Europe du Sud-Est ; toutes les traverses diagonales de densification rejoignent le réseau.",
-      "relief": "Les 41 plateformes de transbordement sont raccordées – au déploiement complet, plus de 280 000 poids lourds/jour sont retirés de l’autoroute (valeur simulée incluant rebond & contre-pression ; modèle de base 326 000)."
+      "relief": "Les 41 plateformes de transbordement sont raccordées – au déploiement complet, 282 278 poids lourds/jour sont retirés de l'autoroute (valeur simulée incluant rebond & contre-pression) ; volume desservi par TSB : 326 060 poids lourds/jour sur 515 887 au total (−54,7 %)."
     }
   },
   "variants": {
@@ -79,7 +79,7 @@
     "P1-C": {
       "label": "C · LGV tunnel de base des Monts Métallifères (rail)",
       "name": "Ligne nouvelle ferroviaire conventionnelle Dresde–Prague",
-      "geology_advantage": "LGV ferroviaire conventionnelle avec tunnel de base des Monts Métallifères de 30,4 km ; impose un tracé rectiligne (rayon 3 000 m)."
+      "geology_advantage": "LGV ferroviaire conventionnelle avec tunnel de base des Monts Métallifères de environ 30 km ; impose un tracé rectiligne (rayon 3 000 m)."
     },
     "P2-A": {
       "label": "A · Regroupement autoroutier A6/D5",
@@ -156,15 +156,15 @@
     "src_26": "EN"
   },
   "sourceContext": {
-    "src_01": "TSB Cargo : jusqu’à 150 km/h (record 181 km/h, Chengdu 2024), pente jusqu’à 10 %, rayon minimal de 45 m, jusqu’à 180 conteneurs/h et par sens au rythme de 20 s, énergie…",
-    "src_02": "Ligne TSB intra-urbaine Bauernfeindstraße–Klinikum Süd : LOI 2024, ~71,1 M€ contre 68,1 M€ pour le tramway ; arrêtée en avril 2026 en raison de l’obligation de correspondance…",
-    "src_03": "Évaluation critique des coûts dans le tissu dense : pour Spandau, l’administration des transports du Sénat (février 2026) cite 592,1 à 888,1 M€ faute d’estimation neutre…",
-    "src_04": "LGV Dresde–Prague (tunnel de base des Monts Métallifères, 30,4 km de tunnel) : 5,6 Md€ de prévision de base jusqu’à 8,0 Md€ de prévision maximale de risque ; début des travaux décembre 2032, tunnel…",
+    "src_01": "TSB Cargo : 150 km/h, 180 conteneurs/h par sens, documenté jusqu'à ~50 km ; 10 % de pente, rayon 45 m, 3,3/4,2 kWh/km et 0,27/0,87 €/km sont des valeurs passagers/tram – transposition cargo ouverte (H2).",
+    "src_02": "Nuremberg : ~71,1 M€ cas événementiel ou 63,8 M€ exploitation régulière contre 68,1 M€ tramway ; abandon en avril 2026 pour faible utilité (pas seulement correspondance forcée).",
+    "src_03": "Berlin-Spandau : 592,1–888,1 M€ sur ~13 km = 46–68 M€/km – signal de coût urbain/borne haute de risque ; aucune preuve pour l'hypothèse de base de 22,5 M€/km.",
+    "src_04": "LGV Dresde–Prague (tunnel de base des Monts Métallifères, environ 30 km selon le rapport) : 5,6–8,0 Md€ ; travaux déc. 2032, tunnel en service déc. 2044.",
     "src_04b": "Éclairage complémentaire de la LGV Dresde–Prague du point de vue du fret (début des travaux déc. 2032, mise en service déc. 2044).",
-    "src_05": "Réévaluation BMDV d’avril 2025 : ratio avantages-coûts de 1,06 ; réalisation sous réserve budgétaire ; état mars 2026 : toujours aucun mandat de planification continu…",
+    "src_05": "Réévaluation BMDV avril 2025 : ratio 1,06 ; réserve budgétaire ; pas de mandat continu. URL IHK sans contenu d'article accessible ; 67 M€/km Wendlingen–Ulm non étayé.",
     "src_06": "FRP 2025–2029 (p. 13) : environ 60 % des besoins totaux consacrés à l’entretien pur ; les besoins d’entretien augmentent de +69 % par rapport au FRP 2021–2025 (augmentation…",
     "src_07": "Tarif de péage 2026 : 34,8 ct/km pour un semi-remorque de 40 t (5 essieux, Euro 6, classe CO₂ 1) : 15,5 ct infrastructure, 15,8 ct CO₂, 2,3 ct air, 1,2 ct bruit ; camions électriques exemptés jusqu’à…",
-    "src_08": "Prix du carbone UBA 300 €₂₀₂₄/t d’équivalent CO₂ (convention méthodologique 3.2) ; convention méthodologique 4.0 publiée le 11.12.2026 et retenue comme référence actualisée…",
+    "src_08": "UBA MK 3.2 : 300 €₂₀₂₄/t (utilisé prudemment) ; MK 4.0 (11.12.2026) : 345 €₂₀₂₅/t ou 880 €/t à 0 % PRTP en sensibilité.",
     "src_09": "API REST ouverte sans clé API pour les chantiers (roadworks) et avertissements (warnings) par autoroute ; base de l’instantané en direct horaire (scripts/fetch_live_traffic.py).",
     "src_10": "Régions NUTS-2 (279 retenues en Europe continentale) et PIB par habitant en SPA en % de la moyenne UE-27 (tgs00006, valeurs 2013–2024, valeur la plus récente disponible…",
     "src_11": "[Hypothèse de modèle] 120–180 M€ par grand terminal/nœud d’aiguillage, valeur de base 150 M€ ; modifiable dans le calculateur de sensibilité.",

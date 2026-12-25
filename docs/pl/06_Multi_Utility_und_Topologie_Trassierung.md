@@ -77,7 +77,7 @@ Geometrie w `data/route_variants.json` są falującymi, dostosowanymi do topogra
 
 | Korytarz | Wariant B | Zastosowany promień | Uniknięty tunel wobec C | Przewaga geologiczna |
 |---|---|---|---|---|
-| P1 Drezno–Praga | Trasa konturowa Rudawy, 132 km, nachylenie do 9,8 %, CAPEX 4 013 mln € | 45 m | **30,4 km** (tunel bazowy w Rudawach) | Warstwice/grzbiety skalne zamiast prostej linii KDP; strefy zalewowe doliny Łaby, strefy uskokowe, zbocza osuwiskowe i obszary chronione są lokalnie obchodzone |
+| P1 Drezno–Praga | Trasa konturowa Rudawy, 132 km, nachylenie do 9,8 %, CAPEX 4 013 mln € | 45 m | **około 30 km** (tunel bazowy w Rudawach) | Warstwice/grzbiety skalne zamiast prostej linii KDP; strefy zalewowe doliny Łaby, strefy uskokowe, zbocza osuwiskowe i obszary chronione są lokalnie obchodzone |
 | P2 Norymberga–Plzeň–Praga | Trasa konturowa Górny Palatynat–Las Czeski, 254 km, nachylenie do 9,9 %, CAPEX 7 594 mln € | 45 m | **35,0 km** | Faliste prowadzenie po krawędziach terenu i grzbietach skalnych; omija strefy uskokowe Lasu Czeskiego, zbocza osuwiskowe i obszary FFH |
 | P3 Norymberga–Stuttgart | Trasa konturowa Wyżyna Frankońska, 184 km, nachylenie do 9,7 %, CAPEX 5 475 mln € | 45 m | 0 km (referencja C to naziemna rozbudowa drogi/kolei) | Podąża za krawędziami terenu Wyżyny Frankońskiej, lokalnie omija zbocza osuwiskowe i obszary chronione; brak tuneli i długich budów autostradowych |
 

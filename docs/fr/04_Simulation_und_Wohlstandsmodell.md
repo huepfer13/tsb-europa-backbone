@@ -44,6 +44,8 @@ Le **facteur en direct** provient de `live_snapshot.json` (module A) : il se sit
 
 **Utilisation :** en mode « Tester une défaillance (N-1) », un clic sur une ligne pilote ou une traverse désactive l'arête physique. Un clic sur une arête de losange (contour du polygone) sélectionne l'arête annulaire la plus proche. Un clic sur un terminal bascule sa défaillance. Les défaillances sont représentées en rouge pointillé ; un nouveau clic ou « Valeurs par défaut & lever toutes les défaillances » les réinitialise. Dans les URL d'intégration, une défaillance peut être préremplie via `fail=e_dd_prg` (Dresde–Prague), `pilot:P2`, `cell:Z1:0`, `brace:B3` ou `terminal:NUE`.
 
+**N-1 par défaut (étape 5, `fail=e_dd_prg`) :** à `tsbShiftPct = 60`, DRS|NUE (85,7 %) et NUE|PRG (91,4 %) dévient entièrement le flux (`spill = 0`, `saved = 140 126` poids lourds/jour). Ce n’est qu’à partir de `tsbShiftPct = 70` que NUE|PRG atteint 100 % et qu’un spill de 1 952 poids lourds/jour apparaît.
+
 ## 4. Effet d'entonnoir, contre-pression et rebond
 
 ### 4.1 Effet d'entonnoir en déploiement partiel

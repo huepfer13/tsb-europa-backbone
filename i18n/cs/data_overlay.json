@@ -62,7 +62,7 @@
     "9": {
       "title": "Plná výstavba řetězového pletiva: Balkán–Egejské moře a příčná spojení",
       "desc": "BILK Budapešť, Beograd Makiš, Sofie-West, Port of Piraeus (PCT) a Constanța CSCT napojují jihovýchodní Evropu; všechna diagonální zahušťující příčná spojení jdou do sítě.",
-      "relief": "Všech 41 překladišť je napojeno – v plné výstavbě je z dálnic svedeno více než 280 000 kamionů/den (simulační hodnota včetně rebound a zpětného tlaku; základní model 326 000)."
+      "relief": "Všech 41 překladišť je napojeno – v plné výstavbě je z dálnic svedeno 282 278 kamionů/den (simulační hodnota včetně rebound a zpětného tlaku); objem obsluhovaný TSB: 326 060 kamionů/den z celkových 515 887 kamionů/den (−54,7 %)."
     }
   },
   "variants": {
@@ -79,7 +79,7 @@
     "P1-C": {
       "label": "C · VRT s Krušnohorským tunelem (železnice)",
       "name": "Konvenční železniční novostavba Drážďany–Praha",
-      "geology_advantage": "Konvenční železniční VRT s 30,4 km dlouhým Krušnohorským tunelem; vynucuje přímé vedení (poloměr 3 000 m)."
+      "geology_advantage": "Konvenční železniční VRT s přibližně 30 km dlouhým Krušnohorským tunelem; vynucuje přímé vedení (poloměr 3 000 m)."
     },
     "P2-A": {
       "label": "A · Sdružování s dálnicí A6/D5",
@@ -156,15 +156,15 @@
     "src_26": "EN"
   },
   "sourceContext": {
-    "src_01": "TSB Cargo: až 150 km/h (rekord 181 km/h, Chengdu 2024), sklon až 10 %, minimální poloměr 45 m, až 180 kontejnerů/h a směr ve 20s taktu, energie…",
-    "src_02": "Městská linka TSB Bauernfeindstraße–Klinikum Süd: LOI 2024, ~71,1 mil. € vs. 68,1 mil. € za tramvaj; v dubnu 2026 zrušena kvůli nutnému přestupu…",
-    "src_03": "Kritické hodnocení nákladů v husté zástavbě: pro Spandau senátní správa dopravy (únor 2026) uvádí 592,1 až 888,1 mil. € kvůli absenci neutrální…",
-    "src_04": "VRT Drážďany–Praha (Krušnohorský tunel, 30,4 km tunelu): základní prognóza 5,6 mld. € až rizikové maximum 8,0 mld. €; začátek stavby prosinec 2032, tun…",
+    "src_01": "TSB Cargo: 150 km/h, 180 kontejnerů/h na směr, dokumentováno do ~50 km; 10 % sklon, 45 m poloměr, 3,3/4,2 kWh/km a 0,27/0,87 €/km jsou referenční hodnoty pro osobní/ tramvajovou dopravu – přenos na cargo otevřený (H2).",
+    "src_02": "Norimberk: ~71,1 mil. € případ akce nebo 63,8 mil. € běžný provoz vs. 68,1 mil. € tramvaj; zamítnuto v dubnu 2026 pro nízký přínos (ne jen kvůli přestupu).",
+    "src_03": "Berlín-Spandau: 592,1–888,1 mil. € na ~13 km = 46–68 mil. €/km – urbánní nákladový signál/horní rizikové pásmo; žádný důkaz pro základní předpoklad 22,5 mil. €/km.",
+    "src_04": "VRT Drážďany–Praha (Krušnohorský tunel, podle zprávy asi 30 km): 5,6–8,0 mld. €; začátek stavby prosinec 2032, tunel v provozu prosinec 2044.",
     "src_04b": "Doplňkové zařazení VRT Drážďany–Praha z pohledu nákladní dopravy (začátek stavby prosinec 2032, uvedení do provozu prosinec 2044).",
-    "src_05": "Nové hodnocení BMDV duben 2025: poměr přínosů a nákladů 1,06; realizace s výhradou rozpočtu; ke březnu 2026 nadále žádné souvislé zadání projektové přípravy…",
+    "src_05": "Nové hodnocení BMDV duben 2025: NKV 1,06; rozpočtová výhrada; žádné souvislé zadání. IHK URL bez načitatelného článku; 67 mil. €/km Wendlingen–Ulm neprokázáno.",
     "src_06": "FRP 2025–2029 (s. 13): přibližně 60 % celkové potřeby připadá na pouhou údržbu; potřeba údržby roste oproti FRP 2021–2025 o +69 % (přírů…",
     "src_07": "Sazba mýtného 2026: 34,8 ct/km pro 40t návěs (5 náprav, Euro 6, třída CO₂ 1): 15,5 ct infrastruktura, 15,8 ct CO₂, 2,3 ct ovzduší, 1,2 ct hluk; elektrické kamiony do…",
-    "src_08": "Klimatické náklady UBA 300 €2024/t ekvivalentu CO₂ (metodická konvence 3.2); metodická konvence 4.0 zveřejněna 11. 12. 2026 a jako aktualizovaná ref…",
+    "src_08": "UBA MK 3.2: 300 €₂₀₂₄/t (konzervativně použito); MK 4.0 (11. 12. 2026): 345 €₂₀₂₅/t nebo 880 €/t při 0 % PRTP jako citlivost.",
     "src_09": "Otevřené REST API bez API klíče pro staveniště a výstrahy podle dálnice; základ hodinového živého snímku (scripts/fetch_live_traffic.py).",
     "src_10": "Regiony NUTS-2 (279 filtrovaných v kontinentální Evropě) a HDP na obyvatele v PPP v % průměru EU-27 (tgs00006, hodnoty 2013–2024, nejnovější d…",
     "src_11": "[Modelový předpoklad] 120–180 mil. € na velký terminál/výhybkový uzel, základní hodnota 150 mil. €; v kalkulačce citlivosti lze měnit.",

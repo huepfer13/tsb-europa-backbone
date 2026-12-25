@@ -44,6 +44,8 @@ De **live-factor** komt uit `live_snapshot.json` (module A): hij ligt tussen 0,7
 
 **Bediening:** In de modus „Storing testen (N-1)" schakelt een klik op een pilotlijn of dwarsverbinding de fysieke rand uit. Een klik op een ruiterand (polygooncontour) selecteert de dichtstbijzijnde ringrand. Een klik op een terminal schakelt de uitval ervan om. Uitvallen worden rood gestreept weergegeven; een nieuwe klik of „Standaardwaarden & alle storingen opheffen" zet ze terug. In embed-URL's kan een uitval via `fail=e_dd_prg` (Dresde–Praag), `pilot:P2`, `cell:Z1:0`, `brace:B3` of `terminal:NUE` vooraf worden ingesteld.
 
+**N-1-standaard (fase 5, `fail=e_dd_prg`):** bij `tsbShiftPct = 60` leiden DRS|NUE (85,7 %) en NUE|PRG (91,4 %) de stroom volledig om (`spill = 0`, `saved = 140.126` vrachtwagens/dag). Pas vanaf `tsbShiftPct = 70` bereikt NUE|PRG 100 % en ontstaat een spill van 1.952 vrachtwagens/dag.
+
 ## 4. Trechtereffect, tegendruk en rebound
 
 ### 4.1 Trechtereffect bij gedeeltelijke uitbouw

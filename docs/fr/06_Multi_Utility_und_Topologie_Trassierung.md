@@ -77,7 +77,7 @@ Les géométries dans `data/route_variants.json` sont des approximations courbes
 
 | Corridor | Variante B | Rayon utilisé | Tunnel évité par rapport à C | Avantage géologique |
 |---|---|---|---|---|
-| P1 Dresde–Prague | Tracé de contour monts Métallifères, 132 km, jusqu'à 9,8 % de pente, CAPEX 4 013 M€ | 45 m | **30,4 km** (tunnel de base des monts Métallifères) | Courbes de niveau/crêtes rocheuses au lieu d'une nouvelle ligne droite ; zones inondables de la vallée de l'Elbe, zones faillées, versants instables et zones protégées sont contournés localement |
+| P1 Dresde–Prague | Tracé de contour monts Métallifères, 132 km, jusqu'à 9,8 % de pente, CAPEX 4 013 M€ | 45 m | **environ 30 km** (tunnel de base des monts Métallifères) | Courbes de niveau/crêtes rocheuses au lieu d'une nouvelle ligne droite ; zones inondables de la vallée de l'Elbe, zones faillées, versants instables et zones protégées sont contournés localement |
 | P2 Nuremberg–Pilsen–Prague | Tracé de contour Haut-Palatinat–Forêt de Bohême, 254 km, jusqu'à 9,9 % de pente, CAPEX 7 594 M€ | 45 m | **35,0 km** | Guidage courbe le long des lignes de terrain et des crêtes rocheuses ; évite les zones faillées de la Forêt de Bohême, les versants instables et les surfaces FFH |
 | P3 Nuremberg–Stuttgart | Tracé de contour Frankenhöhe, 184 km, jusqu'à 9,7 % de pente, CAPEX 5 475 M€ | 45 m | 0 km (la référence C est un développement routier/ferroviaire en surface) | Suit les lignes de terrain de la Frankenhöhe, contourne les versants instables et les zones protégées ; aucun tunnel et aucun chantier autoroutier de longue durée |
 

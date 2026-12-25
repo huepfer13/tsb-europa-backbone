@@ -77,7 +77,7 @@ De geometrieën in `data/route_variants.json` zijn gebogen, aan de topografie aa
 
 | Corridor | Variant B | Gebruikte radius | Vermeden tunnel ten opzichte van C | Geologisch voordeel |
 |---|---|---|---|---|
-| P1 Dresde–Praag | Contourtracé Ertsgebergte, 132 km, tot 9,8 % helling, CAPEX 4.013 mln. € | 45 m | **30,4 km** (Ertsgebergte-basistunnel) | Hoogtelijnen/rotsruggen in plaats van rechte NBS-lijn; Elbedal-hoogwaterzones, storingszones, schuifhellingen en beschermingsgebieden worden kleinschalig omzeild |
+| P1 Dresde–Praag | Contourtracé Ertsgebergte, 132 km, tot 9,8 % helling, CAPEX 4.013 mln. € | 45 m | **ongeveer 30 km** (Ertsgebergte-basistunnel) | Hoogtelijnen/rotsruggen in plaats van rechte NBS-lijn; Elbedal-hoogwaterzones, storingszones, schuifhellingen en beschermingsgebieden worden kleinschalig omzeild |
 | P2 Neurenberg–Pilsen–Praag | Contourtracé Boven-Palts–Bohemerwoud, 254 km, tot 9,9 % helling, CAPEX 7.594 mln. € | 45 m | **35,0 km** | Gebogen tracé langs terreinkanten en rotsruggen; omzeilt Bohemerwoud-storingszones, schuifhellingen en FFH-gebieden |
 | P3 Neurenberg–Stuttgart | Contourtracé Frankenhöhe, 184 km, tot 9,7 % helling, CAPEX 5.475 mln. € | 45 m | 0 km (referentie C is bovengrondse weg-/spooruitbouw) | Volgt terreinkanten van de Frankenhöhe, omzeilt schuifhellingen en beschermingsgebieden; geen tunnels en geen langdurige snelwegbouwplaatsen |
 

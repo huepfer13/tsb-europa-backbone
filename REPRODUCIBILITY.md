@@ -158,6 +158,22 @@ die T0/T1-Umverteilung. Das SCE-Dashboard in `map.html`/`js/app.js` zeigt Tranch
 Anti-Finanzhai-Badges und den interaktiven Umschalter `5 % / 10 % / 15 %` (live berechnet
 über `runCoreCapSensitivity`, Werte in allen 7 Sprachen über `i18n/*/ui.json`).
 
+### 3.5 M1-Monte-Carlo-Verteilung des NKI (P1-Referenzkorridor)
+
+Der publizierte Punktwert `NKI = +360.6` Mio. € (`BCR = 1.054`) ist der günstigste Rand
+der eigenen Verteilung (`data/uncertainty_summary.json`, LHS + Gauß-Copula, Seed
+`20261225`, `N = 10000`):
+
+- **Basis:** NKI `p10 = −3278.2`, **`p50 = −1125.9`**, `p90 = +828.3` Mio. €;
+  `P(NKI > 0) = 23.4 %`; Payback-Median `66.6` Jahre (> 60 Jahre Nutzungsdauer);
+  CAPEX-Median `24.69` Mio. €/km.
+- **Basis + 25 % Risiko-Puffer:** `P(NKI > 0) = 5.0 %`.
+- **Alle Multi-Utility-Optionen:** `P(NKI > 0) = 34.7 %` (mit Risiko-Puffer `8.9 %`).
+
+Als isoliertes Güterprojekt ist der NKI damit in der Mehrzahl der Modellwelten negativ;
+die wirtschaftliche Tragfähigkeit hängt zentral an Sektorkopplung (Energie-Topf/HGÜ),
+Bündelung und dem stufenweisen Pilotstart (Baulos 0).
+
 ## 4. Daten-Provenance und Annahmen-Trennung
 
 - **Quellenregister:** `data/sources.json` enthält 27 Quellen mit https-URLs. Alle in Daten,

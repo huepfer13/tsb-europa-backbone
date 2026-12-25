@@ -46,6 +46,8 @@
 
 **Drijvende factoren (Spearman-rangcorrelatie met BCR, basis):** CAPEX/km −0,66; verleggingsquote +0,52; CO₂-prijs +0,45; OPEX-percentage −0,41. In het bufferscenario domineren CAPEX/km (−0,73), verlegging (+0,47) en OPEX (−0,44).
 
+**Monte-Carlo-duiding (M1, N = 10.000, seed 20261225):** De puntwaarde +360,6 mln. € (BCR 1,054) ligt aan de bovenrand van de eigen verdeling. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 mln. €; P(NKI > 0) = 23,4 %; mediane terugverdientijd 66,6 jaar (> 60 jaar levensduur); mediane CAPEX 24,69 mln. €/km. Met 25 % risicobuffer: P(NKI > 0) = 5,0 %; alle multi-utility-opties: 34,7 % (met buffer 8,9 %). Als geïsoleerd goederenproject is de NKI negatief in de meerderheid van de modelwerelden; economische houdbaarheid hangt centraal af van sectorkoppeling (energiepot/HVDC), bundeling en de gefaseerde pilotstart (bouwdeel 0).
+
 ## 3. M2-implementatie: PTDF-DC-net, N-1, EENS/VoLL en koppelingsrente
 
 ### 3.1 PTDF-kern in `js/power_core.mjs` (UMD-laag `js/power_simulation.js`)

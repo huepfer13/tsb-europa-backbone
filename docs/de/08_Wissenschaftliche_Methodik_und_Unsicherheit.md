@@ -46,6 +46,8 @@
 
 **Treiber (Spearman-Rangkorrelation mit NKI, Basis):** CAPEX/km −0,66; Verlagerungsquote +0,52; CO₂-Preis +0,45; OPEX-Satz −0,41. Im Puffer-Szenario dominieren CAPEX/km (−0,73), Verlagerung (+0,47) und OPEX (−0,44).
 
+**Monte-Carlo-Einordnung (M1, N = 10.000, Seed 20261225):** Der Punktwert +360,6 Mio. € (BCR 1,054) liegt am oberen Rand der eigenen Verteilung. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; Payback-Median 66,6 Jahre (> 60 Jahre Nutzungsdauer); CAPEX-Median 24,69 Mio. €/km. Mit 25 % Risikopuffer: P(NKI > 0) = 5,0 %; alle Multi-Utility-Optionen: 34,7 % (mit Puffer 8,9 %). Als isoliertes Güterprojekt ist der NKI in der Mehrzahl der Modellwelten negativ; die wirtschaftliche Tragfähigkeit hängt zentral an Sektorkopplung (Energie-Topf/HGÜ), Bündelung und dem stufenweisen Pilotstart (Baulos 0).
+
 ## 3. M2-Umsetzung: PTDF-DC-Netz, N-1, EENS/VoLL und Kopplungsrente
 
 ### 3.1 PTDF-Kern in `js/power_core.mjs` (UMD-Schicht `js/power_simulation.js`)

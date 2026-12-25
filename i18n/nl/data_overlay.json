@@ -62,7 +62,7 @@
     "9": {
       "title": "Volledige uitbouw kettinghemd: Balkan–Egeïsche Zee & dwarsverbindingen",
       "desc": "BILK Budapest, Beograd Makiš, Sofia-West, Port of Piraeus (PCT) en Constanța CSCT sluiten Zuidoost-Europa aan; alle diagonale verdichtingsdwarsverbindingen gaan het netwerk in.",
-      "relief": "Alle 41 overslagplaatsen zijn aangesloten – bij volledige uitbouw worden meer dan 280.000 vrachtwagens/dag van de snelweg gehaald (simulatiewaarde incl. rebound & terugslag; basismodel 326.000)."
+      "relief": "Alle 41 overslagplaatsen zijn aangesloten – bij volledige uitbouw worden 282.278 vrachtwagens/dag van de snelweg gehaald (simulatiewaarde incl. rebound & terugslag); door TSB bediend volume: 326.060 vrachtwagens/dag van 515.887 totaal (−54,7 %)."
     }
   },
   "variants": {
@@ -79,7 +79,7 @@
     "P1-C": {
       "label": "C · NBS Ertsgebergte-basistunnel (spoor)",
       "name": "Conventionele nieuwe spoorlijn Dresden–Praag",
-      "geology_advantage": "Conventionele spoor-NBS met 30,4 km Ertsgebergte-basistunnel; dwingt een recht tracé af (3.000 m radius)."
+      "geology_advantage": "Conventionele spoor-NBS met ongeveer 30 km Ertsgebergte-basistunnel; dwingt een recht tracé af (3.000 m radius)."
     },
     "P2-A": {
       "label": "A · Snelwegbundeling A6/D5",
@@ -156,15 +156,15 @@
     "src_26": "EN"
   },
   "sourceContext": {
-    "src_01": "TSB Cargo: tot 150 km/u (record 181 km/u, Chengdu 2024), tot 10 % helling, minimale radius 45 m, tot 180 containers/uur en richting in een 20-secondetakt, energie…",
-    "src_02": "Binnenstedelijke TSB-lijn Bauernfeindstraße–Klinikum Süd: intentieverklaring 2024, ~71,1 mln. € vs. 68,1 mln. € voor de tram; in april 2026 wegens overstapdwang stopgezet…",
-    "src_03": "Kritische kosteninschatting in dichtbebouwd gebied: voor Spandau noemt de senaatsverkeersadministratie (februari 2026) 592,1 tot 888,1 mln. € bij gebrek aan neutrale…",
-    "src_04": "NBS Dresden–Praag (Ertsgebergte-basistunnel, 30,4 km tunnel): 5,6 mrd. € basisprognose tot 8,0 mrd. € risicoprognose maximaal; bouwstart december 2032, tun…",
+    "src_01": "TSB Cargo: 150 km/h, 180 containers/h per richting, gedocumenteerd tot ~50 km; 10 % helling, 45 m radius, 3,3/4,2 kWh/km en 0,27/0,87 €/km zijn passagiers-/tramreferenties – overdracht op cargo open (H2).",
+    "src_02": "Neurenberg: ~71,1 mln. € evenementgeval of 63,8 mln. € reguliere exploitatie vs. 68,1 mln. € tram; afgewezen april 2026 wegens gering nut (niet alleen overstapdwang).",
+    "src_03": "Berlijn-Spandau: 592,1–888,1 mln. € over ~13 km = 46–68 mln. €/km – urbaan kostensignaal/bovenste risicoband; geen bewijs voor de basiskostenanname van 22,5 mln. €/km.",
+    "src_04": "NBS Dresden–Praag (Ertsgebergte-basistunnel, volgens rapport ongeveer 30 km): 5,6–8,0 mld. €; bouwstart dec. 2032, tunnel in bedrijf dec. 2044.",
     "src_04b": "Aanvullende duiding van de NBS Dresden–Praag vanuit goederenvervoerperspectief (bouwstart dec. 2032, ingebruikname dec. 2044).",
-    "src_05": "BMDV-herbeoordeling april 2025: baten-kostenverhouding 1,06; realisatie onder voorbehoud van begroting; stand maart 2026 nog steeds geen doorlopende planop…",
+    "src_05": "BMDV-herbeoordeling april 2025: NKV 1,06; begrotingsvoorbehoud; geen doorlopende opdracht. IHK-URL zonder opvraagbare artikelinhoud; 67 mln. €/km Wendlingen–Ulm niet onderbouwd.",
     "src_06": "FRP 2025–2029 (p. 13): circa 60 % van de totale behoefte gaat naar louter onderhoud; de onderhoudsbehoefte stijgt ten opzichte van het FRP 2021–2025 met +69 % (toe…",
     "src_07": "Tolttarief 2026: 34,8 ct/km voor 40-t-trekker met oplegger (5 assen, Euro 6, CO₂-klasse 1): 15,5 ct infrastructuur, 15,8 ct CO₂, 2,3 ct lucht, 1,2 ct geluid; e-vrachtwagens tot…",
-    "src_08": "UBA-klimaatkostenprijs 300 €2024/t CO₂-equivalent (methodeconventie 3.2); methodeconventie 4.0 op 11.12.2026 gepubliceerd en als geactualiseerde ref…",
+    "src_08": "UBA MK 3.2: 300 €₂₀₂₄/t (conservatief gebruikt); MK 4.0 (11.12.2026): 345 €₂₀₂₅/t of 880 €/t bij 0 % PRTP als sensitiviteit.",
     "src_09": "Open REST-API zonder API-sleutel voor Roadworks en Warnings per snelweg; basis van de uurlijkse live-snapshot (scripts/fetch_live_traffic.py).",
     "src_10": "NUTS-2-regio's (279 in continentaal Europa gefilterd) en bbp per inwoner in KKS in % van het EU-27-gemiddelde (tgs00006, waarden 2013–2024, nieuwste bes…",
     "src_11": "[Modelaanname] 120–180 mln. € per grote terminal/wisselknooppunt, basiswaarde 150 mln. €; variabel in de sensitiviteitsrekentool.",

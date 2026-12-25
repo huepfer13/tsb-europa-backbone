@@ -46,6 +46,8 @@
 
 **Hnací faktory (Spearmanova pořadová korelace s BCR, základ):** CAPEX/km −0,66; míra přesunu +0,52; cena CO₂ +0,45; sazba OPEX −0,41. Ve scénáři s bufferem dominují CAPEX/km (−0,73), přesun (+0,47) a OPEX (−0,44).
 
+**Monte Carlo zařazení (M1, N = 10 000, seed 20261225):** Bodová hodnota +360,6 mil. € (BCR 1,054) leží na horním okraji vlastního rozdělení. Základ: NKI p10 −3 278, p50 −1 126, p90 +828 mil. €; P(NKI > 0) = 23,4 %; medián návratnosti 66,6 leta (> 60 let životnosti); medián CAPEX 24,69 mil. €/km. S 25 % rizikovým bufferem: P(NKI > 0) = 5,0 %; všechny multi-utility opce: 34,7 % (s bufferem 8,9 %). Jako izolovaný nákladní projekt je NKI ve většině modelových světů záporný; ekonomická životaschopnost zásadně závisí na sektorovém propojení (energetický fond/HVDC), sdružování a postupném pilotním startu (stavební úsek 0).
+
 ## 3. Specifikace M2: síť PTDF-DC, N-1, EENS/VoLL a vazební renta
 
 ### 3.1 Jádro PTDF v `js/power_simulation.js`

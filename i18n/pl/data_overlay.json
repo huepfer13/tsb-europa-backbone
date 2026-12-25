@@ -62,7 +62,7 @@
     "9": {
       "title": "Pełna rozbudowa kolczugi: Bałkany–Morze Egejskie i poprzeczki",
       "desc": "BILK Budapeszt, Belgrad Makiš, Sofia-West, Port of Piraeus (PCT) i Constanța CSCT podłączają Europę Południowo-Wschodnią; wszystkie ukośne poprzeczki zagęszczające wchodzą do sieci.",
-      "relief": "Wszystkie 41 terminali są podłączone – w pełnej rozbudowie z autostrad schodzi ponad 280 000 ciężarówek/dzień (wartość symulacyjna z rebound i przeciwciśnieniem; model bazowy 326 000)."
+      "relief": "Wszystkie 41 terminali są podłączone – w pełnej rozbudowie z autostrad schodzi 282 278 ciężarówek/dzień (wartość symulacyjna z rebound i przeciwciśnieniem); wolumen obsługiwany przez TSB: 326 060 ciężarówek/dzień z 515 887 wszystkich ciężarówek/dzień (−54,7 %)."
     }
   },
   "variants": {
@@ -79,7 +79,7 @@
     "P1-C": {
       "label": "C · KDP z tunelem bazowym w Rudawach (kolej)",
       "name": "Konwencjonalna nowa linia kolejowa Drezno–Praga",
-      "geology_advantage": "Konwencjonalna kolejowa KDP z 30,4 km tunelem bazowym w Rudawach; wymusza prostoliniowy przebieg (promień 3 000 m)."
+      "geology_advantage": "Konwencjonalna kolejowa KDP z około 30 km tunelem bazowym w Rudawach; wymusza prostoliniowy przebieg (promień 3 000 m)."
     },
     "P2-A": {
       "label": "A · Wiązanie z autostradą A6/D5",
@@ -156,15 +156,15 @@
     "src_26": "EN"
   },
   "sourceContext": {
-    "src_01": "TSB Cargo: do 150 km/h (rekord 181 km/h, Chengdu 2024), nachylenie do 10 %, minimalny promień 45 m, do 180 kontenerów/h i kierunek w takcie 20 s, energia…",
-    "src_02": "Miejska linia TSB Bauernfeindstraße–Klinikum Süd: LOI 2024, ~71,1 mln € vs. 68,1 mln € za tramwaj; w kwietniu 2026 odrzucona z powodu wymuszonej przesiadki…",
-    "src_03": "Krytyczna ocena kosztów w gęstej zabudowie: dla Spandau senacka administracja transportu (luty 2026) podaje 592,1 do 888,1 mln € wobec braku neutral…",
-    "src_04": "KDP Drezno–Praga (tunel bazowy w Rudawach, 30,4 km tunelu): prognoza bazowa 5,6 mld € do ryzykownej prognozy maksymalnej 8,0 mld €; start budowy grudzień 2032, tun…",
+    "src_01": "TSB Cargo: 150 km/h, 180 kontenerów/h na kierunek, udokumentowane do ~50 km; 10 % nachylenia, promień 45 m, 3,3/4,2 kWh/km i 0,27/0,87 €/km to wartości referencyjne pasażerskie/tramwajowe – przeniesienie na cargo otwarte (H2).",
+    "src_02": "Norymberga: ~71,1 mln € wariant wydarzenia lub 63,8 mln € regularna eksploatacja vs. 68,1 mln € tramwaj; odrzucono w kwietniu 2026 z powodu niskiej korzyści (nie tylko wymuszonej przesiadki).",
+    "src_03": "Berlin-Spandau: 592,1–888,1 mln € na ~13 km = 46–68 mln €/km – miejski sygnał kosztowy/górne ryzyko; brak dowodu dla bazowego założenia 22,5 mln €/km.",
+    "src_04": "KDP Drezno–Praga (tunel bazowy w Rudawach, według raportu około 30 km): 5,6–8,0 mld €; początek budowy grudzień 2032, tunel w ruchu grudzień 2044.",
     "src_04b": "Uzupełniające ujęcie KDP Drezno–Praga z perspektywy transportu towarowego (start budowy grudzień 2032, uruchomienie grudzień 2044).",
-    "src_05": "Ponowna ocena BMDV kwiecień 2025: wskaźnik korzyści do kosztów 1,06; realizacja z zastrzeżeniem budżetowym; na marzec 2026 nadal brak spójnego zlecenia planistycznego…",
+    "src_05": "Ponowna ocena BMDV kwiecień 2025: NKV 1,06; zastrzeżenie budżetowe; brak spójnego zlecenia. URL IHK bez dostępnej treści artykułu; 67 mln €/km Wendlingen–Ulm nieudokumentowane.",
     "src_06": "FRP 2025–2029 (s. 13): około 60 % całkowitego zapotrzebowania przypada na samo utrzymanie; potrzeby utrzymaniowe rosną wobec FRP 2021–2025 o +69 % (wzros…",
     "src_07": "Stawka myta 2026: 34,8 ct/km dla 40-tonowego zestawu (5 osi, Euro 6, klasa CO₂ 1): 15,5 ct infrastruktura, 15,8 ct CO₂, 2,3 ct powietrze, 1,2 ct hałas; e-ciężarówki do…",
-    "src_08": "Koszt klimatyczny UBA 300 €2024/t ekwiwalentu CO₂ (konwencja metodyczna 3.2); konwencja metodyczna 4.0 opublikowana 11.12.2026 i jako zaktualizowana ref…",
+    "src_08": "UBA MK 3.2: 300 €₂₀₂₄/t (konserwatywnie użyte); MK 4.0 (11.12.2026): 345 €₂₀₂₅/t lub 880 €/t przy 0 % PRTP jako wrażliwość.",
     "src_09": "Otwarte API REST bez klucza API dla robót drogowych i ostrzeżeń na autostradę; podstawa cogodzinnej migawki na żywo (scripts/fetch_live_traffic.py).",
     "src_10": "Regiony NUTS-2 (279 filtrowanych w Europie kontynentalnej) i PKB na mieszkańca w PPS w % średniej UE-27 (tgs00006, wartości 2013–2024, najnowsza w…",
     "src_11": "[Założenie modelowe] 120–180 mln € na duży terminal/węzeł zwrotnicowy, wartość bazowa 150 mln €; możliwe do zmiany w kalkulatorze wrażliwości.",

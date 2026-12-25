@@ -77,7 +77,7 @@ Le geometrie in `data/route_variants.json` sono approssimazioni curve adattate a
 
 | Corridoio | Variante B | Raggio utilizzato | Tunnel evitato rispetto a C | Vantaggio geologico |
 |---|---|---|---|---|
-| P1 Dresda–Praga | Tracciato di contorno Monti Metalliferi, 132 km, fino al 9,8 % di pendenza, CAPEX 4.013 Mio. € | 45 m | **30,4 km** (tunnel di base dei Monti Metalliferi) | Curve di livello/creste rocciose invece di linea NBS retta; zone di piena della valle dell'Elba, zone di disturbo, versanti franosi e aree protette vengono aggirati localmente |
+| P1 Dresda–Praga | Tracciato di contorno Monti Metalliferi, 132 km, fino al 9,8 % di pendenza, CAPEX 4.013 Mio. € | 45 m | **circa 30 km** (tunnel di base dei Monti Metalliferi) | Curve di livello/creste rocciose invece di linea NBS retta; zone di piena della valle dell'Elba, zone di disturbo, versanti franosi e aree protette vengono aggirati localmente |
 | P2 Norimberga–Pilsen–Praga | Tracciato di contorno Alta Baviera–Selva Boema, 254 km, fino al 9,9 % di pendenza, CAPEX 7.594 Mio. € | 45 m | **35,0 km** | Andamento curvo lungo bordi del terreno e creste rocciose; aggira zone di disturbo della Selva Boema, versanti franosi e aree FFH |
 | P3 Norimberga–Stoccarda | Tracciato di contorno Frankenhöhe, 184 km, fino al 9,7 % di pendenza, CAPEX 5.475 Mio. € | 45 m | 0 km (il riferimento C è un ampliamento stradale/ferroviario in superficie) | Segue i bordi del terreno della Frankenhöhe, aggira versanti franosi e aree protette; nessun tunnel e nessun cantiere autostradale pluriennale |
 

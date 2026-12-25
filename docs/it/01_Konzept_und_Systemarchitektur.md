@@ -10,7 +10,7 @@ Il **TSB Europa-Backbone** utilizza il **TSB (Transport System Bögl)** come tec
 
 **Obiettivi al 2055**
 
-- Trasferimento di oltre **326.000 viaggi di camion al giorno** sul backbone TSB (valore modellistico fase 9, 2055).
+- Trasferimento di **282.278 viaggi di camion al giorno** (volume servito da TSB: 326.060 su 515.887 camion/giorno, −54,7 %) sul backbone TSB (valore simulato fase 9, 2055, incl. rebound e contropressione).
 - Collegamento di tutti i **41 punti reali di trasbordo merci** in 16 paesi.
 - Realizzazione di **10 macro-rombi non riempiti**, **11 tratte pilota** (da P1 a P10, incl. P4a/P4b) e **8 traverse/raccordi di adduzione** con circa 21.800 km di lunghezza aggiuntiva di tratte e perimetri dei rombi.
 - **Nessuna concorrenza** con la rete ferroviaria TEN-T, le vie navigabili e il cabotaggio marittimo: queste reti costituiscono il patrimonio intangibile e vengono utilizzate miratamente come raccordi.

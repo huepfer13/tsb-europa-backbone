@@ -9,7 +9,7 @@
       "base": 22.5,
       "low": 20.0,
       "high": 25.0,
-      "note": "Hersteller-/Studienansatz; dichter Bestand kritisch 20–30 Mio. €/km laut src_03.",
+      "note": "Hersteller-/Studienansatz; dichter Bestand kritisch 46–68 Mio. €/km bei ~13 km in Berlin-Spandau laut src_03 (oberes Risikoband).",
       "source_ids": [
         "src_01",
         "src_03",
@@ -60,42 +60,58 @@
       "maintenance_eur_per_km": 0.27,
       "source_ids": [
         "src_01"
-      ]
+      ],
+      "caveat": "10 % Steigung, 45 m Mindestradius, 3,3/4,2 kWh/km und 0,27/0,87 €/km sind Passagier-TSB- bzw. Straßenbahn-Referenzwerte; für TSB-Cargo (150 km/h, 180 Container/h, dokumentiert bis ~50 km) ist die Übertragung auf 150-km-Korridore offener technischer Validierungsbedarf (H2).",
+      "passenger_reference_fields": [
+        "max_gradient_pct",
+        "min_radius_m",
+        "energy_kwh_per_km",
+        "maintenance_eur_per_km"
+      ],
+      "cargo_documented_route_length_km_approx": 50
     },
     "nuernberg_2026": {
       "tsb_capex_mio_eur": 71.1,
       "tram_capex_mio_eur": 68.1,
-      "result": "Absage April 2026 wegen Umsteigezwang",
+      "result": "Absage April 2026 wegen geringen Nutzens (nicht allein Umsteigezwang)",
       "source_ids": [
         "src_02"
-      ]
+      ],
+      "tsb_capex_mio_eur_event": 71.1,
+      "tsb_capex_mio_eur_regular": 63.8
     },
     "berlin_spandau_2026": {
       "low_mio_eur": 592.1,
       "high_mio_eur": 888.1,
-      "context": "Kritische Kosteneinschätzung im dichten Bestand, keine neutrale Machbarkeitsstudie",
+      "context": "Urbane Kosteneinschätzung im dichten Bestand (592,1–888,1 Mio. € auf ~13 km = 46–68 Mio. €/km; 19 Mio. €/km verworfen), keine neutrale Machbarkeitsstudie; oberes Risikoband, nicht 46–68 Mio. €/km (oberes Risikoband bei ~13 km in Berlin-Spandau).",
       "source_ids": [
         "src_03"
-      ]
+      ],
+      "length_km_approx": 13,
+      "cost_per_km_low_mio_eur": 46,
+      "cost_per_km_high_mio_eur": 68,
+      "rejected_eur_per_km": 19
     },
     "nbs_dresden_prag": {
       "capex_base_mrd_eur": 5.6,
       "capex_risk_max_mrd_eur": 8.0,
-      "tunnel_km": 30.4,
+      "tunnel_km": 30.0,
       "construction_start": "2032-12",
       "tunnel_operational": "2044-12",
       "source_ids": [
         "src_04",
         "src_04b"
-      ]
+      ],
+      "tunnel_km_note": "laut Bericht etwa 30 km"
     },
     "franken_sachsen_magistrale": {
       "nkv": 1.06,
       "planning_status": "kein durchgängiger Planungsauftrag (Stand 2026-03)",
-      "sfs_wendlingen_ulm_mio_per_km": 67,
       "source_ids": [
         "src_05"
-      ]
+      ],
+      "sfs_wendlingen_ulm_note": "67 Mio. €/km nicht durch src_05 belegt",
+      "url_content_status": "IHK-URL ohne abrufbaren Artikelinhalt (2026-12-25)"
     },
     "autobahn_frp_2025_2029": {
       "maintenance_share_pct": 60,
@@ -120,7 +136,12 @@
       "methodology_4_0_date": "2026-12-11",
       "source_ids": [
         "src_08"
-      ]
+      ],
+      "eur_per_t_2025_mk4_0": 345,
+      "eur_per_t_prtp0_mk4_0": 880,
+      "used_eur_per_t": 300,
+      "used_methodology": "MK 3.2 (konservativ)",
+      "note": "MK 4.0 nennt 345 €2025/t bzw. 880 €/t bei 0 % PRTP; der Rechner nutzt konservativ 300 €/t (MK 3.2) und legt 345/880 als Sensitivität offen."
     }
   },
   "assumptions": {
@@ -171,8 +192,8 @@
       "capex_base_mio_eur": 3675.0,
       "capex_low_mio_eur": 3240.0,
       "capex_high_mio_eur": 4110.0,
-      "capex_risk_buffer_mio_eur": 4593.8,
-      "capex_risk_buffer_delta_mio_eur": 918.8,
+      "capex_risk_buffer_mio_eur": 4593.75,
+      "capex_risk_buffer_delta_mio_eur": 918.75,
       "annual_opex_mio_eur": 80.8,
       "tco_60_mio_eur": 8526.0,
       "opex_pct_capex": 2.1999999999999997,
@@ -339,7 +360,7 @@
         "src_19"
       ],
       "geology_advantage": "Konturführung folgt tragfähigen Höhenlinien/Felsrücken, umkurrt Elbtal-Hochwasserzonen, Störzonen, Rutschhänge und Schutzgebiete kleinräumig – kein Erzgebirgsbasistunnel nötig.",
-      "tunnel_avoided_km": 30.4,
+      "tunnel_avoided_km": 30.0,
       "min_radius_used_m": 45,
       "geometry_length_km": 163.0,
       "gradient_uses_10pct": true
@@ -353,7 +374,7 @@
       "length_km": 131.0,
       "max_gradient_pct": 2.5,
       "min_radius_m": 3000,
-      "tunnel_km": 30.4,
+      "tunnel_km": 30.0,
       "construction_years": 12.0,
       "capex_base_mio_eur": 6800.0,
       "capex_low_mio_eur": 5600.0,
@@ -367,7 +388,7 @@
         "src_04b",
         "src_05"
       ],
-      "geology_advantage": "Konventionelle Schienen-NBS mit 30,4 km Erzgebirgsbasistunnel; erzwingt gerade Linienführung (3.000 m Radius).",
+      "geology_advantage": "Konventionelle Schienen-NBS mit etwa 30 km Erzgebirgsbasistunnel; erzwingt gerade Linienführung (3.000 m Radius).",
       "tunnel_avoided_km": 0.0,
       "min_radius_used_m": 3000
     },
@@ -626,7 +647,9 @@
       "src_13",
       "src_14",
       "src_17"
-    ]
+    ],
+    "risk_buffer_definition": "25 % auf den gesamten Basis-CAPEX inkl. Knoten (P1: 4.593,75 Mio. €).",
+    "co2_price_note": "Konservativ 300 €/t (UBA MK 3.2); MK 4.0 (11.12.2026): 345 €/t bzw. 880 €/t bei 0 % PRTP als Sensitivität."
   },
   "computed_results": {
     "p1_reference_default": {
@@ -653,25 +676,26 @@
     },
     "p1_reference_with_risk_buffer": {
       "inputs": {
-        "capex_mio_per_km": 28.125,
+        "capex_mio_per_km": 22.5,
+        "risk_buffer_pct": 25.0,
         "shift_pct": 70,
         "co2_price_eur_per_t": 300,
         "route_price_ct_per_km": 26
       },
-      "capex_mio_eur": 4518.8,
-      "annual_opex_mio_eur": 99.4,
+      "capex_mio_eur": 4593.75,
+      "annual_opex_mio_eur": 101.06,
       "trips_per_year": 3797500,
       "revenue_mio_eur_per_year": 148.1,
       "operating_surplus_mio_eur_per_year": 48.7,
-      "simple_payback_years": 92.8,
-      "tco_tsb_60_mio_eur": 10483.5,
+      "simple_payback_years": 97.7,
+      "tco_tsb_60_mio_eur": 10657.5,
       "tco_rail_reference_60_mio_eur": 25160.0,
-      "tco_advantage_vs_rail_60_mio_eur": 14676.5,
+      "tco_advantage_vs_rail_60_mio_eur": 14502.5,
       "co2_saved_t_per_year": 410130,
       "co2_value_mio_eur_per_year": 123.0,
       "annual_nki_benefit_mio_eur": 191.4,
       "pv_factor_60y": 36.51,
-      "nki_pv_60_mio_eur": -1160.8
+      "nki_pv_60_mio_eur": -1296.0
     },
     "sensitivity": {
       "capex_18": 36.5,
@@ -890,7 +914,7 @@
       "min_radius_used_m": 45,
       "max_gradient_pct": 10,
       "tunnel_avoided_km": {
-        "P1-B": 30.4,
+        "P1-B": 30.0,
         "P2-B": 35.0,
         "P3-B": 0.0
       },

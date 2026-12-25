@@ -1070,8 +1070,8 @@
     },
     {
       "id": "hvdc_suedostlink",
-      "name_de": "SuedOstLink (Wolmirstedt – Landshut/Isar, 2–4 GW)",
-      "name_en": "SuedOstLink (Wolmirstedt – Landshut/Isar, 2–4 GW)",
+      "name_de": "SuedOstLink (Wolmirstedt – Landshut/Isar, 4 GW)",
+      "name_en": "SuedOstLink (Wolmirstedt – Landshut/Isar, 4 GW)",
       "from": "cv_sol_n",
       "to": "cv_sol_s",
       "capacity_gw": 4.0,
