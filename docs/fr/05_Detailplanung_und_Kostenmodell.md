@@ -201,3 +201,7 @@ The former Wave-2 netting table (`goods_pot_netting`/`energy_pot`) is replaced b
 - La critique des coûts en milieu urbain (`src_03`) et l'arrêt du projet de Nuremberg (`src_02`) sont délibérément documentés comme contre-positions ; elles renforcent la focalisation sur les corridors intermodaux longue distance plutôt que sur des systèmes urbains isolés.
 
 > **Cadrage M7 : `reliefRules` et `tsbShiftPct` sont des entrées exogènes de report modal (scénario), pas un modèle endogène de demande, de choix d’itinéraire ou d’élasticité ; le modèle teste de manière déterministe routage, groupement, capacité physique des arêtes, goulets et contre-pression.**
+
+### P0-2 energy balance, gross-basis OPEX & ledger separation
+
+`calculator.financial.opex_base = "gross_capex"`: OPEX is calculated on gross CAPEX so HVDC co-financing (a financing/transfer item, `is_welfare_resource_saving: false`) does not reduce maintenance. `calculator.multi_utility_capex` explicitly lists PV modules (€75m), battery storage (€120m), grid connection (€15m) and fibre conduits (€5m) for the P1 reference; `calculator.energy_balance_params` balances traction energy (3.3 kWh/km), auxiliary loads (15%), electricity price (€0.14/kWh) and PV yield (950 kWh/kWp·yr). Annual coverage without a time-series/battery profile is reported only as `unverified_annual_ratio` (`self_consumption_mode: "time_resolved_pending"`). In the welfare ledger, `pv_energy_value` is isolated as `private_revenue_or_transfer` and excluded from `W`.

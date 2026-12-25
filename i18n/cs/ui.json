@@ -1079,5 +1079,6 @@
   "calc_shipper_etruck_after_value": "od 07/2031 post-window {toll} ct/km (citlivost)",
   "calc_shipper_etruck_after_pending": "od 07/2031 post-window otevřeno · citlivost {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · bez paralelního nákladu",
-  "calc_note_capacity_template": " Kapacitní limit (P0-1): poptávka {req} kamionů/den, obslouženo {served} kamionů/den z {cap} ekvivalentů kamionu/den na dvojitou kolej (využití {util} %, spill {spill} kamionů/den); NKI/BCR před P0-1 (+360,6 mil. € / 1,054) jsou překonány."
+  "calc_note_capacity_template": " Kapacitní limit (P0-1): poptávka {req} kamionů/den, obslouženo {served} kamionů/den z {cap} ekvivalentů kamionu/den na dvojitou kolej (využití {util} %, spill {spill} kamionů/den); NKI/BCR před P0-1 (+360,6 mil. € / 1,054) jsou překonány.",
+  "calc_note_energy_template": " Energie/OPEX (P0-2): roční potřeba {demand} GWh, výnos PV {pv} GWh (pokrytí {cov} %, unverified_annual_ratio), náklady na elektřinu {ecost} mil. €/rok vs. OPEX {opex} mil. €/rok (hrubý CAPEX; energie > OPEX: {exceeds}); aktivní multi-utility CAPEX {capex} mil. € (PV/baterie/síť/optika)."
 }

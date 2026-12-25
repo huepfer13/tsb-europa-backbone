@@ -533,15 +533,18 @@ test('Welle 2: Kosten-Ledger-Identitäten, getrennte Basen und Kopplungsrenten-Z
   assert.deepEqual(res.double_counting_guard.violations, []);
   for (const value of Object.values(res.double_counting_guard.invariants)) assert.equal(value, true);
 
-  const pvLines = ['transport_benefit', 'transport_opex', 'tsb_capex', 'grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value', 'shared_corridor_cost_synergy'];
-  const annualLines = ['transport_benefit', 'transport_opex', 'grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value', 'shared_corridor_cost_synergy'];
+  const pvLines = ['transport_benefit', 'transport_opex', 'tsb_capex', 'grid_redispatch_cost', 'grid_eens_cost', 'shared_corridor_cost_synergy'];
+  const annualLines = ['transport_benefit', 'transport_opex', 'grid_redispatch_cost', 'grid_eens_cost', 'shared_corridor_cost_synergy'];
   for (const key of ['baseline', 'tsb_only', 'hvdc_only', 'joint']) {
     const run = res.cost_ledger.runs[key];
     const pvSum = pvLines.reduce((sum, line) => sum + Number(run.pv_mio_eur[line] || 0), 0);
     const annualSum = annualLines.reduce((sum, line) => sum + Number(run.annual_mio_eur_per_year[line] || 0), 0);
-    assert.ok(Math.abs(run.welfare_meur - pvSum) < 1e-3, `${key}: PV-Ledger-Identität`);
-    assert.ok(Math.abs(run.annual_net_mio_eur - annualSum) < 1e-3, `${key}: Jahres-Ledger-Identität`);
+    assert.ok(Math.abs(run.welfare_meur - pvSum) < 1e-3, `${key}: Wohlfahrts-Ledger-Identität ohne private PV-Zeile`);
+    assert.ok(Math.abs(run.annual_net_mio_eur - annualSum) < 1e-3, `${key}: Jahres-Ledger-Identität ohne private PV-Zeile`);
     assert.ok(Math.abs(run.pv_mio_eur.sum_residual_meur) < 1e-3, `${key}: Summenresiduum`);
+    assert.equal(run.pv_mio_eur.private_revenue_line_class, 'private_revenue_or_transfer');
+    assert.equal(run.pv_mio_eur.welfare_excludes_private_revenue, true);
+    assert.equal(run.pv_basis.included_in_welfare_core, false);
     assert.equal(run.basis_flags.traffic_benefit_includes_pv, false);
     assert.equal(run.basis_flags.redispatch_includes_island, false);
     assert.equal(run.basis_flags.shared_corridor_scope, 'joint_only');
@@ -690,4 +693,26 @@ test('Welle 3: UMD-Adapter ist deterministisch aus power_core.mjs generiert (kei
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
   assert.equal(generator.checkUmdDrift().ok, true, 'Echter Adapter bleibt unverändert');
+});
+
+test('pv_energy_value_excluded_from_welfare_core', () => {
+  const trafficWithPv = { kpis: { tsbKm: 150 }, motorways: {}, edges: {}, terminals: {} };
+  const res = computePowerSimulation({
+    grid: powerGrid, costModel, trafficState: trafficWithPv, snapshot: liveSnapshot,
+    preset: 'wind_north', contingencies: [],
+    options: { stage: 5, discountRate: DISCOUNT_RATE, computeN1: false },
+    regime: 'joint', n1Mode: 'lodf'
+  });
+  const joint = res.cost_ledger.runs.joint;
+  const pvPv = joint.pv_mio_eur.pv_energy_value;
+  assert.ok(pvPv > 0, 'PV-Energiewert muss als private Zeile ausgewiesen bleiben');
+  assert.equal(joint.pv_mio_eur.private_revenue_line_class, 'private_revenue_or_transfer');
+  assert.equal(joint.pv_mio_eur.welfare_excludes_private_revenue, true);
+  const welfareOnly = ['transport_benefit', 'transport_opex', 'tsb_capex', 'grid_redispatch_cost', 'grid_eens_cost', 'shared_corridor_cost_synergy']
+    .reduce((sum, k) => sum + Number(joint.pv_mio_eur[k] || 0), 0);
+  assert.ok(Math.abs(joint.welfare_meur - welfareOnly) < 1e-3, 'Wohlfahrt W enthält pv_energy_value nicht');
+  assert.ok(Math.abs(joint.welfare_meur - (welfareOnly + pvPv)) > 1, 'W darf nicht die private PV-Zeile enthalten');
+  assert.equal(joint.pv_basis.line_class, 'private_revenue_or_transfer');
+  assert.equal(res.double_counting_guard.invariants.private_revenue_not_in_welfare, true);
+  assert.equal(joint.pv_basis.included_in_welfare_core, false);
 });

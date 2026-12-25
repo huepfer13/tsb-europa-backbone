@@ -1079,5 +1079,6 @@
   "calc_shipper_etruck_after_value": "od 07/2031 post-window {toll} ct/km (wrażliwość)",
   "calc_shipper_etruck_after_pending": "od 07/2031 post-window otwarte · wrażliwość {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · bez równoległego kosztu",
-  "calc_note_capacity_template": " Limit przepustowości (P0-1): popyt {req} ciężarówek/dzień, obsłużono {served} ciężarówek/dzień z {cap} ekwiwalentów ciężarówki/dzień na podwójny tor (wykorzystanie {util} %, spill {spill} ciężarówek/dzień); NKI/BCR przed P0-1 (+360,6 mln € / 1,054) są nieaktualne."
+  "calc_note_capacity_template": " Limit przepustowości (P0-1): popyt {req} ciężarówek/dzień, obsłużono {served} ciężarówek/dzień z {cap} ekwiwalentów ciężarówki/dzień na podwójny tor (wykorzystanie {util} %, spill {spill} ciężarówek/dzień); NKI/BCR przed P0-1 (+360,6 mln € / 1,054) są nieaktualne.",
+  "calc_note_energy_template": " Energia/OPEX (P0-2): zapotrzebowanie roczne {demand} GWh, produkcja PV {pv} GWh (pokrycie {cov} %, unverified_annual_ratio), koszt energii {ecost} mln €/rok vs. OPEX {opex} mln €/rok (CAPEX brutto; energia > OPEX: {exceeds}); aktywny CAPEX multi-utility {capex} mln € (PV/bateria/sieć/światłowód)."
 }

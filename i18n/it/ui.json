@@ -1079,5 +1079,6 @@
   "calc_shipper_etruck_after_value": "da 07/2031 post-finestra {toll} ct/km (sensibilità)",
   "calc_shipper_etruck_after_pending": "da 07/2031 post-finestra aperto · sensibilità {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · senza costo parallelo",
-  "calc_note_capacity_template": " Limite di capacità (P0-1): domanda {req} camion/giorno, serviti {served} camion/giorno su {cap} equivalenti camion/giorno per doppio binario (utilizzo {util} %, spill {spill} camion/giorno); NKI/BCR prima di P0-1 (+360,6 Mio. € / 1,054) sono superati."
+  "calc_note_capacity_template": " Limite di capacità (P0-1): domanda {req} camion/giorno, serviti {served} camion/giorno su {cap} equivalenti camion/giorno per doppio binario (utilizzo {util} %, spill {spill} camion/giorno); NKI/BCR prima di P0-1 (+360,6 Mio. € / 1,054) sono superati.",
+  "calc_note_energy_template": " Energia/OPEX (P0-2): fabbisogno annuo {demand} GWh, produzione PV {pv} GWh (copertura {cov} %, unverified_annual_ratio), costo elettricità {ecost} Mio. €/a vs. OPEX {opex} Mio. €/a (CAPEX lordo; energia > OPEX: {exceeds}); CAPEX multi-utility attivo {capex} Mio. € (PV/batteria/rete/fibra)."
 }

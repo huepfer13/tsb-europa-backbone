@@ -2,7 +2,7 @@
    TSB Europa-Backbone – Stromverbund- & Sektorkopplungs-Simulation (UMD)
    AUTOGENERIERT aus js/power_core.mjs – nicht manuell editieren.
    Generator: node scripts/build_power_umd.mjs
-   SHA-256(js/power_core.mjs): a6876efea2be99109219e2a97fa6311ffbb8f18be5e1974732c5a9f806181c88
+   SHA-256(js/power_core.mjs): 694fb3b462bf2837bdd704c5d7597789ff4979ac6de213806c7a4c8a1edf7ccb
 
    Browser-/Kompatibilitätsschicht für map.html und js/app.js.
    Der reine M2/Welle-2-Kern (PTDF/B_red, LODF, N-1, cbet/cbpf-Fallback,
@@ -2106,38 +2106,51 @@ function computeWelfare(run, flags, ctx, costModel, metrics, faultInjection) {
     sharedCorridorMio = sharedKm * sharedRate;
   }
 
-  const annualNetMio = annualTrafficMio - annualRedispatchMio - annualEensMio + annualPvMio + sharedCorridorMio;
-  const welfareMio = annualNetMio * pvFactor - capexMio;
+  // P0-2: pv_energy_value ist ein privater Erlös/Transfer und nicht Teil des volkswirtschaftlichen Wohlfahrtsbarwerts W.
+  const annualWelfareNetMio = annualTrafficMio - annualRedispatchMio - annualEensMio + sharedCorridorMio;
+  const annualNetMio = annualWelfareNetMio;
+  const annualCashNetMio = annualWelfareNetMio + annualPvMio;
+  const welfareMio = annualWelfareNetMio * pvFactor - capexMio;
   const safeWelfare = round6(Number.isFinite(welfareMio) ? welfareMio : 0);
+  const annualWelfareLineKeys = ['transport_benefit', 'transport_opex', 'grid_redispatch_cost', 'grid_eens_cost', 'shared_corridor_cost_synergy'];
+  const pvWelfareLineKeys = ['transport_benefit', 'transport_opex', 'tsb_capex', 'grid_redispatch_cost', 'grid_eens_cost', 'shared_corridor_cost_synergy'];
 
   const annualLines = {
     transport_benefit: round(annualTrafficBenefitMio, 6),
     transport_opex: round(-annualTrafficOpexMio, 6),
     grid_redispatch_cost: round(-annualRedispatchMio, 6),
     grid_eens_cost: round(-annualEensMio, 6),
-    pv_energy_value: round(annualPvMio, 6),
-    shared_corridor_cost_synergy: round(sharedCorridorMio, 6)
+    shared_corridor_cost_synergy: round(sharedCorridorMio, 6),
+    pv_energy_value: round(annualPvMio, 6)
   };
-  const annualLineSum = round6(Object.values(annualLines).reduce((sum, v) => sum + num(v, 0), 0));
+  const annualLineSum = round6(annualWelfareLineKeys.reduce((sum, k) => sum + num(annualLines[k], 0), 0));
   const pvLines = {
     transport_benefit: round6(annualTrafficBenefitMio * pvFactor),
     transport_opex: round6(-annualTrafficOpexMio * pvFactor),
     tsb_capex: round6(-capexMio),
     grid_redispatch_cost: round6(-annualRedispatchMio * pvFactor),
     grid_eens_cost: round6(-annualEensMio * pvFactor),
-    pv_energy_value: round6(annualPvMio * pvFactor),
-    shared_corridor_cost_synergy: round6(sharedCorridorMio * pvFactor)
+    shared_corridor_cost_synergy: round6(sharedCorridorMio * pvFactor),
+    pv_energy_value: round6(annualPvMio * pvFactor)
   };
-  const pvLineSum = round6(Object.values(pvLines).reduce((sum, v) => sum + num(v, 0), 0));
+  const pvLineSum = round6(pvWelfareLineKeys.reduce((sum, k) => sum + num(pvLines[k], 0), 0));
+  const pvPrivateSum = round6(num(pvLines.pv_energy_value, 0));
   const pvSumResidual = round6(safeWelfare - pvLineSum);
 
   const ledger = {
     annual_mio_eur_per_year: Object.assign({}, annualLines, {
       net_annual_mio_eur: round(annualNetMio, 6),
-      sum_of_lines_residual: round6(round(annualNetMio, 6) - annualLineSum)
+      private_revenue_mio_eur_per_year: round(annualPvMio, 6),
+      total_cash_net_mio_eur_per_year: round(annualCashNetMio, 6),
+      sum_of_lines_residual: round6(round(annualNetMio, 6) - annualLineSum),
+      private_revenue_line_class: 'private_revenue_or_transfer'
     }),
     pv_mio_eur: Object.assign({}, pvLines, {
       sum_of_lines_mio_eur: pvLineSum,
+      sum_of_welfare_lines_mio_eur: pvLineSum,
+      sum_of_private_revenue_mio_eur: pvPrivateSum,
+      private_revenue_line_class: 'private_revenue_or_transfer',
+      welfare_excludes_private_revenue: true,
       welfare_meur: safeWelfare,
       sum_residual_meur: pvSumResidual
     }),
@@ -2162,6 +2175,8 @@ function computeWelfare(run, flags, ctx, costModel, metrics, faultInjection) {
       eens_formula: 'unserved_gw * 1000 * eens_hours'
     },
     pv_basis: {
+      line_class: 'private_revenue_or_transfer',
+      included_in_welfare_core: false,
       active: pvActive,
       capacity_mwp: round(pvCapacityMwp, 6),
       full_load_hours: pvFullLoadHours,
@@ -2203,6 +2218,7 @@ function computeWelfare(run, flags, ctx, costModel, metrics, faultInjection) {
       redispatch_cost_mio_eur_per_year: round(annualRedispatchMio, 6),
       eens_cost_mio_eur_per_year: round(annualEensMio, 6),
       pv_revenue_mio_eur_per_year: round(annualPvMio, 6),
+      pv_revenue_line_class: 'private_revenue_or_transfer',
       shared_corridor_saving_mio_eur_per_year: round(sharedCorridorMio, 6),
       capex_mio_eur: round(capexMio, 6)
     },
@@ -2219,15 +2235,18 @@ function validateAccountingLedger(costLedger, couplingRent, dW, faultInjection) 
     curtailment_basis_exact: true,
     shared_corridor_only_joint: true,
     pv_value_not_in_traffic: true,
+    private_revenue_not_in_welfare: true,
     coupling_identity: true,
     coupling_decomposition: true
   };
-  const pvLineKeys = ['transport_benefit', 'transport_opex', 'tsb_capex', 'grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value', 'shared_corridor_cost_synergy'];
-  const annualLineKeys = ['transport_benefit', 'transport_opex', 'grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value', 'shared_corridor_cost_synergy'];
+  const pvLineKeys = ['transport_benefit', 'transport_opex', 'tsb_capex', 'grid_redispatch_cost', 'grid_eens_cost', 'shared_corridor_cost_synergy'];
+  const annualLineKeys = ['transport_benefit', 'transport_opex', 'grid_redispatch_cost', 'grid_eens_cost', 'shared_corridor_cost_synergy'];
   Object.keys(costLedger.runs || {}).forEach((key) => {
     const run = costLedger.runs[key];
     const pvSum = pvLineKeys.reduce((sum, line) => sum + num(run.pv_mio_eur && run.pv_mio_eur[line], 0), 0);
     if (Math.abs(num(run.welfare_meur, 0) - pvSum) > tolerance) invariants.run_pv_ledger_identities = false;
+    if (num(run.pv_mio_eur && run.pv_mio_eur.welfare_excludes_private_revenue, 0) !== 1) invariants.private_revenue_not_in_welfare = false;
+    if (Math.abs(num(run.pv_mio_eur && run.pv_mio_eur.private_revenue_line_class === 'private_revenue_or_transfer' ? 1 : 0, 0) - 1) > tolerance) invariants.private_revenue_not_in_welfare = false;
     const annualSum = annualLineKeys.reduce((sum, line) => sum + num(run.annual_mio_eur_per_year && run.annual_mio_eur_per_year[line], 0), 0);
     if (Math.abs(num(run.annual_net_mio_eur, 0) - annualSum) > tolerance) invariants.run_annual_ledger_identities = false;
     const bases = run.physical_bases || {};
@@ -2267,7 +2286,7 @@ function validateAccountingLedger(costLedger, couplingRent, dW, faultInjection) 
     rules: [
       'redispatch_volume_mw = edge_curtailment_mw + converter_curtailment_mw + sector_uncoupled_mw (ohne Inselbilanz)',
       'eens_volume_mwh basiert ausschließlich auf unserved Energie; keine zusätzliche Redispatch-Bepreisung von Inseln',
-      'pv_energy_value = capacity_mwp * full_load_hours * value_eur_per_kwh, getrennt vom Verkehrsnutzen',
+      'pv_energy_value = capacity_mwp * full_load_hours * value_eur_per_kwh, private_revenue_or_transfer und NICHT im Wohlfahrtsbarwert W enthalten',
       'shared_corridor_cost_synergy nur im joint-Lauf',
       'coupling_rent_meur = dW_joint - (dW_TSB + dW_HVDC) = cost_synergy + physical_network_interaction + transport_capex_residual'
     ]
@@ -2427,7 +2446,7 @@ function computePowerSimulation({
     );
   });
   const costSynergyLines = ['shared_corridor_cost_synergy'];
-  const physicalLines = ['grid_redispatch_cost', 'grid_eens_cost', 'pv_energy_value'];
+  const physicalLines = ['grid_redispatch_cost', 'grid_eens_cost'];
   const neutralLines = ['transport_benefit', 'transport_opex', 'tsb_capex'];
   const sumInteraction = (lines) => round6(lines.reduce((sum, lineKey) => sum + num(interactionByLine[lineKey], 0), 0));
   const couplingCostSynergy = sumInteraction(costSynergyLines);
@@ -2444,6 +2463,8 @@ function computePowerSimulation({
     decomposition_residual_meur: couplingDecompositionResidual,
     identity_residual_meur: round6(coupling_rent - (dW_joint - (dW_TSB + dW_HVDC))),
     interaction_by_pv_line_mio_eur: interactionByLine,
+    private_revenue_interaction_meur: round6(num(interactionByLine.pv_energy_value, 0)),
+    private_revenue_excluded_from_coupling_rent: true,
     identity_formula: 'coupling_rent_meur = dW_joint - (dW_TSB + dW_HVDC)',
     decomposition_formula: 'coupling_rent_meur = cost_synergy_meur + physical_network_interaction_meur + transport_and_capex_residual_meur'
   };

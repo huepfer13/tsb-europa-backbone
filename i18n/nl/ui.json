@@ -1079,5 +1079,6 @@
   "calc_shipper_etruck_after_value": "vanaf 07/2031 post-venster {toll} ct/km (sensitiviteit)",
   "calc_shipper_etruck_after_pending": "vanaf 07/2031 post-venster open · sensitiviteit {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · geen parallelle kosten",
-  "calc_note_capacity_template": " Capaciteitsplafond (P0-1): vraag {req} vrachtwagens/dag, bediend {served} vrachtwagens/dag van {cap} vrachtwagenequivalenten/dag per dubbele baan (benutting {util} %, spill {spill} vrachtwagens/dag); NKI/BCR vóór P0-1 (+€ 360,6 mln / 1,054) is achterhaald."
+  "calc_note_capacity_template": " Capaciteitsplafond (P0-1): vraag {req} vrachtwagens/dag, bediend {served} vrachtwagens/dag van {cap} vrachtwagenequivalenten/dag per dubbele baan (benutting {util} %, spill {spill} vrachtwagens/dag); NKI/BCR vóór P0-1 (+€ 360,6 mln / 1,054) is achterhaald.",
+  "calc_note_energy_template": " Energie/OPEX (P0-2): jaarbehoefte {demand} GWh, PV-opbrengst {pv} GWh (dekking {cov} %, unverified_annual_ratio), elektriciteitskosten {ecost} mln. €/jr vs. OPEX {opex} mln. €/jr (bruto CAPEX; energie > OPEX: {exceeds}); actieve multi-utility-CAPEX {capex} mln. € (PV/batterij/net/fiber)."
 }

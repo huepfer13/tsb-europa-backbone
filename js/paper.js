@@ -433,7 +433,11 @@
       var capText = tr('calc_note_capacity_template', ' Kapazitätsdeckel (P0-1): Wunschmenge {req} LKW/Tag, bedient {served} LKW/Tag von {cap} LKW-Äq./Tag je Doppelspur (Auslastung {util} %, Spill {spill} LKW/Tag); NKI/BCR vor P0-1 (+360,6 Mio. € / 1,054) sind überholt.', {
         req: fmt(r.gross.requestedLkwPerDay, 0), served: fmt(r.gross.servedLkwPerDay, 0), cap: fmt(r.gross.effectiveCapacityLkwPerDay, 0), util: fmt(r.gross.capacityUtilizationPct, 1), spill: fmt(r.gross.spilledLkwPerDay, 0)
       });
-      res.note.textContent = noteBase + honestText + tcoText + passengerGap + muText + finText + capText;
+      var eb = r.energy_balance || {};
+      var energyText = tr('calc_note_energy_template', ' Energie/OPEX (P0-2): Jahresbedarf {demand} GWh, PV-Ertrag {pv} GWh (Deckung {cov} %, unverified_annual_ratio), Stromkosten {ecost} Mio. €/a vs. OPEX {opex} Mio. €/a (Brutto-CAPEX; Energie > OPEX: {exceeds}); Multi-Utility-CAPEX aktiv {capex} Mio. € (PV/Batterie/Netz/Fiber).', {
+        demand: fmt((eb.total_demand_kwh_per_year || 0) / 1e6, 1), pv: fmt((eb.pv_yield_kwh_per_year || 0) / 1e6, 1), cov: fmt((eb.annual_coverage_ratio || 0) * 100, 1), ecost: fmt(eb.energy_cost_mio_eur_per_year || 0, 1), opex: fmt(eb.opex_mio_eur_per_year || 0, 1), exceeds: eb.energy_cost_exceeds_opex ? 'ja' : 'nein', capex: fmt(((r.multi_utility_capex || {}).total_active_eur || 0) / 1e6, 1)
+      });
+      res.note.textContent = noteBase + honestText + tcoText + passengerGap + muText + finText + capText + energyText;
     }
     if (!inputs.capex.dataset.bound) {
       Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });

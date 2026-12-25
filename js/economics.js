@@ -74,7 +74,7 @@
         annuity = debtAmount * (rDebt * pow) / (pow - 1);
       }
     }
-    var opexAnnual = netInfraCapex * (params.opexPct / 100);
+    var opexAnnual = grossInfraCapex * (params.opexPct / 100);
     var decommAnnual = grossInfraCapex * (params.decommPctInfra / 100);
     var depInfra = horizon > 0 ? netInfraCapex / horizon : 0;
     var depFleet = params.fleetLifespanYears > 0 ? fleetCapex / params.fleetLifespanYears : 0;
@@ -369,11 +369,18 @@
 
     var pvFactor = (1 - Math.pow(1 + r, -horizon)) / r;
 
-    var grossCapex = length * capexPerKm + nodes * nodeCost;
+    var muCapexCfg = c.multi_utility_capex || {};
+    var muCapexScale = length / 150;
+    var muCapexPv = opts.pv
+      ? (num(muCapexCfg.pv_modules_eur, 75000000) + num(muCapexCfg.battery_storage_eur, 120000000) + num(muCapexCfg.grid_connection_eur, 15000000)) * muCapexScale / 1e6
+      : 0;
+    var muCapexFiber = opts.fiber ? num(muCapexCfg.fiber_conduit_eur, 5000000) * muCapexScale / 1e6 : 0;
+    var muCapexTotal = muCapexPv + muCapexFiber;
+    var grossCapex = length * capexPerKm + nodes * nodeCost + muCapexTotal;
     var cofin = 0;
     if (opts.hvdc && mu.hvdc) cofin = length * num(mu.hvdc.cofinancing_mio_per_km, 0);
     var netCapex = grossCapex - cofin;
-    var opex = netCapex * (tsbOpexPct / 100);
+    var opex = grossCapex * (tsbOpexPct / 100);
 
     var pvRev = 0;
     if (opts.pv && mu.pv) {
@@ -421,6 +428,56 @@
     function annualBenefitFor(trips) {
       return trips * length * (co2Factor * co2Price + externalFactor) / 1e6;
     }
+    var energyCfg = c.energy_balance_params || {};
+    var tractionKwhPerKm = num(energyCfg.traction_kwh_per_km, 3.3);
+    var auxiliaryPct = num(energyCfg.auxiliary_pct, 15);
+    var electricityPrice = num(energyCfg.electricity_price_eur_per_kwh, 0.14);
+    var pvYieldKwhPerKwp = num(energyCfg.pv_yield_kwh_per_kwp_year, 950);
+    var pvMwpPerKm = num(mu.pv && mu.pv.mwp_per_km, 1.0);
+    function energyBalanceFor(trips, opexValue) {
+      var tractionKwh = trips * length * tractionKwhPerKm;
+      var auxiliaryKwh = tractionKwh * (auxiliaryPct / 100);
+      var totalKwh = tractionKwh + auxiliaryKwh;
+      var pvPotentialKwh = length * pvMwpPerKm * 1000 * pvYieldKwhPerKwp;
+      var pvKwh = opts.pv ? pvPotentialKwh : 0;
+      var coverage = totalKwh > 0 ? pvKwh / totalKwh : null;
+      var energyCostMio = totalKwh * electricityPrice / 1e6;
+      return {
+        traction_kwh_per_km: tractionKwhPerKm,
+        auxiliary_pct: auxiliaryPct,
+        electricity_price_eur_per_kwh: electricityPrice,
+        pv_yield_kwh_per_kwp_year: pvYieldKwhPerKwp,
+        traction_kwh_per_year: round6(tractionKwh),
+        auxiliary_kwh_per_year: round6(auxiliaryKwh),
+        total_demand_kwh_per_year: round6(totalKwh),
+        pv_potential_kwh_per_year: round6(pvPotentialKwh),
+        pv_yield_kwh_per_year: round6(pvKwh),
+        annual_coverage_ratio: coverage === null ? null : round6(coverage),
+        unverified_annual_ratio: coverage === null ? null : round6(coverage),
+        self_consumption_mode: energyCfg.self_consumption_mode || 'time_resolved_pending',
+        energy_cost_mio_eur_per_year: round6(energyCostMio),
+        opex_mio_eur_per_year: round6(opexValue),
+        energy_cost_vs_opex_ratio: opexValue > 0 ? round6(energyCostMio / opexValue) : null,
+        energy_cost_exceeds_opex: energyCostMio > opexValue,
+        warning: energyCfg.warning || ''
+      };
+    }
+    var multiUtilityCapex = {
+      status: muCapexCfg.status || '[Modellannahme]',
+      pv_modules_eur: round6(opts.pv ? num(muCapexCfg.pv_modules_eur, 75000000) * muCapexScale : 0),
+      battery_storage_eur: round6(opts.pv ? num(muCapexCfg.battery_storage_eur, 120000000) * muCapexScale : 0),
+      grid_connection_eur: round6(opts.pv ? num(muCapexCfg.grid_connection_eur, 15000000) * muCapexScale : 0),
+      fiber_conduit_eur: round6(opts.fiber ? num(muCapexCfg.fiber_conduit_eur, 5000000) * muCapexScale : 0),
+      total_active_eur: round6(muCapexTotal * 1e6),
+      included_in_gross_capex: true,
+      note: muCapexCfg.note || ''
+    };
+    var cofinancingAccounting = {
+      hvdc_is_welfare_resource_saving: false,
+      hvdc_is_financing_transfer: true,
+      opex_base: 'gross_capex',
+      note: '[Modellannahme] HGÜ-Kofinanzierung ist eine Finanzierungs-/Transfergröße und senkt die Instandhaltungs-OPEX nicht.'
+    };
 
     // --- Volkswirtschaft: Brutto-Referenzfall (ohne Abzüge, ohne Bauzeit, ohne Ramp-up) ---
     var grossDemand = demandState(shiftPct);
@@ -599,6 +656,7 @@
       capacityUtilizationPct: grossDemand.capacityUtilizationPct,
       gross: {
         capex: grossCapex,
+        multiUtilityCapex: muCapexTotal,
         cofinancing: cofin,
         netCapex: netCapex,
         netCapexPerKm: netCapex / length,
@@ -621,7 +679,8 @@
         pvBenefits: pvBenefits,
         pvCosts: pvCosts,
         nki: nki,
-        bcr: bcr
+        bcr: bcr,
+        energy_balance: energyBalanceFor(grossTrips, opex)
       },
       honest: {
         netCapex: netCapex,
@@ -652,7 +711,8 @@
         pvBenefits: pvBenefitsHonest,
         pvCosts: pvCostsHonest,
         nki: nkiHonest,
-        bcr: bcrHonest
+        bcr: bcrHonest,
+        energy_balance: energyBalanceFor(honestTrips, opex)
       },
       tco: {
         pvFactor: pvFactor,
@@ -672,6 +732,9 @@
         privateRevenues: privateRevenues
       },
       financial: financial,
+      energy_balance: energyBalanceFor(grossTrips, opex),
+      multi_utility_capex: multiUtilityCapex,
+      cofinancing_accounting: cofinancingAccounting,
       cashflowSchedule: financial.honest.cashflowSchedule,
       // Kompatibilitätsfelder für bestehende Aufrufer
       grossCapex: grossCapex,

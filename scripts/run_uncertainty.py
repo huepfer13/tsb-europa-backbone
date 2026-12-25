@@ -292,11 +292,19 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     length = calc["length_km"]
     # Risiko-Puffer einheitlich auf den gesamten Basis-CAPEX inkl. Knoten
     # (P1: (150 km × 22,5 + 2 × 150) × 1,25 = 4.593,75 Mio. €; identisch zu Tabelle/Rechner/Doku).
-    gross = (length * v["capex_mio_per_km"] + calc["nodes"] * calc["node_cost_mio_eur"]) * scen["risk_buffer"]
+    base_gross = (length * v["capex_mio_per_km"] + calc["nodes"] * calc["node_cost_mio_eur"]) * scen["risk_buffer"]
+    mu_capex_cfg = calc.get("multi_utility_capex") or {}
+    mu_scale = length / 150.0
+    mu_capex = 0.0
+    if scen["pv"]:
+        mu_capex += (float(mu_capex_cfg.get("pv_modules_eur", 75000000.0)) + float(mu_capex_cfg.get("battery_storage_eur", 120000000.0)) + float(mu_capex_cfg.get("grid_connection_eur", 15000000.0))) * mu_scale / 1e6
+    if scen["fiber"]:
+        mu_capex += float(mu_capex_cfg.get("fiber_conduit_eur", 5000000.0)) * mu_scale / 1e6
+    gross = base_gross + mu_capex
     cofin = length * mu["hvdc"]["cofinancing_mio_per_km"] * v["mu_hvdc_factor"] if scen["hvdc"] else 0.0
     net = max(1.0, gross - cofin)
     opex_rate = v["opex_pct"] / 100.0
-    opex = net * opex_rate
+    opex = gross * opex_rate
     cap_cfg = calc.get("capacity_coupling") or {}
     edge_cap_day = float(cap_cfg.get("edge_capacity_trucks_per_day", 5760.0)) * float(cap_cfg.get("tracks", 1))
     availability = float(cap_cfg.get("availability_factor", 1.0))
@@ -419,6 +427,10 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
         "honest_requested_lkw_per_day": honest_requested if honest else None,
         "honest_served_lkw_per_day": honest_served if honest else None,
         "honest_spilled_lkw_per_day": honest_spill if honest else None,
+        "energy_traction_kwh_per_year": round(served_lkw_day * calc["operating_days_per_year"] * length * 3.3, 3),
+        "energy_total_kwh_per_year": round(served_lkw_day * calc["operating_days_per_year"] * length * 3.3 * 1.15, 3),
+        "energy_pv_yield_kwh_per_year": round((length * 1000.0 * 950.0) if scen["pv"] else 0.0, 3),
+        "energy_coverage_ratio": round(((length * 1000.0 * 950.0) / max(1.0, served_lkw_day * calc["operating_days_per_year"] * length * 3.3 * 1.15)) if scen["pv"] else 0.0, 6),
         "financial": financial,
     }
 

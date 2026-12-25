@@ -1079,5 +1079,6 @@
   "calc_shipper_etruck_after_value": "ab 07/2031 Post-Window {toll} ct/km (Sensitivität)",
   "calc_shipper_etruck_after_pending": "ab 07/2031 Post-Window offen · Sensitivität {sens} ct/km",
   "calc_shipper_channel_value": "goods_pot_points · ohne Parallelexpense",
-  "calc_note_capacity_template": " Kapazitätsdeckel (P0-1): Wunschmenge {req} LKW/Tag, bedient {served} LKW/Tag von {cap} LKW-Äq./Tag je Doppelspur (Auslastung {util} %, Spill {spill} LKW/Tag); NKI/BCR vor P0-1 (+360,6 Mio. € / 1,054) sind überholt."
+  "calc_note_capacity_template": " Kapazitätsdeckel (P0-1): Wunschmenge {req} LKW/Tag, bedient {served} LKW/Tag von {cap} LKW-Äq./Tag je Doppelspur (Auslastung {util} %, Spill {spill} LKW/Tag); NKI/BCR vor P0-1 (+360,6 Mio. € / 1,054) sind überholt.",
+  "calc_note_energy_template": " Energie/OPEX (P0-2): Jahresbedarf {demand} GWh, PV-Ertrag {pv} GWh (Deckung {cov} %, unverified_annual_ratio), Stromkosten {ecost} Mio. €/a vs. OPEX {opex} Mio. €/a (Brutto-CAPEX; Energie > OPEX: {exceeds}); Multi-Utility-CAPEX aktiv {capex} Mio. € (PV/Batterie/Netz/Fiber)."
 }

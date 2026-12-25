@@ -201,3 +201,7 @@ Die frühere Welle-2-Netting-Tabelle (`goods_pot_netting`/`energy_pot`) ist durc
 - Die urbane Kostenkritik (`src_03`) und der Nürnberger Projektstopp (`src_02`) sind bewusst als Gegenpositionen dokumentiert; sie stärken die Fokussierung auf intermodale Fernkorridore statt innerstädtischer Inselsysteme.
 
 > **M7-Framing: `reliefRules` und `tsbShiftPct` sind exogene Verlagerungsvorgaben (Szenario-Inputs), kein endogenes Nachfrage-, Routenwahl- oder Elastizitätsmodell; geprüft werden Routing, Bündelung, physikalische Kantenkapazität, Engpässe und Backpressure.**
+
+### P0-2 Energiebilanz, Brutto-OPEX & Ledger-Trennung
+
+`calculator.financial.opex_base = "gross_capex"`: OPEX wird auf Brutto-CAPEX berechnet, damit die HGÜ-Kofinanzierung (Finanzierungs-/Transfergröße, `is_welfare_resource_saving: false`) die Instandhaltung nicht senkt. `calculator.multi_utility_capex` weist PV-Module (75 Mio. €), Batteriespeicher (120 Mio. €), Netzanschluss (15 Mio. €) und Leerrohre (5 Mio. €) für den P1-Referenzfall explizit aus; `calculator.energy_balance_params` bilanziert Traktionsenergie (3,3 kWh/km), Hilfsbetriebe (15 %), Strompreis (0,14 €/kWh) und PV-Ertrag (950 kWh/kWp·a). Die Jahresdeckung wird ohne Zeitreihen-/Batterieprofil nur als `unverified_annual_ratio` geführt (`self_consumption_mode: "time_resolved_pending"`). Im Wohlfahrts-Ledger ist `pv_energy_value` als `private_revenue_or_transfer` isoliert und nicht mehr in `W` enthalten.
