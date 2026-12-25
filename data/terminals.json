@@ -1,0 +1,659 @@
+[
+  {
+    "id": "RTM",
+    "name": "Rotterdam Maasvlakte II",
+    "shortName": "Maasvlakte II",
+    "terminalType": "seehafen",
+    "pressure": 5,
+    "capacityText": "~13,5 Mio. TEU/Jahr • 14.000 LKW/Tag",
+    "baseline_teu_day": 37000,
+    "max_teu_day": 72000,
+    "connectStage": 1,
+    "country": "NL",
+    "coords": [
+      51.957,
+      4.02
+    ]
+  },
+  {
+    "id": "ANR",
+    "name": "Antwerpen-Brügge (Deurganckdok)",
+    "shortName": "Deurganckdok",
+    "terminalType": "seehafen",
+    "pressure": 5,
+    "capacityText": "~12,5 Mio. TEU/Jahr • 12.500 LKW/Tag",
+    "baseline_teu_day": 34200,
+    "max_teu_day": 68000,
+    "connectStage": 4,
+    "country": "BE",
+    "coords": [
+      51.287,
+      4.267
+    ]
+  },
+  {
+    "id": "HAM",
+    "name": "Hamburg CTA / Waltershof",
+    "shortName": "Hamburg CTA",
+    "terminalType": "seehafen",
+    "pressure": 5,
+    "capacityText": "~7,8 Mio. TEU/Jahr • 9.800 LKW/Tag",
+    "baseline_teu_day": 21400,
+    "max_teu_day": 52000,
+    "connectStage": 1,
+    "country": "DE",
+    "coords": [
+      53.524,
+      9.935
+    ]
+  },
+  {
+    "id": "DUI",
+    "name": "Duisburg Logport (DIT)",
+    "shortName": "Duisburg Logport",
+    "terminalType": "binnenhafen",
+    "pressure": 5,
+    "capacityText": "~4,2 Mio. TEU/Jahr • Größter Binnenhafen",
+    "baseline_teu_day": 11500,
+    "max_teu_day": 46000,
+    "connectStage": 1,
+    "country": "DE",
+    "coords": [
+      51.404,
+      6.723
+    ]
+  },
+  {
+    "id": "NUE",
+    "name": "Bayernhafen Nürnberg / GVZ & Feucht",
+    "shortName": "GVZ Nürnberg/Feucht",
+    "terminalType": "autobahn_hub",
+    "pressure": 5,
+    "capacityText": "Super-Knoten A6/A9/A3 • >450.000 TEU + GVZ",
+    "baseline_teu_day": 1800,
+    "max_teu_day": 64000,
+    "connectStage": 2,
+    "country": "DE",
+    "coords": [
+      49.386,
+      11.115
+    ],
+    "isSuperHub": true
+  },
+  {
+    "id": "PRG",
+    "name": "Metrans Terminal Praha-Uhříněves",
+    "shortName": "Praha-Uhříněves",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "~620.000 TEU/Jahr • Drehkreuz CZ",
+    "baseline_teu_day": 1700,
+    "max_teu_day": 46000,
+    "connectStage": 1,
+    "country": "CZ",
+    "coords": [
+      50.032,
+      14.6
+    ]
+  },
+  {
+    "id": "STR",
+    "name": "DUSS-Terminal Kornwestheim (Stuttgart)",
+    "shortName": "Kornwestheim",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "~380.000 TEU/Jahr • A81/A6-Hub",
+    "baseline_teu_day": 1040,
+    "max_teu_day": 36000,
+    "connectStage": 2,
+    "country": "DE",
+    "coords": [
+      48.859,
+      9.185
+    ]
+  },
+  {
+    "id": "HAJ",
+    "name": "MegaHub Lehrte (Hannover)",
+    "shortName": "MegaHub Lehrte",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "Schnellumschlag A2/A7 • 6 Portalkräne",
+    "baseline_teu_day": 2800,
+    "max_teu_day": 28000,
+    "connectStage": 1,
+    "country": "DE",
+    "coords": [
+      52.374,
+      9.976
+    ]
+  },
+  {
+    "id": "VIE",
+    "name": "WienCont / Terminal Wien Süd",
+    "shortName": "WienCont / Süd",
+    "terminalType": "binnenhafen",
+    "pressure": 4,
+    "capacityText": "~550.000 TEU/Jahr • Donau- & Bahn-Hub",
+    "baseline_teu_day": 1510,
+    "max_teu_day": 22000,
+    "connectStage": 3,
+    "country": "AT",
+    "coords": [
+      48.165,
+      16.475
+    ]
+  },
+  {
+    "id": "BER",
+    "name": "GVZ Berlin Süd (Großbeeren)",
+    "shortName": "GVZ Großbeeren",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "Top-GVZ DE • 350+ ha Logistikfläche",
+    "baseline_teu_day": 1800,
+    "max_teu_day": 27000,
+    "connectStage": 5,
+    "country": "DE",
+    "coords": [
+      52.362,
+      13.307
+    ]
+  },
+  {
+    "id": "GDN",
+    "name": "Baltic Hub Gdańsk (DCT)",
+    "shortName": "Baltic Hub Gdańsk",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "~2,2 Mio. TEU/Jahr • Tiefwasser Ostsee",
+    "baseline_teu_day": 6030,
+    "max_teu_day": 30000,
+    "connectStage": 5,
+    "country": "PL",
+    "coords": [
+      54.396,
+      18.705
+    ]
+  },
+  {
+    "id": "FRA",
+    "name": "DUSS-Terminal Frankfurt Ost / Mannheim",
+    "shortName": "Frankfurt Ost",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "~420.000 TEU/Jahr • Rhein-Main-Knoten",
+    "baseline_teu_day": 1150,
+    "max_teu_day": 17000,
+    "connectStage": 4,
+    "country": "DE",
+    "coords": [
+      50.112,
+      8.728
+    ]
+  },
+  {
+    "id": "BSL",
+    "name": "DUSS-Terminal Basel / Weil am Rhein",
+    "shortName": "Basel / Weil",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "NEAT-Nordzulauf • Dreiländereck",
+    "baseline_teu_day": 1200,
+    "max_teu_day": 12000,
+    "connectStage": 7,
+    "country": "CH",
+    "coords": [
+      47.59,
+      7.6
+    ]
+  },
+  {
+    "id": "LYS",
+    "name": "Port Édouard-Herriot / Vénissieux (Lyon)",
+    "shortName": "Lyon Vénissieux",
+    "terminalType": "binnenhafen",
+    "pressure": 4,
+    "capacityText": "Rhône-Binnenhafen & KV-Terminal",
+    "baseline_teu_day": 1000,
+    "max_teu_day": 43000,
+    "connectStage": 7,
+    "country": "FR",
+    "coords": [
+      45.712,
+      4.845
+    ]
+  },
+  {
+    "id": "PAR",
+    "name": "Port de Gennevilliers / Valenton (Paris)",
+    "shortName": "Gennevilliers",
+    "terminalType": "binnenhafen",
+    "pressure": 4,
+    "capacityText": "Größter Binnenhafen FR • Seine-Hub",
+    "baseline_teu_day": 1600,
+    "max_teu_day": 15000,
+    "connectStage": 8,
+    "country": "FR",
+    "coords": [
+      48.94,
+      2.285
+    ]
+  },
+  {
+    "id": "VRN",
+    "name": "Interporto Quadrante Europa (Verona)",
+    "shortName": "Quadrante Europa",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "Nr. 1 GVZ Europas • Brenner-Südende",
+    "baseline_teu_day": 2000,
+    "max_teu_day": 22000,
+    "connectStage": 7,
+    "country": "IT",
+    "coords": [
+      45.415,
+      10.945
+    ]
+  },
+  {
+    "id": "MIL",
+    "name": "Terminal Milano Melzo (RHM)",
+    "shortName": "Milano Melzo",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "~450.000 TEU/Jahr • Rail Hub Milano",
+    "baseline_teu_day": 1230,
+    "max_teu_day": 13000,
+    "connectStage": 7,
+    "country": "IT",
+    "coords": [
+      45.502,
+      9.423
+    ]
+  },
+  {
+    "id": "GOA",
+    "name": "Porto di Genova (PSA Pra')",
+    "shortName": "Genova PSA Pra'",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "~2,7 Mio. TEU/Jahr • Norditalien-Tor",
+    "baseline_teu_day": 7400,
+    "max_teu_day": 32000,
+    "connectStage": 7,
+    "country": "IT",
+    "coords": [
+      44.426,
+      8.789
+    ]
+  },
+  {
+    "id": "TRS",
+    "name": "Porto di Trieste (Molo VII)",
+    "shortName": "Trieste Molo VII",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "~880.000 TEU/Jahr • Tiefwasser Adria",
+    "baseline_teu_day": 2410,
+    "max_teu_day": 23000,
+    "connectStage": 4,
+    "country": "IT",
+    "coords": [
+      45.636,
+      13.76
+    ]
+  },
+  {
+    "id": "MRS",
+    "name": "Port de Marseille-Fos (2XL)",
+    "shortName": "Marseille-Fos 2XL",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "~1,5 Mio. TEU/Jahr • Mittelmeer-Hub",
+    "baseline_teu_day": 4110,
+    "max_teu_day": 39000,
+    "connectStage": 8,
+    "country": "FR",
+    "coords": [
+      43.418,
+      4.868
+    ]
+  },
+  {
+    "id": "BCN",
+    "name": "ZAL Port / BEST Terminal (Barcelona)",
+    "shortName": "Barcelona BEST",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "~3,5 Mio. TEU/Jahr • Automatisches Terminal",
+    "baseline_teu_day": 9590,
+    "max_teu_day": 42000,
+    "connectStage": 8,
+    "country": "ES",
+    "coords": [
+      41.325,
+      2.155
+    ]
+  },
+  {
+    "id": "MAD",
+    "name": "Terminal Vicálvaro / Coslada (Madrid)",
+    "shortName": "Madrid Vicálvaro",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "Zentraler Trockenhafen Iberien",
+    "baseline_teu_day": 1500,
+    "max_teu_day": 15000,
+    "connectStage": 8,
+    "country": "ES",
+    "coords": [
+      40.406,
+      -3.588
+    ]
+  },
+  {
+    "id": "VLC",
+    "name": "Valencia Port (CSP Iberian)",
+    "shortName": "Valencia CSP",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "~5,1 Mio. TEU/Jahr • Größter Hafen ES",
+    "baseline_teu_day": 13970,
+    "max_teu_day": 50000,
+    "connectStage": 8,
+    "country": "ES",
+    "coords": [
+      39.448,
+      -0.315
+    ]
+  },
+  {
+    "id": "ALG",
+    "name": "Porto de Algeciras",
+    "shortName": "Algeciras",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "~4,7 Mio. TEU/Jahr • Straße von Gibraltar",
+    "baseline_teu_day": 12880,
+    "max_teu_day": 46000,
+    "connectStage": 8,
+    "country": "ES",
+    "coords": [
+      36.131,
+      -5.435
+    ]
+  },
+  {
+    "id": "KTW",
+    "name": "Euroterminal Sławków (Kattowitz)",
+    "shortName": "Sławków (KTW)",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "Westlichster Breitspur- & KV-Knoten",
+    "baseline_teu_day": 1400,
+    "max_teu_day": 13000,
+    "connectStage": 6,
+    "country": "PL",
+    "coords": [
+      50.292,
+      19.375
+    ]
+  },
+  {
+    "id": "WAW",
+    "name": "Terminal Warszawa-Praga / Brwinów",
+    "shortName": "Warszawa-Praga",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "Zentralpolnischer Ost-West-KV-Hub",
+    "baseline_teu_day": 2000,
+    "max_teu_day": 44000,
+    "connectStage": 5,
+    "country": "PL",
+    "coords": [
+      52.275,
+      21.028
+    ]
+  },
+  {
+    "id": "BUD",
+    "name": "BILK Kombiterminal (Budapest)",
+    "shortName": "BILK Budapest",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "~250.000 TEU/Jahr • Südost-Drehkreuz",
+    "baseline_teu_day": 685,
+    "max_teu_day": 21500,
+    "connectStage": 4,
+    "country": "HU",
+    "coords": [
+      47.375,
+      19.123
+    ]
+  },
+  {
+    "id": "PIR",
+    "name": "Port of Piraeus (PCT)",
+    "shortName": "Piraeus PCT",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "~5,1 Mio. TEU/Jahr • Ägäis-Suez-Tor",
+    "baseline_teu_day": 13970,
+    "max_teu_day": 48000,
+    "connectStage": 9,
+    "country": "GR",
+    "coords": [
+      37.96,
+      23.595
+    ]
+  },
+  {
+    "id": "DRS",
+    "name": "DUSS-Terminal Dresden-Friedrichstadt",
+    "shortName": "Dresden-Fr.",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "Elbtal- & Erzgebirgs-Eingang",
+    "baseline_teu_day": 900,
+    "max_teu_day": 31500,
+    "connectStage": 1,
+    "country": "DE",
+    "coords": [
+      51.058,
+      13.702
+    ]
+  },
+  {
+    "id": "LBC",
+    "name": "Lübeck-Travemünde (Skandinavienkai)",
+    "shortName": "Skandinavienkai",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "RoRo- & Fehmarn-Zubringer Nord",
+    "baseline_teu_day": 2200,
+    "max_teu_day": 23000,
+    "connectStage": 5,
+    "country": "DE",
+    "coords": [
+      53.938,
+      10.855
+    ]
+  },
+  {
+    "id": "TRN",
+    "name": "Interporto SITO Orbassano (Turin)",
+    "shortName": "SITO Orbassano",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "Westalpen-Hub Italien (Lyon–Turin)",
+    "baseline_teu_day": 1300,
+    "max_teu_day": 27000,
+    "connectStage": 7,
+    "country": "IT",
+    "coords": [
+      45.016,
+      7.568
+    ]
+  },
+  {
+    "id": "NAP",
+    "name": "Porto di Napoli / Nola Interporto",
+    "shortName": "Napoli / Nola",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "Süditalien-Hub • Seehafen + Interporto",
+    "baseline_teu_day": 2000,
+    "max_teu_day": 17000,
+    "connectStage": 8,
+    "country": "IT",
+    "coords": [
+      40.84,
+      14.285
+    ]
+  },
+  {
+    "id": "LCJ",
+    "name": "Terminal Łódź-Olechów",
+    "shortName": "Łódź-Olechów",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "Zentral-Polen-Hub (Danzig–Warschau)",
+    "baseline_teu_day": 1800,
+    "max_teu_day": 18000,
+    "connectStage": 5,
+    "country": "PL",
+    "coords": [
+      51.738,
+      19.565
+    ]
+  },
+  {
+    "id": "MUC",
+    "name": "DUSS-Terminal München-Riem",
+    "shortName": "München-Riem",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "~340.000 TEU/Jahr • Brenner-Nordzulauf",
+    "baseline_teu_day": 930,
+    "max_teu_day": 11000,
+    "connectStage": 3,
+    "country": "DE",
+    "coords": [
+      48.148,
+      11.685
+    ]
+  },
+  {
+    "id": "BTS",
+    "name": "Terminal Bratislava-ÚNS",
+    "shortName": "Bratislava-ÚNS",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "Automotive- & Donau-Anbindung SK",
+    "baseline_teu_day": 800,
+    "max_teu_day": 8500,
+    "connectStage": 3,
+    "country": "SK",
+    "coords": [
+      48.172,
+      17.168
+    ]
+  },
+  {
+    "id": "CND",
+    "name": "Constanța South (CSCT)",
+    "shortName": "Constanța CSCT",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "Schwarzmeer-Tiefwasserhafen & Donau",
+    "baseline_teu_day": 2200,
+    "max_teu_day": 18000,
+    "connectStage": 9,
+    "country": "RO",
+    "coords": [
+      44.105,
+      28.655
+    ]
+  },
+  {
+    "id": "BEG",
+    "name": "Terminal Beograd / Makiš",
+    "shortName": "Beograd Makiš",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "Balkan-Korridor-Knoten (E75/Donau)",
+    "baseline_teu_day": 900,
+    "max_teu_day": 9500,
+    "connectStage": 9,
+    "country": "RS",
+    "coords": [
+      44.756,
+      20.388
+    ]
+  },
+  {
+    "id": "PLZ",
+    "name": "Pilsen-Nýřany (Metrans)",
+    "shortName": "Pilsen-Nýřany",
+    "terminalType": "kv_bahnhof",
+    "pressure": 2,
+    "capacityText": "Westböhmen-Hub an A6/D5",
+    "baseline_teu_day": 900,
+    "max_teu_day": 10000,
+    "connectStage": 2,
+    "country": "CZ",
+    "coords": [
+      49.713,
+      13.215
+    ]
+  },
+  {
+    "id": "LNZ",
+    "name": "Terminal Linz-Stadthafen",
+    "shortName": "Linz-Stadthafen",
+    "terminalType": "binnenhafen",
+    "pressure": 2,
+    "capacityText": "Oberösterreich-Stahl- & Container-Hub",
+    "baseline_teu_day": 1000,
+    "max_teu_day": 20000,
+    "connectStage": 3,
+    "country": "AT",
+    "coords": [
+      48.316,
+      14.326
+    ]
+  },
+  {
+    "id": "BRQ",
+    "name": "Terminal Brno-Horní Heršpice",
+    "shortName": "Brno Heršpice",
+    "terminalType": "kv_bahnhof",
+    "pressure": 2,
+    "capacityText": "Mähren-Knoten D1 Richtung Kattowitz",
+    "baseline_teu_day": 700,
+    "max_teu_day": 18500,
+    "connectStage": 6,
+    "country": "CZ",
+    "coords": [
+      49.162,
+      16.615
+    ]
+  },
+  {
+    "id": "SOF",
+    "name": "Terminal Sofia-West",
+    "shortName": "Sofia-West",
+    "terminalType": "kv_bahnhof",
+    "pressure": 1,
+    "capacityText": "Zubringer-Terminal Balkan-Ägäis",
+    "baseline_teu_day": 600,
+    "max_teu_day": 7500,
+    "connectStage": 9,
+    "country": "BG",
+    "coords": [
+      42.735,
+      23.225
+    ]
+  }
+]

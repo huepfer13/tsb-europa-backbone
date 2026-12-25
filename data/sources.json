@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25",
+  "note": "Zentrale Quellen- und Referenzbasis. Jeder empirische Wert in Paper, cost_model.json, route_variants.json und Karten-Popups referenziert eine source_id. Eigene Modellparameter sind als type=model_assumption gekennzeichnet und im Rechner variierbar.",
+  "sources": [
+    {
+      "id": "src_01",
+      "type": "primary",
+      "title": "TSB & TSB Cargo – Technische Kennwerte und Betriebsdaten",
+      "publisher": "magnetbahn.de",
+      "date": "2025/2026",
+      "url": "https://magnetbahn.de/tsb/",
+      "additional_urls": [],
+      "claims": "TSB Cargo: bis 150 km/h (Rekord 181 km/h, Chengdu 2024), bis 10 % Steigung, 45 m Mindestradius, bis 180 Container/h und Richtung im 20-s-Takt, Energieverbrauch 3,3 vs. 4,2 kWh/km, Instandhaltung 0,27 vs. 0,87 €/km; universeller Tragrahmen für ISO-Container und BDF-Wechselbrücken.",
+      "values": {
+        "max_speed_kmh": 150,
+        "record_speed_kmh": 181,
+        "max_gradient_pct": 10,
+        "min_radius_m": 45,
+        "capacity_containers_per_hour_direction": 180,
+        "headway_seconds": 20,
+        "energy_kwh_per_km_tsb": 3.3,
+        "energy_kwh_per_km_reference": 4.2,
+        "maintenance_eur_per_km_tsb": 0.27,
+        "maintenance_eur_per_km_reference": 0.87
+      }
+    },
+    {
+      "id": "src_02",
+      "type": "primary",
+      "title": "Machbarkeitsstudie Magnetschwebebahn TSB Nürnberg (Bauernfeindstraße–Klinikum Süd) und Absage April 2026",
+      "publisher": "Stadt Nürnberg",
+      "date": "2024–2026-04",
+      "url": "https://www.nuernberg.de/internet/stadtportal/magnetschwebebahn.html",
+      "additional_urls": [],
+      "claims": "Innerstädtische TSB-Linie Bauernfeindstraße–Klinikum Süd: LOI 2024, ~71,1 Mio. € vs. 68,1 Mio. € für die Tram; im April 2026 wegen Umsteigezwang eingestellt. Belegt die These, dass TSB als urbanes Inselsystem scheitert und auf intermodale Fern-Güterkorridore gehört.",
+      "values": {
+        "route": "Bauernfeindstraße–Klinikum Süd",
+        "capex_tsb_mio_eur": 71.1,
+        "capex_tram_mio_eur": 68.1,
+        "cancelled": "2026-04",
+        "reason": "Umsteigezwang"
+      }
+    },
+    {
+      "id": "src_03",
+      "type": "primary",
+      "title": "Akteneinsicht Senatsverwaltung Berlin: Kostenbandbreite TSB Spandau (Februar/Okt. 2026)",
+      "publisher": "umweltzoneberlin.de",
+      "date": "2026-10-21",
+      "url": "https://umweltzoneberlin.de/2026/10/21/888-millionen-euro-kosten-oder-mehr-fuer-magnetbahn-statt-tram/",
+      "additional_urls": [],
+      "claims": "Kritische Kosteneinschätzung im dichten Bestand: Für Spandau nennt die Senatsverkehrsverwaltung (Februar 2026) 592,1 bis 888,1 Mio. € mangels neutraler Machbarkeitsstudien. Gegenpol zu Hersteller- und Studienansätzen (20–30 Mio. €/km).",
+      "values": {
+        "spandau_low_mio_eur": 592.1,
+        "spandau_high_mio_eur": 888.1,
+        "dense_urban_cost_low_mio_per_km": 20,
+        "dense_urban_cost_high_mio_per_km": 30
+      }
+    },
+    {
+      "id": "src_04",
+      "type": "primary",
+      "title": "NBS Dresden–Prag / Erzgebirgsbasistunnel: Bericht der Bundesregierung (12.05.2026) und DIE GÜTERBAHNEN (21.05.2026)",
+      "publisher": "Wirtschaft in Sachsen / DIE GÜTERBAHNEN",
+      "date": "2026-05",
+      "url": "https://www.wirtschaft-in-sachsen.de/de/bis-zu-acht-milliarden-euro-kosten-fuer-neue-bahnstrecke-dresden-prag-deutlich-gestiegen/",
+      "additional_urls": [
+        "https://die-gueterbahnen.com/news/dresdenprag-eine-neubaustrecke-die-den-gueterverkehr-ernst-nimmt.html"
+      ],
+      "claims": "NBS Dresden–Prag (Erzgebirgsbasistunnel, 30,4 km Tunnel): 5,6 Mrd. € Basisprognose bis 8,0 Mrd. € Risiko-Maximalprognose; Baubeginn Dezember 2032, Tunnel-Inbetriebnahme Dezember 2044 (~12 Jahre Bauzeit).",
+      "values": {
+        "capex_base_mrd_eur": 5.6,
+        "capex_risk_max_mrd_eur": 8.0,
+        "tunnel_km": 30.4,
+        "construction_start": "2032-12",
+        "tunnel_operational": "2044-12",
+        "construction_years": 12
+      }
+    },
+    {
+      "id": "src_04b",
+      "type": "primary",
+      "title": "DIE GÜTERBAHNEN: Dresden–Prag – eine Neubaustrecke, die den Güterverkehr ernst nimmt",
+      "publisher": "DIE GÜTERBAHNEN",
+      "date": "2026-05-21",
+      "url": "https://die-gueterbahnen.com/news/dresdenprag-eine-neubaustrecke-die-den-gueterverkehr-ernst-nimmt.html",
+      "additional_urls": [],
+      "claims": "Ergänzende Einordnung der NBS Dresden–Prag aus Güterverkehrssicht (Baubeginn Dez. 2032, Inbetriebnahme Dez. 2044).",
+      "values": {}
+    },
+    {
+      "id": "src_05",
+      "type": "primary",
+      "title": "Franken-Sachsen-Magistrale: BMDV-Neubewertung April 2025 und Stand März 2026",
+      "publisher": "IHK für Oberfranken Bayreuth / Logistik Agentur Oberfranken",
+      "date": "2025-07 / 2026-03",
+      "url": "https://www.ihk.de/bayreuth/hauptnavigation/ihk-magazin/region/story1-07-2025-6604946",
+      "additional_urls": [],
+      "claims": "BMDV-Neubewertung April 2025: Nutzen-Kosten-Verhältnis 1,06; Realisierung unter Haushaltsvorbehalt; Stand März 2026 weiterhin kein durchgängiger Planungsauftrag. Referenz SFS Wendlingen–Ulm ~67 Mio. €/km.",
+      "values": {
+        "nkv": 1.06,
+        "sfs_wendlingen_ulm_mio_per_km": 67,
+        "planning_order": "nicht durchgängig erteilt (Stand 2026-03)"
+      }
+    },
+    {
+      "id": "src_06",
+      "type": "primary",
+      "title": "Finanzierungs- und Realisierungsplan (FRP) 2025–2029 der Autobahn GmbH des Bundes",
+      "publisher": "Autobahn GmbH des Bundes",
+      "date": "2025-09",
+      "url": "https://www.autobahn.de/storage/user_upload/qbank/FRP_Autobahn_GmbH_2025-2029.pdf",
+      "additional_urls": [],
+      "claims": "FRP 2025–2029 (S. 13): rund 60 % des Gesamtbedarfs entfallen auf reine Erhaltung; der Erhaltungsbedarf wächst gegenüber dem FRP 2021–2025 um +69 % (Zuwachs, nicht Gesamtanteil).",
+      "values": {
+        "maintenance_share_pct": 60,
+        "maintenance_growth_vs_frp2021_pct": 69
+      }
+    },
+    {
+      "id": "src_07",
+      "type": "primary",
+      "title": "LKW-Maut Deutschland 2026 (BFStrMG Anlage 1, Toll Collect)",
+      "publisher": "WKO / Toll Collect",
+      "date": "2026",
+      "url": "https://www.wko.at/transport/maut-lkw-deutschland",
+      "additional_urls": [
+        "https://truckbusworld.com/de/lkw-maut-deutschland/"
+      ],
+      "claims": "Mautsatz 2026: 34,8 ct/km für 40-t-Sattelzug (5 Achsen, Euro 6, CO₂-Klasse 1): 15,5 ct Infrastruktur, 15,8 ct CO₂, 2,3 ct Luft, 1,2 ct Lärm; E-LKW bis 30.06.2031 befreit. Bei 100.000 km/Jahr entspricht das 34.800 €/Jahr.",
+      "values": {
+        "toll_ct_per_km_total": 34.8,
+        "toll_ct_per_km_infrastructure": 15.5,
+        "toll_ct_per_km_co2": 15.8,
+        "toll_ct_per_km_air": 2.3,
+        "toll_ct_per_km_noise": 1.2,
+        "annual_toll_eur_100k_km": 34800,
+        "electric_truck_exemption_until": "2031-06-30"
+      }
+    },
+    {
+      "id": "src_08",
+      "type": "primary",
+      "title": "Umweltbundesamt – Methodenkonvention 3.2 und Methodenkonvention 4.0 (11.12.2026)",
+      "publisher": "Umweltbundesamt (UBA)",
+      "date": "2024 / 2026-12-11",
+      "url": "https://www.umweltbundesamt.de/system/files/medien/479/publikationen/methodological_convention_3_2_value_factors_bf.pdf",
+      "additional_urls": [
+        "https://www.umweltbundesamt.de/system/files/medien/479/publikationen/2026-12/Methodological_Convention_4_0_Value_factors_final_20261211.pdf"
+      ],
+      "claims": "UBA-Klimakostensatz 300 €2024/t CO₂-Äquivalent (Methodenkonvention 3.2); Methodenkonvention 4.0 am 11.12.2026 veröffentlicht und als aktualisierte Referenz dokumentiert.",
+      "values": {
+        "co2_cost_eur_per_t_2024": 300,
+        "methodology_4_0_date": "2026-12-11"
+      }
+    },
+    {
+      "id": "src_09",
+      "type": "data_api",
+      "title": "Autobahn GmbH Open Data API – Baustellen und Warnmeldungen",
+      "publisher": "Autobahn GmbH des Bundes",
+      "date": "laufend (abgerufen 2026-12-25)",
+      "url": "https://verkehr.autobahn.de/o/autobahn/",
+      "additional_urls": [],
+      "claims": "Offene REST-API ohne API-Key für Roadworks und Warnings je Autobahn; Grundlage des stündlichen Live-Snapshots (scripts/fetch_live_traffic.py).",
+      "values": {
+        "endpoint_pattern": "https://verkehr.autobahn.de/o/autobahn/{roadId}/services/roadworks|warnings",
+        "api_key_required": false
+      }
+    },
+    {
+      "id": "src_10",
+      "type": "data_api",
+      "title": "Eurostat GISCO NUTS-2-Geometrien und Regionales BIP/KKS",
+      "publisher": "Eurostat",
+      "date": "NUTS 2021 (1:20 Mio.) / tgs00006, Datenstand 2026-02",
+      "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics",
+      "additional_urls": [
+        "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gdp/default/table",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tgs00006?format=JSON&lang=EN"
+      ],
+      "claims": "NUTS-2-Regionen (279 in Kontinentaleuropa gefiltert) und BIP je Einwohner in KKS in % des EU-27-Durchschnitts (tgs00006, Werte 2013–2024, jüngster verfügbarer Wert je Region).",
+      "values": {
+        "nuts_version": "2021",
+        "scale": "1:20 Mio.",
+        "regions_used": 279,
+        "regions_with_gdp": 226,
+        "latest_year": 2024
+      }
+    },
+    {
+      "id": "src_11",
+      "type": "model_assumption",
+      "title": "Modellannahme: CAPEX vollautomatisierter TSB-Groß-Terminal/Weichenknoten",
+      "publisher": "TSB Europa-Backbone Projektmodell",
+      "date": "2026",
+      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "additional_urls": [],
+      "claims": "[Modellannahme] 120–180 Mio. € je Groß-Terminal/Weichenknoten, Basiswert 150 Mio. €; im Sensitivitätsrechner variierbar.",
+      "values": {"node_cost_mio_eur": 150, "node_cost_range_mio_eur": [120, 180]}
+    },
+    {
+      "id": "src_12",
+      "type": "model_assumption",
+      "title": "Modellannahme: TSB-Infrastruktur-CAPEX 22,5 Mio. €/km (Bandbreite 20–25, +25 % im Mittelgebirge)",
+      "publisher": "TSB Europa-Backbone Projektmodell",
+      "date": "2026",
+      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "additional_urls": [],
+      "claims": "[Modellannahme] Basisansatz 22,5 Mio. €/km für zweispurigen TSB-Cargo-Regelbetrieb (Bandbreite 20–25 Mio. €/km, +25 % im Mittelgebirge/Tunnel). Flankiert von src_01 (Technik) und src_03 (dichtes Bestandsumfeld 20–30 Mio. €/km).",
+      "values": {"capex_mio_per_km_base": 22.5, "capex_mio_per_km_range": [20, 25], "mountain_multiplier": 1.25}
+    },
+    {
+      "id": "src_13",
+      "type": "model_assumption",
+      "title": "Modellannahme: 25 % Risiko-Puffer auf CAPEX",
+      "publisher": "TSB Europa-Backbone Projektmodell",
+      "date": "2026",
+      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "additional_urls": [],
+      "claims": "[Modellannahme] Pauschaler Risiko-Puffer von 25 % auf den Basis-CAPEX für Genehmigungs-, Bau- und Inflationsrisiken.",
+      "values": {"risk_buffer_pct": 25}
+    },
+    {
+      "id": "src_14",
+      "type": "model_assumption",
+      "title": "Modellannahme: laufende OPEX-Sätze (TSB 2,2 % p. a., Straße/Schiene 4,5 % p. a. des CAPEX)",
+      "publisher": "TSB Europa-Backbone Projektmodell",
+      "date": "2026",
+      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "additional_urls": [],
+      "claims": "[Modellannahme] TSB-OPEX 2,2 % des CAPEX p. a. (Instandhaltung 0,8 %, Energie/Betrieb 0,9 %, Versicherung/Overhead 0,5 %); konventionelle Referenz 4,5 % p. a. Wegen geringeren Fahrbahnverschleißes und Automatisierung sinkt der Kapitaldienst langfristig.",
+      "values": {"tsb_opex_pct_capex": 2.2, "reference_opex_pct_capex": 4.5}
+    },
+    {
+      "id": "src_15",
+      "type": "model_assumption",
+      "title": "Modellannahme: Fluss-, Terminal- und Kapazitätsparameter der Simulation",
+      "publisher": "TSB Europa-Backbone Projektmodell",
+      "date": "2026",
+      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md",
+      "additional_urls": [],
+      "claims": "[Modellannahme] 1 LKW-Äquivalent = 1,5 TEU; TSB-Kantenkapazität 15.000 + 52 × km LKW/Tag; Trichter-Raten 30 % (Leaf) / 12 % (Grad 2); Rebound-Standard 10 %; Terminal-Baseline und max_teu_day sind Planungsannahmen.",
+      "values": {"teu_per_lkw": 1.5, "edge_capacity_base_lkw": 15000, "edge_capacity_per_km_lkw": 52, "funnel_leaf_rate": 0.30, "funnel_deg2_rate": 0.12, "default_rebound_pct": 10}
+    },
+    {
+      "id": "src_16",
+      "type": "model_assumption",
+      "title": "Modellannahme: Gravitations-/Pull-Modell (250-km-Radius, NUTS-2-BIP/KKS)",
+      "publisher": "TSB Europa-Backbone Projektmodell",
+      "date": "2026",
+      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md",
+      "additional_urls": [],
+      "claims": "[Modellannahme] Pull-Delta = 22 × Zugangsgrad × Local-Bonus × Aufhol-Faktor × Massen-Amplitude × Netzreife, abzüglich Transit-Abschlag; außerhalb 250 km linear ansteigender Sog bis −20; Grenzen −25/+25.",
+      "values": {"radius_km": 250, "max_positive": 22, "max_negative": -20, "between_penalty_max": 4.5}
+    },
+    {
+      "id": "src_17",
+      "type": "model_assumption",
+      "title": "Modellannahme: TCO-/NKI-Rechner (60 Jahre, Diskontierung, externe Kosten)",
+      "publisher": "TSB Europa-Backbone Projektmodell",
+      "date": "2026",
+      "url": "https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md",
+      "additional_urls": [],
+      "claims": "[Modellannahme] P1-Referenzkorridor: 150 km, 15.500 LKW/Tag Basis, 350 Betriebstage, 70 % Verlagerungsquote, 0,72 kg CO₂-Einsparung je LKW-km, 0,12 €/LKW-km externe Kosten (ohne CO₂), Diskontsatz 1,8 %, 60 Jahre; Maut-/Trassenpreis 15–50 ct/km.",
+      "values": {"reference_trucks_per_day": 15500, "operating_days": 350, "shift_pct": 70, "co2_saved_t_per_truck_km": 0.00072, "external_cost_saved_eur_per_truck_km": 0.12, "discount_rate": 0.018, "horizon_years": 60}
+    }
+  ]
+}

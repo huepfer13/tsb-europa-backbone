@@ -1,0 +1,764 @@
+{
+  "schema_version": "1.0",
+  "currency": "EUR",
+  "price_base_year": 2026,
+  "disclaimer": "Planungs- und Vergleichsannahmen 2026; Varianten A/B sind TSB-Konzeptionen, Variante C ist eine konventionelle Referenz. CAPEX in Mio. €, Bandbreite 20–25 Mio. €/km (TSB) bzw. öffentlich berichtete Referenzwerte (C).",
+  "tsb_cost_parameters": {
+    "capex_mio_per_km_base": 22.5,
+    "capex_mio_per_km_range": [
+      20.0,
+      25.0
+    ],
+    "terrain_multiplier_mountain": 1.25,
+    "node_cost_mio": 150.0,
+    "node_cost_range_mio": [
+      120.0,
+      180.0
+    ],
+    "risk_buffer_pct": 25
+  },
+  "corridors": [
+    {
+      "corridor": "P1",
+      "title": "P1: Dresden – Prag",
+      "short_title": "Dresden – Prag",
+      "stage": 1,
+      "description": "Erste Erzgebirgs-Hafenbrücke und Referenzkorridor für den Variantenvergleich: Autobahnbündelung, hybride Mittelgebirgs-Direktquerung oder konventionelle NBS mit Erzgebirgsbasistunnel.",
+      "options": [
+        "P1-A",
+        "P1-B",
+        "P1-C"
+      ]
+    },
+    {
+      "corridor": "P2",
+      "title": "P2: Nürnberg (Feucht/GVZ) – Pilsen – Prag",
+      "short_title": "Nürnberg – Pilsen – Prag",
+      "stage": 2,
+      "description": "Super-Knoten-Anbindung über Pilsen nach Prag. Variante B verkürzt die Strecke durch den Böhmerwald, Variante C ist die konventionelle Schienen-Referenz.",
+      "options": [
+        "P2-A",
+        "P2-B",
+        "P2-C"
+      ]
+    },
+    {
+      "corridor": "P3",
+      "title": "P3: Nürnberg – Heilbronn – Stuttgart (Kornwestheim)",
+      "short_title": "Nürnberg – Stuttgart",
+      "stage": 2,
+      "description": "Süddeutsche Ost-West-Verbindung zwischen Super-Knoten Nürnberg/Feucht und DUSS Kornwestheim. Variante B nutzt die Frankenhöhe für eine direktere Linienführung.",
+      "options": [
+        "P3-A",
+        "P3-B",
+        "P3-C"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "P1-A",
+      "corridor": "P1",
+      "corridor_title": "P1: Dresden – Prag",
+      "stage": 1,
+      "variant": "A",
+      "label": "A · Autobahn-Bündelung A17/D8",
+      "name": "Autobahn-Bündelung entlang A17/D8",
+      "mode": "tsb",
+      "length_km": 150.0,
+      "max_gradient_pct": 4.0,
+      "min_radius_m": 250,
+      "tunnel_km": 0.0,
+      "construction_years": 3.5,
+      "planning_status": "Bündelung mit bestehender A17/D8-Trasse; Planfeststellung für elevierte Trasse erforderlich, Cross-Border-Abstimmung DE/CZ.",
+      "planning_assessment": "Geringstes Eingriffsrisiko durch Bündelung, aber Umweg gegenüber der Direktverbindung; Grenzübergang und tschechisches Planungsrecht früh einbinden.",
+      "pros": [
+        "Kurze Planungs- und Bauzeit",
+        "Synergien mit A17/D8-Baustellen und Lärmschutz",
+        "Bewährte Grenzroute"
+      ],
+      "cons": [
+        "Längere Strecke als Variante B",
+        "Bündelungsschutz kann Naturschutzauflagen erhöhen"
+      ],
+      "color": "#38bdf8",
+      "dash_array": null,
+      "terrain_factor": 1.0,
+      "nodes": 2,
+      "capex_base_mio_eur": 3675.0,
+      "capex_low_mio_eur": 3240.0,
+      "capex_high_mio_eur": 4110.0,
+      "capex_range_mio_eur": [
+        3240.0,
+        4110.0
+      ],
+      "capex_with_risk_buffer_mio_eur": 4593.8,
+      "coords": [
+        [
+          51.058,
+          13.702
+        ],
+        [
+          50.93,
+          13.84
+        ],
+        [
+          50.8,
+          13.94
+        ],
+        [
+          50.66,
+          14.03
+        ],
+        [
+          50.55,
+          14.1
+        ],
+        [
+          50.25,
+          14.38
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ],
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ],
+      "model_assumptions": [
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P1-B",
+      "corridor": "P1",
+      "corridor_title": "P1: Dresden – Prag",
+      "stage": 1,
+      "variant": "B",
+      "label": "B · Erzgebirgs-Direktquerung",
+      "name": "Hybride Mittelgebirgs-Abkürzung (Erzgebirge)",
+      "mode": "tsb",
+      "length_km": 132.0,
+      "max_gradient_pct": 9.8,
+      "min_radius_m": 45,
+      "tunnel_km": 0.0,
+      "construction_years": 4.5,
+      "planning_status": "Neue Trasse durch das Erzgebirge; Raumordnung, UVP und grenzüberschreitende Abstimmung erforderlich, keine Bündelung mit Autobahn.",
+      "planning_assessment": "Nutzt die 10-%-Steigungsfähigkeit und den 45-m-Radius für eine direkte Linienführung ohne Basistunnel; höhere Eingriffs- und Genehmigungsrisiken.",
+      "pros": [
+        "Kürzeste TSB-Verbindung (~132 km)",
+        "Kein Basistunnel nötig (10 % Steigung, 45 m Radius)",
+        "Starke Entlastung des Erzgebirgs-Transits"
+      ],
+      "cons": [
+        "Neue Trasse im Mittelgebirge (UVP, Naturschutz)",
+        "Höhere CAPEX pro km (+25 %)"
+      ],
+      "color": "#f59e0b",
+      "dash_array": "10 5",
+      "terrain_factor": 1.25,
+      "nodes": 2,
+      "capex_base_mio_eur": 4012.5,
+      "capex_low_mio_eur": 3540.0,
+      "capex_high_mio_eur": 4485.0,
+      "capex_range_mio_eur": [
+        3540.0,
+        4485.0
+      ],
+      "capex_with_risk_buffer_mio_eur": 5015.6,
+      "coords": [
+        [
+          51.058,
+          13.702
+        ],
+        [
+          50.95,
+          13.74
+        ],
+        [
+          50.78,
+          13.86
+        ],
+        [
+          50.62,
+          13.96
+        ],
+        [
+          50.45,
+          14.1
+        ],
+        [
+          50.22,
+          14.36
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ],
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ],
+      "model_assumptions": [
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P1-C",
+      "corridor": "P1",
+      "corridor_title": "P1: Dresden – Prag",
+      "stage": 1,
+      "variant": "C",
+      "label": "C · NBS Erzgebirgsbasistunnel (Schiene)",
+      "name": "Konventionelle Schienen-Neubaustrecke Dresden–Prag",
+      "mode": "rail",
+      "length_km": 131.0,
+      "max_gradient_pct": 2.5,
+      "min_radius_m": 3000,
+      "tunnel_km": 30.4,
+      "construction_years": 12.0,
+      "planning_status": "NBS Dresden–Prag (Erzgebirgsbasistunnel): Bericht der Bundesregierung Mai 2026 mit 5,6 Mrd. € Basis bis 8,0 Mrd. € Risiko-Maximalprognose; Baustart ab 2032, ~12 Jahre Bauzeit. Franken-Sachsen-Magistrale (Stand März 2026) weiter ohne durchgängigen Planungsauftrag.",
+      "planning_assessment": "Konventionelle Schienen-Referenz mit langer Bauzeit und hohem CAPEX; volkswirtschaftlich bedeutsam, aber keine schnelle Antwort auf den LKW-Transit.",
+      "pros": [
+        "Eingespieltes Schienenrecht und TEN-T-Einbindung",
+        "Sehr niedrige Steigung, hohe Radien",
+        "Kapazität für Ganzzüge und Massengüter"
+      ],
+      "cons": [
+        "5,6–8,0 Mrd. € CAPEX, ~12 Jahre Bauzeit",
+        "Baustart erst ab 2032",
+        "Lange Planungsdauer / offener Planungsauftrag"
+      ],
+      "color": "#a78bfa",
+      "dash_array": "3 7",
+      "terrain_factor": null,
+      "nodes": 0,
+      "capex_base_mio_eur": 6800.0,
+      "capex_low_mio_eur": 5600.0,
+      "capex_high_mio_eur": 8000.0,
+      "capex_range_mio_eur": [
+        5600.0,
+        8000.0
+      ],
+      "capex_with_risk_buffer_mio_eur": 10000.0,
+      "coords": [
+        [
+          51.058,
+          13.702
+        ],
+        [
+          50.91,
+          13.78
+        ],
+        [
+          50.74,
+          13.94
+        ],
+        [
+          50.54,
+          14.12
+        ],
+        [
+          50.32,
+          14.36
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ],
+      "source_ids": [
+        "src_04",
+        "src_04b",
+        "src_05"
+      ],
+      "model_assumptions": []
+    },
+    {
+      "id": "P2-A",
+      "corridor": "P2",
+      "corridor_title": "P2: Nürnberg (Feucht/GVZ) – Pilsen – Prag",
+      "stage": 2,
+      "variant": "A",
+      "label": "A · Autobahn-Bündelung A6/D5",
+      "name": "Autobahn-Bündelung entlang A6/D5 über Pilsen",
+      "mode": "tsb",
+      "length_km": 282.0,
+      "max_gradient_pct": 4.5,
+      "min_radius_m": 220,
+      "tunnel_km": 0.0,
+      "construction_years": 5.0,
+      "planning_status": "Bündelung mit A6/D5; Anbindung der drei Knoten Nürnberg/Feucht, Pilsen-Nýřany und Praha-Uhříněves.",
+      "planning_assessment": "Robuste, lärmarme Bündelung mit hoher Akzeptanz; Pilsen wird als Zwischenhub gestärkt.",
+      "pros": [
+        "Direkte Anbindung von Pilsen-Nýřany",
+        "Synergie mit A6/D5",
+        "Drei Umschlagknoten"
+      ],
+      "cons": [
+        "Längste TSB-Variante der P2",
+        "Grenzübergang Waidhaus/Rozvadov mitplanen"
+      ],
+      "color": "#38bdf8",
+      "dash_array": null,
+      "terrain_factor": 1.0,
+      "nodes": 3,
+      "capex_base_mio_eur": 6795.0,
+      "capex_low_mio_eur": 6000.0,
+      "capex_high_mio_eur": 7590.0,
+      "capex_range_mio_eur": [
+        6000.0,
+        7590.0
+      ],
+      "capex_with_risk_buffer_mio_eur": 8493.8,
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.45,
+          11.75
+        ],
+        [
+          49.55,
+          12.15
+        ],
+        [
+          49.713,
+          13.215
+        ],
+        [
+          49.9,
+          13.65
+        ],
+        [
+          50.0,
+          14.05
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ],
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ],
+      "model_assumptions": [
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P2-B",
+      "corridor": "P2",
+      "corridor_title": "P2: Nürnberg (Feucht/GVZ) – Pilsen – Prag",
+      "stage": 2,
+      "variant": "B",
+      "label": "B · Oberpfalz-Böhmerwald-Abkürzung",
+      "name": "Hybride Direkttrasse Oberpfalz – Böhmerwald",
+      "mode": "tsb",
+      "length_km": 254.0,
+      "max_gradient_pct": 9.9,
+      "min_radius_m": 45,
+      "tunnel_km": 0.0,
+      "construction_years": 5.5,
+      "planning_status": "Neue Trasse durch Oberpfalz und Böhmerwald; UVP, FFH-Prüfung und Raumordnung notwendig.",
+      "planning_assessment": "Kürzeste Verbindung, technisch durch 10 % Steigung und 45 m Radius ohne Basistunnel machbar; ökologisch sensibler Korridor.",
+      "pros": [
+        "~28 km kürzer als Variante A",
+        "Schnellere Reisezeit Nürnberg–Prag",
+        "Kein Basistunnel erforderlich"
+      ],
+      "cons": [
+        "Neue Trasse im Böhmerwald (Naturschutz/FFH)",
+        "CAPEX +25 % im Mittelgebirge",
+        "Pilsen-Anbindung nur über Zweig oder Umweg"
+      ],
+      "color": "#f59e0b",
+      "dash_array": "10 5",
+      "terrain_factor": 1.25,
+      "nodes": 3,
+      "capex_base_mio_eur": 7593.8,
+      "capex_low_mio_eur": 6710.0,
+      "capex_high_mio_eur": 8477.5,
+      "capex_range_mio_eur": [
+        6710.0,
+        8477.5
+      ],
+      "capex_with_risk_buffer_mio_eur": 9492.2,
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.42,
+          11.35
+        ],
+        [
+          49.52,
+          11.85
+        ],
+        [
+          49.64,
+          12.35
+        ],
+        [
+          49.76,
+          12.85
+        ],
+        [
+          49.83,
+          13.35
+        ],
+        [
+          49.95,
+          13.95
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ],
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ],
+      "model_assumptions": [
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P2-C",
+      "corridor": "P2",
+      "corridor_title": "P2: Nürnberg (Feucht/GVZ) – Pilsen – Prag",
+      "stage": 2,
+      "variant": "C",
+      "label": "C · NBS/ABS Nürnberg–Prag (Schiene)",
+      "name": "Konventionelle Schienen-Neu-/Ausbaustrecke Nürnberg–Prag",
+      "mode": "rail",
+      "length_km": 295.0,
+      "max_gradient_pct": 2.0,
+      "min_radius_m": 3000,
+      "tunnel_km": 35.0,
+      "construction_years": 12.0,
+      "planning_status": "Konventionelle NBS/ABS-Referenz mit langer Planung; die Franken-Sachsen-Magistrale hatte Stand März 2026 keinen durchgängigen Planungsauftrag.",
+      "planning_assessment": "Teure und langwierige Schienen-Referenz; grenzüberschreitende Trassenführung und Mittelgebirgsquerung treiben CAPEX und Dauer.",
+      "pros": [
+        "Hohe Massengutkapazität",
+        "Integration in TEN-T-Orient/Ost-Mittelmeer-Diskussion",
+        "Geringe Steigung"
+      ],
+      "cons": [
+        "~9,5–12,5 Mrd. € CAPEX",
+        "~12 Jahre Bauzeit",
+        "Planungsstand ungesichert"
+      ],
+      "color": "#a78bfa",
+      "dash_array": "3 7",
+      "terrain_factor": null,
+      "nodes": 0,
+      "capex_base_mio_eur": 11000.0,
+      "capex_low_mio_eur": 9500.0,
+      "capex_high_mio_eur": 12500.0,
+      "capex_range_mio_eur": [
+        9500.0,
+        12500.0
+      ],
+      "capex_with_risk_buffer_mio_eur": 15625.0,
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.46,
+          11.55
+        ],
+        [
+          49.58,
+          12.25
+        ],
+        [
+          49.73,
+          13.1
+        ],
+        [
+          49.92,
+          13.8
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ],
+      "source_ids": [
+        "src_04",
+        "src_05",
+        "src_12"
+      ],
+      "model_assumptions": [
+        "src_12"
+      ]
+    },
+    {
+      "id": "P3-A",
+      "corridor": "P3",
+      "corridor_title": "P3: Nürnberg – Heilbronn – Stuttgart (Kornwestheim)",
+      "stage": 2,
+      "variant": "A",
+      "label": "A · Autobahn-Bündelung A6/A81",
+      "name": "Autobahn-Bündelung entlang A6/A81 über Heilbronn",
+      "mode": "tsb",
+      "length_km": 205.0,
+      "max_gradient_pct": 4.5,
+      "min_radius_m": 220,
+      "tunnel_km": 0.0,
+      "construction_years": 4.0,
+      "planning_status": "Bündelung mit A6/A81; enge Abstimmung mit Autobahn GmbH wegen paralleler Aus-/Neubauabschnitte.",
+      "planning_assessment": "Planungsrechtlich einfachste TSB-Variante; Bündelung reduziert Eingriffe, verlängert aber die Strecke leicht.",
+      "pros": [
+        "Bündelung mit stark befahrener A6/A81",
+        "Anbindung Heilbronn/Weinsberger Kreuz",
+        "Geringes neues Flächenrisiko"
+      ],
+      "cons": [
+        "Längere Strecke als Variante B",
+        "Konflikte mit Autobahn-Baustellen möglich"
+      ],
+      "color": "#38bdf8",
+      "dash_array": null,
+      "terrain_factor": 1.0,
+      "nodes": 2,
+      "capex_base_mio_eur": 4912.5,
+      "capex_low_mio_eur": 4340.0,
+      "capex_high_mio_eur": 5485.0,
+      "capex_range_mio_eur": [
+        4340.0,
+        5485.0
+      ],
+      "capex_with_risk_buffer_mio_eur": 6140.6,
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.3,
+          10.75
+        ],
+        [
+          49.25,
+          10.55
+        ],
+        [
+          49.14,
+          9.21
+        ],
+        [
+          48.98,
+          9.16
+        ],
+        [
+          48.859,
+          9.185
+        ]
+      ],
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ],
+      "model_assumptions": [
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P3-B",
+      "corridor": "P3",
+      "corridor_title": "P3: Nürnberg – Heilbronn – Stuttgart (Kornwestheim)",
+      "stage": 2,
+      "variant": "B",
+      "label": "B · Frankenhöhe-Direkttrasse",
+      "name": "Hybride Direkttrasse über die Frankenhöhe",
+      "mode": "tsb",
+      "length_km": 184.0,
+      "max_gradient_pct": 9.7,
+      "min_radius_m": 45,
+      "tunnel_km": 0.0,
+      "construction_years": 4.5,
+      "planning_status": "Neue Trasse über die Frankenhöhe; Raumordnung und UVP erforderlich, keine Autobahnbündelung.",
+      "planning_assessment": "Kürzeste und technisch anspruchsvolle Variante; 10 % Steigung und 45 m Radius ermöglichen direkte Linienführung ohne Tunnel.",
+      "pros": [
+        "~21 km kürzer als Variante A",
+        "Entlastung des Weinsberger Kreuzes",
+        "Kein Tunnel nötig"
+      ],
+      "cons": [
+        "Neue Trasse in sensibler Landschaft",
+        "CAPEX +25 % pro km",
+        "Geringere Bündelungswirkung"
+      ],
+      "color": "#f59e0b",
+      "dash_array": "10 5",
+      "terrain_factor": 1.25,
+      "nodes": 2,
+      "capex_base_mio_eur": 5475.0,
+      "capex_low_mio_eur": 4840.0,
+      "capex_high_mio_eur": 6110.0,
+      "capex_range_mio_eur": [
+        4840.0,
+        6110.0
+      ],
+      "capex_with_risk_buffer_mio_eur": 6843.8,
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.35,
+          10.95
+        ],
+        [
+          49.25,
+          10.55
+        ],
+        [
+          49.17,
+          10.05
+        ],
+        [
+          49.05,
+          9.6
+        ],
+        [
+          48.94,
+          9.35
+        ],
+        [
+          48.859,
+          9.185
+        ]
+      ],
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ],
+      "model_assumptions": [
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P3-C",
+      "corridor": "P3",
+      "corridor_title": "P3: Nürnberg – Heilbronn – Stuttgart (Kornwestheim)",
+      "stage": 2,
+      "variant": "C",
+      "label": "C · 6-streifiger Autobahnausbau + Schienen-Ausbau",
+      "name": "Konventionelle Referenz: A6/A81-Ausbau und Schienenausbau",
+      "mode": "road_rail",
+      "length_km": 205.0,
+      "max_gradient_pct": 4.5,
+      "min_radius_m": 250,
+      "tunnel_km": 0.0,
+      "construction_years": 9.0,
+      "planning_status": "Konventionelle Referenz: 6-streifiger Ausbau der A6/A81 plus Ausbau der Schienenverbindung Nürnberg–Stuttgart; keine TSB-Infrastruktur.",
+      "planning_assessment": "CAPEX geringer als TSB, aber jahrelange Baustellen, induzierter Straßenverkehr und keine automatische Verlagerungswirkung.",
+      "pros": [
+        "Geringere Anfangsinvestition",
+        "Bestehende Trassen und Rechtsrahmen",
+        "Auch für Individualverkehr nutzbar"
+      ],
+      "cons": [
+        "Jahrelange Verkehrsbeeinträchtigungen",
+        "Rebound- und Induzierungseffekte",
+        "Höhere laufende Erhaltungskosten"
+      ],
+      "color": "#a78bfa",
+      "dash_array": "3 7",
+      "terrain_factor": null,
+      "nodes": 0,
+      "capex_base_mio_eur": 3000.0,
+      "capex_low_mio_eur": 2400.0,
+      "capex_high_mio_eur": 3600.0,
+      "capex_range_mio_eur": [
+        2400.0,
+        3600.0
+      ],
+      "capex_with_risk_buffer_mio_eur": 4500.0,
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.3,
+          10.75
+        ],
+        [
+          49.22,
+          10.25
+        ],
+        [
+          49.12,
+          9.55
+        ],
+        [
+          48.98,
+          9.25
+        ],
+        [
+          48.859,
+          9.185
+        ]
+      ],
+      "source_ids": [
+        "src_05",
+        "src_06",
+        "src_14"
+      ],
+      "model_assumptions": [
+        "src_14"
+      ]
+    }
+  ],
+  "source_ids": [
+    "src_01",
+    "src_04",
+    "src_04b",
+    "src_05",
+    "src_06",
+    "src_11",
+    "src_12",
+    "src_14"
+  ],
+  "sources_file": "data/sources.json"
+}

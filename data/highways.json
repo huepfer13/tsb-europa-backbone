@@ -1,0 +1,620 @@
+[
+  {
+    "id": "MW1",
+    "name": "A6 / D5: GVZ Nürnberg/Feucht – Pilsen – Praha-Uhříněves",
+    "baseLkw": 18500,
+    "baseLoad2026": 108,
+    "annualGrowth": 0.011,
+    "reliefRules": [
+      {
+        "step": 1,
+        "pct": 0.18
+      },
+      {
+        "step": 2,
+        "pct": 0.5
+      }
+    ],
+    "coords": [
+      [
+        49.386,
+        11.115
+      ],
+      [
+        49.55,
+        12.15
+      ],
+      [
+        49.713,
+        13.215
+      ],
+      [
+        50.032,
+        14.6
+      ]
+    ]
+  },
+  {
+    "id": "MW2",
+    "name": "A17 / D8: Dresden-Friedrichstadt – Praha-Uhříněves",
+    "baseLkw": 15500,
+    "baseLoad2026": 114,
+    "annualGrowth": 0.011,
+    "reliefRules": [
+      {
+        "step": 1,
+        "pct": 0.7
+      }
+    ],
+    "coords": [
+      [
+        51.058,
+        13.702
+      ],
+      [
+        50.8,
+        13.94
+      ],
+      [
+        50.66,
+        14.03
+      ],
+      [
+        50.032,
+        14.6
+      ]
+    ]
+  },
+  {
+    "id": "MW3",
+    "name": "A6 / A81: GVZ Nürnberg/Feucht – DUSS Kornwestheim",
+    "baseLkw": 24000,
+    "baseLoad2026": 122,
+    "annualGrowth": 0.01,
+    "reliefRules": [
+      {
+        "step": 2,
+        "pct": 0.52
+      },
+      {
+        "step": 3,
+        "pct": 0.14
+      }
+    ],
+    "coords": [
+      [
+        49.386,
+        11.115
+      ],
+      [
+        49.25,
+        10.55
+      ],
+      [
+        49.14,
+        9.21
+      ],
+      [
+        48.859,
+        9.185
+      ]
+    ]
+  },
+  {
+    "id": "MW4",
+    "name": "A3 / A8 / A1: GVZ Nürnberg – Linz-Stadthafen – WienCont",
+    "baseLkw": 22500,
+    "baseLoad2026": 118,
+    "annualGrowth": 0.01,
+    "reliefRules": [
+      {
+        "step": 3,
+        "pct": 0.48
+      },
+      {
+        "step": 4,
+        "pct": 0.18
+      }
+    ],
+    "coords": [
+      [
+        49.386,
+        11.115
+      ],
+      [
+        49.01,
+        12.1
+      ],
+      [
+        48.56,
+        13.43
+      ],
+      [
+        48.316,
+        14.326
+      ],
+      [
+        48.165,
+        16.475
+      ]
+    ]
+  },
+  {
+    "id": "MW5",
+    "name": "A2 / A12: MegaHub Lehrte – GVZ Großbeeren – Warszawa-Praga",
+    "baseLkw": 28000,
+    "baseLoad2026": 126,
+    "annualGrowth": 0.012,
+    "reliefRules": [
+      {
+        "step": 4,
+        "pct": 0.22
+      },
+      {
+        "step": 5,
+        "pct": 0.28
+      },
+      {
+        "step": 6,
+        "pct": 0.15
+      }
+    ],
+    "coords": [
+      [
+        52.374,
+        9.976
+      ],
+      [
+        52.12,
+        11.62
+      ],
+      [
+        52.362,
+        13.307
+      ],
+      [
+        52.4,
+        16.92
+      ],
+      [
+        52.275,
+        21.028
+      ]
+    ]
+  },
+  {
+    "id": "MW6",
+    "name": "A7 / A1: Skandinavienkai – Hamburg CTA – MegaHub Lehrte",
+    "baseLkw": 25500,
+    "baseLoad2026": 120,
+    "annualGrowth": 0.01,
+    "reliefRules": [
+      {
+        "step": 1,
+        "pct": 0.4
+      },
+      {
+        "step": 5,
+        "pct": 0.2
+      }
+    ],
+    "coords": [
+      [
+        53.938,
+        10.855
+      ],
+      [
+        53.524,
+        9.935
+      ],
+      [
+        52.95,
+        9.85
+      ],
+      [
+        52.374,
+        9.976
+      ]
+    ]
+  },
+  {
+    "id": "MW7",
+    "name": "A3 / A12: Rotterdam Maasvlakte II – Duisburg Logport",
+    "baseLkw": 29500,
+    "baseLoad2026": 128,
+    "annualGrowth": 0.011,
+    "reliefRules": [
+      {
+        "step": 1,
+        "pct": 0.45
+      },
+      {
+        "step": 4,
+        "pct": 0.15
+      }
+    ],
+    "coords": [
+      [
+        51.957,
+        4.02
+      ],
+      [
+        51.9,
+        5.5
+      ],
+      [
+        51.404,
+        6.723
+      ]
+    ]
+  },
+  {
+    "id": "MW8",
+    "name": "A4: Dresden-Friedrichstadt – Frankfurt Ost – Duisburg",
+    "baseLkw": 19500,
+    "baseLoad2026": 109,
+    "annualGrowth": 0.01,
+    "reliefRules": [
+      {
+        "step": 4,
+        "pct": 0.45
+      },
+      {
+        "step": 9,
+        "pct": 0.15
+      }
+    ],
+    "coords": [
+      [
+        51.058,
+        13.702
+      ],
+      [
+        50.97,
+        11.03
+      ],
+      [
+        50.112,
+        8.728
+      ],
+      [
+        50.94,
+        6.96
+      ],
+      [
+        51.404,
+        6.723
+      ]
+    ]
+  },
+  {
+    "id": "MW9",
+    "name": "A5 / A35: Frankfurt Ost – DUSS Basel/Weil – Lyon Vénissieux",
+    "baseLkw": 23500,
+    "baseLoad2026": 119,
+    "annualGrowth": 0.01,
+    "reliefRules": [
+      {
+        "step": 7,
+        "pct": 0.58
+      }
+    ],
+    "coords": [
+      [
+        50.112,
+        8.728
+      ],
+      [
+        49,
+        8.4
+      ],
+      [
+        47.59,
+        7.6
+      ],
+      [
+        47.24,
+        6.02
+      ],
+      [
+        45.712,
+        4.845
+      ]
+    ]
+  },
+  {
+    "id": "MW10",
+    "name": "A7 / A6 (FR): Lyon Vénissieux – Marseille-Fos 2XL",
+    "baseLkw": 22000,
+    "baseLoad2026": 116,
+    "annualGrowth": 0.01,
+    "reliefRules": [
+      {
+        "step": 7,
+        "pct": 0.2
+      },
+      {
+        "step": 8,
+        "pct": 0.42
+      }
+    ],
+    "coords": [
+      [
+        45.712,
+        4.845
+      ],
+      [
+        44.93,
+        4.89
+      ],
+      [
+        43.95,
+        4.8
+      ],
+      [
+        43.418,
+        4.868
+      ]
+    ]
+  },
+  {
+    "id": "MW11",
+    "name": "A43 / A32 (Westalpen): Lyon Vénissieux – SITO Orbassano",
+    "baseLkw": 12000,
+    "baseLoad2026": 112,
+    "annualGrowth": 0.011,
+    "reliefRules": [
+      {
+        "step": 7,
+        "pct": 0.68
+      }
+    ],
+    "coords": [
+      [
+        45.712,
+        4.845
+      ],
+      [
+        45.56,
+        5.91
+      ],
+      [
+        45.18,
+        6.68
+      ],
+      [
+        45.016,
+        7.568
+      ]
+    ]
+  },
+  {
+    "id": "MW12",
+    "name": "AP-7 / A9 (Pyrenäen): Barcelona BEST – Marseille-Fos 2XL",
+    "baseLkw": 21500,
+    "baseLoad2026": 119,
+    "annualGrowth": 0.011,
+    "reliefRules": [
+      {
+        "step": 8,
+        "pct": 0.64
+      }
+    ],
+    "coords": [
+      [
+        41.325,
+        2.155
+      ],
+      [
+        42.68,
+        2.89
+      ],
+      [
+        43.61,
+        3.87
+      ],
+      [
+        43.418,
+        4.868
+      ]
+    ]
+  },
+  {
+    "id": "MW13",
+    "name": "A1 / A4 (IT): Milano Melzo – Quadrante Europa – Triest / Napoli",
+    "baseLkw": 24500,
+    "baseLoad2026": 123,
+    "annualGrowth": 0.01,
+    "reliefRules": [
+      {
+        "step": 7,
+        "pct": 0.3
+      },
+      {
+        "step": 8,
+        "pct": 0.32
+      }
+    ],
+    "coords": [
+      [
+        45.502,
+        9.423
+      ],
+      [
+        45.415,
+        10.945
+      ],
+      [
+        45.636,
+        13.76
+      ],
+      [
+        44.49,
+        11.34
+      ],
+      [
+        40.84,
+        14.285
+      ]
+    ]
+  },
+  {
+    "id": "MW14",
+    "name": "S7 / A1 (PL): Baltic Hub Gdańsk – Łódź – Warszawa – Sławków",
+    "baseLkw": 19800,
+    "baseLoad2026": 113,
+    "annualGrowth": 0.013,
+    "reliefRules": [
+      {
+        "step": 5,
+        "pct": 0.4
+      },
+      {
+        "step": 6,
+        "pct": 0.25
+      }
+    ],
+    "coords": [
+      [
+        54.396,
+        18.705
+      ],
+      [
+        51.738,
+        19.565
+      ],
+      [
+        52.275,
+        21.028
+      ],
+      [
+        50.292,
+        19.375
+      ]
+    ]
+  },
+  {
+    "id": "MW15",
+    "name": "D1 / A5: Praha-Uhříněves – Brno Heršpice – WienCont",
+    "baseLkw": 20500,
+    "baseLoad2026": 117,
+    "annualGrowth": 0.011,
+    "reliefRules": [
+      {
+        "step": 3,
+        "pct": 0.3
+      },
+      {
+        "step": 6,
+        "pct": 0.34
+      }
+    ],
+    "coords": [
+      [
+        50.032,
+        14.6
+      ],
+      [
+        49.162,
+        16.615
+      ],
+      [
+        48.165,
+        16.475
+      ]
+    ]
+  },
+  {
+    "id": "MW16",
+    "name": "M1 / A4: WienCont – Bratislava-ÚNS – BILK Budapest",
+    "baseLkw": 19000,
+    "baseLoad2026": 115,
+    "annualGrowth": 0.012,
+    "reliefRules": [
+      {
+        "step": 4,
+        "pct": 0.62
+      }
+    ],
+    "coords": [
+      [
+        48.165,
+        16.475
+      ],
+      [
+        48.172,
+        17.168
+      ],
+      [
+        47.68,
+        17.65
+      ],
+      [
+        47.375,
+        19.123
+      ]
+    ]
+  },
+  {
+    "id": "MW17",
+    "name": "A72 / A9: Dresden-Friedrichstadt – GVZ Nürnberg/Feucht",
+    "baseLkw": 17000,
+    "baseLoad2026": 104,
+    "annualGrowth": 0.01,
+    "reliefRules": [
+      {
+        "step": 3,
+        "pct": 0.62
+      }
+    ],
+    "coords": [
+      [
+        51.058,
+        13.702
+      ],
+      [
+        50.82,
+        12.92
+      ],
+      [
+        50.31,
+        11.91
+      ],
+      [
+        49.386,
+        11.115
+      ]
+    ]
+  },
+  {
+    "id": "MW18",
+    "name": "E75 (Balkan): BILK Budapest – Beograd – Sofia – Piraeus PCT",
+    "baseLkw": 14500,
+    "baseLoad2026": 106,
+    "annualGrowth": 0.013,
+    "reliefRules": [
+      {
+        "step": 9,
+        "pct": 0.6
+      }
+    ],
+    "coords": [
+      [
+        47.375,
+        19.123
+      ],
+      [
+        44.756,
+        20.388
+      ],
+      [
+        42.735,
+        23.225
+      ],
+      [
+        37.96,
+        23.595
+      ]
+    ]
+  }
+]

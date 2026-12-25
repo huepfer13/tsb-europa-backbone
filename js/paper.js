@@ -1,0 +1,349 @@
+/* ==========================================================================
+   TSB Europa-Backbone – Paper-Controller (index.html)
+   Lädt Quellen, Live-Snapshot, Kostenmodell und Simulationsdaten; befüllt
+   Inline-KPIs, Fußnoten, Rechner, Theme-Umschalter und Lazy-Iframes.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var DATA = {
+    sources: 'data/sources.json',
+    live: 'data/live_snapshot.json',
+    cost: 'data/cost_model.json',
+    routes: 'data/route_variants.json',
+    terminals: 'data/terminals.json',
+    highways: 'data/highways.json',
+    baseline: 'data/baseline_infra.json',
+    network: 'data/tsb_network.json',
+    nuts: 'data/nuts2_prosperity.geojson'
+  };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(n, digits) {
+    if (n == null || !isFinite(n)) return '–';
+    return Number(n).toLocaleString('de-DE', { maximumFractionDigits: digits == null ? 0 : digits, minimumFractionDigits: digits == null ? 0 : digits });
+  }
+  function signed(n, digits) { return (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n), digits); }
+  function loadJson(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error(url + ': HTTP ' + res.status);
+      return res.json();
+    });
+  }
+  function setLive(key, value) {
+    $all('[data-live="' + key + '"]').forEach(function (el) { el.textContent = value; });
+  }
+  function setCost(key, value) {
+    $all('[data-cost="' + key + '"]').forEach(function (el) { el.textContent = value; });
+  }
+
+  /* ------------------------------------------------------------------------
+     Theme, TOC, Lesefortschritt
+     ------------------------------------------------------------------------ */
+  function initTheme() {
+    var root = document.documentElement;
+    var btn = $('#themeToggle');
+    var stored = null;
+    try { stored = window.localStorage.getItem('tsb-paper-theme'); } catch (e) { stored = null; }
+    if (!stored) stored = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    applyTheme(stored);
+    if (btn) btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { window.localStorage.setItem('tsb-paper-theme', next); } catch (e) { /* ignore */ }
+    });
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      if (btn) btn.textContent = theme === 'dark' ? '☀ Hell' : '◐ Dunkel';
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b111c' : '#f6f4ef');
+    }
+  }
+
+  function initToc() {
+    var sections = ['abstract', 'kapitel-1', 'kapitel-2', 'kapitel-3', 'kapitel-4', 'kapitel-5', 'kapitel-6', 'kapitel-7', 'kapitel-8', 'quellen']
+      .map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var links = $all('.toc a[href^="#"]');
+    var bar = $('#readProgress');
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset;
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) bar.style.width = Math.max(0, Math.min(100, (y / Math.max(1, docH)) * 100)) + '%';
+      var activeId = sections[0] ? sections[0].id : '';
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= 130) activeId = sections[i].id;
+      }
+      links.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+      });
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* ------------------------------------------------------------------------
+     Quellen & klickbare Fußnoten
+     ------------------------------------------------------------------------ */
+  function renderCitations(sources) {
+    var byId = new Map();
+    sources.sources.forEach(function (s, i) { s.index = i + 1; byId.set(s.id, s); });
+    $all('.cite[data-source-id]').forEach(function (el) {
+      var ids = (el.dataset.sourceId || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      var html = [];
+      ids.forEach(function (id) {
+        var s = byId.get(id);
+        if (!s) { html.push('<span title="Quelle fehlt: ' + esc(id) + '">[?]</span>'); return; }
+        if (s.type === 'model_assumption') html.push('<span class="assumption">[Modellannahme]</span>');
+        html.push('<a class="cite-link" href="#quelle-' + esc(s.id) + '" title="' + esc((s.publisher || '') + ': ' + (s.title || '')) + '">[' + s.index + ']</a>');
+      });
+      if (html.length) el.innerHTML = html.join(' ');
+    });
+    return byId;
+  }
+
+  /* ------------------------------------------------------------------------
+     Lazy-Loading der Karten-Iframes + Variantenumschalter (Abb. 4)
+     ------------------------------------------------------------------------ */
+  function loadFrame(frame) {
+    if (!frame || frame.dataset.loaded === '1') return;
+    var src = frame.dataset.src;
+    if (!src) return;
+    frame.dataset.loaded = '1';
+    frame.src = src;
+  }
+
+  function initLazyFrames() {
+    var frames = $all('iframe.map-frame');
+    if (!('IntersectionObserver' in window)) { frames.forEach(loadFrame); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { loadFrame(entry.target); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '360px 0px', threshold: 0.01 });
+    frames.forEach(function (f) { io.observe(f); });
+  }
+
+  function initFigure4() {
+    var frame = $('#fig4Map');
+    if (!frame) return;
+    $all('.fig-route-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var corridor = btn.dataset.corridor;
+        var stage = btn.dataset.stage;
+        var focus = btn.dataset.focus;
+        var url = 'map.html?embed=1&stage=' + stage + '&focus=' + focus + '&layers=tsb,highways,terminals,routes&routes=' + corridor;
+        frame.dataset.src = url;
+        frame.dataset.loaded = '0';
+        frame.src = url;
+        frame.dataset.loaded = '1';
+        var full = $('#fig4FullLink');
+        if (full) full.href = 'map.html?stage=' + stage + '&focus=' + focus + '&layers=tsb,highways,terminals,routes&routes=' + corridor;
+        $all('.fig-route-btn').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Live-Daten & Simulation
+     ------------------------------------------------------------------------ */
+  function initLive(live, sources) {
+    var SIM = window.TSBSimulation;
+    if (!SIM) { markLiveUnavailable('Simulations-Engine nicht geladen'); return; }
+    var snapshot = live.live;
+    var data = {
+      terminals: live.terminals, highways: live.highways, baseline: live.baseline,
+      network: live.network, nuts: live.nuts
+    };
+    var defaults = Object.assign({}, SIM.DEFAULT_SETTINGS);
+    function run(step, overrides) {
+      return SIM.run(data, step, Object.assign({}, defaults, overrides || {}), { edges: [], terminals: [] }, snapshot);
+    }
+    var s0live = run(0);
+    var s0 = run(0, { useLiveSnapshot: false });
+    var s1 = run(1);
+    var s5 = run(5);
+    var s9 = run(9);
+    var s9NoLive = run(9, { useLiveSnapshot: false });
+    var s9NoRebound = run(9, { reboundElasticityPct: 0 });
+    var prop9 = SIM.computeProsperity(data.nuts, s9, data);
+    var prop1 = SIM.computeProsperity(data.nuts, s1, data);
+
+    // Live-Snapshot
+    var snap = snapshot || {};
+    var roads = snap.roads || {};
+    var summary = snap.summary || { roads_ok: 0, roads_total: 13, roadworks_total: 0, warnings_total: 0 };
+    var dt = snap.generated_at ? new Date(snap.generated_at) : null;
+    var stamp = dt && !isNaN(dt.getTime())
+      ? dt.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr'
+      : 'unbekannt';
+    setLive('live-roads-ok', summary.roads_ok + ' / ' + summary.roads_total);
+    setLive('live-roadworks-total', fmt(summary.roadworks_total));
+    setLive('live-warnings-total', fmt(summary.warnings_total));
+    setLive('live-timestamp', stamp + (snap.status ? ' (' + snap.status + ')' : ''));
+    var a6 = roads.A6;
+    setLive('a6-roadworks', a6 ? fmt(a6.roadworks_count) : '–');
+    setLive('a6-damping-pct', a6 ? fmt(Math.round((1 - a6.damping_factor) * 100)) + ' %' : '–');
+    setLive('avg-load-2026', s0live.kpis.avgLoadNoTsb + ' %');
+
+    // Simulation
+    var k9 = s9.kpis;
+    setLive('saved-2055', '−' + fmt(k9.savedLkwPerDay) + ' LKW/Tag');
+    setLive('saved-2055-rebound0', fmt(s9NoRebound.kpis.savedLkwPerDay));
+    setLive('avg-load-2055-without', k9.avgLoadNoTsb + ' %');
+    setLive('avg-load-2055-with', k9.avgLoadWithTsb + ' %');
+    setLive('backpressure-2055', String(k9.backpressureTerminals));
+    setLive('improved-2055', String(k9.improvedMotorways));
+    setLive('worsened-2055', String(k9.worsenedMotorways));
+    setLive('funnel-2055', fmt(k9.funnelLkwPerDay));
+    setLive('rebound-2055', fmt(k9.reboundLkwPerDay));
+    setLive('bp-lkw-2055', fmt(k9.backpressureLkwPerDay));
+    setLive('connected-2055', k9.connectedTerminals + ' / ' + k9.totalTerminals);
+    setLive('stage1-improved', String(s1.kpis.improvedMotorways));
+    setLive('stage1-worsened', String(s1.kpis.worsenedMotorways));
+    setLive('stage1-saved', fmt(s1.kpis.savedLkwPerDay));
+    setLive('stage1-funnel', fmt(s1.kpis.funnelLkwPerDay));
+    setLive('stage5-improved', String(s5.kpis.improvedMotorways));
+    setLive('stage5-worsened', String(s5.kpis.worsenedMotorways));
+    setLive('stage5-saved', fmt(s5.kpis.savedLkwPerDay));
+    setLive('stage5-backpressure', String(s5.kpis.backpressureTerminals));
+    setLive('no-live-2055-with', s9NoLive.kpis.avgLoadWithTsb + ' %');
+    setLive('no-live-2055-without', s9NoLive.kpis.avgLoadNoTsb + ' %');
+
+    // Wohlstand
+    var p9 = prop9.summary, p1 = prop1.summary;
+    setLive('pull-regions-2055', String(p9.pullRegions));
+    setLive('neutral-regions-2055', String(p9.neutralRegions));
+    setLive('sog-regions-2055', String(p9.sogRegions));
+    setLive('avg-delta-2055', signed(p9.avgDelta, 1));
+    setLive('pull-regions-2055-active-hubs', String(p9.activeHubs));
+    setLive('pull-regions-stage1', String(p1.pullRegions));
+    setLive('sog-regions-stage1', String(p1.sogRegions));
+  }
+
+  function markLiveUnavailable(reason) {
+    $all('[data-live]').forEach(function (el) { if (el.textContent.trim() === '–' || !el.textContent.trim()) el.textContent = 'n. v.'; });
+    var note = $('#dataStatusNote');
+    if (note) note.textContent = 'Live-Daten derzeit nicht verfügbar: ' + reason;
+  }
+
+  /* ------------------------------------------------------------------------
+     Kostenmodell & interaktiver Rechner
+     ------------------------------------------------------------------------ */
+  function initCosts(cm) {
+    var c = cm.calculator;
+    var comp = cm.computed_results || {};
+    var def = comp.p1_reference_default || {};
+    setCost('p1-capex', fmt(def.capex_mio_eur, 0) + ' Mio. €');
+    setCost('p1-capex-risk', fmt(comp.p1_reference_with_risk_buffer ? comp.p1_reference_with_risk_buffer.capex_mio_eur : def.capex_mio_eur * 1.25, 0) + ' Mio. €');
+    setCost('p1-tco-adv', '+' + fmt(def.tco_advantage_vs_rail_60_mio_eur / 1000, 1) + ' Mrd. €');
+    setCost('p1-nki', signed(def.nki_pv_60_mio_eur, 1) + ' Mio. €');
+    setCost('p1-payback', fmt(def.simple_payback_years, 1) + ' Jahre');
+    setCost('tco-p1', fmt(def.tco_tsb_60_mio_eur, 0) + ' Mio. €');
+    setCost('tco-rail-p1', fmt(def.tco_rail_reference_60_mio_eur, 0) + ' Mio. €');
+
+    var inputs = {
+      capex: $('#calcCapex'), shift: $('#calcShift'), co2: $('#calcCo2'), price: $('#calcPrice')
+    };
+    if (!inputs.capex || !inputs.shift || !inputs.co2 || !inputs.price) return;
+    var out = {
+      capex: $('#calcCapexOut'), shift: $('#calcShiftOut'), co2: $('#calcCo2Out'), price: $('#calcPriceOut')
+    };
+    var res = {
+      capex: $('#calcResCapex'), opex: $('#calcResOpex'), revenue: $('#calcResRevenue'), surplus: $('#calcResSurplus'),
+      payback: $('#calcResPayback'), tco: $('#calcResTco'), tcoRail: $('#calcResTcoRail'), tcoAdv: $('#calcResTcoAdv'),
+      co2: $('#calcResCo2'), nki: $('#calcResNki'), note: $('#calcNote')
+    };
+
+    function compute(vals) {
+      var length = c.length_km;
+      var capex = length * vals.capex + c.nodes * c.node_cost_mio_eur;
+      var opex = capex * (c.tsb_opex_pct_capex / 100);
+      var trips = c.trucks_per_day_2026 * c.operating_days_per_year * (vals.shift / 100);
+      var revenue = trips * length * (vals.price / 100) / 1e6;
+      var surplus = revenue - opex;
+      var payback = surplus > 0 ? capex / surplus : null;
+      var tcoTsb = capex + c.horizon_years * opex;
+      var tcoRail = c.rail_reference.tco_60_mio_eur;
+      var tcoAdv = tcoRail - tcoTsb;
+      var co2T = trips * length * c.co2_saved_t_per_truck_km;
+      var annualBenefit = trips * length * (c.co2_saved_t_per_truck_km * vals.co2 + c.external_cost_saved_eur_per_truck_km) / 1e6;
+      var pvFactor = (1 - Math.pow(1 + c.discount_rate, -c.horizon_years)) / c.discount_rate;
+      var pvBenefits = annualBenefit * pvFactor;
+      var pvCosts = capex + opex * pvFactor;
+      var nki = pvBenefits - pvCosts;
+      return { capex: capex, opex: opex, trips: trips, revenue: revenue, surplus: surplus, payback: payback, tcoTsb: tcoTsb, tcoRail: tcoRail, tcoAdv: tcoAdv, co2T: co2T, annualBenefit: annualBenefit, pvFactor: pvFactor, pvBenefits: pvBenefits, pvCosts: pvCosts, nki: nki };
+    }
+
+    function update() {
+      var vals = {
+        capex: parseFloat(inputs.capex.value), shift: parseFloat(inputs.shift.value),
+        co2: parseFloat(inputs.co2.value), price: parseFloat(inputs.price.value)
+      };
+      out.capex.textContent = fmt(vals.capex, 1) + ' Mio. €/km';
+      out.shift.textContent = fmt(vals.shift, 0) + ' %';
+      out.co2.textContent = fmt(vals.co2, 0) + ' €/t';
+      out.price.textContent = fmt(vals.price, 1) + ' ct/km';
+      var r = compute(vals);
+      res.capex.textContent = fmt(r.capex, 1) + ' Mio. €';
+      res.opex.textContent = fmt(r.opex, 1) + ' Mio. €';
+      res.revenue.textContent = fmt(r.revenue, 1) + ' Mio. €';
+      res.surplus.textContent = fmt(r.surplus, 1) + ' Mio. €';
+      res.payback.textContent = r.payback != null ? fmt(r.payback, 1) + ' Jahre' : 'nicht amortisierbar';
+      res.tco.textContent = fmt(r.tcoTsb, 1) + ' Mio. €';
+      res.tcoRail.textContent = fmt(r.tcoRail, 1) + ' Mio. €';
+      res.tcoAdv.textContent = (r.tcoAdv >= 0 ? '+' : '−') + fmt(Math.abs(r.tcoAdv), 1) + ' Mio. €';
+      res.co2.textContent = fmt(r.co2T, 0) + ' t CO₂/Jahr';
+      res.nki.textContent = signed(r.nki, 1) + ' Mio. €';
+      res.nki.classList.toggle('neg', r.nki < 0);
+      res.note.innerHTML = '<strong>[Modellannahme]</strong> P1-Referenz: ' + fmt(r.trips, 0) + ' Fahrten/Jahr, CAPEX ' + fmt(r.capex, 1) + ' Mio. €, OPEX ' + fmt(r.opex, 1) + ' Mio. €/Jahr, jährlicher NKI-Nutzen ' + fmt(r.annualBenefit, 1) + ' Mio. € (CO₂-Wert + externe Kosten), Barwertfaktor ' + fmt(r.pvFactor, 2) + ', PV-Nutzen ' + fmt(r.pvBenefits, 1) + ' Mio. € vs. PV-Kosten ' + fmt(r.pvCosts, 1) + ' Mio. €. TCO-Vergleich gegen Schienenreferenz NBS Dresden–Prag (6.800 Mio. € CAPEX, 4,5 % OPEX).';
+    }
+    Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });
+    update();
+  }
+
+  /* ------------------------------------------------------------------------
+     Start
+     ------------------------------------------------------------------------ */
+  function init() {
+    initTheme();
+    initToc();
+    initLazyFrames();
+    initFigure4();
+
+    Promise.all([
+      loadJson(DATA.sources).catch(function (e) { return { error: e }; }),
+      loadJson(DATA.cost).catch(function (e) { return { error: e }; })
+    ]).then(function (res) {
+      if (res[0] && !res[0].error) renderCitations(res[0]);
+      if (res[1] && !res[1].error) initCosts(res[1]);
+
+      var livePromise = Promise.all([
+        loadJson(DATA.live), loadJson(DATA.terminals), loadJson(DATA.highways),
+        loadJson(DATA.baseline), loadJson(DATA.network), loadJson(DATA.nuts)
+      ]).then(function (vals) {
+        initLive({
+          live: vals[0], terminals: vals[1], highways: vals[2], baseline: vals[3], network: vals[4], nuts: vals[5]
+        }, res[0] && !res[0].error ? res[0] : { sources: [] });
+      }).catch(function (err) { markLiveUnavailable(err.message || String(err)); });
+      return livePromise;
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

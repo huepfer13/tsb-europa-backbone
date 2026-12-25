@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TSB Europa-Backbone (Güterverkehr) – interaktives wissenschaftliches Konzeptpapier mit eingebetteten Live-Karten, Variantenvergleich, TCO-/NKI-Rechner, Backpressure-Simulation und NUTS-2-Wohlstandsmodell." />
+  <meta name="theme-color" content="#f6f4ef" />
+  <title>TSB Europa-Backbone (Güterverkehr) · Wissenschaftliches Konzeptpapier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 46h36M19 33h26M25 20h14' stroke='%2314b8a6' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23f43f5e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/paper.css" />
+  <script defer src="js/simulation.js"></script>
+  <script defer src="js/paper.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Zum Seitenanfang">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6.5 13.5h11M9 8h6"/><circle cx="12" cy="19" r="2" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span>TSB Europa-Backbone <small>· Working Paper 1.0</small></span>
+      </a>
+      <nav class="top-actions" aria-label="Schnellzugriff">
+        <a href="#rechner" class="top-link">Kostenrechner</a>
+        <a href="#quellen" class="top-link">Quellen</a>
+        <a href="map.html" class="top-cta" target="_blank" rel="noopener">Karte öffnen ↗</a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Dark-/Light-Mode umschalten" title="Dark-/Light-Mode umschalten">◐ Theme</button>
+      </nav>
+    </div>
+    <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  </header>
+
+  <div class="layout" id="top">
+
+    <!-- Sticky Inhaltsverzeichnis -->
+    <aside class="toc" aria-label="Inhaltsverzeichnis">
+      <div class="toc-title">Inhalt</div>
+      <ol>
+        <li><a href="#abstract">Abstract &amp; Kernaussagen</a></li>
+        <li><a href="#kapitel-1"><span>1</span> Problemstellung 2026</a></li>
+        <li><a href="#kapitel-2"><span>2</span> Methodik &amp; Architektur</a></li>
+        <li><a href="#kapitel-3"><span>3</span> Flussanalyse &amp; Modal Split</a></li>
+        <li><a href="#kapitel-4"><span>4</span> Linienplanung P1–P3</a></li>
+        <li><a href="#kapitel-5"><span>5</span> Kosten, TCO &amp; NKI</a></li>
+        <li><a href="#kapitel-6"><span>6</span> Simulation &amp; N-1</a></li>
+        <li><a href="#kapitel-7"><span>7</span> Wohlstand &amp; Pull-Faktor</a></li>
+        <li><a href="#kapitel-8"><span>8</span> Governance &amp; Fahrplan</a></li>
+        <li><a href="#quellen">Quellenverzeichnis</a></li>
+      </ol>
+      <div class="toc-live">
+        <div class="toc-live-title"><span class="pulse-dot" aria-hidden="true"></span> Live-Daten</div>
+        <div class="toc-live-row"><span>Autobahn-API</span><strong data-live="live-roads-ok">–</strong></div>
+        <div class="toc-live-row"><span>Baustellen</span><strong data-live="live-roadworks-total">–</strong></div>
+        <div class="toc-live-row"><span>Warnmeldungen</span><strong data-live="live-warnings-total">–</strong></div>
+        <div class="toc-live-row"><span>Stand</span><strong data-live="live-timestamp">–</strong></div>
+        <a class="toc-live-link" href="map.html" target="_blank" rel="noopener">Interaktive Vollbild-Karte ↗</a>
+      </div>
+    </aside>
+
+    <main id="hauptinhalt" class="paper">
+
+      <!-- Titelblock -->
+      <header class="paper-header">
+        <div class="kicker">Interaktives wissenschaftliches Konzept · Stand Dezember 2026</div>
+        <h1>TSB Europa-Backbone: Ein eleviertes Güterverkehrs-Kettenhemd für Europa</h1>
+        <p class="subtitle">Güter-First-Systemarchitektur, Variantenvergleich, Kosten- und NKI-Hochrechnung, ehrliche Fluss-Simulation mit Backpressure und N-1-Resilienz sowie ein NUTS-2-Gravitationsmodell regionaler Wohlstandseffekte.</p>
+        <div class="paper-meta">
+          <span>Working Paper 1.0</span>
+          <span>TSB Europa-Backbone Projektteam</span>
+          <span>Datenstand: 25.12.2026</span>
+          <span>Open-Access-Konzept</span>
+        </div>
+        <div class="paper-actions">
+          <a class="btn primary" href="map.html" target="_blank" rel="noopener">Interaktive Karte &amp; Simulation öffnen ↗</a>
+          <a class="btn" href="#rechner">Kosten- &amp; NKI-Rechner</a>
+          <a class="btn" href="#kapitel-4">Variantenvergleich P1–P3</a>
+        </div>
+      </header>
+
+      <!-- Abstract -->
+      <section id="abstract" class="abstract">
+        <h2>Abstract</h2>
+        <p>Der europäische Straßengüterverkehr steht 2026 vor einem doppelten Problem: Die Autobahn-Erhaltung bindet einen wachsenden Teil der Finanzmittel <span class="cite" data-source-id="src_06"></span>, während zugleich urbane TSB-Insellösungen wie in Nürnberg im April 2026 am Umsteigezwang scheiterten <span class="cite" data-source-id="src_02"></span> und im dichten Bestand mit erheblichen Kostenrisiken kämpfen <span class="cite" data-source-id="src_03"></span>. Dieses Papier schlägt deshalb vor, das Transport System Bögl (TSB) konsequent als <strong>intermodales Fern-Güter-Backbone</strong> zu denken: elevierte, automatisiert befahrbare Trassen zwischen realen Umschlagplätzen, ergänzt durch regionale E-LKW im 250-km-Radius <span class="cite" data-source-id="src_16"></span>. Wir verbinden ein transparentes offenes Kostenmodell mit einer deterministischen Graphen-Simulation, die explizit auch negative Nebenwirkungen zeigt – Trichter-Effekte, Terminal-Backpressure, Rebound und N-1-Ausfälle –, und ergänzen sie um ein NUTS-2-Gravitationsmodell für regionale Aufhol- und Sog-Effekte.</p>
+        <div class="key-findings">
+          <div><span class="kf-label">P1-Korridor (Basis)</span><strong data-cost="p1-capex">–</strong><small>CAPEX Basis, 150 km + 2 Knoten <span class="cite" data-source-id="src_11,src_12"></span></small></div>
+          <div><span class="kf-label">TCO-Vorteil 60 Jahre</span><strong data-cost="p1-tco-adv">–</strong><small>TSB P1 A vs. NBS Dresden–Prag (Variante C) <span class="cite" data-source-id="src_04,src_14"></span></small></div>
+          <div><span class="kf-label">Simulation 2055</span><strong data-live="saved-2055">–</strong><small>eingesparte LKW/Tag inkl. 10 % Rebound &amp; Backpressure</small></div>
+          <div><span class="kf-label">NKI-Barwert P1</span><strong data-cost="p1-nki">–</strong><small>Basis-Szenario, 60 Jahre, 1,8 % Diskontierung <span class="cite" data-source-id="src_08,src_17"></span></small></div>
+        </div>
+        <div class="hypotheses">
+          <h3>Prüfbare Hypothesen</h3>
+          <ul>
+            <li><strong>H1 – Kein urbanes Inselsystem:</strong> TSB entfaltet seinen volkswirtschaftlichen Nutzen nur als intermodales Fern-Güter-Backbone, nicht als innerstädtische Tram-Alternative <span class="cite" data-source-id="src_02,src_03"></span>.</li>
+            <li><strong>H2 – Hybrid statt Basistunnel:</strong> Die technischen Kennwerte (10 % Steigung, 45 m Radius) erlauben im Mittelgebirge direkte Trassen ohne Basistunnel <span class="cite" data-source-id="src_01"></span>.</li>
+            <li><strong>H3 – Ehrliche Bilanz:</strong> Jeder Teilausbau erzeugt Trichter-Effekte; Terminalkapazitäten und Rebound begrenzen den Netto-Nutzen und müssen aktiv gesteuert werden <span class="cite" data-source-id="src_15"></span>.</li>
+            <li><strong>H4 – Wohlstand nur mit Anschluss:</strong> Der Pull-Effekt konzentriert sich auf Regionen im 250-km-Radius aktiver Hubs; periphere Räume drohen als Strohhalm-Effekt relativ zu verlieren <span class="cite" data-source-id="src_16"></span>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Kapitel 1 -->
+      <section id="kapitel-1" class="chapter">
+        <div class="chapter-num">1</div>
+        <h2>Problemstellung 2026: Sanierungsstau, urbane Fehlversuche und die Binnenland-Lücke</h2>
+        <p>Die Autobahn GmbH des Bundes plant im Finanzierungs- und Realisierungsplan 2025–2029 rund <strong>60 % ihres Gesamtbedarfs für reine Erhaltung</strong> ein; der Erhaltungsbedarf wächst gegenüber dem FRP 2021–2025 um <strong>+69 %</strong> <span class="cite" data-source-id="src_06"></span>. Diese Zahl ist sorgfältig zu lesen: +69 % ist der <em>Zuwachs</em> des Erhaltungsbedarfs, nicht der Gesamtanteil. Für neue Straßenkapazitäten bleibt damit kaum Spielraum – erst recht nicht angesichts langer Planungs- und Bauzeiten im Schienenbereich.</p>
+        <p>Das Schienen-Gegenstück zeigt die Dimension: Die Neubaustrecke Dresden–Prag mit dem 30,4 km langen Erzgebirgsbasistunnel wird laut Bericht der Bundesregierung vom 12. Mai 2026 auf <strong>5,6 Mrd. € (Basis) bis 8,0 Mrd. € (Risiko-Maximalprognose)</strong> geschätzt; der Bau soll im Dezember 2032 beginnen und der Tunnel im Dezember 2044 in Betrieb gehen <span class="cite" data-source-id="src_04,src_04b"></span>. Die Franken-Sachsen-Magistrale hatte im März 2026 weiterhin keinen durchgängigen Planungsauftrag; die BMDV-Neubewertung vom April 2025 wies ein Nutzen-Kosten-Verhältnis von 1,06 aus, unter Haushaltsvorbehalt <span class="cite" data-source-id="src_05"></span>. Gleichzeitig zeigt der Nürnberger TSB-Versuch (Bauernfeindstraße–Klinikum Süd, ~71,1 Mio. € vs. 68,1 Mio. € Tram), dass urbane Magnetschwebebahn-Insellösungen am Umsteigezwang scheitern und im April 2026 eingestellt wurden <span class="cite" data-source-id="src_02"></span>. Im dichten Bestand warnen Akteneinsichten in die Berliner Senatsverkehrsverwaltung zudem vor Kostenspannen von 592,1 bis 888,1 Mio. € für Spandau <span class="cite" data-source-id="src_03"></span>.</p>
+        <div class="callout live-callout">
+          <div class="callout-title"><span class="pulse-dot" aria-hidden="true"></span> Live-Befund aus der Autobahn-API <span class="cite" data-source-id="src_09"></span></div>
+          <p>Zum Abrufzeitpunkt (<span data-live="live-timestamp">–</span>) meldet die offene Autobahn-API auf <strong><span data-live="live-roads-ok">–</span></strong> abgefragten Transit-Autobahnen <strong><span data-live="live-roadworks-total">–</span> Baustellen</strong> und <strong><span data-live="live-warnings-total">–</span> Warnmeldungen</strong>. Allein die A6 – Trägerkorridor der Pilotachse Nürnberg–Pilsen–Prag – kommt auf <strong><span data-live="a6-roadworks">–</span> Baustellen</strong>, was die verfügbare Straßenkapazität dort um rund <strong><span data-live="a6-damping-pct">–</span></strong> reduziert. Die durchschnittliche Auslastung der 18 Transit-Autobahnen liegt 2026 im Modell bei <strong><span data-live="avg-load-2026">–</span></strong> (mit Live-Dämpfung) – der Ist-Zustand ist bereits ohne TSB kritisch.</p>
+        </div>
+        <p>Trotz dieser Ausgangslage darf eine ehrliche Bewertung den Nutzen nicht schönrechnen: Straßen- und Schienen-Referenzen vermeiden Kosten, induzieren aber Verkehr, binden Flächen und dauern lange. Das TSB-Backbone ist nur dann überlegen, wenn es als <strong>Langstrecken-Landbrücke zwischen realen Umschlagplätzen</strong> geplant wird – nicht als Ersatz für Schiene, Wasserstraße oder Short Sea und nicht als städtische Insellinie.</p>
+
+        <figure class="interactive-map-figure">
+          <div class="figure-head">
+            <div><span class="fig-label">Abb. 1</span><strong>Ist-Zustand 2026: 41 Umschlagplätze, 18 Transit-Autobahnen und Bestandsnetze</strong></div>
+            <a class="fig-open" href="map.html?stage=0&amp;focus=europe&amp;layers=highways,baseline,terminals" target="_blank" rel="noopener">In Vollbild-Simulation öffnen ↗</a>
+          </div>
+          <div class="map-shell">
+            <iframe class="map-frame" title="Abbildung 1: Ist-Zustand 2026 mit Autobahnauslastung, Terminals und Bestandsnetzen" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=0&amp;focus=europe&amp;layers=highways,baseline,terminals"></iframe>
+          </div>
+          <figcaption><strong>Abb. 1:</strong> Europa 2026 ohne TSB. Magenta/Rot markiert überlastete Autobahnkorridore; Warn-Ringe zeigen den Staudruck an den 41 realen Güterumschlagplätzen. Bestandsnetze (TEN-T-Schiene, Wasserstraßen, Short Sea) sind als Tabu-Layer eingeblendet. <em>Interaktiv: Klick auf Terminals, Autobahnen und Linien öffnet Details.</em></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 2 -->
+      <section id="kapitel-2" class="chapter">
+        <div class="chapter-num">2</div>
+        <h2>Methodik und Systemarchitektur: Güter-First und die Unter-250-km-Regel</h2>
+        <p>Das TSB Europa-Backbone folgt einem <strong>Physical-Internet</strong>-Ansatz: Standardisierte Ladeeinheiten werden über ein offenes, automatisiertes Netz zwischen Umschlagknoten bewegt. Die Systemarchitektur ist <strong>Güter-First</strong> dimensioniert; Personenverkehr ist eine optionale Zweitnutzung, nie der Treiber von Trassenführung oder Takt. Die wesentlichen technischen Kennwerte des TSB Cargo sind öffentlich dokumentiert: bis 150 km/h im Regelbetrieb (Rekord 181 km/h, Chengdu 2024), bis 10 % Steigung, 45 m Mindestradius, bis 180 Container pro Stunde und Richtung im 20-Sekunden-Takt, ein Energieverbrauch von 3,3 statt 4,2 kWh/km und Instandhaltungskosten von 0,27 statt 0,87 €/km <span class="cite" data-source-id="src_01"></span>.</p>
+        <div class="two-col">
+          <div class="method-box">
+            <h3>Die &lt;250-km-E-LKW-Regel</h3>
+            <p>Batterieelektrische LKW sind auf kurzen Touren mit Depot- oder Terminalladung die effizienteste Lösung. Das Backbone übernimmt daher nur die langen Achsen zwischen den Umschlagplätzen; Vor- und Nachlauf im Radius von 250 km erfolgen per E-LKW. So entsteht keine parallele Subventionierung dort, wo der E-LKW bereits wirtschaftlich ist <span class="cite" data-source-id="src_16,src_07"></span>.</p>
+          </div>
+          <div class="method-box">
+            <h3>Verschleiß-Physik: Vierte Potenz vs. Kontakt</h3>
+            <p>Straßenverschleiß wächst bekanntlich überproportional mit der Achslast (Vierte-Potenz-Gesetz). Der elevierte TSB-Fahrweg kommt ohne rollende Rad-Schiene- oder Asphaltreibung aus; Verschleiß konzentriert sich auf Fahrzeuge und Energieübertragung <span class="cite" data-source-id="src_01"></span>. Die lange Lebensdauer von 60–80 Jahren senkt den Kapitaldienst – vorausgesetzt, die Trasse wird nicht im dichten urbanen Bestand mit enormen Zusatzkosten erkämpft <span class="cite" data-source-id="src_03,src_12"></span>.</p>
+          </div>
+        </div>
+        <p><strong>Ladeeinheiten und Weichen:</strong> Der universelle Tragrahmen nimmt ISO-Container (20', 40') und BDF-Wechselbrücken auf – genau die Einheiten, die im kombinierten Verkehr und auf der Straße dominieren <span class="cite" data-source-id="src_01"></span>. Weichen und Übergabemodule sitzen an bestehenden KV-Terminals, See- und Binnenhäfen. Der <strong>Super-Knoten Bayernhafen Nürnberg / GVZ &amp; Gewerbepark Feucht</strong> bündelt als einziger Standort Wasserstraße (Main-Donau-Kanal), Schiene, Autobahn (A3/A6/A9) und TSB-Priorisierung. Er ist Start- und Zielpunkt der Pilotachsen P2 (Richtung Pilsen/Prag) und P3 (Richtung Stuttgart/Kornwestheim) sowie zentraler Ringknoten der Böhmischen Raute.</p>
+        <div class="callout warning">
+          <div class="callout-title">Kritische Einordnung: Kein Technologie-Optimismus</div>
+          <p>Die Berliner Kosteneinschätzung von 592,1–888,1 Mio. € für Spandau <span class="cite" data-source-id="src_03"></span> und der Nürnberger Projektstopp <span class="cite" data-source-id="src_02"></span> sind keine Fußnoten, sondern zentrale Designbedingungen: Das Backbone muss auf Fernkorridoren mit Bündelungsoptionen, standardisierten Fertigteilen und belastbarer Kostensteuerung aufsetzen. Die Sensitivitätsrechnung in Kapitel 5 macht die Verwundbarkeit gegenüber CAPEX und Nachfrage explizit sichtbar.</p>
+        </div>
+
+        <figure class="interactive-map-figure">
+          <div class="figure-head">
+            <div><span class="fig-label">Abb. 2</span><strong>Super-Knoten Nürnberg/Feucht und die Pilotachsen P2/P3 (Stufe 2)</strong></div>
+            <a class="fig-open" href="map.html?stage=2&amp;focus=nuernberg&amp;layers=tsb,highways,terminals" target="_blank" rel="noopener">In Vollbild-Simulation öffnen ↗</a>
+          </div>
+          <div class="map-shell">
+            <iframe class="map-frame" title="Abbildung 2: Super-Knoten Nürnberg-Feucht mit den Pilotachsen P2 und P3 in Stufe 2" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=2&amp;focus=nuernberg&amp;layers=tsb,highways,terminals"></iframe>
+          </div>
+          <figcaption><strong>Abb. 2:</strong> Stufe 2 (2030–2033): P2 verbindet Nürnberg/Feucht über Pilsen-Nýřany mit Prag, P3 bindet Kornwestheim an. Der Super-Knoten ist golden hervorgehoben; angeschlossene Terminals wechseln auf grün/cyan und schrumpfen ihren Druckpuls um 35 %. <span class="cite" data-source-id="src_15"></span></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 3 -->
+      <section id="kapitel-3" class="chapter">
+        <div class="chapter-num">3</div>
+        <h2>Europäische Flussanalyse und Modal-Split-Abgrenzung</h2>
+        <p>Das TSB-Backbone konkurriert nicht mit den Bestandsnetzen, sondern ergänzt sie als <strong>Landbrücke und Resilienzschicht</strong>. TEN-T-Schiene (Rhein-Alpen/NEAT, Brenner, Fehmarnbelttunnel, Ostsee–Adria, Nordsee–Ostsee, Mittelmeer, Orient), zehn Binnenwasserstraßen und Kanäle sowie drei Short-Sea-Autobahnen bilden einen Tabu-Layer. Besonders sensibel sind zwei Punkte: Der <strong>Fehmarnbelttunnel bleibt strikt TEN-T-Schiene</strong> – es gibt keinen TSB-Ring über den Belt. Stattdessen führt ein TSB-Zubringer von Lübeck-Travemünde nach Hamburg, und P7 routet von Lübeck über Berlin, Posen nach Warschau; P6 bindet den Baltic Hub Gdańsk über Łódź direkt an Warschau an. Zweitens bleibt die <strong>Donau</strong> trotz ihres Niedrigwasser-Risikos eine tragende Säule; TSB schafft eine witterungsunabhängigere Paralleloption, ersetzt die Wasserstraße aber nicht.</p>
+        <table class="data-table">
+          <caption>Tab. 1: Abgrenzung des Modal Split – welche Relationen TSB bedient und welche nicht</caption>
+          <thead><tr><th>Verkehr / Relation</th><th>Primäres Netz</th><th>Rolle des TSB-Backbones</th></tr></thead>
+          <tbody>
+            <tr><td>Kurzstrecke &lt; 250 km</td><td>E-LKW (Depot-/Terminalladung)</td><td>Keine Verlagerung; Vor-/Nachlauf zum Terminal <span class="cite" data-source-id="src_16,src_07"></span></td></tr>
+            <tr><td>Langstrecke Stückgut/Container &gt; 250 km</td><td>TSB-Backbone + E-LKW-Vor-/Nachlauf</td><td>Kernrolle: automatisierte Landbrücke zwischen KV-Knoten</td></tr>
+            <tr><td>Ganzzüge, Massengut</td><td>TEN-T-Schiene (u. a. DB Cargo)</td><td>Zubringer und Entlastung, keine Konkurrenz</td></tr>
+            <tr><td>Binnenwasserstraße</td><td>Rhein, Donau, Kanäle</td><td>Landbrücke bei Niedrigwasser/Störungen; kein Ersatz</td></tr>
+            <tr><td>See-/Kurzstreckenseeverkehr</td><td>Short Sea und Häfen</td><td>Hafen-Hinterlandverkehr, keine Konkurrenz zu Fähren</td></tr>
+            <tr><td>Fehmarnbelt-Transit</td><td>TEN-T-Schiene (Basistunnel)</td><td>Kein TSB-Ring; nur Zubringer Lübeck–Hamburg und Danzig–Warschau</td></tr>
+          </tbody>
+        </table>
+        <p>Die Topologie folgt einem <strong>Kettenhemd aus zehn ungefüllten Makro-Rauten</strong> (Z1–Z10), die über Pilottrassen (P1–P10 inkl. P4a/P4b), Querstreben und Zubringer verbunden sind. Jede Raute ist als Ring mit <strong>N-1-Redundanz</strong> ausgelegt: Fällt eine Kante aus, kann der Fluss über die Nachbarkanten umgeleitet werden. Makro-Rauten werden bewusst ungefüllt gerendert (`fillOpacity: 0`), damit Bestandsnetze und Autobahnachsen sichtbar bleiben und keine Flächenansprüche suggeriert werden. Die Nordarchitektur verzichtet auf einen Fehmarn-Ring und setzt auf die Ostsee-Hafenbrücken P6/P7 sowie den Zubringer Lübeck–Hamburg.</p>
+
+        <figure class="interactive-map-figure">
+          <div class="figure-head">
+            <div><span class="fig-label">Abb. 3</span><strong>Nordarchitektur und Fehmarn-Abgrenzung in Stufe 6 (2042–2045)</strong></div>
+            <a class="fig-open" href="map.html?stage=6&amp;focus=north&amp;layers=tsb,baseline,terminals" target="_blank" rel="noopener">In Vollbild-Simulation öffnen ↗</a>
+          </div>
+          <div class="map-shell">
+            <iframe class="map-frame" title="Abbildung 3: Nordarchitektur mit P6, P7, Zubringer Lübeck-Hamburg und Fehmarnbelttunnel als TEN-T-Bestand" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=6&amp;focus=north&amp;layers=tsb,baseline,terminals"></iframe>
+          </div>
+          <figcaption><strong>Abb. 3:</strong> Stufe 6: P7 führt von Lübeck über Berlin/Großbeeren und Posen nach Warschau, P6 von Danzig über Łódź nach Warschau. Der Fehmarnbelttunnel bleibt als hellblaue TEN-T-Schiene unangetastet – kein TSB-Ring über den Belt. <span class="cite" data-source-id="src_15"></span></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 4 -->
+      <section id="kapitel-4" class="chapter">
+        <div class="chapter-num">4</div>
+        <h2>Detail-Linienplanung und Variantenvergleich: P1, P2 und P3</h2>
+        <p>Für die drei Kernkorridore werden jeweils drei Varianten verglichen: <strong>A</strong> als Bündelung mit der Autobahn, <strong>B</strong> als hybride Mittelgebirgs-Direktquerung, die die TSB-spezifischen 10 % Steigung und den 45-m-Radius für eine Linienführung ohne Basistunnel nutzt <span class="cite" data-source-id="src_01"></span>, und <strong>C</strong> als konventionelle Referenz (Schiene bzw. bei P3 sechsstreifiger Autobahnausbau plus Schienenausbau). Die CAPEX-Werte für TSB-Varianten folgen dem Basisansatz von 22,5 Mio. €/km (Bandbreite 20–25 Mio. €/km, +25 % im Mittelgebirge) zuzüglich 150 Mio. € je Großknoten (Bandbreite 120–180 Mio. €) <span class="cite" data-source-id="src_11,src_12,src_13"></span>. Der kritische Gegenpol aus dem dichten Bestand (20–30 Mio. €/km, Berlin-Spandau 592,1–888,1 Mio. €) ist im Rechner als Sensitivität bis 35 Mio. €/km abbildbar <span class="cite" data-source-id="src_03"></span>.</p>
+        <table class="data-table compact">
+          <caption>Tab. 2: Variantenvergleich der Kernkorridore (CAPEX in Mio. €, Bandbreite in Klammern)</caption>
+          <thead><tr><th>Korridor</th><th>Var.</th><th>Länge</th><th>max. Steigung</th><th>CAPEX Basis (Bandbreite)</th><th>Bauzeit</th><th>Quellen</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3"><strong>P1 Dresden–Prag</strong></td><td>A · Bündelung A17/D8</td><td>150 km</td><td>4,0 %</td><td>3.675 (3.240–4.110)</td><td>3,5 J.</td><td><span class="cite" data-source-id="src_11,src_12"></span></td></tr>
+            <tr><td>B · Erzgebirgs-Direktquerung</td><td>132 km</td><td>9,8 %</td><td>4.013 (3.540–4.485)</td><td>4,5 J.</td><td><span class="cite" data-source-id="src_01,src_12"></span></td></tr>
+            <tr><td>C · NBS Erzgebirgsbasistunnel</td><td>131 km</td><td>2,5 %</td><td>6.800 (5.600–8.000)</td><td>12 J.</td><td><span class="cite" data-source-id="src_04,src_04b"></span></td></tr>
+            <tr><td rowspan="3"><strong>P2 Nürnberg–Pilsen–Prag</strong></td><td>A · Bündelung A6/D5</td><td>282 km</td><td>4,5 %</td><td>6.795 (6.000–7.590)</td><td>5,0 J.</td><td><span class="cite" data-source-id="src_11,src_12"></span></td></tr>
+            <tr><td>B · Oberpfalz-Böhmerwald</td><td>254 km</td><td>9,9 %</td><td>7.594 (6.710–8.478)</td><td>5,5 J.</td><td><span class="cite" data-source-id="src_01,src_12"></span></td></tr>
+            <tr><td>C · NBS/ABS Nürnberg–Prag</td><td>295 km</td><td>2,0 %</td><td>11.000 (9.500–12.500)</td><td>12 J.</td><td><span class="cite" data-source-id="src_04,src_05"></span></td></tr>
+            <tr><td rowspan="3"><strong>P3 Nürnberg–Stuttgart</strong></td><td>A · Bündelung A6/A81</td><td>205 km</td><td>4,5 %</td><td>4.913 (4.340–5.485)</td><td>4,0 J.</td><td><span class="cite" data-source-id="src_11,src_12"></span></td></tr>
+            <tr><td>B · Frankenhöhe-Direkttrasse</td><td>184 km</td><td>9,7 %</td><td>5.475 (4.840–6.110)</td><td>4,5 J.</td><td><span class="cite" data-source-id="src_01,src_12"></span></td></tr>
+            <tr><td>C · A6/A81-Ausbau + Schiene</td><td>205 km</td><td>4,5 %</td><td>3.000 (2.400–3.600)</td><td>9 J.</td><td><span class="cite" data-source-id="src_05,src_06"></span></td></tr>
+          </tbody>
+        </table>
+        <p><strong>Planungsrechtliche Abwägung:</strong> Variante A ist wegen der Bündelung mit bestehenden Autobahntrassen planungsrechtlich am schnellsten und konfliktärmsten, erkauft sich diesen Vorteil aber mit längeren Strecken. Variante B ist kürzer und kommt ohne Basistunnel aus, löst jedoch UVP- und Naturschutzverfahren in sensiblen Mittelgebirgen (Erzgebirge, Böhmerwald, Frankenhöhe) aus. Variante C ist die konventionelle Referenz: Bei P1 und P2 Schienen-Neubaustrecken mit sehr hohem CAPEX und ~12 Jahren Bauzeit, bei P3 ein Straßen-/Schienenausbau, der günstiger im CAPEX ist, aber jahrelange Baustellen und Rebound-Effekte mit sich bringt. Die Karte stellt alle neun Varianten als eigenen Layer dar; Klick auf eine Linie öffnet Länge, Steigung, CAPEX, Bauzeit, Planungsstatus und Quellen.</p>
+
+        <figure class="interactive-map-figure" id="figur-4">
+          <div class="figure-head">
+            <div><span class="fig-label">Abb. 4</span><strong>Interaktiver Variantenvergleich P1 / P2 / P3 mit Alternativrouten A/B/C</strong></div>
+            <a id="fig4FullLink" class="fig-open" href="map.html?stage=1&amp;focus=p1&amp;layers=tsb,highways,terminals,routes&amp;routes=p1" target="_blank" rel="noopener">In Vollbild-Simulation öffnen ↗</a>
+          </div>
+          <div class="figure-controls" role="group" aria-label="Korridor für die Kartenansicht wählen">
+            <button class="fig-route-btn active" type="button" data-corridor="p1" data-stage="1" data-focus="p1" aria-pressed="true">P1 · Dresden–Prag</button>
+            <button class="fig-route-btn" type="button" data-corridor="p2" data-stage="2" data-focus="p2" aria-pressed="false">P2 · Nürnberg–Pilsen–Prag</button>
+            <button class="fig-route-btn" type="button" data-corridor="p3" data-stage="2" data-focus="p3" aria-pressed="false">P3 · Nürnberg–Stuttgart</button>
+          </div>
+          <div class="map-shell">
+            <iframe id="fig4Map" class="map-frame" title="Abbildung 4: Variantenvergleich der Korridore P1, P2 und P3 mit Alternativrouten A, B und C" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=1&amp;focus=p1&amp;layers=tsb,highways,terminals,routes&amp;routes=p1"></iframe>
+          </div>
+          <figcaption><strong>Abb. 4:</strong> Variantenumschalter direkt über der Karte: A = Autobahn-Bündelung (cyan), B = hybride Direktquerung (amber, gestrichelt), C = konventionelle Referenz (violett, gepunktet). Die Karte zeigt zusätzlich die in der Stufe aktiven TSB-Piloten, Autobahnen und Terminals. <span class="cite" data-source-id="src_01,src_04,src_05"></span></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 5 -->
+      <section id="kapitel-5" class="chapter">
+        <div class="chapter-num">5</div>
+        <h2>Kostenhochrechnung, TCO (60 Jahre) und volkswirtschaftlicher Nutzen (NKI)</h2>
+        <p>Die CAPEX-Hochrechnung folgt der Formel <code>Länge × Baukosten/km × Terrainfaktor + Knoten × Knotenkosten</code>. Für TSB werden 22,5 Mio. €/km (Bandbreite 20–25) und 150 Mio. € je Großknoten (120–180) angesetzt <span class="cite" data-source-id="src_11,src_12"></span>; der Risiko-Puffer beträgt 25 % <span class="cite" data-source-id="src_13"></span>. Die laufenden TSB-OPEX werden mit 2,2 % des CAPEX p. a. veranschlagt, die konventionelle Referenz mit 4,5 % <span class="cite" data-source-id="src_14"></span>. Alle nicht primär belegten Werte sind ausdrücklich <span class="assumption">[Modellannahme]</span> und im Rechner variierbar.</p>
+        <table class="data-table compact">
+          <caption>Tab. 3: CAPEX, OPEX und TCO über 60 Jahre (Mio. €; EU-Vollausbau als Obergrenze)</caption>
+          <thead><tr><th>Korridor</th><th>Länge</th><th>CAPEX Basis</th><th>Bandbreite</th><th>inkl. 25 % Risiko</th><th>OPEX p. a.</th><th>TCO 60 J.</th></tr></thead>
+          <tbody>
+            <tr><td>P1 Dresden–Prag (A)</td><td>150 km</td><td>3.675,0</td><td>3.240–4.110</td><td>4.593,8</td><td>80,8</td><td>8.526,0</td></tr>
+            <tr><td>P2 Nürnberg–Pilsen–Prag (A)</td><td>282 km</td><td>6.795,0</td><td>6.000–7.590</td><td>8.493,8</td><td>149,5</td><td>15.764,4</td></tr>
+            <tr><td>P3 Nürnberg–Stuttgart (A)</td><td>205 km</td><td>4.912,5</td><td>4.340–5.485</td><td>6.140,6</td><td>108,1</td><td>11.397,0</td></tr>
+            <tr><td>Böhmische Raute Z1</td><td>1.120 km</td><td>29.730,0</td><td>26.360–33.100</td><td>37.162,5</td><td>654,1</td><td>68.973,6</td></tr>
+            <tr><td>EU-Vollausbau (Obergrenze)</td><td>21.810 km</td><td>570.483,8</td><td>506.550–634.418</td><td>713.104,7</td><td>12.550,6</td><td>1.323.522,3</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">Quellen/Methodik: <span class="cite" data-source-id="src_11,src_12,src_13,src_14,src_17"></span>. Der EU-Vollausbau summiert alle Pilottrassen, Rautenumfänge und Querstreben (Netz-Kennzahl) und ist deshalb eine Obergrenze, keine bereinigte Unique-Trassenlänge. Die vollständigen Werte stehen in <code>data/cost_model.json</code>.</p>
+        <p><strong>Ergebnis im Basis-Szenario P1:</strong> CAPEX 3.675 Mio. €, OPEX 80,8 Mio. €/Jahr, TCO über 60 Jahre 8.526 Mio. €. Die konventionelle Schienenreferenz NBS Dresden–Prag kommt auf 6.800 Mio. € CAPEX und 25.160 Mio. € TCO – ein TCO-Vorteil von rund <strong>16,6 Mrd. €</strong> für das TSB-Backbone bei deutlich kürzerer Bauzeit <span class="cite" data-source-id="src_04,src_14"></span>. Mit 25 % Risiko-Puffer steigt der P1-CAPEX auf 4.594 Mio. € und die einfache Amortisation von 54,6 auf 92,8 Jahre – die Wirtschaftlichkeit ist also keineswegs selbstverständlich.</p>
+
+        <div class="calculator" id="rechner">
+          <div class="calculator-head">
+            <div>
+              <span class="fig-label">Interaktiver Rechner</span>
+              <h3>Sensitivitäts- &amp; NKI-Rechner · P1-Referenzkorridor</h3>
+              <p>Dresden–Prag, Variante A: 150 km, 2 Knoten, 15.500 LKW/Tag (Basis 2026), 350 Betriebstage, 60 Jahre, Diskontierung 1,8 % <span class="cite" data-source-id="src_17,src_07"></span>.</p>
+            </div>
+            <div class="calc-legend"><span class="assumption">[Modellannahme]</span> Regler sind variabel; empirische Fixpunkte siehe Quellen.</div>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-controls">
+              <label class="calc-control">
+                <span>Baukosten TSB <output id="calcCapexOut">22,5 Mio. €/km</output></span>
+                <input id="calcCapex" type="range" min="18" max="35" step="0.5" value="22.5" />
+                <small>18–35 Mio. €/km; Basisansatz 22,5 <span class="cite" data-source-id="src_12"></span>, kritischer Bestand bis 30 <span class="cite" data-source-id="src_03"></span></small>
+              </label>
+              <label class="calc-control">
+                <span>Verlagerungsquote <output id="calcShiftOut">70 %</output></span>
+                <input id="calcShift" type="range" min="20" max="85" step="1" value="70" />
+                <small>Anteil der 15.500 LKW/Tag, der auf TSB verlagert wird</small>
+              </label>
+              <label class="calc-control">
+                <span>CO₂-Preis <output id="calcCo2Out">300 €/t</output></span>
+                <input id="calcCo2" type="range" min="150" max="400" step="5" value="300" />
+                <small>UBA-Methodenkonvention 3.2: 300 €₂₀₂₄/t; 4.0 vom 11.12.2026 <span class="cite" data-source-id="src_08"></span></small>
+              </label>
+              <label class="calc-control">
+                <span>Maut-/Trassenpreis <output id="calcPriceOut">26,0 ct/km</output></span>
+                <input id="calcPrice" type="range" min="15" max="50" step="0.5" value="26" />
+                <small>Vergleichsmaßstab LKW-Maut 34,8 ct/km (2026) <span class="cite" data-source-id="src_07"></span></small>
+              </label>
+            </div>
+            <div class="calc-results" aria-live="polite">
+              <div class="calc-result"><span>CAPEX P1</span><strong id="calcResCapex">–</strong></div>
+              <div class="calc-result"><span>OPEX p. a. (2,2 %)</span><strong id="calcResOpex">–</strong></div>
+              <div class="calc-result"><span>Erlös p. a. (Trassenpreis)</span><strong id="calcResRevenue">–</strong></div>
+              <div class="calc-result"><span>Betriebsüberschuss p. a.</span><strong id="calcResSurplus">–</strong></div>
+              <div class="calc-result"><span>Einfache Amortisation</span><strong id="calcResPayback">–</strong></div>
+              <div class="calc-result"><span>TCO 60 J. TSB</span><strong id="calcResTco">–</strong></div>
+              <div class="calc-result"><span>TCO 60 J. Schienen-Referenz</span><strong id="calcResTcoRail">–</strong></div>
+              <div class="calc-result"><span>TCO-Vorteil 60 J.</span><strong id="calcResTcoAdv">–</strong></div>
+              <div class="calc-result"><span>CO₂-Einsparung p. a.</span><strong id="calcResCo2">–</strong></div>
+              <div class="calc-result highlight"><span>NKI-Barwert 60 J.</span><strong id="calcResNki">–</strong></div>
+            </div>
+          </div>
+          <p class="calc-note" id="calcNote">–</p>
+        </div>
+        <div class="callout">
+          <div class="callout-title">Wohlfahrtsökonomische Einordnung</div>
+          <p>Der NKI-Barwert im Basis-Szenario liegt bei <strong data-cost="p1-nki">–</strong> (CAPEX 3.675 Mio. €; jährlicher Nutzen 191,4 Mio. € aus 410.130 t CO₂-Einsparung zu 300 €/t und 0,12 €/LKW-km externen Kosten; Barwertfaktor 36,51) <span class="cite" data-source-id="src_08,src_17"></span>. Mit 25 % Risiko-Puffer wird er negativ. Die wichtigsten Stellschrauben sind Baukosten, Verlagerungsquote und CO₂-Preis – genau deshalb ist eine offene Sensitivitätsrechnung einer einzelnen „Schönwetter-Zahl“ vorzuziehen. Die Autobahn-Erhaltung (60 % Anteil, +69 % Zuwachs) und externe Kosten sind langfristig in jede Alternativenprüfung einzubeziehen <span class="cite" data-source-id="src_06"></span>.</p>
+        </div>
+      </section>
+
+      <!-- Kapitel 6 -->
+      <section id="kapitel-6" class="chapter">
+        <div class="chapter-num">6</div>
+        <h2>Ehrliche Simulationsbefunde: Entlastung, Backpressure und N-1-Resilienz</h2>
+        <p>Die Karte nutzt nicht nur lineare Entlastungsprozente, sondern eine deterministische Graphen-Simulation über 41 Terminals, 18 Autobahnen und alle aktiven TSB-Kanten <span class="cite" data-source-id="src_15"></span>. Sie macht systematisch sichtbar, dass ein Teilausbau auch <strong>schlechter</strong> machen kann. In Stufe 1 (2028–2030) stehen <strong data-live="stage1-improved">–</strong> entlasteten Autobahnen <strong data-live="stage1-worsened">–</strong> zusätzlich belastete gegenüber: Der Verkehr, der an den Leaf-Terminals Prag, Lehrte und Duisburg aus dem TSB fällt, muss per LKW weiterverteilt werden. Der Trichter-Effekt summiert sich in Stufe 1 auf rund <strong data-live="stage1-funnel">–</strong> LKW/Tag; die Netto-Entlastung beträgt dort nur <strong data-live="stage1-saved">–</strong> LKW/Tag.</p>
+        <div class="stat-strip">
+          <div><span>Stufe 9 · eingesparte LKW/Tag</span><strong data-live="saved-2055">–</strong><small>inkl. 10 % Rebound, 2 % Backpressure</small></div>
+          <div><span>Ø Autobahn-Auslastung 2055</span><strong><span data-live="avg-load-2055-without">–</span> → <span data-live="avg-load-2055-with">–</span></strong><small>ohne TSB → mit TSB (Live-Dämpfung aktiv)</small></div>
+          <div class="warn"><span>Zusätzlich belastete Autobahnen</span><strong data-live="worsened-2055">–</strong><small>Stufe 9; in Stufe 1: <span data-live="stage1-worsened">–</span></small></div>
+          <div class="magenta"><span>Terminals mit Backpressure</span><strong data-live="backpressure-2055">–</strong><small>Dresden und Budapest im Standardszenario</small></div>
+        </div>
+        <p><strong>Terminal-Sättigung:</strong> Jedes Terminal hat eine nominale Tageskapazität (<code>max_teu_day</code>). Übersteigt der TSB-Zufluss plus Basisaufkommen die effektive Kapazität, wechselt der Marker auf Warn-Magenta; der Überschuss – im Standardszenario rund <strong data-live="bp-lkw-2055">–</strong> LKW/Tag – wird auf die angrenzenden Autobahnen zurückgeleitet. Bei 60 % Umschlagleistung geraten viele Terminals ins Stocken, bei 150 % entspannt sich die Lage. <strong>Rebound:</strong> 10 % Elastizität fahren rund <strong data-live="rebound-2055">–</strong> LKW/Tag als Neuverkehr zurück auf die Straße; ohne Rebound steigt die Netto-Entlastung auf <strong data-live="saved-2055-rebound0">–</strong> LKW/Tag.</p>
+        <p><strong>N-1-Störungstest:</strong> Die Abbildung 5 zeigt Stufe 5 mit einem simulierten Ausfall der Kante Dresden–Prag (<code>fail=e_dd_prg</code>, teilstruktiv P1/Z1). Der Fluss von MW2 wird über die Böhmische Raute umgeleitet; die Nachbarkanten Nürnberg–Dresden und Nürnberg–Prag laufen voll und drosseln den Fluss – ein Teil fällt auf die Autobahn zurück. In der Vollbildkarte lässt sich der Modus „Störung testen (N-1)“ einschalten und jede TSB-Kante oder jedes Terminal per Klick ausfallen lassen; überlastete Kanten werden als gestrichelte rote Sperrung und im Popup mit Auslastung ausgewiesen. Die Nord-Süd-Architektur ist bewusst so ausgelegt, dass jeder Ring mindestens einen Umfahrungspfad bietet – ausgenommen sind bewusst nicht-ringförmige Zubringer wie Rotterdam–Duisburg.</p>
+
+        <figure class="interactive-map-figure">
+          <div class="figure-head">
+            <div><span class="fig-label">Abb. 5</span><strong>N-1-Ausfalltest in der Böhmischen Raute (Stufe 5, Ausfall Dresden–Prag)</strong></div>
+            <a class="fig-open" href="map.html?stage=5&amp;focus=bohemian&amp;fail=e_dd_prg&amp;layers=tsb,highways,terminals" target="_blank" rel="noopener">In Vollbild-Simulation öffnen ↗</a>
+          </div>
+          <div class="map-shell">
+            <iframe class="map-frame" title="Abbildung 5: N-1-Ausfalltest der Kante Dresden-Prag in der Böhmischen Raute, Stufe 5" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=5&amp;focus=bohemian&amp;fail=e_dd_prg&amp;layers=tsb,highways,terminals"></iframe>
+          </div>
+          <figcaption><strong>Abb. 5:</strong> Stufe 5 mit vorbelegtem Ausfall <code>fail=e_dd_prg</code>. Die ausgefallene Kante ist rot gestrichelt; die Simulation leitet den Fluss über die verbleibenden Ringkanten um und zeigt an Autobahnen und Kanten, ob die Umleitung trägt oder überlastet. <span class="cite" data-source-id="src_15"></span></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 7 -->
+      <section id="kapitel-7" class="chapter">
+        <div class="chapter-num">7</div>
+        <h2>Regionalökonomische Wirkung: NUTS-2-Wohlstand und Pull-Faktor</h2>
+        <p>Das Wohlstandsmodell nutzt 279 NUTS-2-Regionen in Kontinentaleuropa mit BIP je Einwohner in Kaufkraftstandards in % des EU-27-Durchschnitts (Eurostat GISCO 2021 und <code>tgs00006</code>, jüngster verfügbarer Wert je Region; 226 Regionen mit EU-27-Vergleichswert) <span class="cite" data-source-id="src_10"></span>. Die Karte rendert den Layer als dezentes Choropleth unterhalb der TSB-Trassen und Makro-Rauten. Im Modus „Ist-Wohlstand“ werden die Regionen nach BIP/KKS eingefärbt; im Modus „TSB-Pull-Effekt“ nach dem berechneten Delta.</p>
+        <div class="formula-box">
+          <div class="formula-title">Gravitations-/Pull-Modell <span class="assumption">[Modellannahme]</span> <span class="cite" data-source-id="src_16"></span></div>
+          <p><code>Zugang = 1 − 0,5 · d₁/250</code> für <code>d₁ ≤ 250 km</code>; <code>Pull = 22 · Zugang · LocalBonus · catchup · massAmp · (0,40 + 0,60 · maturity)</code>, mit <code>catchup = clamp((130 − g)/50; 0,35; 1,6)</code> und <code>massAmp = 0,45 + 0,55 · min(1; 1,9 · M_r)</code>. Zwischen zwei Hubs ohne eigenen nahen Hub wird ein Transit-Abschlag abgezogen; außerhalb von 250 km wächst ein Sog bis maximal −20. Das Delta ist auf [−25; +25] begrenzt, <code>≥ +4</code> gilt als Aufhol-Impuls, <code>≤ −3</code> als Abwanderungsdruck (Strohhalm-Effekt).</p>
+        </div>
+        <p>Im Vollausbau (Stufe 9) zeigt das Modell <strong data-live="pull-regions-2055">–</strong> Regionen mit Aufhol-Impuls, <strong data-live="neutral-regions-2055">–</strong> neutrale Regionen und <strong data-live="sog-regions-2055">–</strong> Regionen mit Abwanderungsdruck (Ø-Delta <strong data-live="avg-delta-2055">–</strong>). Der Pull-Effekt konzentriert sich auf Regionen im 250-km-Radius aktiver Hubs – dort verstärken erreichbare Wirtschaftsmasse und niedrigeres Ausgangsniveau den Impuls. Periphere Räume ohne TSB-Anschluss (z. B. Skandinavien, Britische Inseln, Teile Südosteuropas) fallen mit zunehmender Netzreife unter den Sog. In Stufe 0 sind alle Regionen neutral (Delta 0). Das Modell ist eine heuristische Szenariohilfe, keine ökonometrisch geschätzte Prognose; Zentroide, Exponenten und Gewichte sind offengelegte Annahmen.</p>
+
+        <figure class="interactive-map-figure">
+          <div class="figure-head">
+            <div><span class="fig-label">Abb. 6</span><strong>Wohlstands-Pull-Delta 2055: Aufhol-Impuls vs. Strohhalm-Effekt</strong></div>
+            <a class="fig-open" href="map.html?stage=9&amp;focus=europe&amp;nuts2=pull&amp;layers=tsb,nuts2,terminals" target="_blank" rel="noopener">In Vollbild-Simulation öffnen ↗</a>
+          </div>
+          <div class="map-shell">
+            <iframe class="map-frame" title="Abbildung 6: NUTS-2-Wohlstand und TSB-Pull-Delta im Vollausbau 2055" loading="lazy" src="about:blank" data-src="map.html?embed=1&amp;stage=9&amp;focus=europe&amp;nuts2=pull&amp;layers=tsb,nuts2,terminals"></iframe>
+          </div>
+          <figcaption><strong>Abb. 6:</strong> Stufe 9 (2052–2055) mit NUTS-2-Pull-Effekt. Grün/Türkis markiert Aufhol-Impulse im 250-km-Radius aktiver TSB-Hubs, Rot/Orange den relativen Sog abgehängter Räume. Klick auf eine Region zeigt BIP/KKS, Abstand zum nächsten Hub, Pull-Delta und Einordnung. <span class="cite" data-source-id="src_10,src_16"></span></figcaption>
+        </figure>
+      </section>
+
+      <!-- Kapitel 8 -->
+      <section id="kapitel-8" class="chapter">
+        <div class="chapter-num">8</div>
+        <h2>Governance, Konsortium und Umsetzungsfahrplan</h2>
+        <p>Die Infrastruktur gehört einer neutralen Betreibergesellschaft; <strong>Max Bögl</strong> stellt das TSB als Technologiepartner mit einer <strong>Open-Access-Lizenz</strong> zur Verfügung, bleibt aber von der Trassenvergabe getrennt. <strong>Großspeditionen und Verlader</strong> sichern über langfristige Mengen- und Servicezusagen die Auslastung; <strong>DB InfraGO und DB Cargo</strong> binden die TEN-T-Schiene und KV-Terminals an, ohne dass TSB in Konkurrenz zur Schiene tritt; die <strong>Autobahn GmbH</strong> liefert Auslastungs- und Baustellendaten und koordiniert die Entlastung; <strong>Energieversorger</strong> sichern Netzanschlüsse, Unterwerke und Erneuerbare-Energie-PPAs. <strong>Bund, Länder und Kommunen</strong> tragen Genehmigungen, Flächen und Ko-Finanzierung; die <strong>EU (TEN-T/CEF)</strong> verankert grenzüberschreitende Abschnitte; die <strong>Schweiz/CST</strong> ist für den Rhein-Alpen-Korridor, den Basler Knoten, die NEAT-Zuläufe und die Westalpen-Verbindung Lyon–Turin unverzichtbar. Der Fehmarnbelttunnel bleibt TEN-T-Schiene.</p>
+        <table class="data-table compact">
+          <caption>Tab. 4: Umsetzungsfahrplan mit Stage-Gates</caption>
+          <thead><tr><th>Phase</th><th>Zeitraum</th><th>Meilenstein</th><th>Entscheidungsgrundlage</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>2026</td><td>Konsortiums-MoU, Governance-Charta, Open-Access-Kodex</td><td>Absichtserklärungen, Finanzierungsrahmen, Datenraum</td></tr>
+            <tr><td>1</td><td>2027–2030</td><td>Piloten P1, P4a/P4b; Super-Knoten Nürnberg/Feucht (P2/P3)</td><td>Sicherheitsnachweis, LKW-Entlastungsmessung, Kosten pro Container-km</td></tr>
+            <tr><td>2</td><td>2030–2036</td><td>Böhmische Raute Z1, Hafen-Binnenland Z3, Donau-Adria Z10</td><td>Betriebsstabilität, Nachfrage, CEF-Bewertung, Finanzierungsabschluss</td></tr>
+            <tr><td>3</td><td>2036–2048</td><td>Nordachse P6/P7/B1, Polen-/Nordost-Raute, Rhein-Rhône, Westalpen</td><td>Skalierungserfahrung, grenzüberschreitende Genehmigungen, Netzwerkeffekte</td></tr>
+            <tr><td>4</td><td>2048–2055</td><td>Frankreich, Iberien, Italien, Balkan-Ägäis, Schwarzmeer, Querstreben</td><td>Vollausbau, Zielerreichung Modal Split, Langfristfinanzierung</td></tr>
+          </tbody>
+        </table>
+        <div class="two-col">
+          <div class="method-box">
+            <h3>Risiken und Limitationen</h3>
+            <ul>
+              <li><strong>CAPEX- und Genehmigungsrisiko:</strong> Die Spannweite 18–35 Mio. €/km im Rechner zeigt, wie stark die Wirtschaftlichkeit von Baukosten und Planungsverfahren abhängt <span class="cite" data-source-id="src_03,src_12"></span>.</li>
+              <li><strong>Modellgrenzen:</strong> Die Graphen-Simulation ist eine deterministische Heuristik; sie ersetzt kein Verkehrsnachfragemodell und keine standortspezifische Kapazitätsprüfung. Terminalkapazitäten sind Planungsannahmen <span class="cite" data-source-id="src_15"></span>.</li>
+              <li><strong>Regionale Effekte:</strong> Das NUTS-2-Pull-Modell ist kein allgemeines Gleichgewichtsmodell; es zeigt relative Szenario-Unterschiede, keine absoluten BIP-Prognosen <span class="cite" data-source-id="src_16"></span>.</li>
+              <li><strong>Technologiereife:</strong> Der urbane Nürnberger Rückschlag und die Berliner Kostenkritik mahnen zu realistischer Phasenplanung mit belastbaren Stage-Gates <span class="cite" data-source-id="src_02,src_03"></span>.</li>
+            </ul>
+          </div>
+          <div class="method-box">
+            <h3>Nächste Schritte</h3>
+            <ol>
+              <li>Unterzeichnung eines Konsortial-MoU durch Technologiepartner, Verlader, Infrastrukturpartner und öffentliche Stellen.</li>
+              <li>Open-Access-Kodex und Slot-Marktplatz-Spezifikation veröffentlichen.</li>
+              <li>Pilotfinanzierung für P1, P4a/P4b und den Super-Knoten Nürnberg/Feucht vorbereiten; CEF-Antrag und nationale Förderkulisse prüfen.</li>
+              <li>Monitoringkonzept mit Autobahn GmbH, DB InfraGO, Häfen und Ländern aufsetzen; Live-Snapshot wöchentlich validieren.</li>
+              <li>Schweiz-Dialog und grenzüberschreitende Standards mit EU/TEN-T abstimmen.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quellenverzeichnis -->
+      <section id="quellen" class="chapter sources">
+        <div class="chapter-num">§</div>
+        <h2>Quellen- und Literaturverzeichnis</h2>
+        <p class="table-note">Zentrale Referenzbasis: <code>data/sources.json</code>. Jede Fußnote im Text verlinkt auf einen Eintrag in diesem Verzeichnis; Tooltips zeigen Herausgeber und Titel. Mit <span class="assumption">[Modellannahme]</span> gekennzeichnete Quellen sind eigene, im Rechner variierbare Parameter und keine empirischen Belege.</p>
+        <ol class="source-list">
+          <li id="quelle-src_01"><span class="src-id">[1]</span> <strong>magnetbahn.de</strong> (2025/2026): <em>TSB &amp; TSB Cargo – Technische Kennwerte und Betriebsdaten.</em> 150 km/h (Rekord 181 km/h, Chengdu 2024), 10 % Steigung, 45 m Radius, 180 Container/h im 20-s-Takt, 3,3 vs. 4,2 kWh/km, Instandhaltung 0,27 vs. 0,87 €/km. <a href="https://magnetbahn.de/tsb/" target="_blank" rel="noopener noreferrer">https://magnetbahn.de/tsb/</a></li>
+          <li id="quelle-src_02"><span class="src-id">[2]</span> <strong>Stadt Nürnberg</strong> (2024–April 2026): <em>Machbarkeitsstudie Magnetschwebebahn TSB Bauernfeindstraße–Klinikum Süd.</em> ~71,1 Mio. € vs. 68,1 Mio. € Tram; Absage April 2026 wegen Umsteigezwang. <a href="https://www.nuernberg.de/internet/stadtportal/magnetschwebebahn.html" target="_blank" rel="noopener noreferrer">https://www.nuernberg.de/internet/stadtportal/magnetschwebebahn.html</a></li>
+          <li id="quelle-src_03"><span class="src-id">[3]</span> <strong>umweltzoneberlin.de</strong> (21.10.2026): <em>Akteneinsicht Senatsverkehrsverwaltung Berlin – Kostenbandbreite TSB Spandau.</em> 592,1–888,1 Mio. € (Februar 2026), kritische Einschätzung im dichten Bestand (20–30 Mio. €/km). <a href="https://umweltzoneberlin.de/2026/10/21/888-millionen-euro-kosten-oder-mehr-fuer-magnetbahn-statt-tram/" target="_blank" rel="noopener noreferrer">https://umweltzoneberlin.de/2026/10/21/888-millionen-euro-kosten-oder-mehr-fuer-magnetbahn-statt-tram/</a></li>
+          <li id="quelle-src_04"><span class="src-id">[4]</span> <strong>Wirtschaft in Sachsen / Bericht der Bundesregierung (12.05.2026)</strong>: <em>NBS Dresden–Prag / Erzgebirgsbasistunnel.</em> 5,6 Mrd. € Basis, 8,0 Mrd. € Risiko-Maximalprognose; 30,4 km Tunnel; Baubeginn Dez. 2032, Tunnel-Inbetriebnahme Dez. 2044. <a href="https://www.wirtschaft-in-sachsen.de/de/bis-zu-acht-milliarden-euro-kosten-fuer-neue-bahnstrecke-dresden-prag-deutlich-gestiegen/" target="_blank" rel="noopener noreferrer">wirtschaft-in-sachsen.de</a> · <a href="https://die-gueterbahnen.com/news/dresdenprag-eine-neubaustrecke-die-den-gueterverkehr-ernst-nimmt.html" target="_blank" rel="noopener noreferrer">die-gueterbahnen.com</a></li>
+          <li id="quelle-src_04b"><span class="src-id">[5]</span> <strong>DIE GÜTERBAHNEN</strong> (21.05.2026): <em>Dresden–Prag – eine Neubaustrecke, die den Güterverkehr ernst nimmt.</em> Ergänzende Einordnung aus Güterverkehrssicht. <a href="https://die-gueterbahnen.com/news/dresdenprag-eine-neubaustrecke-die-den-gueterverkehr-ernst-nimmt.html" target="_blank" rel="noopener noreferrer">die-gueterbahnen.com</a></li>
+          <li id="quelle-src_05"><span class="src-id">[6]</span> <strong>IHK für Oberfranken Bayreuth / Logistik Agentur Oberfranken</strong> (07/2025; Stand 03/2026): <em>Franken-Sachsen-Magistrale.</em> BMDV-Neubewertung April 2025: NKV 1,06; Realisierung unter Haushaltsvorbehalt; kein durchgängiger Planungsauftrag; SFS Wendlingen–Ulm ~67 Mio. €/km. <a href="https://www.ihk.de/bayreuth/hauptnavigation/ihk-magazin/region/story1-07-2025-6604946" target="_blank" rel="noopener noreferrer">ihk.de/bayreuth</a></li>
+          <li id="quelle-src_06"><span class="src-id">[7]</span> <strong>Autobahn GmbH des Bundes</strong> (09/2025): <em>Finanzierungs- und Realisierungsplan (FRP) 2025–2029, S. 13.</em> Rund 60 % des Gesamtbedarfs für reine Erhaltung; Erhaltungsbedarf wächst um +69 % gegenüber FRP 2021–2025. <a href="https://www.autobahn.de/storage/user_upload/qbank/FRP_Autobahn_GmbH_2025-2029.pdf" target="_blank" rel="noopener noreferrer">autobahn.de (PDF)</a></li>
+          <li id="quelle-src_07"><span class="src-id">[8]</span> <strong>WKO / BFStrMG Anlage 1 / Toll Collect</strong> (gültig 2026): <em>LKW-Maut Deutschland.</em> 34,8 ct/km (5 Achsen, Euro 6, CO₂-Klasse 1): 15,5 Infrastruktur, 15,8 CO₂, 2,3 Luft, 1,2 Lärm; 34.800 €/Jahr bei 100.000 km; E-LKW befreit bis 30.06.2031. <a href="https://www.wko.at/transport/maut-lkw-deutschland" target="_blank" rel="noopener noreferrer">wko.at</a> · <a href="https://truckbusworld.com/de/lkw-maut-deutschland/" target="_blank" rel="noopener noreferrer">truckbusworld.com</a></li>
+          <li id="quelle-src_08"><span class="src-id">[9]</span> <strong>Umweltbundesamt</strong> (2024; 11.12.2026): <em>Methodenkonvention 3.2 und Methodenkonvention 4.0 – Klimakostensatz.</em> 300 €₂₀₂₄/t CO₂-Äq. (MK 3.2); MK 4.0 am 11.12.2026 veröffentlicht. <a href="https://www.umweltbundesamt.de/system/files/medien/479/publikationen/methodological_convention_3_2_value_factors_bf.pdf" target="_blank" rel="noopener noreferrer">umweltbundesamt.de (MK 3.2, PDF)</a> · <a href="https://www.umweltbundesamt.de/system/files/medien/479/publikationen/2026-12/Methodological_Convention_4_0_Value_factors_final_20261211.pdf" target="_blank" rel="noopener noreferrer">MK 4.0 (PDF)</a></li>
+          <li id="quelle-src_09"><span class="src-id">[10]</span> <strong>Autobahn GmbH des Bundes</strong> (laufend, abgerufen 25.12.2026): <em>Autobahn Open Data API – Baustellen und Warnmeldungen.</em> Offene REST-API ohne API-Key. <a href="https://verkehr.autobahn.de/o/autobahn/" target="_blank" rel="noopener noreferrer">https://verkehr.autobahn.de/o/autobahn/</a></li>
+          <li id="quelle-src_10"><span class="src-id">[11]</span> <strong>Eurostat</strong> (NUTS 2021, 1:20 Mio.; Datenstand 2026-02): <em>GISCO NUTS-2-Geometrien und Regionales BIP/KKS (tgs00006 / nama_10r_2gdp).</em> BIP je Einwohner in KKS in % des EU-27-Durchschnitts. <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener noreferrer">GISCO</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gdp/default/table" target="_blank" rel="noopener noreferrer">Eurostat nama_10r_2gdp</a></li>
+          <li id="quelle-src_11"><span class="src-id">[12]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>CAPEX vollautomatisierter TSB-Groß-Terminal/Weichenknoten.</em> 150 Mio. € (Bandbreite 120–180 Mio. €) je Knoten. <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md" target="_blank" rel="noopener noreferrer">docs/05_Detailplanung_und_Kostenmodell.md</a></li>
+          <li id="quelle-src_12"><span class="src-id">[13]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>TSB-Infrastruktur-CAPEX 22,5 Mio. €/km</em> (Bandbreite 20–25, +25 % im Mittelgebirge). <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md" target="_blank" rel="noopener noreferrer">docs/05_Detailplanung_und_Kostenmodell.md</a></li>
+          <li id="quelle-src_13"><span class="src-id">[14]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>25 % Risiko-Puffer auf CAPEX.</em> <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md" target="_blank" rel="noopener noreferrer">docs/05_Detailplanung_und_Kostenmodell.md</a></li>
+          <li id="quelle-src_14"><span class="src-id">[15]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>OPEX-Sätze TSB 2,2 % p. a. / Referenz 4,5 % p. a. des CAPEX.</em> <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md" target="_blank" rel="noopener noreferrer">docs/05_Detailplanung_und_Kostenmodell.md</a></li>
+          <li id="quelle-src_15"><span class="src-id">[16]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>Fluss-, Terminal- und Kapazitätsparameter der Simulation.</em> 1 LKW-Äquivalent = 1,5 TEU; Kantenkapazität 15.000 + 52 × km; Trichter-Raten 30 % / 12 %; Rebound-Standard 10 %; Terminalkapazitäten als Planungsannahmen. <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md" target="_blank" rel="noopener noreferrer">docs/04_Simulation_und_Wohlstandsmodell.md</a></li>
+          <li id="quelle-src_16"><span class="src-id">[17]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>Gravitations-/Pull-Modell (250-km-Radius, NUTS-2-BIP/KKS).</em> <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/04_Simulation_und_Wohlstandsmodell.md" target="_blank" rel="noopener noreferrer">docs/04_Simulation_und_Wohlstandsmodell.md</a></li>
+          <li id="quelle-src_17"><span class="src-id">[18]</span> <span class="assumption">[Modellannahme]</span> <strong>TSB Europa-Backbone Projektmodell</strong> (2026): <em>TCO-/NKI-Rechner (60 Jahre, 1,8 % Diskontierung, 0,72 kg CO₂/LKW-km, 0,12 €/LKW-km externe Kosten, 350 Betriebstage).</em> <a href="https://github.com/tsb-europa-backbone/tsb-europa-backbone/blob/main/docs/05_Detailplanung_und_Kostenmodell.md" target="_blank" rel="noopener noreferrer">docs/05_Detailplanung_und_Kostenmodell.md</a></li>
+        </ol>
+      </section>
+
+      <footer class="paper-footer">
+        <p><strong>TSB Europa-Backbone (Güterverkehr)</strong> · Working Paper 1.0 · Interaktives Konzept mit Live-Daten, Simulation und offenem Quellenmodell. Die Karte ist als eigenständige Engine unter <a href="map.html">map.html</a> verfügbar; die Konzeptdokumente 01–05 liegen in <code>docs/</code> und sind über „Konzept &amp; Konsortium“ in der Vollbildkarte abrufbar.</p>
+        <p class="footer-note">Hinweis: Dieses Papier ist ein Planungs- und Diskussionsbeitrag. Kosten, Wirkungen und regionale Indizes sind Modellrechnungen mit offengelegten Annahmen, keine amtlichen Prognosen oder Ausschreibungsergebnisse.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

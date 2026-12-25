@@ -1,0 +1,653 @@
+{
+  "schema_version": "1.0",
+  "currency": "EUR",
+  "price_base_year": 2026,
+  "source_file": "data/sources.json",
+  "disclaimer": "Alle empirischen Werte sind mit source_ids belegt; eigene Parameter sind als Modellannahme (src_11–src_17) gekennzeichnet. Kosten sind Planungsgrößen, keine Ausschreibungsergebnisse.",
+  "reference_parameters": {
+    "tsb_infrastructure_capex_mio_per_km": {
+      "base": 22.5,
+      "low": 20.0,
+      "high": 25.0,
+      "note": "Hersteller-/Studienansatz; dichter Bestand kritisch 20–30 Mio. €/km laut src_03.",
+      "source_ids": [
+        "src_01",
+        "src_03",
+        "src_12"
+      ]
+    },
+    "tsb_mountain_multiplier": {
+      "value": 1.25,
+      "source_ids": [
+        "src_12"
+      ]
+    },
+    "node_cost_mio_eur": {
+      "base": 150.0,
+      "low": 120.0,
+      "high": 180.0,
+      "source_ids": [
+        "src_11"
+      ]
+    },
+    "risk_buffer_pct": {
+      "value": 25,
+      "source_ids": [
+        "src_13"
+      ]
+    },
+    "lifespan_years": {
+      "low": 60,
+      "high": 80,
+      "capital_service_reduction_pct": 24,
+      "source_ids": [
+        "src_01",
+        "src_12"
+      ]
+    },
+    "tsb_cargo": {
+      "max_speed_kmh": 150,
+      "record_speed_kmh": 181,
+      "platooning_kmh": [
+        85,
+        100
+      ],
+      "max_gradient_pct": 10,
+      "min_radius_m": 45,
+      "containers_per_hour_direction": 180,
+      "headway_seconds": 20,
+      "energy_kwh_per_km": 3.3,
+      "maintenance_eur_per_km": 0.27,
+      "source_ids": [
+        "src_01"
+      ]
+    },
+    "nuernberg_2026": {
+      "tsb_capex_mio_eur": 71.1,
+      "tram_capex_mio_eur": 68.1,
+      "result": "Absage April 2026 wegen Umsteigezwang",
+      "source_ids": [
+        "src_02"
+      ]
+    },
+    "berlin_spandau_2026": {
+      "low_mio_eur": 592.1,
+      "high_mio_eur": 888.1,
+      "context": "Kritische Kosteneinschätzung im dichten Bestand, keine neutrale Machbarkeitsstudie",
+      "source_ids": [
+        "src_03"
+      ]
+    },
+    "nbs_dresden_prag": {
+      "capex_base_mrd_eur": 5.6,
+      "capex_risk_max_mrd_eur": 8.0,
+      "tunnel_km": 30.4,
+      "construction_start": "2032-12",
+      "tunnel_operational": "2044-12",
+      "source_ids": [
+        "src_04",
+        "src_04b"
+      ]
+    },
+    "franken_sachsen_magistrale": {
+      "nkv": 1.06,
+      "planning_status": "kein durchgängiger Planungsauftrag (Stand 2026-03)",
+      "sfs_wendlingen_ulm_mio_per_km": 67,
+      "source_ids": [
+        "src_05"
+      ]
+    },
+    "autobahn_frp_2025_2029": {
+      "maintenance_share_pct": 60,
+      "maintenance_growth_vs_frp2021_pct": 69,
+      "source_ids": [
+        "src_06"
+      ]
+    },
+    "lkw_maut_2026": {
+      "total_ct_per_km": 34.8,
+      "infrastructure_ct_per_km": 15.5,
+      "co2_ct_per_km": 15.8,
+      "air_ct_per_km": 2.3,
+      "noise_ct_per_km": 1.2,
+      "annual_eur_100k_km": 34800,
+      "source_ids": [
+        "src_07"
+      ]
+    },
+    "uba_co2_cost": {
+      "eur_per_t_2024": 300,
+      "methodology_4_0_date": "2026-12-11",
+      "source_ids": [
+        "src_08"
+      ]
+    }
+  },
+  "assumptions": {
+    "tsb_opex_pct_capex_per_year": {
+      "value": 2.1999999999999997,
+      "source_ids": [
+        "src_14"
+      ]
+    },
+    "reference_opex_pct_capex_per_year": {
+      "value": 4.5,
+      "source_ids": [
+        "src_14"
+      ]
+    },
+    "horizon_years": {
+      "value": 60,
+      "source_ids": [
+        "src_17"
+      ]
+    },
+    "discount_rate": {
+      "value": 0.018,
+      "source_ids": [
+        "src_17"
+      ]
+    },
+    "co2_saved_t_per_truck_km": {
+      "value": 0.00072,
+      "source_ids": [
+        "src_17"
+      ]
+    },
+    "external_cost_saved_eur_per_truck_km": {
+      "value": 0.12,
+      "source_ids": [
+        "src_17"
+      ]
+    }
+  },
+  "corridors": [
+    {
+      "id": "P1",
+      "title": "P1: Dresden – Prag (Variante A, Referenz)",
+      "length_km": 150.0,
+      "terrain_factor": 1.0,
+      "nodes": 2,
+      "capex_base_mio_eur": 3675.0,
+      "capex_low_mio_eur": 3240.0,
+      "capex_high_mio_eur": 4110.0,
+      "capex_risk_buffer_mio_eur": 4593.8,
+      "capex_risk_buffer_delta_mio_eur": 918.8,
+      "annual_opex_mio_eur": 80.8,
+      "tco_60_mio_eur": 8526.0,
+      "opex_pct_capex": 2.1999999999999997,
+      "is_upper_bound": false,
+      "note": "",
+      "source_ids": [
+        "src_01",
+        "src_04",
+        "src_11",
+        "src_12",
+        "src_13",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "P2: Nürnberg – Pilsen – Prag (Variante A, Referenz)",
+      "length_km": 282.0,
+      "terrain_factor": 1.0,
+      "nodes": 3,
+      "capex_base_mio_eur": 6795.0,
+      "capex_low_mio_eur": 6000.0,
+      "capex_high_mio_eur": 7590.0,
+      "capex_risk_buffer_mio_eur": 8493.8,
+      "capex_risk_buffer_delta_mio_eur": 1698.8,
+      "annual_opex_mio_eur": 149.5,
+      "tco_60_mio_eur": 15764.4,
+      "opex_pct_capex": 2.1999999999999997,
+      "is_upper_bound": false,
+      "note": "",
+      "source_ids": [
+        "src_01",
+        "src_04",
+        "src_11",
+        "src_12",
+        "src_13",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "P3: Nürnberg – Stuttgart (Variante A, Referenz)",
+      "length_km": 205.0,
+      "terrain_factor": 1.0,
+      "nodes": 2,
+      "capex_base_mio_eur": 4912.5,
+      "capex_low_mio_eur": 4340.0,
+      "capex_high_mio_eur": 5485.0,
+      "capex_risk_buffer_mio_eur": 6140.6,
+      "capex_risk_buffer_delta_mio_eur": 1228.1,
+      "annual_opex_mio_eur": 108.1,
+      "tco_60_mio_eur": 11397.0,
+      "opex_pct_capex": 2.1999999999999997,
+      "is_upper_bound": false,
+      "note": "",
+      "source_ids": [
+        "src_01",
+        "src_05",
+        "src_11",
+        "src_12",
+        "src_13",
+        "src_14"
+      ]
+    },
+    {
+      "id": "Z1",
+      "title": "Böhmische Raute (Z1, Ringkorridor)",
+      "length_km": 1120.0,
+      "terrain_factor": 1.15,
+      "nodes": 5,
+      "capex_base_mio_eur": 29730.0,
+      "capex_low_mio_eur": 26360.0,
+      "capex_high_mio_eur": 33100.0,
+      "capex_risk_buffer_mio_eur": 37162.5,
+      "capex_risk_buffer_delta_mio_eur": 7432.5,
+      "annual_opex_mio_eur": 654.1,
+      "tco_60_mio_eur": 68973.6,
+      "opex_pct_capex": 2.1999999999999997,
+      "is_upper_bound": false,
+      "note": "",
+      "source_ids": [
+        "src_11",
+        "src_12",
+        "src_13",
+        "src_14"
+      ]
+    },
+    {
+      "id": "EU",
+      "title": "EU-Vollausbau (Summe aller TSB-Trassen, Rauten & Querstreben)",
+      "length_km": 21810.0,
+      "terrain_factor": 1.15,
+      "nodes": 41,
+      "capex_base_mio_eur": 570483.8,
+      "capex_low_mio_eur": 506550.0,
+      "capex_high_mio_eur": 634417.5,
+      "capex_risk_buffer_mio_eur": 713104.7,
+      "capex_risk_buffer_delta_mio_eur": 142620.9,
+      "annual_opex_mio_eur": 12550.6,
+      "tco_60_mio_eur": 1323522.3,
+      "opex_pct_capex": 2.1999999999999997,
+      "is_upper_bound": true,
+      "note": "Summierte Netz-Kennzahl inkl. Rautenumfänge (Obergrenze, keine uniquely counted Trassenlänge).",
+      "source_ids": [
+        "src_11",
+        "src_12",
+        "src_13",
+        "src_14"
+      ]
+    }
+  ],
+  "variants_summary": [
+    {
+      "id": "P1-A",
+      "corridor": "P1",
+      "variant": "A",
+      "label": "A · Autobahn-Bündelung A17/D8",
+      "mode": "tsb",
+      "length_km": 150.0,
+      "max_gradient_pct": 4.0,
+      "min_radius_m": 250,
+      "tunnel_km": 0.0,
+      "construction_years": 3.5,
+      "capex_base_mio_eur": 3675.0,
+      "capex_low_mio_eur": 3240.0,
+      "capex_high_mio_eur": 4110.0,
+      "capex_with_risk_buffer_mio_eur": 4593.8,
+      "opex_pct_capex": 2.1999999999999997,
+      "annual_opex_mio_eur": 80.8,
+      "tco_60_mio_eur": 8526.0,
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P1-B",
+      "corridor": "P1",
+      "variant": "B",
+      "label": "B · Erzgebirgs-Direktquerung",
+      "mode": "tsb",
+      "length_km": 132.0,
+      "max_gradient_pct": 9.8,
+      "min_radius_m": 45,
+      "tunnel_km": 0.0,
+      "construction_years": 4.5,
+      "capex_base_mio_eur": 4012.5,
+      "capex_low_mio_eur": 3540.0,
+      "capex_high_mio_eur": 4485.0,
+      "capex_with_risk_buffer_mio_eur": 5015.6,
+      "opex_pct_capex": 2.1999999999999997,
+      "annual_opex_mio_eur": 88.3,
+      "tco_60_mio_eur": 9309.0,
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P1-C",
+      "corridor": "P1",
+      "variant": "C",
+      "label": "C · NBS Erzgebirgsbasistunnel (Schiene)",
+      "mode": "rail",
+      "length_km": 131.0,
+      "max_gradient_pct": 2.5,
+      "min_radius_m": 3000,
+      "tunnel_km": 30.4,
+      "construction_years": 12.0,
+      "capex_base_mio_eur": 6800.0,
+      "capex_low_mio_eur": 5600.0,
+      "capex_high_mio_eur": 8000.0,
+      "capex_with_risk_buffer_mio_eur": 10000.0,
+      "opex_pct_capex": 4.5,
+      "annual_opex_mio_eur": 306.0,
+      "tco_60_mio_eur": 25160.0,
+      "source_ids": [
+        "src_04",
+        "src_04b",
+        "src_05"
+      ]
+    },
+    {
+      "id": "P2-A",
+      "corridor": "P2",
+      "variant": "A",
+      "label": "A · Autobahn-Bündelung A6/D5",
+      "mode": "tsb",
+      "length_km": 282.0,
+      "max_gradient_pct": 4.5,
+      "min_radius_m": 220,
+      "tunnel_km": 0.0,
+      "construction_years": 5.0,
+      "capex_base_mio_eur": 6795.0,
+      "capex_low_mio_eur": 6000.0,
+      "capex_high_mio_eur": 7590.0,
+      "capex_with_risk_buffer_mio_eur": 8493.8,
+      "opex_pct_capex": 2.1999999999999997,
+      "annual_opex_mio_eur": 149.5,
+      "tco_60_mio_eur": 15764.4,
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P2-B",
+      "corridor": "P2",
+      "variant": "B",
+      "label": "B · Oberpfalz-Böhmerwald-Abkürzung",
+      "mode": "tsb",
+      "length_km": 254.0,
+      "max_gradient_pct": 9.9,
+      "min_radius_m": 45,
+      "tunnel_km": 0.0,
+      "construction_years": 5.5,
+      "capex_base_mio_eur": 7593.8,
+      "capex_low_mio_eur": 6710.0,
+      "capex_high_mio_eur": 8477.5,
+      "capex_with_risk_buffer_mio_eur": 9492.2,
+      "opex_pct_capex": 2.1999999999999997,
+      "annual_opex_mio_eur": 167.1,
+      "tco_60_mio_eur": 17617.6,
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P2-C",
+      "corridor": "P2",
+      "variant": "C",
+      "label": "C · NBS/ABS Nürnberg–Prag (Schiene)",
+      "mode": "rail",
+      "length_km": 295.0,
+      "max_gradient_pct": 2.0,
+      "min_radius_m": 3000,
+      "tunnel_km": 35.0,
+      "construction_years": 12.0,
+      "capex_base_mio_eur": 11000.0,
+      "capex_low_mio_eur": 9500.0,
+      "capex_high_mio_eur": 12500.0,
+      "capex_with_risk_buffer_mio_eur": 15625.0,
+      "opex_pct_capex": 4.5,
+      "annual_opex_mio_eur": 495.0,
+      "tco_60_mio_eur": 40700.0,
+      "source_ids": [
+        "src_04",
+        "src_05",
+        "src_12"
+      ]
+    },
+    {
+      "id": "P3-A",
+      "corridor": "P3",
+      "variant": "A",
+      "label": "A · Autobahn-Bündelung A6/A81",
+      "mode": "tsb",
+      "length_km": 205.0,
+      "max_gradient_pct": 4.5,
+      "min_radius_m": 220,
+      "tunnel_km": 0.0,
+      "construction_years": 4.0,
+      "capex_base_mio_eur": 4912.5,
+      "capex_low_mio_eur": 4340.0,
+      "capex_high_mio_eur": 5485.0,
+      "capex_with_risk_buffer_mio_eur": 6140.6,
+      "opex_pct_capex": 2.1999999999999997,
+      "annual_opex_mio_eur": 108.1,
+      "tco_60_mio_eur": 11397.0,
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P3-B",
+      "corridor": "P3",
+      "variant": "B",
+      "label": "B · Frankenhöhe-Direkttrasse",
+      "mode": "tsb",
+      "length_km": 184.0,
+      "max_gradient_pct": 9.7,
+      "min_radius_m": 45,
+      "tunnel_km": 0.0,
+      "construction_years": 4.5,
+      "capex_base_mio_eur": 5475.0,
+      "capex_low_mio_eur": 4840.0,
+      "capex_high_mio_eur": 6110.0,
+      "capex_with_risk_buffer_mio_eur": 6843.8,
+      "opex_pct_capex": 2.1999999999999997,
+      "annual_opex_mio_eur": 120.4,
+      "tco_60_mio_eur": 12702.0,
+      "source_ids": [
+        "src_01",
+        "src_11",
+        "src_12",
+        "src_14"
+      ]
+    },
+    {
+      "id": "P3-C",
+      "corridor": "P3",
+      "variant": "C",
+      "label": "C · 6-streifiger Autobahnausbau + Schienen-Ausbau",
+      "mode": "road_rail",
+      "length_km": 205.0,
+      "max_gradient_pct": 4.5,
+      "min_radius_m": 250,
+      "tunnel_km": 0.0,
+      "construction_years": 9.0,
+      "capex_base_mio_eur": 3000.0,
+      "capex_low_mio_eur": 2400.0,
+      "capex_high_mio_eur": 3600.0,
+      "capex_with_risk_buffer_mio_eur": 4500.0,
+      "opex_pct_capex": 4.5,
+      "annual_opex_mio_eur": 135.0,
+      "tco_60_mio_eur": 11100.0,
+      "source_ids": [
+        "src_05",
+        "src_06",
+        "src_14"
+      ]
+    }
+  ],
+  "calculator": {
+    "reference_corridor": "P1",
+    "title": "P1-Referenzkorridor Dresden – Prag (Variante A, 150 km)",
+    "length_km": 150.0,
+    "nodes": 2,
+    "node_cost_mio_eur": 150.0,
+    "trucks_per_day_2026": 15500,
+    "operating_days_per_year": 350,
+    "tsb_opex_pct_capex": 2.1999999999999997,
+    "reference_opex_pct_capex": 4.5,
+    "horizon_years": 60,
+    "discount_rate": 0.018,
+    "co2_saved_t_per_truck_km": 0.00072,
+    "external_cost_saved_eur_per_truck_km": 0.12,
+    "rail_reference": {
+      "name": "NBS Dresden–Prag / Erzgebirgsbasistunnel (Variante C)",
+      "capex_base_mio_eur": 6800.0,
+      "capex_range_mio_eur": [
+        5600.0,
+        8000.0
+      ],
+      "opex_pct_capex": 4.5,
+      "tco_60_mio_eur": 25160.0,
+      "source_ids": [
+        "src_04",
+        "src_04b",
+        "src_14"
+      ]
+    },
+    "sliders": {
+      "capex_mio_per_km": {
+        "label": "Baukosten TSB",
+        "min": 18,
+        "max": 35,
+        "step": 0.5,
+        "default": 22.5,
+        "unit": "Mio. €/km"
+      },
+      "shift_pct": {
+        "label": "Verlagerungsquote",
+        "min": 20,
+        "max": 85,
+        "step": 1,
+        "default": 70,
+        "unit": "%"
+      },
+      "co2_price_eur_per_t": {
+        "label": "CO₂-Preis",
+        "min": 150,
+        "max": 400,
+        "step": 5,
+        "default": 300,
+        "unit": "€/t"
+      },
+      "route_price_ct_per_km": {
+        "label": "Maut-/Trassenpreis",
+        "min": 15,
+        "max": 50,
+        "step": 0.5,
+        "default": 26,
+        "unit": "ct/km"
+      }
+    },
+    "formulas": {
+      "capex": "CAPEX = Länge × Baukosten/km + Knoten × Knotenkosten (150 Mio. €)",
+      "opex": "OPEX_Jahr = CAPEX × 2,2 %",
+      "trips": "Fahrten_Jahr = LKW/Tag × 350 × Verlagerungsquote",
+      "revenue": "Erlös_Jahr = Fahrten_Jahr × Länge × Trassenpreis",
+      "payback": "Amortisation = CAPEX / (Erlös_Jahr − OPEX_Jahr)",
+      "tco": "TCO_60 = CAPEX + 60 × OPEX_Jahr",
+      "nki": "NKI = PV(Nutzen) − PV(Kosten); Nutzen = Fahrten × Länge × (CO₂-Einsparung × CO₂-Preis + externe Kosten); PV-Faktor = (1−(1+r)^−60)/r"
+    },
+    "source_ids": [
+      "src_01",
+      "src_04",
+      "src_07",
+      "src_08",
+      "src_11",
+      "src_12",
+      "src_13",
+      "src_14",
+      "src_17"
+    ]
+  },
+  "computed_results": {
+    "p1_reference_default": {
+      "inputs": {
+        "capex_mio_per_km": 22.5,
+        "shift_pct": 70,
+        "co2_price_eur_per_t": 300,
+        "route_price_ct_per_km": 26
+      },
+      "capex_mio_eur": 3675.0,
+      "annual_opex_mio_eur": 80.8,
+      "trips_per_year": 3797500,
+      "revenue_mio_eur_per_year": 148.1,
+      "operating_surplus_mio_eur_per_year": 67.3,
+      "simple_payback_years": 54.6,
+      "tco_tsb_60_mio_eur": 8526.0,
+      "tco_rail_reference_60_mio_eur": 25160.0,
+      "tco_advantage_vs_rail_60_mio_eur": 16634.0,
+      "co2_saved_t_per_year": 410130,
+      "co2_value_mio_eur_per_year": 123.0,
+      "annual_nki_benefit_mio_eur": 191.4,
+      "pv_factor_60y": 36.51,
+      "nki_pv_60_mio_eur": 360.6
+    },
+    "p1_reference_with_risk_buffer": {
+      "inputs": {
+        "capex_mio_per_km": 28.125,
+        "shift_pct": 70,
+        "co2_price_eur_per_t": 300,
+        "route_price_ct_per_km": 26
+      },
+      "capex_mio_eur": 4518.8,
+      "annual_opex_mio_eur": 99.4,
+      "trips_per_year": 3797500,
+      "revenue_mio_eur_per_year": 148.1,
+      "operating_surplus_mio_eur_per_year": 48.7,
+      "simple_payback_years": 92.8,
+      "tco_tsb_60_mio_eur": 10483.5,
+      "tco_rail_reference_60_mio_eur": 25160.0,
+      "tco_advantage_vs_rail_60_mio_eur": 14676.5,
+      "co2_saved_t_per_year": 410130,
+      "co2_value_mio_eur_per_year": 123.0,
+      "annual_nki_benefit_mio_eur": 191.4,
+      "pv_factor_60y": 36.51,
+      "nki_pv_60_mio_eur": -1160.8
+    },
+    "sensitivity": {
+      "capex_18": 36.5,
+      "capex_35": 213.4,
+      "co2_150_nki": -1885.3,
+      "co2_400_nki": 1857.9,
+      "price_15_payback": 800.0,
+      "price_50_payback": 18.0,
+      "shift_20_nki": -4630.2,
+      "shift_85_nki": 1857.9
+    }
+  },
+  "note_frp": "FRP 2025–2029: 60 % des Gesamtbedarfs sind reine Erhaltung; +69 % ist der Zuwachs des Erhaltungsbedarfs gegenüber dem FRP 2021–2025 (nicht der Gesamtanteil).",
+  "note_uba": "UBA Methodenkonvention 3.2 (300 €2024/t CO₂-Äq.) und Methodenkonvention 4.0 (veröffentlicht 11.12.2026) sind als Referenz dokumentiert."
+}

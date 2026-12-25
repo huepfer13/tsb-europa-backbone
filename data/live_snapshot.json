@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T14:39:21Z",
+  "source": "Autobahn GmbH des Bundes – verkehr.autobahn.de (offene API, ohne Key)",
+  "api_base": "https://verkehr.autobahn.de/o/autobahn",
+  "attribution": "Autobahn GmbH des Bundes / verkehr.autobahn.de – offene Daten ohne API-Key",
+  "status": "ok",
+  "method": "Dämpfungsfaktor je Autobahn = max(0,70; 1 − min(0,22; 0,018·√Baustellen) − min(0,08; 0,03·√Warnmeldungen)); Korridor = Minimum der zugeordneten Autobahnen. Der Faktor skaliert die verfügbare Straßenkapazität (Last% = Basisfaktor / Dämpfung).",
+  "roads_requested": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A17",
+    "A24",
+    "A72",
+    "A81"
+  ],
+  "roads_succeeded": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A17",
+    "A24",
+    "A72",
+    "A81"
+  ],
+  "roads_failed": [],
+  "summary": {
+    "roads_total": 13,
+    "roads_ok": 13,
+    "roads_partial": 0,
+    "roads_fallback": 0,
+    "roadworks_total": 677,
+    "warnings_total": 0,
+    "corridors_with_live_feed": 9
+  },
+  "roads": {
+    "A1": {
+      "road": "A1",
+      "status": "ok",
+      "roadworks_count": 159,
+      "warnings_count": 0,
+      "damping_factor": 0.78,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 159
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A2": {
+      "road": "A2",
+      "status": "ok",
+      "roadworks_count": 37,
+      "warnings_count": 0,
+      "damping_factor": 0.89,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 37
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A3": {
+      "road": "A3",
+      "status": "ok",
+      "roadworks_count": 80,
+      "warnings_count": 0,
+      "damping_factor": 0.84,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 80
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A4": {
+      "road": "A4",
+      "status": "ok",
+      "roadworks_count": 107,
+      "warnings_count": 0,
+      "damping_factor": 0.81,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 107
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A5": {
+      "road": "A5",
+      "status": "ok",
+      "roadworks_count": 17,
+      "warnings_count": 0,
+      "damping_factor": 0.93,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 17
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A6": {
+      "road": "A6",
+      "status": "ok",
+      "roadworks_count": 42,
+      "warnings_count": 0,
+      "damping_factor": 0.88,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 42
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A7": {
+      "road": "A7",
+      "status": "ok",
+      "roadworks_count": 101,
+      "warnings_count": 0,
+      "damping_factor": 0.82,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 101
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A8": {
+      "road": "A8",
+      "status": "ok",
+      "roadworks_count": 45,
+      "warnings_count": 0,
+      "damping_factor": 0.88,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 45
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A9": {
+      "road": "A9",
+      "status": "ok",
+      "roadworks_count": 31,
+      "warnings_count": 0,
+      "damping_factor": 0.9,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 31
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A17": {
+      "road": "A17",
+      "status": "ok",
+      "roadworks_count": 11,
+      "warnings_count": 0,
+      "damping_factor": 0.94,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 11
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A24": {
+      "road": "A24",
+      "status": "ok",
+      "roadworks_count": 13,
+      "warnings_count": 0,
+      "damping_factor": 0.94,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 13
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A72": {
+      "road": "A72",
+      "status": "ok",
+      "roadworks_count": 5,
+      "warnings_count": 0,
+      "damping_factor": 0.96,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 5
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    },
+    "A81": {
+      "road": "A81",
+      "status": "ok",
+      "roadworks_count": 29,
+      "warnings_count": 0,
+      "damping_factor": 0.9,
+      "services": {
+        "roadworks": {
+          "status": "ok",
+          "count": 29
+        },
+        "warnings": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "errors": []
+    }
+  },
+  "corridors": {
+    "MW1": {
+      "status": "ok",
+      "roads": [
+        "A6"
+      ],
+      "roadworks_count": 42,
+      "warnings_count": 0,
+      "damping_factor": 0.88
+    },
+    "MW2": {
+      "status": "ok",
+      "roads": [
+        "A17"
+      ],
+      "roadworks_count": 11,
+      "warnings_count": 0,
+      "damping_factor": 0.94
+    },
+    "MW3": {
+      "status": "ok",
+      "roads": [
+        "A6",
+        "A81"
+      ],
+      "roadworks_count": 71,
+      "warnings_count": 0,
+      "damping_factor": 0.88
+    },
+    "MW4": {
+      "status": "ok",
+      "roads": [
+        "A3",
+        "A8",
+        "A9"
+      ],
+      "roadworks_count": 156,
+      "warnings_count": 0,
+      "damping_factor": 0.84
+    },
+    "MW5": {
+      "status": "ok",
+      "roads": [
+        "A2",
+        "A24"
+      ],
+      "roadworks_count": 50,
+      "warnings_count": 0,
+      "damping_factor": 0.89
+    },
+    "MW6": {
+      "status": "ok",
+      "roads": [
+        "A1",
+        "A7"
+      ],
+      "roadworks_count": 260,
+      "warnings_count": 0,
+      "damping_factor": 0.78
+    },
+    "MW7": {
+      "status": "not_covered",
+      "roads": [],
+      "roadworks_count": 0,
+      "warnings_count": 0,
+      "damping_factor": 1.0,
+      "note": "Kein deutscher Live-Feed zugeordnet (Auslandskorridor); Faktor 1,00."
+    },
+    "MW8": {
+      "status": "ok",
+      "roads": [
+        "A4"
+      ],
+      "roadworks_count": 107,
+      "warnings_count": 0,
+      "damping_factor": 0.81
+    },
+    "MW9": {
+      "status": "ok",
+      "roads": [
+        "A5"
+      ],
+      "roadworks_count": 17,
+      "warnings_count": 0,
+      "damping_factor": 0.93
+    },
+    "MW10": {
+      "status": "not_covered",
+      "roads": [],
+      "roadworks_count": 0,
+      "warnings_count": 0,
+      "damping_factor": 1.0,
+      "note": "Kein deutscher Live-Feed zugeordnet (Auslandskorridor); Faktor 1,00."
+    },
+    "MW11": {
+      "status": "not_covered",
+      "roads": [],
+      "roadworks_count": 0,
+      "warnings_count": 0,
+      "damping_factor": 1.0,
+      "note": "Kein deutscher Live-Feed zugeordnet (Auslandskorridor); Faktor 1,00."
+    },
+    "MW12": {
+      "status": "not_covered",
+      "roads": [],
+      "roadworks_count": 0,
+      "warnings_count": 0,
+      "damping_factor": 1.0,
+      "note": "Kein deutscher Live-Feed zugeordnet (Auslandskorridor); Faktor 1,00."
+    },
+    "MW13": {
+      "status": "not_covered",
+      "roads": [],
+      "roadworks_count": 0,
+      "warnings_count": 0,
+      "damping_factor": 1.0,
+      "note": "Kein deutscher Live-Feed zugeordnet (Auslandskorridor); Faktor 1,00."
+    },
+    "MW14": {
+      "status": "not_covered",
+      "roads": [],
+      "roadworks_count": 0,
+      "warnings_count": 0,
+      "damping_factor": 1.0,
+      "note": "Kein deutscher Live-Feed zugeordnet (Auslandskorridor); Faktor 1,00."
+    },
+    "MW15": {
+      "status": "not_covered",
+      "roads": [],
+      "roadworks_count": 0,
+      "warnings_count": 0,
+      "damping_factor": 1.0,
+      "note": "Kein deutscher Live-Feed zugeordnet (Auslandskorridor); Faktor 1,00."
+    },
+    "MW16": {
+      "status": "not_covered",
+      "roads": [],
+      "roadworks_count": 0,
+      "warnings_count": 0,
+      "damping_factor": 1.0,
+      "note": "Kein deutscher Live-Feed zugeordnet (Auslandskorridor); Faktor 1,00."
+    },
+    "MW17": {
+      "status": "ok",
+      "roads": [
+        "A9",
+        "A72"
+      ],
+      "roadworks_count": 36,
+      "warnings_count": 0,
+      "damping_factor": 0.9
+    },
+    "MW18": {
+      "status": "not_covered",
+      "roads": [],
+      "roadworks_count": 0,
+      "warnings_count": 0,
+      "damping_factor": 1.0,
+      "note": "Kein deutscher Live-Feed zugeordnet (Auslandskorridor); Faktor 1,00."
+    }
+  }
+}

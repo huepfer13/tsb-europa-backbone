@@ -1,0 +1,165 @@
+# TSB Europa-Backbone (Güterverkehr)
+
+Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbone (Güterverkehr)“**: wissenschaftliches Konzeptpapier (`index.html`), interaktive Vollbild-Karte & Simulation (`map.html`), offene Live-Verkehrsdaten, Varianten- und Kostenmodell sowie NUTS-2-Wohlstandsanalyse. Kein Build-Step, kein Tailwind, keine API-Keys.
+
+**Geplante GitHub-Pages-URL:** `https://<DEIN-GITHUB-USERNAME>.github.io/tsb-europa-backbone/`
+
+## Was die Anwendung bietet
+
+- **Wissenschaftliches Paper (`index.html`):** 8 Kapitel mit Abstract, Hypothesen, Methodik, Tabellen, Limitationen, Literaturverzeichnis, Dark-/Light-Mode, sticky Inhaltsverzeichnis, **6 lazy-geladenen Embedded-Karten** (`iframe` auf `map.html?embed=1&…`) und interaktivem **TCO-/NKI-Rechner**.
+- **Interaktive Karte (`map.html`):**
+  - 41 reale Güterumschlagplätze (Seehäfen, KV-Bahnhöfe/GVZ, Binnenhäfen, Super-Knoten Bayernhafen Nürnberg/Feucht) mit eigenen SVG-Icons, skaliertem Druckpuls (14–72 px), TSB-Entlastung (−35 %, grün/cyan) und Backpressure-Magenta.
+  - 18 Transit-Autobahnen mit Vergleich „ohne TSB“ vs. „mit TSB“, LKW-Ersparnis, Live-Dämpfung und Trichter-/Rebound-/Backpressure-Ausweis.
+  - Bestandsnetze als Tabu-Layer: TEN-T-Schiene (inkl. Fehmarnbelttunnel – kein TSB-Ring), 10 Binnenwasserstraßen/Kanäle (Donau mit Niedrigwasser-Hinweis), 3 Short-Sea-Autobahnen.
+  - TSB-Netztopologie: 11 Pilottrassen, 10 ungefüllte Makro-Rauten (Kettenhemd, N-1), 8 Querstreben/Zubringer, 10 Ausbaustufen 2026–2055.
+  - Slideshow-Zeitstrahl mit Slider, 10 Meilenstein-Buttons, Play/Pause (6 s + Fortschrittsbalken), Tastatur (`←`, `→`, `Space`) und Auto-Kamera.
+  - **Simulation „besser UND schlechter“:** Güterwachstum, TSB-Verlagerungsquote, Terminal-Umschlagleistung, Rebound-Elastizität, Live-Störungen, N-1-Störungstest per Klick auf TSB-Kante oder Terminal, Reset.
+  - **Trassenvarianten A/B/C** für P1, P2, P3 (Klick-Popups mit Länge, Steigung, CAPEX, Bauzeit, Planungsrecht, Quellen).
+  - **NUTS-2-Wohlstandslayer** (279 Regionen, Eurostat GISCO + tgs00006) mit Umschalter „Ist-Wohlstand (BIP/KKS)“ / „TSB-Pull-Effekt (Delta)“.
+  - **Konzept-Modal** mit den fünf Dokumenten aus `docs/` (Tabs, Markdown-Rendering, Esc/Tab-Fokusfalle).
+  - **GeoJSON-Export** (`tsb_europa_backbone.geojson`) aller aktiven/sichtbaren Layer inkl. Simulations- und Entlastungsmetriken.
+  - **Embed-Modus & URL-Parameter:** `map.html?embed=1&stage=9&focus=europe&layers=tsb,nuts2,terminals&routes=p1&nuts2=pull&fail=e_dd_prg`.
+- **Live-Daten-Collector:** `.github/workflows/live-data.yml` startet stündlich `scripts/fetch_live_traffic.py` (Autobahn-API, ohne Key), schreibt `data/live_snapshot.json` mit Kapazitäts-Dämpfungsfaktoren (0,70–1,00) und committet Änderungen; `pages.yml` deployt anschließend automatisch.
+- **Quellen- und Referenzpflicht:** `data/sources.json` bündelt Primärquellen (`src_01`–`src_10`) und ausgewiesene Modellannahmen (`src_11`–`src_17`, `[Modellannahme]`). Paper-Fußnoten, Rechner und Karten-Popups verweisen auf diese IDs.
+
+## Verzeichnisstruktur
+
+```
+tsb-europa-backbone/
+├── .github/workflows/
+│   ├── pages.yml                    # GitHub-Pages-Deployment (Push main + workflow_dispatch)
+│   └── live-data.yml                # Stündlicher Live-Daten-Collector
+├── index.html                       # Wissenschaftliches Konzeptpapier (8 Kapitel, 6 Embedded Maps)
+├── map.html                         # Interaktive Vollbild-Karte & Simulation (Embed-fähig)
+├── css/
+│   ├── paper.css                    # Paper-Layout, Light/Dark, Print
+│   └── style.css                    # Karten-UI, Leaflet-Anpassungen, Embed-Modus
+├── js/
+│   ├── simulation.js                # Graph-, Backpressure-, Rebound-, N-1- & Gravitations-Engine
+│   ├── app.js                       # Karten-Engine, URL-Parameter, Layer, Modal, Export
+│   └── paper.js                     # Paper-Controller: Live-Werte, Fußnoten, Rechner, Lazy-Iframes
+├── data/
+│   ├── terminals.json               # 41 reale Güterumschlagplätze inkl. baseline_teu_day/max_teu_day
+│   ├── highways.json                # 18 Transit-Autobahnen mit Entlastungsregeln
+│   ├── baseline_infra.json          # TEN-T-Schiene, 10 Wasserstraßen/Kanäle, Short Sea
+│   ├── tsb_network.json             # Pilottrassen, 10 ungefüllte Makro-Rauten, Querstreben, 10 Stufen
+│   ├── route_variants.json          # 9 Trassenvarianten (P1/P2/P3 × A/B/C) inkl. source_ids
+│   ├── cost_model.json              # CAPEX/OPEX/TCO/NKI-Modell inkl. Rechner-Parametern
+│   ├── live_snapshot.json           # Live-Baustellen/Warnungen + Dämpfungsfaktoren
+│   ├── nuts2_prosperity.geojson     # 279 NUTS-2-Regionen mit BIP/KKS und Zentroiden
+│   └── sources.json                 # Zentrale Quellen- und Referenzliste (src_01…src_17)
+├── docs/
+│   ├── 01_Konzept_und_Systemarchitektur.md
+│   ├── 02_Europa_Netztopologie_und_Ausbaustufen.md
+│   ├── 03_Konsortium_und_Governance.md
+│   ├── 04_Simulation_und_Wohlstandsmodell.md
+│   └── 05_Detailplanung_und_Kostenmodell.md
+├── scripts/
+│   ├── fetch_live_traffic.py        # Live-Collector (nur Python-Standardbibliothek)
+│   └── build_nuts2_data.py          # GISCO/Eurostat-NUTS-2-Builder (+ Fallback-Grid)
+├── reference_map.html               # Lokale Referenzkarte (nicht im Deployment, per .gitignore ausgeschlossen)
+├── .gitignore
+└── README.md
+```
+
+## Lokaler Start
+
+`fetch()` funktioniert nicht über `file://`. Bitte einen lokalen HTTP-Server starten:
+
+```bash
+cd tsb-europa-backbone
+python3 -m http.server 8080
+# Paper:  http://localhost:8080/index.html
+# Karte:  http://localhost:8080/map.html
+```
+
+Live-Daten und NUTS-2-Daten lassen sich jederzeit neu erzeugen:
+
+```bash
+python3 scripts/fetch_live_traffic.py          # schreibt data/live_snapshot.json (Fallback bei Netzfehlern)
+python3 scripts/build_nuts2_data.py            # lädt GISCO NUTS-2 + Eurostat tgs00006 (Fallback: --force-fallback)
+```
+
+## Verifikation
+
+```bash
+# 1. JSON/GeoJSON valide
+for f in data/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+python3 -m json.tool data/nuts2_prosperity.geojson > /dev/null
+
+# 2. JS-Syntax
+node --check js/simulation.js && node --check js/app.js && node --check js/paper.js
+
+# 3. Quellenbindung prüfen (jede source_id existiert und hat eine https-URL)
+python3 - <<'PY'
+import json, re, pathlib
+root = pathlib.Path('.')
+sources = json.loads((root/'data/sources.json').read_text())
+ids = {s['id'] for s in sources['sources']}
+assert all(s['url'].startswith('https://') for s in sources['sources'])
+used = set()
+for f in ['data/cost_model.json', 'data/route_variants.json', 'data/tsb_network.json']:
+    text = (root/f).read_text()
+    used |= set(re.findall(r'src_[0-9]{2}[a-z]?', text))
+for f in sorted((root/'docs').glob('*.md')):
+    used |= set(re.findall(r'src_[0-9]{2}[a-z]?', f.read_text()))
+html = (root/'index.html').read_text()
+used |= set(re.findall(r'data-source-id="([^"]+)"', html))
+used = {x for group in used for x in group.split(',')}
+missing = sorted(used - ids)
+print('Quellen verwendet:', len(used), '| fehlend:', missing)
+assert not missing
+PY
+
+# 4. HTTP-200-Test
+python3 -m http.server 8099 >/dev/null 2>&1 &
+SERVER_PID=$!
+sleep 1
+for p in index.html map.html css/paper.css css/style.css js/paper.js js/app.js js/simulation.js \
+         data/terminals.json data/highways.json data/baseline_infra.json data/tsb_network.json \
+         data/route_variants.json data/cost_model.json data/live_snapshot.json data/sources.json \
+         data/nuts2_prosperity.geojson docs/01_Konzept_und_Systemarchitektur.md \
+         docs/02_Europa_Netztopologie_und_Ausbaustufen.md docs/03_Konsortium_und_Governance.md \
+         docs/04_Simulation_und_Wohlstandsmodell.md docs/05_Detailplanung_und_Kostenmodell.md; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8099/$p")
+  printf '%s  %s\n' "$code" "$p"
+  test "$code" = "200" || { kill $SERVER_PID; exit 1; }
+done
+kill $SERVER_PID
+```
+
+## GitHub Pages & Live-Collector einrichten
+
+1. Neues Repository anlegen und Code pushen (siehe unten).
+2. Einmalig im Repository unter **Settings → Pages → Source** die Option **GitHub Actions** wählen.
+3. Für den stündlichen Live-Collector unter **Settings → Actions → General → Workflow permissions** „Read and write permissions“ erlauben (damit `live-data.yml` `data/live_snapshot.json` committen darf). Der Commit löst `pages.yml` aus; eine Endlosschleife entsteht nicht, weil `live-data.yml` nur auf `schedule` und `workflow_dispatch` reagiert.
+4. `reference_map.html` ist in `.gitignore` eingetragen und wird im Workflow `pages.yml` explizit nicht nach `_site/` kopiert.
+
+```bash
+# Repository initialisieren und pushen (GitHub CLI)
+git init -b main
+git add .
+git commit -m "feat: TSB Europa-Backbone – Paper, Karte, Simulation, Live-Daten und Kostenmodell"
+gh repo create tsb-europa-backbone --public --source=. --remote=origin --push
+
+# Alternativ mit bestehendem Remote:
+# git remote add origin https://github.com/<DEIN-GITHUB-USERNAME>/tsb-europa-backbone.git
+# git push -u origin main
+
+# Live-Collector einmal manuell testen (optional)
+gh workflow run live-data.yml
+gh run list --workflow=pages.yml --limit 3
+```
+
+## Daten- und Modellhinweise
+
+- **Referenzkarte:** `reference_map.html` (aus `TSB Europa Backbone Karte.html`) diente als Koordinaten- und Strukturquelle für Terminals, Autobahnen, Rauten und Stufen. Sie bleibt lokal erhalten, wird aber weder versioniert noch deployt.
+- **Kosten- und NKI-Werte:** `data/cost_model.json` trennt Primärquellen (`src_01`–`src_10`) und Modellannahmen (`src_11`–`src_17`). Die Detailplanung ist eine Planungs- und Sensitivitätsrechnung, keine Ausschreibung oder amtliche Prognose.
+- **Terminalkapazitäten:** `baseline_teu_day` und `max_teu_day` sind Planungsannahmen zur Backpressure-Simulation, keine offiziellen Terminalstatistiken.
+- **Live-Daten:** 13 deutsche Transit-Autobahnen (Autobahn-API, ohne Key); Auslandskorridore bleiben bei Dämpfungsfaktor 1,00. Bei API-Fehlern schreibt der Collector `status: "fallback"`.
+- **NUTS-2:** 279 Regionen in Kontinentaleuropa (Eurostat GISCO 2021, 1:20 Mio.) mit BIP/KKS aus `tgs00006` (Datenstand 2024, 226 Regionen mit EU-27-Wert); nicht-EU-Regionen ggf. ohne Vergleichswert.
+- **Basemaps:** ausschließlich Esri ArcGIS MapServer-Tiles (Dark Gray Canvas mit Reference-Labels als Standard, Light Gray Canvas, World Topo Map, World Street Map) – kein Carto, kein OSM-Tile-Server, kein API-Key.
+
+## Lizenz / Haftung
+
+Konzept- und Planungsarbeit für Diskussionszwecke. Externe Daten und Karten unterliegen den Bedingungen der jeweiligen Anbieter (Esri, Autobahn GmbH, Eurostat); Quellen siehe `data/sources.json` und Literaturverzeichnis in `index.html`.

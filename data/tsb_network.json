@@ -1,0 +1,950 @@
+{
+  "pilots": [
+    {
+      "id": "P1",
+      "step": 1,
+      "km": 150,
+      "name": "P1: Dresden-Friedrichstadt – Praha-Uhříněves",
+      "color": "#f43f5e",
+      "coords": [
+        [
+          51.058,
+          13.702
+        ],
+        [
+          50.8,
+          13.94
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ]
+    },
+    {
+      "id": "P4a",
+      "step": 1,
+      "km": 150,
+      "name": "P4a: Hamburg CTA – MegaHub Lehrte",
+      "color": "#fb923c",
+      "coords": [
+        [
+          53.524,
+          9.935
+        ],
+        [
+          52.95,
+          9.95
+        ],
+        [
+          52.374,
+          9.976
+        ]
+      ]
+    },
+    {
+      "id": "P4b",
+      "step": 1,
+      "km": 205,
+      "name": "P4b: Rotterdam Maasvlakte II – Duisburg Logport",
+      "color": "#fb923c",
+      "coords": [
+        [
+          51.957,
+          4.02
+        ],
+        [
+          51.9,
+          5.5
+        ],
+        [
+          51.404,
+          6.723
+        ]
+      ]
+    },
+    {
+      "id": "P2",
+      "step": 2,
+      "km": 280,
+      "name": "P2: GVZ Nürnberg/Feucht – Pilsen-Nýřany – Praha-Uhříněves",
+      "color": "#f43f5e",
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.55,
+          12.15
+        ],
+        [
+          49.713,
+          13.215
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ]
+    },
+    {
+      "id": "P3",
+      "step": 2,
+      "km": 200,
+      "name": "P3: GVZ Nürnberg/Feucht – DUSS Kornwestheim",
+      "color": "#fb7185",
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.14,
+          9.21
+        ],
+        [
+          48.859,
+          9.185
+        ]
+      ]
+    },
+    {
+      "id": "P9",
+      "step": 4,
+      "km": 245,
+      "name": "P9: WienCont – BILK Budapest",
+      "color": "#f43f5e",
+      "coords": [
+        [
+          48.165,
+          16.475
+        ],
+        [
+          48.172,
+          17.168
+        ],
+        [
+          47.375,
+          19.123
+        ]
+      ]
+    },
+    {
+      "id": "P6",
+      "step": 5,
+      "km": 340,
+      "name": "P6: Baltic Hub Gdańsk – Łódź-Olechów – Warszawa-Praga",
+      "color": "#fb923c",
+      "coords": [
+        [
+          54.396,
+          18.705
+        ],
+        [
+          51.738,
+          19.565
+        ],
+        [
+          52.275,
+          21.028
+        ]
+      ]
+    },
+    {
+      "id": "P7",
+      "step": 5,
+      "km": 780,
+      "name": "P7: Skandinavienkai (Lübeck) – GVZ Berlin Süd (Großbeeren) – Posen – Warszawa-Praga",
+      "color": "#f43f5e",
+      "coords": [
+        [
+          53.938,
+          10.855
+        ],
+        [
+          52.362,
+          13.307
+        ],
+        [
+          52.4,
+          16.92
+        ],
+        [
+          52.275,
+          21.028
+        ]
+      ]
+    },
+    {
+      "id": "P8",
+      "step": 7,
+      "km": 290,
+      "name": "P8: Quadrante Europa – Milano Melzo – SITO Orbassano",
+      "color": "#fb923c",
+      "coords": [
+        [
+          45.415,
+          10.945
+        ],
+        [
+          45.502,
+          9.423
+        ],
+        [
+          45.016,
+          7.568
+        ]
+      ]
+    },
+    {
+      "id": "P10",
+      "step": 7,
+      "km": 310,
+      "name": "P10: Lyon Vénissieux – SITO Orbassano (Westalpen)",
+      "color": "#f43f5e",
+      "coords": [
+        [
+          45.712,
+          4.845
+        ],
+        [
+          45.56,
+          5.91
+        ],
+        [
+          45.016,
+          7.568
+        ]
+      ]
+    },
+    {
+      "id": "P5",
+      "step": 8,
+      "km": 420,
+      "name": "P5: Barcelona BEST – Marseille-Fos 2XL (Pyrenäen)",
+      "color": "#f43f5e",
+      "coords": [
+        [
+          41.325,
+          2.155
+        ],
+        [
+          42.68,
+          2.89
+        ],
+        [
+          43.418,
+          4.868
+        ]
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "id": "Z1",
+      "step": 3,
+      "km": 1120,
+      "name": "Z1: Böhmische Raute",
+      "color": "#2ecc71",
+      "fillOpacity": 0,
+      "labelPos": [
+        49.45,
+        13.85
+      ],
+      "description": "Böhmische Raute: Nürnberg/Feucht – Dresden – Prag – Wien – Linz – Nürnberg/Feucht.",
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          51.058,
+          13.702
+        ],
+        [
+          50.032,
+          14.6
+        ],
+        [
+          48.165,
+          16.475
+        ],
+        [
+          48.316,
+          14.326
+        ],
+        [
+          49.386,
+          11.115
+        ]
+      ]
+    },
+    {
+      "id": "Z3",
+      "step": 4,
+      "km": 1450,
+      "name": "Z3: Hafen-Binnenland",
+      "color": "#a855f7",
+      "fillOpacity": 0,
+      "labelPos": [
+        51.3,
+        10.15
+      ],
+      "description": "Hafen-Binnenland: Duisburg Logport – Lehrte – Dresden – Frankfurt Ost – Duisburg Logport.",
+      "coords": [
+        [
+          51.404,
+          6.723
+        ],
+        [
+          52.374,
+          9.976
+        ],
+        [
+          51.058,
+          13.702
+        ],
+        [
+          50.112,
+          8.728
+        ],
+        [
+          51.404,
+          6.723
+        ]
+      ]
+    },
+    {
+      "id": "Z10",
+      "step": 4,
+      "km": 1240,
+      "name": "Z10: Donau-Adria",
+      "color": "#e879f9",
+      "fillOpacity": 0,
+      "labelPos": [
+        47.15,
+        16.05
+      ],
+      "description": "Donau-Adria: Wien – Budapest – Triest – Linz – Wien.",
+      "coords": [
+        [
+          48.165,
+          16.475
+        ],
+        [
+          47.375,
+          19.123
+        ],
+        [
+          45.636,
+          13.76
+        ],
+        [
+          48.316,
+          14.326
+        ],
+        [
+          48.165,
+          16.475
+        ]
+      ]
+    },
+    {
+      "id": "Z4",
+      "step": 6,
+      "km": 1320,
+      "name": "Z4: Nordost-Raute (Berlin)",
+      "color": "#84cc16",
+      "fillOpacity": 0,
+      "labelPos": [
+        51.55,
+        16.4
+      ],
+      "description": "Nordost-Raute: GVZ Berlin Süd – Warschau – Prag – Dresden – GVZ Berlin Süd.",
+      "coords": [
+        [
+          52.362,
+          13.307
+        ],
+        [
+          52.275,
+          21.028
+        ],
+        [
+          50.032,
+          14.6
+        ],
+        [
+          51.058,
+          13.702
+        ],
+        [
+          52.362,
+          13.307
+        ]
+      ]
+    },
+    {
+      "id": "Z9",
+      "step": 6,
+      "km": 1180,
+      "name": "Z9: Polen-Raute",
+      "color": "#facc15",
+      "fillOpacity": 0,
+      "labelPos": [
+        50.7,
+        18.65
+      ],
+      "description": "Polen-Raute: Warschau – Sławków – Brünn – Prag – Łódź – Warschau.",
+      "coords": [
+        [
+          52.275,
+          21.028
+        ],
+        [
+          50.292,
+          19.375
+        ],
+        [
+          49.162,
+          16.615
+        ],
+        [
+          50.032,
+          14.6
+        ],
+        [
+          51.738,
+          19.565
+        ],
+        [
+          52.275,
+          21.028
+        ]
+      ]
+    },
+    {
+      "id": "Z2",
+      "step": 7,
+      "km": 1380,
+      "name": "Z2: Rhein-Rhône",
+      "color": "#38bdf8",
+      "fillOpacity": 0,
+      "labelPos": [
+        48.15,
+        8.2
+      ],
+      "description": "Rhein-Rhône: Nürnberg/Feucht – Frankfurt Ost – Basel – Lyon – Stuttgart – Nürnberg/Feucht.",
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          50.112,
+          8.728
+        ],
+        [
+          47.59,
+          7.6
+        ],
+        [
+          45.712,
+          4.845
+        ],
+        [
+          48.859,
+          9.185
+        ],
+        [
+          49.386,
+          11.115
+        ]
+      ]
+    },
+    {
+      "id": "Z5",
+      "step": 7,
+      "km": 980,
+      "name": "Z5: Westalpen",
+      "color": "#f472b6",
+      "fillOpacity": 0,
+      "labelPos": [
+        46.2,
+        7.35
+      ],
+      "description": "Westalpen-Ringschluss: Basel – Lyon – Turin – Mailand – Basel.",
+      "coords": [
+        [
+          47.59,
+          7.6
+        ],
+        [
+          45.712,
+          4.845
+        ],
+        [
+          45.016,
+          7.568
+        ],
+        [
+          45.502,
+          9.423
+        ],
+        [
+          47.59,
+          7.6
+        ]
+      ]
+    },
+    {
+      "id": "Z6",
+      "step": 8,
+      "km": 2150,
+      "name": "Z6: Frankreich",
+      "color": "#fb923c",
+      "fillOpacity": 0,
+      "labelPos": [
+        46.3,
+        2.3
+      ],
+      "description": "Frankreich-Raute: Paris – Lyon – Marseille-Fos – Bordeaux – Paris.",
+      "coords": [
+        [
+          48.94,
+          2.285
+        ],
+        [
+          45.712,
+          4.845
+        ],
+        [
+          43.418,
+          4.868
+        ],
+        [
+          44.83,
+          -0.57
+        ],
+        [
+          48.94,
+          2.285
+        ]
+      ]
+    },
+    {
+      "id": "Z7",
+      "step": 8,
+      "km": 1650,
+      "name": "Z7: Iberien",
+      "color": "#ef4444",
+      "fillOpacity": 0,
+      "labelPos": [
+        39.6,
+        -1.8
+      ],
+      "description": "Iberien-Raute: Barcelona – Madrid – Algeciras – Valencia – Barcelona.",
+      "coords": [
+        [
+          41.325,
+          2.155
+        ],
+        [
+          40.406,
+          -3.588
+        ],
+        [
+          36.131,
+          -5.435
+        ],
+        [
+          39.448,
+          -0.315
+        ],
+        [
+          41.325,
+          2.155
+        ]
+      ]
+    },
+    {
+      "id": "Z8",
+      "step": 8,
+      "km": 1680,
+      "name": "Z8: Italien",
+      "color": "#2dd4bf",
+      "fillOpacity": 0,
+      "labelPos": [
+        43.5,
+        12.1
+      ],
+      "description": "Italien-Raute: Mailand – Verona – Triest – Neapel – Genua – Mailand.",
+      "coords": [
+        [
+          45.502,
+          9.423
+        ],
+        [
+          45.415,
+          10.945
+        ],
+        [
+          45.636,
+          13.76
+        ],
+        [
+          40.84,
+          14.285
+        ],
+        [
+          44.426,
+          8.789
+        ],
+        [
+          45.502,
+          9.423
+        ]
+      ]
+    }
+  ],
+  "crossBraces": [
+    {
+      "id": "B1",
+      "step": 5,
+      "km": 75,
+      "name": "TSB-Zubringer: Lübeck-Travemünde (Skandinavienkai) – Hamburg CTA",
+      "coords": [
+        [
+          53.938,
+          10.855
+        ],
+        [
+          53.524,
+          9.935
+        ]
+      ],
+      "note": "Nord-Zubringer statt Fehmarn-Ring: Fehmarnbelt bleibt strikt TEN-T-Schiene."
+    },
+    {
+      "id": "B2",
+      "step": 4,
+      "km": 195,
+      "name": "Stichleitung: Antwerpen Deurganckdok – Duisburg Logport",
+      "coords": [
+        [
+          51.287,
+          4.267
+        ],
+        [
+          51.404,
+          6.723
+        ]
+      ]
+    },
+    {
+      "id": "B3",
+      "step": 9,
+      "km": 1380,
+      "name": "Balkan-Ägäis-Achse: BILK Budapest – Beograd – Sofia – Piraeus PCT",
+      "coords": [
+        [
+          47.375,
+          19.123
+        ],
+        [
+          44.756,
+          20.388
+        ],
+        [
+          42.735,
+          23.225
+        ],
+        [
+          37.96,
+          23.595
+        ]
+      ]
+    },
+    {
+      "id": "B4",
+      "step": 9,
+      "km": 1120,
+      "name": "Schwarzmeer-Ringschluss: BILK Budapest – Constanța CSCT – Sofia-West",
+      "coords": [
+        [
+          47.375,
+          19.123
+        ],
+        [
+          44.105,
+          28.655
+        ],
+        [
+          42.735,
+          23.225
+        ]
+      ]
+    },
+    {
+      "id": "B5",
+      "step": 9,
+      "km": 430,
+      "name": "Querstrebe: Praha-Uhříněves – Brno Heršpice – Sławków",
+      "coords": [
+        [
+          50.032,
+          14.6
+        ],
+        [
+          49.162,
+          16.615
+        ],
+        [
+          50.292,
+          19.375
+        ]
+      ]
+    },
+    {
+      "id": "B6",
+      "step": 9,
+      "km": 350,
+      "name": "Querstrebe: Frankfurt Ost – MegaHub Lehrte",
+      "coords": [
+        [
+          50.112,
+          8.728
+        ],
+        [
+          52.374,
+          9.976
+        ]
+      ]
+    },
+    {
+      "id": "B7",
+      "step": 9,
+      "km": 170,
+      "name": "Querstrebe: GVZ Nürnberg/Feucht – München-Riem",
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          48.148,
+          11.685
+        ]
+      ]
+    },
+    {
+      "id": "B8",
+      "step": 9,
+      "km": 570,
+      "name": "Querstrebe: Gennevilliers (Paris) – Frankfurt Ost",
+      "coords": [
+        [
+          48.94,
+          2.285
+        ],
+        [
+          50.112,
+          8.728
+        ]
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "step": 0,
+      "year": 2026,
+      "shortYear": "2026",
+      "labelYear": "2026",
+      "title": "Ist-Zustand 2026 (ohne TSB-Backbone)",
+      "desc": "Alle 41 europäischen Güterumschlagplätze — von Rotterdam Maasvlakte II bis Bayernhafen Nürnberg / GVZ & Feucht — hängen im Binnenland am überlasteten LKW-Transit.",
+      "relief": "Noch keine TSB-Entlastung aktiv. Mega-Hubs pulsieren mit 72 px Warn-Rot unter extremem Staudruck.",
+      "bounds": [
+        [
+          36.0,
+          -5.8
+        ],
+        [
+          55.8,
+          29.2
+        ]
+      ]
+    },
+    {
+      "step": 1,
+      "year": 2028,
+      "shortYear": "28–30",
+      "labelYear": "2028–2030",
+      "title": "Erste Piloten: Erzgebirge & Nordsee-Hafenbrücken",
+      "desc": "Inbetriebnahme von P1 (DUSS Dresden-Friedrichstadt – Metrans Praha-Uhříněves), P4a (Hamburg CTA – MegaHub Lehrte) und P4b (Rotterdam Maasvlakte II – Duisburg Logport).",
+      "relief": "A17/D8 im Erzgebirge verliert sofort 70 % LKW-Transit; Maasvlakte II, Hamburg CTA und Duisburg Logport schalten auf grünen TSB-Puls (-35 % Radius).",
+      "bounds": [
+        [
+          49.5,
+          3.5
+        ],
+        [
+          54.2,
+          15.2
+        ]
+      ]
+    },
+    {
+      "step": 2,
+      "year": 2030,
+      "shortYear": "30–33",
+      "labelYear": "2030–2033",
+      "title": "Super-Knoten GVZ Nürnberg/Feucht: P2 & P3",
+      "desc": "P2 verbindet Bayernhafen Nürnberg / GVZ & Feucht über Pilsen-Nýřany mit Praha-Uhříněves; P3 bindet DUSS Kornwestheim (Stuttgart) direkt an.",
+      "relief": "Die A6/D5 und A6/A81 (Weinsberger Kreuz) stürzen von >120 % Kollaps-Auslastung auf flüssige <65 % ab.",
+      "bounds": [
+        [
+          48.2,
+          8.4
+        ],
+        [
+          50.6,
+          15.2
+        ]
+      ]
+    },
+    {
+      "step": 3,
+      "year": 2033,
+      "shortYear": "33–36",
+      "labelYear": "2033–2036",
+      "title": "Z1: Böhmische Raute (N-1-Ringschluss)",
+      "desc": "Ringschluss über Bayernhafen Nürnberg, Dresden-Friedrichstadt, Praha-Uhříněves, WienCont, Bratislava-ÚNS, Linz-Stadthafen und München-Riem.",
+      "relief": "A72/A9 und A3/A8/A1 Richtung Wien werden dauerhaft um über 60 % entlastet.",
+      "bounds": [
+        [
+          47.6,
+          10.2
+        ],
+        [
+          51.6,
+          17.6
+        ]
+      ]
+    },
+    {
+      "step": 4,
+      "year": 2036,
+      "shortYear": "36–39",
+      "labelYear": "2036–2039",
+      "title": "Z3 Hafen-Binnenland & Z10 Donau-Adria",
+      "desc": "Duisburg Logport, Antwerpen Deurganckdok, MegaHub Lehrte und Frankfurt Ost schließen Z3; WienCont, BILK Budapest (P9) und Porto di Trieste Molo VII bilden Z10.",
+      "relief": "Entlastung auf A2, A7, A4 und M1; Adria-Tiefwasserhafen Triest speist direkt ins zentraleuropäische Netz ein.",
+      "bounds": [
+        [
+          45.2,
+          4
+        ],
+        [
+          52.8,
+          19.8
+        ]
+      ]
+    },
+    {
+      "step": 5,
+      "year": 2039,
+      "shortYear": "39–42",
+      "labelYear": "2039–2042",
+      "title": "Nord-Zubringer Skandinavienkai & Baltic Hub Gdańsk",
+      "desc": "P7 führt vom Skandinavienkai (Lübeck-Travemünde) über den GVZ Berlin Süd (Großbeeren) und Posen nach Warszawa-Praga; der TSB-Zubringer verbindet Lübeck-Travemünde mit Hamburg CTA – ohne Fehmarn-Ring. P6 bindet Baltic Hub Gdańsk über Łódź-Olechów direkt an Warszawa-Praga an.",
+      "relief": "A2 (Berlin–Posen–Warschau) und S7/A1 (Gdańsk–Łódź–Warschau) werden massiv entlastet – Fehmarnbelt bleibt TEN-T-Schiene, keine Konkurrenz zu Ostsee-Fähren.",
+      "bounds": [
+        [
+          51.2,
+          9.2
+        ],
+        [
+          54.8,
+          22
+        ]
+      ]
+    },
+    {
+      "step": 6,
+      "year": 2042,
+      "shortYear": "42–45",
+      "labelYear": "2042–2045",
+      "title": "Z4 Nordost-Raute & Z9 Polen-Raute",
+      "desc": "GVZ Berlin Süd, Warszawa-Praga, Euroterminal Sławków (Kattowitz), Brno Heršpice und Praha-Uhříněves spannen zwei nahtlose Ost-Rauten auf.",
+      "relief": "Polens schwerste LKW-Korridore (A2, S7/A1, D1) sinken in den grünen Bereich.",
+      "bounds": [
+        [
+          49,
+          12.5
+        ],
+        [
+          53.2,
+          22
+        ]
+      ]
+    },
+    {
+      "step": 7,
+      "year": 2046,
+      "shortYear": "45–48",
+      "labelYear": "2045–2048",
+      "title": "Z2 Rhein-Rhône & Z5 Westalpen (P10 / P8)",
+      "desc": "Frankfurt Ost, DUSS Basel/Weil, Lyon Vénissieux, Interporto SITO Orbassano (Turin), Milano Melzo, Genova PSA Pra' und Quadrante Europa (Verona) schließen den Alpen-Westring.",
+      "relief": "A43/A32 (Lyon–Turin) und A5/A35 im Rheintal verlieren bis zu 70 % Transit-LKW.",
+      "bounds": [
+        [
+          44.2,
+          4
+        ],
+        [
+          50.6,
+          11.8
+        ]
+      ]
+    },
+    {
+      "step": 8,
+      "year": 2050,
+      "shortYear": "48–52",
+      "labelYear": "2048–2052",
+      "title": "Z6 Frankreich, Z7 Iberien (P5) & Z8 Italien",
+      "desc": "Port de Gennevilliers (Paris), Marseille-Fos 2XL, Barcelona BEST (P5 Pyrenäen-Brücke), Valencia CSP, Madrid Vicálvaro, Algeciras und Napoli/Nola treten dem Netz bei.",
+      "relief": "AP-7/A9 (Pyrenäen) und A1/A4 (Italien) wechseln auf Grün; der iberische Spurweitenbruch entfällt im TSB-Betrieb.",
+      "bounds": [
+        [
+          36,
+          -5.8
+        ],
+        [
+          49.5,
+          15.5
+        ]
+      ]
+    },
+    {
+      "step": 9,
+      "year": 2055,
+      "shortYear": "52–55",
+      "labelYear": "2052–2055",
+      "title": "Vollausbau Kettenhemd: Balkan-Ägäis & Querstreben",
+      "desc": "BILK Budapest, Beograd Makiš, Sofia-West, Port of Piraeus (PCT) und Constanța CSCT schließen Südosteuropa an; alle diagonalen Verdichtungs-Querstreben gehen ans Netz.",
+      "relief": "Alle 41 Umschlagplätze sind angeschlossen – im Vollausbau werden über 280.000 LKW/Tag von der Autobahn geholt (Simulationswert inkl. Rebound & Backpressure; Basismodell 326.000).",
+      "bounds": [
+        [
+          36.5,
+          -5.8
+        ],
+        [
+          55.8,
+          29
+        ]
+      ]
+    }
+  ]
+}

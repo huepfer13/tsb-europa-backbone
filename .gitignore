@@ -1,0 +1,10 @@
+# Lokale Referenzkarte (nicht Teil des Deployments; wird in pages.yml explizit ausgeschlossen)
+reference_map.html
+
+# Build-/Betriebsartefakte
+_site/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.tmp

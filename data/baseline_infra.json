@@ -1,0 +1,540 @@
+{
+  "policy": {
+    "role": "Bestand / Tabu-Layer",
+    "rule": "Keine Konkurrenz zu TEN-T-Schiene, Binnenwasserstraßen und Short Sea. TSB ergänzt als Landbrücke, Resilienz- und Entlastungs-Backbone."
+  },
+  "rail": [
+    {
+      "id": "R1",
+      "name": "Rhein-Alpen / NEAT (Gotthard)",
+      "corridor": "Rhein-Alpen",
+      "tabu": false,
+      "note": "TEN-T-Kernkorridor Rhein-Alpen inkl. NEAT/Gotthard: Rotterdam–Duisburg–Basel–Mailand–Genua. Bestandsschutz, keine TSB-Konkurrenz.",
+      "coords": [
+        [
+          51.957,
+          4.02
+        ],
+        [
+          51.404,
+          6.723
+        ],
+        [
+          47.59,
+          7.6
+        ],
+        [
+          45.502,
+          9.423
+        ],
+        [
+          44.426,
+          8.789
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "Skandinavien-Mittelmeer (Brenner)",
+      "corridor": "Skandinavien-Mittelmeer",
+      "tabu": false,
+      "note": "TEN-T-Kernkorridor Skandinavien–Mittelmeer über den Brenner: Hamburg–Hannover–München–Verona. TSB liefert nur Zuläufe und Entlastung.",
+      "coords": [
+        [
+          53.524,
+          9.935
+        ],
+        [
+          52.374,
+          9.976
+        ],
+        [
+          48.148,
+          11.685
+        ],
+        [
+          45.415,
+          10.945
+        ]
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "Fehmarnbelttunnel-Schiene (Bestand / Tabu)",
+      "corridor": "Fehmarnbelttunnel",
+      "tabu": true,
+      "note": "Bleibt strikt TEN-T-Schiene: kein TSB-Ring über den Belt. Die TSB-Nordarchitektur nutzt den Zubringer Lübeck-Travemünde–Hamburg CTA sowie Lübeck–Berlin–Posen–Warschau.",
+      "coords": [
+        [
+          53.524,
+          9.935
+        ],
+        [
+          53.938,
+          10.855
+        ],
+        [
+          54.45,
+          11.15
+        ],
+        [
+          55.676,
+          12.568
+        ],
+        [
+          55.605,
+          13.003
+        ]
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "Ostsee-Adria-Schiene",
+      "corridor": "Ostsee–Adria",
+      "tabu": false,
+      "note": "TEN-T-Kernkorridor Ostsee–Adria: Danzig–Sławków–Wien–Triest. TSB ergänzt als Landbrücke, ohne die Schiene zu ersetzen.",
+      "coords": [
+        [
+          54.396,
+          18.705
+        ],
+        [
+          50.292,
+          19.375
+        ],
+        [
+          48.165,
+          16.475
+        ],
+        [
+          45.636,
+          13.76
+        ]
+      ]
+    },
+    {
+      "id": "R5",
+      "name": "Nordsee-Ostsee-Schiene",
+      "corridor": "Nordsee–Ostsee",
+      "tabu": false,
+      "note": "TEN-T-Kernkorridor Nordsee–Ostsee: Rotterdam–Hannover–Berlin–Warschau.",
+      "coords": [
+        [
+          51.957,
+          4.02
+        ],
+        [
+          52.374,
+          9.976
+        ],
+        [
+          52.362,
+          13.307
+        ],
+        [
+          52.275,
+          21.028
+        ]
+      ]
+    },
+    {
+      "id": "R6",
+      "name": "Mittelmeer-Korridor (Schiene)",
+      "corridor": "Mittelmeer",
+      "tabu": false,
+      "note": "TEN-T-Kernkorridor Mittelmeer: Algeciras–Valencia–Barcelona–Lyon–Mailand–Budapest.",
+      "coords": [
+        [
+          36.131,
+          -5.435
+        ],
+        [
+          39.448,
+          -0.315
+        ],
+        [
+          41.325,
+          2.155
+        ],
+        [
+          45.712,
+          4.845
+        ],
+        [
+          45.502,
+          9.423
+        ],
+        [
+          47.375,
+          19.123
+        ]
+      ]
+    },
+    {
+      "id": "R7",
+      "name": "Orient / Ost-Mittelmeer-Schiene",
+      "corridor": "Orient / Ost-Mittelmeer",
+      "tabu": false,
+      "note": "TEN-T-Kernkorridor Orient/Ost-Mittelmeer: Wien–Budapest–Belgrad–Piräus.",
+      "coords": [
+        [
+          48.165,
+          16.475
+        ],
+        [
+          47.375,
+          19.123
+        ],
+        [
+          44.756,
+          20.388
+        ],
+        [
+          37.96,
+          23.595
+        ]
+      ]
+    }
+  ],
+  "waterways": [
+    {
+      "id": "W1",
+      "name": "Rhein",
+      "kind": "Fluss",
+      "coords": [
+        [
+          51.957,
+          4.02
+        ],
+        [
+          51.404,
+          6.723
+        ],
+        [
+          50.937,
+          6.96
+        ],
+        [
+          49.487,
+          8.466
+        ],
+        [
+          47.59,
+          7.6
+        ]
+      ],
+      "note": "Europas wichtigste Binnenwasserstraße; Kapazitätsgrenzen bei Niedrigwasser und Schleusenengpässen."
+    },
+    {
+      "id": "W2",
+      "name": "Donau (bis Constanța)",
+      "kind": "Fluss",
+      "coords": [
+        [
+          48.917,
+          11.873
+        ],
+        [
+          49.013,
+          12.101
+        ],
+        [
+          48.316,
+          14.326
+        ],
+        [
+          48.165,
+          16.475
+        ],
+        [
+          47.375,
+          19.123
+        ],
+        [
+          44.756,
+          20.388
+        ],
+        [
+          44.105,
+          28.655
+        ]
+      ],
+      "note": "Niedrigwasser-Risiko: saisonal schwankende Pegel und Frachtkapazitäten. TSB wirkt als ganzjährig verfügbare Landbrücke parallel zur Donau.",
+      "lowWaterRisk": true
+    },
+    {
+      "id": "W3",
+      "name": "Main & Main-Donau-Kanal",
+      "kind": "Kanal",
+      "coords": [
+        [
+          49.992,
+          8.247
+        ],
+        [
+          50.112,
+          8.728
+        ],
+        [
+          49.791,
+          9.953
+        ],
+        [
+          49.386,
+          11.115
+        ],
+        [
+          48.917,
+          11.873
+        ]
+      ],
+      "note": "Verbindet Rhein und Donau; TSB nutzt die Trasse als Orientierung, nicht als Ersatz."
+    },
+    {
+      "id": "W4",
+      "name": "Elbe",
+      "kind": "Fluss",
+      "coords": [
+        [
+          53.524,
+          9.935
+        ],
+        [
+          52.12,
+          11.627
+        ],
+        [
+          51.058,
+          13.702
+        ],
+        [
+          50.032,
+          14.6
+        ]
+      ],
+      "note": "Zubringer für Hamburg, Dresden und Prag; Niedrigwasserphasen möglich."
+    },
+    {
+      "id": "W5",
+      "name": "Mittellandkanal / DEK",
+      "kind": "Kanal",
+      "coords": [
+        [
+          51.404,
+          6.723
+        ],
+        [
+          51.96,
+          7.626
+        ],
+        [
+          52.374,
+          9.976
+        ],
+        [
+          52.12,
+          11.627
+        ],
+        [
+          52.362,
+          13.307
+        ]
+      ],
+      "note": "Ost-West-Kanalachse mit Anschluss an Elbe-Havel-Kanal und Berlin."
+    },
+    {
+      "id": "W6",
+      "name": "Mosel",
+      "kind": "Fluss",
+      "coords": [
+        [
+          50.356,
+          7.589
+        ],
+        [
+          49.749,
+          6.637
+        ],
+        [
+          49.119,
+          6.175
+        ],
+        [
+          48.692,
+          6.184
+        ]
+      ],
+      "note": "Rhein-Zubringer für Lothringen und Luxemburg."
+    },
+    {
+      "id": "W7",
+      "name": "Rhône & Saône",
+      "kind": "Fluss",
+      "coords": [
+        [
+          43.418,
+          4.868
+        ],
+        [
+          43.949,
+          4.805
+        ],
+        [
+          45.712,
+          4.845
+        ],
+        [
+          46.78,
+          4.853
+        ]
+      ],
+      "note": "Süd-Frankreich-Achse bis Marseille-Fos; TSB ergänzt den Rhein-Rhône-Korridor."
+    },
+    {
+      "id": "W8",
+      "name": "Seine",
+      "kind": "Fluss",
+      "coords": [
+        [
+          49.494,
+          0.107
+        ],
+        [
+          49.443,
+          1.099
+        ],
+        [
+          48.94,
+          2.285
+        ]
+      ],
+      "note": "Paris/Gennevilliers als Binnenhafen-Drehkreuz."
+    },
+    {
+      "id": "W9",
+      "name": "Po",
+      "kind": "Fluss",
+      "coords": [
+        [
+          45.22,
+          12.32
+        ],
+        [
+          44.838,
+          11.619
+        ],
+        [
+          45.052,
+          9.693
+        ]
+      ],
+      "note": "Norditalienische Wasserstraße mit Anbindung an Adria und Po-Ebene."
+    },
+    {
+      "id": "W10",
+      "name": "Oder & Gliwice-Kanal",
+      "kind": "Fluss/Kanal",
+      "coords": [
+        [
+          53.428,
+          14.552
+        ],
+        [
+          52.347,
+          14.55
+        ],
+        [
+          51.107,
+          17.038
+        ],
+        [
+          50.292,
+          19.375
+        ]
+      ],
+      "note": "Ost-West-Wasserstraße Richtung Schlesien; ergänzt die Polen-Raute."
+    }
+  ],
+  "shortSea": [
+    {
+      "id": "S1",
+      "name": "Short Sea: Nordsee–Ärmelkanal–Gibraltar–Mittelmeer",
+      "kind": "Short Sea",
+      "coords": [
+        [
+          51.957,
+          4.02
+        ],
+        [
+          48.4,
+          -5.4
+        ],
+        [
+          38.4,
+          -9.8
+        ],
+        [
+          36.131,
+          -5.435
+        ],
+        [
+          39.448,
+          -0.315
+        ],
+        [
+          41.325,
+          2.155
+        ],
+        [
+          43.418,
+          4.868
+        ],
+        [
+          44.426,
+          8.789
+        ]
+      ],
+      "note": "Maritime Autobahn entlang der Atlantik-/Mittelmeerküste; TSB entlastet nur die landseitigen Hafen-Hinterlandkorridore."
+    },
+    {
+      "id": "S2",
+      "name": "Short Sea: Ostsee (Lübeck–Danzig–Skandinavien)",
+      "kind": "Short Sea",
+      "coords": [
+        [
+          53.938,
+          10.855
+        ],
+        [
+          55.605,
+          13.003
+        ],
+        [
+          54.396,
+          18.705
+        ]
+      ],
+      "note": "Ostsee-Fähr- und RoRo-Achse; kein TSB-Ring über den Fehmarnbelt."
+    },
+    {
+      "id": "S3",
+      "name": "Short Sea: Adria–Ägäis (Triest–Piräus)",
+      "kind": "Short Sea",
+      "coords": [
+        [
+          45.636,
+          13.76
+        ],
+        [
+          41.2,
+          17
+        ],
+        [
+          37.96,
+          23.595
+        ]
+      ],
+      "note": "Adria–Ägäis-Seeweg als Südverlängerung der Balkan-Ägäis-Achse."
+    }
+  ]
+}
