@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T20:33:56Z",
+  "generated_at": "2026-12-26T01:11:38Z",
   "source": "Autobahn GmbH des Bundes – verkehr.autobahn.de (offene API, ohne Key)",
   "api_base": "https://verkehr.autobahn.de/o/autobahn",
   "attribution": "Autobahn GmbH des Bundes / verkehr.autobahn.de – offene Daten ohne API-Key",
@@ -42,7 +42,7 @@
     "roads_ok": 13,
     "roads_partial": 0,
     "roads_fallback": 0,
-    "roadworks_total": 677,
+    "roadworks_total": 679,
     "warnings_total": 0,
     "corridors_with_live_feed": 9
   },
@@ -194,13 +194,13 @@
     "A9": {
       "road": "A9",
       "status": "ok",
-      "roadworks_count": 31,
+      "roadworks_count": 33,
       "warnings_count": 0,
       "damping_factor": 0.9,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 31
+          "count": 33
         },
         "warnings": {
           "status": "ok",
@@ -318,7 +318,7 @@
         "A8",
         "A9"
       ],
-      "roadworks_count": 156,
+      "roadworks_count": 158,
       "warnings_count": 0,
       "damping_factor": 0.84
     },
@@ -430,7 +430,7 @@
         "A9",
         "A72"
       ],
-      "roadworks_count": 36,
+      "roadworks_count": 38,
       "warnings_count": 0,
       "damping_factor": 0.9
     },
@@ -445,7 +445,7 @@
   },
   "power_snapshot": {
     "schema_version": "1.0",
-    "generated_at": "2026-12-25T20:33:59Z",
+    "generated_at": "2026-12-26T01:11:41Z",
     "source": "Fraunhofer ISE Energy-Charts API (public_power, cbet) – offene Daten ohne API-Key",
     "api_base": "https://api.energy-charts.info",
     "attribution": "Fraunhofer ISE / Energy-Charts.info – öffentliche Stromerzeugungs- und Grenzhandelsdaten",
