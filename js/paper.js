@@ -71,7 +71,7 @@
   }
 
   function initToc() {
-    var sections = ['abstract', 'kapitel-1', 'kapitel-2', 'kapitel-3', 'kapitel-4', 'kapitel-5', 'kapitel-6', 'kapitel-7', 'kapitel-8', 'contact', 'quellen']
+    var sections = ['abstract', 'kapitel-1', 'kapitel-2', 'kapitel-3', 'kapitel-4', 'kapitel-5', 'kapitel-6', 'kapitel-7', 'kapitel-8', 'kapitel-9', 'contact', 'quellen']
       .map(function (id) { return document.getElementById(id); }).filter(Boolean);
     var links = $all('.toc a[href^="#"]');
     var bar = $('#readProgress');
@@ -450,6 +450,76 @@
     update();
   }
 
+
+  /* ------------------------------------------------------------------------
+     Inline figure lightbox / detail inspector
+     ------------------------------------------------------------------------ */
+  function initFigureLightbox() {
+    var dialog = $('#figureLightbox');
+    if (!dialog) return;
+    var stage = $('#figureLightboxStage', dialog);
+    var img = $('#figureLightboxImage', dialog);
+    var titleEl = $('#figureLightboxTitle', dialog);
+    var captionEl = $('#figureLightboxCaption', dialog);
+    var methodEl = $('#figureLightboxMethod', dialog);
+    var provEl = $('#figureLightboxProvenance', dialog);
+    var openLink = $('#figureLightboxOpen', dialog);
+    var zoomBtn = $('#figureLightboxZoom', dialog);
+    var closeBtn = $('#figureLightboxClose', dialog);
+    if (!img || !stage || !zoomBtn) return;
+
+    function setZoom(zoomed) {
+      if (stage) stage.classList.toggle('is-zoomed', !!zoomed);
+      zoomBtn.textContent = zoomed ? tr('lightbox_zoom_reset', '100 % anzeigen') : tr('lightbox_zoom', '150 % anzeigen');
+    }
+    function close() {
+      if (typeof dialog.close === 'function' && dialog.hasAttribute('open')) dialog.close();
+      else dialog.removeAttribute('open');
+      document.documentElement.classList.remove('lightbox-open');
+    }
+    function openFigure(fig) {
+      var figImg = fig.querySelector('img');
+      if (!figImg) return;
+      var src = figImg.currentSrc || figImg.getAttribute('src') || '';
+      var cap = fig.querySelector('figcaption');
+      var method = fig.querySelector('.table-note');
+      var heading = fig.querySelector('figcaption strong');
+      var label = heading ? heading.textContent.replace(/[—–-]+\s*$/, '').trim() : (fig.id || 'Abbildung');
+      if (titleEl) titleEl.textContent = figImg.alt || label;
+      img.src = src;
+      img.alt = figImg.alt || label;
+      if (captionEl) captionEl.innerHTML = cap ? cap.innerHTML : '';
+      if (methodEl) { methodEl.innerHTML = method ? method.innerHTML : ''; methodEl.style.display = method ? '' : 'none'; }
+      if (provEl) provEl.textContent = tr('lightbox_provenance', 'Provenance: deterministisch gerendert aus data/chart_series.json') + ' · ' + src;
+      if (openLink) openLink.href = src;
+      if (closeBtn) closeBtn.setAttribute('aria-label', tr('lightbox_close', 'Lightbox schließen'));
+      setZoom(false);
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.hasAttribute('open')) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+      document.documentElement.classList.add('lightbox-open');
+    }
+
+    $all('figure.paper-figure').forEach(function (fig) {
+      fig.addEventListener('click', function (ev) {
+        if (ev.target && (ev.target.tagName === 'A' || ev.target.tagName === 'BUTTON')) return;
+        openFigure(fig);
+      });
+      fig.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openFigure(fig); }
+      });
+    });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    zoomBtn.addEventListener('click', function () { setZoom(!stage.classList.contains('is-zoomed')); });
+    dialog.addEventListener('cancel', function (ev) { ev.preventDefault(); close(); });
+    dialog.addEventListener('click', function (ev) { if (ev.target === dialog) close(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && dialog.hasAttribute('open')) { ev.preventDefault(); close(); }
+    });
+  }
+
   /* ------------------------------------------------------------------------
      Start
      ------------------------------------------------------------------------ */
@@ -466,6 +536,7 @@
     initToc();
     initLazyFrames();
     initFigure4();
+    initFigureLightbox();
     if (window.TSBI18n && !init._hooked) { window.TSBI18n.onChange(refreshDynamic); init._hooked = true; }
 
     Promise.all([

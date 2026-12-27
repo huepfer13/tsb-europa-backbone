@@ -2,6 +2,18 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [v1.5.0] - 2026-12-27 (Nachhaltigkeits-LCA, Inline-Diagramme & Lightbox-Hotfix)
+
+### Added
+- **Nachhaltigkeits-/LCA-Kapitel `docs/09`:** 60-Jahres-Screening-LCA (DIN EN 15978, A1–A3/B2–B4/C1–C4) für TSB Standardbeton, TSB CEM III/B+RC+Elektrostahl, Autobahnausbau 6→8 Spuren und Schienen-NBS; Bodenversiegelung, Ressourcenbeschaffung/Kreislaufwirtschaft und verifizierte Zweit-Hub-Analyse (Sengenthal, Hamminkeln/Duisport, Gera/Leipzig, Oberrhein).
+- **SSOT `data/sustainability_lca.json` + `scripts/build_sustainability_lca.mjs --check`:** Jede Zahl mit `[Modellannahme]`, min/base/max-Bandbreite und Quellen-IDs; 8 neue verifizierte `sustainability_lca`-Quellen (58 Quellen, 31 cite_keys). CO₂-Amortisation für `highway_expansion_6_to_8` als `co2_payback_years: null` / N/A (kein Einspareffekt) geführt.
+- **Abb. 15 & 16:** `lca_60y_material_co2.svg` und `soil_sealing_comparison.svg`; Chart-Schema 1.4.0 (Kategorie `sustainability_lca`), 16 SVGs; die 14 bestehenden Chart-Inhalte bleiben datenseitig unverändert.
+- **Paper-Integration:** Kapitel 9 in `paper.html` inkl. Abb. 15/16, 8 neue Quellen im Quellenverzeichnis und `i18n/*/paper.json`; alle 16 Diagramme inline in den Fachkapiteln statt Grafik-Wand am Ende; kompaktes Abbildungsverzeichnis mit Anker-Links.
+- **UI-Hotfix:** SVG-Double-Escaping (`&amp;` → `&`) in `build_charts.mjs` behoben; CSS-Overflow/Overlap-Guards für `.paper-figure`; responsive `.mu-grid`; Klick-Lightbox in `js/paper.js` (Zoom 100/150 %, Provenance, „In neuem Tab öffnen“, ESC/Backdrop/×); Playwright-Layouttest `tests/paper_layout_smoke.mjs` für 1440×900 und 1920×1080.
+
+### Verified
+- `build_sustainability_lca --check`, `build_canonical_metrics --check`, `solve_game --check`, UMD-Driftcheck, 16 SVG-Charts, 92/92 Tests, `validate_i18n.py`, `check_provenance.py`, `check_semantic_consistency.py`, `paper_layout_smoke.mjs`, `game_smoke.mjs`, `director_smoke.mjs` – ALL EXIT 0.
+
 ## [v1.4.0] - 2026-12-27 (Strategische Pfadanalyse, SSOT & Director-Modus)
 
 ### Added

@@ -487,8 +487,81 @@ modulationSeries.push({
   points: rolloutPoints
 });
 
+
+// --- v1.5.0 sustainability LCA series (docs/09) ---
+const sustainability = read('data/sustainability_lca.json');
+const lcaScenarioOrder = ['tsb_standard_concrete', 'tsb_low_carbon', 'highway_expansion_6_to_8', 'rail_nbs_reference'];
+const lcaPoints = lcaScenarioOrder.map((id) => {
+  const sc = sustainability.scenarios[id];
+  const c = sustainability.computed.scenarios[id];
+  return {
+    x: id,
+    values: {
+      build_tco2e_per_km: rnd(c.build_tco2e_per_km.base, 2),
+      maintenance_tco2e_per_km: rnd(c.maintenance_tco2e_per_km.base, 2),
+      eol_tco2e_per_km: rnd(c.eol_tco2e_per_km.base, 2),
+      lifecycle_min_tco2e_per_km: rnd(c.lifecycle_tco2e_per_km.min, 2),
+      lifecycle_max_tco2e_per_km: rnd(c.lifecycle_tco2e_per_km.max, 2),
+      lifecycle_tco2e_per_km: rnd(c.lifecycle_tco2e_per_km.base, 2),
+      co2_payback_applicable: c.co2_payback_years ? 1 : 0,
+      ...(c.co2_payback_years ? { co2_payback_years: rnd(c.co2_payback_years.base, 2) } : {}),
+      concrete_t_per_km: rnd(c.concrete_t_per_km.base, 0),
+      asphalt_t_per_km: rnd(c.asphalt_t_per_km.base, 0),
+      steel_t_per_km: rnd(c.steel_t_per_km.base, 0)
+    }
+  };
+});
+modulationSeries.push({
+  series_id: 'lca_60y_material_co2',
+  category: 'sustainability_lca',
+  title_key: 'chart_mod_lca_material_co2_title',
+  x_param: 'scenario',
+  x_unit: 'id',
+  y_metrics: [
+    { key: 'build_tco2e_per_km', unit: 't CO2e/km', label_key: 'chart_metric_build_tco2e_per_km' },
+    { key: 'maintenance_tco2e_per_km', unit: 't CO2e/km', label_key: 'chart_metric_maintenance_tco2e_per_km' },
+    { key: 'eol_tco2e_per_km', unit: 't CO2e/km', label_key: 'chart_metric_eol_tco2e_per_km' },
+    { key: 'lifecycle_min_tco2e_per_km', unit: 't CO2e/km', label_key: 'chart_metric_lifecycle_tco2e_per_km' },
+    { key: 'lifecycle_max_tco2e_per_km', unit: 't CO2e/km', label_key: 'chart_metric_lifecycle_tco2e_per_km' },
+    { key: 'lifecycle_tco2e_per_km', unit: 't CO2e/km', label_key: 'chart_metric_lifecycle_tco2e_per_km' },
+    { key: 'co2_payback_years', unit: 'years', label_key: 'chart_metric_co2_payback_years' },
+    { key: 'co2_payback_applicable', unit: 'flag', label_key: 'chart_metric_co2_payback_applicable' },
+    { key: 'concrete_t_per_km', unit: 't/km', label_key: 'chart_metric_concrete_t_per_km' },
+    { key: 'asphalt_t_per_km', unit: 't/km', label_key: 'chart_metric_asphalt_t_per_km' },
+    { key: 'steel_t_per_km', unit: 't/km', label_key: 'chart_metric_steel_t_per_km' }
+  ],
+  points: lcaPoints
+});
+const sealingOrder = ['tsb_elevated', 'highway_expansion_6_to_8', 'rail_nbs_reference'];
+const sealingPoints = sealingOrder.map((id) => {
+  const c = sustainability.computed.soil_sealing[id];
+  return {
+    x: id,
+    values: {
+      full_sealed_m2_per_km: rnd(c.full_sealed_m2_per_km.base, 0),
+      partial_sealed_m2_per_km: rnd(c.partial_sealed_m2_per_km.base, 0),
+      overbuilt_unsealed_m2_per_km: rnd(c.overbuilt_unsealed_m2_per_km.base, 0),
+      total_corridor_m2_per_km: rnd(c.total_corridor_m2_per_km.base, 0)
+    }
+  };
+});
+modulationSeries.push({
+  series_id: 'soil_sealing_comparison',
+  category: 'sustainability_lca',
+  title_key: 'chart_mod_soil_sealing_title',
+  x_param: 'scenario',
+  x_unit: 'id',
+  y_metrics: [
+    { key: 'full_sealed_m2_per_km', unit: 'm2/km', label_key: 'chart_metric_full_sealed_m2_per_km' },
+    { key: 'partial_sealed_m2_per_km', unit: 'm2/km', label_key: 'chart_metric_partial_sealed_m2_per_km' },
+    { key: 'overbuilt_unsealed_m2_per_km', unit: 'm2/km', label_key: 'chart_metric_overbuilt_unsealed_m2_per_km' },
+    { key: 'total_corridor_m2_per_km', unit: 'm2/km', label_key: 'chart_metric_total_corridor_m2_per_km' }
+  ],
+  points: sealingPoints
+});
+
 const chartSeries = {
-  schema_version: '1.3.1',
+  schema_version: '1.4.0',
   provenance: {
     generated_at_utc: process.env.SOURCE_DATE_UTC || '2026-12-27T00:00:00Z',
     git_commit: commitSha,
@@ -507,7 +580,8 @@ const chartSeries = {
       'js/power_core.mjs',
       'js/power_simulation.js',
       'data/game_runs.json',
-      'data/game_pareto.json'
+      'data/game_pareto.json',
+      'data/sustainability_lca.json'
     ]
   },
   model_evolution: modelEvolution,
@@ -519,9 +593,9 @@ const outPath = path.join(ROOT, 'data/chart_series.json');
 if (process.argv.includes('--check')) {
   const cur = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : null;
   if (cur !== text) { console.error('FEHLER: data/chart_series.json weicht von kanonischer Generierung ab'); process.exit(1); }
-  console.log('OK: data/chart_series.json (schema 1.3.1) deterministisch (--check)');
+  console.log('OK: data/chart_series.json (schema 1.4.0) deterministisch (--check)');
 } else {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, text);
-  console.log(`OK: data/chart_series.json (schema 1.3.1, sha256 ${crypto.createHash('sha256').update(text).digest('hex')})`);
+  console.log(`OK: data/chart_series.json (schema 1.4.0, sha256 ${crypto.createHash('sha256').update(text).digest('hex')})`);
 }

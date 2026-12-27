@@ -47,6 +47,7 @@ jobs:
           node --check js/paper.js
           node --check scripts/build_power_umd.mjs
           node --check scripts/solve_game.mjs
+          node --check scripts/build_sustainability_lca.mjs
           node --check scripts/compile_storyboard.mjs
           node --check scripts/render_storyboard.mjs
           node --check tests/simulation.test.mjs
@@ -54,6 +55,7 @@ jobs:
           node --check tests/cooperative_model.test.mjs
           node --check tests/game_engine.test.mjs
           node --check tests/director_smoke.mjs
+          node --check tests/paper_layout_smoke.mjs
 
       - name: UMD-Adapter-Drift prüfen (Single Source of Truth)
         run: node scripts/build_power_umd.mjs --check
@@ -75,6 +77,7 @@ jobs:
           node --test tests/game_engine.test.mjs
           node scripts/solve_game.mjs --objective pareto --check
           node scripts/build_canonical_metrics.mjs --check
+          node scripts/build_sustainability_lca.mjs --check
 
       - name: M2-Stromkern Tests (Diskontsatz 1,8 %)
         env:
@@ -269,7 +272,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: game-smoke-failure-screenshot
-          path: artifacts/game-smoke-failure.png
+          path: |
+            artifacts/game-smoke-failure.png
+            artifacts/paper-layout-smoke-failure.png
           if-no-files-found: ignore
           retention-days: 7
 

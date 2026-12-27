@@ -1,0 +1,856 @@
+{
+  "assumption_note": "Alle Material-, Emissions- und Flächenwerte sind Screening-Annahmen mit offengelegter Bandbreite (min/base/max). Generische ÖKOBAUDAT-/UBA-Faktoren und BASt-/RQ36-Querschnittsdaten rahmen die Bandbreiten ein; eine baugrund- und werkbezogene EPD bleibt Prüfvorbehalt.",
+  "computed": {
+    "context": {
+      "annual_saved_lkw_co2_t_per_km": 1451.52,
+      "corridor_length_km": 150,
+      "p1_co2_saved_t_per_year": 217728,
+      "source": "data/cost_model.json#computed_results.p1_reference_default"
+    },
+    "scenarios": {
+      "highway_expansion_6_to_8": {
+        "asphalt_t_per_km": {
+          "base": 14000,
+          "max": 16500,
+          "min": 11500
+        },
+        "build_tco2e_per_km": {
+          "base": 1500,
+          "max": 2535,
+          "min": 825
+        },
+        "co2_payback_applicable": false,
+        "co2_payback_years": null,
+        "concrete_t_per_km": {
+          "base": 6700,
+          "max": 8700,
+          "min": 4800
+        },
+        "eol_tco2e_per_km": {
+          "base": 600,
+          "max": 1000,
+          "min": 300
+        },
+        "lifecycle_tco2e_per_km": {
+          "base": 3195,
+          "max": 5431,
+          "min": 1704
+        },
+        "maintenance_tco2e_per_km": {
+          "base": 1095,
+          "max": 1896,
+          "min": 579
+        },
+        "steel_t_per_km": {
+          "base": 700,
+          "max": 1050,
+          "min": 450
+        }
+      },
+      "rail_nbs_reference": {
+        "asphalt_t_per_km": {
+          "base": 0,
+          "max": 0,
+          "min": 0
+        },
+        "build_tco2e_per_km": {
+          "base": 5270,
+          "max": 8550,
+          "min": 2970
+        },
+        "co2_payback_applicable": true,
+        "co2_payback_years": {
+          "base": 4.9,
+          "max": 8.17,
+          "min": 2.69
+        },
+        "concrete_t_per_km": {
+          "base": 15000,
+          "max": 19500,
+          "min": 11000
+        },
+        "eol_tco2e_per_km": {
+          "base": 800,
+          "max": 1400,
+          "min": 400
+        },
+        "lifecycle_tco2e_per_km": {
+          "base": 7110,
+          "max": 11855,
+          "min": 3905
+        },
+        "maintenance_tco2e_per_km": {
+          "base": 1040,
+          "max": 1905,
+          "min": 535
+        },
+        "steel_t_per_km": {
+          "base": 2600,
+          "max": 3600,
+          "min": 1750
+        }
+      },
+      "tsb_low_carbon": {
+        "asphalt_t_per_km": {
+          "base": 0,
+          "max": 0,
+          "min": 0
+        },
+        "build_tco2e_per_km": {
+          "base": 1062.5,
+          "max": 1882.5,
+          "min": 585
+        },
+        "co2_payback_applicable": true,
+        "co2_payback_years": {
+          "base": 0.9,
+          "max": 1.67,
+          "min": 0.47
+        },
+        "concrete_t_per_km": {
+          "base": 9400,
+          "max": 12000,
+          "min": 7000
+        },
+        "eol_tco2e_per_km": {
+          "base": 120,
+          "max": 250,
+          "min": 50
+        },
+        "lifecycle_tco2e_per_km": {
+          "base": 1301,
+          "max": 2422,
+          "min": 680
+        },
+        "maintenance_tco2e_per_km": {
+          "base": 118.5,
+          "max": 289.5,
+          "min": 45
+        },
+        "steel_t_per_km": {
+          "base": 950,
+          "max": 1280,
+          "min": 700
+        }
+      },
+      "tsb_standard_concrete": {
+        "asphalt_t_per_km": {
+          "base": 0,
+          "max": 0,
+          "min": 0
+        },
+        "build_tco2e_per_km": {
+          "base": 2422.5,
+          "max": 3785,
+          "min": 1495
+        },
+        "co2_payback_applicable": true,
+        "co2_payback_years": {
+          "base": 2.06,
+          "max": 3.39,
+          "min": 1.19
+        },
+        "concrete_t_per_km": {
+          "base": 9400,
+          "max": 12000,
+          "min": 7000
+        },
+        "eol_tco2e_per_km": {
+          "base": 250,
+          "max": 500,
+          "min": 100
+        },
+        "lifecycle_tco2e_per_km": {
+          "base": 2984.5,
+          "max": 4920,
+          "min": 1725
+        },
+        "maintenance_tco2e_per_km": {
+          "base": 312,
+          "max": 635,
+          "min": 130
+        },
+        "steel_t_per_km": {
+          "base": 970,
+          "max": 1300,
+          "min": 710
+        }
+      }
+    },
+    "soil_sealing": {
+      "highway_expansion_6_to_8": {
+        "full_sealed_m2_per_km": {
+          "base": 32000,
+          "max": 36500,
+          "min": 29000
+        },
+        "overbuilt_unsealed_m2_per_km": {
+          "base": 2500,
+          "max": 4000,
+          "min": 1500
+        },
+        "partial_sealed_m2_per_km": {
+          "base": 2500,
+          "max": 3500,
+          "min": 1500
+        },
+        "total_corridor_m2_per_km": {
+          "base": 37000,
+          "max": 44000,
+          "min": 32000
+        }
+      },
+      "rail_nbs_reference": {
+        "full_sealed_m2_per_km": {
+          "base": 1500,
+          "max": 3000,
+          "min": 500
+        },
+        "overbuilt_unsealed_m2_per_km": {
+          "base": 6000,
+          "max": 9000,
+          "min": 4000
+        },
+        "partial_sealed_m2_per_km": {
+          "base": 12000,
+          "max": 16000,
+          "min": 8000
+        },
+        "total_corridor_m2_per_km": {
+          "base": 19500,
+          "max": 28000,
+          "min": 12500
+        }
+      },
+      "tsb_elevated": {
+        "full_sealed_m2_per_km": {
+          "base": 320,
+          "max": 500,
+          "min": 180
+        },
+        "overbuilt_unsealed_m2_per_km": {
+          "base": 3800,
+          "max": 4800,
+          "min": 3000
+        },
+        "partial_sealed_m2_per_km": {
+          "base": 150,
+          "max": 250,
+          "min": 80
+        },
+        "total_corridor_m2_per_km": {
+          "base": 4270,
+          "max": 5550,
+          "min": 3260
+        }
+      }
+    }
+  },
+  "emission_profiles": {
+    "low_carbon": {
+      "asphalt_tco2e_per_t": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 0.045,
+        "max": 0.06,
+        "min": 0.03,
+        "source_ids": [
+          "src_oekobaudat",
+          "src_din_en_15978",
+          "src_uba_emissionsfaktoren"
+        ]
+      },
+      "concrete_tco2e_per_t": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 0.065,
+        "max": 0.085,
+        "min": 0.05,
+        "source_ids": [
+          "src_oekobaudat",
+          "src_din_en_15978",
+          "src_uba_emissionsfaktoren"
+        ]
+      },
+      "status": "[Modellannahme] Klinkerarmer Beton (CEM III/B + RC-Gesteinskörnung) und grüner Elektrostahl; Logistik per Bahn/Schiff.",
+      "steel_tco2e_per_t": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 0.6,
+        "max": 0.9,
+        "min": 0.4,
+        "source_ids": [
+          "src_oekobaudat",
+          "src_din_en_15978",
+          "src_uba_emissionsfaktoren"
+        ]
+      }
+    },
+    "standard": {
+      "asphalt_tco2e_per_t": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 0.045,
+        "max": 0.06,
+        "min": 0.03,
+        "source_ids": [
+          "src_oekobaudat",
+          "src_din_en_15978",
+          "src_uba_emissionsfaktoren"
+        ]
+      },
+      "concrete_tco2e_per_t": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 0.1,
+        "max": 0.13,
+        "min": 0.08,
+        "source_ids": [
+          "src_oekobaudat",
+          "src_din_en_15978",
+          "src_uba_emissionsfaktoren"
+        ]
+      },
+      "status": "[Modellannahme] Konventionelle Baustoffmischung (CEM I/Portlandzement, konventioneller Stahl, konventioneller Asphalt).",
+      "steel_tco2e_per_t": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 1.85,
+        "max": 2.2,
+        "min": 1.5,
+        "source_ids": [
+          "src_oekobaudat",
+          "src_din_en_15978",
+          "src_uba_emissionsfaktoren"
+        ]
+      }
+    }
+  },
+  "hub_screening": [
+    {
+      "name": "Sengenthal / Baulos 0 (Nukleus Bayern)",
+      "operator": "Max Bögl / Projektkonsortium",
+      "screening": "Pilot-Nukleus Nr. 1 kraft Werkstandort, Teststrecke, Autobahnnahe A3/A6 und Nähe zu Nürnberg/Regensburg; physische Trassierung und Genehmigungen offen.",
+      "site_key": "sengenthal_baulos0",
+      "verified_location": "Max-Bögl-Standort Sengenthal; bestehende 860-m-Teststrecke und Vor-Kopf-Bau sind Projektangaben/Modellannahmen.",
+      "verified_location_source_ids": [
+        "src_maxboegl_standorte"
+      ]
+    },
+    {
+      "name": "Niederrhein / Ruhrgebiet (Hamminkeln – Duisport, A3/A40)",
+      "operator": "Max Bögl / duisport",
+      "screening": "Stärkster Zweit-Hub-Kandidat mit Werkstandort und Binnenhafen im dicht belasteten Korridor; hohe Siedlungsdichte und Genehmigungshürden bleiben offen.",
+      "site_key": "hamminkeln_duisport",
+      "verified_location": "Offizieller Max-Bögl-Standort Hamminkeln und Duisport-Hafenstandort sind belegt; Gleisanschluss, Schiffsanbindung und freie Werkkapazitäten sind standortspezifisch zu prüfen.",
+      "verified_location_source_ids": [
+        "src_maxboegl_standorte",
+        "src_duisport_hafen"
+      ]
+    },
+    {
+      "name": "Mitteldeutschland (Gera – Leipzig/Halle, A9/A4)",
+      "operator": "Max Bögl",
+      "screening": "Ausbau-Hub für Ost-West/Nord-Süd-Verbindungen mit geringerer Siedlungsdichte als das Ruhrgebiet; unmittelbare Hafen-Tonnage nicht belegt.",
+      "site_key": "gera_leipzig",
+      "verified_location": "Offizielle Max-Bögl-Standorte Gera und Leipzig sind belegt; Hafen-/Schienanbindung und Werkkapazitäten sind standortspezifisch zu prüfen.",
+      "verified_location_source_ids": [
+        "src_maxboegl_standorte"
+      ]
+    },
+    {
+      "name": "Oberrhein / Rhein-Main (Mannheim – Ludwigshafen – Frankfurt, A5/A67)",
+      "operator": "Partnerwerk / mobile Feldfabrik erforderlich",
+      "screening": "Hoher Frachtnutzen im Nord-Süd-Transit, aber ohne eigenes TSB-Werk und mit hohen Genehmigungshürden im Ballungsraum; nur als späterer Partnerschafts-Hub zu prüfen.",
+      "site_key": "oberrhein_rheinmain",
+      "verified_location": "Kein Max-Bögl-Fertigteilwerk am Oberrhein in der offiziellen Standortliste; ein Partnerwerk oder eine mobile Feldfabrik wäre erforderlich; Hafen- und Zementstandorte am Rhein sind gesondert zu belegen.",
+      "verified_location_source_ids": [
+        "src_maxboegl_standorte"
+      ]
+    }
+  ],
+  "provenance": {
+    "base_version": "v1.4.0",
+    "generated_by": "scripts/build_sustainability_lca.mjs",
+    "status": "[Modellannahme] Deterministische Screening-LCA nach Modulstruktur DIN EN 15978 (A1–A3, B2–B4, C1–C4); keine zertifizierte projektspezifische EPD nach DIN EN 15804 und kein Grundwassermodell.",
+    "version": "v1.5.0"
+  },
+  "scenarios": {
+    "highway_expansion_6_to_8": {
+      "c1_c4_net_tco2e_per_km": {
+        "assumption": "[Modellannahme] Rückbau/Entsorgung von Asphalt, Beton und Brücken (C1–C4).",
+        "base": 600,
+        "max": 1000,
+        "min": 300,
+        "source_ids": [
+          "src_oekobaudat",
+          "src_bast_vierte_potenz"
+        ]
+      },
+      "co2_payback_applicable": false,
+      "co2_payback_note": "N/A (kein Einspareffekt): Ein Autobahnausbau spart keine LKW-Emissionen ein.",
+      "emission_profile": "standard",
+      "label_key": "lca_scenario_highway_expansion",
+      "phases": {
+        "a1_a3": {
+          "asphalt_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 5500,
+            "max": 6500,
+            "min": 4500,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          },
+          "concrete_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 4200,
+            "max": 5500,
+            "min": 3000,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          },
+          "status": "[Modellannahme] Lebenszyklus-Materialmengen je km (Screening-Bandbreite, keine projektbezogene EPD).",
+          "steel_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 450,
+            "max": 650,
+            "min": 300,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          }
+        },
+        "b2_b4": {
+          "asphalt_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 8500,
+            "max": 10000,
+            "min": 7000,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          },
+          "concrete_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 2500,
+            "max": 3200,
+            "min": 1800,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          },
+          "status": "[Modellannahme] Lebenszyklus-Materialmengen je km (Screening-Bandbreite, keine projektbezogene EPD).",
+          "steel_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 250,
+            "max": 400,
+            "min": 150,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          }
+        }
+      },
+      "source_ids": [
+        "src_rq36_querschnitt",
+        "src_bast_vierte_potenz",
+        "src_06",
+        "src_oekobaudat"
+      ],
+      "status": "[Modellannahme] Autobahnausbau 6→8 Spuren inkl. Brückenanteil und zwei Grundhafterneuerungen über 60 Jahre (BASt-Vierte-Potenz-Rahmen)."
+    },
+    "rail_nbs_reference": {
+      "c1_c4_net_tco2e_per_km": {
+        "assumption": "[Modellannahme] Rückbau/Recycling von Tunnel-, Gleis- und Schotterbauwerken (C1–C4).",
+        "base": 800,
+        "max": 1400,
+        "min": 400,
+        "source_ids": [
+          "src_oekobaudat"
+        ]
+      },
+      "co2_payback_applicable": true,
+      "emission_profile": "standard",
+      "label_key": "lca_scenario_rail_nbs",
+      "phases": {
+        "a1_a3": {
+          "asphalt_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 0,
+            "max": 0,
+            "min": 0,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          },
+          "concrete_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 12000,
+            "max": 15000,
+            "min": 9000,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          },
+          "status": "[Modellannahme] Lebenszyklus-Materialmengen je km (Screening-Bandbreite, keine projektbezogene EPD).",
+          "steel_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 2200,
+            "max": 3000,
+            "min": 1500,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          }
+        },
+        "b2_b4": {
+          "asphalt_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 0,
+            "max": 0,
+            "min": 0,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          },
+          "concrete_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 3000,
+            "max": 4500,
+            "min": 2000,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          },
+          "status": "[Modellannahme] Lebenszyklus-Materialmengen je km (Screening-Bandbreite, keine projektbezogene EPD).",
+          "steel_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 400,
+            "max": 600,
+            "min": 250,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          }
+        }
+      },
+      "source_ids": [
+        "src_oekobaudat",
+        "src_din_en_15978",
+        "src_04"
+      ],
+      "status": "[Modellannahme] Konventionelle Schienen-NBS inkl. Tunnel-/Schotteranteil, 60-Jahres-Erhaltung und Rückbau."
+    },
+    "tsb_low_carbon": {
+      "c1_c4_net_tco2e_per_km": {
+        "assumption": "[Modellannahme] Verbesserte sortenreine Rückbaufähigkeit und RC-Gesteinskörnung (C1–C4).",
+        "base": 120,
+        "max": 250,
+        "min": 50,
+        "source_ids": [
+          "src_oekobaudat",
+          "src_din_en_15978"
+        ]
+      },
+      "co2_payback_applicable": true,
+      "emission_profile": "low_carbon",
+      "label_key": "lca_scenario_tsb_low_carbon",
+      "phases": {
+        "a1_a3": {
+          "asphalt_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 0,
+            "max": 0,
+            "min": 0,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          },
+          "concrete_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 8500,
+            "max": 10500,
+            "min": 6500,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          },
+          "status": "[Modellannahme] Lebenszyklus-Materialmengen je km (Screening-Bandbreite, keine projektbezogene EPD).",
+          "steel_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 850,
+            "max": 1100,
+            "min": 650,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          }
+        },
+        "b2_b4": {
+          "asphalt_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 0,
+            "max": 0,
+            "min": 0,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          },
+          "concrete_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 900,
+            "max": 1500,
+            "min": 500,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          },
+          "status": "[Modellannahme] Lebenszyklus-Materialmengen je km (Screening-Bandbreite, keine projektbezogene EPD).",
+          "steel_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 100,
+            "max": 180,
+            "min": 50,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          }
+        }
+      },
+      "source_ids": [
+        "src_oekobaudat",
+        "src_din_en_15978",
+        "src_maxboegl_standorte"
+      ],
+      "status": "[Modellannahme] TSB-Fahrweg mit CEM III/B, RC-Gesteinskörnung, Elektrostahl und Bahn-/Schiff-Zulauf."
+    },
+    "tsb_standard_concrete": {
+      "c1_c4_net_tco2e_per_km": {
+        "assumption": "[Modellannahme] Netto-Rückbau-/Recyclinglast inkl. Transport und Sortierung (C1–C4).",
+        "base": 250,
+        "max": 500,
+        "min": 100,
+        "source_ids": [
+          "src_oekobaudat",
+          "src_din_en_15978"
+        ]
+      },
+      "co2_payback_applicable": true,
+      "emission_profile": "standard",
+      "label_key": "lca_scenario_tsb_standard",
+      "phases": {
+        "a1_a3": {
+          "asphalt_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 0,
+            "max": 0,
+            "min": 0,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          },
+          "concrete_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 8500,
+            "max": 10500,
+            "min": 6500,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          },
+          "status": "[Modellannahme] Lebenszyklus-Materialmengen je km (Screening-Bandbreite, keine projektbezogene EPD).",
+          "steel_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 850,
+            "max": 1100,
+            "min": 650,
+            "source_ids": [
+              "src_oekobaudat",
+              "src_din_en_15978",
+              "src_uba_emissionsfaktoren"
+            ]
+          }
+        },
+        "b2_b4": {
+          "asphalt_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 0,
+            "max": 0,
+            "min": 0,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          },
+          "concrete_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 900,
+            "max": 1500,
+            "min": 500,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          },
+          "status": "[Modellannahme] Lebenszyklus-Materialmengen je km (Screening-Bandbreite, keine projektbezogene EPD).",
+          "steel_t_per_km": {
+            "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+            "base": 120,
+            "max": 200,
+            "min": 60,
+            "source_ids": [
+              "src_bast_vierte_potenz",
+              "src_oekobaudat"
+            ]
+          }
+        }
+      },
+      "source_ids": [
+        "src_oekobaudat",
+        "src_din_en_15978",
+        "src_bast_vierte_potenz"
+      ],
+      "status": "[Modellannahme] Aufgeständerter TSB-Fahrweg (Standardbeton/Stahl), 60 Jahre inkl. modulierbarer Instandsetzung und Rückbau."
+    }
+  },
+  "schema_version": "1.0.0",
+  "soil_sealing": {
+    "highway_expansion_6_to_8": {
+      "full_sealed_m2_per_km": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 32000,
+        "max": 36500,
+        "min": 29000,
+        "source_ids": [
+          "src_rq36_querschnitt",
+          "src_uba_bodenversiegelung"
+        ]
+      },
+      "label_key": "lca_sealing_highway",
+      "overbuilt_unsealed_m2_per_km": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 2500,
+        "max": 4000,
+        "min": 1500,
+        "source_ids": [
+          "src_rq36_querschnitt",
+          "src_uba_bodenversiegelung"
+        ]
+      },
+      "partial_sealed_m2_per_km": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 2500,
+        "max": 3500,
+        "min": 1500,
+        "source_ids": [
+          "src_rq36_querschnitt",
+          "src_uba_bodenversiegelung"
+        ]
+      },
+      "source_ids": [
+        "src_rq36_querschnitt",
+        "src_uba_bodenversiegelung"
+      ],
+      "status": "[Modellannahme] Autobahn-Regelquerschnitt RQ 36/RQ 43,5 mit befestigter Fahrbahn, Bankett, Entwässerung und Böschungsflächen."
+    },
+    "rail_nbs_reference": {
+      "full_sealed_m2_per_km": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 1500,
+        "max": 3000,
+        "min": 500,
+        "source_ids": [
+          "src_uba_bodenversiegelung"
+        ]
+      },
+      "label_key": "lca_sealing_rail",
+      "overbuilt_unsealed_m2_per_km": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 6000,
+        "max": 9000,
+        "min": 4000,
+        "source_ids": [
+          "src_uba_bodenversiegelung"
+        ]
+      },
+      "partial_sealed_m2_per_km": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 12000,
+        "max": 16000,
+        "min": 8000,
+        "source_ids": [
+          "src_uba_bodenversiegelung"
+        ]
+      },
+      "source_ids": [
+        "src_uba_bodenversiegelung"
+      ],
+      "status": "[Modellannahme] Konventionelle Schienen-NBS inkl. Schotterbett, Tunnelportalen und Bahnseitenflächen."
+    },
+    "tsb_elevated": {
+      "full_sealed_m2_per_km": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 320,
+        "max": 500,
+        "min": 180,
+        "source_ids": [
+          "src_rq36_querschnitt",
+          "src_uba_bodenversiegelung"
+        ]
+      },
+      "label_key": "lca_sealing_tsb_elevated",
+      "overbuilt_unsealed_m2_per_km": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 3800,
+        "max": 4800,
+        "min": 3000,
+        "source_ids": [
+          "src_rq36_querschnitt",
+          "src_uba_bodenversiegelung"
+        ]
+      },
+      "partial_sealed_m2_per_km": {
+        "assumption": "[Modellannahme] Screening-Wert mit Bandbreite; über ÖKOBAUDAT/UBA generisch kalibriert, keine zertifizierte Projekt-EPD.",
+        "base": 150,
+        "max": 250,
+        "min": 80,
+        "source_ids": [
+          "src_rq36_querschnitt",
+          "src_uba_bodenversiegelung"
+        ]
+      },
+      "source_ids": [
+        "src_uba_bodenversiegelung",
+        "src_maxboegl_standorte"
+      ],
+      "status": "[Modellannahme] Punktuelle Stützenfundamente (ca. alle 20 m), überbaute aber unversiegelte Fläche unter dem Fahrweg; landwirtschaftliche Nutzung weitgehend möglich."
+    }
+  }
+}
