@@ -1,0 +1,460 @@
+{
+  "schema_version": "1.0.0",
+  "campaign_id": "baulos_fuer_baulos_v1",
+  "provenance": {
+    "generated_at_utc": "2026-12-27T00:00:00Z",
+    "anchor_files": ["data/canonical_metrics.json", "data/sustainability_lca.json"],
+    "note": "Deterministische Klartext-Kampagne, verankert an den Größenordnungen des kanonischen Modells und der Screening-LCA. Die Kampagne ist eine erzählerische Vereinfachung; die exakten 576 Pfade rechnet das Strategie-Labor."
+  },
+  "anchors": {
+    "canonical_baseline_nki_mio_eur": -8782.655,
+    "canonical_optimum_nki_mio_eur": -4213.862,
+    "canonical_funding_gap_pct": 92.38,
+    "lca_tsb_standard_lifecycle_tco2e_per_km": 2984.5,
+    "lca_tsb_low_carbon_lifecycle_tco2e_per_km": 1301.0
+  },
+  "initial": {
+    "balance_mrd": 0.0,
+    "state_share_pct": 100,
+    "trucks_off_road": 0,
+    "support_pct": 55
+  },
+  "bounds": {
+    "state_share_pct": { "min": 50, "max": 100 },
+    "support_pct": { "min": 0, "max": 100 },
+    "trucks_off_road_min": 0,
+    "trucks_off_road_target_max": 12000
+  },
+  "display": {
+    "balance_red_below_mrd": -6.0,
+    "balance_green_above_mrd": -3.5,
+    "support_low_below_pct": 40,
+    "support_mid_below_pct": 60
+  },
+  "feedback_rules": {
+    "blockade": {
+      "support_threshold_below_pct": 35,
+      "active_after_round_indices": [0, 1, 2, 3],
+      "balance_penalty_mrd": -0.8,
+      "trucks_factor": 0.75,
+      "event": {
+        "id": "blockade",
+        "title_key": "campaign_event_blockade_title",
+        "text_key": "campaign_event_blockade_text"
+      }
+    },
+    "budget_veto": {
+      "round_index": 3,
+      "state_share_threshold_pct": 98,
+      "support_delta_pct": -8,
+      "event": {
+        "id": "budget_veto",
+        "title_key": "campaign_event_budget_veto_title",
+        "text_key": "campaign_event_budget_veto_text"
+      }
+    },
+    "trust_dividend": {
+      "earned_after_round_index": 1,
+      "applied_round_index": 3,
+      "support_threshold_pct": 70,
+      "balance_bonus_mrd": 0.4,
+      "event": {
+        "id": "trust_dividend",
+        "title_key": "campaign_event_trust_title",
+        "text_key": "campaign_event_trust_text"
+      }
+    }
+  },
+  "outcomes": {
+    "thresholds": {
+      "green_min_support_pct": 60,
+      "green_min_trucks_off_road": 7000,
+      "green_min_balance_mrd": -6.0,
+      "yellow_min_support_pct": 50,
+      "yellow_max_trucks_off_road": 7000,
+      "orange_max_support_pct_exclusive": 40,
+      "red_high_state_share_pct": 96
+    },
+    "verdicts": {
+      "green": {
+        "title_key": "campaign_verdict_green_title",
+        "text_key": "campaign_verdict_green_text"
+      },
+      "yellow": {
+        "title_key": "campaign_verdict_yellow_title",
+        "text_key": "campaign_verdict_yellow_text"
+      },
+      "orange": {
+        "title_key": "campaign_verdict_orange_title",
+        "text_key": "campaign_verdict_orange_text"
+      },
+      "red": {
+        "title_key": "campaign_verdict_red_title",
+        "text_key": "campaign_verdict_red_text"
+      }
+    }
+  },
+  "map_layers": ["0a", "0b", "power_pv", "prag_wien", "duisport", "southeast"],
+  "rounds": [
+    {
+      "id": "baulos_0a",
+      "round_index": 0,
+      "title_key": "campaign_round1_title",
+      "subtitle_key": "campaign_round1_subtitle",
+      "context_key": "campaign_round1_context",
+      "options": [
+        {
+          "id": "A",
+          "label_key": "campaign_r1_a_label",
+          "note_key": "campaign_r1_a_note",
+          "reaction_key": "campaign_reaction_r1_a",
+          "effects": {
+            "balance_mrd": -1.8,
+            "state_share_pct": 95,
+            "trucks_off_road": 1800,
+            "support_pct": 14
+          },
+          "map": {
+            "add_layers": ["0a"],
+            "variant": "lease_vor_kopf",
+            "warnings": []
+          }
+        },
+        {
+          "id": "B",
+          "label_key": "campaign_r1_b_label",
+          "note_key": "campaign_r1_b_note",
+          "reaction_key": "campaign_reaction_r1_b",
+          "effects": {
+            "balance_mrd": -1.5,
+            "state_share_pct": 95,
+            "trucks_off_road": 2100,
+            "support_pct": -18
+          },
+          "map": {
+            "add_layers": ["0a"],
+            "variant": "fast_track",
+            "warnings": ["citizen_protest"]
+          }
+        },
+        {
+          "id": "C",
+          "label_key": "campaign_r1_c_label",
+          "note_key": "campaign_r1_c_note",
+          "reaction_key": "campaign_reaction_r1_c",
+          "effects": {
+            "balance_mrd": -0.9,
+            "state_share_pct": 100,
+            "trucks_off_road": 600,
+            "support_pct": 4
+          },
+          "map": {
+            "add_layers": ["0a"],
+            "variant": "test_loop",
+            "warnings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "baulos_0b",
+      "round_index": 1,
+      "title_key": "campaign_round2_title",
+      "subtitle_key": "campaign_round2_subtitle",
+      "context_key": "campaign_round2_context",
+      "options": [
+        {
+          "id": "A",
+          "label_key": "campaign_r2_a_label",
+          "note_key": "campaign_r2_a_note",
+          "reaction_key": "campaign_reaction_r2_a",
+          "effects": {
+            "balance_mrd": -2.1,
+            "state_share_pct": 92,
+            "trucks_off_road": 2400,
+            "support_pct": 10
+          },
+          "map": {
+            "add_layers": ["0b"],
+            "variant": "ship_rail",
+            "warnings": []
+          }
+        },
+        {
+          "id": "B",
+          "label_key": "campaign_r2_b_label",
+          "note_key": "campaign_r2_b_note",
+          "reaction_key": "campaign_reaction_r2_b",
+          "effects": {
+            "balance_mrd": -3.4,
+            "state_share_pct": 100,
+            "trucks_off_road": 1900,
+            "support_pct": -14
+          },
+          "map": {
+            "add_layers": ["0b"],
+            "variant": "highway_parallel",
+            "warnings": ["surface_sealing"]
+          }
+        },
+        {
+          "id": "C",
+          "label_key": "campaign_r2_c_label",
+          "note_key": "campaign_r2_c_note",
+          "reaction_key": "campaign_reaction_r2_c",
+          "effects": {
+            "balance_mrd": -0.2,
+            "state_share_pct": 98,
+            "trucks_off_road": 0,
+            "support_pct": -5
+          },
+          "map": {
+            "add_layers": [],
+            "variant": "stop_after_0a",
+            "warnings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "energie_kasse",
+      "round_index": 2,
+      "title_key": "campaign_round3_title",
+      "subtitle_key": "campaign_round3_subtitle",
+      "context_key": "campaign_round3_context",
+      "options": [
+        {
+          "id": "A",
+          "label_key": "campaign_r3_a_label",
+          "note_key": "campaign_r3_a_note",
+          "reaction_key": "campaign_reaction_r3_a",
+          "effects": {
+            "balance_mrd": 0.8,
+            "state_share_pct": 86,
+            "trucks_off_road": 400,
+            "support_pct": 12
+          },
+          "map": {
+            "add_layers": ["power_pv"],
+            "variant": "asset_split",
+            "warnings": []
+          }
+        },
+        {
+          "id": "B",
+          "label_key": "campaign_r3_b_label",
+          "note_key": "campaign_r3_b_note",
+          "reaction_key": "campaign_reaction_r3_b",
+          "effects": {
+            "balance_mrd": 0.3,
+            "state_share_pct": 100,
+            "trucks_off_road": 300,
+            "support_pct": -4
+          },
+          "map": {
+            "add_layers": ["power_pv"],
+            "variant": "state_only",
+            "warnings": []
+          }
+        },
+        {
+          "id": "C",
+          "label_key": "campaign_r3_c_label",
+          "note_key": "campaign_r3_c_note",
+          "reaction_key": "campaign_reaction_r3_c",
+          "effects": {
+            "balance_mrd": -0.6,
+            "state_share_pct": 72,
+            "trucks_off_road": 200,
+            "support_pct": -15
+          },
+          "map": {
+            "add_layers": ["power_pv"],
+            "variant": "private_credit",
+            "warnings": ["credit_pressure"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stufe_1_2",
+      "round_index": 3,
+      "title_key": "campaign_round4_title",
+      "subtitle_key": "campaign_round4_subtitle",
+      "context_key": "campaign_round4_context",
+      "options": [
+        {
+          "id": "A",
+          "label_key": "campaign_r4_a_label",
+          "note_key": "campaign_r4_a_note",
+          "reaction_key": "campaign_reaction_r4_a",
+          "effects": {
+            "balance_mrd": -1.2,
+            "state_share_pct": 88,
+            "trucks_off_road": 2200,
+            "support_pct": 8
+          },
+          "map": {
+            "add_layers": ["prag_wien"],
+            "variant": "dialogue",
+            "warnings": []
+          }
+        },
+        {
+          "id": "B",
+          "label_key": "campaign_r4_b_label",
+          "note_key": "campaign_r4_b_note",
+          "reaction_key": "campaign_reaction_r4_b",
+          "effects": {
+            "balance_mrd": -0.9,
+            "state_share_pct": 90,
+            "trucks_off_road": 1600,
+            "support_pct": -20
+          },
+          "map": {
+            "add_layers": ["prag_wien"],
+            "variant": "eu_topdown",
+            "warnings": ["neighbor_resistance"]
+          }
+        },
+        {
+          "id": "C",
+          "label_key": "campaign_r4_c_label",
+          "note_key": "campaign_r4_c_note",
+          "reaction_key": "campaign_reaction_r4_c",
+          "effects": {
+            "balance_mrd": -0.4,
+            "state_share_pct": 94,
+            "trucks_off_road": 500,
+            "support_pct": -6
+          },
+          "map": {
+            "add_layers": [],
+            "variant": "border_stop",
+            "warnings": ["border_stop"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stufe_3_4",
+      "round_index": 4,
+      "title_key": "campaign_round5_title",
+      "subtitle_key": "campaign_round5_subtitle",
+      "context_key": "campaign_round5_context",
+      "options": [
+        {
+          "id": "A",
+          "label_key": "campaign_r5_a_label",
+          "note_key": "campaign_r5_a_note",
+          "reaction_key": "campaign_reaction_r5_a",
+          "effects": {
+            "balance_mrd": -0.8,
+            "state_share_pct": 85,
+            "trucks_off_road": 2800,
+            "support_pct": 10
+          },
+          "map": {
+            "add_layers": ["duisport"],
+            "variant": "eco_hub",
+            "warnings": []
+          }
+        },
+        {
+          "id": "B",
+          "label_key": "campaign_r5_b_label",
+          "note_key": "campaign_r5_b_note",
+          "reaction_key": "campaign_reaction_r5_b",
+          "effects": {
+            "balance_mrd": -1.5,
+            "state_share_pct": 90,
+            "trucks_off_road": 1900,
+            "support_pct": -12
+          },
+          "map": {
+            "add_layers": [],
+            "variant": "bavaria_only",
+            "warnings": ["truck_transports"]
+          }
+        },
+        {
+          "id": "C",
+          "label_key": "campaign_r5_c_label",
+          "note_key": "campaign_r5_c_note",
+          "reaction_key": "campaign_reaction_r5_c",
+          "effects": {
+            "balance_mrd": 0.2,
+            "state_share_pct": 88,
+            "trucks_off_road": 400,
+            "support_pct": -3
+          },
+          "map": {
+            "add_layers": [],
+            "variant": "capacity_cap",
+            "warnings": ["capacity_cap"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "perspektive_2035",
+      "round_index": 5,
+      "title_key": "campaign_round6_title",
+      "subtitle_key": "campaign_round6_subtitle",
+      "context_key": "campaign_round6_context",
+      "options": [
+        {
+          "id": "A",
+          "label_key": "campaign_r6_a_label",
+          "note_key": "campaign_r6_a_note",
+          "reaction_key": "campaign_reaction_r6_a",
+          "effects": {
+            "balance_mrd": 0.9,
+            "state_share_pct": 84,
+            "trucks_off_road": 600,
+            "support_pct": 8
+          },
+          "map": {
+            "add_layers": ["southeast"],
+            "variant": "option_step",
+            "warnings": []
+          }
+        },
+        {
+          "id": "B",
+          "label_key": "campaign_r6_b_label",
+          "note_key": "campaign_r6_b_note",
+          "reaction_key": "campaign_reaction_r6_b",
+          "effects": {
+            "balance_mrd": -2.6,
+            "state_share_pct": 96,
+            "trucks_off_road": 1800,
+            "support_pct": -10
+          },
+          "map": {
+            "add_layers": ["southeast"],
+            "variant": "full_expansion",
+            "warnings": ["budget_overstretch"]
+          }
+        },
+        {
+          "id": "C",
+          "label_key": "campaign_r6_c_label",
+          "note_key": "campaign_r6_c_note",
+          "reaction_key": "campaign_reaction_r6_c",
+          "effects": {
+            "balance_mrd": 0.4,
+            "state_share_pct": 95,
+            "trucks_off_road": -400,
+            "support_pct": -8
+          },
+          "map": {
+            "add_layers": [],
+            "variant": "retreat",
+            "warnings": ["pilot_only"]
+          }
+        }
+      ]
+    }
+  ]
+}

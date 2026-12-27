@@ -48,6 +48,7 @@ jobs:
           node --check scripts/build_power_umd.mjs
           node --check scripts/solve_game.mjs
           node --check scripts/build_sustainability_lca.mjs
+          node --check js/game_campaign.mjs
           node --check scripts/compile_storyboard.mjs
           node --check scripts/render_storyboard.mjs
           node --check tests/simulation.test.mjs
@@ -56,6 +57,7 @@ jobs:
           node --check tests/game_engine.test.mjs
           node --check tests/director_smoke.mjs
           node --check tests/paper_layout_smoke.mjs
+          node --check tests/campaign_smoke.mjs
 
       - name: UMD-Adapter-Drift prüfen (Single Source of Truth)
         run: node scripts/build_power_umd.mjs --check
@@ -267,6 +269,12 @@ jobs:
       - name: Run game.html director dry-run smoke test
         run: node tests/director_smoke.mjs
 
+      - name: Run paper.html layout, overflow & lightbox smoke test
+        run: node tests/paper_layout_smoke.mjs
+
+      - name: Run game.html campaign smoke test
+        run: node tests/campaign_smoke.mjs
+
       - name: Upload failure screenshot
         if: failure()
         uses: actions/upload-artifact@v4
@@ -275,6 +283,7 @@ jobs:
           path: |
             artifacts/game-smoke-failure.png
             artifacts/paper-layout-smoke-failure.png
+            artifacts/campaign-smoke-failure.png
           if-no-files-found: ignore
           retention-days: 7
 

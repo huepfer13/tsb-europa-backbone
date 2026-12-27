@@ -1,0 +1,286 @@
+// Deterministic campaign engine for the "Baulos für Baulos" mode.
+// Pure, DOM-free module: evaluateCampaign(choices, campaignData) recomputes the
+// full state from the choice path, so identical choices always yield bit-identical results.
+// It is intentionally separate from js/game_engine.mjs (576-path strategy lab).
+
+export const CAMPAIGN_ENGINE_VERSION = '1.0.0';
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const isFiniteNumber = (v) => typeof v === 'number' && Number.isFinite(v);
+
+function roundTo(value, digits = 2) {
+  const f = 10 ** digits;
+  const r = Math.round((value + Number.EPSILON) * f) / f;
+  return Object.is(r, -0) ? 0 : r;
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function requireString(obj, key, label) {
+  if (!obj || typeof obj[key] !== 'string' || !obj[key].trim()) {
+    throw new Error(`game_campaign: ${label}.${key} fehlt`);
+  }
+}
+
+export function validateCampaignData(data) {
+  if (!data || typeof data !== 'object') throw new Error('game_campaign: Datenobjekt erforderlich');
+  if (typeof data.schema_version !== 'string' || !data.schema_version.trim()) {
+    throw new Error('game_campaign: schema_version fehlt');
+  }
+  for (const key of ['balance_mrd', 'state_share_pct', 'trucks_off_road', 'support_pct']) {
+    if (!isFiniteNumber(data.initial && data.initial[key])) {
+      throw new Error(`game_campaign: initial.${key} ungueltig`);
+    }
+  }
+  if (!data.bounds || !data.bounds.state_share_pct || !data.bounds.support_pct) {
+    throw new Error('game_campaign: bounds fehlen');
+  }
+  if (!Array.isArray(data.rounds) || data.rounds.length !== 6) {
+    throw new Error('game_campaign: genau 6 Runden erwartet');
+  }
+  const layerIds = new Set(Array.isArray(data.map_layers) ? data.map_layers : []);
+  data.rounds.forEach((round, idx) => {
+    if (round.round_index !== idx) throw new Error(`game_campaign: round_index ${idx} inkonsistent`);
+    for (const key of ['id', 'title_key', 'subtitle_key', 'context_key']) requireString(round, key, `rounds[${idx}]`);
+    if (!Array.isArray(round.options) || round.options.length !== 3) {
+      throw new Error(`game_campaign: Runde ${idx + 1} braucht 3 Optionen`);
+    }
+    const ids = round.options.map((o) => o.id).join('');
+    if (ids !== 'ABC') throw new Error(`game_campaign: Runde ${idx + 1} Optionen muessen A,B,C sein`);
+    for (const opt of round.options) {
+      for (const key of ['label_key', 'note_key', 'reaction_key']) requireString(opt, key, `rounds[${idx}].${opt.id}`);
+      const eff = opt.effects || {};
+      for (const key of ['balance_mrd', 'state_share_pct', 'trucks_off_road', 'support_pct']) {
+        if (!isFiniteNumber(eff[key])) throw new Error(`game_campaign: Runde ${idx + 1} ${opt.id} effects.${key} ungueltig`);
+      }
+      const map = opt.map || {};
+      if (!Array.isArray(map.add_layers) || !Array.isArray(map.warnings)) {
+        throw new Error(`game_campaign: Runde ${idx + 1} ${opt.id} map.add_layers/warnings fehlt`);
+      }
+      for (const layer of map.add_layers) {
+        if (!layerIds.has(layer)) throw new Error(`game_campaign: unbekannte Karten-Ebene ${layer}`);
+      }
+    }
+  });
+  const rules = data.feedback_rules || {};
+  for (const key of ['blockade', 'budget_veto', 'trust_dividend']) {
+    if (!rules[key] || typeof rules[key] !== 'object') throw new Error(`game_campaign: feedback_rules.${key} fehlt`);
+    requireString(rules[key].event, 'id', `feedback_rules.${key}.event`);
+    requireString(rules[key].event, 'title_key', `feedback_rules.${key}.event`);
+    requireString(rules[key].event, 'text_key', `feedback_rules.${key}.event`);
+  }
+  const thresholds = data.outcomes && data.outcomes.thresholds;
+  if (!thresholds || typeof thresholds !== 'object') throw new Error('game_campaign: outcomes.thresholds fehlt');
+  for (const [id, verdict] of Object.entries((data.outcomes && data.outcomes.verdicts) || {})) {
+    requireString(verdict, 'title_key', `outcomes.verdicts.${id}`);
+    requireString(verdict, 'text_key', `outcomes.verdicts.${id}`);
+  }
+  for (const id of ['green', 'yellow', 'orange', 'red']) {
+    if (!data.outcomes.verdicts || !data.outcomes.verdicts[id]) {
+      throw new Error(`game_campaign: outcomes.verdicts.${id} fehlt`);
+    }
+  }
+  return true;
+}
+
+function evaluateOutcome(metrics, data) {
+  const t = data.outcomes.thresholds;
+  let verdictId = 'red';
+  if (
+    metrics.support_pct >= t.green_min_support_pct &&
+    metrics.trucks_off_road >= t.green_min_trucks_off_road &&
+    metrics.balance_mrd >= t.green_min_balance_mrd
+  ) {
+    verdictId = 'green';
+  } else if (
+    metrics.support_pct >= t.yellow_min_support_pct &&
+    metrics.trucks_off_road < t.yellow_max_trucks_off_road
+  ) {
+    verdictId = 'yellow';
+  } else if (metrics.support_pct < t.orange_max_support_pct_exclusive) {
+    verdictId = 'orange';
+  } else {
+    verdictId = 'red';
+  }
+  const verdict = data.outcomes.verdicts[verdictId];
+  return {
+    id: verdictId,
+    tone: verdictId,
+    title_key: verdict.title_key,
+    text_key: verdict.text_key
+  };
+}
+
+export function evaluateCampaign(choices, campaignData) {
+  validateCampaignData(campaignData);
+  const data = campaignData;
+  const list = Array.isArray(choices) ? choices.map((x) => String(x).toUpperCase()) : [];
+  if (list.length > data.rounds.length) {
+    throw new Error('game_campaign: zu viele Entscheidungen');
+  }
+  const normalized = [];
+  let metrics = {
+    balance_mrd: roundTo(data.initial.balance_mrd, 2),
+    state_share_pct: roundTo(data.initial.state_share_pct, 1),
+    trucks_off_road: Math.round(data.initial.trucks_off_road),
+    support_pct: roundTo(data.initial.support_pct, 1)
+  };
+  const history = [];
+  const allEvents = [];
+  const layerSet = new Set();
+  const warningList = [];
+  const variants = {};
+  let blockadeSeen = false;
+  let pendingBlockade = false;
+  let trustDividendPending = false;
+
+  const rules = data.feedback_rules;
+  const bounds = data.bounds;
+
+  for (let idx = 0; idx < list.length; idx += 1) {
+    const round = data.rounds[idx];
+    const optionId = list[idx];
+    const option = round.options.find((o) => o.id === optionId);
+    if (!option) throw new Error(`game_campaign: ungueltige Option ${optionId} in Runde ${idx + 1}`);
+    normalized.push(optionId);
+
+    const before = clone(metrics);
+    let balanceDelta = option.effects.balance_mrd;
+    let trucksDelta = option.effects.trucks_off_road;
+    let supportDelta = option.effects.support_pct;
+    const stateShareTarget = option.effects.state_share_pct;
+    const roundEvents = [];
+
+    // Backlash rule 1: low support (<35%) at end of rounds 1-4 triggers a blockade in the next round.
+    if (pendingBlockade) {
+      balanceDelta += rules.blockade.balance_penalty_mrd;
+      trucksDelta *= rules.blockade.trucks_factor;
+      blockadeSeen = true;
+      roundEvents.push({
+        id: rules.blockade.event.id,
+        title_key: rules.blockade.event.title_key,
+        text_key: rules.blockade.event.text_key,
+        round_index: idx
+      });
+      pendingBlockade = false;
+    }
+
+    // Synergy bonus: support >=70% at end of round 2 lowers approval friction in round 4 by +0.4 Mrd €.
+    const prevStateShare = before.state_share_pct;
+    if (idx === rules.trust_dividend.applied_round_index && trustDividendPending) {
+      balanceDelta += rules.trust_dividend.balance_bonus_mrd;
+      roundEvents.push({
+        id: rules.trust_dividend.event.id,
+        title_key: rules.trust_dividend.event.title_key,
+        text_key: rules.trust_dividend.event.text_key,
+        round_index: idx
+      });
+      trustDividendPending = false;
+    }
+
+    // Backlash rule 2: state_share >=98% after round 3 adds -8% support in round 4.
+    if (idx === rules.budget_veto.round_index && prevStateShare >= rules.budget_veto.state_share_threshold_pct) {
+      supportDelta += rules.budget_veto.support_delta_pct;
+      roundEvents.push({
+        id: rules.budget_veto.event.id,
+        title_key: rules.budget_veto.event.title_key,
+        text_key: rules.budget_veto.event.text_key,
+        round_index: idx
+      });
+    }
+
+    const nextStateShare = clamp(stateShareTarget, bounds.state_share_pct.min, bounds.state_share_pct.max);
+    metrics = {
+      balance_mrd: roundTo(before.balance_mrd + balanceDelta, 2),
+      state_share_pct: roundTo(nextStateShare, 1),
+      trucks_off_road: Math.max(
+        bounds.trucks_off_road_min,
+        Math.round(before.trucks_off_road + trucksDelta)
+      ),
+      support_pct: roundTo(
+        clamp(before.support_pct + supportDelta, bounds.support_pct.min, bounds.support_pct.max),
+        1
+      )
+    };
+
+    const optMap = option.map || {};
+    for (const layer of optMap.add_layers || []) layerSet.add(layer);
+    if (optMap.variant) variants[round.id] = optMap.variant;
+    for (const warning of optMap.warnings || []) {
+      if (!warningList.includes(warning)) warningList.push(warning);
+    }
+    for (const ev of roundEvents) {
+      if (ev.id === 'blockade') {
+        blockadeSeen = true;
+        if (!warningList.includes('blockade')) warningList.push('blockade');
+      } else if (ev.id === 'budget_veto' && !warningList.includes('budget_veto')) {
+        warningList.push('budget_veto');
+      }
+    }
+
+    // End-of-round triggers for the following round.
+    if (rules.blockade.active_after_round_indices.includes(idx) && metrics.support_pct < rules.blockade.support_threshold_below_pct) {
+      pendingBlockade = true;
+    }
+    if (idx === rules.trust_dividend.earned_after_round_index && metrics.support_pct >= rules.trust_dividend.support_threshold_pct) {
+      trustDividendPending = true;
+    }
+
+    allEvents.push(...roundEvents);
+    history.push({
+      round_index: idx,
+      round_id: round.id,
+      option_id: optionId,
+      label_key: option.label_key,
+      note_key: option.note_key,
+      reaction_key: option.reaction_key,
+      events: roundEvents,
+      metrics: clone(metrics),
+      deltas: {
+        balance_mrd: roundTo(metrics.balance_mrd - before.balance_mrd, 2),
+        state_share_pct: roundTo(metrics.state_share_pct - before.state_share_pct, 1),
+        trucks_off_road: metrics.trucks_off_road - before.trucks_off_road,
+        support_pct: roundTo(metrics.support_pct - before.support_pct, 1)
+      },
+      modifiers: {
+        blockade_applied: roundEvents.some((ev) => ev.id === 'blockade'),
+        trust_dividend_applied: roundEvents.some((ev) => ev.id === 'trust_dividend'),
+        budget_veto_applied: roundEvents.some((ev) => ev.id === 'budget_veto')
+      },
+      map: {
+        added_layers: (optMap.add_layers || []).slice(),
+        variant: optMap.variant || null,
+        warnings: (optMap.warnings || []).slice()
+      }
+    });
+  }
+
+  const completed = normalized.length === data.rounds.length;
+  const orderedLayers = data.map_layers.filter((layer) => layerSet.has(layer));
+  const outcome = completed
+    ? Object.assign(evaluateOutcome(metrics, data), { metrics: clone(metrics) })
+    : null;
+
+  return {
+    schema_version: data.schema_version,
+    campaign_id: data.campaign_id,
+    choices: normalized,
+    completed,
+    current_round_index: normalized.length,
+    metrics: clone(metrics),
+    pending_blockade: pendingBlockade,
+    pending_trust_dividend: trustDividendPending,
+    events: clone(allEvents),
+    map: {
+      layers: orderedLayers,
+      layers_total: data.map_layers.length,
+      variants: clone(variants),
+      warnings: warningList.slice(),
+      blockade: blockadeSeen
+    },
+    history: clone(history),
+    outcome
+  };
+}

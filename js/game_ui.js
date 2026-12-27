@@ -2,6 +2,7 @@ import {
   ROUNDS, configureGame, createInitialState, step, undo, replayPath,
   adviseOptions, serializePath, parsePath, forkBranch
 } from './game_engine.mjs';
+import { evaluateCampaign } from './game_campaign.mjs';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const params = new URLSearchParams(window.location.search);
@@ -17,6 +18,9 @@ let assistOn = true;
 let replaying = false;
 const SAVED_KEY = 'tsbGameRuns.v1';
 let savedRuns = [];
+let campaignData = null;
+let campaignState = null;
+let activeMode = 'campaign';
 
 function fmt(v, digits = 1) {
   if (v === null || v === undefined || !Number.isFinite(Number(v))) return '–';
@@ -39,6 +43,14 @@ function applyStaticI18n() {
   document.querySelectorAll('[data-i18n-html]').forEach((el) => {
     const key = el.getAttribute('data-i18n-html');
     if (ui[key]) el.innerHTML = ui[key];
+  });
+  document.querySelectorAll('[data-i18n-label]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-label');
+    if (ui[key]) el.setAttribute('aria-label', ui[key]);
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-title');
+    if (ui[key]) el.setAttribute('title', ui[key]);
   });
 }
 function setKpi(name, text) {
@@ -291,6 +303,337 @@ async function replayTo(actions) {
   }
   replaying = false;
 }
+
+/* ------------------------------------------------------------------------
+   Campaign mode: Baulos für Baulos (separate deterministic campaign engine)
+   ------------------------------------------------------------------------ */
+function setCampaignText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+function setCampaignBar(id, pct) {
+  const el = document.getElementById(id);
+  if (el) el.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+}
+function setCampaignCardTone(id, tone) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('tone-good', 'tone-mid', 'tone-bad', 'tone-neutral');
+  el.classList.add(`tone-${tone}`);
+}
+function renderCampaignCockpit() {
+  if (!campaignState || !campaignData) return;
+  const m = campaignState.metrics;
+  const d = campaignData.display || {};
+  // 1) Overall balance in € bn + simple traffic light
+  const balance = Number(m.balance_mrd);
+  const balanceTone = balance < d.balance_red_below_mrd ? 'bad'
+    : (balance <= d.balance_green_above_mrd ? 'mid' : 'good');
+  const balanceSubKey = balanceTone === 'bad' ? 'campaign_cockpit_balance_sub_bad'
+    : (balanceTone === 'mid' ? 'campaign_cockpit_balance_sub_mid' : 'campaign_cockpit_balance_sub_good');
+  setCampaignText('campaignBalanceValue', `${fmt(balance, 1)} Mrd. €`);
+  setCampaignText('campaignBalanceSub', t(balanceSubKey, ''));
+  setCampaignCardTone('campaignCardBalance', balanceTone);
+  setCampaignBar('campaignBalanceBar', ((balance - (-10)) / 10) * 100);
+
+  // 2) Treasury / taxpayer share + plain-language cash status
+  const share = Number(m.state_share_pct);
+  let financeKey = 'campaign_cockpit_finance_status_credit';
+  let financeTone = 'good';
+  if (share === 100) {
+    financeKey = 'campaign_cockpit_finance_status_state100';
+    financeTone = 'mid';
+  } else if (share >= 90) {
+    financeKey = 'campaign_cockpit_finance_status_not_self';
+    financeTone = 'mid';
+  }
+  setCampaignText('campaignFinanceValue', `${fmt(share, 0)} %`);
+  setCampaignText('campaignFinanceSub', t(financeKey, ''));
+  setCampaignCardTone('campaignCardFinance', financeTone);
+  setCampaignBar('campaignFinanceBar', share);
+
+  // 3) Trucks off the road (target band 0..12,000 trucks/day)
+  const trucks = Number(m.trucks_off_road);
+  const targetMax = (campaignData.bounds && campaignData.bounds.trucks_off_road_target_max) || 12000;
+  const truckTone = trucks >= 7000 ? 'good' : (trucks >= 3500 ? 'mid' : 'bad');
+  setCampaignText('campaignTrucksValue', `${fmt(trucks, 0)} LKW/Tag`);
+  setCampaignCardTone('campaignCardTrucks', truckTone);
+  setCampaignBar('campaignTrucksBar', (trucks / targetMax) * 100);
+
+  // 4) Public & political support (0..100%)
+  const support = Number(m.support_pct);
+  const supportTone = support < d.support_low_below_pct ? 'bad'
+    : (support < d.support_mid_below_pct ? 'mid' : 'good');
+  const supportKey = supportTone === 'bad' ? 'campaign_cockpit_support_low'
+    : (supportTone === 'mid' ? 'campaign_cockpit_support_mid' : 'campaign_cockpit_support_high');
+  setCampaignText('campaignSupportValue', `${fmt(support, 0)} %`);
+  setCampaignText('campaignSupportSub', t(supportKey, ''));
+  setCampaignCardTone('campaignCardSupport', supportTone);
+  setCampaignBar('campaignSupportBar', support);
+}
+function renderCampaignMap() {
+  if (!campaignState || !campaignData) return;
+  const svg = document.getElementById('campaignMap');
+  if (!svg) return;
+  const map = campaignState.map;
+  const activeLayers = new Set(map.layers);
+  const pendingBlockade = !!campaignState.pending_blockade;
+  const blockadeActive = !!map.blockade || pendingBlockade;
+  svg.dataset.layersActive = String(map.layers.length);
+  svg.dataset.layersTotal = String(map.layers_total);
+  svg.dataset.warnings = String(map.warnings.length + (pendingBlockade && !map.warnings.includes('blockade') ? 1 : 0));
+  svg.dataset.blockade = String(blockadeActive);
+  svg.dataset.progress = String(campaignState.current_round_index);
+  svg.dataset.layers = map.layers.join(' ');
+  svg.classList.toggle('has-blockade', blockadeActive);
+  svg.querySelectorAll('.map-layer').forEach((el) => {
+    el.classList.toggle('is-active', activeLayers.has(el.getAttribute('data-layer')));
+  });
+  svg.querySelectorAll('.map-node').forEach((el) => {
+    const nodeLayers = (el.getAttribute('data-node-layers') || '').split(/\s+/);
+    el.classList.toggle('is-active', nodeLayers.some((layer) => activeLayers.has(layer)));
+  });
+  const warnings = new Set(map.warnings);
+  if (pendingBlockade) warnings.add('blockade');
+  svg.querySelectorAll('.map-marker').forEach((el) => {
+    el.classList.toggle('is-active', warnings.has(el.getAttribute('data-marker')));
+  });
+  setCampaignText('campaignMapProgress', `${t('campaign_map_progress_label', 'Netz-Ebenen')}: ${map.layers.length} / ${map.layers_total}`);
+  const statusKey = campaignState.completed ? 'campaign_map_status_done'
+    : (campaignState.current_round_index === 0 ? 'campaign_map_status_start' : 'campaign_map_status_progress');
+  setCampaignText('campaignMapStatus', t(statusKey, ''));
+}
+function renderCampaignEvents() {
+  const box = document.getElementById('campaignEvents');
+  if (!box || !campaignState || !campaignData) return;
+  const events = [];
+  const history = campaignState.history || [];
+  const last = history[history.length - 1];
+  if (last && Array.isArray(last.events)) events.push(...last.events);
+  if (campaignState.pending_blockade && !events.some((ev) => ev.id === 'blockade')) {
+    const rule = campaignData.feedback_rules.blockade.event;
+    events.push({ id: rule.id, title_key: rule.title_key, text_key: rule.text_key, round_index: campaignState.current_round_index });
+  }
+  box.innerHTML = '';
+  if (!events.length) {
+    box.hidden = true;
+    return;
+  }
+  events.forEach((ev) => {
+    const item = document.createElement('div');
+    item.className = `campaign-event event-${ev.id}`;
+    item.setAttribute('data-campaign-event', ev.id);
+    const title = document.createElement('strong');
+    title.textContent = t(ev.title_key, ev.title_key);
+    const text = document.createElement('p');
+    text.textContent = t(ev.text_key, ev.text_key);
+    item.appendChild(title);
+    item.appendChild(text);
+    box.appendChild(item);
+  });
+  box.hidden = false;
+}
+function renderCampaignRound() {
+  if (!campaignState || !campaignData) return;
+  const roundEl = document.getElementById('campaignRound');
+  const optsBox = document.getElementById('campaignOptions');
+  if (!roundEl || !optsBox) return;
+  roundEl.setAttribute('data-campaign-round-index', String(campaignState.current_round_index));
+  if (campaignState.completed) {
+    roundEl.hidden = true;
+    optsBox.innerHTML = '';
+    return;
+  }
+  roundEl.hidden = false;
+  const idx = campaignState.current_round_index;
+  const round = campaignData.rounds[idx];
+  setCampaignText('campaignRoundCounter', `${t('campaign_round_counter_prefix', 'Runde')} ${idx + 1} / ${campaignData.rounds.length}`);
+  setCampaignText('campaignRoundTitle', t(round.title_key, round.id));
+  setCampaignText('campaignRoundSubtitle', t(round.subtitle_key, ''));
+  setCampaignText('campaignRoundContext', t(round.context_key, ''));
+  optsBox.innerHTML = '';
+  round.options.forEach((opt) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'campaign-option';
+    btn.setAttribute('data-campaign-option', opt.id);
+    btn.setAttribute('data-selected', 'false');
+    const badge = document.createElement('span');
+    badge.className = 'campaign-option-badge';
+    badge.textContent = opt.id;
+    const body = document.createElement('span');
+    body.className = 'campaign-option-body';
+    const strong = document.createElement('strong');
+    strong.textContent = t(opt.label_key, opt.id);
+    const note = document.createElement('span');
+    note.textContent = t(opt.note_key, '');
+    body.appendChild(strong);
+    body.appendChild(note);
+    btn.appendChild(badge);
+    btn.appendChild(body);
+    btn.addEventListener('click', () => chooseCampaignOption(opt.id));
+    optsBox.appendChild(btn);
+  });
+}
+function renderCampaignReaction() {
+  const box = document.getElementById('campaignReaction');
+  if (!box || !campaignState) return;
+  const history = campaignState.history || [];
+  if (!history.length) {
+    box.hidden = true;
+    setCampaignText('campaignReactionText', '');
+    return;
+  }
+  const last = history[history.length - 1];
+  setCampaignText('campaignReactionText', t(last.reaction_key, ''));
+  box.hidden = false;
+  box.setAttribute('data-reaction-round', String(last.round_index));
+  box.setAttribute('data-reaction-option', last.option_id);
+  box.classList.remove('is-fresh');
+  void box.offsetWidth;
+  box.classList.add('is-fresh');
+}
+function renderCampaignHistory() {
+  const list = document.getElementById('campaignHistoryList');
+  if (!list || !campaignState || !campaignData) return;
+  list.innerHTML = '';
+  campaignData.rounds.forEach((round, idx) => {
+    const item = document.createElement('li');
+    item.className = 'campaign-history-item';
+    const entry = campaignState.history[idx];
+    if (entry) {
+      item.classList.add('done');
+      const opt = round.options.find((o) => o.id === entry.option_id);
+      const label = t(opt ? opt.label_key : entry.option_id, entry.option_id);
+      item.textContent = `${t('campaign_round_counter_prefix', 'Runde')} ${idx + 1} · ${entry.option_id}: ${label}`;
+      item.setAttribute('data-campaign-history-round', String(idx));
+    } else {
+      if (idx === campaignState.current_round_index && !campaignState.completed) item.classList.add('current');
+      item.textContent = `${t('campaign_round_counter_prefix', 'Runde')} ${idx + 1}: ${t('campaign_history_open', 'offen')}`;
+    }
+    list.appendChild(item);
+  });
+}
+function renderCampaignFinal() {
+  const finalEl = document.getElementById('campaignFinal');
+  if (!finalEl) return;
+  if (!campaignState || !campaignState.completed || !campaignState.outcome) {
+    finalEl.hidden = true;
+    finalEl.dataset.outcome = '';
+    return;
+  }
+  const outcome = campaignState.outcome;
+  const verdict = (campaignData.outcomes && campaignData.outcomes.verdicts && campaignData.outcomes.verdicts[outcome.id]) || {};
+  const m = campaignState.metrics;
+  finalEl.hidden = false;
+  finalEl.dataset.outcome = outcome.id;
+  finalEl.classList.remove('tone-green', 'tone-yellow', 'tone-orange', 'tone-red');
+  finalEl.classList.add(`tone-${outcome.id}`);
+  setCampaignText('campaignFinalVerdict', t(verdict.title_key || outcome.title_key, ''));
+  setCampaignText('campaignFinalText', t(verdict.text_key || outcome.text_key, ''));
+  setCampaignText('campaignFinalBalance', `${fmt(m.balance_mrd, 1)} Mrd. €`);
+  setCampaignText('campaignFinalShare', `${fmt(m.state_share_pct, 0)} %`);
+  setCampaignText('campaignFinalTrucks', `${fmt(m.trucks_off_road, 0)} LKW/Tag`);
+  setCampaignText('campaignFinalSupport', `${fmt(m.support_pct, 0)} %`);
+  const pathParts = campaignState.history.map((h, idx) => {
+    const round = campaignData.rounds[idx];
+    const opt = round.options.find((o) => o.id === h.option_id);
+    return `${t('campaign_round_counter_prefix', 'Runde')} ${idx + 1}: ${t(opt ? opt.label_key : h.option_id, h.option_id)}`;
+  });
+  setCampaignText('campaignFinalPath', pathParts.join(' · '));
+  const eventsBox = document.getElementById('campaignFinalEvents');
+  if (eventsBox) {
+    eventsBox.innerHTML = '';
+    if (campaignState.events && campaignState.events.length) {
+      const title = document.createElement('strong');
+      title.textContent = t('campaign_final_events_title', '');
+      const ul = document.createElement('ul');
+      campaignState.events.forEach((ev) => {
+        const li = document.createElement('li');
+        li.textContent = `${t('campaign_round_counter_prefix', 'Runde')} ${ev.round_index + 1}: ${t(ev.title_key, ev.title_key)}`;
+        ul.appendChild(li);
+      });
+      eventsBox.appendChild(title);
+      eventsBox.appendChild(ul);
+      eventsBox.hidden = false;
+    } else {
+      eventsBox.hidden = true;
+    }
+  }
+}
+function renderCampaign() {
+  if (!campaignData || !campaignState) return;
+  renderCampaignCockpit();
+  renderCampaignMap();
+  renderCampaignEvents();
+  renderCampaignRound();
+  renderCampaignReaction();
+  renderCampaignHistory();
+  renderCampaignFinal();
+}
+function chooseCampaignOption(optionId) {
+  if (!campaignData || !campaignState || campaignState.completed) return;
+  const nextChoices = campaignState.choices.concat(String(optionId).toUpperCase());
+  try {
+    campaignState = evaluateCampaign(nextChoices, campaignData);
+  } catch (err) {
+    const status = document.getElementById('gameStatus');
+    if (status) status.textContent = `Fehler: ${err.message}`;
+    return;
+  }
+  renderCampaign();
+}
+function restartCampaign() {
+  if (!campaignData) return;
+  campaignState = evaluateCampaign([], campaignData);
+  renderCampaign();
+}
+function setMode(mode, updateLocation) {
+  activeMode = mode === 'lab' ? 'lab' : 'campaign';
+  document.documentElement.dataset.gameMode = activeMode;
+  const campaignEl = document.getElementById('campaignMode');
+  const labEl = document.getElementById('labMode');
+  if (campaignEl) campaignEl.hidden = activeMode !== 'campaign';
+  if (labEl) labEl.hidden = activeMode !== 'lab';
+  const tabCampaign = document.getElementById('tabCampaign');
+  const tabLab = document.getElementById('tabLab');
+  if (tabCampaign) {
+    tabCampaign.setAttribute('aria-selected', String(activeMode === 'campaign'));
+    tabCampaign.tabIndex = activeMode === 'campaign' ? 0 : -1;
+  }
+  if (tabLab) {
+    tabLab.setAttribute('aria-selected', String(activeMode === 'lab'));
+    tabLab.tabIndex = activeMode === 'lab' ? 0 : -1;
+  }
+  if (updateLocation) {
+    const p = new URLSearchParams(window.location.search);
+    if (lang && lang !== 'de') p.set('lang', lang); else p.delete('lang');
+    if (activeMode === 'lab') {
+      p.set('mode', 'lab');
+      if (state && state.actions.length) p.set('path', serializePath(state)); else p.delete('path');
+      const qs = p.toString();
+      window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+      render();
+    } else {
+      p.delete('path');
+      p.delete('mode');
+      const qs = p.toString();
+      window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+    }
+  }
+}
+function switchToLabWithCampaignPath() {
+  if (!ctx) return;
+  runA = null;
+  runB = null;
+  state = replayPath(['C', 'C', 'C', 'B', 'C'], ctx);
+  setMode('lab', true);
+  const labEl = document.getElementById('labMode');
+  if (labEl && typeof labEl.scrollIntoView === 'function') {
+    try { labEl.scrollIntoView({ block: 'start' }); } catch (err) { /* ignore */ }
+  }
+}
+
 function directorKpiText(name) {
   const el = document.querySelector(`[data-game-kpi="${name}"]`);
   return el ? el.textContent : null;
@@ -362,15 +705,18 @@ function directorApplyAction(action) {
 }
 
 async function init() {
-  const [uiDe, uiLang, cm, pareto] = await Promise.all([
+  const [uiDe, uiLang, cm, pareto, campaign] = await Promise.all([
     fetch('i18n/de/ui.json', { cache: 'no-store' }).then((r) => r.json()),
     fetch(`i18n/${lang}/ui.json`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
     fetch('data/cost_model.json', { cache: 'no-store' }).then((r) => r.json()),
-    fetch('data/game_pareto.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null)
+    fetch('data/game_pareto.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+    fetch('data/game_campaign.json', { cache: 'no-store' }).then((r) => r.json())
   ]);
   ui = Object.assign({}, uiDe, uiLang || {});
   t = (key, fallback) => ui[key] || fallback || key;
   paretoData = pareto;
+  campaignData = campaign;
+  campaignState = evaluateCampaign([], campaignData);
   document.documentElement.lang = lang;
   const sel = document.getElementById('gameLang');
   if (sel) {
@@ -441,8 +787,25 @@ async function init() {
   if (clearBtn) clearBtn.addEventListener('click', () => {
     savedRuns = []; persistSaved(); renderSaved();
   });
+  document.querySelectorAll('.mode-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const mode = tab.getAttribute('data-mode') === 'lab' ? 'lab' : 'campaign';
+      if (mode === activeMode) return;
+      setMode(mode, true);
+      if (mode === 'campaign') renderCampaign();
+    });
+  });
+  const restartTop = document.getElementById('campaignRestartTop');
+  if (restartTop) restartTop.addEventListener('click', restartCampaign);
+  const restartFinal = document.getElementById('campaignRestartFinal');
+  if (restartFinal) restartFinal.addEventListener('click', restartCampaign);
+  const toLab = document.getElementById('campaignToLab');
+  if (toLab) toLab.addEventListener('click', switchToLabWithCampaignPath);
   if (state.actions.length === ROUNDS.length) saveRun(true);
   render();
+  renderCampaign();
+  const startMode = (params.get('director') === '1' || params.get('mode') === 'lab' || params.has('path')) ? 'lab' : 'campaign';
+  setMode(startMode, false);
   if (params.get('director') === '1') {
     const { installDirector } = await import('./game_director.mjs');
     installDirector({
