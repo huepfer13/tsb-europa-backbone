@@ -274,8 +274,10 @@ def validate_game_artifacts():
         if not isinstance(flags, list) or not all(f in allowed_flags for f in flags) or len(set(flags)) != len(flags): err(f"{label}: risk_flags ungueltig")
         m = e.get('metrics', {})
         if set(m.keys()) - {'nki_mio_eur','nki_no_ext_mio_eur','bcr','min_dscr','tco_diff_discounted_mio_eur','funding_gap_pct'}: err(f"{label}: metrics unerlaubte Keys")
-        for k in ['nki_mio_eur','bcr','min_dscr','tco_diff_discounted_mio_eur','funding_gap_pct']:
-            if not isinstance(m.get(k),(int,float)) or not math.isfinite(m[k]): err(f"{label}: metrics.{k} ungueltig")
+        for k in ['nki_mio_eur','bcr','tco_diff_discounted_mio_eur','funding_gap_pct']:
+            if not isinstance(m.get(k),(int,float)) or isinstance(m.get(k), bool) or not math.isfinite(m[k]): err(f"{label}: metrics.{k} ungueltig")
+        if m.get('min_dscr') is not None and (not isinstance(m.get('min_dscr'),(int,float)) or isinstance(m.get('min_dscr'), bool) or not math.isfinite(m['min_dscr'])):
+            err(f"{label}: metrics.min_dscr weder endlich noch null")
         if isinstance(m.get('funding_gap_pct'),(int,float)) and not (0 <= m['funding_gap_pct'] <= 100): err(f"{label}: funding_gap_pct ausserhalb 0..100")
     for i,e in enumerate(gp.get('pareto_frontier', [])):
         check_entry(e, f"pareto_frontier[{i}]")
@@ -305,14 +307,28 @@ def validate_game_artifacts():
         for o in opts:
             if set(o.keys()) != {'option_id','label_key','top_decile_share_pct','mean_delta_nki_mio_eur','mean_delta_dscr','is_no_regret'}: err(f"lever_dominance[{ri}] option Keys ungueltig")
             needed.add(o.get('label_key')); share_sum += float(o.get('top_decile_share_pct',0))
-            for k in ['mean_delta_nki_mio_eur','mean_delta_dscr']:
-                if not isinstance(o.get(k),(int,float)) or not math.isfinite(o[k]): err(f"lever_dominance[{ri}].{k} ungueltig")
+            if not isinstance(o.get('mean_delta_nki_mio_eur'),(int,float)) or isinstance(o.get('mean_delta_nki_mio_eur'), bool) or not math.isfinite(o['mean_delta_nki_mio_eur']):
+                err(f"lever_dominance[{ri}].mean_delta_nki_mio_eur ungueltig")
+            if o.get('mean_delta_dscr') is not None and (not isinstance(o.get('mean_delta_dscr'),(int,float)) or isinstance(o.get('mean_delta_dscr'), bool) or not math.isfinite(o['mean_delta_dscr'])):
+                err(f"lever_dominance[{ri}].mean_delta_dscr weder endlich noch null (N/A)")
             if not isinstance(o.get('is_no_regret'), bool): err("lever_dominance is_no_regret kein Boolean")
         if abs(share_sum - 100.0) > 0.1: err(f"Dominanz-Summe Runde {ri+1} = {share_sum} != 100 ±0,1")
+    # Tie-Breaker-Invarianten (Top-NKI / best_h2_free / R5-N/A)
+    expected_top = 'C,C,C,B,C'
+    if not tp.get('top_nki') or ','.join(tp['top_nki'][0].get('path', [])) != expected_top:
+        err(f"top_picks.top_nki[0] muss tie-break-robust {expected_top} sein")
+    if isinstance(best, dict) and ','.join(best.get('path', [])) != expected_top:
+        err(f"top_picks.best_h2_free muss tie-break-robust {expected_top} sein")
+    r5a = next((o for o in (ld[4].get('options', []) if isinstance(ld, list) and len(ld) == 5 else []) if o.get('option_id') == 'A'), None)
+    if r5a is not None and r5a.get('mean_delta_dscr') is not None:
+        err("lever_dominance Runde 5 Option A (schuldenfrei) muss mean_delta_dscr=null (N/A) tragen")
     rb = gp.get('rollout_bridge', {})
     if set(rb.keys()) != {'baseline_metrics','target_path','steps'}: err("rollout_bridge Keys ungueltig")
     target = rb.get('target_path')
     if not isinstance(target,list) or len(target) != 5: err("rollout_bridge.target_path muss 5 Optionen enthalten")
+    if isinstance(target, list) and ','.join(target) != expected_top: err(f"rollout_bridge.target_path muss {expected_top} (NKI-optimaler Pareto-Punkt) sein")
+    if isinstance(target, list) and not any(','.join(e.get('path', [])) == ','.join(target) for e in gp.get('pareto_frontier', [])):
+        err("rollout_bridge.target_path muss auf der Pareto-Front liegen")
     steps = rb.get('steps', [])
     if not isinstance(steps,list) or not (1 <= len(steps) <= 5): err("rollout_bridge.steps ungueltig")
     if steps:
@@ -325,7 +341,9 @@ def validate_game_artifacts():
         if set(s.keys()) != {'step_index','round_index','chosen_option_id','label_key','rationale_key','delta_nki_mio_eur','delta_dscr','cumulative_metrics'}: err("rollout_bridge step Keys ungueltig")
         needed.add(s.get('label_key')); needed.add(s.get('rationale_key'))
         for k in ['delta_nki_mio_eur','delta_dscr']:
-            if not isinstance(s.get(k),(int,float)) or not math.isfinite(s[k]): err(f"rollout_bridge {k} ungueltig")
+            if not isinstance(s.get(k),(int,float)) or isinstance(s.get(k), bool) or not math.isfinite(s[k]): err(f"rollout_bridge {k} ungueltig")
+        if abs(float(s.get('delta_nki_mio_eur', 0))) < 1e-9 and abs(float(s.get('delta_dscr', 0))) < 1e-9:
+            err(f"rollout_bridge Schritt {s.get('step_index')} ist ein No-Op (dNKI=0 und dDSCR=0)")
     for lang in LANGS:
         ui = load(f'i18n/{lang}/ui.json')
         for key in needed:

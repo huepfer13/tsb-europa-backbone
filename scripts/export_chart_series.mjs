@@ -416,16 +416,18 @@ modulationSeries.push({
 const leverPoints = [];
 for (const round of gamePareto.lever_dominance || []) {
   for (const opt of round.options || []) {
+    const leverValues = {
+      round_index: round.round_index,
+      top_decile_share_pct: opt.top_decile_share_pct,
+      mean_delta_nki_mio_eur: opt.mean_delta_nki_mio_eur,
+      mean_delta_dscr_defined: typeof opt.mean_delta_dscr === 'number' ? 1 : 0,
+      is_no_regret: opt.is_no_regret ? 1 : 0
+    };
+    if (typeof opt.mean_delta_dscr === 'number') leverValues.mean_delta_dscr = opt.mean_delta_dscr;
     leverPoints.push({
       x: `R${round.round_index + 1}_${opt.option_id}`,
       flag: opt.is_no_regret ? 'no_regret' : 'option',
-      values: {
-        round_index: round.round_index,
-        top_decile_share_pct: opt.top_decile_share_pct,
-        mean_delta_nki_mio_eur: opt.mean_delta_nki_mio_eur,
-        mean_delta_dscr: opt.mean_delta_dscr,
-        is_no_regret: opt.is_no_regret ? 1 : 0
-      }
+      values: leverValues
     });
   }
 }
@@ -436,6 +438,7 @@ modulationSeries.push({
     { key: 'top_decile_share_pct', unit: '%', label_key: 'chart_metric_top_decile_share_pct' },
     { key: 'mean_delta_nki_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_mean_delta_nki_mio_eur' },
     { key: 'mean_delta_dscr', unit: 'ratio', label_key: 'chart_metric_mean_delta_dscr' },
+    { key: 'mean_delta_dscr_defined', unit: 'flag', label_key: 'chart_metric_mean_delta_dscr_defined' },
     { key: 'is_no_regret', unit: 'flag', label_key: 'chart_metric_is_no_regret' }
   ],
   points: leverPoints

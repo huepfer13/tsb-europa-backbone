@@ -177,3 +177,27 @@ Reproduktion: `python3 scripts/run_uncertainty.py` → `data/uncertainty_summary
 ### Quellen der Standardliteratur und Projektstände
 
 `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`, `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`. Reproduktion: `python3 scripts/run_uncertainty.py` und `node --test tests/simulation.test.mjs`.
+
+
+## 7. Strategische Pfadanalyse, Pareto-Front und methodische Grenzen (v1.4.0)
+
+Zur systematischen Untersuchung adaptiver Ausbaustrategien („Baulos für Baulos“) wurde das vollständige diskrete Entscheidungsraster über fünf Runden ($4 \times 4 \times 4 \times 3 \times 3 = 576$ Pfade) deterministisch auf dem kanonischen Rechenkern (`js/economics.js`) evaluiert (`scripts/solve_game.mjs`, `data/game_runs.json`, `data/game_pareto.json`, Schema 1.4.0, Provenance mit UMD-SHA-256 und Commit). Bei gleichen Primärwerten gilt ein deterministischer Tie-Breaker: NKI (Toleranz $10^{-6}$) → Pareto-Optimalität → Min-DSCR (N/A zuletzt) → geringerer Förderbedarf → weniger Risiko-Flags → lexikografischer Pfad. Dadurch werden scheinbare Gleichstände nicht mehr zufällig lexikografisch aufgelöst; `top_nki[0]` und `best_h2_free` sind identisch der Pareto-Punkt `C,C,C,B,C` (NKI −4.213,9 Mio. €, BCR 0,468, Min-DSCR +0,243, Förderbedarf 92,38 %).
+
+### 7.1 Klassifikation: High-Confidence Core Levers vs. Contingency Levers
+
+Als strenges No-Regret-Kriterium gilt ein Anteil von $\ge 95\,\%$ im obersten NKI-Dezil (`is_no_regret`). **Keine Einzeloption erreicht aktuell diese 95-%-Schwelle.** Das Projekt besitzt damit keine bedingungslos dominante Einheitslösung. Zur operativen Priorisierung wird die Dominanz zweistufig differenziert:
+
+- **High-Confidence Core Levers ($\ge 70\,\%$ Top-Dezil-Anteil):** Runde 1 = `C` (79,3 %) und Runde 2 = `C` (74,1 %). Beide Entscheidungen liefern gemeinsam **+4.568,8 Mio. € NKI** gegenüber der v1.3.1-Baseline und bilden den robusten Kern für Baulos 0.
+- **Context-Dependent / Contingency Levers (Runden 3–5):** Die Top-10-%-Anteile liegen zwischen 31,0 % und 44,8 %. In diesen Runden sind die NKI-Beiträge der besten Optionen identisch (Runde 3: `A`/`C`/`D` jeweils +480,4 Mio. €; Runde 4: `A`/`B` jeweils +63,1 Mio. €; Runde 5: `A`/`C` jeweils +66,1 Mio. €). Die Wahl steuert daher primär Finanzierungs- und Risikostruktur (Min-DSCR, Förderlücke, Netzkopplung) und bleibt politisch anpassbarer Handlungsspielraum.
+
+### 7.2 Pareto-Dimensionen, Skalen-Trade-off und N/A-Semantik
+
+Die 6 nicht-dominierten Pfade (Abb. 12) spannen einen fünfdimensionalen Zielraum auf: **NKI, BCR, Min-DSCR, öffentlicher Förderbedarf und diskontierte TCO-Differenz**. Zwei strukturelle Effekte sind bei der Interpretation zu beachten:
+
+- **NKI-BCR-Skaleneffekt:** Da bei negativem NKI ($\text{NKI} = B - C < 0$) ein höheres Nutzen-Kosten-Verhältnis ($\text{BCR} = B/C$) bei größerem Investitionsvolumen dennoch zu einem höheren absoluten Verlust führt, entsteht ein Zielkonflikt zwischen absolutem NKI-Optimum (`C,C,C,B,C`: −4.213,9 Mio. €, BCR 0,468) und relativem BCR-Optimum (`D,C,B,A,C`: −6.132,5 Mio. €, BCR 0,533, inkl. H2-Forschungsrisiko). In der klassischen Wohlfahrtsökonomie dominiert bei Budgetrestriktion das BCR, bei freiem Budget der NKI; beide Dimensionen werden daher parallel ausgewiesen.
+- **Risiko-Flags als nicht-monetarisierte Nebenbedingungen:** Politische Akzeptanz-, Genehmigungs- und Preisdeckel-Risiken (`political_price_cap_dependency`, `uncoupled_stub`, `h2_open_research_question`, `high_public_funding_gap`) werden als diskrete Risk-Flags ausgewiesen und nicht als eigene Optimierungsdimension oder Strafkosten eingepreist. Alle sechs Pareto-Punkte weisen eine Abhängigkeit von politischen Preisdeckeln auf; H2-freie Pfade sind explizit über `best_h2_free` gekennzeichnet.
+- **Schuldenfreie Pfade (Min-DSCR = N/A):** Bei Runde 5 = `A` (100 % Zuschuss) entfällt der Schuldendienst; `min_dscr` wird deshalb als `null` (N/A) und nicht als 0 geführt. In `lever_dominance` wird `mean_delta_dscr` ausschließlich über Pfade mit definiertem DSCR gemittelt; für R5 = `A` ist der Wert `null`, für R5 = `C` +0,596. Dies verhindert eine künstliche DSCR-Verzerrung durch einen 0-Sentinel.
+
+### 7.3 Grenzen der diskreten Rollout-Brücke (Abb. 14)
+
+Das 576-Pfad-Raster ist vollfaktoriell über diskrete Hebelstufen definiert; nichtlineare Kipppunkte zwischen den Stufen (z. B. kritische Netzlast- oder Finanzierungsschwellen) werden nicht interpoliert. Die `rollout_bridge` (Abb. 14) endet auf dem NKI-optimalen Pareto-Punkt `C,C,C,B,C` (nicht auf einem dominierten modalen Pfad); Schritte 1–2 liefern die NKI-Substanz, Schritte 3–5 sind NKI-neutral und steuern Min-DSCR/Förderbedarf. Sie modelliert derzeit **keine Umweg-, Verzögerungs- oder Stranded-Asset-Kosten**, falls politische Blockaden eine temporäre Ausweichroute erzwingen; Akzeptanz- und Genehmigungsrisiken bleiben Risk-Flags. Die ausgewiesenen Schrittgewinne stellen daher komparativ-statische Potenziale dar, keine voll dynamischen Pfadabhängigkeitskosten.

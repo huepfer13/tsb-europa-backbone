@@ -152,7 +152,11 @@
                   "type": "number"
                 },
                 "mean_delta_dscr": {
-                  "type": "number"
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Mittleres Delta Min-DSCR nur ueber Pfade mit definiertem DSCR; null = keine definierten Pfade (z. B. R5=A schuldenfrei)"
                 },
                 "is_no_regret": {
                   "type": "boolean"
@@ -260,7 +264,11 @@
           "type": "number"
         },
         "min_dscr": {
-          "type": "number"
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Minimum DSCR; null = schuldenfrei (kein Schuldendienst, N/A)"
         },
         "tco_diff_discounted_mio_eur": {
           "type": "number"

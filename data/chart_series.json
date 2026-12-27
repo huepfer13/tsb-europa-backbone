@@ -97,7 +97,7 @@
       "version": "v1.3.1-B-02"
     },
     {
-      "commit_ref": "633b84f",
+      "commit_ref": "15bc5d0",
       "delta_description_key": "chart_evolution_delta_6",
       "is_canonical": true,
       "label_key": "chart_evolution_stage_6",
@@ -6136,7 +6136,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12163.5712,
             "tco_diff_discounted_mio_eur": -2650.4024
@@ -6181,7 +6181,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12163.5712,
             "tco_diff_discounted_mio_eur": -2650.4024
@@ -6226,7 +6226,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12542.2338,
             "tco_diff_discounted_mio_eur": -3063.888
@@ -6271,7 +6271,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -15826.9157,
             "tco_diff_discounted_mio_eur": -9753.3057
@@ -6316,7 +6316,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -15826.9157,
             "tco_diff_discounted_mio_eur": -9753.3057
@@ -6361,7 +6361,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -16205.5783,
             "tco_diff_discounted_mio_eur": -10166.7912
@@ -6406,7 +6406,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12163.5712,
             "tco_diff_discounted_mio_eur": -2650.4024
@@ -6451,7 +6451,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12163.5712,
             "tco_diff_discounted_mio_eur": -2650.4024
@@ -6496,7 +6496,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12542.2338,
             "tco_diff_discounted_mio_eur": -3063.888
@@ -6541,7 +6541,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12163.5712,
             "tco_diff_discounted_mio_eur": -2650.4024
@@ -6586,7 +6586,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12163.5712,
             "tco_diff_discounted_mio_eur": -2650.4024
@@ -6631,7 +6631,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12542.2338,
             "tco_diff_discounted_mio_eur": -3063.888
@@ -6676,7 +6676,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10298.9598,
             "tco_diff_discounted_mio_eur": -845.4875
@@ -6721,7 +6721,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10298.9598,
             "tco_diff_discounted_mio_eur": -845.4875
@@ -6766,7 +6766,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10298.9598,
             "tco_diff_discounted_mio_eur": -845.4875
@@ -6811,7 +6811,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -11740.9548,
             "tco_diff_discounted_mio_eur": -5727.0412
@@ -6856,7 +6856,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -11740.9548,
             "tco_diff_discounted_mio_eur": -5727.0412
@@ -6901,7 +6901,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -11740.9548,
             "tco_diff_discounted_mio_eur": -5727.0412
@@ -6946,7 +6946,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10298.9598,
             "tco_diff_discounted_mio_eur": -845.4875
@@ -6991,7 +6991,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10298.9598,
             "tco_diff_discounted_mio_eur": -845.4875
@@ -7036,7 +7036,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10298.9598,
             "tco_diff_discounted_mio_eur": -845.4875
@@ -7081,7 +7081,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10298.9598,
             "tco_diff_discounted_mio_eur": -845.4875
@@ -7126,7 +7126,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10298.9598,
             "tco_diff_discounted_mio_eur": -845.4875
@@ -7171,7 +7171,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10298.9598,
             "tco_diff_discounted_mio_eur": -845.4875
@@ -7216,7 +7216,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8811.9082,
             "tco_diff_discounted_mio_eur": 701.2605
@@ -7261,7 +7261,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8811.9082,
             "tco_diff_discounted_mio_eur": 701.2605
@@ -7306,7 +7306,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9190.5708,
             "tco_diff_discounted_mio_eur": 287.775
@@ -7351,7 +7351,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9513.4533,
             "tco_diff_discounted_mio_eur": -3439.8433
@@ -7396,7 +7396,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9513.4533,
             "tco_diff_discounted_mio_eur": -3439.8433
@@ -7441,7 +7441,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9892.1159,
             "tco_diff_discounted_mio_eur": -3853.3288
@@ -7486,7 +7486,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8811.9082,
             "tco_diff_discounted_mio_eur": 701.2605
@@ -7531,7 +7531,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8811.9082,
             "tco_diff_discounted_mio_eur": 701.2605
@@ -7576,7 +7576,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9190.5708,
             "tco_diff_discounted_mio_eur": 287.775
@@ -7621,7 +7621,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8811.9082,
             "tco_diff_discounted_mio_eur": 701.2605
@@ -7666,7 +7666,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8811.9082,
             "tco_diff_discounted_mio_eur": 701.2605
@@ -7711,7 +7711,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9190.5708,
             "tco_diff_discounted_mio_eur": 287.775
@@ -7756,7 +7756,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10683.9707,
             "tco_diff_discounted_mio_eur": -1208.1122
@@ -7801,7 +7801,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10683.9707,
             "tco_diff_discounted_mio_eur": -1208.1122
@@ -7846,7 +7846,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -11062.6333,
             "tco_diff_discounted_mio_eur": -1621.5978
@@ -7891,7 +7891,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12681.303,
             "tco_diff_discounted_mio_eur": -6645.0033
@@ -7936,7 +7936,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12681.303,
             "tco_diff_discounted_mio_eur": -6645.0033
@@ -7981,7 +7981,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -13059.9656,
             "tco_diff_discounted_mio_eur": -7058.4888
@@ -8026,7 +8026,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10683.9707,
             "tco_diff_discounted_mio_eur": -1208.1122
@@ -8071,7 +8071,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10683.9707,
             "tco_diff_discounted_mio_eur": -1208.1122
@@ -8116,7 +8116,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -11062.6333,
             "tco_diff_discounted_mio_eur": -1621.5978
@@ -8161,7 +8161,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10683.9707,
             "tco_diff_discounted_mio_eur": -1208.1122
@@ -8206,7 +8206,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10683.9707,
             "tco_diff_discounted_mio_eur": -1208.1122
@@ -8251,7 +8251,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -11062.6333,
             "tco_diff_discounted_mio_eur": -1621.5978
@@ -8296,7 +8296,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9458.8384,
             "tco_diff_discounted_mio_eur": 303.0657
@@ -8341,7 +8341,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9458.8384,
             "tco_diff_discounted_mio_eur": 303.0657
@@ -8386,7 +8386,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9837.501,
             "tco_diff_discounted_mio_eur": -110.4199
@@ -8431,7 +8431,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12832.0881,
             "tco_diff_discounted_mio_eur": -6010.6548
@@ -8476,7 +8476,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12832.0881,
             "tco_diff_discounted_mio_eur": -6010.6548
@@ -8521,7 +8521,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -13210.7506,
             "tco_diff_discounted_mio_eur": -6424.1403
@@ -8566,7 +8566,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9458.8384,
             "tco_diff_discounted_mio_eur": 303.0657
@@ -8611,7 +8611,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9458.8384,
             "tco_diff_discounted_mio_eur": 303.0657
@@ -8656,7 +8656,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9837.501,
             "tco_diff_discounted_mio_eur": -110.4199
@@ -8701,7 +8701,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9458.8384,
             "tco_diff_discounted_mio_eur": 303.0657
@@ -8746,7 +8746,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9458.8384,
             "tco_diff_discounted_mio_eur": 303.0657
@@ -8791,7 +8791,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9837.501,
             "tco_diff_discounted_mio_eur": -110.4199
@@ -8836,7 +8836,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7594.227,
             "tco_diff_discounted_mio_eur": 2107.9806
@@ -8881,7 +8881,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7594.227,
             "tco_diff_discounted_mio_eur": 2107.9806
@@ -8926,7 +8926,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7594.227,
             "tco_diff_discounted_mio_eur": 2107.9806
@@ -8971,7 +8971,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9084.3483,
             "tco_diff_discounted_mio_eur": -2322.6115
@@ -9016,7 +9016,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9084.3483,
             "tco_diff_discounted_mio_eur": -2322.6115
@@ -9061,7 +9061,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9084.3483,
             "tco_diff_discounted_mio_eur": -2322.6115
@@ -9106,7 +9106,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7594.227,
             "tco_diff_discounted_mio_eur": 2107.9806
@@ -9151,7 +9151,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7594.227,
             "tco_diff_discounted_mio_eur": 2107.9806
@@ -9196,7 +9196,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7594.227,
             "tco_diff_discounted_mio_eur": 2107.9806
@@ -9241,7 +9241,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7594.227,
             "tco_diff_discounted_mio_eur": 2107.9806
@@ -9286,7 +9286,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7594.227,
             "tco_diff_discounted_mio_eur": 2107.9806
@@ -9331,7 +9331,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7594.227,
             "tco_diff_discounted_mio_eur": 2107.9806
@@ -9376,7 +9376,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6107.1754,
             "tco_diff_discounted_mio_eur": 3654.7287
@@ -9421,7 +9421,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6107.1754,
             "tco_diff_discounted_mio_eur": 3654.7287
@@ -9466,7 +9466,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6485.838,
             "tco_diff_discounted_mio_eur": 3241.2431
@@ -9511,7 +9511,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6969.5873,
             "tco_diff_discounted_mio_eur": -148.154
@@ -9556,7 +9556,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6969.5873,
             "tco_diff_discounted_mio_eur": -148.154
@@ -9601,7 +9601,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7348.2498,
             "tco_diff_discounted_mio_eur": -561.6395
@@ -9646,7 +9646,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6107.1754,
             "tco_diff_discounted_mio_eur": 3654.7287
@@ -9691,7 +9691,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6107.1754,
             "tco_diff_discounted_mio_eur": 3654.7287
@@ -9736,7 +9736,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6485.838,
             "tco_diff_discounted_mio_eur": 3241.2431
@@ -9781,7 +9781,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6107.1754,
             "tco_diff_discounted_mio_eur": 3654.7287
@@ -9826,7 +9826,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6107.1754,
             "tco_diff_discounted_mio_eur": 3654.7287
@@ -9871,7 +9871,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6485.838,
             "tco_diff_discounted_mio_eur": 3241.2431
@@ -9916,7 +9916,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7979.2379,
             "tco_diff_discounted_mio_eur": 1745.3559
@@ -9961,7 +9961,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7979.2379,
             "tco_diff_discounted_mio_eur": 1745.3559
@@ -10006,7 +10006,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8357.9005,
             "tco_diff_discounted_mio_eur": 1331.8704
@@ -10051,7 +10051,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9940.1413,
             "tco_diff_discounted_mio_eur": -3156.0183
@@ -10096,7 +10096,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9940.1413,
             "tco_diff_discounted_mio_eur": -3156.0183
@@ -10141,7 +10141,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10318.8039,
             "tco_diff_discounted_mio_eur": -3569.5038
@@ -10186,7 +10186,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7979.2379,
             "tco_diff_discounted_mio_eur": 1745.3559
@@ -10231,7 +10231,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7979.2379,
             "tco_diff_discounted_mio_eur": 1745.3559
@@ -10276,7 +10276,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8357.9005,
             "tco_diff_discounted_mio_eur": 1331.8704
@@ -10321,7 +10321,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7979.2379,
             "tco_diff_discounted_mio_eur": 1745.3559
@@ -10366,7 +10366,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7979.2379,
             "tco_diff_discounted_mio_eur": 1745.3559
@@ -10411,7 +10411,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8357.9005,
             "tco_diff_discounted_mio_eur": 1331.8704
@@ -10456,7 +10456,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7565.5255,
             "tco_diff_discounted_mio_eur": 2370.4934
@@ -10501,7 +10501,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7565.5255,
             "tco_diff_discounted_mio_eur": 2370.4934
@@ -10546,7 +10546,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7944.188,
             "tco_diff_discounted_mio_eur": 1957.0078
@@ -10591,7 +10591,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10358.5854,
             "tco_diff_discounted_mio_eur": -2364.8615
@@ -10636,7 +10636,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10358.5854,
             "tco_diff_discounted_mio_eur": -2364.8615
@@ -10681,7 +10681,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -10737.248,
             "tco_diff_discounted_mio_eur": -2778.347
@@ -10726,7 +10726,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7565.5255,
             "tco_diff_discounted_mio_eur": 2370.4934
@@ -10771,7 +10771,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7565.5255,
             "tco_diff_discounted_mio_eur": 2370.4934
@@ -10816,7 +10816,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7944.188,
             "tco_diff_discounted_mio_eur": 1957.0078
@@ -10861,7 +10861,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7565.5255,
             "tco_diff_discounted_mio_eur": 2370.4934
@@ -10906,7 +10906,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7565.5255,
             "tco_diff_discounted_mio_eur": 2370.4934
@@ -10951,7 +10951,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7944.188,
             "tco_diff_discounted_mio_eur": 1957.0078
@@ -10996,7 +10996,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5700.9141,
             "tco_diff_discounted_mio_eur": 4175.4083
@@ -11041,7 +11041,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5700.9141,
             "tco_diff_discounted_mio_eur": 4175.4083
@@ -11086,7 +11086,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5700.9141,
             "tco_diff_discounted_mio_eur": 4175.4083
@@ -11131,7 +11131,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7287.288,
             "tco_diff_discounted_mio_eur": 646.7394
@@ -11176,7 +11176,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7287.288,
             "tco_diff_discounted_mio_eur": 646.7394
@@ -11221,7 +11221,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7287.288,
             "tco_diff_discounted_mio_eur": 646.7394
@@ -11266,7 +11266,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5700.9141,
             "tco_diff_discounted_mio_eur": 4175.4083
@@ -11311,7 +11311,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5700.9141,
             "tco_diff_discounted_mio_eur": 4175.4083
@@ -11356,7 +11356,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5700.9141,
             "tco_diff_discounted_mio_eur": 4175.4083
@@ -11401,7 +11401,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5700.9141,
             "tco_diff_discounted_mio_eur": 4175.4083
@@ -11446,7 +11446,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5700.9141,
             "tco_diff_discounted_mio_eur": 4175.4083
@@ -11491,7 +11491,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5700.9141,
             "tco_diff_discounted_mio_eur": 4175.4083
@@ -11534,9 +11534,9 @@
             "funding_gap_pct": 100,
             "is_baseline": 0,
             "is_h2_free": 1,
-            "is_h2_free_best": 1,
+            "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -4213.8625,
             "tco_diff_discounted_mio_eur": 5722.1564
@@ -11581,7 +11581,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -4213.8625,
             "tco_diff_discounted_mio_eur": 5722.1564
@@ -11626,7 +11626,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -4592.5251,
             "tco_diff_discounted_mio_eur": 5308.6708
@@ -11671,7 +11671,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5398.0078,
             "tco_diff_discounted_mio_eur": 2595.7161
@@ -11716,7 +11716,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5398.0078,
             "tco_diff_discounted_mio_eur": 2595.7161
@@ -11761,7 +11761,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5776.6704,
             "tco_diff_discounted_mio_eur": 2182.2306
@@ -11806,7 +11806,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -4213.8625,
             "tco_diff_discounted_mio_eur": 5722.1564
@@ -11851,7 +11851,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -4213.8625,
             "tco_diff_discounted_mio_eur": 5722.1564
@@ -11879,7 +11879,7 @@
             "funding_gap_pct": 92.3798,
             "is_baseline": 0,
             "is_h2_free": 1,
-            "is_h2_free_best": 0,
+            "is_h2_free_best": 1,
             "is_pareto": 1,
             "min_dscr_defined": 1,
             "min_dscr_value": 0.242946,
@@ -11896,7 +11896,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -4592.5251,
             "tco_diff_discounted_mio_eur": 5308.6708
@@ -11941,7 +11941,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -4213.8625,
             "tco_diff_discounted_mio_eur": 5722.1564
@@ -11986,7 +11986,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -4213.8625,
             "tco_diff_discounted_mio_eur": 5722.1564
@@ -12031,7 +12031,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -4592.5251,
             "tco_diff_discounted_mio_eur": 5308.6708
@@ -12076,7 +12076,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6085.9249,
             "tco_diff_discounted_mio_eur": 3812.7836
@@ -12121,7 +12121,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6085.9249,
             "tco_diff_discounted_mio_eur": 3812.7836
@@ -12166,7 +12166,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6464.5875,
             "tco_diff_discounted_mio_eur": 3399.298
@@ -12211,7 +12211,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7973.9704,
             "tco_diff_discounted_mio_eur": -17.5568
@@ -12256,7 +12256,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7973.9704,
             "tco_diff_discounted_mio_eur": -17.5568
@@ -12301,7 +12301,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8352.633,
             "tco_diff_discounted_mio_eur": -431.0423
@@ -12346,7 +12346,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6085.9249,
             "tco_diff_discounted_mio_eur": 3812.7836
@@ -12391,7 +12391,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6085.9249,
             "tco_diff_discounted_mio_eur": 3812.7836
@@ -12436,7 +12436,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6464.5875,
             "tco_diff_discounted_mio_eur": 3399.298
@@ -12481,7 +12481,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6085.9249,
             "tco_diff_discounted_mio_eur": 3812.7836
@@ -12526,7 +12526,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6085.9249,
             "tco_diff_discounted_mio_eur": 3812.7836
@@ -12571,7 +12571,7 @@
             "is_h2_free": 1,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6464.5875,
             "tco_diff_discounted_mio_eur": 3399.298
@@ -12616,7 +12616,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8782.6552,
             "tco_diff_discounted_mio_eur": 1041.4327
@@ -12661,7 +12661,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8782.6552,
             "tco_diff_discounted_mio_eur": 1041.4327
@@ -12706,7 +12706,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9161.3178,
             "tco_diff_discounted_mio_eur": 627.9472
@@ -12751,7 +12751,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12445.9997,
             "tco_diff_discounted_mio_eur": -6061.4705
@@ -12796,7 +12796,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12445.9997,
             "tco_diff_discounted_mio_eur": -6061.4705
@@ -12841,7 +12841,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -12824.6623,
             "tco_diff_discounted_mio_eur": -6474.9561
@@ -12886,7 +12886,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8782.6552,
             "tco_diff_discounted_mio_eur": 1041.4327
@@ -12931,7 +12931,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8782.6552,
             "tco_diff_discounted_mio_eur": 1041.4327
@@ -12976,7 +12976,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9161.3178,
             "tco_diff_discounted_mio_eur": 627.9472
@@ -13021,7 +13021,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8782.6552,
             "tco_diff_discounted_mio_eur": 1041.4327
@@ -13066,7 +13066,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8782.6552,
             "tco_diff_discounted_mio_eur": 1041.4327
@@ -13111,7 +13111,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9161.3178,
             "tco_diff_discounted_mio_eur": 627.9472
@@ -13156,7 +13156,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6918.0438,
             "tco_diff_discounted_mio_eur": 2846.3476
@@ -13201,7 +13201,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6918.0438,
             "tco_diff_discounted_mio_eur": 2846.3476
@@ -13246,7 +13246,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6918.0438,
             "tco_diff_discounted_mio_eur": 2846.3476
@@ -13291,7 +13291,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8360.0388,
             "tco_diff_discounted_mio_eur": -2035.2061
@@ -13336,7 +13336,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8360.0388,
             "tco_diff_discounted_mio_eur": -2035.2061
@@ -13381,7 +13381,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -8360.0388,
             "tco_diff_discounted_mio_eur": -2035.2061
@@ -13426,7 +13426,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6918.0438,
             "tco_diff_discounted_mio_eur": 2846.3476
@@ -13471,7 +13471,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6918.0438,
             "tco_diff_discounted_mio_eur": 2846.3476
@@ -13516,7 +13516,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6918.0438,
             "tco_diff_discounted_mio_eur": 2846.3476
@@ -13561,7 +13561,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6918.0438,
             "tco_diff_discounted_mio_eur": 2846.3476
@@ -13606,7 +13606,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6918.0438,
             "tco_diff_discounted_mio_eur": 2846.3476
@@ -13651,7 +13651,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6918.0438,
             "tco_diff_discounted_mio_eur": 2846.3476
@@ -13696,7 +13696,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5430.9922,
             "tco_diff_discounted_mio_eur": 4393.0957
@@ -13741,7 +13741,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5430.9922,
             "tco_diff_discounted_mio_eur": 4393.0957
@@ -13786,7 +13786,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5809.6548,
             "tco_diff_discounted_mio_eur": 3979.6102
@@ -13831,7 +13831,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6132.5373,
             "tco_diff_discounted_mio_eur": 251.9919
@@ -13876,7 +13876,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6132.5373,
             "tco_diff_discounted_mio_eur": 251.9919
@@ -13921,7 +13921,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -6511.1999,
             "tco_diff_discounted_mio_eur": -161.4937
@@ -13966,7 +13966,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5430.9922,
             "tco_diff_discounted_mio_eur": 4393.0957
@@ -14011,7 +14011,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5430.9922,
             "tco_diff_discounted_mio_eur": 4393.0957
@@ -14056,7 +14056,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5809.6548,
             "tco_diff_discounted_mio_eur": 3979.6102
@@ -14101,7 +14101,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5430.9922,
             "tco_diff_discounted_mio_eur": 4393.0957
@@ -14146,7 +14146,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5430.9922,
             "tco_diff_discounted_mio_eur": 4393.0957
@@ -14191,7 +14191,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -5809.6548,
             "tco_diff_discounted_mio_eur": 3979.6102
@@ -14236,7 +14236,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7303.0547,
             "tco_diff_discounted_mio_eur": 2483.7229
@@ -14281,7 +14281,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7303.0547,
             "tco_diff_discounted_mio_eur": 2483.7229
@@ -14326,7 +14326,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7681.7173,
             "tco_diff_discounted_mio_eur": 2070.2374
@@ -14371,7 +14371,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9300.387,
             "tco_diff_discounted_mio_eur": -2953.1682
@@ -14416,7 +14416,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9300.387,
             "tco_diff_discounted_mio_eur": -2953.1682
@@ -14461,7 +14461,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -9679.0496,
             "tco_diff_discounted_mio_eur": -3366.6537
@@ -14506,7 +14506,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7303.0547,
             "tco_diff_discounted_mio_eur": 2483.7229
@@ -14551,7 +14551,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7303.0547,
             "tco_diff_discounted_mio_eur": 2483.7229
@@ -14596,7 +14596,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7681.7173,
             "tco_diff_discounted_mio_eur": 2070.2374
@@ -14641,7 +14641,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7303.0547,
             "tco_diff_discounted_mio_eur": 2483.7229
@@ -14686,7 +14686,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7303.0547,
             "tco_diff_discounted_mio_eur": 2483.7229
@@ -14731,7 +14731,7 @@
             "is_h2_free": 0,
             "is_h2_free_best": 0,
             "is_pareto": 0,
-            "min_dscr_defined": 1,
+            "min_dscr_defined": 0,
             "min_dscr_value": 0,
             "nki_mio_eur": -7681.7173,
             "tco_diff_discounted_mio_eur": 2070.2374
@@ -14849,7 +14849,8 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": -0.046441,
+            "mean_delta_dscr": -0.069661,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": -2678.2693,
             "round_index": 0,
             "top_decile_share_pct": 0
@@ -14860,7 +14861,8 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": -0.006383,
+            "mean_delta_dscr": -0.009575,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 33.8092,
             "round_index": 0,
             "top_decile_share_pct": 0
@@ -14871,7 +14873,8 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": 0.053681,
+            "mean_delta_dscr": 0.080522,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 1941.8135,
             "round_index": 0,
             "top_decile_share_pct": 79.310345
@@ -14882,7 +14885,8 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": -0.000857,
+            "mean_delta_dscr": -0.001285,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 702.6467,
             "round_index": 0,
             "top_decile_share_pct": 20.689655
@@ -14893,7 +14897,8 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": -0.612147,
+            "mean_delta_dscr": -0.91822,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": -2089.4553,
             "round_index": 1,
             "top_decile_share_pct": 0
@@ -14904,7 +14909,8 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": 0.201548,
+            "mean_delta_dscr": 0.302322,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 456.3063,
             "round_index": 1,
             "top_decile_share_pct": 25.862069
@@ -14915,7 +14921,8 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": 0.438544,
+            "mean_delta_dscr": 0.657816,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 1889.9172,
             "round_index": 1,
             "top_decile_share_pct": 74.137931
@@ -14926,7 +14933,8 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": -0.027945,
+            "mean_delta_dscr": -0.041917,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": -256.7682,
             "round_index": 1,
             "top_decile_share_pct": 0
@@ -14937,10 +14945,11 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": -0.063768,
+            "mean_delta_dscr": -0.095651,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 480.4179,
             "round_index": 2,
-            "top_decile_share_pct": 32.758621
+            "top_decile_share_pct": 31.034483
           },
           "x": "R3_A"
         },
@@ -14948,7 +14957,8 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": -0.22866,
+            "mean_delta_dscr": -0.34299,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": -1441.2537,
             "round_index": 2,
             "top_decile_share_pct": 6.896552
@@ -14959,10 +14969,11 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": 0.226976,
+            "mean_delta_dscr": 0.340464,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 480.4179,
             "round_index": 2,
-            "top_decile_share_pct": 32.758621
+            "top_decile_share_pct": 31.034483
           },
           "x": "R3_C"
         },
@@ -14970,10 +14981,11 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": 0.065452,
+            "mean_delta_dscr": 0.098178,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 480.4179,
             "round_index": 2,
-            "top_decile_share_pct": 27.586207
+            "top_decile_share_pct": 31.034483
           },
           "x": "R3_D"
         },
@@ -14981,10 +14993,11 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": 0.019837,
+            "mean_delta_dscr": 0.029756,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 63.1104,
             "round_index": 3,
-            "top_decile_share_pct": 39.655172
+            "top_decile_share_pct": 34.482759
           },
           "x": "R4_A"
         },
@@ -14992,10 +15005,11 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": -0.033409,
+            "mean_delta_dscr": -0.050113,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 63.1104,
             "round_index": 3,
-            "top_decile_share_pct": 37.931034
+            "top_decile_share_pct": 39.655172
           },
           "x": "R4_B"
         },
@@ -15003,10 +15017,11 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": 0.013571,
+            "mean_delta_dscr": 0.020357,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": -126.2209,
             "round_index": 3,
-            "top_decile_share_pct": 22.413793
+            "top_decile_share_pct": 25.862069
           },
           "x": "R4_C"
         },
@@ -15014,10 +15029,10 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": 0.809842,
+            "mean_delta_dscr_defined": 0,
             "mean_delta_nki_mio_eur": 66.1157,
             "round_index": 4,
-            "top_decile_share_pct": 43.103448
+            "top_decile_share_pct": 39.655172
           },
           "x": "R5_A"
         },
@@ -15025,7 +15040,8 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": -1.000517,
+            "mean_delta_dscr": -0.595596,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": -132.2314,
             "round_index": 4,
             "top_decile_share_pct": 15.517241
@@ -15036,10 +15052,11 @@
           "flag": "option",
           "values": {
             "is_no_regret": 0,
-            "mean_delta_dscr": 0.190674,
+            "mean_delta_dscr": 0.595596,
+            "mean_delta_dscr_defined": 1,
             "mean_delta_nki_mio_eur": 66.1157,
             "round_index": 4,
-            "top_decile_share_pct": 41.37931
+            "top_decile_share_pct": 44.827586
           },
           "x": "R5_C"
         }
@@ -15063,6 +15080,11 @@
           "key": "mean_delta_dscr",
           "label_key": "chart_metric_mean_delta_dscr",
           "unit": "ratio"
+        },
+        {
+          "key": "mean_delta_dscr_defined",
+          "label_key": "chart_metric_mean_delta_dscr_defined",
+          "unit": "flag"
         },
         {
           "key": "is_no_regret",
@@ -15130,27 +15152,27 @@
           "flag": "step",
           "values": {
             "bcr": 0.468162,
-            "delta_dscr": 0,
+            "delta_dscr": -0.038011,
             "delta_nki_mio_eur": 0,
             "funding_gap_pct": 100,
-            "min_dscr_value": -0.380117,
+            "min_dscr_value": -0.418128,
             "nki_mio_eur": -4213.8625,
             "tco_diff_discounted_mio_eur": 5722.1564
           },
-          "x": "step_4_A"
+          "x": "step_4_B"
         },
         {
           "flag": "target",
           "values": {
             "bcr": 0.468162,
-            "delta_dscr": 0.380117,
+            "delta_dscr": 0.661074,
             "delta_nki_mio_eur": 0,
-            "funding_gap_pct": 100,
-            "min_dscr_value": 0,
+            "funding_gap_pct": 92.3798,
+            "min_dscr_value": 0.242946,
             "nki_mio_eur": -4213.8625,
             "tco_diff_discounted_mio_eur": 5722.1564
           },
-          "x": "step_5_A"
+          "x": "step_5_C"
         }
       ],
       "series_id": "game_rollout_bridge",
@@ -15199,7 +15221,7 @@
   "provenance": {
     "discount_rate_base": 0.018,
     "generated_at_utc": "2026-12-27T00:00:00Z",
-    "git_commit": "633b84f",
+    "git_commit": "15bc5d0",
     "mc_seed": 20261225,
     "sources": [
       "data/cost_model.json",

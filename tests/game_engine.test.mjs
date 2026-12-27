@@ -163,13 +163,24 @@ test('game_solver: data/game_runs.json & data/game_pareto.json Schema 1.4.0, Inv
     assert.equal(new Set(e.risk_flags).size, e.risk_flags.length);
     assert.ok(Number.isFinite(e.metrics.nki_mio_eur));
     assert.ok(Number.isFinite(e.metrics.bcr));
-    assert.ok(Number.isFinite(e.metrics.min_dscr));
+    assert.ok(e.metrics.min_dscr === null || Number.isFinite(e.metrics.min_dscr));
     assert.ok(Number.isFinite(e.metrics.tco_diff_discounted_mio_eur));
     assert.ok(e.metrics.funding_gap_pct >= 0 && e.metrics.funding_gap_pct <= 100);
   };
   for (const e of gp.pareto_frontier) { checkEntry(e, 'frontier'); assert.equal(e.is_pareto, true); }
   for (const key of ['top_nki', 'top_dscr', 'lowest_funding_gap']) for (const e of gp.top_picks[key]) checkEntry(e, key);
   checkEntry(gp.top_picks.best_h2_free, 'best_h2_free');
+  // Tie-Breaker: NKI-Gleichstand darf nicht lexikografisch auf dominierte Pfade führen.
+  assert.deepEqual(gp.top_picks.top_nki[0].path, ['C', 'C', 'C', 'B', 'C']);
+  assert.equal(gp.top_picks.top_nki[0].is_pareto, true);
+  assert.deepEqual(gp.top_picks.best_h2_free.path, ['C', 'C', 'C', 'B', 'C']);
+  assert.deepEqual(gp.top_picks.best_h2_free.risk_flags.includes('h2_open_research_question'), false);
+  // Schuldenfreie Pfade (R5=A) tragen min_dscr=null (N/A), keinen 0-Sentinel.
+  const debtFree = gr.runs.filter((r) => r.path.endsWith(',A') || r.path.endsWith('A'));
+  assert.ok(debtFree.length === 192, `erwartete 192 schuldenfreie Pfade, gefunden ${debtFree.length}`);
+  for (const r of debtFree) assert.equal(r.min_dscr, null, `${r.path}: schuldenfreier Pfad muss min_dscr=null tragen`);
+  const r5aRun = gr.runs.find((r) => r.path === 'C,C,C,A,A');
+  assert.ok(r5aRun && r5aRun.min_dscr === null);
   assert.equal(gp.lever_dominance.length, 5);
   for (const round of gp.lever_dominance) {
     assert.ok(round.round_index >= 0 && round.round_index <= 4);
@@ -177,16 +188,28 @@ test('game_solver: data/game_runs.json & data/game_pareto.json Schema 1.4.0, Inv
     const sum = round.options.reduce((s, o) => s + o.top_decile_share_pct, 0);
     assert.ok(Math.abs(sum - 100) <= 0.1, `Dominanz-Summe Runde ${round.round_index + 1}: ${sum}`);
     for (const o of round.options) {
-      assert.ok(Number.isFinite(o.mean_delta_nki_mio_eur) && Number.isFinite(o.mean_delta_dscr));
+      assert.ok(Number.isFinite(o.mean_delta_nki_mio_eur));
+      assert.ok(o.mean_delta_dscr === null || Number.isFinite(o.mean_delta_dscr));
       assert.equal(typeof o.is_no_regret, 'boolean');
     }
   }
+  const r5 = gp.lever_dominance[4];
+  assert.equal(r5.options.find((o) => o.option_id === 'A').mean_delta_dscr, null, 'R5=A schuldenfrei -> mean_delta_dscr null/N/A');
+  assert.ok(Number.isFinite(r5.options.find((o) => o.option_id === 'B').mean_delta_dscr));
+  assert.ok(Number.isFinite(r5.options.find((o) => o.option_id === 'C').mean_delta_dscr));
   const bridge = gp.rollout_bridge;
-  assert.equal(bridge.target_path.length, 5);
+  assert.deepEqual(bridge.target_path, ['C', 'C', 'C', 'B', 'C']);
+  assert.ok(gp.pareto_frontier.some((e) => e.path.join(',') === bridge.target_path.join(',')), 'Zielpfad muss auf der Pareto-Front liegen');
   assert.equal(bridge.steps.length, 5);
   const sumDelta = bridge.steps.reduce((s, st) => s + st.delta_nki_mio_eur, 0);
   assert.ok(Math.abs(bridge.baseline_metrics.nki_mio_eur + sumDelta - bridge.steps[4].cumulative_metrics.nki_mio_eur) <= 1e-3);
   assert.equal(bridge.steps[4].cumulative_metrics.nki_mio_eur, gp.top_picks.top_nki[0].metrics.nki_mio_eur);
+  for (const st of bridge.steps) {
+    assert.ok(
+      Math.abs(st.delta_nki_mio_eur) > 1e-9 || Math.abs(st.delta_dscr) > 1e-9,
+      `Schritt ${st.step_index} darf kein No-Op sein`
+    );
+  }
   // i18n coverage of all *_key values in all 7 languages
   const needed = new Set();
   for (const round of gp.lever_dominance) { needed.add(round.round_key); round.options.forEach((o) => needed.add(o.label_key)); }

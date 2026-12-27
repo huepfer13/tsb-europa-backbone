@@ -48,8 +48,8 @@ function kpiMetrics(m) {
   const out = {
     nki_mio_eur: m.nki_mio_eur,
     bcr: m.bcr,
-    // game schema requires a number; debt-free paths have no DSCR covenant -> conservative 0 convention
-    min_dscr: typeof m.min_dscr === 'number' ? m.min_dscr : 0,
+    // Schuldenfreie Pfade (z. B. R5=A: 100 % Zuschuss) haben keinen Schuldendienst -> N/A (null), kein 0-Sentinel.
+    min_dscr: typeof m.min_dscr === 'number' && Number.isFinite(m.min_dscr) ? m.min_dscr : null,
     tco_diff_discounted_mio_eur: m.tco_diff_discounted_mio_eur,
     funding_gap_pct: m.funding_gap_pct
   };
@@ -72,7 +72,7 @@ function runEntry(p, frontierSet) {
     replay_url: `game.html?path=${p.path}`,
     nki_mio_eur: p.metrics.nki_mio_eur,
     bcr: p.metrics.bcr,
-    min_dscr: typeof p.metrics.min_dscr === 'number' ? p.metrics.min_dscr : 0,
+    min_dscr: typeof p.metrics.min_dscr === 'number' && Number.isFinite(p.metrics.min_dscr) ? p.metrics.min_dscr : null,
     tco_diff_discounted_mio_eur: p.metrics.tco_diff_discounted_mio_eur,
     funding_gap_pct: p.metrics.funding_gap_pct,
     risk_flags: p.flags,
@@ -94,29 +94,32 @@ function mean(arr) {
   return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
 }
 
-function buildLeverDominance(paths) {
-  const sorted = paths.slice().sort((a, b) => b.metrics.nki_mio_eur - a.metrics.nki_mio_eur || (a.path < b.path ? -1 : 1));
+function buildLeverDominance(paths, frontierSet) {
+  // Top-10-%-Auswahl mit demselben deterministischen Tie-Breaker wie top_nki/best_h2_free.
+  const sorted = rankPaths(paths, 'nki', paths.length, { frontierSet, riskFlagsFn: schemaRiskFlags });
   const topCount = Math.max(1, Math.ceil(sorted.length * 0.10)); // Top-10 % = 58 von 576
   const topPaths = sorted.slice(0, topCount);
   const rounds = [];
   for (let r = 0; r < ROUNDS.length; r += 1) {
     const roundPaths = paths;
     const roundMeanNki = mean(roundPaths.map((p) => p.metrics.nki_mio_eur));
-    const dscrAllRound = roundPaths.map((p) => typeof p.metrics.min_dscr === 'number' ? p.metrics.min_dscr : 0);
-    const roundMeanDscr = mean(dscrAllRound);
+    // DSCR-Mittel nur über Pfade mit definiertem Schuldendienst (N/A = null ausschließen).
+    const definedRoundDscr = roundPaths.map((p) => p.metrics.min_dscr).filter((v) => typeof v === 'number' && Number.isFinite(v));
+    const roundMeanDscr = mean(definedRoundDscr);
     const options = ROUNDS[r].options.map((opt) => {
       const allOpt = roundPaths.filter((p) => p.actions[r] === opt.id);
       const topOpt = topPaths.filter((p) => p.actions[r] === opt.id);
       const share = topOpt.length / topCount;
       const nkiMean = mean(allOpt.map((p) => p.metrics.nki_mio_eur));
-      const dscrVals = allOpt.map((p) => typeof p.metrics.min_dscr === 'number' ? p.metrics.min_dscr : 0);
+      const dscrVals = allOpt.map((p) => p.metrics.min_dscr).filter((v) => typeof v === 'number' && Number.isFinite(v));
       const dscrMean = mean(dscrVals);
+      const meanDeltaDscr = dscrMean !== null && roundMeanDscr !== null ? Number((dscrMean - roundMeanDscr).toFixed(6)) : null;
       return {
         option_id: opt.id,
         label_key: opt.label_key,
         top_decile_share_pct: Number((share * 100).toFixed(6)),
         mean_delta_nki_mio_eur: Number((nkiMean - roundMeanNki).toFixed(4)),
-        mean_delta_dscr: Number((dscrMean - roundMeanDscr).toFixed(6)),
+        mean_delta_dscr: meanDeltaDscr,
         is_no_regret: share >= 0.95
       };
     });
@@ -125,13 +128,10 @@ function buildLeverDominance(paths) {
   return { top10PathCount: topCount, rounds };
 }
 
-function buildRolloutBridge(leverDominance) {
-  const targetActions = leverDominance.rounds.map((round) => {
-    return round.options.slice().sort((a, b) => b.top_decile_share_pct - a.top_decile_share_pct ||
-      b.mean_delta_nki_mio_eur - a.mean_delta_nki_mio_eur ||
-      b.mean_delta_dscr - a.mean_delta_dscr ||
-      (a.option_id < b.option_id ? -1 : 1))[0].option_id;
-  });
+function buildRolloutBridge(frontier) {
+  // Zielpfad = NKI-optimaler Punkt der Pareto-Front (nicht modaler Top-10-%-Pfad).
+  const targetPath = rankPaths(frontier, 'nki', 1)[0].path;
+  const targetActions = targetPath.split(',');
   const baselineRaw = evaluatePath([]);
   const baselineNumeric = kpiMetrics(baselineRaw);
   const steps = [];
@@ -142,6 +142,7 @@ function buildRolloutBridge(leverDominance) {
     const raw = evaluatePath(prefix);
     const cum = kpiMetrics(raw);
     const actionDef = ROUNDS[i].options.find((o) => o.id === targetActions[i]);
+    const deltaDscr = (typeof cum.min_dscr === 'number' && typeof prevDscr === 'number') ? cum.min_dscr - prevDscr : null;
     steps.push({
       step_index: i + 1,
       round_index: i,
@@ -149,7 +150,7 @@ function buildRolloutBridge(leverDominance) {
       label_key: actionDef.label_key,
       rationale_key: `game_rollout_rationale_${i + 1}`,
       delta_nki_mio_eur: cum.nki_mio_eur - prevNki,
-      delta_dscr: cum.min_dscr - prevDscr,
+      delta_dscr: deltaDscr,
       cumulative_metrics: cum
     });
     prevNki = cum.nki_mio_eur;
@@ -184,10 +185,11 @@ export function buildGameArtifacts(topN = 5) {
     baseline_version: 'v1.3.1'
   };
   const runs = { schema_version: '1.4.0', provenance: runsProv, runs: paths.map((p) => runEntry(p, frontierSet)) };
-  const lever = buildLeverDominance(paths);
-  const rolloutBridge = buildRolloutBridge(lever);
+  const lever = buildLeverDominance(paths, frontierSet);
+  const rolloutBridge = buildRolloutBridge(frontier);
   const h2Free = paths.filter((p) => !p.flags.includes('open_research_question'));
-  const top = (obj, arr = paths) => rankPaths(arr, obj, topN);
+  const rankOpts = { frontierSet, riskFlagsFn: schemaRiskFlags };
+  const top = (obj, arr = paths) => rankPaths(arr, obj, topN, rankOpts);
   const pareto = {
     schema_version: '1.4.0',
     provenance: gpProv,
@@ -213,6 +215,18 @@ export function validateGameArtifacts(runs, pareto) {
   if (pareto.top_picks.best_h2_free.risk_flags.includes('h2_open_research_question')) {
     errs.push('H2-Schutz verletzt: best_h2_free enthält h2_open_research_question');
   }
+  const topNki = pareto.top_picks.top_nki;
+  if (!topNki || !topNki.length) errs.push('top_picks.top_nki leer');
+  else {
+    if (topNki[0].path.join(',') !== 'C,C,C,B,C') errs.push(`top_nki[0] muss tie-break-robust C,C,C,B,C sein, ist ${topNki[0].path.join(',')}`);
+    if (topNki[0].is_pareto !== true) errs.push('top_nki[0] muss Pareto-optimal sein');
+  }
+  if (pareto.top_picks.best_h2_free.path.join(',') !== 'C,C,C,B,C') {
+    errs.push(`best_h2_free muss tie-break-robust C,C,C,B,C sein, ist ${pareto.top_picks.best_h2_free.path.join(',')}`);
+  }
+  for (const e of pareto.pareto_frontier) {
+    if (e.metrics.min_dscr !== null && !Number.isFinite(e.metrics.min_dscr)) errs.push(`pareto_frontier ${e.path.join(',')}: min_dscr ungueltig`);
+  }
   const bridge = pareto.rollout_bridge;
   const sumDelta = bridge.steps.reduce((s, st) => s + st.delta_nki_mio_eur, 0);
   const expectedNki = bridge.baseline_metrics.nki_mio_eur + sumDelta;
@@ -221,15 +235,28 @@ export function validateGameArtifacts(runs, pareto) {
     errs.push(`Brücken-Konsistenz verletzt: baseline+Σdelta=${expectedNki} vs. letzte Stufe=${lastNki}`);
   }
   if (bridge.target_path.length !== 5 || bridge.steps.length !== 5) errs.push('rollout_bridge muss 5 Schritte haben');
+  const targetKey = bridge.target_path.join(',');
+  if (!pareto.pareto_frontier.some((e) => e.path.join(',') === targetKey)) errs.push('rollout_bridge.target_path muss auf der Pareto-Front liegen');
+  if (topNki && topNki.length && targetKey !== topNki[0].path.join(',')) errs.push('rollout_bridge.target_path muss dem NKI-optimalen Pareto-Punkt (top_nki[0]) entsprechen');
+  for (const st of bridge.steps) {
+    if (Math.abs(st.delta_nki_mio_eur) < 1e-9 && (st.delta_dscr === null || Math.abs(st.delta_dscr) < 1e-9)) {
+      errs.push(`rollout_bridge Schritt ${st.step_index} ist ein No-Op (ΔNKI=0 und ΔDSCR=0)`);
+    }
+  }
   if (pareto.lever_dominance.length !== 5) errs.push('lever_dominance muss 5 Runden haben');
   for (const round of pareto.lever_dominance) {
     const sum = round.options.reduce((s, o) => s + o.top_decile_share_pct, 0);
     if (Math.abs(sum - 100) > 0.1) errs.push(`Dominanz-Summe Runde ${round.round_index + 1} = ${sum} != 100 ±0,1`);
     for (const o of round.options) {
       if (o.mean_delta_nki_mio_eur === undefined || !Number.isFinite(o.mean_delta_nki_mio_eur)) errs.push('mean_delta_nki nicht endlich');
-      if (o.mean_delta_dscr === undefined || !Number.isFinite(o.mean_delta_dscr)) errs.push('mean_delta_dscr nicht endlich');
+      if (o.mean_delta_dscr !== null && (o.mean_delta_dscr === undefined || !Number.isFinite(o.mean_delta_dscr))) errs.push('mean_delta_dscr weder endlich noch null (N/A)');
     }
   }
+  // R5=A ist schuldenfrei -> mean_delta_dscr muss null (N/A) sein, nicht 0-Sentinel.
+  const r5a = pareto.lever_dominance[4] && pareto.lever_dominance[4].options.find((o) => o.option_id === 'A');
+  if (r5a && r5a.mean_delta_dscr !== null) errs.push('R5=A (schuldenfrei) muss mean_delta_dscr=null (N/A) tragen');
+  const r5b = pareto.lever_dominance[4] && pareto.lever_dominance[4].options.find((o) => o.option_id === 'B');
+  if (r5b && typeof r5b.mean_delta_dscr !== 'number') errs.push('R5=B muss definierten mean_delta_dscr tragen');
   // i18n coverage of all *_key values in all 7 languages
   const needed = new Set();
   for (const round of pareto.lever_dominance) {

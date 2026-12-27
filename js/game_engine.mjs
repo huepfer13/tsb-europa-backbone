@@ -280,6 +280,33 @@ export function replayPath(input, ctx) {
 }
 
 function metricDscr(m) { return typeof m.min_dscr === 'number' ? m.min_dscr : -1e9; }
+// DSCR-N/A (schuldenfreie Pfade): für Rangfolgen hinter definierten DSCR-Werten einsortieren.
+function rankDscr(m) { return typeof m.min_dscr === 'number' ? m.min_dscr : -Infinity; }
+function riskFlagCount(p, opts) {
+  if (opts && typeof opts.riskFlagsFn === 'function') return opts.riskFlagsFn(p).length;
+  if (Array.isArray(p.risk_flags)) return p.risk_flags.length;
+  if (Array.isArray(p.flags)) return p.flags.length;
+  return 0;
+}
+export function compareByNkiRobust(a, b, opts = {}) {
+  const nkiA = a.metrics.nki_mio_eur, nkiB = b.metrics.nki_mio_eur;
+  if (Math.abs(nkiB - nkiA) > 1e-6) return nkiB - nkiA; // 1. NKI absteigend
+  const front = opts.frontierSet || null;
+  const pa = typeof a.is_pareto === 'boolean' ? a.is_pareto : !!(front && front.has(a.path));
+  const pb = typeof b.is_pareto === 'boolean' ? b.is_pareto : !!(front && front.has(b.path));
+  if (pa !== pb) return pa ? -1 : 1; // 2. Pareto-Optimalität bevorzugen
+  const dscrA = rankDscr(a.metrics), dscrB = rankDscr(b.metrics);
+  if (dscrA !== dscrB) {
+    if (dscrA === -Infinity) return 1;
+    if (dscrB === -Infinity) return -1;
+    if (Math.abs(dscrB - dscrA) > 1e-6) return dscrB > dscrA ? 1 : -1;
+  }
+  const gapA = a.metrics.funding_gap_pct, gapB = b.metrics.funding_gap_pct;
+  if (Math.abs(gapA - gapB) > 1e-6) return gapA - gapB; // 4. geringerer Förderbedarf
+  const ca = riskFlagCount(a, opts), cb = riskFlagCount(b, opts);
+  if (ca !== cb) return ca - cb; // 5. weniger Risiko-Flags
+  return a.path < b.path ? -1 : (a.path > b.path ? 1 : 0); // 6. stabiler Fallback
+}
 
 export function adviseOptions(state, ctx) {
   if (!state || state.roundIndex >= ROUNDS.length) return [];
@@ -335,13 +362,33 @@ function betterObjective(objective, a, b) {
   if (sa !== sb) return objective === 'funding_gap' ? (sa > sb ? -1 : 1) : (sb > sa ? -1 : 1);
   return a.path < b.path ? -1 : (a.path > b.path ? 1 : 0);
 }
-// Uniform sign: higher is better for nki/bcr/dscr; funding_gap handled by inverted score
-export function rankPaths(paths, objective, top = 5) {
+// Uniform sign: higher is better for nki/bcr/dscr; funding_gap handled by inverted score.
+// Bei Gleichstand (Toleranz 1e-6) deterministischer Tie-Breaker:
+// NKI/Primärziel -> Pareto-Optimalität -> Min-DSCR (N/A zuletzt) -> Förderbedarf -> Risiko-Flags -> Pfad.
+export function rankPaths(paths, objective, top = 5, opts = {}) {
   const key = objective === 'funding_gap' ? 'funding_gap' : objective;
+  const fn = OBJECTIVE_SCORE[key] || OBJECTIVE_SCORE.nki;
+  const frontierSet = opts.frontierSet || new Set(paretoFrontier(paths).map((p) => p.path));
   const sorted = paths.slice().sort((a, b) => {
-    const fn = OBJECTIVE_SCORE[key] || OBJECTIVE_SCORE.nki;
-    const diff = fn(b.metrics) - fn(a.metrics);
-    if (Math.abs(diff) > 1e-12) return diff;
+    const sa = fn(a.metrics), sb = fn(b.metrics);
+    if (!(Number.isFinite(sa) && Number.isFinite(sb))) {
+      if (sa !== sb) return sb > sa ? 1 : -1;
+    } else if (Math.abs(sb - sa) > 1e-6) {
+      return sb > sa ? 1 : -1;
+    }
+    const pa = typeof a.is_pareto === 'boolean' ? a.is_pareto : frontierSet.has(a.path);
+    const pb = typeof b.is_pareto === 'boolean' ? b.is_pareto : frontierSet.has(b.path);
+    if (pa !== pb) return pa ? -1 : 1;
+    const da = rankDscr(a.metrics), db = rankDscr(b.metrics);
+    if (da !== db) {
+      if (da === -Infinity) return 1;
+      if (db === -Infinity) return -1;
+      if (Math.abs(db - da) > 1e-6) return db > da ? 1 : -1;
+    }
+    const gapA = a.metrics.funding_gap_pct, gapB = b.metrics.funding_gap_pct;
+    if (Math.abs(gapA - gapB) > 1e-6) return gapA - gapB;
+    const ca = riskFlagCount(a, opts), cb = riskFlagCount(b, opts);
+    if (ca !== cb) return ca - cb;
     return a.path < b.path ? -1 : (a.path > b.path ? 1 : 0);
   });
   return sorted.slice(0, Math.max(1, top));
@@ -370,10 +417,11 @@ export function paretoFrontier(paths) {
 
 export function solveGame(ctx, { objective = 'pareto', top = 5 } = {}) {
   const paths = evaluateAllPaths(ctx);
-  const objectives = {};
-  for (const o of ['nki', 'bcr', 'dscr', 'funding_gap']) objectives[o] = rankPaths(paths, o, top);
   const frontier = paretoFrontier(paths);
-  const selected = objective === 'pareto' ? frontier.slice(0, top) : rankPaths(paths, objective, top);
+  const frontierSet = new Set(frontier.map((p) => p.path));
+  const objectives = {};
+  for (const o of ['nki', 'bcr', 'dscr', 'funding_gap']) objectives[o] = rankPaths(paths, o, top, { frontierSet });
+  const selected = objective === 'pareto' ? frontier.slice(0, top) : rankPaths(paths, objective, top, { frontierSet });
   return {
     evaluated_paths: paths.length,
     objective,
