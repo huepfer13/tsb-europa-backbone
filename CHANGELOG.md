@@ -14,6 +14,14 @@ Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. D
 - **Surrogat-Schema/Validator erweitert:** `traffic_baulos0_sumo` mit eigenem `status: "pending_offline_run"`, Provenance (`sumo_version`, `osm_extract_sha256`, `config_sha256`, `run_timestamp_utc`, `artifact_sha256`), 3 BASt-Ankern und leerem `shift_curves` im Initialzustand; bei `calibrated` exakt 3 Stufen (25/55/75 %) mit streng monoton steigendem `trucks_shifted_day`.
 - **Kampagnen-Hook:** `evaluateCampaign(choices, campaignData, surrogateData = null)` weist bei kalibriertem SUMO-Block die passenden Shift-Kurven (Baulos-0a/0b-Paar AA→75 %, BB→55 %, CC→25 %) unter `calibration.traffic` aus und zeigt das Badge „Verkehrsfluss kalibriert mit SUMO Baulos 0“; bei `pending_offline_run` bleibt das Ergebnis bit-identisch zu v1.6.1. 2 neue Unit-Tests (4 gesamt in `tests/calibration_surrogate.test.mjs`), `campaign_smoke.mjs` prüft das SUMO-Badge per Route-Injection; `canonical_metrics.tests_total` auf 96 aktualisiert.
 
+## [v1.6.2] - 2026-12-27 (Kampagnen-Karten- & Logik-Hotfix)
+
+### Fixed
+- **Duisport-Karte:** Die direkte TSB-Linie Sengenthal→Duisport entfernt; zwischen Nürnberg und Duisport verläuft nun die gestrichelte Bestandsverbindung „Rhein-Main-Donau / KV-Bestand“. Runde 5 (`duisport`) aktiviert einen eigenständigen West-Nukleus Duisport/Niederrhein–Rotterdam.
+- **Runde 6 (`R6=A` vs. `B`):** „Kernnetz stabilisieren, Südost als Option“ fügt den Südost-Ast nur als `planned`/Option hinzu (`is-planned`), nicht mehr als `built`; nur `R6=B` baut den Ast grün (`built`).
+- **Runde-1-Abhängigkeit (`R1=C`):** Ohne Hafen-Anbindung bleibt der Kartenknoten Nürnberg (bayernhafen) als `is-missing` markiert und nicht voll aktiv; in Runde 2 wird der Doppel-Hub um −800 LKW/Tag und −10 % Rückhalt gedämpft, mit Ereignis „Nürnberg-Hafen fehlt noch als Quellpunkt“; das grüne Top-Urteil ist ohne Hafen-Anbindung ausgeschlossen (max. gelb).
+- **Tests:** `tests/campaign_smoke.mjs` prüft `built`/`planned` des Südost-Layers für `R6=A` und `R6=B`, die Bestandsverbindung Nürnberg–Duisport sowie die R1=C-Dämpfung inkl. Kartenknoten und Hinweis.
+
 ## [v1.6.1] - 2026-12-27 (Baulos-0a-Schärfung: Pendelverkehr, Flächenverdichtung, Brückenentlastung & Straßenbahn-Anker)
 
 ### Added

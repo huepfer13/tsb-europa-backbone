@@ -1466,5 +1466,9 @@
   "campaign_reaction_r6_c": "“Fine as a research project, but too small as a European backbone.” — Transport ministry",
   "campaign_calibration_badge": "Power-grid data calibrated with PyPSA-Eur 8760 h",
   "campaign_calibration_round3_note": "Calibrated power-grid effect this round: {bonus} bn € from the PyPSA-Eur 8760 h calibration.",
-  "campaign_sumo_badge": "Traffic flow calibrated with SUMO Baulos 0"
+  "campaign_sumo_badge": "Traffic flow calibrated with SUMO Baulos 0",
+  "campaign_map_existing_link": "Rhine–Main–Danube / existing rail-ship link",
+  "campaign_legend_existing": "Existing ship/rail",
+  "campaign_event_harbor_missing_title": "Nuremberg port still missing as a source point",
+  "campaign_event_harbor_missing_text": "Because round 1 only built a test loop without a port connection, the twin hub is damped in round 2: −800 trucks/day, −10% public support and Nuremberg (bayernhafen) remains incompletely connected on the map."
 }

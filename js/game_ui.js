@@ -378,24 +378,37 @@ function renderCampaignMap() {
   if (!svg) return;
   const map = campaignState.map;
   const activeLayers = new Set(map.layers);
+  const plannedLayers = new Set(map.planned_layers || []);
+  const harborMissing = !!map.harbor_missing;
   const pendingBlockade = !!campaignState.pending_blockade;
   const blockadeActive = !!map.blockade || pendingBlockade;
   svg.dataset.layersActive = String(map.layers.length);
+  svg.dataset.layersPlanned = String((map.planned_layers || []).length);
   svg.dataset.layersTotal = String(map.layers_total);
   svg.dataset.warnings = String(map.warnings.length + (pendingBlockade && !map.warnings.includes('blockade') ? 1 : 0));
   svg.dataset.blockade = String(blockadeActive);
   svg.dataset.progress = String(campaignState.current_round_index);
   svg.dataset.layers = map.layers.join(' ');
+  svg.dataset.plannedLayers = (map.planned_layers || []).join(' ');
   svg.classList.toggle('has-blockade', blockadeActive);
   svg.querySelectorAll('.map-layer').forEach((el) => {
-    el.classList.toggle('is-active', activeLayers.has(el.getAttribute('data-layer')));
+    const layer = el.getAttribute('data-layer');
+    const built = activeLayers.has(layer);
+    el.classList.toggle('built', built);
+    el.classList.toggle('is-active', built);
+    el.classList.toggle('planned', !built);
+    el.classList.toggle('is-planned', plannedLayers.has(layer));
   });
   svg.querySelectorAll('.map-node').forEach((el) => {
+    const nodeId = el.getAttribute('data-node-id');
     const nodeLayers = (el.getAttribute('data-node-layers') || '').split(/\s+/);
-    el.classList.toggle('is-active', nodeLayers.some((layer) => activeLayers.has(layer)));
+    const isMissingNode = harborMissing && nodeId === 'nuernberg_hafen';
+    el.classList.toggle('is-active', !isMissingNode && nodeLayers.some((layer) => activeLayers.has(layer)));
+    el.classList.toggle('is-missing', isMissingNode);
   });
   const warnings = new Set(map.warnings);
   if (pendingBlockade) warnings.add('blockade');
+  if (harborMissing) warnings.add('harbor_missing');
   svg.querySelectorAll('.map-marker').forEach((el) => {
     el.classList.toggle('is-active', warnings.has(el.getAttribute('data-marker')));
   });

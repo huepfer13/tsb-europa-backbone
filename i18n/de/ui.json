@@ -1466,5 +1466,9 @@
   "campaign_reaction_r6_c": "„Als Forschungsprojekt okay, als Europa-Backbone zu klein.“ — Verkehrsministerium",
   "campaign_calibration_badge": "Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h",
   "campaign_calibration_round3_note": "Kalibrierter Stromnetz-Effekt dieser Runde: {bonus} Mrd. € aus der PyPSA-Eur-8760-h-Kalibrierung.",
-  "campaign_sumo_badge": "Verkehrsfluss kalibriert mit SUMO Baulos 0"
+  "campaign_sumo_badge": "Verkehrsfluss kalibriert mit SUMO Baulos 0",
+  "campaign_map_existing_link": "Rhein-Main-Donau / KV-Bestand",
+  "campaign_legend_existing": "Bestand Schiff/Bahn",
+  "campaign_event_harbor_missing_title": "Nürnberg-Hafen fehlt noch als Quellpunkt",
+  "campaign_event_harbor_missing_text": "Weil Runde 1 nur einen Test-Loop ohne Hafen-Anbindung gebaut hat, wirkt der Doppel-Hub in Runde 2 gedämpft: −800 LKW/Tag, −10 % Rückhalt und Nürnberg (bayernhafen) bleibt auf der Karte unvollständig angebunden."
 }

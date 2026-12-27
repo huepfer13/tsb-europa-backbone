@@ -95,6 +95,21 @@
         "title_key": "campaign_event_trust_title",
         "text_key": "campaign_event_trust_text"
       }
+    },
+    "harbor_dependency": {
+      "trigger_round_index": 0,
+      "trigger_option_id": "C",
+      "applies_round_index": 1,
+      "trucks_delta_per_day": -800,
+      "support_delta_pct": -10,
+      "skip_option_ids": [
+        "C"
+      ],
+      "event": {
+        "id": "harbor_missing",
+        "title_key": "campaign_event_harbor_missing_title",
+        "text_key": "campaign_event_harbor_missing_text"
+      }
     }
   },
   "outcomes": {
@@ -490,7 +505,8 @@
             "support_pct": 8
           },
           "map": {
-            "add_layers": [
+            "add_layers": [],
+            "plan_layers": [
               "southeast"
             ],
             "variant": "option_step",
