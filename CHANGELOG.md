@@ -2,6 +2,14 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [v1.6.2] - 2026-12-27 (Kampagnen-Karten- & Logik-Hotfix)
+
+### Fixed
+- **Duisport-Karte:** Die direkte TSB-Linie Sengenthal→Duisport entfernt; zwischen Nürnberg und Duisport verläuft nun die gestrichelte Bestandsverbindung „Rhein-Main-Donau / KV-Bestand“. Runde 5 (`duisport`) aktiviert einen eigenständigen West-Nukleus Duisport/Niederrhein–Rotterdam.
+- **Runde 6 (`R6=A` vs. `B`):** „Kernnetz stabilisieren, Südost als Option“ fügt den Südost-Ast nur als `planned`/Option hinzu (`is-planned`), nicht mehr als `built`; nur `R6=B` baut den Ast grün (`built`).
+- **Runde-1-Abhängigkeit (`R1=C`):** Ohne Hafen-Anbindung bleibt der Kartenknoten Nürnberg (bayernhafen) als `is-missing` markiert und nicht voll aktiv; in Runde 2 wird der Doppel-Hub um −800 LKW/Tag und −10 % Rückhalt gedämpft, mit Ereignis „Nürnberg-Hafen fehlt noch als Quellpunkt“; das grüne Top-Urteil ist ohne Hafen-Anbindung ausgeschlossen (max. gelb).
+- **Tests:** `tests/campaign_smoke.mjs` prüft `built`/`planned` des Südost-Layers für `R6=A` und `R6=B`, die Bestandsverbindung Nürnberg–Duisport sowie die R1=C-Dämpfung inkl. Kartenknoten und Hinweis.
+
 ## [v1.6.1] - 2026-12-27 (Baulos-0a-Schärfung: Pendelverkehr, Flächenverdichtung, Brückenentlastung & Straßenbahn-Anker)
 
 ### Added

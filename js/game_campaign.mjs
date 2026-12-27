@@ -59,8 +59,14 @@ export function validateCampaignData(data) {
       if (!Array.isArray(map.add_layers) || !Array.isArray(map.warnings)) {
         throw new Error(`game_campaign: Runde ${idx + 1} ${opt.id} map.add_layers/warnings fehlt`);
       }
+      if (map.plan_layers !== undefined && !Array.isArray(map.plan_layers)) {
+        throw new Error(`game_campaign: Runde ${idx + 1} ${opt.id} map.plan_layers muss Array sein`);
+      }
       for (const layer of map.add_layers) {
         if (!layerIds.has(layer)) throw new Error(`game_campaign: unbekannte Karten-Ebene ${layer}`);
+      }
+      for (const layer of map.plan_layers || []) {
+        if (!layerIds.has(layer)) throw new Error(`game_campaign: unbekannte geplante Karten-Ebene ${layer}`);
       }
     }
   });
@@ -85,15 +91,18 @@ export function validateCampaignData(data) {
   return true;
 }
 
-function evaluateOutcome(metrics, data) {
+function evaluateOutcome(metrics, data, harborMissing = false) {
   const t = data.outcomes.thresholds;
   let verdictId = 'red';
   if (
+    !harborMissing &&
     metrics.support_pct >= t.green_min_support_pct &&
     metrics.trucks_off_road >= t.green_min_trucks_off_road &&
     metrics.balance_mrd >= t.green_min_balance_mrd
   ) {
     verdictId = 'green';
+  } else if (harborMissing && metrics.support_pct >= t.yellow_min_support_pct) {
+    verdictId = 'yellow';
   } else if (
     metrics.support_pct >= t.yellow_min_support_pct &&
     metrics.trucks_off_road < t.yellow_max_trucks_off_road
@@ -130,11 +139,13 @@ export function evaluateCampaign(choices, campaignData) {
   const history = [];
   const allEvents = [];
   const layerSet = new Set();
+  const planSet = new Set();
   const warningList = [];
   const variants = {};
   let blockadeSeen = false;
   let pendingBlockade = false;
   let trustDividendPending = false;
+  let harborMissing = false;
 
   const rules = data.feedback_rules;
   const bounds = data.bounds;
@@ -152,6 +163,23 @@ export function evaluateCampaign(choices, campaignData) {
     let supportDelta = option.effects.support_pct;
     const stateShareTarget = option.effects.state_share_pct;
     const roundEvents = [];
+
+    const harborRule = rules.harbor_dependency || null;
+    if (harborRule && idx === harborRule.trigger_round_index && optionId === harborRule.trigger_option_id) {
+      harborMissing = true;
+    }
+    if (harborRule && idx === harborRule.applies_round_index && harborMissing) {
+      if (!(harborRule.skip_option_ids || []).includes(optionId)) {
+        trucksDelta += harborRule.trucks_delta_per_day;
+        if (typeof harborRule.support_delta_pct === 'number') supportDelta += harborRule.support_delta_pct;
+      }
+      roundEvents.push({
+        id: harborRule.event.id,
+        title_key: harborRule.event.title_key,
+        text_key: harborRule.event.text_key,
+        round_index: idx
+      });
+    }
 
     // Backlash rule 1: low support (<35%) at end of rounds 1-4 triggers a blockade in the next round.
     if (pendingBlockade) {
@@ -207,6 +235,7 @@ export function evaluateCampaign(choices, campaignData) {
 
     const optMap = option.map || {};
     for (const layer of optMap.add_layers || []) layerSet.add(layer);
+    for (const layer of optMap.plan_layers || []) planSet.add(layer);
     if (optMap.variant) variants[round.id] = optMap.variant;
     for (const warning of optMap.warnings || []) {
       if (!warningList.includes(warning)) warningList.push(warning);
@@ -251,6 +280,7 @@ export function evaluateCampaign(choices, campaignData) {
       },
       map: {
         added_layers: (optMap.add_layers || []).slice(),
+        planned_layers: (optMap.plan_layers || []).slice(),
         variant: optMap.variant || null,
         warnings: (optMap.warnings || []).slice()
       }
@@ -259,8 +289,9 @@ export function evaluateCampaign(choices, campaignData) {
 
   const completed = normalized.length === data.rounds.length;
   const orderedLayers = data.map_layers.filter((layer) => layerSet.has(layer));
+  const orderedPlannedLayers = data.map_layers.filter((layer) => planSet.has(layer) && !layerSet.has(layer));
   const outcome = completed
-    ? Object.assign(evaluateOutcome(metrics, data), { metrics: clone(metrics) })
+    ? Object.assign(evaluateOutcome(metrics, data, harborMissing), { metrics: clone(metrics) })
     : null;
 
   return {
@@ -275,10 +306,12 @@ export function evaluateCampaign(choices, campaignData) {
     events: clone(allEvents),
     map: {
       layers: orderedLayers,
+      planned_layers: orderedPlannedLayers,
       layers_total: data.map_layers.length,
       variants: clone(variants),
       warnings: warningList.slice(),
-      blockade: blockadeSeen
+      blockade: blockadeSeen,
+      harbor_missing: harborMissing
     },
     history: clone(history),
     outcome

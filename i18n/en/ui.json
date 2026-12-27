@@ -1463,5 +1463,9 @@
   "campaign_r6_c_note": "We leave the network as it is and start no new major projects. Saves money, but gives away the European perspective.",
   "campaign_reaction_r6_a": "“Finally a realistic, step-by-step plan instead of castles in the air.” — Court of Audit",
   "campaign_reaction_r6_b": "“Strategically exciting, but financially not feasible right now.” — Finance ministry",
-  "campaign_reaction_r6_c": "“Fine as a research project, but too small as a European backbone.” — Transport ministry"
+  "campaign_reaction_r6_c": "“Fine as a research project, but too small as a European backbone.” — Transport ministry",
+  "campaign_map_existing_link": "Rhine–Main–Danube / existing rail-ship link",
+  "campaign_legend_existing": "Existing ship/rail",
+  "campaign_event_harbor_missing_title": "Nuremberg port still missing as a source point",
+  "campaign_event_harbor_missing_text": "Because round 1 only built a test loop without a port connection, the twin hub is damped in round 2: −800 trucks/day, −10% public support and Nuremberg (bayernhafen) remains incompletely connected on the map."
 }

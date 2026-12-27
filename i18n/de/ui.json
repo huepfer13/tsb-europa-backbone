@@ -1463,5 +1463,9 @@
   "campaign_r6_c_note": "Wir lassen das Netz, wie es ist, und starten keine neuen Großprojekte. Das spart Geld, verschenkt aber die europäische Perspektive.",
   "campaign_reaction_r6_a": "„Endlich ein realistischer, stufenweiser Plan statt Luftschlösser.“ — Rechnungshof",
   "campaign_reaction_r6_b": "„Strategisch spannend, aber finanziell derzeit nicht darstellbar.“ — Finanzministerium",
-  "campaign_reaction_r6_c": "„Als Forschungsprojekt okay, als Europa-Backbone zu klein.“ — Verkehrsministerium"
+  "campaign_reaction_r6_c": "„Als Forschungsprojekt okay, als Europa-Backbone zu klein.“ — Verkehrsministerium",
+  "campaign_map_existing_link": "Rhein-Main-Donau / KV-Bestand",
+  "campaign_legend_existing": "Bestand Schiff/Bahn",
+  "campaign_event_harbor_missing_title": "Nürnberg-Hafen fehlt noch als Quellpunkt",
+  "campaign_event_harbor_missing_text": "Weil Runde 1 nur einen Test-Loop ohne Hafen-Anbindung gebaut hat, wirkt der Doppel-Hub in Runde 2 gedämpft: −800 LKW/Tag, −10 % Rückhalt und Nürnberg (bayernhafen) bleibt auf der Karte unvollständig angebunden."
 }
