@@ -1631,6 +1631,54 @@
       },
       "url_status": "verified",
       "locator_note": "Autobahn-GmbH-Projektseite und Fertigstellungsmeldung vom 2025-11-28 am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_bmdv_tsb_machbarkeit_2021",
+      "cite_key": "bmdv_tsb_machbarkeit_2021",
+      "category": "megaproject_costs",
+      "authors": [
+        "Bundesministerium für Digitales und Verkehr (BMDV)",
+        "TTK GmbH"
+      ],
+      "year": 2021,
+      "title": "Machbarkeitsstudien zum Einsatz alternativer Verkehrssysteme im Vergleich zum konventionellen Schienenverkehr – Teil 1 (TSB)",
+      "venue_or_publisher": "Bundesministerium für Digitales und Verkehr (BMDV)",
+      "doi": null,
+      "url": "https://bmdv.bund.de/SharedDocs/DE/Anlage/E/machbarkeitsstudien-einsatz-alternative-verkehrssysteme.pdf?__blob=publicationFile",
+      "additional_urls": [
+        "https://www.bmv.de/SharedDocs/DE/Anlage/E/machbarkeitsstudien-einsatz-alternative-verkehrssysteme.pdf?__blob=publicationFile"
+      ],
+      "chapters": [
+        "EXECUTIVE_BRIEF_Baulos0",
+        "BUERGER_FAQ_Baulos0",
+        "OUTREACH_ENTWUERFE_Baulos0"
+      ],
+      "claim_scope": "Offizielle BMDV-Machbarkeitsstudie (TTK GmbH 12/2021), Tabellen 18/19 (Kostenstand 2020): generalisierte Gesamtkosten Straßenbahn/Stadtbahn zweigleisig oberirdisch 15–25 Mio. €/km inklusive Bauwerken und Haltestellen; reiner Fahrweg zweigleisig oberirdisch 10–15 Mio. €/km; TSB aufgeständert 20–25 Mio. €/km (generalisiert) bzw. 20–25 Mio. €/km Fahrweg zweigleisig; U-Bahn unterirdisch 140–160 Mio. €/km. Belegt einen Größenordnungs-Anker für Straßenbahn-Neubaukosten und TSB-Fahrwegkosten, nicht die Gesamtprojektkosten inklusive Terminals, Flotte und 525-kV-Mitverlegung.",
+      "type": "primary",
+      "publisher": "Bundesministerium für Digitales und Verkehr (BMDV)",
+      "date": "2021-12-07",
+      "claims": "Straßenbahn/Stadtbahn zweigleisig oberirdisch 15–25 Mio. €/km Gesamtkosten (10–15 Mio. €/km reiner Fahrweg), TSB aufgeständert 20–25 Mio. €/km (Kostenstand 2020, inkl. Bauwerke/Haltestellen bzw. Fahrweg).",
+      "values": {
+        "tram_stadtbahn_generalized_total_mio_eur_per_km": [
+          15,
+          25
+        ],
+        "tram_stadtbahn_route_mio_eur_per_km": [
+          10,
+          15
+        ],
+        "tsb_elevated_generalized_mio_eur_per_km": [
+          20,
+          25
+        ],
+        "tsb_elevated_route_mio_eur_per_km": [
+          20,
+          25
+        ],
+        "price_base": 2020
+      },
+      "url_status": "verified",
+      "locator_note": "BMDV-PDF am 2026-12-27 mit HTTP 200 und 7,68 MB verifiziert; Tabellen 18/19 auf den Seiten 137–138 (PDF-Seiten 136–138) geprüft."
     }
   ]
 }
