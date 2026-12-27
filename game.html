@@ -111,6 +111,9 @@
     .legend-dot.power{background:#0b6bcb}
     .legend-dot.warning{background:#dc2626}
     .legend-dot.existing{background:#6b93ad}
+    .legend-dot.building{background:#d97706}
+    .legend-dot.available{background:#0b6bcb}
+    .legend-dot.locked{background:#9fb0b5}
     /* Campaign events, round, options */
     .campaign-events{display:grid;gap:8px;margin:0 0 14px}
     .campaign-event{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;border:1px solid #f2d28b;background:#fffbeb;color:#6b4705;font-size:13px;line-height:1.45}
@@ -190,6 +193,49 @@
       .campaign-meter span,.map-layer .map-route,.map-node circle,.campaign-option,.game-btn{transition:none}
       .campaign-reaction.is-fresh,.map-marker[data-marker="blockade"].is-active{animation:none}
     }
+
+    /* v2.1: quarterly simulation, cash account, stakeholder payouts & buybacks */
+    .campaign-quarter-panel{background:#fff;border:1px solid var(--gm-line);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 10px 28px rgba(7,27,24,.05)}
+    .campaign-quarter-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    .campaign-quarter-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+    .campaign-quarter-line strong{font:850 26px/1.1 system-ui,sans-serif;color:var(--gm-ink)}
+    .campaign-slots{font:750 12px/1.3 system-ui,sans-serif;color:#45605b;background:var(--gm-soft);border:1px solid #d6e2df;border-radius:999px;padding:5px 10px}
+    .campaign-quarter-controls{display:flex;gap:8px;flex-wrap:wrap}
+    .campaign-cash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .campaign-cash-card{background:var(--gm-soft);border:1px solid #e0eae7;border-radius:12px;padding:11px 12px;min-width:0}
+    .campaign-cash-card span,.campaign-stakeholder-card span.campaign-cash-label{display:block;font:750 11px/1.35 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#526b66;margin-bottom:4px}
+    .campaign-cash-card strong{display:block;font:850 20px/1.2 system-ui,sans-serif;color:var(--gm-ink);margin-bottom:4px}
+    .campaign-cash-card small{display:block;font-size:11.5px;line-height:1.45;color:#526b66}
+    .campaign-stakeholder-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:center;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid #cfe0dc;background:#f7fbfa}
+    .campaign-stakeholder-card strong{display:block;font:850 20px/1.2 system-ui,sans-serif;color:var(--gm-ink);margin-bottom:3px}
+    .campaign-stakeholder-card small,.campaign-stakeholder-split p{margin:0;font-size:12px;line-height:1.5;color:#48635e}
+    .campaign-stakeholder-split p+p{margin-top:3px}
+    .campaign-liquidity-warning{margin-top:10px;padding:10px 12px;border-radius:11px;border:1px solid #f3b4b4;background:#fef2f2;color:#8f1d1d;font-size:13px;font-weight:700;line-height:1.45}
+    .campaign-builds-panel,.campaign-buyback-panel{background:#fff;border:1px solid var(--gm-line);border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 8px 22px rgba(7,27,24,.04)}
+    .campaign-active-builds,.campaign-buyback-list{display:flex;flex-direction:column;gap:9px}
+    .campaign-build-item,.campaign-buyback-item{background:var(--gm-soft);border:1px solid #dfeae7;border-radius:11px;padding:10px 12px}
+    .campaign-build-top,.campaign-buyback-item{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .campaign-build-item strong,.campaign-buyback-item strong{font-size:13px;line-height:1.35;color:var(--gm-ink)}
+    .campaign-build-item span,.campaign-buyback-item small{font-size:12px;line-height:1.4;color:#526b66}
+    .campaign-build-bar{height:7px;border-radius:999px;background:#e2eeeb;overflow:hidden;margin-top:7px}
+    .campaign-build-bar span{display:block;height:100%;border-radius:inherit;background:#d97706;transition:width .35s ease}
+    .campaign-buyback-item{width:100%;box-sizing:border-box}
+    .campaign-buyback-item .game-btn{white-space:normal;text-align:left}
+    .campaign-buyback-item .game-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .map-layer.building .map-route{stroke:#d97706;stroke-width:7;stroke-dasharray:9 6;opacity:1;filter:drop-shadow(0 0 5px rgba(217,119,6,.35));animation:campaignDash 1.2s linear infinite}
+    @keyframes campaignDash{to{stroke-dashoffset:-30}}
+    .map-layer.is-available .map-route{stroke:#0b6bcb;stroke-width:7;stroke-dasharray:3 6;opacity:.95;filter:drop-shadow(0 0 5px rgba(11,107,203,.32));pointer-events:stroke;cursor:pointer}
+    .map-layer.is-available:hover .map-route{stroke:#0f766e;stroke-width:8}
+    .map-layer.is-available .map-solar,.map-layer.is-available .map-ship,.map-layer.is-available text{pointer-events:none}
+    .map-node.is-start circle{fill:#0f766e;stroke:#fff;stroke-width:3}
+    .campaign-option.state-locked{opacity:.55;cursor:not-allowed;background:#f5f8f7}
+    .campaign-option.state-locked:hover{border-color:#d5e2df;transform:none;box-shadow:none}
+    .campaign-option.state-built{border-color:#b9e3c5;background:#f0fdf4}
+    .campaign-option.state-building{border-color:#f2d28b;background:#fffbeb}
+    .campaign-option.state-available{border-color:#b9d9f5;background:#f5fbff}
+    .campaign-option-meta{display:block;font-size:11.5px;line-height:1.45;color:#5a716d}
+    .campaign-option-status{display:inline-block;margin-top:4px;font:800 10.5px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#526b66}
+    @media (prefers-reduced-motion:reduce){.map-layer.building .map-route{animation:none}}
   </style>
   <script src="js/economics.js"></script>
 </head>
@@ -216,14 +262,66 @@
       <button type="button" class="mode-tab" id="tabLab" role="tab" aria-selected="false" aria-controls="labMode" data-mode="lab" data-i18n="game_tab_lab">Strategie-Labor (576 Pfade · Wissenschaft)</button>
     </nav>
 
-    <!-- ===================== KAMPAGNE: BAULOS FÜR BAULOS ===================== -->
+    <!-- ===================== KAMPAGNE: NETZWERK-AUFBAUSPIEL ===================== -->
     <section id="campaignMode" class="campaign-mode" data-mode-panel="campaign" aria-labelledby="campaignHeroTitle">
       <header class="game-hero campaign-hero">
         <p class="game-kicker" data-i18n="campaign_hero_kicker">Europas Güter- &amp; Strom-Backbone · Aufbauspiel</p>
         <h1 id="campaignHeroTitle" data-i18n="campaign_hero_title">Baue Europas Backbone – Baulos für Baulos</h1>
-        <p class="game-subtitle" data-i18n="campaign_hero_subtitle">Sechs Ausbaurunden zwischen Sengenthal, Nürnberg, Regensburg und Europa. Triff Entscheidungen, die wirklich etwas bewegen – und sieh zu, wie dein Netz wächst.</p>
-        <p class="campaign-hint" data-i18n="campaign_hero_hint">Wähle in jeder Runde eine von drei Möglichkeiten. Es gibt kein perfektes Ergebnis, nur ehrliche Zielkonflikte.</p>
+        <p class="game-subtitle" data-i18n="campaign_hero_subtitle">Starte am Werk Sengenthal und baue dein Netz.</p>
+        <p class="campaign-hint" data-i18n="campaign_hero_hint">Wähle in jeder Runde ein Baulos.</p>
       </header>
+
+      <section class="campaign-quarter-panel" id="campaignQuarterPanel" aria-live="polite">
+        <div class="campaign-quarter-head">
+          <div>
+            <span class="section-kicker" data-i18n="campaign_quarter_kicker">Quartals-Cockpit</span>
+            <div class="campaign-quarter-line">
+              <strong id="campaignQuarterLabel">Q1 2027</strong>
+              <span class="campaign-slots" id="campaignSlotsLabel"></span>
+            </div>
+          </div>
+          <div class="campaign-quarter-controls">
+            <button type="button" class="game-btn primary" id="campaignNextQuarter" data-i18n="campaign_quarter_next">Nächstes Quartal (+1 Q)</button>
+            <button type="button" class="game-btn" id="campaignNextYear" data-i18n="campaign_quarter_year">+1 Jahr (+4 Q)</button>
+            <button type="button" class="game-btn subtle" id="campaignRestartQuarter" data-i18n="campaign_final_restart">Neustart</button>
+          </div>
+        </div>
+        <div class="campaign-cash-grid">
+          <article class="campaign-cash-card">
+            <span data-i18n="campaign_cash_account_label">Projektkonto</span>
+            <strong id="campaignAccountValue">–</strong>
+            <small id="campaignAccountStatus"></small>
+          </article>
+          <article class="campaign-cash-card">
+            <span data-i18n="campaign_cash_inflow_label">Zufluss / Quartal</span>
+            <strong id="campaignInflowValue">–</strong>
+            <small id="campaignInflowBreakdown"></small>
+          </article>
+          <article class="campaign-cash-card">
+            <span data-i18n="campaign_cash_outflow_label">Abfluss / Quartal</span>
+            <strong id="campaignOutflowValue">–</strong>
+            <small id="campaignOutflowBreakdown"></small>
+          </article>
+          <article class="campaign-cash-card">
+            <span data-i18n="campaign_cash_cumulative_label">Bisher finanziert</span>
+            <strong id="campaignCumulativeValue">–</strong>
+            <small id="campaignCumulativeBreakdown"></small>
+          </article>
+        </div>
+        <article class="campaign-stakeholder-card" id="campaignStakeholderCard">
+          <div>
+            <span class="campaign-cash-label" data-i18n="campaign_stakeholder_title">Einnahmen für Grundstückseigentümer &amp; Einleger</span>
+            <strong id="campaignStakeholderValue">–</strong>
+            <small id="campaignStakeholderTotal"></small>
+          </div>
+          <div class="campaign-stakeholder-split">
+            <p id="campaignStakeholderLandowners"></p>
+            <p id="campaignStakeholderInvestors"></p>
+            <p id="campaignStakeholderMunicipalities"></p>
+          </div>
+        </article>
+        <div class="campaign-liquidity-warning" id="campaignLiquidityWarning" role="alert" hidden></div>
+      </section>
 
       <div class="campaign-cockpit" id="campaignCockpit" aria-live="polite">
         <article class="campaign-card tone-mid" id="campaignCardBalance">
@@ -259,13 +357,13 @@
             <h2 id="campaignMapTitle" data-i18n="campaign_map_title">Dein Korridor auf der Karte</h2>
           </div>
           <div class="campaign-map-meta">
-            <span class="campaign-progress-pill" id="campaignMapProgress">0 / 6</span>
-            <span class="campaign-map-status" id="campaignMapStatus" data-i18n="campaign_map_status_start">Noch ist nur die Planungslinie sichtbar. Starte mit Baulos 0a.</span>
+            <span class="campaign-progress-pill" id="campaignMapProgress">0 / 7</span>
+            <span class="campaign-map-status" id="campaignMapStatus" data-i18n="campaign_map_status_start">Startpunkt Sengenthal ist gesetzt.</span>
           </div>
         </div>
         <div class="campaign-map-wrap">
-          <svg id="campaignMap" class="campaign-map" viewBox="0 0 900 420" role="img" aria-labelledby="campaignMapTitle campaignMapDesc" data-layers-active="0" data-layers-planned="0" data-layers-total="6" data-warnings="0" data-blockade="false" data-progress="0">
-            <desc id="campaignMapDesc" data-i18n="campaign_map_desc">Schematische Karte des Korridors von Sengenthal über Nürnberg und Regensburg nach Prag, Wien, Duisport und Südosteuropa. Aktive Baulose leuchten auf, Blockaden sind rot markiert.</desc>
+          <svg id="campaignMap" class="campaign-map" viewBox="0 0 900 420" role="img" aria-labelledby="campaignMapTitle campaignMapDesc" data-layers-active="0" data-layers-building="0" data-layers-planned="7" data-layers-total="7" data-progress="0">
+            <desc id="campaignMapDesc" data-i18n="campaign_map_desc">Schematische Karte des Korridors.</desc>
             <defs>
               <pattern id="mapGrid" width="36" height="36" patternUnits="userSpaceOnUse">
                 <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#dbe9e6" stroke-width="1"/>
@@ -275,18 +373,18 @@
             <path class="map-river" d="M 40 70 Q 140 95 155 150 Q 190 220 255 265"/>
             <path class="map-river" d="M 310 370 Q 430 385 520 365 Q 610 345 700 360 Q 790 375 880 345"/>
             <path class="map-existing-link" d="M 385 278 Q 300 175 130 105"/>
-            <text class="map-existing-label" x="258" y="185" transform="rotate(-22 258 185)" data-i18n="campaign_map_existing_link">Rhein-Main-Donau / KV-Bestand</text>
+            <text class="map-existing-label" x="258" y="185" transform="rotate(-22 258 185)" data-i18n="campaign_map_existing_link">RMD-Kanal / Rhein-Main-Donau · KV-Bestand</text>
             <text class="map-country-label" x="255" y="395" data-i18n-ignore="true">DEUTSCHLAND</text>
             <text class="map-country-label" x="585" y="170" data-i18n-ignore="true">TSCHECHIEN</text>
             <text class="map-country-label" x="700" y="390" data-i18n-ignore="true">ÖSTERREICH / OSTEN</text>
 
-            <g class="map-layer planned" data-layer="0a" id="map-layer-0a">
+            <g class="map-layer planned" data-layer="0a" data-action="baulos_0a_feucht_nbg" id="map-layer-0a">
               <path class="map-route" d="M 250 310 L 330 280 L 385 278"/>
             </g>
-            <g class="map-layer planned" data-layer="0b" id="map-layer-0b">
+            <g class="map-layer planned" data-layer="0b" data-action="baulos_0b_regensburg" id="map-layer-0b">
               <path class="map-route" d="M 250 310 Q 340 365 430 340"/>
             </g>
-            <g class="map-layer map-layer-power planned" data-layer="power_pv" id="map-layer-power-pv">
+            <g class="map-layer map-layer-power planned" data-layer="power_pv" data-action="upgrade_525kv_sce" id="map-layer-power-pv">
               <path class="map-route map-route-power" d="M 250 300 L 385 268 L 430 330 L 575 212 L 650 322"/>
               <g class="map-solar" transform="translate(505 205)" data-i18n-ignore="true">
                 <circle cx="0" cy="0" r="7" class="map-solar-sun"/>
@@ -299,11 +397,14 @@
                 <rect x="-9" y="9" width="18" height="10" rx="2" class="map-solar-panel"/>
               </g>
             </g>
-            <g class="map-layer planned" data-layer="prag_wien" id="map-layer-prag-wien">
+            <g class="map-layer planned" data-layer="prag" data-action="corridor_prag" id="map-layer-prag">
               <path class="map-route" d="M 385 278 L 575 220"/>
+              <path class="map-route" d="M 430 340 Q 500 270 575 220"/>
+            </g>
+            <g class="map-layer planned" data-layer="wien" data-action="corridor_wien" id="map-layer-wien">
               <path class="map-route" d="M 430 340 L 650 330"/>
             </g>
-            <g class="map-layer planned" data-layer="duisport" id="map-layer-duisport">
+            <g class="map-layer planned" data-layer="duisport" data-action="hub_west_duisport" id="map-layer-duisport">
               <path class="map-route" d="M 130 105 Q 95 90 60 65"/>
               <g class="map-ship" transform="translate(105 132)" data-i18n-ignore="true">
                 <path d="M -17 4 L 17 4 L 10 15 L -9 15 Z" class="map-ship-hull"/>
@@ -311,26 +412,26 @@
                 <line x1="0" y1="-12" x2="0" y2="-5" stroke="#0f766e" stroke-width="2"/>
               </g>
             </g>
-            <g class="map-layer planned" data-layer="southeast" id="map-layer-southeast">
+            <g class="map-layer planned" data-layer="southeast" data-action="corridor_suedost" id="map-layer-southeast">
               <path class="map-route" d="M 650 330 L 710 285 L 785 350 L 845 300"/>
             </g>
 
-            <g class="map-node" data-node-layers="0a 0b power_pv" transform="translate(250 310)">
+            <g class="map-node is-start" id="map-node-sengenthal" data-node-id="sengenthal" data-node-layers="" transform="translate(250 310)">
               <circle r="8"/><text x="0" y="25" data-i18n-ignore="true">Sengenthal</text>
             </g>
             <g class="map-node" data-node-layers="0a" transform="translate(330 280)">
               <circle r="6"/><text x="0" y="-14" data-i18n-ignore="true">Feucht</text>
             </g>
-            <g class="map-node" id="map-node-nuernberg" data-node-id="nuernberg_hafen" data-node-layers="0a power_pv prag_wien" transform="translate(385 278)">
+            <g class="map-node" id="map-node-nuernberg" data-node-id="nuernberg_hafen" data-node-layers="0a" transform="translate(385 278)">
               <circle r="8"/><text x="0" y="-14" data-i18n-ignore="true">Nürnberg</text>
             </g>
-            <g class="map-node" data-node-layers="0b power_pv prag_wien" transform="translate(430 340)">
+            <g class="map-node" data-node-layers="0b" transform="translate(430 340)">
               <circle r="8"/><text x="0" y="24" data-i18n-ignore="true">Regensburg</text>
             </g>
-            <g class="map-node" data-node-layers="prag_wien power_pv" transform="translate(575 220)">
+            <g class="map-node" data-node-layers="prag" transform="translate(575 220)">
               <circle r="8"/><text x="0" y="-15" data-i18n-ignore="true">Prag</text>
             </g>
-            <g class="map-node" data-node-layers="prag_wien power_pv" transform="translate(650 330)">
+            <g class="map-node" data-node-layers="wien" transform="translate(650 330)">
               <circle r="8"/><text x="0" y="25" data-i18n-ignore="true">Wien</text>
             </g>
             <g class="map-node" data-node-layers="duisport" transform="translate(130 105)">
@@ -348,28 +449,22 @@
             <g class="map-node" data-node-layers="southeast" transform="translate(845 300)">
               <circle r="7"/><text x="0" y="-15" data-i18n-ignore="true">Odessa</text>
             </g>
-
-            <g class="map-marker" data-marker="citizen_protest" transform="translate(330 242)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="surface_sealing" transform="translate(480 370)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="credit_pressure" transform="translate(315 232)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="neighbor_resistance" transform="translate(548 200)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="border_stop" transform="translate(610 285)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="truck_transports" transform="translate(485 292)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="capacity_cap" transform="translate(462 320)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="budget_overstretch" transform="translate(694 250)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="pilot_only" transform="translate(228 356)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="blockade" transform="translate(624 248)"><circle r="12"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="budget_veto" transform="translate(405 232)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
-            <g class="map-marker" data-marker="harbor_missing" transform="translate(385 248)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
           </svg>
         </div>
         <div class="campaign-legend">
-          <span><i class="legend-dot"></i><span data-i18n="campaign_legend_planned">Geplant</span></span>
           <span><i class="legend-dot built"></i><span data-i18n="campaign_legend_built">Gebaut</span></span>
-          <span><i class="legend-dot power"></i><span data-i18n="campaign_legend_power">Stromtrasse</span></span>
-          <span><i class="legend-dot warning"></i><span data-i18n="campaign_legend_warning">Hinweis / Blockade</span></span>
+          <span><i class="legend-dot building"></i><span data-i18n="campaign_legend_building">Im Bau</span></span>
+          <span><i class="legend-dot available"></i><span data-i18n="campaign_legend_available">Wählbar</span></span>
+          <span><i class="legend-dot locked"></i><span data-i18n="campaign_legend_locked">Gesperrt</span></span>
           <span><i class="legend-dot existing"></i><span data-i18n="campaign_legend_existing">Bestand Schiff/Bahn</span></span>
         </div>
+      </section>
+
+      <section class="campaign-builds-panel" id="campaignBuildsPanel" aria-labelledby="campaignBuildsTitle">
+        <div class="campaign-history-head">
+          <h2 id="campaignBuildsTitle" data-i18n="campaign_builds_title">Aktive Baustellen &amp; freie Bau-Slots</h2>
+        </div>
+        <div id="campaignActiveBuilds" class="campaign-active-builds"></div>
       </section>
 
       <div id="campaignEvents" class="campaign-events" aria-live="polite" hidden></div>
@@ -387,8 +482,16 @@
       </section>
 
       <section class="campaign-reaction" id="campaignReaction" hidden aria-live="polite">
-        <span class="campaign-reaction-label" data-i18n="campaign_reaction_label">Stimme aus der Praxis</span>
+        <span class="campaign-reaction-label" data-i18n="campaign_reaction_label">Warum hat sich das gelohnt?</span>
         <blockquote id="campaignReactionText"></blockquote>
+      </section>
+
+      <section class="campaign-buyback-panel" id="campaignBuybackPanel" hidden aria-labelledby="campaignBuybackTitle">
+        <div class="campaign-history-head">
+          <h2 id="campaignBuybackTitle" data-i18n="campaign_buyback_title">Stützpfeiler / Anteile zurückkaufen</h2>
+        </div>
+        <p class="table-note" data-i18n="campaign_buyback_note">Ein Rückkauf bindet einmalig Kasse, senkt aber die laufende Pacht dauerhaft um 25 %.</p>
+        <div id="campaignBuybackList" class="campaign-buyback-list"></div>
       </section>
 
       <section class="campaign-history-panel" aria-labelledby="campaignHistoryTitle">
@@ -410,7 +513,7 @@
           <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_support">Rückhalt</span><strong id="campaignFinalSupport">–</strong></div>
         </div>
         <div class="campaign-final-path">
-          <span class="campaign-final-path-label" data-i18n="campaign_final_path_label">Dein Weg</span>
+          <span class="campaign-final-path-label" data-i18n="campaign_final_path_label">Deine Ausbaureihenfolge</span>
           <p id="campaignFinalPath"></p>
           <div id="campaignFinalEvents" class="campaign-final-events" hidden></div>
         </div>
