@@ -503,7 +503,8 @@ const lcaPoints = lcaScenarioOrder.map((id) => {
       lifecycle_min_tco2e_per_km: rnd(c.lifecycle_tco2e_per_km.min, 2),
       lifecycle_max_tco2e_per_km: rnd(c.lifecycle_tco2e_per_km.max, 2),
       lifecycle_tco2e_per_km: rnd(c.lifecycle_tco2e_per_km.base, 2),
-      co2_amortization_years: rnd(c.co2_amortization_years.base, 2),
+      co2_payback_applicable: c.co2_payback_years ? 1 : 0,
+      ...(c.co2_payback_years ? { co2_payback_years: rnd(c.co2_payback_years.base, 2) } : {}),
       concrete_t_per_km: rnd(c.concrete_t_per_km.base, 0),
       asphalt_t_per_km: rnd(c.asphalt_t_per_km.base, 0),
       steel_t_per_km: rnd(c.steel_t_per_km.base, 0)
@@ -523,7 +524,8 @@ modulationSeries.push({
     { key: 'lifecycle_min_tco2e_per_km', unit: 't CO2e/km', label_key: 'chart_metric_lifecycle_tco2e_per_km' },
     { key: 'lifecycle_max_tco2e_per_km', unit: 't CO2e/km', label_key: 'chart_metric_lifecycle_tco2e_per_km' },
     { key: 'lifecycle_tco2e_per_km', unit: 't CO2e/km', label_key: 'chart_metric_lifecycle_tco2e_per_km' },
-    { key: 'co2_amortization_years', unit: 'years', label_key: 'chart_metric_co2_amortization_years' },
+    { key: 'co2_payback_years', unit: 'years', label_key: 'chart_metric_co2_payback_years' },
+    { key: 'co2_payback_applicable', unit: 'flag', label_key: 'chart_metric_co2_payback_applicable' },
     { key: 'concrete_t_per_km', unit: 't/km', label_key: 'chart_metric_concrete_t_per_km' },
     { key: 'asphalt_t_per_km', unit: 't/km', label_key: 'chart_metric_asphalt_t_per_km' },
     { key: 'steel_t_per_km', unit: 't/km', label_key: 'chart_metric_steel_t_per_km' }

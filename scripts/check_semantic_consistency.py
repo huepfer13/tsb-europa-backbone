@@ -571,14 +571,20 @@ def validate_sustainability_lca():
     for sid in ['tsb_standard_concrete', 'tsb_low_carbon', 'highway_expansion_6_to_8', 'rail_nbs_reference']:
         if sid not in sc: err(f"LCA: Szenario {sid} fehlt"); continue
         c = sc[sid]
-        for k in ['concrete_t_per_km', 'asphalt_t_per_km', 'steel_t_per_km', 'build_tco2e_per_km', 'maintenance_tco2e_per_km', 'eol_tco2e_per_km', 'lifecycle_tco2e_per_km', 'co2_amortization_years']:
+        for k in ['concrete_t_per_km', 'asphalt_t_per_km', 'steel_t_per_km', 'build_tco2e_per_km', 'maintenance_tco2e_per_km', 'eol_tco2e_per_km', 'lifecycle_tco2e_per_km', 'co2_payback_years', 'co2_payback_applicable']:
             if k not in c: err(f"LCA: {sid}.{k} fehlt")
         try:
             b = float(c['build_tco2e_per_km']['base']); m = float(c['maintenance_tco2e_per_km']['base'])
             e = float(c['eol_tco2e_per_km']['base']); lc = float(c['lifecycle_tco2e_per_km']['base'])
             if abs((b + m + e) - lc) > 0.05: err(f"LCA: {sid} Lifecycle-Summe inkonsistent")
-            if abs(float(c['co2_amortization_years']['base']) - lc / float(comp['context']['annual_saved_lkw_co2_t_per_km'])) > 0.05:
-                err(f"LCA: {sid} CO2-Amortisation inkonsistent")
+            if sid == 'highway_expansion_6_to_8':
+                if c.get('co2_payback_years') is not None:
+                    err("LCA: highway_expansion_6_to_8 co2_payback_years muss null (N/A) sein")
+            else:
+                if not isinstance(c.get('co2_payback_years'), dict):
+                    err(f"LCA: {sid} co2_payback_years fehlt")
+                elif abs(float(c['co2_payback_years']['base']) - lc / float(comp['context']['annual_saved_lkw_co2_t_per_km'])) > 0.05:
+                    err(f"LCA: {sid} CO2-Amortisation inkonsistent")
         except Exception as ex:
             err(f"LCA: {sid} Kennzahlen ungueltig: {ex}")
     seal = comp.get('soil_sealing') or {}

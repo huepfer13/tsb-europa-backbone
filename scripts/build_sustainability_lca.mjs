@@ -128,6 +128,7 @@ function main() {
       const r2r = sc.phases.b2_b4[`${mat}_t_per_km`];
       materials[`${mat}_t_per_km`] = { min: r0(r1.min + r2r.min), base: r0(r1.base + r2r.base), max: r0(r1.max + r2r.max) };
     }
+    const paybackApplicable = sc.co2_payback_applicable !== false;
     computedScenarios[sid] = {
       concrete_t_per_km: materials.concrete_t_per_km,
       asphalt_t_per_km: materials.asphalt_t_per_km,
@@ -136,11 +137,12 @@ function main() {
       maintenance_tco2e_per_km: { min: r2(b.min), base: r2(b.base), max: r2(b.max) },
       eol_tco2e_per_km: { min: r2(eol.min), base: r2(eol.base), max: r2(eol.max) },
       lifecycle_tco2e_per_km: { min: r2(lifecycle.min), base: r2(lifecycle.base), max: r2(lifecycle.max) },
-      co2_amortization_years: {
+      co2_payback_applicable: paybackApplicable,
+      co2_payback_years: paybackApplicable ? {
         min: r2(lifecycle.min / annualSavedCo2),
         base: r2(lifecycle.base / annualSavedCo2),
         max: r2(lifecycle.max / annualSavedCo2)
-      }
+      } : null
     };
   }
 

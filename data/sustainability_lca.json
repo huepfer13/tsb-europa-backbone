@@ -19,11 +19,8 @@
           "max": 2535,
           "min": 825
         },
-        "co2_amortization_years": {
-          "base": 2.2,
-          "max": 3.74,
-          "min": 1.17
-        },
+        "co2_payback_applicable": false,
+        "co2_payback_years": null,
         "concrete_t_per_km": {
           "base": 6700,
           "max": 8700,
@@ -61,7 +58,8 @@
           "max": 8550,
           "min": 2970
         },
-        "co2_amortization_years": {
+        "co2_payback_applicable": true,
+        "co2_payback_years": {
           "base": 4.9,
           "max": 8.17,
           "min": 2.69
@@ -103,7 +101,8 @@
           "max": 1882.5,
           "min": 585
         },
-        "co2_amortization_years": {
+        "co2_payback_applicable": true,
+        "co2_payback_years": {
           "base": 0.9,
           "max": 1.67,
           "min": 0.47
@@ -145,7 +144,8 @@
           "max": 3785,
           "min": 1495
         },
-        "co2_amortization_years": {
+        "co2_payback_applicable": true,
+        "co2_payback_years": {
           "base": 2.06,
           "max": 3.39,
           "min": 1.19
@@ -381,6 +381,8 @@
           "src_bast_vierte_potenz"
         ]
       },
+      "co2_payback_applicable": false,
+      "co2_payback_note": "N/A (kein Einspareffekt): Ein Autobahnausbau spart keine LKW-Emissionen ein.",
       "emission_profile": "standard",
       "label_key": "lca_scenario_highway_expansion",
       "phases": {
@@ -469,6 +471,7 @@
           "src_oekobaudat"
         ]
       },
+      "co2_payback_applicable": true,
       "emission_profile": "standard",
       "label_key": "lca_scenario_rail_nbs",
       "phases": {
@@ -563,6 +566,7 @@
           "src_din_en_15978"
         ]
       },
+      "co2_payback_applicable": true,
       "emission_profile": "low_carbon",
       "label_key": "lca_scenario_tsb_low_carbon",
       "phases": {
@@ -654,6 +658,7 @@
           "src_din_en_15978"
         ]
       },
+      "co2_payback_applicable": true,
       "emission_profile": "standard",
       "label_key": "lca_scenario_tsb_standard",
       "phases": {

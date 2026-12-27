@@ -27,7 +27,7 @@
 <line x1="306.1" y1="272" x2="428.7" y2="272" stroke="#14202b" stroke-width="1.5"/>
 <line x1="306.1" y1="268" x2="306.1" y2="276" stroke="#14202b"/>
 <line x1="428.7" y1="268" x2="428.7" y2="276" stroke="#14202b"/>
-<text x="650.0" y="255" font-family="monospace" font-size="10" fill="#14202b">3195 t · 2,2 J.</text>
+<text x="650.0" y="255" font-family="monospace" font-size="10" fill="#14202b">3195 t · N/A</text>
 <text x="24" y="333" font-family="sans-serif" font-size="11" fill="#14202b">Schienen-NBS Referenz</text>
 <rect x="250.0" y="318" width="173.4" height="24" rx="2" fill="#0b6bcb"/>
 <rect x="423.4" y="318" width="34.2" height="24" rx="2" fill="#d97706"/>
@@ -38,6 +38,6 @@
 <text x="650.0" y="333" font-family="monospace" font-size="10" fill="#14202b">7110 t · 4,9 J.</text><rect x="24" y="408" width="12" height="12" fill="#0b6bcb"/><text x="42" y="418" font-family="sans-serif" font-size="10">Bau A1–A3</text>
 <rect x="152" y="408" width="12" height="12" fill="#d97706"/><text x="170" y="418" font-family="sans-serif" font-size="10">Erhaltung B2–B4</text>
 <rect x="310" y="408" width="12" height="12" fill="#64748b"/><text x="328" y="418" font-family="sans-serif" font-size="10">Rückbau C1–C4</text>
-<text x="490" y="418" font-family="sans-serif" font-size="10" fill="#5a6b7b">Balken = Basisfall, Linie = Bandbreite min–max; CO₂-Amortisation gegen 1.451,5 t CO₂/km·a LKW-Einsparung</text>
+<text x="490" y="418" font-family="sans-serif" font-size="10" fill="#5a6b7b">Balken = Basisfall, Linie = Bandbreite min–max; CO₂-Amortisation gegen 1.451,5 t CO₂/km·a LKW-Einsparung (Autobahnausbau: N/A, kein Einspareffekt)</text>
 <text x="24" y="446" font-family="monospace" font-size="9" fill="#5a6b7b">schema 1.4.0 · umd 3ef9b05fd8a4 · commit 1e7087c · mc_seed 20261225 · r 0.018</text>
 </svg>

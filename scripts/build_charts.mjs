@@ -8,7 +8,8 @@ const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/chart_series.jso
 const ui = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/de/ui.json'), 'utf8'));
 const outDir = path.join(ROOT, 'assets/charts');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const L = (key, fallback) => esc(ui[key] || fallback || key);
+const rawL = (key, fallback) => ui[key] || fallback || key;
+const L = (key, fallback) => esc(rawL(key, fallback));
 const prov = series.provenance;
 const wrap = (id, title, body, w = 760, h = 420, source = '', schemaVersion = '1.3.1') => {
   const meta = `schema_version=${schemaVersion}; umd_sha256=${prov.umd_sha256}; git_commit=${prov.git_commit}; mc_seed=${prov.mc_seed}; discount_rate_base=${prov.discount_rate_base}; generated_at_utc=${prov.generated_at_utc}`;
@@ -60,7 +61,7 @@ for (const s of series.modulation_series) seriesById[s.series_id] = s;
     `<text x="24" y="256" font-family="sans-serif" font-size="12" fill="#14202b">${L('chart_metric_capacity_utilization', 'Auslastung')}: ${fmt(v.capacity_utilization_pct, 2)} % · ${L('chart_metric_transport_benefit', 'Verkehrsnutzen')}: ${fmt(v.transport_benefit_mio_eur, 2)} Mio. €/a</text>`,
     `<line x1="250" y1="70" x2="250" y2="230" stroke="#94a3b8" stroke-dasharray="3 3"/><text x="24" y="286" font-family="sans-serif" font-size="10" fill="#5a6b7b">Achse: LKW/Tag (0 … ${fmt(max, 0)}) · Logik: gekoppelter Traffic-State, served-gebunden</text>`
   ].join('\n');
-  files['capacity_spill_waterfall.svg'] = wrap('capacity_spill_waterfall', L('chart_caption_capacity', 'Kapazitäts- und Spill-Wasserfall'), body, 760, 340, 'data/chart_series.json#traffic_coupling_states');
+  files['capacity_spill_waterfall.svg'] = wrap('capacity_spill_waterfall', rawL('chart_caption_capacity', 'Kapazitäts- und Spill-Wasserfall'), body, 760, 340, 'data/chart_series.json#traffic_coupling_states');
 }
 // 2 nki_bcr_bridge
 {
@@ -307,7 +308,7 @@ function rndDelta(v) { return Number(v.toFixed(4)); }
 <circle cx="260" cy="410" r="3" fill="#93c5fd"/><text x="272" y="414" font-family="sans-serif" font-size="10">H2-frei</text>
 <polygon points="390,404 396,416 384,416" fill="#dc2626"/><text x="402" y="414" font-family="sans-serif" font-size="10">v1.3.1-Baseline</text>
 <circle cx="540" cy="410" r="5" fill="none" stroke="#d97706" stroke-width="2"/><text x="552" y="414" font-family="sans-serif" font-size="10">bester H2-freier Pfad</text>`;
-    files['game_pareto_scatter.svg'] = wrap('game_pareto_scatter', L('chart_mod_game_pareto_scatter_title', 'Strategie-Pareto'), body, 760, 440, 'data/game_runs.json,data/game_pareto.json');
+    files['game_pareto_scatter.svg'] = wrap('game_pareto_scatter', rawL('chart_mod_game_pareto_scatter_title', 'Strategie-Pareto'), body, 760, 440, 'data/game_runs.json,data/game_pareto.json');
   }
 }
 // 13 game lever dominance / no-regret
@@ -333,7 +334,7 @@ function rndDelta(v) { return Number(v.toFixed(4)); }
     const body = `${grid}${rows}
 <rect x="18" y="438" width="11" height="11" fill="#0f766e"/><text x="34" y="447" font-family="sans-serif" font-size="10">No-Regret (Top-10-%-Anteil ≥ 95 %)</text><rect x="300" y="438" width="11" height="11" fill="#0b6bcb"/><text x="316" y="447" font-family="sans-serif" font-size="10">Option (Top-10-%-Anteil)</text>
 <text x="18" y="482" font-family="sans-serif" font-size="9" fill="#5a6b7b">x: Top-10-%-Anteil (%), Balken je Option; Klammer: mittleres ΔNKI vs. Rundenmittel (Mio. €) · 58 von 576 Pfaden</text>`;
-    files['game_lever_dominance.svg'] = wrap('game_lever_dominance', L('chart_mod_game_lever_dominance_title', 'Hebel-Dominanz'), body, 760, 500, 'data/game_pareto.json#lever_dominance');
+    files['game_lever_dominance.svg'] = wrap('game_lever_dominance', rawL('chart_mod_game_lever_dominance_title', 'Hebel-Dominanz'), body, 760, 500, 'data/game_pareto.json#lever_dominance');
   }
 }
 // 14 strategic rollout bridge
@@ -364,7 +365,7 @@ function rndDelta(v) { return Number(v.toFixed(4)); }
     const body = `${grid}<path d="${pathD}" fill="none" stroke="#0b6bcb" stroke-width="2"/>${dots}
 <text x="18" y="82" font-family="sans-serif" font-size="10">y: ${L('chart_metric_nki_mio_eur', 'NKI (Mio. €)')}, x: Baseline → 5 Schritte · Δ = Schritt-Delta NKI (Mio. €) · F=Förderbedarf, D=Min-DSCR</text>
 <text x="18" y="420" font-family="sans-serif" font-size="9" fill="#5a6b7b">Quelle: data/game_pareto.json#rollout_bridge · Regel: Top-10-%-Häufigkeit je Runde · Brücke: Baseline + ΣΔ = Ziel-NKI</text>`;
-    files['game_rollout_bridge.svg'] = wrap('game_rollout_bridge', L('chart_mod_game_rollout_bridge_title', 'Strategischer Ausbaupfad'), body, 760, 450, 'data/game_pareto.json#rollout_bridge');
+    files['game_rollout_bridge.svg'] = wrap('game_rollout_bridge', rawL('chart_mod_game_rollout_bridge_title', 'Strategischer Ausbaupfad'), body, 760, 450, 'data/game_pareto.json#rollout_bridge');
   }
 }
 
@@ -398,13 +399,13 @@ function rndDelta(v) { return Number(v.toFixed(4)); }
 <line x1="${minX.toFixed(1)}" y1="${y + 32}" x2="${maxX.toFixed(1)}" y2="${y + 32}" stroke="#14202b" stroke-width="1.5"/>
 <line x1="${minX.toFixed(1)}" y1="${y + 28}" x2="${minX.toFixed(1)}" y2="${y + 36}" stroke="#14202b"/>
 <line x1="${maxX.toFixed(1)}" y1="${y + 28}" x2="${maxX.toFixed(1)}" y2="${y + 36}" stroke="#14202b"/>
-<text x="${(x0 + w + 10).toFixed(1)}" y="${y + 15}" font-family="monospace" font-size="10" fill="#14202b">${fmt(v.lifecycle_tco2e_per_km, 0)} t · ${fmt(v.co2_amortization_years, 1)} J.</text>`;
+<text x="${(x0 + w + 10).toFixed(1)}" y="${y + 15}" font-family="monospace" font-size="10" fill="#14202b">${fmt(v.lifecycle_tco2e_per_km, 0)} t · ${typeof v.co2_payback_years === 'number' ? fmt(v.co2_payback_years, 1) + ' J.' : 'N/A'}</text>`;
     }).join('\n');
     const legend = `<rect x="24" y="408" width="12" height="12" fill="#0b6bcb"/><text x="42" y="418" font-family="sans-serif" font-size="10">Bau A1–A3</text>
 <rect x="152" y="408" width="12" height="12" fill="#d97706"/><text x="170" y="418" font-family="sans-serif" font-size="10">Erhaltung B2–B4</text>
 <rect x="310" y="408" width="12" height="12" fill="#64748b"/><text x="328" y="418" font-family="sans-serif" font-size="10">Rückbau C1–C4</text>
-<text x="490" y="418" font-family="sans-serif" font-size="10" fill="#5a6b7b">Balken = Basisfall, Linie = Bandbreite min–max; CO₂-Amortisation gegen 1.451,5 t CO₂/km·a LKW-Einsparung</text>`;
-    files['lca_60y_material_co2.svg'] = wrap('lca_60y_material_co2', L('chart_mod_lca_material_co2_title', '60-Jahres-Material- und CO₂-Bilanz je km'), rows + legend, 760, 460, 'data/sustainability_lca.json', series.schema_version);
+<text x="490" y="418" font-family="sans-serif" font-size="10" fill="#5a6b7b">Balken = Basisfall, Linie = Bandbreite min–max; CO₂-Amortisation gegen 1.451,5 t CO₂/km·a LKW-Einsparung (Autobahnausbau: N/A, kein Einspareffekt)</text>`;
+    files['lca_60y_material_co2.svg'] = wrap('lca_60y_material_co2', rawL('chart_mod_lca_material_co2_title', '60-Jahres-Material- und CO₂-Bilanz je km'), rows + legend, 760, 460, 'data/sustainability_lca.json', series.schema_version);
   }
 }
 // 16 soil_sealing_comparison
@@ -433,7 +434,7 @@ function rndDelta(v) { return Number(v.toFixed(4)); }
 <rect x="172" y="366" width="12" height="12" fill="#f59e0b"/><text x="190" y="376" font-family="sans-serif" font-size="10">Teilversiegelt</text>
 <rect x="322" y="366" width="12" height="12" fill="#16a34a" fill-opacity="0.65"/><text x="340" y="376" font-family="sans-serif" font-size="10">Überbaut, unversiegelt</text>
 <text x="24" y="402" font-family="sans-serif" font-size="9" fill="#5a6b7b">Quelle: data/sustainability_lca.json · Flächen-Screening mit Annahmebandbreiten; keine Grundwasser- oder Baugrundmodellierung</text>`;
-    files['soil_sealing_comparison.svg'] = wrap('soil_sealing_comparison', L('chart_mod_soil_sealing_title', 'Bodenversiegelung pro km Korridor'), rows + legend, 760, 420, 'data/sustainability_lca.json', series.schema_version);
+    files['soil_sealing_comparison.svg'] = wrap('soil_sealing_comparison', rawL('chart_mod_soil_sealing_title', 'Bodenversiegelung pro km Korridor'), rows + legend, 760, 420, 'data/sustainability_lca.json', series.schema_version);
   }
 }
 

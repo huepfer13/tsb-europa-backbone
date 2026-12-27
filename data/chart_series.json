@@ -15224,7 +15224,8 @@
           "values": {
             "asphalt_t_per_km": 0,
             "build_tco2e_per_km": 2422.5,
-            "co2_amortization_years": 2.06,
+            "co2_payback_applicable": 1,
+            "co2_payback_years": 2.06,
             "concrete_t_per_km": 9400,
             "eol_tco2e_per_km": 250,
             "lifecycle_max_tco2e_per_km": 4920,
@@ -15239,7 +15240,8 @@
           "values": {
             "asphalt_t_per_km": 0,
             "build_tco2e_per_km": 1062.5,
-            "co2_amortization_years": 0.9,
+            "co2_payback_applicable": 1,
+            "co2_payback_years": 0.9,
             "concrete_t_per_km": 9400,
             "eol_tco2e_per_km": 120,
             "lifecycle_max_tco2e_per_km": 2422,
@@ -15254,7 +15256,7 @@
           "values": {
             "asphalt_t_per_km": 14000,
             "build_tco2e_per_km": 1500,
-            "co2_amortization_years": 2.2,
+            "co2_payback_applicable": 0,
             "concrete_t_per_km": 6700,
             "eol_tco2e_per_km": 600,
             "lifecycle_max_tco2e_per_km": 5431,
@@ -15269,7 +15271,8 @@
           "values": {
             "asphalt_t_per_km": 0,
             "build_tco2e_per_km": 5270,
-            "co2_amortization_years": 4.9,
+            "co2_payback_applicable": 1,
+            "co2_payback_years": 4.9,
             "concrete_t_per_km": 15000,
             "eol_tco2e_per_km": 800,
             "lifecycle_max_tco2e_per_km": 11855,
@@ -15317,9 +15320,14 @@
           "unit": "t CO2e/km"
         },
         {
-          "key": "co2_amortization_years",
-          "label_key": "chart_metric_co2_amortization_years",
+          "key": "co2_payback_years",
+          "label_key": "chart_metric_co2_payback_years",
           "unit": "years"
+        },
+        {
+          "key": "co2_payback_applicable",
+          "label_key": "chart_metric_co2_payback_applicable",
+          "unit": "flag"
         },
         {
           "key": "concrete_t_per_km",
