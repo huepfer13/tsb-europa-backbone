@@ -2,6 +2,20 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [v1.7.1] - 2026-12-27 (Working-Paper-Sync: v1.6.1/v1.7.0-Inhalte, Quellen [59]–[67], Kampagnen-Link & Einheiten-Fix)
+
+### Added
+- **Working Paper auf v1.7.1 nachgezogen:** Header-Badge `v1.7.1` (auch als i18n-Paper-Selector in allen 7 Sprachen), Datenstand `27.12.2026` und Kap.-9-Label „Nachhaltigkeit & Baulos 0 · v1.7“ in `paper.html` und `i18n/*/ui.json`; Strategie-Abschnitt verlinkt nun neben dem Strategie-Labor `game.html?path=C,C,C,B,C` auch die neue **Quartals- & Netzwerk-Kampagne** (`game.html`).
+- **Quellen [59]–[67] sichtbar gemacht:** `src_bayernhafen_nbg_2023`, `src_gnf_daten_fakten`, `src_bast_zaehlstellen_2025`, `src_hafenbruecken_nbg`, `src_brueckenbericht_soer_2023`, `src_schwarzachbruecke_a9`, `src_wendelsteinbruecke_a73`, `src_talbruecke_unterrieden_a6` und `src_bmdv_tsb_machbarkeit_2021` in `paper.html` und allen 7 `i18n/*/paper.json` ergänzt (Quellenverzeichnis `[59]`–`[67]`); zugleich die ältere Nummernlücke `[24]`–`[27]` (`src_23`–`src_26`) geschlossen, sodass alle 67 Quellen im Working Paper sichtbar und die `sourceIds`-Listen synchron sind.
+- **v1.6.1-Inhalte im Paper verankert:** Kap. 5 um den Straßenbahn-Kostenanker (BMDV/TTK 2021: 15–25 Mio. €/km Straßenbahn vs. 20–25 Mio. €/km TSB-Fahrweg, getrennt von Terminals/Flotte/525-kV) und die Autobahn-Bündelung inkl. lokaler Umfahrungen bei Steigungen > 10 % (Abb. 10); Kap. 9 um „Verdichtung durch das Netz“ (bayernhafen/GVZ ↔ Gewerbepark Feucht, ~1.000+ LKW-Bewegungen/Werktag `[Modellannahme]`, GRZ 0,8 / GFZ 2,4) sowie Brücken-Ermüdung/Ersatzneubauten (Frankenschnellwegbrücke 336,2 Mio. €, Talbrücke Unterrieden 97,5 Mio. €, Schwarzachbrücke A9 35 Mio. €, Wendelsteinbrücke A73 12,4 Mio. €) als qualitativer, nicht monetarisierter Reverse-CBA-Nutzen.
+
+### Fixed
+- **Doppelte Einheit in Kap. 5:** `−8.782,7 Mio. € Mio. €` in *Wohlfahrtsökonomische Einordnung* bereinigt (die Einheit wird bereits durch den Live-Kostenwert gesetzt).
+
+
+### Verified
+- `validate_i18n.py` (67 Quellen-IDs, 0 Fehler), `check_provenance.py` (67/67 Quellen), `check_semantic_consistency.py`, `build_canonical_metrics --check` (576 Pfade, 92 Tests, 16 Charts), `build_sustainability_lca --check`, `solve_game --check`, `build_power_umd --check`, `export_chart_series --check`, `build_charts --check`, 92/92 Tests sowie `campaign_smoke.mjs`, `game_smoke.mjs`, `director_smoke.mjs` und `paper_layout_smoke.mjs` – ALL EXIT 0.
+
 ## [v1.7.0] - 2026-12-27 (Quartals- & Stakeholder-Kampagne: Netzwerk, Parallelbau, Rückkauf & Gewerbesteuer)
 
 ### Added

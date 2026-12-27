@@ -654,7 +654,7 @@
   "map_sim_fail_initial": "Modalità guasto OFF · 0 guasti attivi",
   "paper_doc_title": "TSB Europa-Backbone (trasporto merci) · Paper scientifico di concetto",
   "paper_meta_team": "Team di progetto TSB Europa-Backbone",
-  "paper_meta_date": "Dati aggiornati al 25.12.2026",
+  "paper_meta_date": "Dati aggiornati al 27.12.2026",
   "paper_meta_open": "Concetto open access",
   "paper_ch1_title": "1. La sfida del 2026: arretrati di manutenzione, fallimenti urbani e il vuoto nell'entroterra",
   "paper_ch2_title": "2. Metodologia e architettura di sistema: Merci prima di tutto e la regola dei camion elettrici sotto i 250 km",
@@ -1317,7 +1317,7 @@
   "chart_metric_co2_payback_years": "CO₂ payback period (years, N/A for highway expansion)",
   "chart_metric_co2_payback_applicable": "CO₂ payback applicable (1=yes, 0=N/A)",
   "toc_9": "Sustainability and LCA",
-  "paper_ch9_kicker": "Sustainability · v1.5.0",
+  "paper_ch9_kicker": "Sostenibilità & lotto 0 · v1.7",
   "paper_ch9_title": "Sustainability, resources and circular economy",
   "figure_zoom_hint": "Click to enlarge",
   "lightbox_zoom": "Show at 150 %",
@@ -1561,5 +1561,6 @@
   "campaign_reason_buyback_low_support": "Buyback at low public support (below 50%): acceptance drops by 3%.",
   "campaign_action_meta_template": "{quarters} quarters build time · €{cost}m construction/quarter · {funding}% funding · €{revenue}m revenue/quarter once operating",
   "campaign_projects_progress_template": "{started} of {max} projects started",
-  "campaign_stakeholder_municipalities": "Municipalities (business tax per pillar): €{quarter}m/quarter · cumulative €{cumulative}m"
+  "campaign_stakeholder_municipalities": "Municipalities (business tax per pillar): €{quarter}m/quarter · cumulative €{cumulative}m",
+  "paper_version": "v1.7.1"
 }

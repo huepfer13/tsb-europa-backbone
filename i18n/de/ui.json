@@ -654,7 +654,7 @@
   "map_sim_fail_initial": "Störungsmodus aus · 0 aktive Ausfälle",
   "paper_doc_title": "TSB Europa-Backbone (Güterverkehr) · Wissenschaftliches Konzeptpapier",
   "paper_meta_team": "TSB Europa-Backbone Projektteam",
-  "paper_meta_date": "Datenstand: 25.12.2026",
+  "paper_meta_date": "Datenstand: 27.12.2026",
   "paper_meta_open": "Open-Access-Konzept",
   "paper_ch1_title": "1. Problemstellung 2026: Sanierungsstau, urbane Fehlversuche und die Binnenland-Lücke",
   "paper_ch2_title": "2. Methodik und Systemarchitektur: Güter-First und die Unter-250-km-Regel",
@@ -1317,7 +1317,7 @@
   "chart_metric_co2_payback_years": "CO₂-Amortisationszeit (Jahre, N/A beim Autobahnausbau)",
   "chart_metric_co2_payback_applicable": "CO₂-Amortisation anwendbar (1=ja, 0=N/A)",
   "toc_9": "Nachhaltigkeit und LCA",
-  "paper_ch9_kicker": "Nachhaltigkeit · v1.5.0",
+  "paper_ch9_kicker": "Nachhaltigkeit & Baulos 0 · v1.7",
   "paper_ch9_title": "Nachhaltigkeit, Ressourcen und Kreislaufwirtschaft",
   "figure_zoom_hint": "Klicken zum Vergrößern",
   "lightbox_zoom": "150 % anzeigen",
@@ -1561,5 +1561,6 @@
   "campaign_reason_buyback_low_support": "Rückkauf bei niedrigem Rückhalt (unter 50 %): Die Akzeptanz sinkt um 3 %.",
   "campaign_action_meta_template": "{quarters} Quartale Bauzeit · {cost} Mio. € Baukosten/Q · {funding} % Förderung · {revenue} Mio. € Einnahmen/Q ab Betrieb",
   "campaign_projects_progress_template": "{started} von {max} Projekten gestartet",
-  "campaign_stakeholder_municipalities": "Kommunen (Gewerbesteuer je Stützpfeiler): {quarter} Mio. €/Q · kumuliert {cumulative} Mio. €"
+  "campaign_stakeholder_municipalities": "Kommunen (Gewerbesteuer je Stützpfeiler): {quarter} Mio. €/Q · kumuliert {cumulative} Mio. €",
+  "paper_version": "v1.7.1"
 }

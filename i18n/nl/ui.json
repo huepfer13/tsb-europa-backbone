@@ -654,7 +654,7 @@
   "map_sim_fail_initial": "Storingsmodus uit · 0 actieve storingen",
   "paper_doc_title": "TSB Europa-Backbone (goederenvervoer) · wetenschappelijk conceptartikel",
   "paper_meta_team": "Projectteam TSB Europa-Backbone",
-  "paper_meta_date": "Gegevensstand: 25.12.2026",
+  "paper_meta_date": "Gegevensstand: 27.12.2026",
   "paper_meta_open": "Open-accessconcept",
   "paper_ch1_title": "1. Probleemstelling 2026: onderhoudsachterstand, mislukte stedelijke projecten en het achterlandgat",
   "paper_ch2_title": "2. Methodiek en systeemarchitectuur: Goederen eerst en de 250-km-regel voor elektrische vrachtwagens",
@@ -1317,7 +1317,7 @@
   "chart_metric_co2_payback_years": "CO₂ payback period (years, N/A for highway expansion)",
   "chart_metric_co2_payback_applicable": "CO₂ payback applicable (1=yes, 0=N/A)",
   "toc_9": "Sustainability and LCA",
-  "paper_ch9_kicker": "Sustainability · v1.5.0",
+  "paper_ch9_kicker": "Duurzaamheid & pakket 0 · v1.7",
   "paper_ch9_title": "Sustainability, resources and circular economy",
   "figure_zoom_hint": "Click to enlarge",
   "lightbox_zoom": "Show at 150 %",
@@ -1561,5 +1561,6 @@
   "campaign_reason_buyback_low_support": "Buyback at low public support (below 50%): acceptance drops by 3%.",
   "campaign_action_meta_template": "{quarters} quarters build time · €{cost}m construction/quarter · {funding}% funding · €{revenue}m revenue/quarter once operating",
   "campaign_projects_progress_template": "{started} of {max} projects started",
-  "campaign_stakeholder_municipalities": "Municipalities (business tax per pillar): €{quarter}m/quarter · cumulative €{cumulative}m"
+  "campaign_stakeholder_municipalities": "Municipalities (business tax per pillar): €{quarter}m/quarter · cumulative €{cumulative}m",
+  "paper_version": "v1.7.1"
 }
