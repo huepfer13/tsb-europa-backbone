@@ -147,8 +147,8 @@ test('M3: N-1-Ausfall DRS|PRG (Stufe 5 und 9) erzwingt Rerouting und Spill', () 
 
 test('M4/M2: NKI (Mio. €) und BCR (Quotient) sauber getrennt; Basiswerte und Identitäten', () => {
   const r = ECON.computeProjectEconomics(costModel, {});
-  approx(r.gross.nki, -2917.2, 0.2, 'Brutto-NKI (kapazitätsgedeckelt)');
-  approx(r.gross.bcr, 0.560, 0.002, 'Brutto-BCR (kapazitätsgedeckelt)');
+  approx(r.gross.nki, -8782.655, 0.2, 'Brutto-NKI (kapazitätsgedeckelt)');
+  approx(r.gross.bcr, 0.297, 0.002, 'Brutto-BCR (kapazitätsgedeckelt)');
   assert.notEqual(r.gross.nki, r.gross.bcr);
   approx(r.gross.bcr, r.gross.pvBenefits / r.gross.pvCosts, 1e-9, 'BCR-Identität');
   approx(r.gross.nki, r.gross.pvBenefits - r.gross.pvCosts, 1e-9, 'NKI-Identität');
@@ -167,11 +167,11 @@ test('M2: Ehrlicher Modus – Rebound 10 %, Stufe-9-Abzüge und Bauzeit-Kurve (K
   const rebound = ECON.computeProjectEconomics(costModel, { reboundPct: 10 });
   approx(rebound.honest.deductionPct, 10, 1e-9);
   approx(rebound.honest.trips, gross.gross.trips, 1e-6, 'Kapazitätsdeckel: Rebound ändert bediente Menge nicht');
-  approx(rebound.honest.nki, -2917.2, 0.2, 'Rebound 10 % NKI (cap-gebunden)');
+  approx(rebound.honest.nki, -8782.655, 0.2, 'Rebound 10 % NKI (cap-gebunden)');
 
   const stage9 = ECON.computeProjectEconomics(costModel, { deductionPct: 13.36 });
   approx(stage9.honest.deductionPct, 13.36, 1e-9);
-  approx(stage9.honest.nki, -2917.2, 0.2, 'Stufe-9-Abzüge NKI (cap-gebunden)');
+  approx(stage9.honest.nki, -8782.655, 0.2, 'Stufe-9-Abzüge NKI (cap-gebunden)');
   approx(stage9.honest.trips, gross.gross.trips, 1e-6);
   const stage9Default = ECON.computeProjectEconomics(costModel, { realistic: true });
   approx(stage9Default.honest.nki, stage9.honest.nki, 1e-9, 'realistic nutzt Stufe-9-Referenzabzug');
@@ -179,15 +179,15 @@ test('M2: Ehrlicher Modus – Rebound 10 %, Stufe-9-Abzüge und Bauzeit-Kurve (K
   // Unterhalb der Kapazität (20 % Verlagerung = 3.100 LKW/Tag) wirken Rebound/Abzüge wieder direkt.
   const shift20Gross = ECON.computeProjectEconomics(costModel, { shiftPct: 20 });
   const shift20Rebound = ECON.computeProjectEconomics(costModel, { shiftPct: 20, reboundPct: 10 });
-  approx(shift20Gross.gross.nki, -4630.2, 0.2, 'Shift 20 % Brutto-NKI');
-  approx(shift20Rebound.honest.nki, -4829.9, 0.2, 'Shift 20 % Rebound-NKI');
+  approx(shift20Gross.gross.nki, -7786.97, 0.2, 'Shift 20 % Brutto-NKI');
+  approx(shift20Rebound.honest.nki, -7986.61, 0.2, 'Shift 20 % Rebound-NKI');
   assert.ok(shift20Rebound.honest.trips < shift20Gross.gross.trips, 'Unter Kapazität sinkt bediente Menge mit Rebound');
 
   const construction = ECON.computeProjectEconomics(costModel, { construction: true });
   approx(construction.honest.constructionYears, 3.5, 1e-9);
   approx(construction.honest.buildingPeriods, 4, 1e-9);
-  approx(construction.honest.nki, -2866.6, 0.2, 'Bauzeit-Kurve (4 diskrete Jahre) NKI');
-  approx(construction.honest.bcr, 0.551, 0.002);
+  approx(construction.honest.nki, -8426.37, 0.2, 'Bauzeit-Kurve (4 diskrete Jahre) NKI');
+  approx(construction.honest.bcr, 0.294, 0.002);
   approx(construction.honest.pvBenefits, construction.gross.pvBenefits / Math.pow(1.018, 3), 0.05, 'Bauzeit diskontiert Nutzenstrom ab Betriebsjahr 1 (t=4)');
   approx(construction.honest.pvOpex, construction.honest.opex * construction.honest.pvFactor, 0.01, 'OPEX-Barwert startet erst im Betriebsjahr 1');
   approx(construction.honest.pvCapex, 3584.886, 0.01, 'CAPEX folgt S-Kurve [0.20, 0.35, 0.30, 0.15]');
@@ -196,20 +196,21 @@ test('M2: Ehrlicher Modus – Rebound 10 %, Stufe-9-Abzüge und Bauzeit-Kurve (K
   if (construction.honest.payback !== null) approx(construction.honest.payback, construction.gross.netCapex / (construction.honest.revenue - construction.honest.opex), 1e-9, 'Payback ehrlich');
 
   const honest = ECON.computeProjectEconomics(costModel, { realistic: true, construction: true });
-  approx(honest.honest.nki, -2866.6, 0.5, 'Kombinierter ehrlicher Modus (cap-gebunden)');
-  approx(honest.honest.bcr, 0.551, 0.002);
+  approx(honest.honest.nki, -8426.37, 0.5, 'Kombinierter ehrlicher Modus (cap-gebunden)');
+  approx(honest.honest.bcr, 0.294, 0.002);
   assert.ok(honest.honest.bcr < 1);
 
   const ramp = ECON.computeProjectEconomics(costModel, { realistic: true, construction: true, rampUp: true });
-  approx(ramp.honest.nki, -2885.8, 0.5, 'Ramp-up 3 Jahre');
-  assert.ok(ramp.honest.nki < honest.honest.nki, 'Ramp-up verschärft den NKI');
+  approx(ramp.honest.nki, -8296.86, 0.5, 'Ramp-up 3 Jahre');
+  assert.ok(ramp.honest.pvBenefits < honest.honest.pvBenefits, 'Ramp-up reduziert den Nutzenbarwert');
+  assert.ok(ramp.honest.nki > honest.honest.nki, 'Bei negativem EBITDA (Stromkosten > Nutzen) reduziert Ramp-up den OPEX-Barwert stärker als den Nutzen');
   assert.equal(ramp.honest.rampUpYears, 3);
 });
 
 test('financial_waterfall_separates_enpv_and_fnpv', () => {
   const baseHonest = ECON.computeProjectEconomics(costModel, { realistic: true });
   const baseFin = baseHonest.financial.honest;
-  approx(baseHonest.honest.nki, -2917.2, 0.2, 'Volkswirtschaft ENPV Basis ehrlich');
+  approx(baseHonest.honest.nki, -8782.655, 0.2, 'Volkswirtschaft ENPV Basis ehrlich');
   approx(baseFin.totalCapex, 3975.0, 1e-6, 'totalCapex inkl. Flotte');
   approx(baseFin.netInfraCapex, 3675.0, 1e-6);
   approx(baseFin.fleetCapex, 300.0, 1e-6);
@@ -217,30 +218,30 @@ test('financial_waterfall_separates_enpv_and_fnpv', () => {
   approx(baseFin.grantAmount, 397.5, 1e-6, 'Zuschuss = 10 % totalCapex');
   approx(baseFin.equityAndAnchorAmount, 1987.5, 1e-6, 'Equity + Anker = Rest');
   approx(baseFin.annualDebtService, 91.949858, 0.001, 'Annuität 30 J. / 4 %');
-  approx(baseFin.ebitdaYear1, -2.226, 0.001, 'EBITDA J1');
-  approx(baseFin.minDscr, -0.024209, 0.001, 'Min-DSCR Basis ehrlich');
-  approx(baseFin.fnpvC, -4395.981798, 0.02, 'FNPV(C) @ 4 % Basis ehrlich');
-  approx(baseFin.fundingGapMioEur, 4395.981798, 0.02, 'Funding Gap Mio. €');
+  approx(baseFin.ebitdaYear1, -162.89112, 0.001, 'EBITDA J1');
+  approx(baseFin.minDscr, -1.771521, 0.001, 'Min-DSCR Basis ehrlich');
+  approx(baseFin.fnpvC, -7627.310858, 0.02, 'FNPV(C) @ 4 % Basis ehrlich');
+  approx(baseFin.fundingGapMioEur, 7627.310858, 0.02, 'Funding Gap Mio. €');
   approx(baseFin.fundingGapPct, 100.0, 0.01, 'Funding Gap % (0–100)');
   assert.equal(baseFin.fcfeYear1, 0);
   assert.equal(baseFin.distributionLocked, true);
   assert.equal(baseFin.dscrStatus, 'breach');
   assert.equal(baseFin.bankable, false);
-  assert.ok(baseHonest.honest.nki > baseFin.fnpvC, 'Volkswirtschaft und Betriebswirtschaft dürfen nicht verwechselt werden');
+  assert.ok(Math.abs(baseHonest.honest.nki - baseFin.fnpvC) > 100, 'Volkswirtschaft (ENPV/NKI) und Betriebswirtschaft (FNPV) dürfen nicht verwechselt werden');
 
   const allOnHonest = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true, realistic: true });
   const allFin = allOnHonest.financial.honest;
   approx(allFin.totalCapex, 3890.0, 1e-6);
   approx(allFin.debtAmount, 1556.0, 1e-6);
   approx(allFin.annualDebtService, 89.983634, 0.001, 'Annuität All-on');
-  approx(allFin.ebitdaYear1, 18.994, 0.001, 'EBITDA J1 All-on');
-  approx(allFin.minDscr, 0.211083, 0.001);
-  approx(allFin.fnpvC, -3912.58909, 0.02, 'FNPV All-on ehrlich');
-  approx(allFin.fundingGapMioEur, 3912.58909, 0.02);
-  approx(allFin.fundingGapPct, 93.664331, 0.01);
+  approx(allFin.ebitdaYear1, -141.67112, 0.001, 'EBITDA J1 All-on');
+  approx(allFin.minDscr, -1.57441, 0.001);
+  approx(allFin.fnpvC, -7143.91815, 0.02, 'FNPV All-on ehrlich');
+  approx(allFin.fundingGapMioEur, 7143.91815, 0.02);
+  approx(allFin.fundingGapPct, 100.0, 0.01);
   assert.equal(allFin.dscrStatus, 'breach');
   assert.equal(allFin.distributionLocked, true);
-  approx(allOnHonest.honest.nki, -3004.9, 0.5, 'ENPV All-on ehrlich getrennt');
+  approx(allOnHonest.honest.nki, -9170.33, 0.5, 'ENPV All-on ehrlich getrennt');
 
   // Financial view always uses 4 % (not economic 1.8 %/3.0 %) and a 4-year construction curve.
   assert.equal(baseHonest.financial.assumptions.discountRateFin, 0.04);
@@ -294,8 +295,9 @@ test('dscr_and_lockup_enforced', () => {
   assert.equal(breachRow.distribution_locked, true);
   assert.equal(breachRow.dscr_status, 'breach');
 
-  // 1,00 <= DSCR < 1,20: watch_below_covenant – weder bankable noch gesperrt (Route 45 ct/km).
-  const watch = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true, routePriceCtPerKm: 55 }).financial.gross;
+  // 1,00 <= DSCR < 1,20: watch_below_covenant – weder bankable noch gesperrt (Route 106 ct/km deckt Energie-OPEX).
+  const watch = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true, routePriceCtPerKm: 106 }).financial.gross;
+  approx(watch.minDscr, 1.11408, 0.001);
   assert.ok(watch.minDscr >= 1.0 && watch.minDscr < 1.2);
   assert.equal(watch.dscrStatus, 'watch_below_covenant');
   assert.equal(watch.bankable, false);
@@ -311,9 +313,9 @@ test('dscr_and_lockup_enforced', () => {
 
   // DSCR >= 1,20: bankable, offen.
   const bankable = ECON.computeProjectEconomics(costModel, {
-    pv: true, hvdc: true, fiber: true, realistic: true, routePriceCtPerKm: 70, debtSharePct: 20
+    pv: true, hvdc: true, fiber: true, realistic: true, routePriceCtPerKm: 100, debtSharePct: 20
   }).financial.honest;
-  approx(bankable.minDscr, 2.87617, 0.001);
+  approx(bankable.minDscr, 1.8249, 0.001);
   assert.equal(bankable.dscrStatus, 'bankable');
   assert.equal(bankable.bankable, true);
   assert.equal(bankable.distributionLocked, false);
@@ -343,10 +345,11 @@ test('funding_gap_monotonicity', () => {
     pv: true, hvdc: true, fiber: true, realistic: true
   }).financial.honest;
   assert.ok(baseHonest.fundingGapPct >= baseGross.fundingGapPct, 'Ehrliche Abzüge vergrößern die Funding Gap (cap-gebunden mindestens gleich)');
-  assert.ok(allOnHonest.fundingGapPct < baseHonest.fundingGapPct, 'Multi-Utility verkleinert die Funding Gap');
+  assert.ok(allOnHonest.fundingGapPct <= baseHonest.fundingGapPct, 'Multi-Utility vergrößert die Funding Gap nicht');
+  assert.ok(allOnHonest.fnpvC > baseHonest.fnpvC, 'Multi-Utility verbessert den FNPV (weniger negativ)');
   // Ein profitables Szenario hat keine positive Funding Gap.
   const profitable = ECON.computeProjectEconomics(costModel, {
-    pv: true, hvdc: true, fiber: true, shiftPct: 85, routePriceCtPerKm: 120
+    pv: true, hvdc: true, fiber: true, shiftPct: 85, routePriceCtPerKm: 200
   }).financial.gross;
   assert.ok(profitable.fnpvC > 0);
   assert.equal(profitable.fundingGapMioEur, 0);
@@ -362,16 +365,15 @@ test('firr_deterministic_bounds', () => {
   const allOn = ECON.computeProjectEconomics(costModel, {
     pv: true, hvdc: true, fiber: true, realistic: true
   }).financial.honest;
-  approx(allOn.firrPct, -9.174357, 0.002);
-  assert.ok(allOn.firrPct > -15);
+  assert.equal(allOn.firrPct, null, 'Bei durchgehend negativen Cashflows kein FIRR');
   const profitable = ECON.computeProjectEconomics(costModel, {
-    pv: true, hvdc: true, fiber: true, shiftPct: 85, routePriceCtPerKm: 120
+    pv: true, hvdc: true, fiber: true, shiftPct: 85, routePriceCtPerKm: 200
   }).financial.gross;
-  approx(profitable.firrPct, 4.860232, 0.002);
+  approx(profitable.firrPct, 6.29404, 0.002);
   assert.ok(profitable.firrPct > 4, 'Positiver FNPV impliziert FIRR > 4 %');
 
   // NPV-Konsistenz: Diskontierung des Projekts-Cashflows mit FIRR ergibt ~0.
-  for (const fin of [allOn, profitable]) {
+  for (const fin of [profitable]) {
     const rate = fin.firrPct / 100;
     const npvAtFirr = fin.cashflowSchedule.reduce((sum, row) =>
       sum + row.project_cashflow / Math.pow(1 + rate, row.t), 0);
@@ -400,18 +402,18 @@ test('construction_curve_and_opex_delay_in_economic_honest_mode', () => {
 
 test('M4: Diskontierter TCO-Vergleich (1,8 %) und symmetrische OPEX-Sensitivität', () => {
   const r = ECON.computeProjectEconomics(costModel, {});
-  approx(r.tco.tsbUndiscounted, 10755, 0.05);
+  approx(r.tco.tsbUndiscounted, 20094.91, 0.05);
   approx(r.tco.railUndiscounted, 20720, 0.05);
-  approx(r.tco.advantageUndiscounted, 9965, 0.5);
-  approx(r.tco.tsbDiscounted, 8192.93, 0.2, 'TSB TCO diskontiert inkl. Flotte/Re-CAPEX');
+  approx(r.tco.advantageUndiscounted, 625.09, 0.5);
+  approx(r.tco.tsbDiscounted, 13758.34, 0.2, 'TSB TCO diskontiert inkl. Flotte/Re-CAPEX');
   approx(r.tco.railDiscounted, 14799.78, 0.2, 'Bahn TCO diskontiert (5.600-Mio.-Basis)');
-  approx(r.tco.advantageDiscounted, 6606.84, 0.3, 'TCO-Differenz diskontiert 6,6 Mrd. €');
-  approx(r.tco.advantageDiscounted / 1000, 6.6, 0.1);
+  approx(r.tco.advantageDiscounted, 1041.43, 0.3, 'TCO-Differenz diskontiert 1,0 Mrd. €');
+  approx(r.tco.advantageDiscounted / 1000, 1.041, 0.1);
   // Symmetrische OPEX-Sensitivität: TSB und Bahn beide mit 2,2 % p.a. (60-Jahres-Vergleich)
   approx(r.tco.symmetricOpexPct, 2.2, 1e-9);
-  approx(r.tco.advantageSymmetricOpex, 2237, 0.2, 'Symmetrische OPEX-Sensitivität');
+  approx(r.tco.advantageSymmetricOpex, 2537, 0.2, 'Symmetrische OPEX-Sensitivität');
   approx(r.tco.railSymmetricOpex, 5600 + 60 * 5600 * 0.022, 0.01);
-  approx(r.tco.advantageSymmetricOpexDiscounted, 1904.73, 0.2);
+  approx(r.tco.advantageSymmetricOpexDiscounted, 2204.73, 0.2);
   assert.equal(r.tco.railBaselineCapex, 5600);
   assert.equal(r.tco.railCapexMeanSensitivity, 6800);
   assert.equal(r.tco.railCapexRiskMax, 8000);
@@ -428,24 +430,24 @@ test('M2: Einheitlicher Risikopuffer-CAPEX (4.593,75 Mio. €) in Daten, Tabelle
   approx(expectedBase, 4593.75, 1e-9);
   approx(risk.capex_mio_eur, expectedBase, 0.001, 'P1 Risiko-Puffer-CAPEX');
   approx(risk.capex_mio_eur / 150, 30.625, 0.001);
-  approx(risk.annual_opex_mio_eur, expectedBase * 0.022, 0.01);
+  approx(risk.annual_opex_mio_eur, expectedBase * 0.022 + 160.66512, 0.01);
   approx(risk.operating_surplus_mio_eur_per_year, 78.6 - risk.annual_opex_mio_eur, 0.1);
   assert.equal(risk.simple_payback_years, null);
-  approx(risk.tco_tsb_60_mio_eur, 13143.8, 0.1);
-  approx(risk.nki_pv_60_mio_eur, -4573.9, 0.2);
+  approx(risk.tco_tsb_60_mio_eur, 22483.7, 0.1);
+  approx(risk.nki_pv_60_mio_eur, -10439.3, 0.2);
   assert.ok(Math.abs(risk.capex_mio_eur - 4518.75) > 1);
   const corridorsP1 = costModel.corridors.find((c) => c.id === 'P1');
   approx(corridorsP1.capex_risk_buffer_mio_eur, 4593.75, 0.001);
   const allOnRisk = costModel.computed_results.multi_utility.all_on_with_risk_buffer;
   approx(allOnRisk.capex_gross_mio_eur, 4808.75, 0.001);
   approx(allOnRisk.capex_net_mio_eur, 4508.75, 0.001);
-  approx(allOnRisk.annual_opex_mio_eur, 105.79, 0.01);
-  approx(allOnRisk.tco_tsb_60_mio_eur, 13402.8, 0.1);
-  approx(allOnRisk.nki_pv_60_mio_eur, -4661.6, 0.2);
+  approx(allOnRisk.annual_opex_mio_eur, 266.46, 0.01);
+  approx(allOnRisk.tco_tsb_60_mio_eur, 23042.7, 0.1);
+  approx(allOnRisk.nki_pv_60_mio_eur, -10827.0, 0.2);
   const allOn = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true });
   approx(allOn.gross.netCapex, 3590, 0.01);
-  approx(allOn.gross.nki, -3004.9, 0.2);
-  approx(allOn.gross.bcr, 0.552, 0.002);
+  approx(allOn.gross.nki, -9170.33, 0.2);
+  approx(allOn.gross.bcr, 0.288, 0.002);
   // Kein altes km-only-Pufferwert-Relikt mehr in den strukturierten Daten
   const text = fs.readFileSync(path.join(ROOT, 'data/cost_model.json'), 'utf8');
   assert.equal(text.includes('4518.75'), false);
@@ -535,7 +537,9 @@ test('W4: Eigener Baulos-0-Business-Case ist strikt von P1 getrennt', () => {
   approx(fresh.financial.honest.minDscr, comp.financial_honest.minDscr, 0.001, 'Baulos-0 Min-DSCR');
   const p1 = ECON.computeProjectEconomics(costModel, {});
   approx(p1.gross.capex, 3675, 0.01, 'P1-Regelnetz bleibt unverändert');
-  approx(p1.gross.nki, -2917.2, 0.2);
+  approx(p1.gross.nki, -8782.655, 0.2);
+  approx(comp.economic_honest.nkiMioEur, -6882.68, 0.02, 'Baulos-0 ENPV ehrlich kanonisch');
+  approx(comp.economic_honest.bcr, 0.227, 0.001, 'Baulos-0 BCR ehrlich kanonisch');
   // Baulos-0-Parameter dürfen nicht in P1-computed_results einfließen.
   assert.equal(Object.hasOwn(costModel.computed_results, 'baulos0_business_case'), false);
 });
@@ -549,8 +553,10 @@ test('W5: Bankability-Szenarien – grant_reduces_debt, HGÜ-Pacht, Take-or-Pay 
   assert.equal(baseline.pension_fund_core_band, false);
   assert.equal(baseline.t2RefinancingReady, false);
   assert.equal(baseline.t2PensionTargetReady, false);
-  approx(baseline.minDscr, 0.211083, 1e-5);
-  approx(baseline.fnpvC, -3912.58909, 1e-5);
+  approx(baseline.minDscr, -1.57441, 1e-5);
+  approx(baseline.fnpvC, -7143.91815, 1e-5);
+  approx(baseline.annualOpex, 246.24512, 1e-5, 'OPEX enthält 2,2 % Instandhaltung + Stromkosten');
+  approx(baseline.ebitdaYear1, -141.67112, 1e-5, 'EBITDA J1 negativ nach Stromkosten');
 
   // W1-Referenzformel: grantSharePct allein ändert den DSCR nicht (debtAmount bleibt 40 % totalCapex).
   for (const g of [10, 30, 50, 70, 85]) {
@@ -580,24 +586,24 @@ test('W5: Bankability-Szenarien – grant_reduces_debt, HGÜ-Pacht, Take-or-Pay 
   approx(grant50.debtBase, 1945.0, 1e-6, 'Debt-Basis 50 % von totalCapex');
   approx(grant50.debtAmount, 778.0, 1e-6, '40 % von 1945');
   approx(grant50.annualDebtService, 44.991817, 0.001);
-  approx(grant50.minDscr, 0.422166, 0.001);
+  approx(grant50.minDscr, -3.14882, 0.001, 'Negatives EBITDA: kleinerer Schuldendienst erhöht DSCR nicht');
   assert.equal(grant50.dscrStatus, 'breach');
   assert.equal(grant50.t2_bond_eligible, false);
   assert.equal(grant50.t2RefinancingReady, false);
   const grant85 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, {
     financingMode: 'debt_reducing_grant', grantSharePct: 85
   })).financial.honest;
-  approx(grant85.minDscr, 1.407219, 0.001);
-  assert.equal(grant85.dscrStatus, 'bankable');
-  assert.equal(grant85.t2_bond_eligible, true);
-  assert.equal(grant85.pension_fund_core_band, true);
-  assert.equal(grant85.t2RefinancingReady, true);
-  assert.equal(grant85.t2PensionTargetReady, true);
+  approx(grant85.minDscr, -10.496066, 0.001);
+  assert.equal(grant85.dscrStatus, 'breach');
+  assert.equal(grant85.t2_bond_eligible, false);
+  assert.equal(grant85.pension_fund_core_band, false);
+  assert.equal(grant85.t2RefinancingReady, false);
+  assert.equal(grant85.t2PensionTargetReady, false);
   // FNPV/Funding Gap sind Projekt-Cashflows vor Finanzierung und bleiben unverändert.
   approx(grant50.fnpvC, baseline.fnpvC, 1e-6);
   approx(grant50.fundingGapPct, baseline.fundingGapPct, 1e-6);
 
-  // Break-even-Zuschussquoten (grant_reduces_debt) für Min-DSCR >= 1,20.
+  // Break-even-Zuschussquoten (grant_reduces_debt): am Rand 100 % (dann schuldenfrei, kein DSCR).
   const w5 = ECON.computeBankabilitySensitivity(costModel);
   assert.deepEqual(w5, ECON.computeBankabilitySensitivity(costModel), 'W5 deterministisch');
   assert.equal(w5.threshold.min_dscr_covenant, 1.2);
@@ -605,64 +611,46 @@ test('W5: Bankability-Szenarien – grant_reduces_debt, HGÜ-Pacht, Take-or-Pay 
   assert.ok(Array.isArray(w5.cases.p1_all_on_honest.grant_sensitivity.contract_base));
   assert.ok(Array.isArray(w5.cases.p1_all_on_honest.grant_sensitivity.debt_reducing_grant));
   assert.equal(w5.cases.p1_all_on_honest.grant_sensitivity.contract_base.length, 5);
-  assert.ok(w5.cases.p1_all_on_honest.grant_sensitivity.debt_reducing_grant.every((row) => row.t2_bond_eligible === (row.minDscr >= 1.2 && !row.distribution_locked)));
-  approx(w5.cases.p1_all_on_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 82.4098, 0.01, 'P1 All-on Break-even-Zuschuss');
-  assert.ok(w5.cases.p1_base_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2 >= 99.99, 'P1 Basis: Break-even erst am Rand (100 %)');
-  approx(w5.cases.baulos0_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 87.4722, 0.01, 'Baulos 0 Break-even-Zuschuss');
-  for (const [caseId, opts] of [
-    ['p1_all_on_honest', baseOpts]
-  ]) {
-    const be = w5.cases[caseId].grant_sensitivity.breakeven_grant_pct_dscr_1_2;
-    const at = ECON.computeProjectEconomics(costModel, Object.assign({}, opts, {
-      financingMode: 'debt_reducing_grant', grantSharePct: be
-    })).financial.honest;
-    assert.ok(at.minDscr >= 1.2 - 1e-6, `${caseId}: DSCR am Break-even ${at.minDscr}`);
-    assert.equal(at.t2RefinancingReady, true);
-    const below = ECON.computeProjectEconomics(costModel, Object.assign({}, opts, {
-      financingMode: 'debt_reducing_grant', grantSharePct: be - 0.5
-    })).financial.honest;
-    assert.equal(below.t2RefinancingReady, false);
-  }
-  // Baulos 0: 70 % reicht noch nicht, 85 % bleibt unter 1,20; Break-even 87,47 %.
-  const b0Be = w5.cases.baulos0_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2;
-  const b0At = ECON.computeBaulos0BusinessCase(costModel, { financingMode: 'debt_reducing_grant', grantSharePct: b0Be }).financial.honest;
-  assert.ok(b0At.minDscr >= 1.2 - 1e-6);
-  assert.equal(b0At.t2RefinancingReady, true);
+  assert.ok(w5.cases.p1_all_on_honest.grant_sensitivity.debt_reducing_grant.every((row) => row.t2_bond_eligible === (row.minDscr >= 1.2 && !row.distributionLocked)));
+  approx(w5.cases.p1_all_on_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 100.0, 0.01, 'P1 All-on Break-even-Zuschuss am Rand');
+  approx(w5.cases.p1_base_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 100.0, 0.01, 'P1 Basis: Break-even am Rand');
+  approx(w5.cases.baulos0_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 100.0, 0.01, 'Baulos 0 Break-even-Zuschuss am Rand');
+  // Baulos 0: negative EBITDA, Zuschüsse heben DSCR nicht über 1,2.
   const b0Below = ECON.computeBaulos0BusinessCase(costModel, { financingMode: 'debt_reducing_grant', grantSharePct: 70 }).financial.honest;
-  approx(b0Below.minDscr, 0.501114, 0.001);
+  approx(b0Below.minDscr, -4.895507, 0.001);
   assert.equal(b0Below.t2RefinancingReady, false);
 
-  // HGÜ-Pacht-Pfad: 30/40 Mio. €/a heben den Min-DSCR nicht über 1,20; Break-even liegt bei 83,47 Mio. €/a.
+  // HGÜ-Pacht-Pfad: 30/40 Mio. €/a heben den Min-DSCR nicht über 1,20; Break-even liegt bei 249,6515 Mio. €/a.
   const lease30 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { hvdcLeaseRevenueMioEur: 30 })).financial.honest;
-  approx(lease30.minDscr, 0.544477, 0.001);
+  approx(lease30.minDscr, -1.241016, 0.001);
   assert.equal(lease30.t2RefinancingReady, false);
   const lease40 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { hvdcLeaseRevenueMioEur: 40 })).financial.honest;
-  approx(lease40.minDscr, 0.655608, 0.001);
-  approx(lease40.fnpvC, -3108.101082, 0.01);
-  approx(lease40.fundingGapPct, 74.405516, 0.01);
+  approx(lease40.minDscr, -1.129885, 0.001);
+  approx(lease40.fnpvC, -6339.430142, 0.01);
+  approx(lease40.fundingGapPct, 100.0, 0.01);
   assert.equal(lease40.t2RefinancingReady, false);
-  approx(w5.cases.p1_all_on_honest.breakeven_hvdc_lease_mio_eur_dscr_1_2, 88.9864, 0.01);
-  approx(w5.cases.baulos0_honest.breakeven_hvdc_lease_mio_eur_dscr_1_2, 91.851, 0.01);
+  approx(w5.cases.p1_all_on_honest.breakeven_hvdc_lease_mio_eur_dscr_1_2, 249.6515, 0.01);
+  approx(w5.cases.baulos0_honest.breakeven_hvdc_lease_mio_eur_dscr_1_2, 198.5426, 0.01);
 
-  // Take-or-Pay-Floor: +15 %/+20 % reichen nicht; Break-even liegt bei 91,18 % Uplift.
+  // Take-or-Pay-Floor: +15 %/+20 % reichen nicht; Break-even > 300 % (nicht erreichbar im Suchbereich).
   const topup15 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { takeOrPayUpliftPct: 15 })).financial.honest;
-  approx(topup15.minDscr, 0.342147, 0.001);
+  approx(topup15.minDscr, -1.443346, 0.001);
   assert.equal(topup15.t2RefinancingReady, false);
   const topup20 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { takeOrPayUpliftPct: 20 })).financial.honest;
-  approx(topup20.minDscr, 0.385835, 0.001);
-  approx(topup20.fnpvC, -3596.328765, 0.01);
+  approx(topup20.minDscr, -1.399658, 0.001);
+  approx(topup20.fnpvC, -6827.657824, 0.01);
   assert.equal(topup20.t2RefinancingReady, false);
-  approx(w5.cases.p1_all_on_honest.breakeven_take_or_pay_uplift_pct_dscr_1_2, 129.3613, 0.01);
-  approx(w5.cases.baulos0_honest.breakeven_take_or_pay_uplift_pct_dscr_1_2, 178.1794, 0.01);
+  assert.equal(w5.cases.p1_all_on_honest.breakeven_take_or_pay_uplift_pct_dscr_1_2, null);
+  assert.equal(w5.cases.baulos0_honest.breakeven_take_or_pay_uplift_pct_dscr_1_2, null);
 
-  // Combined-Pfad P1: 50 % debt_reducing_grant + 30 Mio. €/a HGÜ-Pacht + 15 % Take-or-Pay ist T2-reif (Min-DSCR 1,351).
+  // Combined-Pfad P1: 50 % debt_reducing_grant + 30 Mio. €/a HGÜ-Pacht + 15 % Take-or-Pay bleibt unter 1,20.
   const combined = w5.cases.p1_all_on_honest.combined_path.find((row) => row.label === 'debt_reducing_grant_50_plus_lease_30_plus_take_or_pay_15');
-  approx(combined.minDscr, 1.351081, 0.001);
-  assert.equal(combined.t2RefinancingReady, true);
+  approx(combined.minDscr, -2.219904, 0.001);
+  assert.equal(combined.t2RefinancingReady, false);
 
   // Persistierte Daten und W5-MC-Szenarien vorhanden und konsistent.
   assert.equal(costModel.bankability_sensitivity.cases.baulos0_honest.id, 'baulos0_honest');
-  approx(costModel.computed_results.financial_reference.w5_reference.w5_hvdc_lease_path.minDscr, 0.655608, 0.001);
+  approx(costModel.computed_results.financial_reference.w5_reference.w5_hvdc_lease_path.minDscr, -1.129885, 0.001);
   const unc = readJson('data/uncertainty_summary.json');
   for (const scen of ['w5_grant_reduces_debt', 'w5_hvdc_lease_path', 'w5_take_or_pay_floor']) {
     assert.ok(unc.scenarios[scen], `W5-MC-Szenario ${scen}`);
@@ -670,10 +658,11 @@ test('W5: Bankability-Szenarien – grant_reduces_debt, HGÜ-Pacht, Take-or-Pay 
     assert.ok(prob >= 0 && prob <= 1, `W5-MC-Szenario ${scen}: Wahrscheinlichkeit im Bereich 0–1`);
     assert.equal(typeof unc.scenarios[scen].metrics.fnpv_4_mio_eur.p50, 'number');
   }
-  assert.ok(unc.scenarios.w5_grant_reduces_debt.metrics.prob_dscr_ge_1_2 > 0);
-  assert.ok(unc.scenarios.w5_hvdc_lease_path.metrics.prob_dscr_ge_1_2 > 0);
-  assert.ok(unc.w5_sensitivity.reference.t2_refinancing_ready === false);
-  approx(unc.w5_sensitivity.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 82.4098, 0.01);
+  assert.equal(unc.scenarios.w5_grant_reduces_debt.metrics.prob_dscr_ge_1_2, 0);
+  assert.equal(unc.scenarios.w5_hvdc_lease_path.metrics.prob_dscr_ge_1_2, 0);
+  assert.equal(unc.scenarios.w5_grant_reduces_debt.metrics.share_distribution_locked, 1);
+  assert.equal(unc.w5_sensitivity.reference.t2_refinancing_ready, false);
+  approx(unc.w5_sensitivity.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 100.0, 0.01);
   assert.equal(unc.w5_sensitivity.reference.t2_bond_eligible, false);
   assert.equal(unc.w5_sensitivity.reference.pension_fund_core_band, false);
 });
@@ -927,15 +916,24 @@ test('p1_nki_honest_vs_gross_sign_check', () => {
 test('opex_uses_gross_capex_not_net_after_hvdc_cofinancing', () => {
   const base = ECON.computeProjectEconomics(costModel, {});
   const hvdc = ECON.computeProjectEconomics(costModel, { hvdc: true });
-  approx(base.gross.opex, base.gross.capex * 0.022, 1e-9);
-  approx(hvdc.gross.opex, hvdc.gross.capex * 0.022, 1e-9, 'OPEX auf Brutto-CAPEX');
+  const energy = base.energy_balance.energy_cost_mio_eur_per_year;
+  approx(energy, 160.66512, 1e-5);
+  approx(base.gross.opex, base.gross.capex * 0.022 + energy, 1e-9);
+  approx(hvdc.gross.opex, hvdc.gross.capex * 0.022 + energy, 1e-9, 'OPEX auf Brutto-CAPEX + Stromkosten');
   approx(hvdc.gross.capex, base.gross.capex, 1e-9);
   assert.ok(hvdc.gross.netCapex < hvdc.gross.capex, 'HGÜ-Kofinanzierung senkt nur Netto-CAPEX');
   approx(hvdc.gross.opex, base.gross.opex, 1e-9, 'HGÜ-Kofinanzierung senkt OPEX nicht');
-  assert.ok(hvdc.gross.opex > hvdc.gross.netCapex * 0.022 + 1e-6);
+  assert.ok(hvdc.gross.opex > hvdc.gross.netCapex * 0.022 + energy);
   assert.equal(hvdc.cofinancing_accounting.hvdc_is_welfare_resource_saving, false);
   assert.equal(hvdc.cofinancing_accounting.hvdc_is_financing_transfer, true);
   assert.equal(hvdc.cofinancing_accounting.opex_base, 'gross_capex');
+  // B-02 Invarianten: HVDC-Kofinanzierung ist NKI-/TCO-neutral (nur Finanzierung).
+  approx(hvdc.gross.nki, base.gross.nki, 1e-9, 'HVDC neutral im NKI');
+  approx(hvdc.tco.tsbUndiscounted, base.tco.tsbUndiscounted, 1e-9, 'HVDC neutral im TCO undiskontiert');
+  approx(hvdc.tco.tsbDiscounted, base.tco.tsbDiscounted, 1e-9, 'HVDC neutral im TCO diskontiert');
+  approx(hvdc.tco.advantageDiscounted, base.tco.advantageDiscounted, 1e-9);
+  assert.equal(base.tco.fleet_purchase_count, 3);
+  assert.equal(base.tco.initial_fleet_counted_once, true);
 });
 
 test('energy_balance_consistent_with_served_lkw', () => {
@@ -953,7 +951,12 @@ test('energy_balance_consistent_with_served_lkw', () => {
   approx(ebPv.annual_coverage_ratio, ebPv.pv_yield_kwh_per_year / ebPv.total_demand_kwh_per_year, 1e-6);
   approx(ebPv.unverified_annual_ratio, ebPv.annual_coverage_ratio, 1e-9);
   approx(ebPv.energy_cost_mio_eur_per_year, ebPv.total_demand_kwh_per_year * 0.14 / 1e6, 1e-6);
-  assert.equal(ebPv.energy_cost_exceeds_opex, true);
+  assert.equal(ebPv.energy_cost_exceeds_opex, false, 'Stromkosten sind Teil von OPEX, nicht Zusatzkosten');
+  assert.equal(ebPv.energy_cost_in_opex, true);
+  approx(ebPv.opex_non_energy_mio_eur_per_year, 3885 * 0.022, 1e-6);
+  approx(ebPv.opex_mio_eur_per_year, 3885 * 0.022 + ebPv.energy_cost_mio_eur_per_year, 1e-6);
+  assert.deepEqual(ebPv.electricity_price_sensitivity_eur_per_kwh, [0.06, 0.14]);
+  approx(ebPv.energy_cost_at_low_price_mio_eur_per_year, ebPv.total_demand_kwh_per_year * 0.06 / 1e6, 1e-6);
   assert.ok(ebPv.annual_coverage_ratio < 0.2, 'Jahres-PV-Deckung deutlich unter 20 %');
   // CAPEX-Komponenten explizit
   approx(pv.multi_utility_capex.pv_modules_eur, 75000000, 1e-3);
@@ -968,14 +971,14 @@ test('nki_without_external_costs_reported_and_lower_than_gross', () => {
   assert.ok(Number.isFinite(r.gross.bcr_without_external_costs));
   assert.ok(r.gross.nki_without_external_costs < r.gross.nki, 'NKI ohne externe Kosten ist niedriger');
   assert.ok(r.gross.bcr_without_external_costs < r.gross.bcr, 'BCR ohne externe Kosten ist niedriger');
-  approx(r.gross.nki_without_external_costs, -4242.0, 0.2);
-  approx(r.gross.bcr_without_external_costs, 0.360, 0.002);
+  approx(r.gross.nki_without_external_costs, -10107.42, 0.2);
+  approx(r.gross.bcr_without_external_costs, 0.191, 0.002);
   assert.ok(Number.isFinite(r.honest.nki_without_external_costs));
   assert.ok(r.honest.nki_without_external_costs < r.honest.nki);
   const cr = costModel.computed_results.p1_reference_default;
   assert.equal(typeof cr.nki_without_external_costs, 'number');
   assert.equal(typeof cr.bcr_without_external_costs, 'number');
-  approx(cr.nki_without_external_costs, -4242.0, 0.2);
+  approx(cr.nki_without_external_costs, -10107.4, 0.2);
 });
 
 test('mc_varies_external_cost_and_co2_factors', () => {
@@ -1004,10 +1007,14 @@ test('tco_rail_baseline_matches_5600m_and_includes_recapex', () => {
   assert.equal(r.tco.railUndiscounted, 20720);
   assert.equal(r.tco.includesFleetAndRecapex, true);
   assert.equal(r.tco.excludesPrivateRevenues, true);
-  // Flotte + Re-CAPEX separat nachrechnen
+  // Flotte + Re-CAPEX separat nachrechnen: 1× Initialflotte + 2× Ersatz (Jahre 20/40) + Stator (Jahr 30)
   const gross = 3675, fleet = 300;
-  const recapexUndisc = 3 * fleet + 0.28 * gross;
+  const recapexUndisc = 2 * fleet + 0.28 * gross;
   approx(r.tco.tsbUndiscounted, gross + fleet + 60 * r.gross.opex + recapexUndisc, 0.01);
+  approx(r.tco.tsbDiscounted, gross + fleet + r.gross.opex * r.tco.pvFactor
+    + (fleet + 0.10 * gross) / Math.pow(1.018, 20)
+    + (fleet + 0.10 * gross) / Math.pow(1.018, 40)
+    + (0.08 * gross) / Math.pow(1.018, 30), 0.01);
   assert.ok(r.tco.tsbDiscounted > 6626.6, 'TCO enthält jetzt Flotte und Re-CAPEX');
   const withPv = ECON.computeProjectEconomics(costModel, { pv: true });
   assert.ok(withPv.tco.tsbUndiscounted > r.tco.tsbUndiscounted, 'PV-CAPEX erhöht TCO, private Erträge werden nicht abgezogen');
@@ -1048,17 +1055,24 @@ test('route_variants_flag_unverified_h2_and_length_delta', () => {
   const rv = readJson('data/route_variants.json');
   assert.equal(rv.h2_assessment.hypothesis_status, 'open_research_question');
   assert.equal(rv.h2_assessment.physical_validation, 'unvalidated');
-  assert.match(rv.h2_assessment.note, /3,9 g|Querbeschleunigung/);
-  assert.equal(rv.geometry_assessment.dem_used, false);
+  assert.match(rv.h2_assessment.note, /widerlegen|open_research_question/);
+  assert.match(rv.h2_assessment.note, /27,25 \/ 12,69 \/ 15,04/);
+  assert.equal(rv.geometry_assessment.dem_used, true);
   assert.equal(rv.geometry_assessment.gis_used, false);
   for (const id of ['P1-B', 'P2-B', 'P3-B']) {
     const v = rv.variants.find((x) => x.id === id);
     assert.ok(v, id);
-    // v1.3.0 B1: DEM/GIS-Profil verifiziert (EU-DEM 25 m); H2 bleibt dennoch offene Forschungsfrage.
+    // v1.3.1 B-05: DEM-Profil widerlegt die 10-%-Steigungsannahme; Variante B neu zu trassieren.
     assert.equal(v.dem_gis_validated, true);
-    assert.equal(v.geometry_status, 'dem_gis_validated_profile');
+    assert.equal(v.dem_used, true);
+    assert.equal(v.h2_status, 'contradicted_by_dem_profile_requires_retracing');
+    assert.equal(v.geometry_status, 'dem_profile_contradicts_h2_retrace_required');
+    assert.equal(v.min_radius_used_m, v.min_radius_m);
+    assert.equal(v.design_min_radius_target_m, 45);
+    assert.equal(v.gradient_uses_10pct, false);
     assert.ok(typeof v.dem_profile_length_km === 'number');
-    assert.ok(typeof v.max_gradient_pct === 'number');
+    assert.ok(v.max_gradient_pct > 10, `${id}: DEM-Steigung muss 10 %-Annahme widerlegen`);
+    assert.equal(v.capex_length_basis, 'dem_profile_length_km');
     assert.ok(v.dem_profile_provenance && /EU-DEM/.test(v.dem_profile_provenance.source));
     const delta = v.dem_profile_length_km - v.nominal_length_km;
     assert.ok(Math.abs(delta) > 0.05, `${id}: DEM-Laengendelta muss offen ausgewiesen bleiben`);
@@ -1073,7 +1087,9 @@ test('n1_reporting_distinguishes_topology_from_capacity_reserve', () => {
   const res = runStage(5);
   assert.match(res.n1_semantics.label, /topologisch/);
   assert.match(res.n1_semantics.label, /keine kapazitative/);
-  assert.match(res.n1_semantics.capacity_reserve_note, /627/);
+  assert.match(res.n1_semantics.capacity_reserve_note, /5\.760/);
+  assert.match(res.n1_semantics.capacity_reserve_note, /6\.748/);
+  assert.equal(/627|Restreserve/.test(res.n1_semantics.capacity_reserve_note), false);
   assert.equal(res.capacity_semantics.theoretical_upper_bound_lkw_per_day, 5760);
   assert.match(res.capacity_semantics.note, /theoretische Obergrenze/);
   assert.equal(res.live_damping_semantics.mode, 'heuristic_coverage');
@@ -1099,15 +1115,17 @@ test('v13_b1_geometry_baselines_and_highway_coverage_ledger', () => {
   assert.equal(hw.length, 18);
   for (const h of hw) {
     assert.ok(h.coverage_source && h.coverage_source.trim().length > 0, `${h.id}: coverage_source fehlt`);
-    assert.ok(['measured_damping_heuristic_mapping', 'model_extrapolation'].includes(h.coverage_mode), `${h.id}: coverage_mode`);
-    assert.ok(Array.isArray(h.damping_sensitivity_band_pct));
+    assert.ok(['heuristic_api_mapping', 'model_extrapolation'].includes(h.coverage_mode), `${h.id}: coverage_mode`);
+    assert.deepEqual(h.damping_sensitivity_band_pct, [-15, 15]);
   }
-  assert.equal(hw.filter((h) => h.coverage_mode === 'measured_damping_heuristic_mapping').length, 9);
+  assert.equal(hw.filter((h) => h.coverage_mode === 'heuristic_api_mapping').length, 9);
   assert.equal(hw.filter((h) => h.coverage_mode === 'model_extrapolation').length, 9);
+  assert.ok(hw.every((h) => !/measured_damping_heuristic_mapping/.test(h.coverage_mode)));
   const res = runStage(5);
-  assert.equal(res.live_damping_semantics.measured_corridors, 9);
-  assert.equal(res.live_damping_semantics.extrapolated_corridors, 9);
-  assert.deepEqual(res.live_damping_semantics.extrapolation_sensitivity_band_pct, [-15, 15]);
+  assert.equal(res.live_damping_semantics.heuristic_api_mapped_corridors, 9);
+  assert.equal(res.live_damping_semantics.model_extrapolated_corridors, 9);
+  assert.deepEqual(res.live_damping_semantics.sensitivity_band_pct, [-15, 15]);
+  assert.deepEqual(res.live_damping_semantics.kpi_sensitivity_band_pct, [-15, 15]);
 });
 
 test('dem_profile_importer_fail_closed_and_fixture_guard', () => {

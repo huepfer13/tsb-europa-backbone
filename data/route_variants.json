@@ -156,11 +156,11 @@
       "tunnel_km": 0.0,
       "construction_years": 4.5,
       "planning_status": "Neue Trasse als Kontur-Trasse entlang tragfähiger Höhenlinien und Felsrücken des Erzgebirges; umkurrt kleinräumig Hochwasserzonen des Elbtals, Karst-/Störzonen, Rutschhänge und Naturschutzflächen. UVP und DE/CZ-Abstimmung erforderlich.",
-      "planning_assessment": "[Widerlegt durch EU-DEM-25m-Profil] Maximale DEM-Steigung 27.247 % > 10-%-Designlimit; neu zu trassieren. CAPEX auf DEM-Laenge 162.955 km.",
+      "planning_assessment": "[Widerlegt durch EU-DEM-25m-Profil] Maximale DEM-Steigung 27.247 % > 10-%-Designlimit; 45-m-Radius/10-%-Annahme nicht belegt. Neu zu trassieren. CAPEX auf DEM-Laenge 162.955 km.",
       "pros": [
-        "Kürzeste TSB-Verbindung (~132 km)",
-        "Kein etwa 30-km-Basistunnel – 45 m Radius, bis 10 % Steigung",
-        "Geringeres geologisches Kostenrisiko als Variante C"
+        "DEM-Hoehenprofil (EU-DEM 25 m) als Längen- und Steigungsnachweis vorhanden",
+        "Maximale DEM-Steigung 27.247 % widerlegt die 10-%-Annahme; Neotrassierung erforderlich",
+        "Keine Tunnel-Annahme belegt; Tunnelbedarf erst nach Neotrassierung bestimmbar"
       ],
       "cons": [
         "Neue Trasse im Mittelgebirge (UVP, Naturschutz)",
@@ -274,7 +274,7 @@
       "tunnel_avoided_km": 30.0,
       "min_radius_used_m": 4843.7,
       "geometry_length_km": 163.0,
-      "gradient_uses_10pct": true,
+      "gradient_uses_10pct": false,
       "geometry_status": "dem_profile_contradicts_h2_retrace_required",
       "dem_gis_validated": true,
       "h2_status": "contradicted_by_dem_profile_requires_retracing",
@@ -286,7 +286,10 @@
         "resolution_m": 25
       },
       "capex_length_basis": "dem_profile_length_km",
-      "design_min_radius_target_m": 45
+      "design_min_radius_target_m": 45,
+      "dem_used": true,
+      "tunnel_avoided_km_note": "Nicht belegt: DEM-Profil widerlegt die steigungsarme Kontur-Trasse; Tunnelbedarf offen.",
+      "tunnel_km_status": "open_after_retracing"
     },
     {
       "id": "P1-C",
@@ -465,11 +468,11 @@
       "tunnel_km": 0.0,
       "construction_years": 5.5,
       "planning_status": "Neue Trasse als Kontur-Trasse durch Oberpfalz und Böhmerwald; umkurrt Karst-/Störzonen, Rutschhänge, Hochwasserzonen und FFH-/Naturschutzflächen kleinräumig. UVP und Raumordnung erforderlich.",
-      "planning_assessment": "[Widerlegt durch EU-DEM-25m-Profil] Maximale DEM-Steigung 12.691 % > 10-%-Designlimit; neu zu trassieren. CAPEX auf DEM-Laenge 268.446 km.",
+      "planning_assessment": "[Widerlegt durch EU-DEM-25m-Profil] Maximale DEM-Steigung 12.691 % > 10-%-Designlimit; 45-m-Radius/10-%-Annahme nicht belegt. Neu zu trassieren. CAPEX auf DEM-Laenge 268.446 km.",
       "pros": [
-        "~28 km kürzer als Variante A",
-        "Vermeidet 35 km Tunnel der Schienenreferenz C",
-        "45 m Radius und 10 % Steigung ermöglichen direkte Konturführung"
+        "DEM-Hoehenprofil (EU-DEM 25 m) als Längen- und Steigungsnachweis vorhanden",
+        "Maximale DEM-Steigung 12.691 % widerlegt die 10-%-Annahme; Neotrassierung erforderlich",
+        "Keine Tunnel-Annahme belegt; Tunnelbedarf erst nach Neotrassierung bestimmbar"
       ],
       "cons": [
         "Neue Trasse im Böhmerwald (Naturschutz/FFH)",
@@ -595,7 +598,7 @@
       "tunnel_avoided_km": 35.0,
       "min_radius_used_m": 9568.4,
       "geometry_length_km": 268.4,
-      "gradient_uses_10pct": true,
+      "gradient_uses_10pct": false,
       "geometry_status": "dem_profile_contradicts_h2_retrace_required",
       "dem_gis_validated": true,
       "h2_status": "contradicted_by_dem_profile_requires_retracing",
@@ -607,7 +610,10 @@
         "resolution_m": 25
       },
       "capex_length_basis": "dem_profile_length_km",
-      "design_min_radius_target_m": 45
+      "design_min_radius_target_m": 45,
+      "dem_used": true,
+      "tunnel_avoided_km_note": "Nicht belegt: DEM-Profil widerlegt die steigungsarme Kontur-Trasse; Tunnelbedarf offen.",
+      "tunnel_km_status": "open_after_retracing"
     },
     {
       "id": "P2-C",
@@ -784,11 +790,11 @@
       "tunnel_km": 0.0,
       "construction_years": 4.5,
       "planning_status": "Neue Trasse als Kontur-Trasse über die Frankenhöhe; umkurrt Rutschhänge, Störzonen, Hochwasserzonen und Schutzgebiete kleinräumig. Raumordnung und UVP erforderlich, keine Autobahnbündelung.",
-      "planning_assessment": "[Widerlegt durch EU-DEM-25m-Profil] Maximale DEM-Steigung 15.037 % > 10-%-Designlimit; neu zu trassieren. CAPEX auf DEM-Laenge 165.577 km.",
+      "planning_assessment": "[Widerlegt durch EU-DEM-25m-Profil] Maximale DEM-Steigung 15.037 % > 10-%-Designlimit; 45-m-Radius/10-%-Annahme nicht belegt. Neu zu trassieren. CAPEX auf DEM-Laenge 165.577 km.",
       "pros": [
-        "~21 km kürzer als Variante A",
-        "Keine Tunnel und keine langjährigen Autobahn-Baustellen",
-        "Entlastung des Weinsberger Kreuzes"
+        "DEM-Hoehenprofil (EU-DEM 25 m) als Längen- und Steigungsnachweis vorhanden",
+        "Maximale DEM-Steigung 15.037 % widerlegt die 10-%-Annahme; Neotrassierung erforderlich",
+        "Keine Tunnel-Annahme belegt; Tunnelbedarf erst nach Neotrassierung bestimmbar"
       ],
       "cons": [
         "Neue Trasse in sensibler Landschaft",
@@ -902,7 +908,7 @@
       "tunnel_avoided_km": 0.0,
       "min_radius_used_m": 5335.5,
       "geometry_length_km": 165.6,
-      "gradient_uses_10pct": true,
+      "gradient_uses_10pct": false,
       "geometry_status": "dem_profile_contradicts_h2_retrace_required",
       "dem_gis_validated": true,
       "h2_status": "contradicted_by_dem_profile_requires_retracing",
@@ -914,7 +920,9 @@
         "resolution_m": 25
       },
       "capex_length_basis": "dem_profile_length_km",
-      "design_min_radius_target_m": 45
+      "design_min_radius_target_m": 45,
+      "dem_used": true,
+      "tunnel_km_status": "open_after_retracing"
     },
     {
       "id": "P3-C",
@@ -1291,7 +1299,7 @@
     "status": "[Modellannahme] EU-DEM-25m-Hoehenprofile vorhanden; keine GIS-Vektor-/Design-Trassierung",
     "dem_used": true,
     "gis_used": false,
-    "variant_b_label": "illustrative_contour_sketch_without_dem_gis",
+    "variant_b_label": "dem_profile_contradicts_h2_retrace_required",
     "length_delta_note": "Differenzen zwischen geometry_length_km (Haversine-Polylinie) und angegebener length_km werden in scripts/check_provenance.py als Warnung ausgewiesen.",
     "note": "DEM-Hoehen (EU-DEM 25 m) importiert; Horizontalgeometrie bleibt Skizze. Varianten B durch DEM-Steigungen >10 % widerlegt und neu zu trassieren."
   },

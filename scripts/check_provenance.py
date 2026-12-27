@@ -326,8 +326,15 @@ def main() -> int:
     if h2a.get("hypothesis_status") != "open_research_question" or h2a.get("physical_validation") != "unvalidated":
         errors.append("P0-4: route_variants.h2_assessment muss H2 als offene Forschungsfrage/unvalidierte Design-Annahme markieren")
     ga = routes.get("geometry_assessment") or {}
-    if ga.get("dem_used") is not False or ga.get("gis_used") is not False:
-        errors.append("P0-4: route_variants.geometry_assessment muss DEM/GIS-Nutzung false markieren")
+    if ga.get("dem_used") is not True or ga.get("gis_used") is not False:
+        errors.append("P0-4: route_variants.geometry_assessment muss DEM-Hoehen (dem_used=true) und fehlende GIS-Vektortrassierung (gis_used=false) markieren")
+    for v in (routes.get("variants") or []):
+        if not isinstance(v, dict):
+            continue
+        mg = v.get("max_gradient_pct")
+        if isinstance(mg, (int, float)) and mg > 10.0:
+            if v.get("h2_status") != "contradicted_by_dem_profile_requires_retracing" or v.get("gradient_uses_10pct") is not False:
+                errors.append(f"B-05: {v.get('id')} DEM-Steigung {mg} % > 10 % muss als widerlegt/neu zu trassieren markiert sein")
     print("=== Provenance-/Annahmen-Check ===")
     print(f"Quellen: {len(source_ids)} | referenziert: {len(used)} | verwaist: {len(broken)} | ungenutzt: {len(unused)}")
     print(f"Baulos-0-Geometrien valide: {valid_lines}/3 | pilot_only getrennt: {b0_cost.get('pilot_only') is True} | Regel-CAPEX: {reg_capex}")

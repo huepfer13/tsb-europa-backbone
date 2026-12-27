@@ -1974,19 +1974,26 @@ function deriveTrafficMetrics(trafficState, costModel, options) {
   const defaultTrucks = num(calc.trucks_per_day_2026, 15500);
   const defaultLength = num(calc.length_km, 150);
 
+  const capCfgMetrics = calc.capacity_coupling || {};
+  const capLkw = num(capCfgMetrics.edge_capacity_trucks_per_day, 5760) * Math.max(1, num(capCfgMetrics.tracks, 1)) * Math.max(0, num(capCfgMetrics.availability_factor, 1));
   let servedLkwDay = null;
   if (trafficState && typeof trafficState === 'object') {
-    const mws = trafficState.motorways;
-    if (mws) {
-      let sum = 0;
-      if (Array.isArray(mws)) mws.forEach((m) => { sum += num(m && m.servedLkw, 0); });
-      else Object.keys(mws).forEach((id) => { sum += num(mws[id] && mws[id].servedLkw, 0); });
-      if (sum > 0) servedLkwDay = sum;
+    const tc = trafficState.trafficCoupling || {};
+    if (tc.served_lkw_per_day !== undefined) servedLkwDay = Math.min(num(tc.served_lkw_per_day, 0), capLkw);
+    if (servedLkwDay === null) {
+      const mws = trafficState.motorways;
+      if (mws) {
+        let sum = 0;
+        let hasServed = false;
+        if (Array.isArray(mws)) mws.forEach((m) => { if (m && m.servedLkw !== undefined) hasServed = true; sum += num(m && m.servedLkw, 0); });
+        else Object.keys(mws).forEach((id) => { if (mws[id] && mws[id].servedLkw !== undefined) hasServed = true; sum += num(mws[id] && mws[id].servedLkw, 0); });
+        if (hasServed) servedLkwDay = Math.min(sum, capLkw);
+      }
     }
-    if (servedLkwDay === null && trafficState.servedLkwDay !== undefined) servedLkwDay = num(trafficState.servedLkwDay, 0);
-    if (servedLkwDay === null && trafficState.kpis && trafficState.kpis.servedLkwDay !== undefined) servedLkwDay = num(trafficState.kpis.servedLkwDay, 0);
+    if (servedLkwDay === null && trafficState.servedLkwDay !== undefined) servedLkwDay = Math.min(num(trafficState.servedLkwDay, 0), capLkw);
+    if (servedLkwDay === null && trafficState.kpis && trafficState.kpis.servedLkwDay !== undefined) servedLkwDay = Math.min(num(trafficState.kpis.servedLkwDay, 0), capLkw);
   }
-  const tripsPerYear = servedLkwDay !== null && servedLkwDay > 0
+  const tripsPerYear = servedLkwDay !== null
     ? servedLkwDay * operatingDays
     : defaultTrucks * operatingDays * defaultShift;
 
@@ -2044,22 +2051,26 @@ function physicalTsbCorridorKm(edges, stageNum) {
 function deriveTrafficCoupling(trafficState, costModel) {
   const capCfg = (costModel && costModel.calculator && costModel.calculator.capacity_coupling) || {};
   const cap = num(capCfg.edge_capacity_trucks_per_day, 5760) * Math.max(1, num(capCfg.tracks, 1)) * Math.max(0, num(capCfg.availability_factor, 1));
-  const reserveRef = { reserve_lkw_per_day: 627, corridor_lkw_per_day: 12508, reserve_share_pct: round(627 / 12508 * 100, 6) };
   const validTraffic = !!(trafficState && trafficState.motorways && Object.keys(trafficState.motorways).length > 0 && trafficState.edges && Object.keys(trafficState.edges).length > 0 && ((trafficState.trafficCoupling && trafficState.trafficCoupling.served_lkw_per_day !== undefined) || trafficState.servedLkwDay !== undefined || (trafficState.kpis && trafficState.kpis.servedLkwDay !== undefined)));
   if (!validTraffic) {
-    return Object.assign({ mode: 'uncoupled_stub', stub_reason: trafficState ? 'incomplete_or_empty_traffic_state' : 'no_traffic_state', capacity_lkw_per_day: cap, requested_lkw_per_day: null, served_lkw_per_day: null, spilled_lkw_per_day: null, coupled_traffic_proof_available: false }, reserveRef);
+    return {
+      mode: 'uncoupled_stub', stub_reason: trafficState ? 'incomplete_or_empty_traffic_state' : 'no_traffic_state',
+      capacity_lkw_per_day: cap, requested_lkw_per_day: null, served_lkw_per_day: null, spilled_lkw_per_day: null,
+      coupled_traffic_proof_available: false
+    };
   }
   const tc = trafficState.trafficCoupling || {};
   const servedRaw = tc.served_lkw_per_day !== undefined ? tc.served_lkw_per_day : (trafficState.servedLkwDay !== undefined ? trafficState.servedLkwDay : trafficState.kpis.servedLkwDay);
   const served = Math.min(num(servedRaw, 0), cap);
   const requested = num(tc.requested_lkw_per_day !== undefined ? tc.requested_lkw_per_day : trafficState.requestedLkwPerDay, served);
-  return Object.assign({
+  return {
     mode: 'coupled_traffic_state', capacity_lkw_per_day: cap,
     requested_lkw_per_day: round(requested, 6), served_lkw_per_day: round(served, 6),
     spilled_lkw_per_day: round(Math.max(0, requested - served), 6),
     capacity_utilization_pct: cap > 0 ? round(served / cap * 100, 6) : null,
-    coupled_traffic_proof_available: true
-  }, reserveRef);
+    coupled_traffic_proof_available: true,
+    traffic_benefit_basis: 'served_lkw_per_day'
+  };
 }
 
 function computeWelfare(run, flags, ctx, costModel, metrics, faultInjection) {

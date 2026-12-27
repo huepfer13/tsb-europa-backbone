@@ -844,16 +844,18 @@
       },
       n1_semantics: {
         label: 'topologische Ring-Konnektivitaet (topologische N-1-Konnektivitaet, keine kapazitative N-1-Sicherheit)',
-        capacity_reserve_note: 'Beispiel DRS|PRG Stufe 5: 627 von 12.508 LKW/Tag bedient, 11.881 gespillt; Restreserve wird offen ausgewiesen.'
+        capacity_reserve_note: 'Beispiel MW2 (DRS|PRG) Stufe 5: 5.760 von 12.508 LKW/Tag bedient, 6.748 gespillt; Kapazitaet 5.760 LKW-Aeq./Tag je Doppelspur, keine zusaetzliche Reserve.'
       },
       live_damping_semantics: {
         mode: 'heuristic_coverage',
         covered_motorways_de: 13,
         covered_corridors: '9/18',
-        measured_corridors: 9,
-        extrapolated_corridors: 9,
-        extrapolation_sensitivity_band_pct: [-15, 15],
-        note: '9 Korridore mit heuristisch gemappter Live-Daempfung (13 DE-Autobahnen); 9 Korridore Modell-Extrapolation mit Sensitivitaetsband +/-15 % (kein Korridor ohne coverage_source).'
+        heuristic_api_mapped_corridors: 9,
+        model_extrapolated_corridors: 9,
+        sensitivity_band_pct: [-15, 15],
+        kpi_sensitivity_band_pct: [-15, 15],
+        worst_case_damping_factor_rule: 'corridor_factor * 0.85, begrenzt auf [0.70, 1.00]',
+        note: '9 Korridore mit heuristischer API-Zuordnung (13 DE-Autobahnen, nicht kalibriert); 9 Korridore Modell-Extrapolation. Fuer alle 18 Korridore gilt ein Unsicherheitsband +/-15 % (KPI/Worst-Case Sensitivitaet; kein Korridor ohne coverage_source).'
       },
       nuts_pull_label: 'illustrative_heuristic',
       hypotheses_status: {
