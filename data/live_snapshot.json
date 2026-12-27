@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-26T23:40:41Z",
+  "generated_at": "2026-12-27T05:45:37Z",
   "source": "Autobahn GmbH des Bundes – verkehr.autobahn.de (offene API, ohne Key)",
   "api_base": "https://verkehr.autobahn.de/o/autobahn",
   "attribution": "Autobahn GmbH des Bundes / verkehr.autobahn.de – offene Daten ohne API-Key",
@@ -42,7 +42,7 @@
     "roads_ok": 13,
     "roads_partial": 0,
     "roads_fallback": 0,
-    "roadworks_total": 679,
+    "roadworks_total": 686,
     "warnings_total": 0,
     "corridors_with_live_feed": 9
   },
@@ -86,13 +86,13 @@
     "A3": {
       "road": "A3",
       "status": "ok",
-      "roadworks_count": 80,
+      "roadworks_count": 88,
       "warnings_count": 0,
-      "damping_factor": 0.84,
+      "damping_factor": 0.83,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 80
+          "count": 88
         },
         "warnings": {
           "status": "ok",
@@ -194,13 +194,13 @@
     "A9": {
       "road": "A9",
       "status": "ok",
-      "roadworks_count": 33,
+      "roadworks_count": 32,
       "warnings_count": 0,
       "damping_factor": 0.9,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 33
+          "count": 32
         },
         "warnings": {
           "status": "ok",
@@ -318,9 +318,9 @@
         "A8",
         "A9"
       ],
-      "roadworks_count": 158,
+      "roadworks_count": 165,
       "warnings_count": 0,
-      "damping_factor": 0.84
+      "damping_factor": 0.83
     },
     "MW5": {
       "status": "ok",
@@ -430,7 +430,7 @@
         "A9",
         "A72"
       ],
-      "roadworks_count": 38,
+      "roadworks_count": 37,
       "warnings_count": 0,
       "damping_factor": 0.9
     },
@@ -445,7 +445,7 @@
   },
   "power_snapshot": {
     "schema_version": "1.0",
-    "generated_at": "2026-12-26T23:40:45Z",
+    "generated_at": "2026-12-27T05:45:40Z",
     "source": "Fraunhofer ISE Energy-Charts API (public_power, cbet) – offene Daten ohne API-Key",
     "api_base": "https://api.energy-charts.info",
     "attribution": "Fraunhofer ISE / Energy-Charts.info – öffentliche Stromerzeugungs- und Grenzhandelsdaten",
@@ -455,13 +455,12 @@
       "de": {
         "code": "DE",
         "name": "Deutschland",
-        "wind_gw": 18.5,
-        "solar_gw": 9.0,
+        "wind_gw": 42.54,
+        "solar_gw": 0.0,
         "net_export_gw": 3.2,
-        "status": "fallback",
-        "errors": [
-          "public_power[de]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
-        ]
+        "status": "ok",
+        "errors": [],
+        "net_export_source": "fallback_modellannahme"
       },
       "cz": {
         "code": "CZ",
@@ -471,7 +470,7 @@
         "net_export_gw": -1.1,
         "status": "fallback",
         "errors": [
-          "public_power[cz]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "public_power[cz]: TimeoutError: The read operation timed out"
         ]
       },
       "pl": {
@@ -482,7 +481,7 @@
         "net_export_gw": 0.8,
         "status": "fallback",
         "errors": [
-          "public_power[pl]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "public_power[pl]: TimeoutError: The read operation timed out"
         ]
       },
       "fr": {
@@ -493,7 +492,7 @@
         "net_export_gw": 2.0,
         "status": "fallback",
         "errors": [
-          "public_power[fr]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "public_power[fr]: TimeoutError: The read operation timed out"
         ]
       },
       "nl": {
@@ -504,7 +503,7 @@
         "net_export_gw": 1.2,
         "status": "fallback",
         "errors": [
-          "public_power[nl]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "public_power[nl]: HTTPError: HTTP Error 503: Service Unavailable"
         ]
       },
       "at": {
@@ -515,7 +514,7 @@
         "net_export_gw": -0.4,
         "status": "fallback",
         "errors": [
-          "public_power[at]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "public_power[at]: HTTPError: HTTP Error 503: Service Unavailable"
         ]
       },
       "ch": {
@@ -526,12 +525,12 @@
         "net_export_gw": -1.5,
         "status": "fallback",
         "errors": [
-          "public_power[ch]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "public_power[ch]: HTTPError: HTTP Error 503: Service Unavailable"
         ]
       }
     },
     "wind_gw": {
-      "de": 18.5,
+      "de": 42.54,
       "cz": 0.6,
       "pl": 2.2,
       "fr": 6.5,
@@ -540,7 +539,7 @@
       "ch": 0.2
     },
     "solar_gw": {
-      "de": 9.0,
+      "de": 0.0,
       "cz": 1.8,
       "pl": 3.5,
       "fr": 5.0,
@@ -562,26 +561,25 @@
       "neighbor_net_from_de_gw": {},
       "exchanges": [],
       "errors": [
-        "cbet: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+        "cbet: TimeoutError: The read operation timed out"
       ]
     },
     "summary": {
       "countries_total": 7,
-      "countries_ok": 0,
-      "countries_fallback": 7,
-      "wind_total_gw": 33.7,
-      "solar_total_gw": 24.8,
+      "countries_ok": 1,
+      "countries_fallback": 6,
+      "wind_total_gw": 57.74,
+      "solar_total_gw": 15.8,
       "net_export_de_gw": 3.2,
       "offline": false
     },
     "errors": [
-      "public_power[de]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-      "public_power[cz]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-      "public_power[pl]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-      "public_power[fr]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-      "public_power[nl]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-      "public_power[at]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-      "public_power[ch]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      "public_power[cz]: TimeoutError: The read operation timed out",
+      "public_power[pl]: TimeoutError: The read operation timed out",
+      "public_power[fr]: TimeoutError: The read operation timed out",
+      "public_power[nl]: HTTPError: HTTP Error 503: Service Unavailable",
+      "public_power[at]: HTTPError: HTTP Error 503: Service Unavailable",
+      "public_power[ch]: HTTPError: HTTP Error 503: Service Unavailable"
     ]
   }
 }
