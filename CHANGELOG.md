@@ -2,13 +2,16 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
-## [Unreleased] - feat/game-serious-redesign
+## [v1.6.0] - 2026-12-27 (Serious Game: Baulos-für-Baulos-Kampagnenmodus)
 
 ### Added
 - **Kampagnenmodus „Baulos für Baulos“ als Standard-Ansicht von `game.html`:** 6 Ausbaurunden mit je 3 nicht gespoilerten Optionen, 4 Klartext-Balken (Gesamtbilanz, Kasse & Steuer-Anteil, LKW von der Straße, Rückhalt), wachsende SVG-Korridorkarte, Reaktionen aus der Praxis, deterministische Backlash-/Synergie-Regeln und Abschluss-Scorecard.
 - **Deterministische Kampagnen-Engine:** `data/game_campaign.json` (Schema 1.0.0, verankert an `canonical_metrics.json` und `sustainability_lca.json`) und `js/game_campaign.mjs` mit reiner Funktion `evaluateCampaign(choices, campaignData)`.
 - **Zwei-Modi-App:** Bisheriges 5-Runden-Strategie-Labor (576 Pfade) bleibt als zweiter Reiter erhalten und öffnet sich automatisch bei `?path=…`, `?mode=lab` und `?director=1`; alle Deep-Links und Director-Snapshots bleiben kompatibel.
 - **Tests/Gates:** `tests/campaign_smoke.mjs` prüft Standard-Kampagne, Jargon-Verbot im sichtbaren DOM, kooperativen Pfad (`A,A,A,A,A,A` → grün), Konfliktpfad (`B,B,C,B,B,B` → Backlash + orange), Karten-/Balken-Updates und CTA ins Strategie-Labor (`C,C,C,B,C`).
+
+### Verified
+- 92/92 Tests, 16 SVG-Charts, `canonical_metrics --check`, `build_sustainability_lca --check`, `solve_game --check`, UMD-Driftcheck, `validate_i18n.py`, `check_provenance.py`, `check_semantic_consistency.py`, `campaign_smoke.mjs`, `game_smoke.mjs`, `director_smoke.mjs`, `paper_layout_smoke.mjs` – ALL EXIT 0.
 
 ## [v1.5.0] - 2026-12-27 (Nachhaltigkeits-LCA, Inline-Diagramme & Lightbox-Hotfix)
 
