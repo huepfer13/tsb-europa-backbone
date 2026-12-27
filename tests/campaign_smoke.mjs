@@ -1,12 +1,16 @@
 // tests/campaign_smoke.mjs
-// Browser smoke test for the "Baulos für Baulos" campaign mode (default game.html view).
+// Browser + engine smoke test for the network-building campaign with quarterly
+// cash simulation, parallel construction, stakeholder payouts and buybacks.
 // Run: node tests/campaign_smoke.mjs (requires playwright; npm i --no-save playwright)
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { evaluateCampaign } from '../js/game_campaign.mjs';
+import {
+  createInitialCampaignState, startCampaignProject, stepQuarter,
+  buybackPillars, getBuybackOptions
+} from '../js/game_campaign.mjs';
 
 const ROOT = process.cwd();
 const MIME = {
@@ -20,26 +24,45 @@ const MIME = {
   '.geojson': 'application/json; charset=utf-8'
 };
 
-// 1) Deterministic engine assertions (independent of the browser).
+// 1) Deterministic quarterly engine assertions.
 const campaignData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game_campaign.json'), 'utf8'));
-const coopEngine = evaluateCampaign(['A', 'A', 'A', 'A', 'A', 'A'], campaignData);
-const coopEngineAgain = evaluateCampaign(['A', 'A', 'A', 'A', 'A', 'A'], campaignData);
-assert.equal(JSON.stringify(coopEngine), JSON.stringify(coopEngineAgain), 'Kampagnen-Engine muss deterministisch sein');
-assert.equal(coopEngine.completed, true);
-assert.equal(coopEngine.outcome.id, 'green');
-assert.equal(coopEngine.map.layers.length, 5);
-assert.deepEqual(coopEngine.map.planned_layers, ['southeast']);
-const conflictEngine = evaluateCampaign(['B', 'B', 'C', 'B', 'B', 'B'], campaignData);
-assert.equal(conflictEngine.completed, true);
-assert.equal(conflictEngine.outcome.id, 'orange');
-assert.ok(conflictEngine.events.some((ev) => ev.id === 'blockade'), 'Konfliktpfad muss Backlash-Blockade auslösen');
-assert.equal(conflictEngine.map.blockade, true);
-assert.ok(conflictEngine.map.layers.includes('southeast'), 'R6=B muss den Südost-Ast bauen');
-const harborEngine = evaluateCampaign(['C', 'A', 'A', 'A', 'A', 'A'], campaignData);
-assert.equal(harborEngine.map.harbor_missing, true, 'R1=C muss fehlenden Hafen markieren');
-assert.equal(harborEngine.history[1].deltas.trucks_off_road, 1600, 'R2 Doppel-Hub muss um 800 LKW/Tag gedämpft sein');
-assert.ok(harborEngine.events.some((ev) => ev.id === 'harbor_missing'), 'Hafen-Hinweis muss als Ereignis erscheinen');
-assert.equal(harborEngine.outcome.id, 'yellow', 'R1=C ohne Hafen darf nicht das grüne Top-Urteil erreichen');
+let engineState = createInitialCampaignState(campaignData);
+assert.equal(engineState.current_quarter_label, 'Q1 2027');
+assert.equal(engineState.max_build_slots, 2);
+assert.equal(engineState.project_account_mio, 500);
+assert.deepEqual(engineState.available_actions, ['baulos_0a_feucht_nbg', 'baulos_0b_regensburg']);
+
+// Parallel start of 0a and 0b (2/2 build slots occupied).
+engineState = startCampaignProject(engineState, 'baulos_0a_feucht_nbg');
+engineState = startCampaignProject(engineState, 'baulos_0b_regensburg');
+assert.deepEqual(engineState.building_ids, ['baulos_0a_feucht_nbg', 'baulos_0b_regensburg']);
+assert.deepEqual(engineState.available_actions, [], 'Bei 2/2 belegten Slots darf kein weiterer Start möglich sein');
+
+// Six quarters: 0a completes, 0b still running (6/8); own revenue and stakeholder payouts start.
+let state6 = engineState;
+for (let i = 0; i < 6; i += 1) state6 = stepQuarter(state6);
+assert.deepEqual(state6.completed_ids, ['baulos_0a_feucht_nbg']);
+assert.equal(state6.projects.baulos_0b_regensburg.progress_quarters, 6);
+assert.equal(state6.metrics.trucks_off_road, 2200);
+assert.ok(state6.flows.own_revenue_mio > 0, 'Nach Fertigstellung müssen eigene Einnahmen fließen');
+assert.ok(state6.flows.funding_mio > 0, 'Während der Bauphase muss Förderung fließen');
+assert.ok(state6.stakeholder_income_landowners_mio > 0, 'Stützpfeiler-Pacht muss an Grundstückseigentümer fließen');
+assert.ok(state6.stakeholder_income_municipalities_mio > 0, 'Kommunale Gewerbesteuer muss ausgewiesen werden');
+
+// Buyback (25 %) on completed 0a alone: account drops, next-quarter lease drops 25 %, municipal tax stays.
+let bb = startCampaignProject(createInitialCampaignState(campaignData), 'baulos_0a_feucht_nbg');
+for (let i = 0; i < 6; i += 1) bb = stepQuarter(bb);
+const accountBefore = bb.project_account_mio;
+const leaseBefore = bb.stakeholder_income_landowners_mio;
+const municipalBefore = bb.stakeholder_income_municipalities_mio;
+assert.ok(getBuybackOptions(bb, campaignData).some((o) => o.action_id === 'baulos_0a_feucht_nbg'));
+bb = buybackPillars(bb, 'baulos_0a_feucht_nbg', campaignData);
+assert.equal(Math.round((accountBefore - bb.project_account_mio) * 100) / 100, 4, 'Rückkauf muss 4,0 Mio. € vom Projektkonto abbuchen');
+assert.equal(bb.projects.baulos_0a_feucht_nbg.buyback_pct, 0.25);
+const bbNext = stepQuarter(bb, campaignData);
+assert.ok(Math.abs(bbNext.stakeholder_income_landowners_mio - leaseBefore * 0.75) < 1e-6, 'Pacht muss im Folgequartal exakt um 25 % sinken');
+assert.ok(Math.abs(bbNext.stakeholder_income_municipalities_mio - municipalBefore) < 1e-6, 'Gewerbesteuer darf durch Rückkauf nicht sinken');
+assert.equal(bbNext.metrics.support_pct >= bb.metrics.support_pct, true, 'Laufende Gewerbesteuer stabilisiert den Rückhalt');
 
 function startStaticServer() {
   const server = http.createServer((req, res) => {
@@ -59,24 +82,17 @@ function startStaticServer() {
 
 const FORBIDDEN = /\b(NKI|BCR|DSCR|FNPV|CAPEX|OPEX|Spill|localStorage)\b|State-Machine/i;
 
-async function visibleCampaignText(page) {
-  return page.evaluate(() => {
+async function assertNoJargon(page, label) {
+  const text = await page.evaluate(() => {
     const parts = [];
     for (const sel of ['.game-top', '.mode-tabs', '#campaignMode', '#gameStatus']) {
       const el = document.querySelector(sel);
       if (el && !el.hidden) parts.push(el.innerText || '');
     }
-    return parts.join('\n');
+    return parts.join('\n') + '\n' + (document.body.innerText || '');
   });
-}
-
-async function assertNoJargon(page, label) {
-  const text = await visibleCampaignText(page);
   const match = text.match(FORBIDDEN);
   assert.equal(match, null, `${label}: verbotenes Fachkürzel im sichtbaren Kampagnen-DOM gefunden: ${match && match[0]}`);
-  const bodyText = await page.evaluate(() => document.body.innerText || '');
-  const bodyMatch = bodyText.match(FORBIDDEN);
-  assert.equal(bodyMatch, null, `${label}: verbotenes Fachkürzel im sichtbaren Seitentext gefunden: ${bodyMatch && bodyMatch[0]}`);
 }
 
 const server = await startStaticServer();
@@ -87,7 +103,6 @@ const errors = [];
 let activePage = null;
 
 try {
-  // 2) Campaign is the default view and contains no visible jargon.
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   activePage = page;
@@ -101,258 +116,142 @@ try {
   await assertNoJargon(page, 'Startansicht');
 
   const initial = await page.evaluate(() => ({
+    quarter: document.getElementById('campaignQuarterLabel').textContent,
+    slots: document.getElementById('campaignSlotsLabel').textContent,
+    account: document.getElementById('campaignAccountValue').textContent,
     balance: document.getElementById('campaignBalanceValue').textContent,
-    finance: document.getElementById('campaignFinanceValue').textContent,
     trucks: document.getElementById('campaignTrucksValue').textContent,
     support: document.getElementById('campaignSupportValue').textContent,
-    layers: document.getElementById('campaignMap').dataset.layersActive,
-    round: document.getElementById('campaignRound').dataset.campaignRoundIndex
+    available: [...document.querySelectorAll('.campaign-option.state-available')].map((b) => b.getAttribute('data-campaign-action')),
+    suedoastBuilt: document.getElementById('map-layer-southeast').classList.contains('built'),
+    suedoastLocked: document.getElementById('map-layer-southeast').classList.contains('state-locked'),
+    existingLink: !!document.querySelector('#campaignMap .map-existing-link'),
+    existingLabel: document.querySelector('#campaignMap .map-existing-label')?.textContent || ''
   }));
+  assert.equal(initial.quarter, 'Q1 2027');
+  assert.match(initial.slots, /0 \/ 2/);
+  assert.match(initial.account, /500,0\s*Mio\.\s*€/);
   assert.match(initial.balance, /0,0\s*Mrd\.\s*€/);
-  assert.match(initial.finance, /100\s*%/);
   assert.match(initial.trucks, /^0\s+LKW\/Tag$/);
   assert.match(initial.support, /55\s*%/);
-  assert.equal(initial.layers, '0');
-  assert.equal(initial.round, '0');
+  assert.deepEqual(initial.available.sort(), ['baulos_0a_feucht_nbg', 'baulos_0b_regensburg']);
+  assert.equal(initial.suedoastBuilt, false, 'Südost-Ast darf zu Beginn nicht gebaut sein');
+  assert.equal(initial.suedoastLocked, true);
+  assert.equal(initial.existingLink, true);
+  assert.match(initial.existingLabel, /RMD-Kanal/);
 
-  // 3) Cooperative path A,A,A,A,A,A -> green verdict, map grows each round, bars update.
-  let previousLayers = 0;
-  const seenBarStates = new Set();
-  for (let round = 0; round < 6; round += 1) {
-    await page.locator('[data-campaign-option="A"]').click();
-    const state = await page.evaluate(() => ({
-      round: document.getElementById('campaignRound').dataset.campaignRoundIndex,
-      layers: Number(document.getElementById('campaignMap').dataset.layersActive),
-      planned: Number(document.getElementById('campaignMap').dataset.layersPlanned),
-      warnings: Number(document.getElementById('campaignMap').dataset.warnings),
-      blockade: document.getElementById('campaignMap').dataset.blockade,
-      balance: document.getElementById('campaignBalanceValue').textContent,
-      support: document.getElementById('campaignSupportValue').textContent,
-      trucks: document.getElementById('campaignTrucksValue').textContent,
-      reactionVisible: !document.getElementById('campaignReaction').hidden,
-      reaction: document.getElementById('campaignReactionText').textContent,
-      finalVisible: !document.getElementById('campaignFinal').hidden,
-      historyCount: document.querySelectorAll('#campaignHistoryList .done').length
-    }));
-    assert.equal(state.round, String(round + 1), `Runde ${round + 1}: Rundenzähler`);
-    assert.ok(state.layers >= previousLayers, `Runde ${round + 1}: Kartenebenen dürfen nicht schrumpfen`);
-    assert.equal(state.layers, round < 5 ? round + 1 : 5, `Runde ${round + 1}: gebaute Kartenebenen`);
-    assert.equal(state.planned, round < 5 ? 0 : 1, `Runde ${round + 1}: geplante/Options-Ebene`);
-    previousLayers = state.layers;
-    assert.equal(state.blockade, 'false', `Runde ${round + 1}: kooperativer Pfad ohne Blockade`);
-    assert.equal(state.warnings, 0, `Runde ${round + 1}: kooperativer Pfad ohne Warnungen`);
-    assert.ok(state.reactionVisible && state.reaction.trim().length > 0, `Runde ${round + 1}: Reaktion aus der Praxis fehlt`);
-    assert.equal(state.historyCount, round + 1, `Runde ${round + 1}: Verlaufseintrag fehlt`);
-    seenBarStates.add(`${state.balance}|${state.support}|${state.trucks}`);
-    if (round < 5) {
-      assert.equal(state.finalVisible, false, `Runde ${round + 1}: Abschluss darf noch nicht sichtbar sein`);
-    } else {
-      assert.equal(state.finalVisible, true, 'Nach Runde 6 muss der Abschluss-Screen sichtbar sein');
-    }
-    await assertNoJargon(page, `Kooperativ Runde ${round + 1}`);
-  }
-  assert.ok(seenBarStates.size >= 4, 'Die 4 Balken müssen sich über die Runden sichtbar aktualisieren');
-
-  const coopFinal = await page.evaluate(() => {
-    const finalEl = document.getElementById('campaignFinal');
-    const svg = document.getElementById('campaignMap');
-    return {
-      outcome: finalEl.dataset.outcome,
-      tone: finalEl.className,
-      verdict: document.getElementById('campaignFinalVerdict').textContent,
-      text: document.getElementById('campaignFinalText').textContent,
-      balance: document.getElementById('campaignFinalBalance').textContent,
-      share: document.getElementById('campaignFinalShare').textContent,
-      trucks: document.getElementById('campaignFinalTrucks').textContent,
-      support: document.getElementById('campaignFinalSupport').textContent,
-      layers: svg.dataset.layersActive,
-      plannedLayers: svg.dataset.layersPlanned,
-      southeastBuilt: document.getElementById('map-layer-southeast').classList.contains('built'),
-      southeastPlanned: document.getElementById('map-layer-southeast').classList.contains('planned'),
-      existingLink: !!document.querySelector('#campaignMap .map-existing-link'),
-      existingLabel: document.querySelector('#campaignMap .map-existing-label')?.textContent || '',
-      path: document.getElementById('campaignFinalPath').textContent,
-      toLabVisible: !!document.getElementById('campaignToLab')
-    };
-  });
-  assert.equal(coopFinal.outcome, 'green');
-  assert.match(coopFinal.tone, /tone-green/);
-  assert.match(coopFinal.verdict, /Tragfähiger Europa-Kompromiss/);
-  assert.ok(coopFinal.text.trim().length > 20);
-  assert.match(coopFinal.balance, /-3,8\s*Mrd\.\s*€/);
-  assert.match(coopFinal.share, /84\s*%/);
-  assert.match(coopFinal.trucks, /10\.200\s+LKW\/Tag/);
-  assert.match(coopFinal.support, /100\s*%/);
-  assert.equal(coopFinal.layers, '5');
-  assert.equal(coopFinal.plannedLayers, '1');
-  assert.equal(coopFinal.southeastBuilt, false, 'R6=A: Südost-Ast darf nicht als gebaut erscheinen');
-  assert.equal(coopFinal.southeastPlanned, true, 'R6=A: Südost-Ast bleibt geplant/Option');
-  assert.equal(coopFinal.existingLink, true, 'Bestehende Rhein-Main-Donau-/KV-Verbindung muss gezeichnet sein');
-  assert.match(coopFinal.existingLabel, /Rhein-Main-Donau \/ KV-Bestand/);
-  assert.ok(coopFinal.toLabVisible);
-  await assertNoJargon(page, 'Kooperativ Abschluss');
-
-  // CTA -> lab tab opens C,C,C,B,C.
-  await page.locator('#campaignToLab').click();
-  await page.waitForSelector('#labMode:not([hidden])', { timeout: 5000 });
-  const labState = await page.evaluate(() => ({
-    mode: document.documentElement.dataset.gameMode,
-    campaignHidden: document.getElementById('campaignMode').hidden,
-    labHidden: document.getElementById('labMode').hidden,
-    pathParam: new URLSearchParams(window.location.search).get('path'),
-    modeParam: new URLSearchParams(window.location.search).get('mode'),
-    nki: document.querySelector('[data-game-kpi="nki"]').textContent,
-    history: document.querySelectorAll('[data-game-history-step]').length
+  // Start 0a via click on the SVG map layer, 0b via the action card.
+  await page.locator('#map-layer-0a').dispatchEvent('click');
+  await page.locator('[data-campaign-action="baulos_0b_regensburg"]').click();
+  const parallel = await page.evaluate(() => ({
+    slots: document.getElementById('campaignSlotsLabel').textContent,
+    builds: [...document.querySelectorAll('#campaignActiveBuilds .campaign-build-item')].map((el) => el.getAttribute('data-campaign-build-action')),
+    available: document.querySelectorAll('.campaign-option.state-available').length,
+    layer0aBuilding: document.getElementById('map-layer-0a').classList.contains('building'),
+    layer0bBuilding: document.getElementById('map-layer-0b').classList.contains('building')
   }));
-  assert.equal(labState.mode, 'lab');
-  assert.equal(labState.campaignHidden, true);
-  assert.equal(labState.labHidden, false);
-  assert.equal(labState.pathParam, 'C,C,C,B,C');
-  assert.equal(labState.modeParam, 'lab');
-  assert.equal(labState.history, 5);
-  assert.match(labState.nki, /4\.213,9/);
+  assert.match(parallel.slots, /2 \/ 2/);
+  assert.equal(parallel.builds.length, 2);
+  assert.equal(parallel.available, 0);
+  assert.equal(parallel.layer0aBuilding, true);
+  assert.equal(parallel.layer0bBuilding, true);
+
+  // Advance 6 quarters: 0a completes, own revenues and stakeholder payouts appear.
+  for (let i = 0; i < 6; i += 1) await page.locator('#campaignNextQuarter').click();
+  const afterSix = await page.evaluate(() => ({
+    quarter: document.getElementById('campaignQuarterLabel').textContent,
+    inflowBreakdown: document.getElementById('campaignInflowBreakdown').textContent,
+    outflowBreakdown: document.getElementById('campaignOutflowBreakdown').textContent,
+    landowner: document.getElementById('campaignStakeholderLandowners').textContent,
+    investors: document.getElementById('campaignStakeholderInvestors').textContent,
+    municipalities: document.getElementById('campaignStakeholderMunicipalities').textContent,
+    account: document.getElementById('campaignAccountValue').textContent,
+    balance: document.getElementById('campaignBalanceValue').textContent,
+    layer0aBuilt: document.getElementById('map-layer-0a').classList.contains('built'),
+    layer0bBuilding: document.getElementById('map-layer-0b').classList.contains('building'),
+    buybackButton: !!document.querySelector('[data-campaign-buyback="baulos_0a_feucht_nbg"]')
+  }));
+  assert.equal(afterSix.quarter, 'Q3 2028');
+  assert.match(afterSix.inflowBreakdown, /Eigene Einnahmen: 12,0 Mio\. €/);
+  assert.match(afterSix.inflowBreakdown, /Förderung \(Staat\/EU\): 272,0 Mio\. €/);
+  assert.match(afterSix.landowner, /Stützpfeiler-Pacht: 1,78 Mio\. €\/Q/);
+  assert.match(afterSix.municipalities, /Kommunen \(Gewerbesteuer je Stützpfeiler\): 0,32 Mio\. €\/Q/);
+  assert.match(afterSix.investors, /startet mit dem Energie-Upgrade/);
+  assert.equal(afterSix.layer0aBuilt, true);
+  assert.equal(afterSix.layer0bBuilding, true);
+  assert.equal(afterSix.buybackButton, true);
+  await assertNoJargon(page, 'Nach 6 Quartalen');
+
+  // 25 % pillar buyback on 0a via UI.
+  const accountBeforeBuyback = await page.locator('#campaignAccountValue').textContent();
+  const landownerBefore = await page.locator('#campaignStakeholderLandowners').textContent();
+  const municipalBefore = await page.locator('#campaignStakeholderMunicipalities').textContent();
+  const buybackBtn = page.locator('[data-campaign-buyback="baulos_0a_feucht_nbg"]');
+  const buybackText = await buybackBtn.textContent();
+  assert.match(buybackText, /25 % Stützpfeiler zurückkaufen/);
+  assert.match(buybackText, /−0,45 Mio\. €\/Quartal/);
+  await buybackBtn.click();
+  const accountAfterBuyback = await page.locator('#campaignAccountValue').textContent();
+  assert.notEqual(accountAfterBuyback, accountBeforeBuyback, 'Projektkonto muss nach Rückkauf sinken');
+  await page.locator('#campaignNextQuarter').click();
+  const afterBuybackQuarter = await page.evaluate(() => ({
+    landowner: document.getElementById('campaignStakeholderLandowners').textContent,
+    municipalities: document.getElementById('campaignStakeholderMunicipalities').textContent,
+    reactions: document.getElementById('campaignReactionText').textContent
+  }));
+  assert.notEqual(afterBuybackQuarter.landowner, landownerBefore, 'Laufende Pacht muss im Folgequartal sinken');
+  assert.match(afterBuybackQuarter.landowner, /Stützpfeiler-Pacht: 1,3\d Mio\. €\/Q/);
+  const quarterTax = (text) => (/Kommunen \(Gewerbesteuer je Stützpfeiler\): ([0-9.,]+) Mio\. €\/Q/.exec(text) || [])[1];
+  assert.equal(quarterTax(afterBuybackQuarter.municipalities), quarterTax(municipalBefore), 'Gewerbesteuer muss unverändert weiterfließen');
+
+  // Advance to complete 0b (quarter 8+1 taken above -> one more quarter needed).
+  await page.locator('#campaignNextQuarter').click();
+  const afterEight = await page.evaluate(() => ({
+    quarter: document.getElementById('campaignQuarterLabel').textContent,
+    inflowBreakdown: document.getElementById('campaignInflowBreakdown').textContent,
+    layer0aBuilt: document.getElementById('map-layer-0a').classList.contains('built'),
+    layer0bBuilt: document.getElementById('map-layer-0b').classList.contains('built'),
+    suedoastBuilt: document.getElementById('map-layer-southeast').classList.contains('built'),
+    suedoastLocked: document.getElementById('map-layer-southeast').classList.contains('state-locked'),
+    trucks: document.getElementById('campaignTrucksValue').textContent
+  }));
+  assert.equal(afterEight.layer0aBuilt, true);
+  assert.equal(afterEight.layer0bBuilt, true);
+  assert.equal(afterEight.suedoastBuilt, false, 'Südost-Ast bleibt grau, solange er nicht gebaut wurde');
+  assert.equal(afterEight.suedoastLocked, true);
+  assert.match(afterEight.trucks, /4\.280\s+LKW\/Tag/);
+  assert.match(afterEight.inflowBreakdown, /Eigene Einnahmen: 27,0 Mio\. €/);
+  await assertNoJargon(page, 'Nach 0a+0b');
+
+  // "+1 Jahr" stops automatically at the next completion (0a + 0b are done; verify control does not jump to 2037).
+  // (Timeline horizon 40 quarters remains; only verify button works and stops on events/completion.)
+  await page.locator('#campaignNextYear').click();
+  const afterYear = await page.evaluate(() => ({
+    quarter: document.getElementById('campaignQuarterLabel').textContent,
+    available: [...document.querySelectorAll('.campaign-option.state-available')].map((b) => b.getAttribute('data-campaign-action'))
+  }));
+  assert.ok(afterYear.quarter.length > 0);
+  assert.ok(afterYear.available.includes('upgrade_525kv_sce'));
+  assert.ok(afterYear.available.includes('hub_west_duisport'));
+  await assertNoJargon(page, 'Nach +1 Jahr');
+
+  // Restart resets everything cleanly.
+  await page.locator('#campaignRestartQuarter').click();
+  const restarted = await page.evaluate(() => ({
+    quarter: document.getElementById('campaignQuarterLabel').textContent,
+    account: document.getElementById('campaignAccountValue').textContent,
+    builds: document.querySelectorAll('#campaignActiveBuilds .campaign-build-item').length,
+    layer0aBuilt: document.getElementById('map-layer-0a').classList.contains('built')
+  }));
+  assert.equal(restarted.quarter, 'Q1 2027');
+  assert.match(restarted.account, /500,0\s*Mio\.\s*€/);
+  assert.equal(restarted.builds, 0);
+  assert.equal(restarted.layer0aBuilt, false);
 
   await context.close();
   activePage = null;
 
-  // 4) Conflict path B,B,C,B,B,B -> backlash event + orange verdict.
-  const context2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page2 = await context2.newPage();
-  activePage = page2;
-  page2.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
-  page2.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
-
-  await page2.goto(`${baseUrl}/game.html?lang=de`, { waitUntil: 'networkidle' });
-  await page2.waitForSelector('#campaignMode:not([hidden])', { timeout: 15000 });
-  await assertNoJargon(page2, 'Konflikt Start');
-
-  const conflictChoices = ['B', 'B', 'C', 'B', 'B', 'B'];
-  let sawBlockadeBanner = false;
-  let conflictLayers = 0;
-  for (let round = 0; round < conflictChoices.length; round += 1) {
-    const choice = conflictChoices[round];
-    await page2.locator(`[data-campaign-option="${choice}"]`).click();
-    const state = await page2.evaluate(() => {
-      const svg = document.getElementById('campaignMap');
-      return {
-        round: document.getElementById('campaignRound').dataset.campaignRoundIndex,
-        layers: Number(svg.dataset.layersActive),
-        warnings: Number(svg.dataset.warnings),
-        blockade: svg.dataset.blockade,
-        blockadeBanner: !!document.querySelector('#campaignEvents [data-campaign-event="blockade"]') && !document.getElementById('campaignEvents').hidden,
-        balance: document.getElementById('campaignBalanceValue').textContent,
-        support: document.getElementById('campaignSupportValue').textContent,
-        trucks: document.getElementById('campaignTrucksValue').textContent,
-        finalVisible: !document.getElementById('campaignFinal').hidden
-      };
-    });
-    assert.equal(state.round, String(round + 1), `Konflikt Runde ${round + 1}: Rundenzähler`);
-    assert.ok(state.layers >= conflictLayers, `Konflikt Runde ${round + 1}: Kartenebenen dürfen nicht schrumpfen`);
-    conflictLayers = state.layers;
-    if (state.blockadeBanner) sawBlockadeBanner = true;
-    if (round === 1) {
-      assert.ok(state.blockade === 'true' || state.warnings > 0, 'Nach Runde 2 muss der niedrige Rückhalt als Warnung sichtbar werden');
-    }
-    if (round < 5) assert.equal(state.finalVisible, false, `Konflikt Runde ${round + 1}: Abschluss darf noch nicht sichtbar sein`);
-    await assertNoJargon(page2, `Konflikt Runde ${round + 1}`);
-  }
-  assert.equal(sawBlockadeBanner, true, 'Backlash-Banner „Bürgerprotest & Klagen verzögern den Bau!“ muss im Konfliktpfad erscheinen');
-
-  const conflictFinal = await page2.evaluate(() => {
-    const finalEl = document.getElementById('campaignFinal');
-    const svg = document.getElementById('campaignMap');
-    return {
-      outcome: finalEl.dataset.outcome,
-      tone: finalEl.className,
-      verdict: document.getElementById('campaignFinalVerdict').textContent,
-      text: document.getElementById('campaignFinalText').textContent,
-      balance: document.getElementById('campaignFinalBalance').textContent,
-      share: document.getElementById('campaignFinalShare').textContent,
-      trucks: document.getElementById('campaignFinalTrucks').textContent,
-      support: document.getElementById('campaignFinalSupport').textContent,
-      layers: svg.dataset.layersActive,
-      plannedLayers: svg.dataset.layersPlanned,
-      southeastBuilt: document.getElementById('map-layer-southeast').classList.contains('built'),
-      southeastPlanned: document.getElementById('map-layer-southeast').classList.contains('planned'),
-      warnings: Number(svg.dataset.warnings),
-      blockade: svg.dataset.blockade,
-      finalEventsVisible: !document.getElementById('campaignFinalEvents').hidden,
-      finalEventsText: document.getElementById('campaignFinalEvents').textContent
-    };
-  });
-  assert.equal(conflictFinal.outcome, 'orange');
-  assert.match(conflictFinal.tone, /tone-orange/);
-  assert.match(conflictFinal.verdict, /Technisch mutig, politisch blockiert/);
-  assert.ok(conflictFinal.text.trim().length > 20);
-  assert.match(conflictFinal.balance, /-12,9\s*Mrd\.\s*€/);
-  assert.match(conflictFinal.share, /96\s*%/);
-  assert.match(conflictFinal.trucks, /8\.575\s+LKW\/Tag/);
-  assert.match(conflictFinal.support, /0\s*%/);
-  assert.equal(conflictFinal.layers, '5');
-  assert.equal(conflictFinal.plannedLayers, '0');
-  assert.equal(conflictFinal.southeastBuilt, true, 'R6=B: Südost-Ast muss als gebaut erscheinen');
-  assert.equal(conflictFinal.southeastPlanned, false);
-  assert.ok(conflictFinal.warnings >= 1);
-  assert.equal(conflictFinal.blockade, 'true');
-  assert.equal(conflictFinal.finalEventsVisible, true);
-  assert.match(conflictFinal.finalEventsText, /Bürgerprotest/);
-  await assertNoJargon(page2, 'Konflikt Abschluss');
-
-  // Restart resets the campaign cleanly.
-  await page2.locator('#campaignRestartFinal').click();
-  const restarted = await page2.evaluate(() => ({
-    finalHidden: document.getElementById('campaignFinal').hidden,
-    round: document.getElementById('campaignRound').dataset.campaignRoundIndex,
-    balance: document.getElementById('campaignBalanceValue').textContent,
-    layers: document.getElementById('campaignMap').dataset.layersActive,
-    historyDone: document.querySelectorAll('#campaignHistoryList .done').length
-  }));
-  assert.equal(restarted.finalHidden, true);
-  assert.equal(restarted.round, '0');
-  assert.match(restarted.balance, /0,0\s*Mrd\.\s*€/);
-  assert.equal(restarted.layers, '0');
-  assert.equal(restarted.historyDone, 0);
-
-  // R1=C without harbor connection: Nürnberg node not fully active + R2 damping hint.
-  await page2.locator('[data-campaign-option="C"]').click();
-  const afterR1C = await page2.evaluate(() => ({
-    nurnbergActive: document.getElementById('map-node-nuernberg').classList.contains('is-active'),
-    nurnbergMissing: document.getElementById('map-node-nuernberg').classList.contains('is-missing'),
-    harborMarker: document.querySelector('.map-marker[data-marker="harbor_missing"]').classList.contains('is-active')
-  }));
-  assert.equal(afterR1C.nurnbergActive, false, 'R1=C: Nürnberg-Hafen darf nicht voll angebunden leuchten');
-  assert.equal(afterR1C.nurnbergMissing, true);
-  assert.equal(afterR1C.harborMarker, true);
-  await page2.locator('[data-campaign-option="A"]').click();
-  const afterHarborDamping = await page2.evaluate(() => ({
-    trucks: document.getElementById('campaignTrucksValue').textContent,
-    eventVisible: !document.getElementById('campaignEvents').hidden,
-    eventText: document.getElementById('campaignEvents').textContent,
-    nurnbergActive: document.getElementById('map-node-nuernberg').classList.contains('is-active')
-  }));
-  assert.match(afterHarborDamping.trucks, /2\.200\s+LKW\/Tag/, 'R1=C + R2=A: 600 + (2400 - 800) = 2.200 LKW/Tag');
-  assert.equal(afterHarborDamping.eventVisible, true);
-  assert.match(afterHarborDamping.eventText, /Nürnberg-Hafen fehlt noch als Quellpunkt/);
-  assert.equal(afterHarborDamping.nurnbergActive, false);
-  await assertNoJargon(page2, 'Hafen fehlt');
-
-  // Deep link ?mode=lab opens the strategy lab directly.
-  await page2.goto(`${baseUrl}/game.html?mode=lab&lang=de`, { waitUntil: 'networkidle' });
-  await page2.waitForSelector('#labMode:not([hidden])', { timeout: 10000 });
-  const directLab = await page2.evaluate(() => ({
-    mode: document.documentElement.dataset.gameMode,
-    campaignHidden: document.getElementById('campaignMode').hidden,
-    labHidden: document.getElementById('labMode').hidden,
-    round: document.getElementById('gameRound').dataset.gameRoundIndex
-  }));
-  assert.equal(directLab.mode, 'lab');
-  assert.equal(directLab.campaignHidden, true);
-  assert.equal(directLab.labHidden, false);
-
-  await context2.close();
-  activePage = null;
-
-  // Calibrated surrogate UI hook: provenance badge + round 3 calibration note (route-injected fixture).
+  // Calibrated surrogate UI hook: provenance badges + completion note (route-injected fixture).
   const syntheticCalibrated = {
     schema_version: '1.0.0',
     status: 'calibrated',
@@ -406,44 +305,41 @@ try {
   }));
   await page3.goto(`${baseUrl}/game.html?lang=de`, { waitUntil: 'networkidle' });
   await page3.waitForSelector('#campaignMode:not([hidden])', { timeout: 15000 });
-  const badge = await page3.evaluate(() => ({
-    hidden: document.getElementById('campaignCalibrationBadge').hidden,
-    text: document.getElementById('campaignCalibrationBadge').textContent,
-    noteHidden: document.getElementById('campaignCalibrationNote').hidden,
+  const badges = await page3.evaluate(() => ({
+    powerHidden: document.getElementById('campaignCalibrationBadge').hidden,
+    powerText: document.getElementById('campaignCalibrationBadge').textContent,
     sumoHidden: document.getElementById('campaignSumoBadge').hidden,
-    sumoText: document.getElementById('campaignSumoBadge').textContent
-  }));
-  assert.equal(badge.hidden, false, 'Kalibriertes Surrogat muss Provenance-Badge anzeigen');
-  assert.match(badge.text, /Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h/);
-  assert.equal(badge.noteHidden, true);
-  assert.equal(badge.sumoHidden, false, 'Kalibriertes SUMO-Surrogat muss Verkehrsfluss-Badge anzeigen');
-  assert.match(badge.sumoText, /Verkehrsfluss kalibriert mit SUMO Baulos 0/);
-  await assertNoJargon(page3, 'Kalibriert Start');
-  await page3.locator('[data-campaign-option="A"]').click();
-  await page3.locator('[data-campaign-option="A"]').click();
-  const round3 = await page3.evaluate(() => ({
-    round: document.getElementById('campaignRound').dataset.campaignRoundIndex,
-    noteHidden: document.getElementById('campaignCalibrationNote').hidden,
-    note: document.getElementById('campaignCalibrationNote').textContent,
-    sumoTitle: document.getElementById('campaignSumoBadge').title
-  }));
-  assert.equal(round3.round, '2');
-  assert.match(round3.sumoTitle, /75\s*%/);
-  assert.equal(round3.noteHidden, false, 'Runde 3 muss den kalibrierten Redispatch-Hinweis zeigen');
-  assert.match(round3.note, /\+0,91\s*Mrd\.\s*€/);
-  await assertNoJargon(page3, 'Kalibriert Runde 3');
-  await page3.locator('[data-campaign-option="A"]').click();
-  const afterRound3 = await page3.evaluate(() => ({
-    round: document.getElementById('campaignRound').dataset.campaignRoundIndex,
+    sumoText: document.getElementById('campaignSumoBadge').textContent,
+    sumoTitle: document.getElementById('campaignSumoBadge').title,
     noteHidden: document.getElementById('campaignCalibrationNote').hidden
   }));
-  assert.equal(afterRound3.round, '3');
-  assert.equal(afterRound3.noteHidden, true, 'Kalibrierungshinweis gilt nur für Runde 3');
+  assert.equal(badges.powerHidden, false, 'Kalibriertes PyPSA-Surrogat muss Badge anzeigen');
+  assert.match(badges.powerText, /Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h/);
+  assert.equal(badges.sumoHidden, false, 'Kalibriertes SUMO-Surrogat muss Badge anzeigen');
+  assert.match(badges.sumoText, /Verkehrsfluss kalibriert mit SUMO Baulos 0/);
+  assert.match(badges.sumoTitle, /25\s*%/);
+  assert.equal(badges.noteHidden, true);
+  await assertNoJargon(page3, 'Kalibriert Start');
+  await page3.locator('#map-layer-0a').dispatchEvent('click');
+  await page3.locator('[data-campaign-action="baulos_0b_regensburg"]').click();
+  assert.match(await page3.locator('#campaignSumoBadge').getAttribute('title'), /75\s*%/);
+  for (let i = 0; i < 6; i += 1) await page3.locator('#campaignNextQuarter').click();
+  await page3.locator('[data-campaign-action="upgrade_525kv_sce"]').click();
+  for (let i = 0; i < 4; i += 1) await page3.locator('#campaignNextQuarter').click();
+  const note = await page3.evaluate(() => ({
+    hidden: document.getElementById('campaignCalibrationNote').hidden,
+    text: document.getElementById('campaignCalibrationNote').textContent,
+    appliedQuarter: document.getElementById('campaignCalibrationNote').dataset.appliedQuarter
+  }));
+  assert.equal(note.hidden, false, 'Hinweis muss nach Fertigstellung des 525-kV-Upgrades erscheinen');
+  assert.match(note.text, /\+0,91\s*Mrd\.\s*€/);
+  assert.equal(note.appliedQuarter, 'Q2 2029');
+  await assertNoJargon(page3, 'Kalibriert abgeschlossen');
   await context3.close();
   activePage = null;
 
   assert.deepEqual(errors, [], `Browserfehler aufgetreten:\n${errors.join('\n')}`);
-  console.log('PASS: Kampagnen-Smoke-Test (Standard=Kampagne, kein Fachjargon, 6 Runden kooperativ→grün, Konfliktpfad→Backlash+orange, Karte/Balken aktualisiert, CTA→Labor C,C,C,B,C, kalibriertes Badge/Runde-3-Hinweis, 0 Errors)');
+  console.log('PASS: Kampagnen-Smoke-Test (Netzwerk, Quartals-Cashflow, parallele Baulose, Förderung vs. EigenEinnahmen, Stakeholder-Pacht/Einleger/Gewerbesteuer, 25-%-Rückkauf, Kartenstatus, kalibrierte Badges/Hinweis, 0 Errors)');
 } catch (err) {
   if (activePage) {
     fs.mkdirSync(path.join(ROOT, 'artifacts'), { recursive: true });
