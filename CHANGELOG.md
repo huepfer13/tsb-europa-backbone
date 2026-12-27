@@ -2,6 +2,19 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [v1.4.0] - 2026-12-27 (Strategische Pfadanalyse, SSOT & Director-Modus)
+
+### Added
+- **576-Pfad-Strategieanalyse & Pareto-Front:** Deterministische 5-Runden-Auswertung (4×4×4×3×3 = 576 Pfade) auf `js/economics.js` mit `data/game_runs.json` und `data/game_pareto.json` (Schema 1.4.0, 6 Pareto-Punkte, `top_picks`, `lever_dominance`, `rollout_bridge`); Tie-Breaker NKI → Pareto → Min-DSCR (N/A zuletzt) → Förderbedarf → Risiko-Flags; Zielpfad `C,C,C,B,C` (NKI −4.213,9 Mio. €, BCR 0,468, Min-DSCR +0,243, Förderbedarf 92,4 %), Finanzierungs-Punkt `C,C,C,C,C` (−4.592,5 Mio. € / 0,447 / +0,434 / 84,2 %); `min_dscr: null` (N/A) für schuldenfreie R5=A-Pfade ohne 0-Sentinel.
+- **SSOT & Quellen:** `data/canonical_metrics.json` (Schema 1.0.0) als deterministisch generiertes Kennzahlen-Manifest (`scripts/build_canonical_metrics.mjs --check`), 13 neue verifizierte akademische/institutionelle Kernquellen (50 Quellen, 23 `cite_key`s) in `data/sources.json`, Platzhalter-Validator für Kennzahlen- und Quellenplatzhalter in `check_semantic_consistency.py` und CI.
+- **Reverse-CBA:** `+115,4 Mio. €/a` Nutzenlücke bis BCR 1,0 beim besten H2-freien Pfad, `+198,9 Mio. €/a` für Baulos 0, `+240,6 Mio. €/a` für die P1-Baseline (CO₂ 65,3 + externe Kosten 36,3 Mio. €/a bereits enthalten); in Executive Brief, FAQ, `docs/08` Abschnitt 7.4 und Paper verankert.
+- **Director-Modus & Storyboard-Pipeline:** `schemas/storyboard.v1.schema.json`, `storyboards/baulos0_intro.de.json`, `js/game_director.mjs` (`?director=1`, `?hud=clean`, `window.__DIRECTOR__`), `scripts/compile_storyboard.mjs` (SSOT-Platzhalter, TTS-Manifest, Timeline, SRT/VTT, `audio_concat.txt`, Dry-Run), `scripts/render_storyboard.mjs` (Playwright + FFmpeg) und `tests/director_smoke.mjs`.
+- **Paper/Release:** `paper.html` und `i18n/de/paper.json` um v1.4.0-Strategieabschnitt, Autor-Jahr-Zitate und 13 neue Quellen ergänzt (i18n-Key-Parität in 7 Sprachen); `CITATION.cff` auf 1.4.0; Abb. 12–14 aus `data/game_runs.json`/`data/game_pareto.json`.
+- **Dokumentation/Redaktion:** `docs/08` als Pilot im Fließtext-Stil mit Autor-Jahr-Zitaten und Methodik-Boxen überarbeitet; `docs/01`–`07` auf denselben Stil umgestellt; `OUTREACH_ENTWUERFE_Baulos0.md` auf vier v1.4.0-Adressatenbriefe (Politik/EU, ÜNB/Regulierung, Kommunen/Landwirte, Förderbanken/SCE) mit Deep-Links umgestellt; FAQ/Executive Brief auf DSCR-Präzision, 50 Quellen und Asset-Splitting synchronisiert.
+
+### Verified
+- 92/92 Tests (56 Simulation/Coop/Game + 18 Power @1,8 % + 18 Power @3,0 %) – siehe unten; 14 SVG-Charts deterministisch; `canonical_metrics --check`, `solve_game --check`, UMD-Driftcheck, `validate_i18n.py`, `check_provenance.py`, `check_semantic_consistency.py`, `game_smoke.mjs` und `director_smoke.mjs` grün.
+
 ## [v1.3.1] - 2026-12-27 (Audit-Remediation B-01..B-09 / M1..M15)
 
 ### Fixed
