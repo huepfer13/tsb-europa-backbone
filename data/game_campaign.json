@@ -7,7 +7,7 @@
       "data/canonical_metrics.json",
       "data/sustainability_lca.json"
     ],
-    "note": "Deterministische Klartext-Kampagne, verankert an den Größenordnungen des kanonischen Modells und der Screening-LCA. Die Kampagne ist eine erzählerische Vereinfachung; die exakten 576 Pfade rechnet das Strategie-Labor."
+    "note": "Deterministische Klartext-Kampagne, verankert an den Größenordnungen des kanonischen Modells und der Screening-LCA. Die Kampagne ist eine erzählerische Vereinfachung; die exakten 576 Pfade rechnet das Strategie-Labor. Zeithorizont 96 Quartale (Q1 2027–Q4 2050) mit CO2-Bilanz und Ziel CO2-neutral 2050 ([Modellannahme])."
   },
   "anchors": {
     "canonical_baseline_nki_mio_eur": -8782.655,
@@ -59,9 +59,10 @@
       "green_min_trucks_off_road": 7000,
       "green_min_balance_mrd": -6.0,
       "yellow_min_support_pct": 50,
-      "yellow_max_trucks_off_road": 7000,
       "orange_max_support_pct_exclusive": 40,
-      "red_high_state_share_pct": 96
+      "red_high_state_share_pct": 96,
+      "co2_neutral_max_mio_t_per_year": 0.0,
+      "green_requires_co2_neutral": true
     },
     "verdicts": {
       "green": {
@@ -86,14 +87,18 @@
   "max_projects": 6,
   "quarterly": {
     "start_year": 2027,
-    "max_quarters": 40,
+    "max_quarters": 96,
     "initial_build_slots": 2,
     "initial_project_account_mio": 500.0,
     "note": "[Modellannahme] Quartalskosten, Förderquoten, Einnahmen und Betriebskosten sind deterministische Planungsannahmen in Anlehnung an data/canonical_metrics.json und data/cost_model.json; keine Finanzzusage.",
     "buyback_note": "[Modellannahme] Stützpfeiler-Pacht (40 Stützen/km, 0,001 Mio. € je Stütze und Quartal), Einleger-Ausschüttung und Rückkaufpreise sind deterministische Planungsannahmen; Rückkäufe erfolgen in 25-%-Tranchen zum fairen Preis mit kleinem Aufschlag.",
     "municipal_tax_upgrade_multiplier": 1.25,
     "municipal_support_bonus_per_quarter_pct": 1.0,
-    "municipal_support_cap_pct": 90.0
+    "municipal_support_cap_pct": 90.0,
+    "horizon_note": "[Modellannahme] 96 Quartale von Q1 2027 bis Q4 2050; Projektkonto bildet die kumulierten nominalen Quartals-Cashflows über 96 Quartale inkl. Betrieb, Lebenszyklus-Rücklage (0,4 % der Baukosten p.a. für Erneuerung) und Rückbau-Rückstellung (5 % der Baukosten linear über 96 Quartale) ab; present_value_net_mio diskontiert die Netto-Cashflows mit 1,8 % p.a. auf Q1 2027; balance_mrd bleibt die getrennte statische Programmbilanz der Ausbauschritte (nicht mit dem Kassenstand verwechseln). Ziel: CO2-neutral bis 2050.",
+    "discount_rate_annual": 0.018,
+    "lifecycle_reserve_pct_of_capex_per_year": 0.4,
+    "decommissioning_reserve_pct_of_capex": 5.0
   },
   "map_layers": [
     "0a",
@@ -440,7 +445,10 @@
             ]
           },
           "reason_key": "campaign_reason_suedost_early",
-          "effects": {}
+          "effects": {
+            "balance_mrd": -0.6,
+            "support_pct": -3
+          }
         }
       ],
       "map": {
@@ -470,10 +478,10 @@
         "min_quarter_index": 2
       },
       "effects": {
-        "balance_mrd": 0.8,
-        "state_share_pct": -3,
+        "balance_mrd": -0.1,
+        "state_share_pct": -2,
         "trucks_off_road": 0,
-        "support_pct": 3
+        "support_pct": 2
       },
       "build_quarters": 1,
       "cost_per_quarter_mio": 0.0,
@@ -488,5 +496,60 @@
       "buyback_cost_per_25pct_mio": 0.0,
       "municipal_tax_per_pillar_quarter_eur": 0.0
     }
-  ]
+  ],
+  "co2_goal": {
+    "target_year": 2050,
+    "neutral_max_mio_t_per_year": 0.0,
+    "unit": "Mio. t CO2-Äq. pro Jahr",
+    "baseline_corridor_trucks_per_day": 11200,
+    "co2_factor_t_per_truck_km": 0.00072,
+    "assumed_truck_km_per_day": 150,
+    "operating_days": 350,
+    "scope": "Kampagnen-Korridor (Bayern/Nachbarkorridore); nicht die EU-Volkswirtschaft",
+    "source_ids": [
+      "src_15",
+      "src_08"
+    ],
+    "status": "[Modellannahme] CO2-Bilanz wird deterministisch aus (Basis-LKW/Tag − verlagerte LKW/Tag) × 150 km × kanonischem CO2-Faktor 0,72 kg/LKW-km × 350 Tagen abgeleitet; 11.200 LKW/Tag Korridorbasis, keine zertifizierte THG-Bilanz.",
+    "coupling_note": "Keine freien Aktions-CO2-Deltas: jede Verlagerung senkt die Netto-Emissionen automatisch über trucks_off_road; Ziel CO2-neutral 2050 = Netto-Emissionen ≤ 0."
+  },
+  "events_file": "data/campaign_events.json",
+  "operational": {
+    "status": "[Modellannahme] Operative Management-Regler (Tarif, Bautempo, Finanzierungsmix) und deterministische Ereigniskarten; Defaults reproduzieren das bisherige Kampagnenverhalten bit-identisch.",
+    "default_tariff_ct_per_km": 26.0,
+    "min_tariff_ct_per_km": 20.0,
+    "max_tariff_ct_per_km": 35.0,
+    "tariff_reference_ct_per_km": 26.0,
+    "tariff_demand_slope_per_ct": 0.025,
+    "tariff_demand_min_factor": 0.7,
+    "tariff_demand_max_factor": 1.2,
+    "tariff_support_delta_per_ct_per_quarter": 0.15,
+    "build_pace": {
+      "normal": {
+        "label_key": "campaign_pace_normal",
+        "progress_multiplier": 1,
+        "cost_multiplier": 1.0,
+        "support_delta_per_quarter": 0.0
+      },
+      "express": {
+        "label_key": "campaign_pace_express",
+        "progress_multiplier": 2,
+        "cost_multiplier": 1.4,
+        "support_delta_per_quarter": -1.0
+      },
+      "pause": {
+        "label_key": "campaign_pace_pause",
+        "progress_multiplier": 0,
+        "cost_multiplier": 0.0,
+        "support_delta_per_quarter": 0.0
+      }
+    },
+    "financing": {
+      "grant_state_share_weight": 0.2,
+      "sce_support_bonus_pct": 2.0,
+      "sce_return_pct_per_quarter": 0.5,
+      "credit_interest_rate_annual_pct": 4.0,
+      "note": "[Modellannahme] Finanzierungsmix je Bauabschnitt: Standard nutzt die bisherige Förderquote; SCE/Kredit verschieben bis zu 10 Prozentpunkte von der Förderung in Bürger-SCE bzw. Kredit (gleiche Summe), mehr Förderung erhöht den Zuschuss um bis zu 10 Prozentpunkte. SCE zahlt laufende Rendite, Kredit Zinsen und beeinflusst Staatsanteil/Rückhalt am Bauabschluss."
+    }
+  }
 }

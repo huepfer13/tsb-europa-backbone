@@ -1,0 +1,492 @@
+{
+  "schema_version": "1.0.0",
+  "status": "[Modellannahme] 25 ergänzende Stützpunkte zur Schließung von Netz- und Redundanzlücken (Achsen, Grenzräume, N-1-Alternativen), abgeleitet aus der 155-Hub-Basis und der Top-100-Liste; keine offizielle Standortliste.",
+  "source_note": "[Modellannahme] Koordinaten, Kapazitäten und Lückenbegründungen sind Planungsannahmen ohne Gewähr.",
+  "source_ids": [
+    "src_15",
+    "src_tent_reg_2024_1679"
+  ],
+  "chapter": {
+    "id": "chap_support",
+    "order": 13,
+    "title_key": "europe_chapter_support_title",
+    "description_key": "europe_chapter_support_desc"
+  },
+  "support_points": [
+    {
+      "id": "SUP_REGENSBURG",
+      "name": "Stützpunkt Regensburg",
+      "city": "Regensburg",
+      "country": "DE",
+      "coords": [
+        49.02,
+        12.1
+      ],
+      "pressure": 4,
+      "rationale": "Baulos-0b-Zielanker an Donau/A3/A93; schließt die Lücke zwischen Nürnberg, München und Linz.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_KASSEL",
+      "name": "Stützpunkt Kassel",
+      "city": "Kassel",
+      "country": "DE",
+      "coords": [
+        51.312,
+        9.48
+      ],
+      "pressure": 4,
+      "rationale": "A7/A44-Kreuz; Lücke zwischen Hannover, Frankfurt, Leipzig und Erfurt.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_MAGDEBURG",
+      "name": "Stützpunkt Magdeburg",
+      "city": "Magdeburg",
+      "country": "DE",
+      "coords": [
+        52.12,
+        11.63
+      ],
+      "pressure": 3,
+      "rationale": "A2/A14; Ost-West-/Nord-Süd-Verknüpfung zwischen Hannover, Berlin und Leipzig.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_WUERZBURG",
+      "name": "Stützpunkt Würzburg",
+      "city": "Würzburg",
+      "country": "DE",
+      "coords": [
+        49.79,
+        9.95
+      ],
+      "pressure": 4,
+      "rationale": "A3/A7; Lücke zwischen Frankfurt, Nürnberg und Stuttgart.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_ROSTOCK",
+      "name": "Stützpunkt Rostock",
+      "city": "Rostock",
+      "country": "DE",
+      "coords": [
+        54.09,
+        12.14
+      ],
+      "pressure": 3,
+      "rationale": "A19/A20; Ostsee-Zubringer und N-1-Alternative zu Lübeck/Hamburg.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_FREIBURG",
+      "name": "Stützpunkt Freiburg",
+      "city": "Freiburg",
+      "country": "DE",
+      "coords": [
+        47.999,
+        7.842
+      ],
+      "pressure": 3,
+      "rationale": "A5; Oberrhein-Lücke zwischen Karlsruhe/Malsch und Basel.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_STRASBOURG",
+      "name": "Stützpunkt Straßburg",
+      "city": "Straßburg",
+      "country": "FR",
+      "coords": [
+        48.573,
+        7.752
+      ],
+      "pressure": 4,
+      "rationale": "A4/A35; deutsch-französische Grenzachse zwischen Metz, Karlsruhe und Basel.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_NANTES",
+      "name": "Stützpunkt Nantes",
+      "city": "Nantes",
+      "country": "FR",
+      "coords": [
+        47.218,
+        -1.554
+      ],
+      "pressure": 3,
+      "rationale": "A11/A83; Atlantik-Lücke zwischen Bordeaux, Le Havre und Paris.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_TOULOUSE",
+      "name": "Stützpunkt Toulouse",
+      "city": "Toulouse",
+      "country": "FR",
+      "coords": [
+        43.605,
+        1.444
+      ],
+      "pressure": 3,
+      "rationale": "A61/A62/A64; Südwest-Frankreich- und Iberien-Lücke.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_DIJON",
+      "name": "Stützpunkt Dijon",
+      "city": "Dijon",
+      "country": "FR",
+      "coords": [
+        47.322,
+        5.041
+      ],
+      "pressure": 4,
+      "rationale": "A31/A38/A39; Kreuz Nord-Süd/Ost-West zwischen Paris, Lyon, Basel und Metz.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_SEVILLA",
+      "name": "Stützpunkt Sevilla",
+      "city": "Sevilla",
+      "country": "ES",
+      "coords": [
+        37.389,
+        -5.984
+      ],
+      "pressure": 4,
+      "rationale": "A4/A49/A66; Südatlantik- und Südspanien-Lücke.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_MURCIA",
+      "name": "Stützpunkt Murcia",
+      "city": "Murcia",
+      "country": "ES",
+      "coords": [
+        37.992,
+        -1.13
+      ],
+      "pressure": 3,
+      "rationale": "A7/A30; Südostspanien-Lücke zwischen Valencia, Madrid und Algeciras.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_LISBOA",
+      "name": "Stützpunkt Lissabon",
+      "city": "Lissabon",
+      "country": "PT",
+      "coords": [
+        38.722,
+        -9.139
+      ],
+      "pressure": 4,
+      "rationale": "A1/A2/A5; Lissabon/Atlantik-Lücke zwischen Sines, Leixões und Madrid.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_ROMA",
+      "name": "Stützpunkt Rom",
+      "city": "Rom",
+      "country": "IT",
+      "coords": [
+        41.902,
+        12.496
+      ],
+      "pressure": 4,
+      "rationale": "A1/A24; Zentralitalien-Lücke zwischen Napoli, Bologna und der Adria.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_LJUBLJANA",
+      "name": "Stützpunkt Ljubljana",
+      "city": "Ljubljana",
+      "country": "SI",
+      "coords": [
+        46.056,
+        14.506
+      ],
+      "pressure": 3,
+      "rationale": "A1/A2; Lücke zwischen Koper, Triest, Zagreb und Wien.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_BUCURESTI",
+      "name": "Stützpunkt Bukarest",
+      "city": "Bukarest",
+      "country": "RO",
+      "coords": [
+        44.426,
+        26.103
+      ],
+      "pressure": 4,
+      "rationale": "A1/A2/A3; rumänischer Hauptstadtknoten für Balkan- und Schwarzmeer-Verknüpfung.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_TIMISOARA",
+      "name": "Stützpunkt Timișoara",
+      "city": "Timișoara",
+      "country": "RO",
+      "coords": [
+        45.749,
+        21.227
+      ],
+      "pressure": 3,
+      "rationale": "A1/A6; Banat-Lücke zwischen Budapest, Belgrad und Cluj.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_WROCLAW",
+      "name": "Stützpunkt Wrocław",
+      "city": "Wrocław",
+      "country": "PL",
+      "coords": [
+        51.107,
+        17.038
+      ],
+      "pressure": 4,
+      "rationale": "A4/A8; Südwestpolen-Lücke zwischen Łódź, Katowice, Poznań und Prag.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_SZCZECIN",
+      "name": "Stützpunkt Szczecin",
+      "city": "Szczecin",
+      "country": "PL",
+      "coords": [
+        53.428,
+        14.552
+      ],
+      "pressure": 3,
+      "rationale": "S3/A6; Nordwestpolen-/Ostsee-Lücke zwischen Berlin, Gdańsk und Poznań.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_OSTRAVA",
+      "name": "Stützpunkt Ostrava",
+      "city": "Ostrava",
+      "country": "CZ",
+      "coords": [
+        49.82,
+        18.262
+      ],
+      "pressure": 3,
+      "rationale": "D1; mährisch-schlesische Lücke zwischen Brno, Katowice, Košice und Krakau.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_SALZBURG",
+      "name": "Stützpunkt Salzburg",
+      "city": "Salzburg",
+      "country": "AT",
+      "coords": [
+        47.809,
+        13.055
+      ],
+      "pressure": 4,
+      "rationale": "A1/A8/A10; Alpen-Ost-West-Lücke zwischen München, Linz und Ljubljana.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_INNSBRUCK",
+      "name": "Stützpunkt Innsbruck",
+      "city": "Innsbruck",
+      "country": "AT",
+      "coords": [
+        47.269,
+        11.404
+      ],
+      "pressure": 4,
+      "rationale": "A12/A13; Alpen-Nord-Süd-Lücke zwischen München, Verona und Zürich.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_VILNIUS",
+      "name": "Stützpunkt Vilnius",
+      "city": "Vilnius",
+      "country": "LT",
+      "coords": [
+        54.687,
+        25.28
+      ],
+      "pressure": 3,
+      "rationale": "A1/A2; Rail-Baltica-Lücke zwischen Kaunas, Riga und Warschau.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_TURKU",
+      "name": "Stützpunkt Turku",
+      "city": "Turku",
+      "country": "FI",
+      "coords": [
+        60.452,
+        22.267
+      ],
+      "pressure": 3,
+      "rationale": "E18; Westfinnland-Lücke zwischen Helsinki, Tampere und der Stockholm-Fähre.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "SUP_AALBORG",
+      "name": "Stützpunkt Aalborg",
+      "city": "Aalborg",
+      "country": "DK",
+      "coords": [
+        57.049,
+        9.919
+      ],
+      "pressure": 3,
+      "rationale": "E45; Nordjütland-Lücke zwischen Aarhus, Herning und Oslo/Göteborg.",
+      "role": "Netz-Stützpunkt / Lückenfüller",
+      "tier": "support",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "curated_model_assumption": true
+    }
+  ]
+}

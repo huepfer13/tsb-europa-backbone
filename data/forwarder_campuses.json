@@ -1,0 +1,641 @@
+{
+  "schema_version": "1.0.0",
+  "status": "[Modellannahme] 26 Speditions-Campusse/Logistikparks, in denen mehrere große Speditionen und Kontraktlogistiker räumlich gebündelt Umschlag betreiben; Unternehmenslisten sind kuratierte Orientierung (Web-Recherche 2026-12-27) ohne Gewähr, keine offizielle Standortliste.",
+  "source_note": "[Modellannahme] Standortlisten und Zuordnungen ohne Gewähr; Unternehmensnamen belegen keine Beteiligung oder Zusage.",
+  "source_ids": [
+    "src_15"
+  ],
+  "campuses": [
+    {
+      "id": "CAMP_GVZ_NUERNBERG_FEUCHT",
+      "name": "GVZ Nürnberg/Feucht",
+      "city": "Nürnberg/Feucht",
+      "country": "DE",
+      "type": "gvz",
+      "site_ranks": [
+        19,
+        55
+      ],
+      "extra_hub_ids": [
+        "NUE"
+      ],
+      "forwarders": [
+        "Dachser",
+        "Geis",
+        "DSV",
+        "Kühne+Nagel"
+      ],
+      "role": "Cross-Docking, Kontraktlogistik und multimodaler GVZ-Knoten.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_GVZ_BREMEN",
+      "name": "GVZ Bremen",
+      "city": "Bremen",
+      "country": "DE",
+      "type": "gvz",
+      "site_ranks": [
+        56
+      ],
+      "extra_hub_ids": [],
+      "forwarders": [
+        "Dachser",
+        "DSV",
+        "DHL Group",
+        "Hellmann",
+        "Kühne+Nagel"
+      ],
+      "role": "Größtes deutsches GVZ nach Fläche und Speditionsdichte.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_GVZ_BERLIN_SUED",
+      "name": "GVZ Berlin Süd / Großbeeren",
+      "city": "Großbeeren",
+      "country": "DE",
+      "type": "gvz",
+      "site_ranks": [
+        16
+      ],
+      "extra_hub_ids": [
+        "BER"
+      ],
+      "forwarders": [
+        "DSV",
+        "DHL Group",
+        "Dachser",
+        "Rhenus",
+        "Kühne+Nagel"
+      ],
+      "role": "Süd-Hub Berlin für System- und Kontraktspeditionen.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_GVZ_LEIPZIG",
+      "name": "GVZ Leipzig / Wahren",
+      "city": "Leipzig",
+      "country": "DE",
+      "type": "gvz",
+      "site_ranks": [
+        54,
+        87
+      ],
+      "extra_hub_ids": [
+        "SPD_LEIPZIG_SCHENKER"
+      ],
+      "forwarders": [
+        "DHL Group",
+        "DB Schenker",
+        "Dachser",
+        "DSV",
+        "Kühne+Nagel"
+      ],
+      "role": "KV-, Luftfracht- und Landverkehrscluster Mitteldeutschland.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_GVZ_HANNOVER_LEHRTE",
+      "name": "GVZ Hannover / Lehrte",
+      "city": "Hannover/Lehrte",
+      "country": "DE",
+      "type": "gvz",
+      "site_ranks": [
+        11,
+        53
+      ],
+      "extra_hub_ids": [
+        "HAJ"
+      ],
+      "forwarders": [
+        "DSV",
+        "Dachser",
+        "DB Schenker",
+        "DHL Group",
+        "Kühne+Nagel"
+      ],
+      "role": "Schnellumschlag Schiene/Straße und Stückgut-Drehscheibe.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_GVZ_KOELN_EIFELTOR",
+      "name": "GVZ Köln / Eifeltor",
+      "city": "Köln",
+      "country": "DE",
+      "type": "gvz",
+      "site_ranks": [
+        47
+      ],
+      "extra_hub_ids": [],
+      "forwarders": [
+        "DSV",
+        "DHL Group",
+        "Dachser",
+        "Kühne+Nagel",
+        "Rhenus"
+      ],
+      "role": "Rheinische KV- und Speditionsdrehscheibe.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_DUISBURG_LOGPORT",
+      "name": "Duisburg Logport / Ruhrhafen",
+      "city": "Duisburg",
+      "country": "DE",
+      "type": "port_inland",
+      "site_ranks": [
+        46
+      ],
+      "extra_hub_ids": [
+        "DUI",
+        "SPD_DUISBURG_SCHENKER"
+      ],
+      "forwarders": [
+        "DSV",
+        "DB Schenker",
+        "Dachser",
+        "Kühne+Nagel",
+        "Rhenus"
+      ],
+      "role": "Größter Binnenhafen- und KV-Standort Europas mit Speditionsdichte.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_DORTMUND_UNNA",
+      "name": "Dortmund/Unna Logistikachse",
+      "city": "Dortmund/Unna",
+      "country": "DE",
+      "type": "logistics_park",
+      "site_ranks": [
+        12
+      ],
+      "extra_hub_ids": [
+        "SPD_DORTMUND_RHENUS"
+      ],
+      "forwarders": [
+        "DHL Group",
+        "Dachser",
+        "Rhenus",
+        "DSV"
+      ],
+      "role": "Ruhrgebiets-Drehscheibe für Stückgut und Kontraktlogistik.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_HESSEN_A4_A5_A7",
+      "name": "Speditionscluster Hessen (A4/A5/A7)",
+      "city": "Friedewald/Niederaula/Hattenbach",
+      "country": "DE",
+      "type": "cross_dock_cluster",
+      "site_ranks": [
+        1,
+        6,
+        8
+      ],
+      "extra_hub_ids": [],
+      "forwarders": [
+        "DSV",
+        "DB Schenker",
+        "Emons",
+        "IDS",
+        "System Alliance",
+        "Online Systemlogistik"
+      ],
+      "role": "Begegnungs- und Nachtsprung-Cluster mehrerer Systemspeditionen.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_VENLO_TRADE_PORT",
+      "name": "Venlo Trade Port / GreenPark",
+      "city": "Venlo",
+      "country": "NL",
+      "type": "logistics_park",
+      "site_ranks": [
+        23
+      ],
+      "extra_hub_ids": [],
+      "forwarders": [
+        "DSV",
+        "DHL Group",
+        "Kühne+Nagel",
+        "Seacon",
+        "Dachser"
+      ],
+      "role": "Grenzüberschreitender Logistikpark mit mehreren Großspeditionen.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_ANTWERPEN_BORNEM_WILLEBROEK",
+      "name": "Antwerpen–Bornem–Willebroek",
+      "city": "Antwerpen/Bornem/Willebroek",
+      "country": "BE",
+      "type": "port_cluster",
+      "site_ranks": [
+        21,
+        22,
+        72
+      ],
+      "extra_hub_ids": [
+        "ANR"
+      ],
+      "forwarders": [
+        "DHL Group",
+        "DSV",
+        "Kühne+Nagel",
+        "Dachser"
+      ],
+      "role": "Hafennahes Speditions- und Cross-Docking-Cluster Flandern.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_PARIS_GENNEVILLIERS",
+      "name": "Paris/Gennevilliers–Aulnay",
+      "city": "Paris",
+      "country": "FR",
+      "type": "logistics_park",
+      "site_ranks": [
+        29,
+        30
+      ],
+      "extra_hub_ids": [
+        "PAR"
+      ],
+      "forwarders": [
+        "DHL Group",
+        "DSV",
+        "Geodis",
+        "Dachser"
+      ],
+      "role": "Multimodaler Speditions- und Kontraktlogistikcluster Paris.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_LYON_SAINT_PRIEST",
+      "name": "Lyon Saint-Priest/Vénissieux",
+      "city": "Lyon",
+      "country": "FR",
+      "type": "logistics_park",
+      "site_ranks": [
+        28,
+        66
+      ],
+      "extra_hub_ids": [
+        "LYS"
+      ],
+      "forwarders": [
+        "Dachser",
+        "Geodis",
+        "DSV"
+      ],
+      "role": "Nord-Süd-KV- und Stückgutdrehscheibe Frankreich.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_LILLE_DOURGES",
+      "name": "Delta 3 Dourges/Lille",
+      "city": "Dourges/Lille",
+      "country": "FR",
+      "type": "multimodal_park",
+      "site_ranks": [
+        65
+      ],
+      "extra_hub_ids": [],
+      "forwarders": [
+        "Geodis",
+        "DSV",
+        "Dachser"
+      ],
+      "role": "Multimodales Terminal und Speditionspark Nordfrankreich.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_LODZ_STRYKOW",
+      "name": "Łódź/Stryków",
+      "city": "Łódź/Stryków",
+      "country": "PL",
+      "type": "logistics_park",
+      "site_ranks": [
+        31
+      ],
+      "extra_hub_ids": [
+        "LCJ"
+      ],
+      "forwarders": [
+        "DSV",
+        "DHL Group",
+        "Raben Group",
+        "Dachser"
+      ],
+      "role": "Zentralpolnischer Cross-Docking- und Kontraktlogistikcluster.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_POZNAN_GADKI",
+      "name": "Poznań/Gądki",
+      "city": "Poznań/Gądki",
+      "country": "PL",
+      "type": "logistics_park",
+      "site_ranks": [
+        32
+      ],
+      "extra_hub_ids": [
+        "SPD_POZNAN_RABEN"
+      ],
+      "forwarders": [
+        "Raben Group",
+        "DSV",
+        "Dachser"
+      ],
+      "role": "Westpolnische Speditions- und Osteuropa-Drehscheibe.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_WARSCHAU_BLONIE",
+      "name": "Warschau/Błonie",
+      "city": "Warschau/Błonie",
+      "country": "PL",
+      "type": "logistics_park",
+      "site_ranks": [
+        33
+      ],
+      "extra_hub_ids": [
+        "WAW"
+      ],
+      "forwarders": [
+        "DSV",
+        "DHL Group",
+        "Kühne+Nagel"
+      ],
+      "role": "Nationaler und internationaler Speditionsknoten Polen.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_PRAG_JAZLOVICE",
+      "name": "Prag/Jažlovice",
+      "city": "Prag",
+      "country": "CZ",
+      "type": "logistics_park",
+      "site_ranks": [
+        34
+      ],
+      "extra_hub_ids": [
+        "PRG"
+      ],
+      "forwarders": [
+        "DSV",
+        "DHL Group",
+        "Dachser"
+      ],
+      "role": "Tschechischer Cross-Docking- und Kontraktlogistikcluster.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_MAILAND_NORD",
+      "name": "Mailand–Piacenza–Verona–Busto/Novara",
+      "city": "Mailand/Piacenza/Verona",
+      "country": "IT",
+      "type": "interporto_cluster",
+      "site_ranks": [
+        42,
+        43,
+        44,
+        60,
+        61,
+        62
+      ],
+      "extra_hub_ids": [
+        "VRN",
+        "MIL"
+      ],
+      "forwarders": [
+        "DSV",
+        "DHL Group",
+        "Dachser",
+        "Kühne+Nagel"
+      ],
+      "role": "Norditalienischer Interporto- und Alpen-Transit-Cluster.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_ZARAGOZA_PLAZA",
+      "name": "Zaragoza Plaza Logística",
+      "city": "Zaragoza",
+      "country": "ES",
+      "type": "logistics_platform",
+      "site_ranks": [
+        39
+      ],
+      "extra_hub_ids": [
+        "ZAZ"
+      ],
+      "forwarders": [
+        "DHL Group",
+        "DSV",
+        "Dachser"
+      ],
+      "role": "Iberische Binnen-Logistikplattform an A2/AP-68.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_MADRID_COSLADA",
+      "name": "Madrid/Coslada",
+      "city": "Madrid",
+      "country": "ES",
+      "type": "logistics_park",
+      "site_ranks": [
+        40
+      ],
+      "extra_hub_ids": [
+        "MAD"
+      ],
+      "forwarders": [
+        "Dachser",
+        "DSV",
+        "DHL Group"
+      ],
+      "role": "Zentraler Spanien-Hub für Stückgut und Kontraktlogistik.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_BARCELONA_MARTORELL",
+      "name": "Barcelona/Martorell",
+      "city": "Barcelona/Martorell",
+      "country": "ES",
+      "type": "logistics_park",
+      "site_ranks": [
+        41
+      ],
+      "extra_hub_ids": [
+        "BCN"
+      ],
+      "forwarders": [
+        "DSV",
+        "Dachser",
+        "Kühne+Nagel"
+      ],
+      "role": "Katalanisches Gateway und Südfrankreich-Zubringer.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_LINZ_HOERSCHING_WELS",
+      "name": "Linz–Hörsching–Wels",
+      "city": "Linz/Hörsching/Wels",
+      "country": "AT",
+      "type": "logistics_cluster",
+      "site_ranks": [
+        10,
+        58
+      ],
+      "extra_hub_ids": [
+        "LNZ",
+        "SPD_WELS_GW"
+      ],
+      "forwarders": [
+        "DSV",
+        "DB Schenker",
+        "Gebrüder Weiss"
+      ],
+      "role": "Oberösterreichischer Speditions- und KV-Cluster.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_WIEN_SUED_AIRPORT",
+      "name": "Wien Süd/Inzersdorf–Schwechat",
+      "city": "Wien",
+      "country": "AT",
+      "type": "air_land_cluster",
+      "site_ranks": [
+        57,
+        98
+      ],
+      "extra_hub_ids": [
+        "VIE"
+      ],
+      "forwarders": [
+        "DSV",
+        "Kühne+Nagel",
+        "Gebrüder Weiss",
+        "DHL Group"
+      ],
+      "role": "KV-, Land- und Luftfrachtcluster Wien.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_FRANKFURT_CARGO_CITY",
+      "name": "Frankfurt Cargo City",
+      "city": "Frankfurt",
+      "country": "DE",
+      "type": "air_cargo_city",
+      "site_ranks": [
+        86
+      ],
+      "extra_hub_ids": [
+        "SPD_FRANKFURT_KN"
+      ],
+      "forwarders": [
+        "DHL Group",
+        "Kühne+Nagel",
+        "DSV",
+        "Lufthansa Cargo"
+      ],
+      "role": "Größter europäischer Luftfracht- und Speditionscluster.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "CAMP_KOPENHAGEN_HEDEHUSENE",
+      "name": "Kopenhagen/Hedehusene",
+      "city": "Kopenhagen",
+      "country": "DK",
+      "type": "nordic_hub",
+      "site_ranks": [
+        100
+      ],
+      "extra_hub_ids": [
+        "SPD_HEDEHUSENE_DSV"
+      ],
+      "forwarders": [
+        "DSV",
+        "DHL Group"
+      ],
+      "role": "Skandinavischer Speditions- und Luftfrachtknoten.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+[
+  {
+    "id": "SPD_MEMMINGEN",
+    "name": "Dachser Logistikzentrum Allgäu",
+    "shortName": "Memmingen",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.300 TEU/Tag Basis · 9.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1300,
+    "max_teu_day": 9500,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      47.987,
+      10.181
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Dachser",
+    "role": "Größter operativer Dachser-Hub (Allgäu)",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_NEUSS",
+    "name": "Dachser Logistics Centre Lower Rhine",
+    "shortName": "Neuss",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.100 TEU/Tag Basis · 8.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1100,
+    "max_teu_day": 8500,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      51.163,
+      6.684
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Dachser",
+    "role": "Dachser European Logistics Center Niederrhein",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_ERLENSEE",
+    "name": "Dachser Logistikzentrum Frankfurt Ost",
+    "shortName": "Erlensee",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.000 TEU/Tag Basis · 8.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1000,
+    "max_teu_day": 8000,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      50.135,
+      8.995
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Dachser",
+    "role": "Dachser ELC Frankfurt/Rhein-Main",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_DUISBURG_SCHENKER",
+    "name": "DB Schenker Duisburg",
+    "shortName": "Duisburg",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "1.500 TEU/Tag Basis · 11.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1500,
+    "max_teu_day": 11000,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      51.434,
+      6.762
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "DB Schenker",
+    "role": "DB-Schenker-Landverkehrs- und Kontraktlogistikstandort Ruhr",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_LEIPZIG_SCHENKER",
+    "name": "DB Schenker Leipzig",
+    "shortName": "Leipzig",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.000 TEU/Tag Basis · 8.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1000,
+    "max_teu_day": 8500,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      51.376,
+      12.308
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "DB Schenker",
+    "role": "DB-Schenker-Logistik- und Landverkehrsstandort Leipzig",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_LEIPZIG_DHL",
+    "name": "DHL Hub Leipzig/Halle",
+    "shortName": "Leipzig/Halle",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "1.600 TEU/Tag Basis · 12.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1600,
+    "max_teu_day": 12000,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      51.424,
+      12.236
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "DHL Group",
+    "role": "DHL-Express-Drehscheibe Leipzig/Halle",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_BONN_DHL",
+    "name": "DHL Group / DHL Freight Bonn",
+    "shortName": "Bonn",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "900 TEU/Tag Basis · 7.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 900,
+    "max_teu_day": 7500,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      50.735,
+      7.098
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "DHL Group",
+    "role": "DHL-Group-/DHL-Freight-Standort Bonn",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_FRANKFURT_KN",
+    "name": "Kühne+Nagel Frankfurt CargoCity",
+    "shortName": "Frankfurt",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "1.400 TEU/Tag Basis · 10.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1400,
+    "max_teu_day": 10000,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      50.053,
+      8.57
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Kühne+Nagel",
+    "role": "Kühne+Nagel Luft-/Seefracht- und Landverkehrsknoten Frankfurt",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_HAMBURG_KN",
+    "name": "Kühne+Nagel Hamburg",
+    "shortName": "Hamburg",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "1.500 TEU/Tag Basis · 10.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1500,
+    "max_teu_day": 10500,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      53.55,
+      10.0
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Kühne+Nagel",
+    "role": "Kühne+Nagel See-/Luftfracht- und Kontraktlogistik Hamburg",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_HEDEHUSENE_DSV",
+    "name": "DSV Hedehusene / Kopenhagen",
+    "shortName": "Kopenhagen",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "1.800 TEU/Tag Basis · 12.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1800,
+    "max_teu_day": 12500,
+    "connectStage": 11,
+    "country": "DK",
+    "coords": [
+      55.657,
+      12.181
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "DSV",
+    "role": "DSV-Konzernsitz und europäischer Logistikknoten",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_HERNING_DSV",
+    "name": "DSV Herning",
+    "shortName": "Herning",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "800 TEU/Tag Basis · 6.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 800,
+    "max_teu_day": 6500,
+    "connectStage": 11,
+    "country": "DK",
+    "coords": [
+      56.136,
+      8.976
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "DSV",
+    "role": "DSV-Logistikstandort Jütland",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_DORTMUND_RHENUS",
+    "name": "Rhenus Logistics Dortmund/Holzwickede",
+    "shortName": "Dortmund",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.200 TEU/Tag Basis · 9.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1200,
+    "max_teu_day": 9000,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      51.497,
+      7.617
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Rhenus",
+    "role": "Rhenus-Konzernsitz und Logistikdrehscheibe Ruhr",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_OSNABRUECK_HELLMANN",
+    "name": "Hellmann Worldwide Logistics Osnabrück",
+    "shortName": "Osnabrück",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.000 TEU/Tag Basis · 7.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1000,
+    "max_teu_day": 7500,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      52.279,
+      8.047
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Hellmann",
+    "role": "Hellmann-Konzernsitz und Landverkehrsdrehscheibe",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_LAUTERACH_GW",
+    "name": "Gebrüder Weiss Lauterach/Wolfurt",
+    "shortName": "Lauterach",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "900 TEU/Tag Basis · 7.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 900,
+    "max_teu_day": 7000,
+    "connectStage": 11,
+    "country": "AT",
+    "coords": [
+      47.475,
+      9.731
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Gebrüder Weiss",
+    "role": "Gebrüder-Weiss-Konzernsitz und Alpen-Drehscheibe",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_WELS_GW",
+    "name": "Gebrüder Weiss Wels",
+    "shortName": "Wels",
+    "terminalType": "kv_bahnhof",
+    "pressure": 2,
+    "capacityText": "600 TEU/Tag Basis · 5.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 600,
+    "max_teu_day": 5500,
+    "connectStage": 11,
+    "country": "AT",
+    "coords": [
+      48.16,
+      14.03
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Gebrüder Weiss",
+    "role": "Gebrüder-Weiss-Logistikstandort Oberösterreich",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_NEUENSTEIN_GLS",
+    "name": "GLS Germany Hub Neuenstein",
+    "shortName": "Neuenstein",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "1.500 TEU/Tag Basis · 11.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1500,
+    "max_teu_day": 11000,
+    "connectStage": 11,
+    "country": "DE",
+    "coords": [
+      50.916,
+      9.583
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "GLS",
+    "role": "GLS-Deutschland-Hub Neuenstein (Hessen)",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_POZNAN_RABEN",
+    "name": "Raben Group Rogoźno/Poznań",
+    "shortName": "Poznań",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.100 TEU/Tag Basis · 8.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1100,
+    "max_teu_day": 8500,
+    "connectStage": 11,
+    "country": "PL",
+    "coords": [
+      52.75,
+      16.99
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Raben Group",
+    "role": "Raben-Konzernsitz und Osteuropa-Logistikknoten",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_PHALSBOURG_FM",
+    "name": "FM Logistic Phalsbourg",
+    "shortName": "Phalsbourg",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "900 TEU/Tag Basis · 7.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 900,
+    "max_teu_day": 7500,
+    "connectStage": 11,
+    "country": "FR",
+    "coords": [
+      48.768,
+      7.256
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "FM Logistic",
+    "role": "FM-Logistic-Konzernsitz und Kontraktlogistik-Hub Lothringen",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_ORGON_ID",
+    "name": "ID Logistics Orgon",
+    "shortName": "Orgon",
+    "terminalType": "kv_bahnhof",
+    "pressure": 2,
+    "capacityText": "600 TEU/Tag Basis · 5.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 600,
+    "max_teu_day": 5500,
+    "connectStage": 11,
+    "country": "FR",
+    "coords": [
+      43.791,
+      5.039
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "ID Logistics",
+    "role": "ID-Logistics-Konzernsitz und Hub Provence",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SPD_PARIS_GEODIS",
+    "name": "Geodis Paris/Gennevilliers",
+    "shortName": "Paris",
+    "terminalType": "kv_bahnhof",
+    "pressure": 4,
+    "capacityText": "1.400 TEU/Tag Basis · 10.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1400,
+    "max_teu_day": 10000,
+    "connectStage": 11,
+    "country": "FR",
+    "coords": [
+      48.9,
+      2.3
+    ],
+    "tier": "forwarder",
+    "chapter": "chap_forwarder",
+    "forwarder": "Geodis",
+    "role": "Geodis-Zentrale und Kontraktlogistik-Drehscheibe Paris",
+    "capacity_note": "[Modellannahme] Kuratierter Speditions-/Kontraktlogistik-Umschlagplatz einer Großspedition; Standort und Kapazität sind Planungsannahmen, keine offizielle Unternehmensliste und keine Standortgarantie.",
+    "source_ids": [
+      "src_15"
+    ],
+    "curated_model_assumption": true
+  }
+]

@@ -1,0 +1,945 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Großlager, Amazon-Standorte und Industrien mit hohem Transportvolumen",
+  "status": "[Modellannahme] Kuratierte 50 Nachfrage-/Druckanker (18 Amazon-Fulfillment-/Sortierzentren, 8 Großlager/Retail-DCs, 24 Industrieanlagen) zur Ergänzung der Hub- und Korridorwelt; keine offizielle Standort- oder Mengenliste.",
+  "source_note": "[Modellannahme] Standorte, LKW/Tag-Annahmen und Zuordnungen ohne Gewähr; Unternehmensnamen dienen der Orientierung und belegen keine Beteiligung oder Zusage.",
+  "source_ids": [
+    "src_15"
+  ],
+  "categories": [
+    {
+      "id": "amazon_fc",
+      "title": "Amazon Fulfillment & Sortierung"
+    },
+    {
+      "id": "big_box",
+      "title": "Großlager & Retail-Distribution"
+    },
+    {
+      "id": "automotive",
+      "title": "Automobilindustrie"
+    },
+    {
+      "id": "chemical",
+      "title": "Chemieindustrie"
+    },
+    {
+      "id": "steel",
+      "title": "Stahlindustrie"
+    },
+    {
+      "id": "pharma",
+      "title": "Pharma & Kühlkette"
+    },
+    {
+      "id": "electronics",
+      "title": "Elektronik & Halbleiter"
+    },
+    {
+      "id": "aerospace",
+      "title": "Luftfahrtindustrie"
+    }
+  ],
+  "generators": [
+    {
+      "id": "GEN001",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Bad Hersfeld",
+      "operator": "Amazon",
+      "city": "Bad Hersfeld",
+      "country": "DE",
+      "coords": [
+        50.87,
+        9.71
+      ],
+      "trucks_per_day": 1400,
+      "note": "Großes Amazon-Logistikzentrum Hessen (FRA1/FRA3); Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN002",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Leipzig/Halle",
+      "operator": "Amazon",
+      "city": "Leipzig/Halle",
+      "country": "DE",
+      "coords": [
+        51.42,
+        12.24
+      ],
+      "trucks_per_day": 1200,
+      "note": "Amazon-FC/Sortierzentrum Mitteldeutschland; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN003",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Koblenz",
+      "operator": "Amazon",
+      "city": "Koblenz",
+      "country": "DE",
+      "coords": [
+        50.36,
+        7.59
+      ],
+      "trucks_per_day": 900,
+      "note": "Amazon-Logistikzentrum Koblenz; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN004",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Rheinberg",
+      "operator": "Amazon",
+      "city": "Rheinberg",
+      "country": "DE",
+      "coords": [
+        51.55,
+        6.6
+      ],
+      "trucks_per_day": 1000,
+      "note": "Amazon-Logistikzentrum Niederrhein; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN005",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Werne",
+      "operator": "Amazon",
+      "city": "Werne",
+      "country": "DE",
+      "coords": [
+        51.66,
+        7.63
+      ],
+      "trucks_per_day": 900,
+      "note": "Amazon-Logistikzentrum Westfalen; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN006",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Pforzheim",
+      "operator": "Amazon",
+      "city": "Pforzheim",
+      "country": "DE",
+      "coords": [
+        48.89,
+        8.7
+      ],
+      "trucks_per_day": 900,
+      "note": "Amazon-Logistikzentrum Baden-Württemberg; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN007",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Achim/Bremen",
+      "operator": "Amazon",
+      "city": "Achim/Bremen",
+      "country": "DE",
+      "coords": [
+        53.01,
+        9.06
+      ],
+      "trucks_per_day": 900,
+      "note": "Amazon-Logistikzentrum Bremen; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN008",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Brieselang/Berlin",
+      "operator": "Amazon",
+      "city": "Brieselang",
+      "country": "DE",
+      "coords": [
+        52.58,
+        13.0
+      ],
+      "trucks_per_day": 1000,
+      "note": "Amazon-Logistikzentrum Berlin-Brandenburg; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN009",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Oranienburg",
+      "operator": "Amazon",
+      "city": "Oranienburg",
+      "country": "DE",
+      "coords": [
+        52.75,
+        13.24
+      ],
+      "trucks_per_day": 800,
+      "note": "Amazon-Logistikzentrum Nord-Berlin; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN010",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Poznań/Sady",
+      "operator": "Amazon",
+      "city": "Poznań/Sady",
+      "country": "PL",
+      "coords": [
+        52.28,
+        16.85
+      ],
+      "trucks_per_day": 1000,
+      "note": "Amazon-Logistikzentrum Westpolen; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN011",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Wrocław/Bielany",
+      "operator": "Amazon",
+      "city": "Wrocław",
+      "country": "PL",
+      "coords": [
+        51.09,
+        16.96
+      ],
+      "trucks_per_day": 900,
+      "note": "Amazon-Logistikzentrum Niederschlesien; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN012",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Sosnowiec",
+      "operator": "Amazon",
+      "city": "Sosnowiec",
+      "country": "PL",
+      "coords": [
+        50.29,
+        19.15
+      ],
+      "trucks_per_day": 800,
+      "note": "Amazon-Logistikzentrum Oberschlesien; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN013",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Dobrovíz/Prag",
+      "operator": "Amazon",
+      "city": "Dobrovíz",
+      "country": "CZ",
+      "coords": [
+        50.08,
+        14.25
+      ],
+      "trucks_per_day": 800,
+      "note": "Amazon-Logistikzentrum Prag; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN014",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Saran/Orléans",
+      "operator": "Amazon",
+      "city": "Saran/Orléans",
+      "country": "FR",
+      "coords": [
+        47.95,
+        1.88
+      ],
+      "trucks_per_day": 900,
+      "note": "Amazon-Logistikzentrum Centre-Val de Loire; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN015",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Castel San Giovanni",
+      "operator": "Amazon",
+      "city": "Castel San Giovanni",
+      "country": "IT",
+      "coords": [
+        45.06,
+        9.43
+      ],
+      "trucks_per_day": 900,
+      "note": "Amazon-Logistikzentrum Norditalien; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN016",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center San Fernando/Madrid",
+      "operator": "Amazon",
+      "city": "Madrid",
+      "country": "ES",
+      "coords": [
+        40.42,
+        -3.53
+      ],
+      "trucks_per_day": 900,
+      "note": "Amazon-Logistikzentrum Madrid; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN017",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Tilbury/London",
+      "operator": "Amazon",
+      "city": "Tilbury",
+      "country": "UK",
+      "coords": [
+        51.46,
+        0.36
+      ],
+      "trucks_per_day": 900,
+      "note": "Amazon-Logistikzentrum London; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN018",
+      "category": "amazon_fc",
+      "name": "Amazon Fulfillment Center Eskilstuna",
+      "operator": "Amazon",
+      "city": "Eskilstuna",
+      "country": "SE",
+      "coords": [
+        59.37,
+        16.51
+      ],
+      "trucks_per_day": 500,
+      "note": "Amazon-Logistikzentrum Schweden; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN019",
+      "category": "big_box",
+      "name": "Zalando Logistics Center Erfurt",
+      "operator": "Zalando",
+      "city": "Erfurt",
+      "country": "DE",
+      "coords": [
+        50.98,
+        11.03
+      ],
+      "trucks_per_day": 900,
+      "note": "Großes E-Commerce-/Fashion-Logistikzentrum; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN020",
+      "category": "big_box",
+      "name": "Zalando Logistics Center Mönchengladbach",
+      "operator": "Zalando",
+      "city": "Mönchengladbach",
+      "country": "DE",
+      "coords": [
+        51.18,
+        6.44
+      ],
+      "trucks_per_day": 800,
+      "note": "E-Commerce-/Fashion-Verteilzentrum Rheinland; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN021",
+      "category": "big_box",
+      "name": "Inditex Distribution Center Arteixo",
+      "operator": "Inditex",
+      "city": "Arteixo",
+      "country": "ES",
+      "coords": [
+        43.3,
+        -8.51
+      ],
+      "trucks_per_day": 700,
+      "note": "Zentrales Mode-Distributionszentrum Galicien; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN022",
+      "category": "big_box",
+      "name": "IKEA Distribution Center Älmhult",
+      "operator": "IKEA",
+      "city": "Älmhult",
+      "country": "SE",
+      "coords": [
+        56.55,
+        14.14
+      ],
+      "trucks_per_day": 500,
+      "note": "Möbel-Distributionszentrum Småland; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN023",
+      "category": "big_box",
+      "name": "IKEA Logistikzentrum Dortmund",
+      "operator": "IKEA",
+      "city": "Dortmund",
+      "country": "DE",
+      "coords": [
+        51.51,
+        7.49
+      ],
+      "trucks_per_day": 450,
+      "note": "Möbel- und Warenverteilzentrum Ruhr; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN024",
+      "category": "big_box",
+      "name": "H&M Distribution Center Borås",
+      "operator": "H&M",
+      "city": "Borås",
+      "country": "SE",
+      "coords": [
+        57.72,
+        12.94
+      ],
+      "trucks_per_day": 500,
+      "note": "Mode-Distributionszentrum Westschweden; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN025",
+      "category": "big_box",
+      "name": "REWE Group Logistikzentrum Hungen",
+      "operator": "REWE Group",
+      "city": "Hungen",
+      "country": "DE",
+      "coords": [
+        50.47,
+        8.9
+      ],
+      "trucks_per_day": 450,
+      "note": "Lebensmittel-Großlager Hessen; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN026",
+      "category": "big_box",
+      "name": "Prologis Park Aschaffenburg",
+      "operator": "Prologis",
+      "city": "Aschaffenburg",
+      "country": "DE",
+      "coords": [
+        49.98,
+        9.15
+      ],
+      "trucks_per_day": 400,
+      "note": "Großlager-/Logistikpark Unterfranken; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN027",
+      "category": "automotive",
+      "name": "Volkswagen Werk Wolfsburg",
+      "operator": "Volkswagen",
+      "city": "Wolfsburg",
+      "country": "DE",
+      "coords": [
+        52.42,
+        10.79
+      ],
+      "trucks_per_day": 1200,
+      "note": "Fahrzeugwerk und Zulieferverkehr; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN028",
+      "category": "automotive",
+      "name": "Mercedes-Benz Werk Sindelfingen",
+      "operator": "Mercedes-Benz",
+      "city": "Sindelfingen",
+      "country": "DE",
+      "coords": [
+        48.71,
+        9.0
+      ],
+      "trucks_per_day": 900,
+      "note": "Fahrzeugwerk Stuttgart; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN029",
+      "category": "automotive",
+      "name": "BMW Werk München",
+      "operator": "BMW",
+      "city": "München",
+      "country": "DE",
+      "coords": [
+        48.18,
+        11.56
+      ],
+      "trucks_per_day": 700,
+      "note": "Fahrzeugwerk und Zuliefererlogistik; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN030",
+      "category": "automotive",
+      "name": "Audi Werk Ingolstadt",
+      "operator": "Audi",
+      "city": "Ingolstadt",
+      "country": "DE",
+      "coords": [
+        48.77,
+        11.42
+      ],
+      "trucks_per_day": 800,
+      "note": "Fahrzeugwerk und Zulieferverkehr; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN031",
+      "category": "automotive",
+      "name": "Stellantis Werk Zaragoza",
+      "operator": "Stellantis",
+      "city": "Zaragoza",
+      "country": "ES",
+      "coords": [
+        41.65,
+        -0.88
+      ],
+      "trucks_per_day": 700,
+      "note": "Fahrzeugwerk Aragonien; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN032",
+      "category": "automotive",
+      "name": "Volkswagen Werk Bratislava",
+      "operator": "Volkswagen",
+      "city": "Bratislava",
+      "country": "SK",
+      "coords": [
+        48.17,
+        17.17
+      ],
+      "trucks_per_day": 600,
+      "note": "Fahrzeugwerk und Zulieferverkehr; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN033",
+      "category": "automotive",
+      "name": "Škoda Werk Mladá Boleslav",
+      "operator": "Škoda",
+      "city": "Mladá Boleslav",
+      "country": "CZ",
+      "coords": [
+        50.41,
+        14.9
+      ],
+      "trucks_per_day": 700,
+      "note": "Fahrzeugwerk Nordböhmen; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN034",
+      "category": "chemical",
+      "name": "BASF Verbundstandort Ludwigshafen",
+      "operator": "BASF",
+      "city": "Ludwigshafen",
+      "country": "DE",
+      "coords": [
+        49.5,
+        8.43
+      ],
+      "trucks_per_day": 1000,
+      "note": "Größter Chemieverbundstandort Europas; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN035",
+      "category": "chemical",
+      "name": "Chemiepark Leverkusen",
+      "operator": "Covestro/Bayer",
+      "city": "Leverkusen",
+      "country": "DE",
+      "coords": [
+        51.03,
+        6.98
+      ],
+      "trucks_per_day": 700,
+      "note": "Chemie- und Pharmastandort Rheinland; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN036",
+      "category": "chemical",
+      "name": "Chemiepark Marl",
+      "operator": "Evonik",
+      "city": "Marl",
+      "country": "DE",
+      "coords": [
+        51.68,
+        7.12
+      ],
+      "trucks_per_day": 600,
+      "note": "Chemiepark Ruhrgebiet; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN037",
+      "category": "chemical",
+      "name": "BASF Antwerpen",
+      "operator": "BASF",
+      "city": "Antwerpen",
+      "country": "BE",
+      "coords": [
+        51.23,
+        4.34
+      ],
+      "trucks_per_day": 700,
+      "note": "Chemiecluster Antwerpen; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN038",
+      "category": "chemical",
+      "name": "Chemiepark Tarragona",
+      "operator": "BASF/Industrie",
+      "city": "Tarragona",
+      "country": "ES",
+      "coords": [
+        41.12,
+        1.24
+      ],
+      "trucks_per_day": 500,
+      "note": "Petrochemie- und Industriecluster Katalonien; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN039",
+      "category": "steel",
+      "name": "thyssenkrupp Steel Duisburg",
+      "operator": "thyssenkrupp",
+      "city": "Duisburg",
+      "country": "DE",
+      "coords": [
+        51.45,
+        6.75
+      ],
+      "trucks_per_day": 1100,
+      "note": "Stahlwerk und Schwergut-/Schrottverkehr; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN040",
+      "category": "steel",
+      "name": "Salzgitter Flachstahl",
+      "operator": "Salzgitter",
+      "city": "Salzgitter",
+      "country": "DE",
+      "coords": [
+        52.16,
+        10.33
+      ],
+      "trucks_per_day": 700,
+      "note": "Stahlstandort Niedersachsen; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN041",
+      "category": "steel",
+      "name": "voestalpine Linz",
+      "operator": "voestalpine",
+      "city": "Linz",
+      "country": "AT",
+      "coords": [
+        48.28,
+        14.29
+      ],
+      "trucks_per_day": 800,
+      "note": "Stahl- und Industriecluster Oberösterreich; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN042",
+      "category": "steel",
+      "name": "ArcelorMittal Fos-sur-Mer",
+      "operator": "ArcelorMittal",
+      "city": "Fos-sur-Mer",
+      "country": "FR",
+      "coords": [
+        43.43,
+        4.9
+      ],
+      "trucks_per_day": 700,
+      "note": "Stahlwerk Provence; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN043",
+      "category": "steel",
+      "name": "Liberty Ostrava",
+      "operator": "Liberty Steel",
+      "city": "Ostrava",
+      "country": "CZ",
+      "coords": [
+        49.85,
+        18.29
+      ],
+      "trucks_per_day": 600,
+      "note": "Stahlwerk Mährisch-Schlesien; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN044",
+      "category": "pharma",
+      "name": "Roche Basel",
+      "operator": "Roche",
+      "city": "Basel",
+      "country": "CH",
+      "coords": [
+        47.56,
+        7.6
+      ],
+      "trucks_per_day": 500,
+      "note": "Pharma-Hauptstandort und Kühlkettenverkehr; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN045",
+      "category": "pharma",
+      "name": "Boehringer Ingelheim",
+      "operator": "Boehringer Ingelheim",
+      "city": "Ingelheim",
+      "country": "DE",
+      "coords": [
+        49.97,
+        8.06
+      ],
+      "trucks_per_day": 400,
+      "note": "Pharma-Standort Rheinhessen; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN046",
+      "category": "pharma",
+      "name": "Novo Nordisk Bagsværd",
+      "operator": "Novo Nordisk",
+      "city": "Bagsværd",
+      "country": "DK",
+      "coords": [
+        55.76,
+        12.45
+      ],
+      "trucks_per_day": 400,
+      "note": "Pharma-/Kühlkettenstandort Kopenhagen; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN047",
+      "category": "electronics",
+      "name": "ASML Veldhoven/Eindhoven",
+      "operator": "ASML",
+      "city": "Veldhoven",
+      "country": "NL",
+      "coords": [
+        51.4,
+        5.45
+      ],
+      "trucks_per_day": 500,
+      "note": "Halbleiter-High-Value-Logistik; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN048",
+      "category": "electronics",
+      "name": "Infineon Dresden",
+      "operator": "Infineon",
+      "city": "Dresden",
+      "country": "DE",
+      "coords": [
+        51.13,
+        13.74
+      ],
+      "trucks_per_day": 400,
+      "note": "Halbleiterwerk und Präzisionslogistik; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN049",
+      "category": "aerospace",
+      "name": "Airbus Toulouse",
+      "operator": "Airbus",
+      "city": "Toulouse",
+      "country": "FR",
+      "coords": [
+        43.6,
+        1.36
+      ],
+      "trucks_per_day": 700,
+      "note": "Flugzeug-Endmontage und Zulieferverkehr; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "id": "GEN050",
+      "category": "aerospace",
+      "name": "Airbus Hamburg Finkenwerder",
+      "operator": "Airbus",
+      "city": "Hamburg",
+      "country": "DE",
+      "coords": [
+        53.54,
+        9.98
+      ],
+      "trucks_per_day": 600,
+      "note": "Flugzeug-Endmontage und Zulieferverkehr; Modellannahme.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    }
+  ]
+}

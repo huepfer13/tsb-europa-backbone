@@ -1,0 +1,945 @@
+[
+  {
+    "id": "GOT",
+    "name": "Port of Gothenburg / Arken",
+    "shortName": "Göteborg",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "12.000 TEU/Tag Basis · 36.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 12000,
+    "max_teu_day": 36000,
+    "connectStage": 10,
+    "country": "SE",
+    "coords": [
+      57.7089,
+      11.9746
+    ],
+    "tier": "expansion",
+    "chapter": "chap_nordic",
+    "role": "Skandinavien-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "STO",
+    "name": "Stockholm Norvik Hamn",
+    "shortName": "Stockholm",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "3.800 TEU/Tag Basis · 16.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 3800,
+    "max_teu_day": 16000,
+    "connectStage": 10,
+    "country": "SE",
+    "coords": [
+      58.91,
+      17.96
+    ],
+    "tier": "expansion",
+    "chapter": "chap_nordic",
+    "role": "Ostsee-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "MAL",
+    "name": "Malmö Kombiterminal",
+    "shortName": "Malmö",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.800 TEU/Tag Basis · 14.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1800,
+    "max_teu_day": 14000,
+    "connectStage": 10,
+    "country": "SE",
+    "coords": [
+      55.605,
+      13.003
+    ],
+    "tier": "expansion",
+    "chapter": "chap_nordic",
+    "role": "Süd-Schweden-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "OSL",
+    "name": "Alnabru Terminal Oslo",
+    "shortName": "Oslo",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.900 TEU/Tag Basis · 13.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1900,
+    "max_teu_day": 13000,
+    "connectStage": 10,
+    "country": "NO",
+    "coords": [
+      59.939,
+      10.815
+    ],
+    "tier": "expansion",
+    "chapter": "chap_nordic",
+    "role": "Norwegen-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "AAR",
+    "name": "Aarhus Havn",
+    "shortName": "Aarhus",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "2.200 TEU/Tag Basis · 14.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 2200,
+    "max_teu_day": 14000,
+    "connectStage": 10,
+    "country": "DK",
+    "coords": [
+      56.151,
+      10.218
+    ],
+    "tier": "expansion",
+    "chapter": "chap_nordic",
+    "role": "Dänemark-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "HEL",
+    "name": "Helsinki Vuosaari Harbour",
+    "shortName": "Helsinki",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "4.800 TEU/Tag Basis · 20.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 4800,
+    "max_teu_day": 20000,
+    "connectStage": 10,
+    "country": "FI",
+    "coords": [
+      60.209,
+      25.174
+    ],
+    "tier": "expansion",
+    "chapter": "chap_nordic",
+    "role": "Finnland-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "TMP",
+    "name": "Tampere Intermodal Hub",
+    "shortName": "Tampere",
+    "terminalType": "kv_bahnhof",
+    "pressure": 2,
+    "capacityText": "900 TEU/Tag Basis · 8.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 900,
+    "max_teu_day": 8000,
+    "connectStage": 10,
+    "country": "FI",
+    "coords": [
+      61.498,
+      23.761
+    ],
+    "tier": "expansion",
+    "chapter": "chap_nordic",
+    "role": "Finnland-Binnen-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "TLL",
+    "name": "Muuga Harbour Tallinn",
+    "shortName": "Tallinn",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "2.000 TEU/Tag Basis · 13.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 2000,
+    "max_teu_day": 13000,
+    "connectStage": 10,
+    "country": "EE",
+    "coords": [
+      59.493,
+      24.955
+    ],
+    "tier": "expansion",
+    "chapter": "chap_baltic",
+    "role": "Baltikum-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_rail_baltica_2026",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "RIX",
+    "name": "Riga / Salaspils Intermodal",
+    "shortName": "Riga",
+    "terminalType": "seehafen",
+    "pressure": 2,
+    "capacityText": "1.400 TEU/Tag Basis · 10.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1400,
+    "max_teu_day": 10000,
+    "connectStage": 10,
+    "country": "LV",
+    "coords": [
+      56.9,
+      24.4
+    ],
+    "tier": "expansion",
+    "chapter": "chap_baltic",
+    "role": "Baltikum-KV",
+    "source_ids": [
+      "src_15",
+      "src_rail_baltica_2026",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "KLA",
+    "name": "Klaipėda Port",
+    "shortName": "Klaipėda",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "2.800 TEU/Tag Basis · 15.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 2800,
+    "max_teu_day": 15000,
+    "connectStage": 10,
+    "country": "LT",
+    "coords": [
+      55.703,
+      21.135
+    ],
+    "tier": "expansion",
+    "chapter": "chap_baltic",
+    "role": "Ostsee-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "KAU",
+    "name": "Kaunas Intermodal Terminal",
+    "shortName": "Kaunas",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.200 TEU/Tag Basis · 11.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1200,
+    "max_teu_day": 11000,
+    "connectStage": 10,
+    "country": "LT",
+    "coords": [
+      54.898,
+      23.904
+    ],
+    "tier": "expansion",
+    "chapter": "chap_baltic",
+    "role": "Rail-Baltica-Knoten",
+    "source_ids": [
+      "src_15",
+      "src_rail_baltica_2026",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "LON",
+    "name": "DP World London Gateway",
+    "shortName": "London",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "6.500 TEU/Tag Basis · 30.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 6500,
+    "max_teu_day": 30000,
+    "connectStage": 10,
+    "country": "UK",
+    "coords": [
+      51.507,
+      0.488
+    ],
+    "tier": "expansion",
+    "chapter": "chap_british",
+    "role": "Nordsee-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "FXT",
+    "name": "Port of Felixstowe",
+    "shortName": "Felixstowe",
+    "terminalType": "seehafen",
+    "pressure": 4,
+    "capacityText": "7.200 TEU/Tag Basis · 32.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 7200,
+    "max_teu_day": 32000,
+    "connectStage": 10,
+    "country": "UK",
+    "coords": [
+      51.96,
+      1.351
+    ],
+    "tier": "expansion",
+    "chapter": "chap_british",
+    "role": "Nordsee-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "DUB",
+    "name": "Dublin Port",
+    "shortName": "Dublin",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "2.600 TEU/Tag Basis · 13.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 2600,
+    "max_teu_day": 13000,
+    "connectStage": 10,
+    "country": "IE",
+    "coords": [
+      53.348,
+      -6.224
+    ],
+    "tier": "expansion",
+    "chapter": "chap_british",
+    "role": "Irischer See-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SIN",
+    "name": "Porto de Sines",
+    "shortName": "Sines",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "4.200 TEU/Tag Basis · 22.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 4200,
+    "max_teu_day": 22000,
+    "connectStage": 10,
+    "country": "PT",
+    "coords": [
+      37.955,
+      -8.871
+    ],
+    "tier": "expansion",
+    "chapter": "chap_iberia_atlantic",
+    "role": "Atlantik-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "LEI",
+    "name": "Porto de Leixões",
+    "shortName": "Leixões",
+    "terminalType": "seehafen",
+    "pressure": 2,
+    "capacityText": "1.700 TEU/Tag Basis · 11.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1700,
+    "max_teu_day": 11000,
+    "connectStage": 10,
+    "country": "PT",
+    "coords": [
+      41.186,
+      -8.707
+    ],
+    "tier": "expansion",
+    "chapter": "chap_iberia_atlantic",
+    "role": "Nordportugal-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "BIL",
+    "name": "Port of Bilbao",
+    "shortName": "Bilbao",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "2.400 TEU/Tag Basis · 13.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 2400,
+    "max_teu_day": 13000,
+    "connectStage": 10,
+    "country": "ES",
+    "coords": [
+      43.365,
+      -3.082
+    ],
+    "tier": "expansion",
+    "chapter": "chap_iberia_atlantic",
+    "role": "Biskaya-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "ZAZ",
+    "name": "Zaragoza Plaza",
+    "shortName": "Zaragoza",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.600 TEU/Tag Basis · 14.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1600,
+    "max_teu_day": 14000,
+    "connectStage": 10,
+    "country": "ES",
+    "coords": [
+      41.655,
+      -0.877
+    ],
+    "tier": "expansion",
+    "chapter": "chap_iberia_atlantic",
+    "role": "Iberien-Binnen-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "LUX",
+    "name": "Bettembourg Intermodal",
+    "shortName": "Bettembourg",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.300 TEU/Tag Basis · 10.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1300,
+    "max_teu_day": 10000,
+    "connectStage": 10,
+    "country": "LU",
+    "coords": [
+      49.515,
+      6.103
+    ],
+    "tier": "expansion",
+    "chapter": "chap_iberia_atlantic",
+    "role": "Luxemburg-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "LEH",
+    "name": "Port du Havre",
+    "shortName": "Le Havre",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "3.500 TEU/Tag Basis · 18.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 3500,
+    "max_teu_day": 18000,
+    "connectStage": 10,
+    "country": "FR",
+    "coords": [
+      49.493,
+      0.108
+    ],
+    "tier": "expansion",
+    "chapter": "chap_iberia_atlantic",
+    "role": "Ärmelkanal-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "BOR",
+    "name": "Bordeaux Bassens",
+    "shortName": "Bordeaux",
+    "terminalType": "binnenhafen",
+    "pressure": 2,
+    "capacityText": "900 TEU/Tag Basis · 7.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 900,
+    "max_teu_day": 7500,
+    "connectStage": 10,
+    "country": "FR",
+    "coords": [
+      44.903,
+      -0.546
+    ],
+    "tier": "expansion",
+    "chapter": "chap_iberia_atlantic",
+    "role": "Atlantik-Binnenhafen",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "KOP",
+    "name": "Luka Koper",
+    "shortName": "Koper",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "2.800 TEU/Tag Basis · 16.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 2800,
+    "max_teu_day": 16000,
+    "connectStage": 10,
+    "country": "SI",
+    "coords": [
+      45.549,
+      13.73
+    ],
+    "tier": "expansion",
+    "chapter": "chap_adria_balkan",
+    "role": "Adria-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "RJK",
+    "name": "Luka Rijeka",
+    "shortName": "Rijeka",
+    "terminalType": "seehafen",
+    "pressure": 2,
+    "capacityText": "1.400 TEU/Tag Basis · 10.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1400,
+    "max_teu_day": 10000,
+    "connectStage": 10,
+    "country": "HR",
+    "coords": [
+      45.327,
+      14.442
+    ],
+    "tier": "expansion",
+    "chapter": "chap_adria_balkan",
+    "role": "Adria-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "ZAG",
+    "name": "Zagreb Vrapče Terminal",
+    "shortName": "Zagreb",
+    "terminalType": "kv_bahnhof",
+    "pressure": 2,
+    "capacityText": "1.000 TEU/Tag Basis · 8.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1000,
+    "max_teu_day": 8000,
+    "connectStage": 10,
+    "country": "HR",
+    "coords": [
+      45.814,
+      15.964
+    ],
+    "tier": "expansion",
+    "chapter": "chap_adria_balkan",
+    "role": "Kroatien-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SAR",
+    "name": "Sarajevo Intermodal",
+    "shortName": "Sarajevo",
+    "terminalType": "kv_bahnhof",
+    "pressure": 1,
+    "capacityText": "350 TEU/Tag Basis · 4.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 350,
+    "max_teu_day": 4000,
+    "connectStage": 10,
+    "country": "BA",
+    "coords": [
+      43.856,
+      18.413
+    ],
+    "tier": "expansion",
+    "chapter": "chap_adria_balkan",
+    "role": "Westbalkan-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "BAR",
+    "name": "Port of Bar",
+    "shortName": "Bar",
+    "terminalType": "seehafen",
+    "pressure": 1,
+    "capacityText": "450 TEU/Tag Basis · 4.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 450,
+    "max_teu_day": 4500,
+    "connectStage": 10,
+    "country": "ME",
+    "coords": [
+      42.094,
+      19.091
+    ],
+    "tier": "expansion",
+    "chapter": "chap_adria_balkan",
+    "role": "Montenegro-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "SKP",
+    "name": "Skopje Intermodal",
+    "shortName": "Skopje",
+    "terminalType": "kv_bahnhof",
+    "pressure": 1,
+    "capacityText": "500 TEU/Tag Basis · 5.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 500,
+    "max_teu_day": 5000,
+    "connectStage": 10,
+    "country": "MK",
+    "coords": [
+      41.998,
+      21.431
+    ],
+    "tier": "expansion",
+    "chapter": "chap_adria_balkan",
+    "role": "Nordmazedonien-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "DUR",
+    "name": "Port of Durrës",
+    "shortName": "Durrës",
+    "terminalType": "seehafen",
+    "pressure": 1,
+    "capacityText": "650 TEU/Tag Basis · 6.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 650,
+    "max_teu_day": 6500,
+    "connectStage": 10,
+    "country": "AL",
+    "coords": [
+      41.312,
+      19.454
+    ],
+    "tier": "expansion",
+    "chapter": "chap_adria_balkan",
+    "role": "Albanien-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "THE",
+    "name": "Port of Thessaloniki",
+    "shortName": "Thessaloniki",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "2.100 TEU/Tag Basis · 14.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 2100,
+    "max_teu_day": 14000,
+    "connectStage": 10,
+    "country": "GR",
+    "coords": [
+      40.64,
+      22.944
+    ],
+    "tier": "expansion",
+    "chapter": "chap_adria_balkan",
+    "role": "Ägäis-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "BRI",
+    "name": "Porto di Bari",
+    "shortName": "Bari",
+    "terminalType": "seehafen",
+    "pressure": 2,
+    "capacityText": "1.200 TEU/Tag Basis · 10.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1200,
+    "max_teu_day": 10000,
+    "connectStage": 10,
+    "country": "IT",
+    "coords": [
+      41.118,
+      16.872
+    ],
+    "tier": "expansion",
+    "chapter": "chap_adria_balkan",
+    "role": "Adria-Fährengateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "PAL",
+    "name": "Porto di Palermo",
+    "shortName": "Palermo",
+    "terminalType": "seehafen",
+    "pressure": 2,
+    "capacityText": "850 TEU/Tag Basis · 7.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 850,
+    "max_teu_day": 7500,
+    "connectStage": 10,
+    "country": "IT",
+    "coords": [
+      38.132,
+      13.361
+    ],
+    "tier": "expansion",
+    "chapter": "chap_adria_balkan",
+    "role": "Sizilien-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "KYI",
+    "name": "Kyiv Lisky Terminal",
+    "shortName": "Kyiv",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.300 TEU/Tag Basis · 12.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1300,
+    "max_teu_day": 12000,
+    "connectStage": 10,
+    "country": "UA",
+    "coords": [
+      50.45,
+      30.523
+    ],
+    "tier": "expansion",
+    "chapter": "chap_east",
+    "role": "Ukraine-KV",
+    "source_ids": [
+      "src_15",
+      "src_jaspers_eib_ua_md_2023",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "LVV",
+    "name": "Lviv Sknyliv Terminal",
+    "shortName": "Lviv",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "900 TEU/Tag Basis · 9.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 900,
+    "max_teu_day": 9000,
+    "connectStage": 10,
+    "country": "UA",
+    "coords": [
+      49.839,
+      24.029
+    ],
+    "tier": "expansion",
+    "chapter": "chap_east",
+    "role": "Grenzknoten Westukraine",
+    "source_ids": [
+      "src_15",
+      "src_jaspers_eib_ua_md_2023",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "ODS",
+    "name": "Odesa Pivdennyi Gateway",
+    "shortName": "Odesa",
+    "terminalType": "seehafen",
+    "pressure": 3,
+    "capacityText": "1.800 TEU/Tag Basis · 14.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1800,
+    "max_teu_day": 14000,
+    "connectStage": 10,
+    "country": "UA",
+    "coords": [
+      46.482,
+      30.733
+    ],
+    "tier": "expansion",
+    "chapter": "chap_east",
+    "role": "Schwarzmeer-Gateway",
+    "source_ids": [
+      "src_15",
+      "src_jaspers_eib_ua_md_2023",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "CHI",
+    "name": "Chișinău Intermodal",
+    "shortName": "Chișinău",
+    "terminalType": "kv_bahnhof",
+    "pressure": 1,
+    "capacityText": "400 TEU/Tag Basis · 4.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 400,
+    "max_teu_day": 4500,
+    "connectStage": 10,
+    "country": "MD",
+    "coords": [
+      46.975,
+      28.863
+    ],
+    "tier": "expansion",
+    "chapter": "chap_east",
+    "role": "Moldau-KV",
+    "source_ids": [
+      "src_15",
+      "src_jaspers_eib_ua_md_2023",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "CLJ",
+    "name": "Cluj-Napoca Intermodal",
+    "shortName": "Cluj",
+    "terminalType": "kv_bahnhof",
+    "pressure": 2,
+    "capacityText": "650 TEU/Tag Basis · 6.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 650,
+    "max_teu_day": 6000,
+    "connectStage": 10,
+    "country": "RO",
+    "coords": [
+      46.771,
+      23.6
+    ],
+    "tier": "expansion",
+    "chapter": "chap_east",
+    "role": "Siebenbürgen-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "KOS",
+    "name": "Košice Intermodal Terminal",
+    "shortName": "Košice",
+    "terminalType": "kv_bahnhof",
+    "pressure": 2,
+    "capacityText": "650 TEU/Tag Basis · 6.500 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 650,
+    "max_teu_day": 6500,
+    "connectStage": 10,
+    "country": "SK",
+    "coords": [
+      48.72,
+      21.258
+    ],
+    "tier": "expansion",
+    "chapter": "chap_east",
+    "role": "Ostslowakei-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "DEB",
+    "name": "Debrecen Intermodal",
+    "shortName": "Debrecen",
+    "terminalType": "kv_bahnhof",
+    "pressure": 2,
+    "capacityText": "550 TEU/Tag Basis · 6.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 550,
+    "max_teu_day": 6000,
+    "connectStage": 10,
+    "country": "HU",
+    "coords": [
+      47.531,
+      21.627
+    ],
+    "tier": "expansion",
+    "chapter": "chap_east",
+    "role": "Ostungarn-KV",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  },
+  {
+    "id": "IST",
+    "name": "Halkalı Terminal Istanbul",
+    "shortName": "Istanbul",
+    "terminalType": "kv_bahnhof",
+    "pressure": 3,
+    "capacityText": "1.700 TEU/Tag Basis · 14.000 TEU/Tag max [Modellannahme]",
+    "baseline_teu_day": 1700,
+    "max_teu_day": 14000,
+    "connectStage": 10,
+    "country": "TR",
+    "coords": [
+      41.047,
+      28.784
+    ],
+    "tier": "expansion",
+    "chapter": "chap_east",
+    "role": "Europäischer Türkei-Knoten",
+    "source_ids": [
+      "src_15",
+      "src_tent_reg_2024_1679"
+    ],
+    "curated_model_assumption": true
+  }
+]

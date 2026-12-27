@@ -121,6 +121,11 @@
     .campaign-event.event-trust_dividend{border-color:#b9e3c5;background:#f0fdf4;color:#166534}
     .campaign-event strong{display:block;font-size:13px;margin-bottom:2px}
     .campaign-event p{margin:0}
+    .campaign-event.event-event_choice{display:block}
+    .campaign-event-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+    .campaign-event-choice-btn{padding:11px 12px;background:#fff;border-color:#f2d28b;color:#4b3504}
+    .campaign-event-choice-btn strong{color:#4b3504}
+    .campaign-event-choice-btn .campaign-option-body span{color:#6b4705}
     .campaign-round-panel{background:#fff;border:1px solid var(--gm-line);border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 10px 28px rgba(7,27,24,.05)}
     .campaign-round-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
     .campaign-round-counter{display:inline-block;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gm-accent);margin-bottom:5px}
@@ -216,6 +221,33 @@
     .campaign-stakeholder-card small,.campaign-stakeholder-split p{margin:0;font-size:12px;line-height:1.5;color:#48635e}
     .campaign-stakeholder-split p+p{margin-top:3px}
     .campaign-liquidity-warning{margin-top:10px;padding:10px 12px;border-radius:11px;border:1px solid #f3b4b4;background:#fef2f2;color:#8f1d1d;font-size:13px;font-weight:700;line-height:1.45}
+    .campaign-operational-panel{background:#fff;border:1px solid var(--gm-line);border-radius:18px;padding:16px 18px;margin:0 0 16px;box-shadow:0 10px 28px rgba(7,27,24,.05)}
+    .campaign-operational-panel h2{margin:0 0 10px;font:850 20px/1.2 system-ui,sans-serif;color:var(--gm-ink)}
+    .campaign-operational-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .campaign-operational-control{display:flex;flex-direction:column;gap:5px;background:var(--gm-soft);border:1px solid #e0eae7;border-radius:12px;padding:12px 13px;min-width:0}
+    .campaign-operational-control label{display:flex;justify-content:space-between;gap:8px;align-items:center;font:750 12.5px/1.35 system-ui,sans-serif;color:#36534e}
+    .campaign-operational-control input[type=range]{width:100%;accent-color:var(--gm-accent)}
+    .campaign-operational-control input[type=text]{border:1px solid #cbd9d6;border-radius:8px;padding:6px 8px;font:700 13px/1.3 system-ui,sans-serif;color:var(--gm-ink);width:100%;box-sizing:border-box}
+    .campaign-operational-control small{font-size:11.5px;line-height:1.45;color:#526b66}
+    .campaign-build-controls{display:flex;flex-direction:column;gap:7px;margin-top:9px;padding-top:9px;border-top:1px solid #dfeae7}
+    .campaign-build-control-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .campaign-build-control-row>span{font:750 11px/1.3 system-ui,sans-serif;color:#526b66;text-transform:uppercase;letter-spacing:.04em}
+    .campaign-pace-btn{border:1px solid #cbd9d6;background:#fff;color:var(--gm-ink);border-radius:999px;padding:4px 9px;font:700 11.5px/1.2 system-ui,sans-serif;cursor:pointer}
+    .campaign-pace-btn.is-active{border-color:var(--gm-accent);background:#e6f5f2;color:#0f4f49}
+    .campaign-financing-select{border:1px solid #cbd9d6;border-radius:8px;padding:4px 7px;background:#fff;color:var(--gm-ink);font:700 12px/1.3 system-ui,sans-serif}
+    .campaign-cost-panel{background:#fff;border:1px solid var(--gm-line);border-radius:18px;padding:16px 18px;margin:0 0 16px;box-shadow:0 10px 28px rgba(7,27,24,.05)}
+    .campaign-cost-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+    .campaign-cost-head h2{margin:2px 0 4px;font:850 20px/1.2 system-ui,sans-serif;color:var(--gm-ink)}
+    .campaign-cost-sub{margin:0;font-size:12.5px;line-height:1.5;color:#526b66;max-width:820px}
+    .campaign-cost-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;font-weight:700;color:#48635e}
+    .campaign-cost-legend span{display:inline-flex;align-items:center;gap:6px}
+    .campaign-cost-swatch{display:inline-block;width:22px;height:0;border-top:3px solid #0f766e;border-radius:2px}
+    .campaign-cost-swatch.forecast{border-top:3px dashed #d97706}
+    .campaign-cost-chart-wrap{margin-top:8px;border:1px solid #e0eae7;border-radius:12px;background:var(--gm-soft);padding:8px 8px 4px}
+    .campaign-cost-chart{display:block;width:100%;height:auto;max-height:290px;overflow:visible}
+    .campaign-cost-chart text{font-family:system-ui,sans-serif}
+    .campaign-cost-summary{margin:8px 0 0;font-size:12px;line-height:1.5;color:#48635e}
+    .campaign-cost-empty{margin:6px 0 4px;padding:14px 12px;border:1px dashed #cfe0dc;border-radius:10px;background:var(--gm-soft);font-size:12.5px;line-height:1.5;color:#526b66}
     .campaign-builds-panel,.campaign-buyback-panel{background:#fff;border:1px solid var(--gm-line);border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 8px 22px rgba(7,27,24,.04)}
     .campaign-active-builds,.campaign-buyback-list{display:flex;flex-direction:column;gap:9px}
     .campaign-build-item,.campaign-buyback-item{background:var(--gm-soft);border:1px solid #dfeae7;border-radius:11px;padding:10px 12px}
@@ -241,8 +273,88 @@
     .campaign-option-meta{display:block;font-size:11.5px;line-height:1.45;color:#5a716d}
     .campaign-option-status{display:inline-block;margin-top:4px;font:800 10.5px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#526b66}
     @media (prefers-reduced-motion:reduce){.map-layer.building .map-route{animation:none}}
+
+    /* v2.2: Europa 100-Hub-Erweiterung */
+    .europe-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0}
+    .europe-kpi{background:#fff;border:1px solid var(--gm-line);border-radius:14px;padding:12px 13px;box-shadow:0 8px 20px rgba(7,27,24,.04)}
+    .europe-kpi span{display:block;font:750 11px/1.35 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#526b66;margin-bottom:4px}
+    .europe-kpi strong{display:block;font:850 20px/1.2 system-ui,sans-serif;color:var(--gm-ink)}
+    .europe-panel{background:#fff;border:1px solid var(--gm-line);border-radius:18px;padding:16px 18px;margin:0 0 16px;box-shadow:0 10px 28px rgba(7,27,24,.05)}
+    .europe-panel h2{margin:0 0 10px;font:850 20px/1.2 system-ui,sans-serif;color:var(--gm-ink)}
+    .europe-map-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+    .europe-map-head h2{margin:2px 0 0}
+    .europe-chapter-select{display:flex;flex-direction:column;gap:4px;font:750 12px/1.3 system-ui,sans-serif;color:#45605b}
+    .europe-chapter-select select{border:1px solid #cbd9d6;border-radius:10px;padding:7px 10px;background:#fff;color:var(--gm-ink);font:700 13px/1.3 system-ui,sans-serif}
+    .europe-map{display:block;width:100%;height:auto;border-radius:14px;background:radial-gradient(circle at 20% 20%,#f8fcfb 0,#eef6f4 55%,#e7f1ef 100%);border:1px solid #d8e6e3}
+    .europe-map text{font-family:system-ui,sans-serif}
+    .europe-route-path{fill:none;stroke:#a9c2bd;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.55;cursor:pointer;transition:stroke .2s ease,stroke-width .2s ease,opacity .2s ease}
+    .europe-route-path.sea{stroke-dasharray:5 5}
+    .europe-route-path.verdict-prioritize{stroke:#4d9b7c;opacity:.78}
+    .europe-route-path.verdict-conditional{stroke:#c08a3e;opacity:.62}
+    .europe-route-path.verdict-not_prioritized{stroke:#9fb0b5;opacity:.42}
+    .europe-route-path.is-selected{stroke:#0f766e;stroke-width:4.6;opacity:1;filter:drop-shadow(0 0 4px rgba(15,118,110,.35))}
+    .europe-route-path.verdict-prioritize.is-selected{stroke:#0f766e}
+    .europe-route-path.is-dimmed{opacity:.14;stroke-width:1.8}
+    .europe-hub{fill:#f7fbfa;stroke:#0b6bcb;stroke-width:1.8}
+    .europe-hub.core{stroke:#0f766e;fill:#e8f5f1}
+    .europe-hub.is-connected{fill:#0f766e;stroke:#fff;stroke-width:2}
+    .europe-hub.is-connected.core{fill:#0f766e}
+    .europe-hub.is-selected-endpoint{fill:#d97706;stroke:#fff;stroke-width:2.4}
+    .europe-hub.is-backpressure{fill:#dc2626;stroke:#fff;stroke-width:2.4}
+    .europe-forced-path{fill:none;stroke:#dc2626;stroke-width:1.9;stroke-dasharray:4 5;opacity:.36;pointer-events:none}
+    .europe-forced-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-height:320px}
+    .europe-forced-item{border-left:4px solid #dc2626}
+    .europe-hub-label{font-size:8.5px;font-weight:750;fill:#385953;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:#f2f8f6;stroke-width:2.6}
+    .europe-map-hint{font-size:10px;fill:#6b817c;font-weight:700}
+    .europe-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;font-weight:700;color:#48635e}
+    .europe-legend span{display:inline-flex;align-items:center;gap:6px}
+    .europe-swatch{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #0b6bcb;background:#eef6f4}
+    .europe-swatch.core{border-color:#0f766e;background:#0f766e}
+    .europe-swatch.connected{border-color:#fff;background:#0f766e;box-shadow:0 0 0 1px #0f766e}
+    .europe-swatch.forwarder{border-color:#6d28d9;background:#ede9fe}
+    .europe-swatch.top100{border-color:#b45309;background:#fef3c7}
+    .europe-swatch.support{border-color:#0891b2;background:#cffafe}
+    .europe-swatch.mega{border-color:#be123c;background:#ffe4e6}
+    .europe-hub.top100{stroke:#b45309;stroke-width:2.2}
+    .europe-hub.support{stroke:#0891b2;stroke-width:2;stroke-dasharray:2.2 1.8}
+    .europe-hub.mega{stroke:#be123c;stroke-width:2.4}
+    .europe-hub.generator-pressure{stroke:#dc2626}
+    .europe-layer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+    .europe-layer-box{border:1px solid #dfeae7;border-radius:13px;background:var(--gm-soft);padding:11px 12px;min-width:0}
+    .europe-layer-box h3{margin:0 0 7px;font:800 13px/1.35 system-ui,sans-serif;color:var(--gm-ink)}
+    .europe-layer-list{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow:auto;padding-right:3px}
+    .europe-layer-item{border:1px solid #e0eae7;border-radius:9px;background:#fff;padding:7px 8px;font-size:11.5px;line-height:1.4;color:#36534e}
+    .europe-layer-item strong{display:block;font-size:12px;color:var(--gm-ink);margin-bottom:2px}
+    .europe-layer-item small{display:block;font-size:11px;line-height:1.4;color:#5a716d}
+    .europe-swatch.line{width:24px;height:0;border-radius:2px;border:0;border-top:3px solid #0f766e;background:transparent}
+    .europe-swatch.line.prioritize{border-top-color:#4d9b7c}
+    .europe-swatch.line.conditional{border-top-color:#c08a3e}
+    .europe-swatch.line.low{border-top-color:#9fb0b5}
+    .europe-controls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+    .europe-status{margin:5px 0;font-size:13px;line-height:1.55;color:#36534e}
+    .europe-route-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+    .europe-route-card{display:flex;flex-direction:column;gap:5px;text-align:left;width:100%;border:1.5px solid #d5e2df;border-left-width:5px;border-radius:14px;padding:12px 13px;background:#fbfdfc;color:var(--gm-ink);font:inherit;cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease,background .15s ease}
+    .europe-route-card:hover{border-color:var(--gm-accent);background:#fff;transform:translateY(-1px);box-shadow:0 8px 20px rgba(15,118,110,.10)}
+    .europe-route-card:focus-visible{outline:3px solid var(--gm-accent);outline-offset:2px}
+    .europe-route-card.verdict-prioritize{border-left-color:#15803d}
+    .europe-route-card.verdict-conditional{border-left-color:#d97706}
+    .europe-route-card.verdict-not_prioritized{border-left-color:#9fb0b5}
+    .europe-route-card.is-selected{background:#ecfdf5;border-color:#0f766e;box-shadow:0 8px 22px rgba(15,118,110,.16)}
+    .europe-route-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+    .europe-route-name{font:800 14px/1.35 system-ui,sans-serif;color:var(--gm-ink)}
+    .europe-route-badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+    .europe-badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 7px;font:800 10px/1.3 system-ui,sans-serif;letter-spacing:.02em;border:1px solid #cfe0dc;background:#f4f8f7;color:#48635e;white-space:nowrap}
+    .europe-badge.prioritize{border-color:#b9e3c5;background:#f0fdf4;color:#166534}
+    .europe-badge.conditional{border-color:#f2d28b;background:#fffbeb;color:#854d0e}
+    .europe-badge.not_prioritized{border-color:#d6e2df;background:#f7fbfa;color:#526b66}
+    .europe-badge.sea{border-color:#b9d9f5;background:#eff8ff;color:#075985}
+    .europe-route-meta{font-size:12px;line-height:1.45;color:#526b66}
+    .europe-route-state{font:800 10.5px/1.3 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#0f4f49}
+    .europe-warning{padding:8px 10px;border:1px solid #f2d28b;border-radius:9px;background:#fffbeb;color:#854d0e;font-weight:700}
+    .europe-empty{margin:0;padding:14px;border:1px dashed #cfe0dc;border-radius:12px;background:var(--gm-soft);font-size:13px;color:#526b66}
   </style>
   <script src="js/economics.js"></script>
+  <script src="js/simulation.js"></script>
 </head>
 <body>
   <main class="game-shell">
@@ -265,6 +377,7 @@
     <nav class="mode-tabs" role="tablist" aria-label="Spielmodus" data-i18n-label="game_mode_tabs_aria">
       <button type="button" class="mode-tab" id="tabCampaign" role="tab" aria-selected="true" aria-controls="campaignMode" data-mode="campaign" data-i18n="game_tab_campaign">Kampagne: Baulos für Baulos</button>
       <button type="button" class="mode-tab" id="tabLab" role="tab" aria-selected="false" aria-controls="labMode" data-mode="lab" data-i18n="game_tab_lab">Strategie-Labor (576 Pfade · Wissenschaft)</button>
+      <button type="button" class="mode-tab" id="tabEurope" role="tab" aria-selected="false" aria-controls="europeMode" data-mode="europe" data-i18n="game_tab_europe">Europa-Netz · 195 Hubs</button>
     </nav>
 
     <!-- ===================== KAMPAGNE: NETZWERK-AUFBAUSPIEL ===================== -->
@@ -330,9 +443,48 @@
         <div class="campaign-liquidity-warning" id="campaignLiquidityWarning" role="alert" hidden></div>
       </section>
 
+      <section class="campaign-operational-panel" id="campaignOperationalPanel" aria-labelledby="campaignOperationalTitle">
+        <h2 id="campaignOperationalTitle" data-i18n="campaign_operational_title">Tarif, Bautempo &amp; Finanzierung</h2>
+        <div class="campaign-operational-grid">
+          <div class="campaign-operational-control">
+            <label for="campaignTariff"><span data-i18n="campaign_operational_tariff_label">Slot-Tarif</span> <output id="campaignTariffOut">26,0 ct/km</output></label>
+            <input type="range" id="campaignTariff" min="20" max="35" step="0.5" value="26" />
+            <small data-i18n="campaign_operational_tariff_hint">20–35 ct/km: niedriger Tarif verlagert mehr LKW (Rückhalt/CO₂), hoher Tarif schont die Kasse und erhöht den Rückstau auf der Straße.</small>
+          </div>
+          <div class="campaign-operational-control">
+            <label><input type="checkbox" id="campaignDynamicToggle" /> <span data-i18n="campaign_operational_dynamic_label">Dynamische Welt (deterministisch mit Seed)</span></label>
+            <label for="campaignSeedInput"><span data-i18n="campaign_operational_seed_label">Seed</span></label>
+            <input type="text" id="campaignSeedInput" value="2027" inputmode="numeric" pattern="[0-9A-Za-z_-]*" />
+            <small data-i18n="campaign_operational_dynamic_hint">Aktiviert datengetriebene Ereigniskarten aus data/campaign_events.json; gleicher Seed ergibt denselben Verlauf.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="campaign-cost-panel" id="campaignCostPanel" aria-labelledby="campaignCostTitle">
+        <div class="campaign-cost-head">
+          <div>
+            <span class="section-kicker" data-i18n="campaign_cost_chart_kicker">Quartalsplanung</span>
+            <h2 id="campaignCostTitle" data-i18n="campaign_cost_chart_title">Kostenverlauf &amp; Prognose</h2>
+            <p class="campaign-cost-sub" data-i18n="campaign_cost_chart_sub">Kosten je Quartal: tatsächlich abgerechnet und Prognose der laufenden Projekte (ohne neue Baustarts), in Mio. €.</p>
+          </div>
+          <div class="campaign-cost-legend" aria-hidden="true">
+            <span><i class="campaign-cost-swatch"></i><span data-i18n="campaign_cost_chart_actual">Tatsächlich</span></span>
+            <span><i class="campaign-cost-swatch forecast"></i><span data-i18n="campaign_cost_chart_forecast">Prognose</span></span>
+          </div>
+        </div>
+        <div class="campaign-cost-chart-wrap">
+          <svg id="campaignCostChart" class="campaign-cost-chart" viewBox="0 0 720 250" role="img" aria-labelledby="campaignCostChartTitle campaignCostChartDesc">
+            <title id="campaignCostChartTitle" data-i18n="campaign_cost_chart_title">Kostenverlauf &amp; Prognose</title>
+            <desc id="campaignCostChartDesc" data-i18n="campaign_cost_chart_desc">Liniendiagramm der tatsächlichen Kosten je Quartal und der Prognose für die nächsten Quartale.</desc>
+          </svg>
+        </div>
+        <p class="campaign-cost-empty" id="campaignCostEmpty" data-i18n="campaign_cost_chart_empty" hidden>Noch keine Kosten – starte ein Baulos, um den Verlauf und die Prognose zu sehen.</p>
+        <p class="campaign-cost-summary" id="campaignCostSummary"></p>
+      </section>
+
       <div class="campaign-cockpit" id="campaignCockpit" aria-live="polite">
         <article class="campaign-card tone-mid" id="campaignCardBalance">
-          <div class="campaign-card-head"><span class="campaign-card-dot"></span><span data-i18n="campaign_cockpit_balance_label">Gesamtbilanz fürs Land</span></div>
+          <div class="campaign-card-head"><span class="campaign-card-dot"></span><span data-i18n="campaign_cockpit_balance_label">Programmbilanz der Ausbaustufen</span></div>
           <strong class="campaign-card-value" id="campaignBalanceValue">–</strong>
           <p class="campaign-card-sub" id="campaignBalanceSub"></p>
           <div class="campaign-meter"><span id="campaignBalanceBar"></span></div>
@@ -354,6 +506,12 @@
           <strong class="campaign-card-value" id="campaignSupportValue">–</strong>
           <p class="campaign-card-sub" id="campaignSupportSub"></p>
           <div class="campaign-meter"><span id="campaignSupportBar"></span></div>
+        </article>
+        <article class="campaign-card tone-mid" id="campaignCardCo2">
+          <div class="campaign-card-head"><span class="campaign-card-dot"></span><span data-i18n="campaign_cockpit_co2_label">CO₂-Bilanz 2050</span></div>
+          <strong class="campaign-card-value" id="campaignCo2Value">–</strong>
+          <p class="campaign-card-sub" id="campaignCo2Sub"></p>
+          <div class="campaign-meter"><span id="campaignCo2Bar"></span></div>
         </article>
       </div>
 
@@ -515,10 +673,11 @@
         <h2 id="campaignFinalVerdict">–</h2>
         <p id="campaignFinalText" class="campaign-final-text"></p>
         <div class="campaign-final-stats">
-          <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_balance">Gesamtbilanz fürs Land</span><strong id="campaignFinalBalance">–</strong></div>
+          <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_balance">Programmbilanz der Ausbaustufen</span><strong id="campaignFinalBalance">–</strong></div>
           <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_share">Staatlicher Anteil</span><strong id="campaignFinalShare">–</strong></div>
           <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_trucks">LKW von der Straße</span><strong id="campaignFinalTrucks">–</strong></div>
           <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_support">Rückhalt</span><strong id="campaignFinalSupport">–</strong></div>
+          <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_co2">CO₂-Bilanz 2050</span><strong id="campaignFinalCo2">–</strong></div>
         </div>
         <div class="campaign-final-path">
           <span class="campaign-final-path-label" data-i18n="campaign_final_path_label">Deine Ausbaureihenfolge</span>
@@ -534,6 +693,103 @@
       </section>
 
       <p class="campaign-footnote" data-i18n="campaign_footnote">Die Kampagne ist eine vereinfachte Erzählung auf Basis der realen Größenordnungen. Die exakte Rechnung mit allen 576 Pfaden findest du im Strategie-Labor.</p>
+    </section>
+
+    <!-- ===================== EUROPA 195-HUB-NETZ ===================== -->
+    <section id="europeMode" class="europe-mode" data-mode-panel="europe" hidden aria-labelledby="europeHeroTitle">
+      <header class="game-hero">
+        <p class="game-kicker" data-i18n="europe_kicker">Europa-Backbone · Hubs, Top-100-Spedition, Mega-Cluster &amp; Industrie</p>
+        <h1 id="europeHeroTitle" data-i18n="europe_title">Europas Backbone – welche regionalen Anschlüsse machen Sinn?</h1>
+        <p class="game-subtitle" data-i18n="europe_subtitle">Wähle Korridor-Hypothesen aus und sieh live, wie sich Anschluss, Auslastung, Kosten und Nutzen des europäischen Netzes verändern.</p>
+        <p class="campaign-hint" data-i18n="europe_hint">Die 41 Kern-Hubs bleiben unverändert. Erweiterung, Speditionsschicht, Top-100-Speditionsstandorte, 25 Stützpunkte sowie Amazon-, Großlager- und Industrieanker sind additiv – alle Angaben [Modellannahme], ohne Russland und Belarus.</p>
+      </header>
+
+      <div class="europe-kpis" aria-live="polite">
+        <article class="europe-kpi"><span data-i18n="europe_kpi_hubs_label">Hubs im Netz</span><strong id="europeKpiHubs">–</strong></article>
+        <article class="europe-kpi"><span data-i18n="europe_kpi_connected_label">Angeschlossene Hubs</span><strong id="europeKpiConnected">–</strong></article>
+        <article class="europe-kpi"><span data-i18n="europe_kpi_routes_label">Gewählte Korridore</span><strong id="europeKpiRoutes">–</strong></article>
+        <article class="europe-kpi"><span data-i18n="europe_kpi_served_label">LKW/Tag auf der Strecke</span><strong id="europeKpiServed">–</strong></article>
+        <article class="europe-kpi"><span data-i18n="europe_kpi_cost_label">Baukosten</span><strong id="europeKpiCost">–</strong></article>
+        <article class="europe-kpi"><span data-i18n="europe_kpi_benefit_label">Nutzen je Jahr</span><strong id="europeKpiBenefit">–</strong></article>
+        <article class="europe-kpi"><span data-i18n="europe_kpi_coverage_label">Volkswirtschaftliche Kostendeckung</span><strong id="europeKpiCoverage">–</strong></article>
+        <article class="europe-kpi"><span data-i18n="europe_kpi_backpressure_label">Überlastete Hubs</span><strong id="europeKpiBackpressure">–</strong></article>
+        <article class="europe-kpi"><span data-i18n="europe_kpi_generators_label">Großlager/Industrie am Netz</span><strong id="europeKpiGenerators">–</strong></article>
+      </div>
+
+      <section class="europe-panel" aria-labelledby="europeMapTitle">
+        <div class="europe-map-head">
+          <div>
+            <span class="section-kicker" data-i18n="europe_map_kicker">Karte</span>
+            <h2 id="europeMapTitle" data-i18n="europe_map_title">Europas Hubs, Mega-Cluster &amp; Industrieanker</h2>
+          </div>
+          <label class="europe-chapter-select" for="europeChapter">
+            <span data-i18n="europe_chapter_label">Kapitel</span>
+            <select id="europeChapter"></select>
+          </label>
+        </div>
+        <svg id="europeMap" class="europe-map" viewBox="0 0 900 520" role="img" aria-labelledby="europeMapTitleSvg europeMapDesc">
+          <title id="europeMapTitleSvg" data-i18n="europe_map_title">Europas Hubs, Mega-Cluster &amp; Industrieanker</title>
+          <desc id="europeMapDesc" data-i18n="europe_map_desc">Datengetriebene Karte mit Kern-, Erweiterungs-, Speditions-, Top-100-, Stützpunkt- und Mega-Cluster-Hubs sowie Großlager- und Industrieankern.</desc>
+        </svg>
+        <div class="europe-legend" aria-hidden="true">
+          <span><i class="europe-swatch core"></i><span data-i18n="europe_legend_core">Kern-Hub (41)</span></span>
+          <span><i class="europe-swatch"></i><span data-i18n="europe_legend_expansion">Erweiterungshub (39)</span></span>
+          <span><i class="europe-swatch forwarder"></i><span data-i18n="europe_legend_forwarder">Speditionshub (20)</span></span>
+          <span><i class="europe-swatch top100"></i><span data-i18n="europe_legend_top100">Top-100-Speditionsstandort</span></span>
+          <span><i class="europe-swatch support"></i><span data-i18n="europe_legend_support">Regionaler Stützpunkt</span></span>
+          <span><i class="europe-swatch mega"></i><span data-i18n="europe_legend_mega">Mega-/Bahn-/Hafenknoten</span></span>
+          <span><i class="europe-swatch connected"></i><span data-i18n="europe_legend_selected">Angeschlossener neuer Hub</span></span>
+          <span><i class="europe-swatch line prioritize"></i><span data-i18n="europe_legend_priority">Solver: priorisiert</span></span>
+          <span><i class="europe-swatch line conditional"></i><span data-i18n="europe_legend_conditional">Solver: bedingt</span></span>
+          <span><i class="europe-swatch line low"></i><span data-i18n="europe_legend_low">Solver: nicht priorisiert</span></span>
+        </div>
+      </section>
+
+      <section class="europe-panel" aria-labelledby="europeControlsTitle">
+        <h2 id="europeControlsTitle" data-i18n="europe_controls_title">Solver &amp; Auswahl</h2>
+        <div class="europe-controls">
+          <button type="button" class="game-btn primary" id="europeSolverApply" data-i18n="europe_solver_suggestion">Solver-Vorschlag übernehmen</button>
+          <button type="button" class="game-btn subtle" id="europeReset" data-i18n="europe_reset">Auswahl zurücksetzen</button>
+        </div>
+        <p class="europe-status" id="europeSolverStatus" aria-live="polite"></p>
+        <p class="europe-status europe-warning" id="europeSolverWarning" hidden></p>
+        <p class="europe-status" id="europeNetworkSummary" aria-live="polite"></p>
+        <p class="europe-status" id="europeN1Status" aria-live="polite"></p>
+      </section>
+
+      <section class="europe-panel" aria-labelledby="europeForcedTitle">
+        <h2 id="europeForcedTitle" data-i18n="europe_forced_title">6 Lkw-Zwangs-Korridore</h2>
+        <p class="europe-status" id="europeForcedSummary"></p>
+        <div id="europeForcedList" class="europe-layer-list europe-forced-list"></div>
+      </section>
+
+      <section class="europe-panel" aria-labelledby="europeLayersTitle">
+        <h2 id="europeLayersTitle" data-i18n="europe_layers_title">Regionale Anschlüsse &amp; Netzschichten</h2>
+        <p class="europe-status" id="europeGeneratorsSummary"></p>
+        <div class="europe-layer-grid">
+          <div class="europe-layer-box">
+            <h3 data-i18n="europe_campuses_title">Speditions-Campusse (Mehrspeditions-Standorte)</h3>
+            <div id="europeCampusList" class="europe-layer-list"></div>
+          </div>
+          <div class="europe-layer-box">
+            <h3 data-i18n="europe_support_title">Regionale Stützpunkte</h3>
+            <div id="europeSupportList" class="europe-layer-list"></div>
+          </div>
+          <div class="europe-layer-box">
+            <h3 data-i18n="europe_generators_title">Amazon, Großlager &amp; Industrie</h3>
+            <div id="europeGeneratorList" class="europe-layer-list"></div>
+          </div>
+          <div class="europe-layer-box">
+            <h3 data-i18n="europe_mega_title">8 Mega-Cluster, Dachser-Eurohubs &amp; DB-Cargo-Knoten</h3>
+            <div id="europeMegaList" class="europe-layer-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="europe-panel" aria-labelledby="europeRoutesTitle">
+        <h2 id="europeRoutesTitle" data-i18n="europe_routes_title">Korridor-Hypothesen</h2>
+        <div id="europeRouteList" class="europe-route-list"></div>
+      </section>
     </section>
 
     <!-- ===================== STRATEGIE-LABOR (576 PFADE) ===================== -->
@@ -561,7 +817,7 @@
           <span id="gameRoundCounter" class="game-status"></span>
         </div>
         <div class="game-row">
-          <label><input type="checkbox" id="gameAssistToggle" checked /> <span data-i18n="game_assist_label">KI-Assistenz (1-Schritt-Lookahead &amp; Pareto-Tags)</span></label>
+          <label><input type="checkbox" id="gameAssistToggle" /> <span data-i18n="game_assist_label">Szenario-Analyse (1-Schritt-Lookahead &amp; Pareto-Tags)</span></label>
         </div>
         <div class="game-options" id="gameOptions"></div>
         <div class="game-deltas" id="gameDeltas"></div>
@@ -578,7 +834,7 @@
       </section>
 
       <section class="game-panel">
-        <h2 data-i18n="game_best_heading">KI-Best-Runs aus data/game_pareto.json</h2>
+        <h2 data-i18n="game_best_heading">Solver-Best-Runs aus data/game_pareto.json</h2>
         <div class="game-row">
           <button type="button" class="game-btn" data-game-best="nki" data-i18n="game_best_nki">Bester NKI</button>
           <button type="button" class="game-btn" data-game-best="funding_gap" data-i18n="game_best_funding">Geringster Förderbedarf</button>

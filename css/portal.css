@@ -287,3 +287,5 @@ code { font-family: var(--p-mono); font-size: 0.86em; padding: 1px 5px; border-r
   html { scroll-behavior: auto; }
   .portal-btn, .portal-toast { transition: none; }
 }
+
+.portal-hero-status{display:inline-block;margin:14px 0 0;padding:7px 12px;border-radius:999px;border:1px solid rgba(20,184,166,.45);background:rgba(15,23,42,.04);font-size:12.5px;line-height:1.45;font-weight:700;color:inherit}

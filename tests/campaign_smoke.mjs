@@ -8,8 +8,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import {
-  createInitialCampaignState, startCampaignProject, stepQuarter,
-  buybackPillars, getBuybackOptions
+  createInitialCampaignState, startCampaignProject, stepQuarter, advanceQuarters,
+  buybackPillars, getBuybackOptions, evaluateNetworkCampaign,
+  setCampaignTariff, setProjectBuildMode, setProjectFinancingMix,
+  setCampaignDynamicWorld, resolveCampaignEvent
 } from '../js/game_campaign.mjs';
 
 const ROOT = process.cwd();
@@ -26,10 +28,14 @@ const MIME = {
 
 // 1) Deterministic quarterly engine assertions.
 const campaignData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game_campaign.json'), 'utf8'));
+const campaignEventsData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/campaign_events.json'), 'utf8'));
 let engineState = createInitialCampaignState(campaignData);
 assert.equal(engineState.current_quarter_label, 'Q1 2027');
 assert.equal(engineState.max_build_slots, 2);
 assert.equal(engineState.project_account_mio, 500);
+assert.equal(campaignData.quarterly.max_quarters, 96, 'Zeithorizont bis Q4 2050');
+assert.equal(engineState.metrics.co2_net_mio_t_per_year, 0.423, 'CO2-Ausgangsbilanz aus Korridorbasis abgeleitet');
+assert.equal(engineState.metrics.co2_net_mio_t_per_year <= 0, false);
 assert.deepEqual(engineState.available_actions, ['baulos_0a_feucht_nbg', 'baulos_0b_regensburg']);
 
 // Parallel start of 0a and 0b (2/2 build slots occupied).
@@ -48,6 +54,10 @@ assert.ok(state6.flows.own_revenue_mio > 0, 'Nach Fertigstellung müssen eigene 
 assert.ok(state6.flows.funding_mio > 0, 'Während der Bauphase muss Förderung fließen');
 assert.ok(state6.stakeholder_income_landowners_mio > 0, 'Stützpfeiler-Pacht muss an Grundstückseigentümer fließen');
 assert.ok(state6.stakeholder_income_municipalities_mio > 0, 'Kommunale Gewerbesteuer muss ausgewiesen werden');
+assert.ok(state6.flows.lifecycle_reserve_mio > 0, 'Betrieb muss Lebenszyklus-/Rückbau-Rücklage zahlen');
+assert.ok(state6.cumulative.lifecycle_reserve_mio > 0);
+assert.ok(Number.isFinite(state6.present_value_net_mio), 'Diskontierter Netto-Cashflow muss geführt werden');
+assert.ok(Number.isFinite(state6.flows.discounted_net_change_mio));
 
 // Buyback (25 %) on completed 0a alone: account drops, next-quarter lease drops 25 %, municipal tax stays.
 let bb = startCampaignProject(createInitialCampaignState(campaignData), 'baulos_0a_feucht_nbg');
@@ -59,10 +69,106 @@ assert.ok(getBuybackOptions(bb, campaignData).some((o) => o.action_id === 'baulo
 bb = buybackPillars(bb, 'baulos_0a_feucht_nbg', campaignData);
 assert.equal(Math.round((accountBefore - bb.project_account_mio) * 100) / 100, 4, 'Rückkauf muss 4,0 Mio. € vom Projektkonto abbuchen');
 assert.equal(bb.projects.baulos_0a_feucht_nbg.buyback_pct, 0.25);
+assert.equal(bb.history[bb.history.length - 1].event_type, 'buyback', 'Rückkauf muss als History-Snapshot protokolliert werden');
+assert.equal(bb.history[bb.history.length - 1].buyback.buyback_pct, 0.25);
 const bbNext = stepQuarter(bb, campaignData);
 assert.ok(Math.abs(bbNext.stakeholder_income_landowners_mio - leaseBefore * 0.75) < 1e-6, 'Pacht muss im Folgequartal exakt um 25 % sinken');
 assert.ok(Math.abs(bbNext.stakeholder_income_municipalities_mio - municipalBefore) < 1e-6, 'Gewerbesteuer darf durch Rückkauf nicht sinken');
 assert.equal(bbNext.metrics.support_pct >= bb.metrics.support_pct, true, 'Laufende Gewerbesteuer stabilisiert den Rückhalt');
+// 96-Quartal-Cashflow-Konservierung inkl. Lebenszyklus-Rücklage und Diskontierung.
+const longRun = advanceQuarters(bbNext, 96, campaignData, { stopOnCompletion: false });
+assert.equal(longRun.timeline_complete, true);
+assert.ok(longRun.cumulative.lifecycle_reserve_mio > 0, 'Rücklage läuft über den gesamten 96-Quartal-Horizont');
+assert.ok(Number.isFinite(longRun.present_value_net_mio) && longRun.present_value_net_mio !== 0);
+const cumIn = longRun.cumulative.own_revenue_mio + longRun.cumulative.funding_mio;
+const cumOut = longRun.cumulative.construction_cost_mio + longRun.cumulative.operating_opex_mio
+  + longRun.cumulative.stakeholder_landowners_mio + longRun.cumulative.stakeholder_investors_mio
+  + longRun.cumulative.stakeholder_municipalities_mio + longRun.cumulative.lifecycle_reserve_mio
+  + longRun.cumulative.buyback_mio;
+assert.ok(Math.abs(longRun.project_account_mio - (500 + cumIn - cumOut)) < 0.05,
+  'Projektkonto = Startkonto + kumulierte Einnahmen − kumulierte Ausgaben inkl. Rücklage/Rückkauf');
+
+// Operative Regler: Tarif, Bautempo, Finanzierungsmix und deterministische Ereignisse.
+const tariffLow = setCampaignTariff(state6, 20, campaignData);
+const tariffHigh = setCampaignTariff(state6, 35, campaignData);
+assert.ok(tariffLow.metrics.trucks_off_road > state6.metrics.trucks_off_road, 'Niedriger Tarif verlagert mehr LKW');
+assert.ok(tariffLow.metrics.co2_net_mio_t_per_year < state6.metrics.co2_net_mio_t_per_year);
+assert.ok(tariffHigh.metrics.trucks_off_road < state6.metrics.trucks_off_road, 'Hoher Tarif lässt mehr LKW auf der Straße');
+const lowTariffStep = stepQuarter(tariffLow, campaignData);
+assert.ok(lowTariffStep.flows.own_revenue_mio < state6.flows.own_revenue_mio, 'Niedriger Tarif senkt die eigenen Einnahmen');
+
+let paceBase = startCampaignProject(createInitialCampaignState(campaignData), 'baulos_0a_feucht_nbg', campaignData);
+let paceNormal = paceBase;
+let paceExpress = setProjectBuildMode(paceBase, 'baulos_0a_feucht_nbg', 'express', campaignData);
+for (let i = 0; i < 3; i += 1) {
+  paceNormal = stepQuarter(paceNormal, campaignData);
+  paceExpress = stepQuarter(paceExpress, campaignData);
+}
+assert.equal(paceNormal.projects.baulos_0a_feucht_nbg.status, 'building');
+assert.equal(paceExpress.projects.baulos_0a_feucht_nbg.status, 'operating', 'Eiltempo halbiert die Bauzeit');
+const pacePaused = setProjectBuildMode(paceBase, 'baulos_0a_feucht_nbg', 'pause', campaignData);
+const pausedStep = stepQuarter(pacePaused, campaignData);
+assert.equal(pausedStep.projects.baulos_0a_feucht_nbg.progress_quarters, 0, 'Pause stoppt den Baufortschritt');
+assert.equal(pausedStep.flows.construction_cost_mio, 0, 'Pause spart sofort Baukosten');
+
+let sceMix = setProjectFinancingMix(createInitialCampaignState(campaignData), 'baulos_0a_feucht_nbg', 'sce', campaignData);
+sceMix = startCampaignProject(sceMix, 'baulos_0a_feucht_nbg', campaignData);
+for (let i = 0; i < 6; i += 1) sceMix = stepQuarter(sceMix, campaignData);
+assert.ok(sceMix.cumulative.sce_financing_mio > 0, 'Bürger-SCE trägt Baufinanzierung');
+assert.ok(sceMix.stakeholder_income_investors_mio > 0, 'Bürger-SCE erhält laufende Rendite');
+assert.ok(sceMix.metrics.state_share_pct < state6.metrics.state_share_pct, 'Mehr SCE senkt den Staatsanteil');
+assert.ok(sceMix.metrics.support_pct > state6.metrics.support_pct, 'Bürger-SCE stärkt den Rückhalt');
+
+let dynA = createInitialCampaignState(campaignData, null, { dynamicWorld: true, seed: '2027', eventsData: campaignEventsData });
+let dynB = createInitialCampaignState(campaignData, null, { dynamicWorld: true, seed: '2027', eventsData: campaignEventsData });
+dynA = startCampaignProject(dynA, 'baulos_0a_feucht_nbg', campaignData);
+dynB = startCampaignProject(dynB, 'baulos_0b_regensburg', campaignData);
+dynA = advanceQuarters(dynA, 4, campaignData, { stopOnCompletion: true, eventsData: campaignEventsData });
+dynB = advanceQuarters(dynB, 4, campaignData, { stopOnCompletion: true, eventsData: campaignEventsData });
+assert.ok(dynA.events.pending, 'Dynamische Welt löst deterministisch eine Ereigniskarte aus');
+assert.equal(dynA.events.pending.event_id, 'reichswald_buergerinitiative');
+const pendingId = dynA.events.pending.event_id;
+const pendingChoice = dynA.events.pending.choices[0].id;
+assert.throws(() => startCampaignProject(dynA, 'corridor_prag', campaignData), /offenes Ereignis/);
+assert.throws(() => stepQuarter(dynA, campaignData), /offenes Ereignis/);
+const beforeEventMetrics = { ...dynA.metrics };
+const afterEvent = resolveCampaignEvent(dynA, pendingId, pendingChoice, campaignData);
+assert.equal(afterEvent.events.pending, null);
+assert.equal(afterEvent.events.resolved.length, 1);
+assert.equal(afterEvent.events.resolved[0].event_id, pendingId);
+assert.ok(afterEvent.metrics.support_pct > beforeEventMetrics.support_pct, 'Schallschutz-/Ökopaket stärkt Rückhalt');
+assert.ok(afterEvent.project_account_mio < dynA.project_account_mio, 'Ökopaket kostet Kasse');
+const disabledDyn = setCampaignDynamicWorld(dynA, { enabled: false, seed: '2027' }, campaignData, null, campaignEventsData);
+assert.equal(disabledDyn.events.enabled, false);
+assert.equal(disabledDyn.events.pending, null);
+void dynB;
+
+// P0 Logik-Checks: early_overstretch bestraft, Pause ohne Bilanzgeschenk, Staatsanteil-Regel aktiv.
+const suedost = campaignData.actions.find((a) => a.id === 'corridor_suedost');
+const earlyEffect = (suedost.conditional_effects || []).find((e) => e.id === 'early_overstretch');
+assert.ok(earlyEffect && Object.keys(earlyEffect.effects || {}).length > 0, 'early_overstretch braucht eine reale Wirkung');
+const pauseAction = campaignData.actions.find((a) => a.id === 'konsolidieren_stopp');
+assert.ok((pauseAction.effects.balance_mrd || 0) <= 0, 'Pause darf kein positives Bilanzgeschenk erzeugen');
+const noActionState = advanceQuarters(createInitialCampaignState(campaignData), campaignData.quarterly.max_quarters, campaignData, { stopOnCompletion: false });
+assert.equal(noActionState.timeline_complete, true);
+assert.match(noActionState.current_quarter_label, /Q4 2050/);
+assert.ok(noActionState.metrics.state_share_pct >= campaignData.outcomes.thresholds.red_high_state_share_pct);
+assert.equal(noActionState.outcome.id, 'red', 'Hoher Staatsanteil muss das Urteil rot setzen');
+assert.equal(noActionState.outcome.co2_neutral, false, 'Ohne Ausbau bleibt die CO2-Bilanz 2050 nicht neutral');
+assert.ok(noActionState.metrics.co2_net_mio_t_per_year > 0);
+
+// CO2-Neutralität 2050 ist erreichbar, aber nicht automatisch: Sechs Ausbauschritte mit hoher CO2-Wirkung treffen das Ziel,
+// eine Variante ohne Duisport-Hub verfehlt es knapp.
+const neutralSeq = ['baulos_0a_feucht_nbg', 'baulos_0b_regensburg', 'upgrade_525kv_sce', 'corridor_prag', 'corridor_wien', 'hub_west_duisport'];
+const neutralResult = evaluateNetworkCampaign(neutralSeq, campaignData);
+assert.ok(neutralResult.metrics.co2_net_mio_t_per_year <= 0, 'CO2-neutraler Pfad');
+assert.equal(neutralResult.outcome.co2_neutral, true);
+assert.equal(neutralResult.outcome.id, 'green', 'CO2-Neutralität ist Voraussetzung für das grüne Urteil');
+const nonNeutralSeq = ['baulos_0a_feucht_nbg', 'baulos_0b_regensburg', 'upgrade_525kv_sce', 'corridor_prag', 'corridor_wien', 'corridor_suedost'];
+const nonNeutralResult = evaluateNetworkCampaign(nonNeutralSeq, campaignData);
+assert.ok(nonNeutralResult.metrics.co2_net_mio_t_per_year > 0, 'Pfad ohne Duisport verfehlt CO2-Neutralität');
+assert.equal(nonNeutralResult.outcome.co2_neutral, false);
+assert.notEqual(nonNeutralResult.outcome.id, 'green');
 
 function startStaticServer() {
   const server = http.createServer((req, res) => {
@@ -126,7 +232,10 @@ try {
     suedoastBuilt: document.getElementById('map-layer-southeast').classList.contains('built'),
     suedoastLocked: document.getElementById('map-layer-southeast').classList.contains('state-locked'),
     existingLink: !!document.querySelector('#campaignMap .map-existing-link'),
-    existingLabel: document.querySelector('#campaignMap .map-existing-label')?.textContent || ''
+    existingLabel: document.querySelector('#campaignMap .map-existing-label')?.textContent || '',
+    chartEmptyVisible: !document.getElementById('campaignCostEmpty').hidden,
+    co2: document.getElementById('campaignCo2Value').textContent,
+    co2Sub: document.getElementById('campaignCo2Sub').textContent
   }));
   assert.equal(initial.quarter, 'Q1 2027');
   assert.match(initial.slots, /0 \/ 2/);
@@ -134,11 +243,14 @@ try {
   assert.match(initial.balance, /0,0\s*Mrd\.\s*€/);
   assert.match(initial.trucks, /^0\s+LKW\/Tag$/);
   assert.match(initial.support, /55\s*%/);
+  assert.match(initial.co2, /0,42\s*Mio\.\s*t\s*CO₂\/Jahr/);
+  assert.match(initial.co2Sub, /2050/);
   assert.deepEqual(initial.available.sort(), ['baulos_0a_feucht_nbg', 'baulos_0b_regensburg']);
   assert.equal(initial.suedoastBuilt, false, 'Südost-Ast darf zu Beginn nicht gebaut sein');
   assert.equal(initial.suedoastLocked, true);
   assert.equal(initial.existingLink, true);
   assert.match(initial.existingLabel, /RMD-Kanal/);
+  assert.equal(initial.chartEmptyVisible, true, 'Kosten-Diagramm zeigt initial den Leerzustand');
 
   // Start 0a via click on the SVG map layer, 0b via the action card.
   await page.locator('#map-layer-0a').dispatchEvent('click');
@@ -148,13 +260,17 @@ try {
     builds: [...document.querySelectorAll('#campaignActiveBuilds .campaign-build-item')].map((el) => el.getAttribute('data-campaign-build-action')),
     available: document.querySelectorAll('.campaign-option.state-available').length,
     layer0aBuilding: document.getElementById('map-layer-0a').classList.contains('building'),
-    layer0bBuilding: document.getElementById('map-layer-0b').classList.contains('building')
+    layer0bBuilding: document.getElementById('map-layer-0b').classList.contains('building'),
+    chartCircles: document.querySelectorAll('#campaignCostChart circle').length,
+    chartSummary: document.getElementById('campaignCostSummary').textContent
   }));
   assert.match(parallel.slots, /2 \/ 2/);
   assert.equal(parallel.builds.length, 2);
   assert.equal(parallel.available, 0);
   assert.equal(parallel.layer0aBuilding, true);
   assert.equal(parallel.layer0bBuilding, true);
+  assert.ok(parallel.chartCircles > 0, 'Kosten-Diagramm muss Prognosepunkte rendern');
+  assert.match(parallel.chartSummary, /Prognose nächste 8 Quartale/, 'Kosten-Diagramm muss eine Prognose ausweisen');
 
   // Advance 6 quarters: 0a completes, own revenues and stakeholder payouts appear.
   for (let i = 0; i < 6; i += 1) await page.locator('#campaignNextQuarter').click();
@@ -169,7 +285,8 @@ try {
     balance: document.getElementById('campaignBalanceValue').textContent,
     layer0aBuilt: document.getElementById('map-layer-0a').classList.contains('built'),
     layer0bBuilding: document.getElementById('map-layer-0b').classList.contains('building'),
-    buybackButton: !!document.querySelector('[data-campaign-buyback="baulos_0a_feucht_nbg"]')
+    buybackButton: !!document.querySelector('[data-campaign-buyback="baulos_0a_feucht_nbg"]'),
+    co2: document.getElementById('campaignCo2Value').textContent
   }));
   assert.equal(afterSix.quarter, 'Q3 2028');
   assert.match(afterSix.inflowBreakdown, /Eigene Einnahmen: 12,0 Mio\. €/);
@@ -180,6 +297,7 @@ try {
   assert.equal(afterSix.layer0aBuilt, true);
   assert.equal(afterSix.layer0bBuilding, true);
   assert.equal(afterSix.buybackButton, true);
+  assert.match(afterSix.co2, /0,34\s*Mio\.\s*t\s*CO₂\/Jahr/);
   await assertNoJargon(page, 'Nach 6 Quartalen');
 
   // 25 % pillar buyback on 0a via UI.
@@ -224,7 +342,7 @@ try {
   await assertNoJargon(page, 'Nach 0a+0b');
 
   // "+1 Jahr" stops automatically at the next completion (0a + 0b are done; verify control does not jump to 2037).
-  // (Timeline horizon 40 quarters remains; only verify button works and stops on events/completion.)
+  // (Timeline horizon 96 quarters bis Q4 2050 remains; only verify button works and stops on events/completion.)
   await page.locator('#campaignNextYear').click();
   const afterYear = await page.evaluate(() => ({
     quarter: document.getElementById('campaignQuarterLabel').textContent,
@@ -241,12 +359,101 @@ try {
     quarter: document.getElementById('campaignQuarterLabel').textContent,
     account: document.getElementById('campaignAccountValue').textContent,
     builds: document.querySelectorAll('#campaignActiveBuilds .campaign-build-item').length,
-    layer0aBuilt: document.getElementById('map-layer-0a').classList.contains('built')
+    layer0aBuilt: document.getElementById('map-layer-0a').classList.contains('built'),
+    co2: document.getElementById('campaignCo2Value').textContent
   }));
   assert.equal(restarted.quarter, 'Q1 2027');
   assert.match(restarted.account, /500,0\s*Mio\.\s*€/);
   assert.equal(restarted.builds, 0);
   assert.equal(restarted.layer0aBuilt, false);
+  assert.match(restarted.co2, /0,42\s*Mio\.\s*t\s*CO₂\/Jahr/);
+
+  // Operative Regler im Kampagnen-Cockpit: Panel vorhanden, Tarif-Slider reagiert.
+  assert.equal(await page.locator('#campaignOperationalPanel').isVisible(), true);
+  await page.locator('#campaignTariff').evaluate((el) => { el.value = '20'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+  assert.match(await page.locator('#campaignTariffOut').textContent(), /20,0\s*ct\/km/);
+  await assertNoJargon(page, 'Operative Regler');
+  await page.locator('#campaignRestartQuarter').click();
+
+  // Europa-Erweiterung: 195 Hubs (41 Kern + 39 Erweiterung + 20 Spedition + 59 Top-100 + 25 Stützpunkte + 11 Mega/Bahn) und 274 spielbare Korridore.
+  await page.locator('#tabEurope').click();
+  await page.waitForSelector('#europeMode:not([hidden])', { timeout: 5000 });
+  const europeInitial = await page.evaluate(() => ({
+    mode: document.documentElement.dataset.gameMode,
+    hubs: document.querySelectorAll('#europeMap .europe-hub').length,
+    routes: document.querySelectorAll('#europeMap .europe-route-path').length,
+    cards: document.querySelectorAll('#europeRouteList .europe-route-card').length,
+    chapters: document.querySelectorAll('#europeChapter option').length,
+    connected: document.getElementById('europeKpiConnected').textContent,
+    solver: document.getElementById('europeSolverStatus').textContent,
+    summary: document.getElementById('europeNetworkSummary').textContent
+  }));
+  assert.equal(europeInitial.mode, 'europe');
+  assert.equal(europeInitial.hubs, 195, 'Europa-Karte muss 195 Hubs rendern');
+  assert.equal(europeInitial.routes, 274, 'Europa-Karte muss 274 Korridore rendern');
+  assert.equal(europeInitial.cards, 274, 'Alle 274 Routen sind als spielbare Karten gelistet');
+  assert.equal(europeInitial.chapters, 16, 'Alle Kapitel + 5 Top-100-Cluster + Speditions-/Stützpunkt-/Mega-/Zwangs-Korridor-Kapitel');
+  assert.match(europeInitial.connected, /^0\s*\/\s*195$/);
+  assert.match(europeInitial.solver, /0 wirtschaftlich tragfähig/);
+  assert.ok(await page.locator('#europeSolverWarning').isVisible(), 'Warnhinweis zur Auslastungs-/Anschlusspriorisierung muss sichtbar sein');
+  assert.match(europeInitial.summary, /0 von 195 Hubs angeschlossen/);
+  const europeLayers = await page.evaluate(() => ({
+    campuses: document.querySelectorAll('#europeCampusList [data-europe-campus]').length,
+    support: document.querySelectorAll('#europeSupportList [data-europe-support]').length,
+    generators: document.querySelectorAll('#europeGeneratorList [data-europe-generator]').length,
+    megaClusters: document.querySelectorAll('#europeMegaList [data-europe-mega-cluster]').length,
+    strategicNetworks: document.querySelectorAll('#europeMegaList [data-europe-strategic-network]').length,
+    forcedCorridors: document.querySelectorAll('#europeForcedList [data-europe-forced-corridor]').length,
+    forcedSummary: document.getElementById('europeForcedSummary').textContent,
+    forcedPaths: document.querySelectorAll('#europeMap .europe-forced-path').length,
+    generatorSummary: document.getElementById('europeGeneratorsSummary').textContent,
+    generatorKpi: document.getElementById('europeKpiGenerators').textContent
+  }));
+  assert.equal(europeLayers.campuses, 26, '26 Speditions-Campusse sichtbar');
+  assert.equal(europeLayers.support, 25, '25 regionale Stützpunkte sichtbar');
+  assert.equal(europeLayers.generators, 50, '50 Großlager-/Industrieanker sichtbar');
+  assert.equal(europeLayers.megaClusters, 8, '8 Mega-Cluster sichtbar');
+  assert.equal(europeLayers.strategicNetworks, 2, 'Dachser- und DB-Cargo-Netzwerk sichtbar');
+  assert.equal(europeLayers.forcedCorridors, 6, '6 Lkw-Zwangs-Korridore sichtbar');
+  assert.equal(europeLayers.forcedPaths, 6, '6 Zwangs-Korridore auf der Karte');
+  assert.match(europeLayers.forcedSummary, /LKW\/Tag/);
+  assert.match(europeLayers.generatorSummary, /LKW\/Tag/);
+  assert.match(europeLayers.generatorKpi, /\d+\s*\/\s*50/);
+  await page.locator('#europeChapter').selectOption('chap_forwarder');
+  const europeChapter = await page.evaluate(() => ({
+    cards: document.querySelectorAll('#europeRouteList .europe-route-card').length,
+    dimmed: document.querySelectorAll('#europeMap .europe-route-path.is-dimmed').length
+  }));
+  assert.equal(europeChapter.cards, 22, 'Speditionskapitel zeigt 22 Speditionsrouten');
+  assert.ok(europeChapter.dimmed > 0, 'Nicht gewählte Kapitel werden auf der Karte gedimmt');
+  await page.locator('#europeRouteList .europe-route-card').first().click();
+  const europeSelected = await page.evaluate(() => ({
+    connected: document.getElementById('europeKpiConnected').textContent,
+    selectedCards: document.querySelectorAll('#europeRouteList .europe-route-card.is-selected').length,
+    selectedPaths: document.querySelectorAll('#europeMap .europe-route-path.is-selected').length,
+    summary: document.getElementById('europeNetworkSummary').textContent
+  }));
+  assert.match(europeSelected.connected, /^2\s*\/\s*195$/);
+  assert.equal(europeSelected.selectedCards, 1);
+  assert.equal(europeSelected.selectedPaths, 1);
+  assert.match(europeSelected.summary, /LKW\/Tag/);
+  await page.locator('#europeSolverApply').click();
+  const europeSolver = await page.evaluate(() => ({
+    routes: document.getElementById('europeKpiRoutes').textContent,
+    selectedCards: document.querySelectorAll('#europeRouteList .europe-route-card.is-selected').length,
+    connected: document.getElementById('europeKpiConnected').textContent
+  }));
+  assert.match(europeSolver.routes, /8\s*\/\s*274/);
+  assert.ok(europeSolver.selectedCards > 0);
+  assert.match(europeSolver.connected, /^10\s*\/\s*195$/);
+  await assertNoJargon(page, 'Europa 195 Hubs');
+  await page.locator('#europeReset').click();
+  const europeReset = await page.evaluate(() => ({
+    routes: document.getElementById('europeKpiRoutes').textContent,
+    connected: document.getElementById('europeKpiConnected').textContent
+  }));
+  assert.match(europeReset.routes, /0\s*\/\s*274/);
+  assert.match(europeReset.connected, /^0\s*\/\s*195$/);
 
   await context.close();
   activePage = null;
@@ -287,10 +494,16 @@ try {
         { bast_id: '9005', highway: 'A73', location: 'AD Nuernberg/Feucht', dtv_kfz_24h: null, dtv_sv_24h: null }
       ],
       shift_curves: [
-        { tsb_shift_pct: 25, trucks_shifted_day: 1800, avg_speed_gain_kmh: 3.5, delay_hours_saved_a: 1750.0, spill_trucks_day: 4300 },
-        { tsb_shift_pct: 55, trucks_shifted_day: 3600, avg_speed_gain_kmh: 8.2, delay_hours_saved_a: 3875.0, spill_trucks_day: 3100 },
-        { tsb_shift_pct: 75, trucks_shifted_day: 4800, avg_speed_gain_kmh: 11.0, delay_hours_saved_a: 5250.0, spill_trucks_day: 2300 }
-      ]
+        { tsb_shift_pct: 25, trucks_shifted_day: 1800, avg_speed_gain_kmh: 3.5, delay_hours_saved_a: 1750.0, delay_saved_share_of_baseline_pct: 18.4, insertion_queue_max_trucks: 4300 },
+        { tsb_shift_pct: 55, trucks_shifted_day: 3600, avg_speed_gain_kmh: 8.2, delay_hours_saved_a: 3875.0, delay_saved_share_of_baseline_pct: 40.8, insertion_queue_max_trucks: 3100 },
+        { tsb_shift_pct: 75, trucks_shifted_day: 4800, avg_speed_gain_kmh: 11.0, delay_hours_saved_a: 5250.0, delay_saved_share_of_baseline_pct: 55.3, insertion_queue_max_trucks: 2300 }
+      ],
+      interpretation: {
+        scope: 'road_relief_sensitivity_not_tsb_track_capacity',
+        capacity_cap_lkw_eq_per_day: 5760,
+        capacity_cap_note: 'Die 55-%- und 75-%-Szenarien liegen oberhalb der kapazitätsgedeckelten TSB-Grenze von 5.760 LKW-Äq./Tag je Doppelspur; die Shift-Kurven beschreiben Straßen-Entlastungssensitivitäten.',
+        time_savings_note: 'Die Verzögerungsersparnis ist real und messbar, aber ökonomisch klein und schließt die Reverse-CBA-Lücke nicht.'
+      }
     }
   };
   const context3 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -316,7 +529,7 @@ try {
   assert.equal(badges.powerHidden, false, 'Kalibriertes PyPSA-Surrogat muss Badge anzeigen');
   assert.match(badges.powerText, /Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h/);
   assert.equal(badges.sumoHidden, false, 'Kalibriertes SUMO-Surrogat muss Badge anzeigen');
-  assert.match(badges.sumoText, /Verkehrsfluss kalibriert mit SUMO Baulos 0/);
+  assert.match(badges.sumoText, /SUMO-Verkehrsflussdaten \(nur Anzeige/);
   assert.match(badges.sumoTitle, /25\s*%/);
   assert.equal(badges.noteHidden, true);
   await assertNoJargon(page3, 'Kalibriert Start');
