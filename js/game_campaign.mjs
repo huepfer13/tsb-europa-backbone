@@ -138,6 +138,51 @@ function resolveCalibration(surrogateData, data) {
   };
 }
 
+function resolveTrafficCalibration(surrogateData, data, choices) {
+  if (!surrogateData || typeof surrogateData !== 'object') return null;
+  const traffic = surrogateData.traffic_baulos0_sumo;
+  if (!traffic || typeof traffic !== 'object' || traffic.status !== 'calibrated') return null;
+  const rawCurves = Array.isArray(traffic.shift_curves) ? traffic.shift_curves : [];
+  const curves = rawCurves
+    .filter((curve) => curve && typeof curve === 'object')
+    .map((curve) => ({
+      tsb_shift_pct: Number(curve.tsb_shift_pct),
+      trucks_shifted_day: Number(curve.trucks_shifted_day),
+      avg_speed_gain_kmh: Number(curve.avg_speed_gain_kmh),
+      delay_hours_saved_a: Number(curve.delay_hours_saved_a),
+      spill_trucks_day: Number(curve.spill_trucks_day)
+    }))
+    .filter((curve) => Number.isFinite(curve.tsb_shift_pct));
+  if (!curves.length) return null;
+  const hook = data.calibration_hook || {};
+  const mapping = hook.traffic_stage_by_rounds_0_1 || {};
+  let selectedPair = null;
+  let selectedStagePct = null;
+  let selectedCurve = null;
+  if (Array.isArray(choices) && choices.length >= 2) {
+    selectedPair = `${choices[0]}${choices[1]}`;
+    const mapped = Number(mapping[selectedPair]);
+    if (Number.isFinite(mapped)) {
+      selectedStagePct = mapped;
+      const found = curves.find((curve) => curve.tsb_shift_pct === selectedStagePct);
+      if (found) selectedCurve = Object.assign({}, found);
+    }
+  }
+  const prov = traffic.provenance || {};
+  return {
+    active: true,
+    surrogate_status: traffic.status,
+    sumo_version: typeof prov.sumo_version === 'string' ? prov.sumo_version : null,
+    osm_extract_sha256: typeof prov.osm_extract_sha256 === 'string' ? prov.osm_extract_sha256 : null,
+    run_timestamp_utc: typeof prov.run_timestamp_utc === 'string' ? prov.run_timestamp_utc : null,
+    round_indices: [0, 1],
+    selected_pair: selectedPair,
+    selected_stage_pct: selectedStagePct,
+    selected_curve: selectedCurve,
+    shift_curves: curves.map((curve) => Object.assign({}, curve))
+  };
+}
+
 export function evaluateCampaign(choices, campaignData, surrogateData = null) {
   validateCampaignData(campaignData);
   const data = campaignData;
@@ -146,6 +191,7 @@ export function evaluateCampaign(choices, campaignData, surrogateData = null) {
   if (list.length > data.rounds.length) {
     throw new Error('game_campaign: zu viele Entscheidungen');
   }
+  const trafficCalibration = resolveTrafficCalibration(surrogateData, data, list);
   const normalized = [];
   let metrics = {
     balance_mrd: roundTo(data.initial.balance_mrd, 2),
@@ -335,6 +381,10 @@ export function evaluateCampaign(choices, campaignData, surrogateData = null) {
       pv_factor: calibration.pvFactor,
       balance_bonus_mrd: calibration.balanceBonusMrd
     };
+  }
+  if (trafficCalibration) {
+    if (!result.calibration) result.calibration = {};
+    result.calibration.traffic = trafficCalibration;
   }
   return result;
 }

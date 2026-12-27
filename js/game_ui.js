@@ -565,6 +565,24 @@ function renderCampaignFinal() {
 function renderCampaignCalibration() {
   const cal = campaignState && campaignState.calibration;
   const active = !!(cal && cal.active);
+  const traffic = cal && cal.traffic;
+  const sumoActive = !!(traffic && traffic.active);
+  const sumoBadge = document.getElementById('campaignSumoBadge');
+  if (sumoBadge) {
+    sumoBadge.hidden = !sumoActive;
+    if (sumoActive) {
+      sumoBadge.textContent = t('campaign_sumo_badge', 'Verkehrsfluss kalibriert mit SUMO Baulos 0');
+      const bits = [
+        traffic.sumo_version,
+        traffic.selected_stage_pct != null ? `${traffic.selected_stage_pct} %` : null
+      ].filter(Boolean);
+      sumoBadge.title = bits.join(' · ');
+      sumoBadge.dataset.calibrated = 'true';
+    } else {
+      sumoBadge.dataset.calibrated = 'false';
+      sumoBadge.removeAttribute('title');
+    }
+  }
   const badge = document.getElementById('campaignCalibrationBadge');
   if (badge) {
     badge.hidden = !active;

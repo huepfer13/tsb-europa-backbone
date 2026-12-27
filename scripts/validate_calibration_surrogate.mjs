@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 // Deterministic validator (and initializer) for data/calibration_surrogate.json.
+// Validates both offline calibration blocks:
+//   - power_8760h (PyPSA-Eur Stufe A, top-level status/provenance)
+//   - traffic_baulos0_sumo (SUMO Stufe B, nested status/provenance)
 // Usage:
 //   node scripts/validate_calibration_surrogate.mjs --check
 //   node scripts/validate_calibration_surrogate.mjs --init   (writes the pending initial SSOT)
@@ -12,13 +15,21 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SURROGATE = 'data/calibration_surrogate.json';
 const SCHEMA = 'schemas/calibration_surrogate.v1.schema.json';
 const CONFIG = 'calibration/pypsa/config.tsb_23zones.yaml';
+const SUMO_CONFIG = 'calibration/sumo/config.baulos0_corridor.yaml';
 const EXPECTED_REFERENCE_GAP = 115.4;
-const EXPECTED_CORRIDOR = 'A3_A6_Sengenthal_Feucht_Nuernberg_Regensburg';
+const EXPECTED_CORRIDOR = 'A3_A6_A73_Sengenthal_Feucht_Nuernberg_Regensburg';
+const EXPECTED_STAGES = [25, 55, 75];
+const EXPECTED_STATIONS = [
+  { bast_id: '9753', highway: 'A6', location: 'AK Nuernberg-Ost', dtv_kfz_24h: 43676, dtv_sv_24h: 9723 },
+  { bast_id: '9047', highway: 'A6', location: 'Raum Nuernberg-Ost/Feucht', dtv_kfz_24h: null, dtv_sv_24h: null },
+  { bast_id: '9005', highway: 'A73', location: 'AD Nuernberg/Feucht', dtv_kfz_24h: null, dtv_sv_24h: null }
+];
 
 const isFiniteNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 const isIsoUtc = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(v);
 const isSha256 = (v) => typeof v === 'string' && /^[0-9a-f]{64}$/.test(v);
 const round1 = (v) => Math.round((v + Number.EPSILON) * 10) / 10;
+const sortedKeys = (obj) => Object.keys(obj || {}).sort();
 
 function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -50,18 +61,25 @@ export function initialSurrogate() {
       reverse_cba_gap_remaining_mio_a: null
     },
     traffic_baulos0_sumo: {
-      status: 'not_started',
+      status: 'pending_offline_run',
       corridor: EXPECTED_CORRIDOR,
+      provenance: {
+        sumo_version: null,
+        osm_extract_sha256: null,
+        config_sha256: sha256File(SUMO_CONFIG),
+        run_timestamp_utc: null,
+        artifact_sha256: null
+      },
+      counting_stations: EXPECTED_STATIONS.map((s) => ({ ...s })),
       shift_curves: []
     }
   };
 }
 
-export function validateSurrogate(data, { configSha256 } = {}) {
+export function validateSurrogate(data, { configSha256, sumoConfigSha256 } = {}) {
   const errors = [];
   const err = (msg) => errors.push(msg);
 
-  // Schema file itself must be valid JSON and declare schema 1.0.0.
   let schema;
   try {
     schema = readJson(SCHEMA);
@@ -69,25 +87,30 @@ export function validateSurrogate(data, { configSha256 } = {}) {
     if (!Array.isArray(schema?.properties?.status?.enum)) err('Schema: status.enum fehlt');
     if (schema?.properties?.provenance?.properties?.weather_year?.const !== 2019) err('Schema: weather_year.const muss 2019 sein');
     if (schema?.properties?.power_8760h?.properties?.zones_count?.const !== 23) err('Schema: zones_count.const muss 23 sein');
+    if (schema?.properties?.traffic_baulos0_sumo?.properties?.corridor?.const !== EXPECTED_CORRIDOR) {
+      err('Schema: traffic_baulos0_sumo.corridor.const falsch');
+    }
   } catch (e) {
     err(`Schema ${SCHEMA} unlesbar: ${e.message}`);
   }
 
   const configSha = configSha256 || sha256File(CONFIG);
+  const sumoConfigSha = sumoConfigSha256 || sha256File(SUMO_CONFIG);
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     err('Surrogat muss ein JSON-Objekt sein');
     return errors;
   }
   const allowedTop = ['schema_version', 'status', 'provenance', 'power_8760h', 'traffic_baulos0_sumo'];
-  if (JSON.stringify(Object.keys(data).sort()) !== JSON.stringify(allowedTop.slice().sort())) {
-    err(`Top-Level-Keys ungueltig: ${Object.keys(data).sort().join(', ')}`);
+  if (JSON.stringify(sortedKeys(data)) !== JSON.stringify(allowedTop.slice().sort())) {
+    err(`Top-Level-Keys ungueltig: ${sortedKeys(data).join(', ')}`);
   }
   if (data.schema_version !== '1.0.0') err('schema_version muss 1.0.0 sein');
   if (!['pending_offline_run', 'calibrated'].includes(data.status)) err(`status ungueltig: ${String(data.status)}`);
 
+  // ---- Power block (PyPSA-Eur Stufe A) ----
   const prov = data.provenance || {};
   const allowedProv = ['pypsa_eur_version', 'solver', 'weather_year', 'config_sha256', 'run_timestamp_utc', 'artifact_sha256'];
-  if (JSON.stringify(Object.keys(prov).sort()) !== JSON.stringify(allowedProv.slice().sort())) {
+  if (JSON.stringify(sortedKeys(prov)) !== JSON.stringify(allowedProv.slice().sort())) {
     err('provenance-Keys ungueltig');
   }
   if (prov.weather_year !== 2019) err('provenance.weather_year muss 2019 sein');
@@ -101,7 +124,7 @@ export function validateSurrogate(data, { configSha256 } = {}) {
     'zones_count', 'baseline_redispatch_mio_a', 'tsb_hvdc_redispatch_savings_mio_a',
     'curtailment_reduction_gwh_a', 'reverse_cba_reference_gap_mio_a', 'reverse_cba_gap_remaining_mio_a'
   ];
-  if (JSON.stringify(Object.keys(p).sort()) !== JSON.stringify(allowedPower.slice().sort())) {
+  if (JSON.stringify(sortedKeys(p)) !== JSON.stringify(allowedPower.slice().sort())) {
     err('power_8760h-Keys ungueltig');
   }
   if (p.zones_count !== 23) err('power_8760h.zones_count muss 23 sein');
@@ -109,30 +132,8 @@ export function validateSurrogate(data, { configSha256 } = {}) {
     err(`power_8760h.reverse_cba_reference_gap_mio_a muss ${EXPECTED_REFERENCE_GAP} sein`);
   }
   const savings = p.tsb_hvdc_redispatch_savings_mio_a || {};
-  if (JSON.stringify(Object.keys(savings).sort()) !== JSON.stringify(['min', 'base', 'max'].sort())) {
+  if (JSON.stringify(sortedKeys(savings)) !== JSON.stringify(['min', 'base', 'max'].sort())) {
     err('power_8760h.tsb_hvdc_redispatch_savings_mio_a braucht min/base/max');
-  }
-
-  const traffic = data.traffic_baulos0_sumo || {};
-  if (JSON.stringify(Object.keys(traffic).sort()) !== JSON.stringify(['corridor', 'shift_curves', 'status'])) {
-    err('traffic_baulos0_sumo-Keys ungueltig');
-  }
-  if (traffic.corridor !== EXPECTED_CORRIDOR) err(`traffic_baulos0_sumo.corridor muss ${EXPECTED_CORRIDOR} sein`);
-  if (!['not_started', 'calibrated'].includes(traffic.status)) err('traffic_baulos0_sumo.status ungueltig');
-  if (!Array.isArray(traffic.shift_curves)) {
-    err('traffic_baulos0_sumo.shift_curves muss ein Array sein');
-  } else if (traffic.status === 'not_started') {
-    if (traffic.shift_curves.length !== 0) err('traffic_baulos0_sumo.shift_curves muss bei not_started leer sein');
-  } else if (traffic.status === 'calibrated') {
-    if (traffic.shift_curves.length === 0) err('traffic_baulos0_sumo.shift_curves darf bei calibrated nicht leer sein');
-    traffic.shift_curves.forEach((curve, i) => {
-      const keys = ['avg_speed_gain_kmh', 'delay_hours_saved_a', 'spill_trucks_day', 'tsb_shift_pct'];
-      if (JSON.stringify(Object.keys(curve || {}).sort()) !== JSON.stringify(keys)) {
-        err(`traffic_baulos0_sumo.shift_curves[${i}] Keys ungueltig`);
-        return;
-      }
-      for (const k of keys) if (!isFiniteNumber(curve[k])) err(`traffic_baulos0_sumo.shift_curves[${i}].${k} ungueltig`);
-    });
   }
 
   if (data.status === 'pending_offline_run') {
@@ -145,7 +146,6 @@ export function validateSurrogate(data, { configSha256 } = {}) {
     if (savings.min !== null || savings.max !== null) err('pending: savings min/max muessen null sein');
     if (p.curtailment_reduction_gwh_a !== null) err('pending: curtailment_reduction_gwh_a muss null sein');
     if (p.reverse_cba_gap_remaining_mio_a !== null) err('pending: reverse_cba_gap_remaining_mio_a muss null sein');
-    if (traffic.status !== 'not_started') err('pending: traffic_baulos0_sumo.status muss not_started sein');
   } else if (data.status === 'calibrated') {
     if (typeof prov.pypsa_eur_version !== 'string' || !prov.pypsa_eur_version.trim()) {
       err('calibrated: provenance.pypsa_eur_version fehlt');
@@ -173,6 +173,101 @@ export function validateSurrogate(data, { configSha256 } = {}) {
       }
     }
   }
+
+  // ---- Traffic block (SUMO Stufe B, Baulos 0a/0b) ----
+  const traffic = data.traffic_baulos0_sumo || {};
+  if (JSON.stringify(sortedKeys(traffic)) !== JSON.stringify(['corridor', 'counting_stations', 'provenance', 'shift_curves', 'status'])) {
+    err('traffic_baulos0_sumo-Keys ungueltig');
+  }
+  if (!['pending_offline_run', 'calibrated'].includes(traffic.status)) {
+    err('traffic_baulos0_sumo.status ungueltig');
+  }
+  if (traffic.corridor !== EXPECTED_CORRIDOR) {
+    err(`traffic_baulos0_sumo.corridor muss ${EXPECTED_CORRIDOR} sein`);
+  }
+  const tprov = traffic.provenance || {};
+  const allowedTProv = ['sumo_version', 'osm_extract_sha256', 'config_sha256', 'run_timestamp_utc', 'artifact_sha256'];
+  if (JSON.stringify(sortedKeys(tprov)) !== JSON.stringify(allowedTProv.slice().sort())) {
+    err('traffic_baulos0_sumo.provenance-Keys ungueltig');
+  }
+  if (tprov.config_sha256 !== sumoConfigSha) {
+    err(`traffic_baulos0_sumo.provenance.config_sha256 passt nicht zu ${SUMO_CONFIG} (erwartet ${sumoConfigSha})`);
+  }
+  if (!isSha256(tprov.config_sha256)) err('traffic_baulos0_sumo.provenance.config_sha256 muss SHA-256 sein');
+
+  const stations = traffic.counting_stations;
+  if (!Array.isArray(stations) || stations.length !== 3) {
+    err('traffic_baulos0_sumo.counting_stations muss 3 BASt-Anker enthalten');
+  } else {
+    stations.forEach((station, idx) => {
+      const exp = EXPECTED_STATIONS[idx];
+      const keys = ['bast_id', 'highway', 'location', 'dtv_kfz_24h', 'dtv_sv_24h'];
+      if (JSON.stringify(sortedKeys(station)) !== JSON.stringify(keys.slice().sort())) {
+        err(`traffic_baulos0_sumo.counting_stations[${idx}] Keys ungueltig`);
+        return;
+      }
+      for (const key of ['bast_id', 'highway', 'location']) {
+        if (station[key] !== exp[key]) {
+          err(`traffic_baulos0_sumo.counting_stations[${idx}].${key} muss ${exp[key]} sein`);
+        }
+      }
+      for (const key of ['dtv_kfz_24h', 'dtv_sv_24h']) {
+        const expVal = exp[key];
+        const val = station[key];
+        if (expVal === null ? val !== null : !isFiniteNumber(val) || val !== expVal) {
+          err(`traffic_baulos0_sumo.counting_stations[${idx}].${key} muss ${JSON.stringify(expVal)} sein`);
+        }
+      }
+    });
+  }
+
+  const curves = traffic.shift_curves;
+  if (!Array.isArray(curves)) {
+    err('traffic_baulos0_sumo.shift_curves muss ein Array sein');
+  }
+  if (traffic.status === 'pending_offline_run') {
+    if (tprov.sumo_version !== null) err('traffic pending: provenance.sumo_version muss null sein');
+    if (tprov.osm_extract_sha256 !== null) err('traffic pending: provenance.osm_extract_sha256 muss null sein');
+    if (tprov.run_timestamp_utc !== null) err('traffic pending: provenance.run_timestamp_utc muss null sein');
+    if (tprov.artifact_sha256 !== null) err('traffic pending: provenance.artifact_sha256 muss null sein');
+    if (Array.isArray(curves) && curves.length !== 0) {
+      err('traffic pending: shift_curves muss leer sein');
+    }
+  } else if (traffic.status === 'calibrated') {
+    if (typeof tprov.sumo_version !== 'string' || !tprov.sumo_version.trim()) {
+      err('traffic calibrated: provenance.sumo_version fehlt');
+    }
+    if (!isSha256(tprov.osm_extract_sha256)) err('traffic calibrated: provenance.osm_extract_sha256 muss SHA-256 sein');
+    if (!isSha256(tprov.artifact_sha256)) err('traffic calibrated: provenance.artifact_sha256 muss SHA-256 sein');
+    if (!isIsoUtc(tprov.run_timestamp_utc)) err('traffic calibrated: provenance.run_timestamp_utc muss ISO-8601 sein');
+    if (!Array.isArray(curves) || curves.length !== 3) {
+      err('traffic calibrated: shift_curves muss exakt 3 Stufen enthalten');
+    } else {
+      const expectedKeys = ['avg_speed_gain_kmh', 'delay_hours_saved_a', 'spill_trucks_day', 'trucks_shifted_day', 'tsb_shift_pct'];
+      const pcts = curves.map((c) => c && c.tsb_shift_pct);
+      if (JSON.stringify(pcts) !== JSON.stringify(EXPECTED_STAGES)) {
+        err(`traffic calibrated: tsb_shift_pct muss ${EXPECTED_STAGES.join(', ')} sein`);
+      }
+      let prev = null;
+      curves.forEach((curve, idx) => {
+        if (!curve || typeof curve !== 'object' || Array.isArray(curve) || JSON.stringify(sortedKeys(curve)) !== JSON.stringify(expectedKeys)) {
+          err(`traffic calibrated: shift_curves[${idx}] Keys ungueltig`);
+          return;
+        }
+        for (const key of ['trucks_shifted_day', 'avg_speed_gain_kmh', 'delay_hours_saved_a', 'spill_trucks_day']) {
+          if (!isFiniteNumber(curve[key])) err(`traffic calibrated: shift_curves[${idx}].${key} ungueltig`);
+        }
+        if (isFiniteNumber(curve.trucks_shifted_day) && isFiniteNumber(curve.spill_trucks_day)) {
+          if (curve.trucks_shifted_day < 0) err(`traffic calibrated: shift_curves[${idx}].trucks_shifted_day darf nicht negativ sein`);
+          if (curve.spill_trucks_day < 0) err(`traffic calibrated: shift_curves[${idx}].spill_trucks_day darf nicht negativ sein`);
+          if (prev !== null && curve.trucks_shifted_day <= prev) {
+            err('traffic calibrated: trucks_shifted_day muss streng monoton steigend sein');
+          }
+          prev = curve.trucks_shifted_day;
+        }
+      });
+    }
+  }
   return errors;
 }
 
@@ -194,7 +289,10 @@ function main() {
       process.exit(1);
     }
     fs.writeFileSync(filePath, JSON.stringify(initial, null, 2) + '\n', 'utf8');
-    console.log(`OK: ${SURROGATE} initialisiert (status=pending_offline_run, config sha256 ${initial.provenance.config_sha256.slice(0, 12)})`);
+    console.log(
+      `OK: ${SURROGATE} initialisiert (power=pending_offline_run, traffic=pending_offline_run, ` +
+      `config sha256 ${initial.provenance.config_sha256.slice(0, 12)}, sumo config sha256 ${initial.traffic_baulos0_sumo.provenance.config_sha256.slice(0, 12)})`
+    );
     return;
   }
   if (!fs.existsSync(filePath)) {
@@ -214,10 +312,17 @@ function main() {
     for (const e of errors) console.error(' -', e);
     process.exit(1);
   }
-  const detail = data.status === 'calibrated'
+  const powerDetail = data.status === 'calibrated'
     ? `savings=${data.power_8760h.tsb_hvdc_redispatch_savings_mio_a.base} Mio. €/a, remaining_gap=${data.power_8760h.reverse_cba_gap_remaining_mio_a} Mio. €/a`
     : 'keine Kalibrierungswerte (Zero-Hallucination-Initialzustand)';
-  console.log(`OK: ${SURROGATE} (status=${data.status}, config sha256 ${data.provenance.config_sha256.slice(0, 12)}, ${detail})`);
+  const traffic = data.traffic_baulos0_sumo;
+  const trafficDetail = traffic.status === 'calibrated'
+    ? `curves=${traffic.shift_curves.map((c) => `${c.tsb_shift_pct}%:${c.trucks_shifted_day}`).join(',')}`
+    : 'keine SUMO-Kurven (Zero-Hallucination-Initialzustand)';
+  console.log(
+    `OK: ${SURROGATE} (power=${data.status}, ${powerDetail}; traffic=${traffic.status}, ${trafficDetail}; ` +
+    `sumo config sha256 ${traffic.provenance.config_sha256.slice(0, 12)})`
+  );
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

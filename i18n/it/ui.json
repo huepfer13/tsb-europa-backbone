@@ -1465,5 +1465,6 @@
   "campaign_reaction_r6_b": "“Strategically exciting, but financially not feasible right now.” — Finance ministry",
   "campaign_reaction_r6_c": "“Fine as a research project, but too small as a European backbone.” — Transport ministry",
   "campaign_calibration_badge": "Power-grid data calibrated with PyPSA-Eur 8760 h",
-  "campaign_calibration_round3_note": "Calibrated power-grid effect this round: {bonus} bn € from the PyPSA-Eur 8760 h calibration."
+  "campaign_calibration_round3_note": "Calibrated power-grid effect this round: {bonus} bn € from the PyPSA-Eur 8760 h calibration.",
+  "campaign_sumo_badge": "Traffic flow calibrated with SUMO Baulos 0"
 }

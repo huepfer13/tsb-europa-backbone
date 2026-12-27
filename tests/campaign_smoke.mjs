@@ -325,9 +325,25 @@ try {
       reverse_cba_gap_remaining_mio_a: 90.4
     },
     traffic_baulos0_sumo: {
-      status: 'not_started',
-      corridor: 'A3_A6_Sengenthal_Feucht_Nuernberg_Regensburg',
-      shift_curves: []
+      status: 'calibrated',
+      corridor: 'A3_A6_A73_Sengenthal_Feucht_Nuernberg_Regensburg',
+      provenance: {
+        sumo_version: 'vtest-sumo',
+        osm_extract_sha256: '2'.repeat(64),
+        config_sha256: '0'.repeat(64),
+        run_timestamp_utc: '2026-12-27T00:00:00Z',
+        artifact_sha256: '3'.repeat(64)
+      },
+      counting_stations: [
+        { bast_id: '9753', highway: 'A6', location: 'AK Nuernberg-Ost', dtv_kfz_24h: 43676, dtv_sv_24h: 9723 },
+        { bast_id: '9047', highway: 'A6', location: 'Raum Nuernberg-Ost/Feucht', dtv_kfz_24h: null, dtv_sv_24h: null },
+        { bast_id: '9005', highway: 'A73', location: 'AD Nuernberg/Feucht', dtv_kfz_24h: null, dtv_sv_24h: null }
+      ],
+      shift_curves: [
+        { tsb_shift_pct: 25, trucks_shifted_day: 1800, avg_speed_gain_kmh: 3.5, delay_hours_saved_a: 1750.0, spill_trucks_day: 4300 },
+        { tsb_shift_pct: 55, trucks_shifted_day: 3600, avg_speed_gain_kmh: 8.2, delay_hours_saved_a: 3875.0, spill_trucks_day: 3100 },
+        { tsb_shift_pct: 75, trucks_shifted_day: 4800, avg_speed_gain_kmh: 11.0, delay_hours_saved_a: 5250.0, spill_trucks_day: 2300 }
+      ]
     }
   };
   const context3 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -345,20 +361,26 @@ try {
   const badge = await page3.evaluate(() => ({
     hidden: document.getElementById('campaignCalibrationBadge').hidden,
     text: document.getElementById('campaignCalibrationBadge').textContent,
-    noteHidden: document.getElementById('campaignCalibrationNote').hidden
+    noteHidden: document.getElementById('campaignCalibrationNote').hidden,
+    sumoHidden: document.getElementById('campaignSumoBadge').hidden,
+    sumoText: document.getElementById('campaignSumoBadge').textContent
   }));
   assert.equal(badge.hidden, false, 'Kalibriertes Surrogat muss Provenance-Badge anzeigen');
   assert.match(badge.text, /Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h/);
   assert.equal(badge.noteHidden, true);
+  assert.equal(badge.sumoHidden, false, 'Kalibriertes SUMO-Surrogat muss Verkehrsfluss-Badge anzeigen');
+  assert.match(badge.sumoText, /Verkehrsfluss kalibriert mit SUMO Baulos 0/);
   await assertNoJargon(page3, 'Kalibriert Start');
   await page3.locator('[data-campaign-option="A"]').click();
   await page3.locator('[data-campaign-option="A"]').click();
   const round3 = await page3.evaluate(() => ({
     round: document.getElementById('campaignRound').dataset.campaignRoundIndex,
     noteHidden: document.getElementById('campaignCalibrationNote').hidden,
-    note: document.getElementById('campaignCalibrationNote').textContent
+    note: document.getElementById('campaignCalibrationNote').textContent,
+    sumoTitle: document.getElementById('campaignSumoBadge').title
   }));
   assert.equal(round3.round, '2');
+  assert.match(round3.sumoTitle, /75\s*%/);
   assert.equal(round3.noteHidden, false, 'Runde 3 muss den kalibrierten Redispatch-Hinweis zeigen');
   assert.match(round3.note, /\+0,91\s*Mrd\.\s*€/);
   await assertNoJargon(page3, 'Kalibriert Runde 3');

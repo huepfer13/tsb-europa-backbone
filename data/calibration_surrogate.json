@@ -22,8 +22,38 @@
     "reverse_cba_gap_remaining_mio_a": null
   },
   "traffic_baulos0_sumo": {
-    "status": "not_started",
-    "corridor": "A3_A6_Sengenthal_Feucht_Nuernberg_Regensburg",
+    "status": "pending_offline_run",
+    "corridor": "A3_A6_A73_Sengenthal_Feucht_Nuernberg_Regensburg",
+    "provenance": {
+      "sumo_version": null,
+      "osm_extract_sha256": null,
+      "config_sha256": "a801cc19f4516e882491f45bdd4daa1daee8185b9e3fdfdc1a86adb9ebebc151",
+      "run_timestamp_utc": null,
+      "artifact_sha256": null
+    },
+    "counting_stations": [
+      {
+        "bast_id": "9753",
+        "highway": "A6",
+        "location": "AK Nuernberg-Ost",
+        "dtv_kfz_24h": 43676,
+        "dtv_sv_24h": 9723
+      },
+      {
+        "bast_id": "9047",
+        "highway": "A6",
+        "location": "Raum Nuernberg-Ost/Feucht",
+        "dtv_kfz_24h": null,
+        "dtv_sv_24h": null
+      },
+      {
+        "bast_id": "9005",
+        "highway": "A73",
+        "location": "AD Nuernberg/Feucht",
+        "dtv_kfz_24h": null,
+        "dtv_sv_24h": null
+      }
+    ],
     "shift_curves": []
   }
 }

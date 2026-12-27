@@ -61,6 +61,7 @@ jobs:
           node --check tests/paper_layout_smoke.mjs
           node --check tests/campaign_smoke.mjs
           node --check tests/calibration_surrogate.test.mjs
+          python3 -m py_compile calibration/pypsa/export_surrogate.py calibration/sumo/build_network.py calibration/sumo/export_sumo_surrogate.py
 
       - name: UMD-Adapter-Drift prüfen (Single Source of Truth)
         run: node scripts/build_power_umd.mjs --check
@@ -75,6 +76,7 @@ jobs:
         run: |
           node scripts/validate_calibration_surrogate.mjs --check
           python3 calibration/pypsa/export_surrogate.py --dry-run
+          python3 calibration/sumo/export_sumo_surrogate.py --dry-run
 
       - name: Verkehrs-, Wirtschaftlichkeits- & NUTS-Tests (Welle B/C)
         run: node --test tests/simulation.test.mjs

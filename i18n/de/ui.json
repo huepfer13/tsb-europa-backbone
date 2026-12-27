@@ -1465,5 +1465,6 @@
   "campaign_reaction_r6_b": "„Strategisch spannend, aber finanziell derzeit nicht darstellbar.“ — Finanzministerium",
   "campaign_reaction_r6_c": "„Als Forschungsprojekt okay, als Europa-Backbone zu klein.“ — Verkehrsministerium",
   "campaign_calibration_badge": "Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h",
-  "campaign_calibration_round3_note": "Kalibrierter Stromnetz-Effekt dieser Runde: {bonus} Mrd. € aus der PyPSA-Eur-8760-h-Kalibrierung."
+  "campaign_calibration_round3_note": "Kalibrierter Stromnetz-Effekt dieser Runde: {bonus} Mrd. € aus der PyPSA-Eur-8760-h-Kalibrierung.",
+  "campaign_sumo_badge": "Verkehrsfluss kalibriert mit SUMO Baulos 0"
 }

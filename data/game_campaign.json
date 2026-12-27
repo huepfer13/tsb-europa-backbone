@@ -21,7 +21,18 @@
     "metric": "power_8760h.tsb_hvdc_redispatch_savings_mio_a.base",
     "horizon_years": 60,
     "discount_rate": 0.018,
-    "unit_divisor": 1000
+    "unit_divisor": 1000,
+    "traffic_stage_by_rounds_0_1": {
+      "AA": 75,
+      "AB": 55,
+      "AC": 25,
+      "BA": 55,
+      "BB": 55,
+      "BC": 25,
+      "CA": 25,
+      "CB": 25,
+      "CC": 25
+    }
   },
   "initial": {
     "balance_mrd": 0.0,
