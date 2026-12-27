@@ -27,12 +27,19 @@ const coopEngineAgain = evaluateCampaign(['A', 'A', 'A', 'A', 'A', 'A'], campaig
 assert.equal(JSON.stringify(coopEngine), JSON.stringify(coopEngineAgain), 'Kampagnen-Engine muss deterministisch sein');
 assert.equal(coopEngine.completed, true);
 assert.equal(coopEngine.outcome.id, 'green');
-assert.equal(coopEngine.map.layers.length, 6);
+assert.equal(coopEngine.map.layers.length, 5);
+assert.deepEqual(coopEngine.map.planned_layers, ['southeast']);
 const conflictEngine = evaluateCampaign(['B', 'B', 'C', 'B', 'B', 'B'], campaignData);
 assert.equal(conflictEngine.completed, true);
 assert.equal(conflictEngine.outcome.id, 'orange');
 assert.ok(conflictEngine.events.some((ev) => ev.id === 'blockade'), 'Konfliktpfad muss Backlash-Blockade auslösen');
 assert.equal(conflictEngine.map.blockade, true);
+assert.ok(conflictEngine.map.layers.includes('southeast'), 'R6=B muss den Südost-Ast bauen');
+const harborEngine = evaluateCampaign(['C', 'A', 'A', 'A', 'A', 'A'], campaignData);
+assert.equal(harborEngine.map.harbor_missing, true, 'R1=C muss fehlenden Hafen markieren');
+assert.equal(harborEngine.history[1].deltas.trucks_off_road, 1600, 'R2 Doppel-Hub muss um 800 LKW/Tag gedämpft sein');
+assert.ok(harborEngine.events.some((ev) => ev.id === 'harbor_missing'), 'Hafen-Hinweis muss als Ereignis erscheinen');
+assert.equal(harborEngine.outcome.id, 'yellow', 'R1=C ohne Hafen darf nicht das grüne Top-Urteil erreichen');
 
 function startStaticServer() {
   const server = http.createServer((req, res) => {
@@ -116,6 +123,7 @@ try {
     const state = await page.evaluate(() => ({
       round: document.getElementById('campaignRound').dataset.campaignRoundIndex,
       layers: Number(document.getElementById('campaignMap').dataset.layersActive),
+      planned: Number(document.getElementById('campaignMap').dataset.layersPlanned),
       warnings: Number(document.getElementById('campaignMap').dataset.warnings),
       blockade: document.getElementById('campaignMap').dataset.blockade,
       balance: document.getElementById('campaignBalanceValue').textContent,
@@ -128,7 +136,8 @@ try {
     }));
     assert.equal(state.round, String(round + 1), `Runde ${round + 1}: Rundenzähler`);
     assert.ok(state.layers >= previousLayers, `Runde ${round + 1}: Kartenebenen dürfen nicht schrumpfen`);
-    assert.equal(state.layers, round + 1, `Runde ${round + 1}: kooperativer Pfad soll Kartenebene ergänzen`);
+    assert.equal(state.layers, round < 5 ? round + 1 : 5, `Runde ${round + 1}: gebaute Kartenebenen`);
+    assert.equal(state.planned, round < 5 ? 0 : 1, `Runde ${round + 1}: geplante/Options-Ebene`);
     previousLayers = state.layers;
     assert.equal(state.blockade, 'false', `Runde ${round + 1}: kooperativer Pfad ohne Blockade`);
     assert.equal(state.warnings, 0, `Runde ${round + 1}: kooperativer Pfad ohne Warnungen`);
@@ -157,6 +166,11 @@ try {
       trucks: document.getElementById('campaignFinalTrucks').textContent,
       support: document.getElementById('campaignFinalSupport').textContent,
       layers: svg.dataset.layersActive,
+      plannedLayers: svg.dataset.layersPlanned,
+      southeastBuilt: document.getElementById('map-layer-southeast').classList.contains('built'),
+      southeastPlanned: document.getElementById('map-layer-southeast').classList.contains('planned'),
+      existingLink: !!document.querySelector('#campaignMap .map-existing-link'),
+      existingLabel: document.querySelector('#campaignMap .map-existing-label')?.textContent || '',
       path: document.getElementById('campaignFinalPath').textContent,
       toLabVisible: !!document.getElementById('campaignToLab')
     };
@@ -169,7 +183,12 @@ try {
   assert.match(coopFinal.share, /84\s*%/);
   assert.match(coopFinal.trucks, /10\.200\s+LKW\/Tag/);
   assert.match(coopFinal.support, /100\s*%/);
-  assert.equal(coopFinal.layers, '6');
+  assert.equal(coopFinal.layers, '5');
+  assert.equal(coopFinal.plannedLayers, '1');
+  assert.equal(coopFinal.southeastBuilt, false, 'R6=A: Südost-Ast darf nicht als gebaut erscheinen');
+  assert.equal(coopFinal.southeastPlanned, true, 'R6=A: Südost-Ast bleibt geplant/Option');
+  assert.equal(coopFinal.existingLink, true, 'Bestehende Rhein-Main-Donau-/KV-Verbindung muss gezeichnet sein');
+  assert.match(coopFinal.existingLabel, /Rhein-Main-Donau \/ KV-Bestand/);
   assert.ok(coopFinal.toLabVisible);
   await assertNoJargon(page, 'Kooperativ Abschluss');
 
@@ -252,6 +271,9 @@ try {
       trucks: document.getElementById('campaignFinalTrucks').textContent,
       support: document.getElementById('campaignFinalSupport').textContent,
       layers: svg.dataset.layersActive,
+      plannedLayers: svg.dataset.layersPlanned,
+      southeastBuilt: document.getElementById('map-layer-southeast').classList.contains('built'),
+      southeastPlanned: document.getElementById('map-layer-southeast').classList.contains('planned'),
       warnings: Number(svg.dataset.warnings),
       blockade: svg.dataset.blockade,
       finalEventsVisible: !document.getElementById('campaignFinalEvents').hidden,
@@ -267,6 +289,9 @@ try {
   assert.match(conflictFinal.trucks, /8\.575\s+LKW\/Tag/);
   assert.match(conflictFinal.support, /0\s*%/);
   assert.equal(conflictFinal.layers, '5');
+  assert.equal(conflictFinal.plannedLayers, '0');
+  assert.equal(conflictFinal.southeastBuilt, true, 'R6=B: Südost-Ast muss als gebaut erscheinen');
+  assert.equal(conflictFinal.southeastPlanned, false);
   assert.ok(conflictFinal.warnings >= 1);
   assert.equal(conflictFinal.blockade, 'true');
   assert.equal(conflictFinal.finalEventsVisible, true);
@@ -287,6 +312,29 @@ try {
   assert.match(restarted.balance, /0,0\s*Mrd\.\s*€/);
   assert.equal(restarted.layers, '0');
   assert.equal(restarted.historyDone, 0);
+
+  // R1=C without harbor connection: Nürnberg node not fully active + R2 damping hint.
+  await page2.locator('[data-campaign-option="C"]').click();
+  const afterR1C = await page2.evaluate(() => ({
+    nurnbergActive: document.getElementById('map-node-nuernberg').classList.contains('is-active'),
+    nurnbergMissing: document.getElementById('map-node-nuernberg').classList.contains('is-missing'),
+    harborMarker: document.querySelector('.map-marker[data-marker="harbor_missing"]').classList.contains('is-active')
+  }));
+  assert.equal(afterR1C.nurnbergActive, false, 'R1=C: Nürnberg-Hafen darf nicht voll angebunden leuchten');
+  assert.equal(afterR1C.nurnbergMissing, true);
+  assert.equal(afterR1C.harborMarker, true);
+  await page2.locator('[data-campaign-option="A"]').click();
+  const afterHarborDamping = await page2.evaluate(() => ({
+    trucks: document.getElementById('campaignTrucksValue').textContent,
+    eventVisible: !document.getElementById('campaignEvents').hidden,
+    eventText: document.getElementById('campaignEvents').textContent,
+    nurnbergActive: document.getElementById('map-node-nuernberg').classList.contains('is-active')
+  }));
+  assert.match(afterHarborDamping.trucks, /2\.200\s+LKW\/Tag/, 'R1=C + R2=A: 600 + (2400 - 800) = 2.200 LKW/Tag');
+  assert.equal(afterHarborDamping.eventVisible, true);
+  assert.match(afterHarborDamping.eventText, /Nürnberg-Hafen fehlt noch als Quellpunkt/);
+  assert.equal(afterHarborDamping.nurnbergActive, false);
+  await assertNoJargon(page2, 'Hafen fehlt');
 
   // Deep link ?mode=lab opens the strategy lab directly.
   await page2.goto(`${baseUrl}/game.html?mode=lab&lang=de`, { waitUntil: 'networkidle' });
