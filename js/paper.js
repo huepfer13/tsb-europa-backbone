@@ -286,7 +286,7 @@
     }
     setCost('p1-capex', tr('unit_mio_eur', '{value} Mio. €', { value: fmt(def.capex_mio_eur, 0) }));
     setCost('p1-capex-risk', tr('unit_mio_eur', '{value} Mio. €', { value: fmt(comp.p1_reference_with_risk_buffer ? comp.p1_reference_with_risk_buffer.capex_mio_eur : def.capex_mio_eur * 1.25, 0) }));
-    setCost('p1-tco-adv', '+' + tr('unit_billion_eur', '{value} Mrd. €', { value: fmt((def.tco_advantage_vs_rail_60_mio_eur || 0) / 1000, 1) }));
+    setCost('p1-tco-adv', signedMrd(def.tco_advantage_discounted_mio_eur, 1));
     setCost('p1-nki', (def.nki_pv_60_mio_eur >= 0 ? '+' : '−') + tr('unit_mio_eur', '{value} Mio. €', { value: fmt(Math.abs(def.nki_pv_60_mio_eur || 0), 1) }));
     setCost('p1-payback', fmt(def.simple_payback_years, 1) + ' ' + tr('calc_years', 'Jahre'));
     setCost('tco-p1', tr('unit_mio_eur', '{value} Mio. €', { value: fmt(def.tco_tsb_60_mio_eur, 0) }));

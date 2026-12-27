@@ -16,56 +16,56 @@
 
 **Jednotka NUTS pull & no_data:** 279 regionů NUTS-2, z toho 226 s hodnotou HDP/PPS; 53 bez `gdp_pps` (UK 41, CH 7, PT 3, NL 2) je výslovně `no_data`/`unclassified`, nejsou tiše nastaveny na `g = 100` a jsou vyloučeny z klasifikační statistiky (základ n = 226). Delta se uvádí výhradně v **indexových bodech PPS (úrovňový efekt)**, nikoli jako růstová míra. Tvrdá hranice 250 km je nahrazena spojitou kosinusovou rampou 200–300 km; důkazy v `tests/simulation.test.mjs`.
 
-## 2. Monte Carlo analýza nejistoty (M1)
+## 2. Monte Carlo uncertainty analysis (M1)
 
-`scripts/run_uncertainty.py` (standardní knihovna Pythonu) čte `config/model_runs.json` a `data/cost_model.json`, provádí **N = 10 000** vzorků s pevným seedem `20261225` (Latin Hypercube + Gaussova kopula, Choleskyho korelované pořadí) a zapisuje `data/uncertainty_summary.json`.
+`scripts/run_uncertainty.py` reads `config/model_runs.json` and `data/cost_model.json`, draws **N = 10,000** samples with fixed seed `20261225` (Latin Hypercube + Gaussian copula) and writes `data/uncertainty_summary.json`.
 
-**Rozdělení a korelace (výběr):** CAPEX/km trojúhelníkové (18; 22,5; 35) mil. €; míra přesunu Beta(14,8; 6,4) omezená na 20–85 % (střed ≈ 0,70, P05/P95 ≈ 52,7/84,7 %); cena CO₂ trojúhelníkové (150; 300; 400) €/t; diskontní sazba rovnoměrné 1,8–3,0 %; cena trasy trojúhelníkové (20; 26; 35) ct/km; sazba OPEX trojúhelníkové (1,6; 2,2; 3,0) %; faktory multi-utility pro spolufinancování HVDC (0,5–1,5), FV (0,8–1,2) a dark fiber (0,625–1,75). Korelace mimo jiné CAPEX↔OPEX (+0,35), CAPEX↔faktor HVDC (+0,25), přesun↔cena trasy (−0,35), cena CO₂↔cena trasy (+0,20).
+**Distributions and correlations (excerpt):** CAPEX/km triangular (18; 22.5; 35) €m; modal shift Beta(14.8; 6.4) bounded 20–85 %; CO₂ price triangular (150; 300; 400) €/t; discount rate uniform 1.8–3.0 %; route price triangular (20; 26; 35) ct/km; OPEX rate triangular (1.6; 2.2; 3.0) %; multi-utility factors HVDC (0.5–1.5), PV (0.8–1.2), dark fibre (0.625–1.75).
 
-**Deterministická kontrola reprodukce (splněno):** základní CAPEX 3 675,0 mil. €, návratnost 54,6 let, TCO 8 526,0 mil. €, NKI +360,6 mil. € (BCR 1,054); všechny tři možnosti multi-utility: čistý CAPEX 3 375,0 mil. €, návratnost 33,8 let, TCO 6 273,0 mil. €, NKI +901,6 mil. €; všechny tři + 25 % rizikový buffer (jednotně na základní CAPEX vč. uzlů): čistý CAPEX **4 293,75 mil. €**, návratnost 53,9 let, TCO **8 404,5 mil. €**, NKI **−755,1 mil. €** (BCR 0,902); základ + buffer: CAPEX 4 593,75 mil. €, NKI −1 296,0 mil. €. Poctivý režim: rebound 10 % −338 mil. €, odpočty stupně 9 13,36 % −573 mil. €, výstavba 3,5 roku +240,4 mil. €, kombinovaně −644,4 mil. €. Diskontované TCO (1,8 %): TSB 6 627 vs železnice 17 971 mil. € = +11,3 mld. €; symetrická citlivost OPEX 2,2 % vs 2,2 % p.a. = +7,25 mld. € (osobní doprava NBS Drážďany–Praha není zahrnuta).
+**Deterministic reproduction check (passed):** base CAPEX €3,675.0m, OPEX €241.5m/yr (incl. electricity €160.7m), discounted TCO €13,758.3m, NKI **−€8,782.7m** (BCR 0.297); without external costs −€10,107.4m (BCR 0.191). All-on (PV + HVDC + fibre): gross CAPEX €3,890.0m, net €3,590.0m, TCO €14,181.7m, NKI **−€9,170.3m** (BCR 0.288). All-on + 25 % risk buffer: gross €4,808.75m, net €4,508.75m, OPEX €266.46m/yr, TCO €23,042.7m, NKI **−€10,827.0m** (BCR 0.255). Base + risk buffer: CAPEX €4,593.75m, NKI −€10,439.3m (BCR 0.262). Honest mode: 10 % rebound and stage-9 deduction 13.36 % remain at −€8,782.7m due to the capacity cap; construction 3.5 yrs −€8,426.4m (BCR 0.294; without external costs −€9,682.1m / 0.189); ramp-up −€8,296.9m. Discounted TCO (1.8 %): TSB €13,758.3m vs rail €14,799.8m = +€1,041.4m; symmetric OPEX sensitivity 2.2 % vs 2.2 % p.a. = +€2,537.0m undiscounted (passenger benefits excluded).
 
-### Výsledky (současná hodnota BCR 60 let, mil. €; P10 / P50 / P90)
+### Results (NKI present value 60 years, €m; P10 / P50 / P90)
 
-| Scénář | P10 | P50 | P90 | P(BCR > 0) | Návratnost P50 | TCO P50 |
+| Scenario | P10 | P50 | P90 | P(NKI > 0) | Payback P50 | TCO P50 |
 |---|---:|---:|---:|---:|---:|---:|
-| Základ (bez multi-utility, bez bufferu) | −3 278,2 | −1 125,9 | +828,3 | 23,4 % | 66,6 let | 9 456,3 |
-| pouze výnosy z FV | −3 278,2 | −1 125,9 | +828,3 | 23,4 % | 50,0 let | 8 257,6 |
-| pouze spolufinancování HVDC | −2 714,9 | −617,0 | +1 318,0 | 34,7 % | 55,5 let | 8 740,3 |
-| pouze pronájem dark fiber | −3 278,2 | −1 125,9 | +828,3 | 23,4 % | 60,0 let | 9 058,8 |
-| všechny tři možnosti multi-utility | −2 714,9 | −617,0 | +1 318,0 | 34,7 % | 39,6 let | 7 142,0 |
-| základ + 25 % rizikový buffer | −5 329,4 | −2 839,7 | −704,7 | 4,3 % | 132,7 let | 11 820,3 |
-| **všechny tři možnosti + 25 % rizikový buffer** | **−4 763,2** | **−2 338,0** | **−201,9** | **7,4 %** | **66,3 let** | **9 505,1** |
+| Base (no multi-utility, no buffer) | −16,541.4 | −11,381.5 | −8,190.7 | 0.0 % | > 60 yrs | 24,849.6 |
+| PV revenues only | −16,915.2 | −11,744.0 | −8,541.7 | 0.0 % | > 60 yrs | 25,399.7 |
+| HVDC co-financing only | −16,541.4 | −11,381.5 | −8,190.7 | 0.0 % | > 60 yrs | 24,849.6 |
+| Dark-fibre lease only | −16,550.6 | −11,390.0 | −8,198.8 | 0.0 % | > 60 yrs | 24,863.2 |
+| all three multi-utility options | −16,923.6 | −11,752.1 | −8,550.2 | 0.0 % | > 60 yrs | 25,413.5 |
+| Base + 25 % risk buffer | −20,167.2 | −13,697.2 | −9,757.3 | 0.0 % | > 60 yrs | 28,427.0 |
+| **all three options + 25 % risk buffer** | **−20,538.5** | **−14,060.5** | **−10,118.3** | **0.0 %** | **> 60 yrs** | **28,987.6** |
 
-*Poznámka:* Deterministický bodový vstup (70 % přesunu, 22,5 mil. €/km, 300 €/t, 1,8 %) leží na horním okraji rozdělení; proto jsou hodnoty P50 pesimističtější než bodová hodnota. To je záměr: bodové hodnoty nejsou očekávanou hodnotou.
+*Note:* The deterministic point input (70 % shift, €22.5m/km, €300/t, 1.8 %) sits at the upper edge; P50 values are deliberately more pessimistic and are not an expected value.
 
-### Break-even prahové hodnoty (ostatní parametry na základně)
+### Break-even thresholds (other parameters at baseline)
 
-| Prahová hodnota | Základ | všechny tři možnosti | všechny tři + 25 % buffer |
+| Threshold | Base | all three options | all three + 25 % buffer |
 |---|---:|---:|---:|
-| max. CAPEX/km pro BCR = 0 | 23,83 mil. € | 25,83 mil. € | 20,67 mil. € |
-| min. míra přesunu pro BCR = 0 | 66,39 % | 60,97 % | 77,56 % |
-| min. cena CO₂ pro BCR = 0 | 275,91 €/t | 239,78 €/t | 350,43 €/t |
-| max. diskontní sazba pro BCR = 0 | 2,19 % | 2,81 % | 1,05 % |
-| min. cena trasy pro návratnost ≤ 60 let | 24,95 ct/km | 18,35 ct/km | 24,59 ct/km |
+| max CAPEX/km for NKI = 0 | n/a (unreachable) | n/a | n/a |
+| min shift for NKI = 0 | n/a (capacity cap) | n/a | n/a |
+| min CO₂ price for NKI = 0 | n/a | n/a | n/a |
+| max discount rate for NKI = 0 | n/a | n/a | n/a |
+| min route price for payback ≤ 60 yrs | 100.12 ct/km | 92.64 ct/km | 104.38 ct/km |
 
-**Hnací faktory (Spearmanova pořadová korelace s BCR, základ):** CAPEX/km −0,66; míra přesunu +0,52; cena CO₂ +0,45; sazba OPEX −0,41. Ve scénáři s bufferem dominují CAPEX/km (−0,73), přesun (+0,47) a OPEX (−0,44).
+**Drivers (Spearman rank correlation with NKI, base):** CAPEX/km −0.962; OPEX rate −0.462; HVDC factor −0.252; CO₂ price +0.115; external costs +0.080; others < 0.07. CAPEX/km and OPEX dominate in the buffer scenario.
 
-**Monte Carlo zařazení (M1, N = 10 000, seed 20261225):** Bodová hodnota +360,6 mil. € (BCR 1,054) leží na horním okraji vlastního rozdělení. Základ: NKI p10 −3 278, p50 −1 126, p90 +828 mil. €; P(NKI > 0) = 23,4 %; medián návratnosti 66,6 let; medián CAPEX 24,69 mil. €/km. S 25 % rizikovým bufferem: P(NKI > 0) = **4,3 %**; všechny multi-utility opce: 34,7 % (s bufferem **7,4 %**). Jako izolovaný nákladní projekt je NKI ve většině modelových světů záporné; životaschopnost závisí na sektorovém propojení (energetický fond/HVDC), sdružování a postupném pilotním startu (Baulos 0).
+**Monte Carlo interpretation (M1, N = 10,000, seed 20261225):** base p10/p50/p90 **−€16,541.4 / −€11,381.5 / −€8,190.7m**; P(NKI > 0) = **0.0 %**; median CAPEX €36.17m/km; distribution locked in **100 %**. `honest_all_on` P50 **−€11,160.7m** (BCR 0.200; without external costs −€12,223.5m / 0.123), P(NKI > 0) = 0.0 %, distribution locked in 100 %. Viability depends on grants/de-risking, sector coupling, bundling and pilot start (Package 0).
 
-### 2.1 W3: Poctivé MC scénáře, FNPV/DSCR a symetricky diskontované TCO
+### 2.1 W3: Honest MC scenarios, FNPV/DSCR and symmetrically discounted TCO
 
-`scripts/run_uncertainty.py` rozšiřuje M1 analýzu o poctivé scénáře `honest_base`, `honest_all_on`, `honest_all_on_risk_buffer` a `honest_all_on_rampup`: odpočet stupně 9 13,36 % (rebound 10 % + trychtýř/backpressure 3,36 %), 4 diskrétní roky výstavby (S-křivka), volitelný 3letý ramp-up a stejný cashflow waterfall jako `js/economics.js` (4 % reálně, flotila, re-CAPEX v letech 20/30/40, 30% daň s přenosem ztráty, 0,15% rezerva na demontáž, 40 % dluh jako 30letá anuita, 10% dotace na `totalCapex`). Každý scénář navíc uvádí FNPV při 4 %, min DSCR, funding gap a `P(DSCR >= 1,2)`. MC-TCO porovnává TSB a železniční referenci se **stejnou** diskontní sazbou vzorkovanou pro každou cestu (symetricky); v poctivém režimu TSB-TCO sleduje křivku výstavby a odložený začátek OPEX.
+`scripts/run_uncertainty.py` runs the honest scenarios `honest_base`, `honest_all_on`, `honest_all_on_risk_buffer` and `honest_all_on_rampup`: stage-9 deduction 13.36 %, 4 discrete construction years, optional 3-year ramp-up and the same cashflow waterfall as `js/economics.js` (4 % real, fleet, re-CAPEX years 20/30/40, 30 % tax, 0.15 % decommissioning reserve, 40 % debt, 10 % grant). Each scenario reports FNPV at 4 %, min DSCR, funding gap and `P(DSCR >= 1.2)`; MC TCO uses the same discount rate drawn per path.
 
-| Poctivý MC scénář (N = 10 000) | NKI P10 / P50 / P90 (mil. €) | P(NKI > 0) | FNPV @ 4 % P50 (mil. €) | P(DSCR ≥ 1,2) | Diskontovaný TCO přínos P50 (mil. €) |
+| Honest MC scenario (N = 10,000) | NKI P10 / P50 / P90 (€m) | P(NKI > 0) | FNPV @ 4 % P50 (€m) | P(DSCR ≥ 1.2) | Discounted TCO advantage P50 (€m) |
 |---|---:|---:|---:|---:|---:|
-| `honest_base` | −3 832,3 / −1 904,9 / −222,4 | 7,0 % | −3 885,1 | 0,3 % | +9 898,4 |
-| `honest_all_on` | −3 284,4 / −1 424,7 / +250,3 | 14,4 % | −2 928,4 | 10,4 % | +11 168,9 |
-| `honest_all_on_risk_buffer` | −5 257,6 / −3 065,1 / −1 196,4 | 1,5 % | −4 440,7 | 0,3 % | +9 539,7 |
-| `honest_all_on_rampup` | −5 265,4 / −3 110,9 / −1 278,7 | 1,2 % | −4 551,4 | 0,0 % | +9 612,3 |
+| `honest_base` | −15,700.6 / −10,800.2 / −7,769.1 | 0.0 % | −10,280.0 | 0.0 % | −1,409.0 |
+| `honest_all_on` | −16,047.1 / −11,160.7 / −8,108.1 | 0.0 % | −9,791.1 | 0.0 % | −1,793.3 |
+| `honest_all_on_risk_buffer` | −19,497.3 / −13,353.0 / −9,594.4 | 0.0 % | −11,852.2 | 0.0 % | −4,204.0 |
+| `honest_all_on_rampup` | −19,212.2 / −13,151.8 / −9,452.3 | 0.0 % | −11,921.1 | 0.0 % | −3,919.5 |
 
-Deterministický referenční bod: P1 poctivý základ (výstavba + 13,36 %) ENPV −644,4 mil. € (BCR 0,899); all-on poctivě ENPV −123,4 mil. € (BCR 0,979), FNPV(C) @ 4 % −2 457,7 mil. €, min DSCR 0,941 (breach, distribuce uzamčena), funding gap 62,124 % (2 457,7 mil. €). Procenta funding gap jsou omezena na 0–100; `P(DSCR >= 1,2)` je ve všech poctivých scénářích malá (< 11 %).
+Deterministic reference: P1 base honest (construction + 13.36 %) ENPV −€8,426.4m (BCR 0.294); All-on honest ENPV −€9,170.3m (BCR 0.288), FNPV(C) @ 4 % −€7,143.9m, min DSCR −1.574 (`breach`, locked), funding gap 100.0 % (€7,143.9m). `P(DSCR >= 1.2)` is 0.0 % in all honest scenarios.
 
-**W5 bankability addendum:** P1 All-on honest break-even thresholds for `Min-DSCR >= 1.20` are 21.56 % grant in the separate `debt_reducing_grant` mode, 33.78 Mio. €/a HGÜ lease and 17.14 % Take-or-Pay uplift; the W1 `contract_base` grant share alone leaves DSCR unchanged at 0.941. Baulos 0 needs 75.33 % grant (`debt_reducing_grant`), 78.17 Mio. €/a lease or 147.94 % Take-or-Pay uplift for the 1.20 threshold, so it remains a grant/pilot corridor without a T2 bond case. MC W5 scenarios yield `P(DSCR >= 1.2)` of 70.3 % (`w5_grant_reduces_debt`), 44.8 % (`w5_hvdc_lease_path`, 40 Mio. €/a) and 32.0 % (`w5_take_or_pay_floor`, +20 %). Details in docs/05 section 5.2a and `data/uncertainty_summary.json#w5_sensitivity`.
+**W5 bankability addendum:** break-even for `Min-DSCR >= 1.20`: P1 All-on grant 100 % (boundary, debt-free), HVDC lease €249.6515m/yr, Take-or-Pay unreachable (null); P1 base grant 100 %, lease €286.3253m/yr, Take-or-Pay null; Package 0 grant 100 %, lease €198.5426m/yr, Take-or-Pay null. W5 MC scenarios yield `P(DSCR >= 1.2) = 0.0 %` (`w5_grant_reduces_debt`, `w5_hvdc_lease_path`, `w5_take_or_pay_floor`) and 100 % locked distribution. Details in docs/05 section 5.2a and `data/uncertainty_summary.json#w5_sensitivity`.
 
 ## 3. Specifikace M2: síť PTDF-DC, N-1, EENS/VoLL a vazební renta
 
@@ -126,7 +126,7 @@ Jediný zdroj pravdy (Vlna 3): `js/power_simulation.js` je deterministicky gener
 ## 4. Falzifikovatelnost a omezení
 
 - **Monte Carlo cesty nejsou frequentistická prognóza:** pravděpodobnosti jsou podmíněné scénářové váhy za předpokladů; tvary rozdělení a korelace jsou nastavitelné a zveřejněné v `config/model_runs.json`.
-- **Riziko výstavby, rebound a povolení:** poctivý režim kalkulačky vykazuje rebound (10 %), odpočty stupně 9 (13,36 %) a 3,5 roku výstavby odděleně i kombinovaně (kombinovaně −644,4 mil. €); dynamické navýšení nákladů a zpoždění povolení zůstávají otevřeným úkolem, 25 % buffer není důkaz.
+- **Riziko výstavby, rebound a povolení:** poctivý režim kalkulačky vykazuje rebound (10 %), odpočty stupně 9 (13,36 %) a 3,5 roku výstavby odděleně i kombinovaně (kombinovaně −8.426,4 mil. €); dynamické navýšení nákladů a zpoždění povolení zůstávají otevřeným úkolem, 25 % buffer není důkaz.
 - **Kanibalizace železnice:** Železniční reference zůstává fixní; vytěsňovací efekty, kapacitní interakce a ztráty přestupem nejsou endogenizovány.
 - **Rebound:** Důkazy DfT (kapacitní elasticita ~0,2; 10 % kapacity → 1–4 % indukované dopravy; `src_26`) podporují pásmo 5–25 %, ale nenahrazují behaviorální model.
 - **Plánovací model místo toku zátěže provozovatele sítě:** Výpočet M2 PTDF/LODF používá zaokrouhlené kapacity a syntetické reaktance (`[Modelový předpoklad]`); nenahrazuje operativní výpočet toku zátěže ani bezpečnostní výpočet přenosových soustav.
@@ -155,9 +155,9 @@ Reprodukce: `python3 scripts/run_uncertainty.py` → `data/uncertainty_summary.j
 | Ekonomická metodika | NKI/BCR odděleně, 1,8 %/3,0 %, MC N=10 000, odpočty výstavby/rebound, diskontované TCO | Soukromý business case (CAPEX/OPEX, tarif), žádná otevřená NKA | Standardní BVWP-NKA (NKV > 1,0), vysoká citlivost na výstavbu/tunely | Zlatý standard německé NKA (diskont 1,7 %, externí náklady) | Minimalizace systémových nákladů (CAPEX+OPEX, stínové ceny), žádná dopravní NKA|
 | Financování a správa | SCE: dvoustupňový pool, tranše T0/T1/T2, spustitelné anti-převzetí guards | Soukromá AG (UGüTG), klasická kapitálová účast | Rozpočtové/EU CEF financování stát/DB/Česko | Žádná finanční ani vlastnická architektura | Žádná finanční, tranšová ani governance vrstva|
 | Třída modelu a reprodukovatelnost | 100 % open source, node:test, fault injection, REPRODUCIBILITY.md, 7 jazyků | Proprietární studie/proveditelnosti, žádný otevřený kód | Veřejná hodnocení, ale ne reprodukovatelná jako spustitelné repo | Veřejné metodické příručky, proprietární dopravní modely | Open-science standard: otevřený Python kód a data|
-| Hlavní omezení | Exogenní vstupy přesunu (žádný model poptávky); DC-OPF snapshot místo 8760 h; parametry TSB Cargo částečně neověřené | Vysoké tunelové CAPEX, dlouhá příprava, žádné intermodální kontejnery | Velmi dlouhá výstavba, nákladová rizika (optimism bias), bez energetické synergie | Nezahrnuje sektorové propojení ani družstevní alokaci rizika | Žádné modelování backpressure, kapacit terminálů ani povolování|
+| Hlavní omezení | Exogenní vstupy přesunu (žádný model poptávky); DC-PTDF snapshot místo 8760 h; parametry TSB Cargo částečně neověřené | Vysoké tunelové CAPEX, dlouhá příprava, žádné intermodální kontejnery | Velmi dlouhá výstavba, nákladová rizika (optimism bias), bez energetické synergie | Nezahrnuje sektorové propojení ani družstevní alokaci rizika | Žádné modelování backpressure, kapacit terminálů ani povolování|
 
-**Výzkumná mezera a pozice:****Flyvbjergův realismus a přísnost standardní NKA:** práce přebírá metodickou přísnost rámců BVWP/UBA (oddělení NKI/BCR, výstavba, rebound, nejistota) a otevřeně ukazuje, že izolovaný nákladní koridor klesá v mediánu Monte Carlo do záporu (Flyvbjerg optimism bias; standardní NKA `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`).**Nadzemní koridor a pilotní jádro Baulos 0 vs. tunelové CAPEX:** ve srovnání s Cargo Sous Terrain sdružování podél dálnic eliminuje extrémní tunelové CAPEX, umožňuje kompatibilitu kontejnerů a spustitelné pilotní jádro bez předchozí plné výstavby.**Účetní identita cost_ledger vs. 8760-h unit commitment:** oproti PyPSA-Eur si DC-OPF/PTDF jádro nenárokuje chronologickou 8760-h optimalizaci; přínosem je přesná identita bez dvojího započtení oddělující nákladovou synergii a fyzikální interakci sítě `src_pypsa_eur_hoersch_2018`.**Ostrom governance jako spustitelný kód:** zatímco literatura polycentrické správy popisuje účast převážně kvalitativně, model překládá tranšovou stupnici, transfer reset, čl. 59 SCE-VO a 10% core-cap do deterministicky testovatelných invariantů odolných proti fault injection `src_ostrom_1990_commons`.
+**Výzkumná mezera a pozice:****Flyvbjergův realismus a přísnost standardní NKA:** práce přebírá metodickou přísnost rámců BVWP/UBA (oddělení NKI/BCR, výstavba, rebound, nejistota) a otevřeně ukazuje, že izolovaný nákladní koridor klesá v mediánu Monte Carlo do záporu (Flyvbjerg optimism bias; standardní NKA `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`).**Nadzemní koridor a pilotní jádro Baulos 0 vs. tunelové CAPEX:** ve srovnání s Cargo Sous Terrain sdružování podél dálnic eliminuje extrémní tunelové CAPEX, umožňuje kompatibilitu kontejnerů a spustitelné pilotní jádro bez předchozí plné výstavby.**Účetní identita cost_ledger vs. 8760-h unit commitment:** oproti PyPSA-Eur si DC-PTDF/PTDF jádro nenárokuje chronologickou 8760-h optimalizaci; přínosem je přesná identita bez dvojího započtení oddělující nákladovou synergii a fyzikální interakci sítě `src_pypsa_eur_hoersch_2018`.**Ostrom governance jako spustitelný kód:** zatímco literatura polycentrické správy popisuje účast převážně kvalitativně, model překládá tranšovou stupnici, transfer reset, čl. 59 SCE-VO a 10% core-cap do deterministicky testovatelných invariantů odolných proti fault injection `src_ostrom_1990_commons`.
 
 **Zařazení do evropské infrastruktury TEN-T (stav 2026):** evropská nákladní a HGÜ páteř nesmí být plánována proti již rozestavěným velkým projektům, ale musí se striktně **komplementárně** začlenit do revidované architektury TEN-T (nařízení (EU) 2024/1679). Inventura odděluje koridory, na které se pouze napojujeme, od strukturálních úzkých míst, kde nadzemní, na rozchodu nezávislý systém TSB+HGÜ přináší skutečnou systémovou výhodu `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`.
 

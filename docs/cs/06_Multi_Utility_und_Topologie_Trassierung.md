@@ -44,61 +44,52 @@ Klasické dálkové vytápění na 300 km volné krajiny je kvůli tepelným ztr
 
 Integrovaná senzorika pilířů (kmitání, náklon, sedání) prediktivně zajišťuje předpokládanou **životnost 60–80 let**: sedání základů, posuny vlastních frekvencí, teplotní pnutí nebo odchylky vzduchové mezery jsou rozpoznány dříve, než dojde k poškození nebo provozním poruchám. Náklady SHM jsou zahrnuty v předpokladu OPEX (`src_18`); rozsáhlejší koncepce senzoriky nebo spolupráce nejsou předmětem tohoto veřejného dokumentu.
 
-### 1.6 Souhra v kalkulačce nákladů a BCR
+### 1.6 Interaction in the cost and NKI calculator
 
-Kalkulačka v `paper.html` nabízí tři zaškrtávací pole: **Výnosy z FV**, **Spolufinancování HVDC** a **Pronájem tmavého vlákna**. Pro referenční koridor P1 (150 km, 15 500 kamionů/den, 70 % přesun, cena trasy 26 ct/km, 300 €/t CO₂) vycházejí v základním scénáři (`src_17`, `src_18`):
+The calculator offers three checkboxes: **PV revenues**, **HVDC co-financing** and **dark-fibre lease**. For P1 (150 km, 5,760 served trucks/day of 10,850 requested, 26 ct/km slot, €300/t CO₂; OPEX incl. electricity €160.7m/yr):
 
-| Scénář | Čistý CAPEX | Čistý CAPEX/km včetně uzlů | Příjmy ročně (mýto + multi-utility) | Návratnost | TCO 60 let | Současná hodnota BCR 60 let |
+| Scenario | Net CAPEX | Net CAPEX/km incl. nodes | Annual revenue (toll + multi-utility) | Payback | 60-yr TCO discounted | 60-yr NKI NPV |
 |---|---|---|---|---|---|---|
-| Základ bez multi-utility | 3 675,0 mil. € | 24,5 mil. €/km | 148,1 mil. € | 54,6 let | 8 526,0 mil. € | +360,6 mil. € |
-| pouze výnosy z FV | 3 675,0 mil. € | 24,5 mil. €/km | 168,1 mil. € | 42,1 let | 7 329,0 mil. € | +360,6 mil. € |
-| pouze spolufinancování HVDC | 3 375,0 mil. € | 22,5 mil. €/km | 148,1 mil. € | 45,7 let | 7 830,0 mil. € | +901,6 mil. € |
-| pouze pronájem tmavého vlákna | 3 675,0 mil. € | 24,5 mil. €/km | 154,1 mil. € | 50,2 let | 8 166,0 mil. € | +360,6 mil. € |
-| **všechny tři možnosti** | **3 375,0 mil. €** | **22,5 mil. €/km** | **174,1 mil. €** | **33,8 let** | **6 273,0 mil. €** | **+901,6 mil. €** |
+| Base without multi-utility | €3,675.0m | €24.5m/km | €78.6m | not amortisable | €13,758.3m | −€8,782.7m |
+| PV revenues only | €3,885.0m | €25.9m/km | €98.6m | not amortisable | €20,640.9m | −€9,161.3m |
+| HVDC co-financing only | €3,375.0m | €22.5m/km | €78.6m | not amortisable | €20,094.9m | −€8,782.7m |
+| Dark-fibre lease only | €3,680.0m | €24.5m/km | €84.6m | not amortisable | €20,107.9m | −€8,791.7m |
+| **all three options** | **€3,590.0m** | **€23.9m/km** | **€104.6m** | **not amortisable** | **€20,653.9m** | **−€9,170.3m** |
 
-**Nápověda ke čtení:** Výnosy z FV a tmavého vlákna jsou soukromé výnosy a zlepšují návratnost a TCO; v BCR se navíc neúčtují jako společenský přínos. Spolufinancování HVDC naopak snižuje čistý CAPEX, který má nést veřejnost/operátor, a zlepšuje tak i hodnotu BCR. S 25 % rizikovým bufferem zůstává ekonomická výhodnost nadále citlivá (`computed_results.multi_utility.all_on_with_risk_buffer` v `data/cost_model.json`).
+**Reading note:** PV and dark-fibre revenues are private revenues and improve payback/TCO; they are not added to NKI. HVDC co-financing is a financing transfer and thus NKI/TCO-neutral (gross CAPEX remains the resource basis). With the 25 % risk buffer economic viability remains sensitive.
 
-### 1.7 Jednotný rizikový buffer, poctivý režim a diskontované TCO (Vlna B)
+### 1.7 Uniform risk buffer, honest mode and discounted TCO (Wave B)
 
-25% rizikový buffer se jednotně vztahuje na **celý základní CAPEX vč. uzlů**: P1 = (150 km × 22,5 mil. €/km + 2 × 150 mil. €) × 1,25 = **4 593,75 mil. €** (netto po 300 mil. € spolufinancování HVDC 4 293,75 mil. €; OPEX 94,46 mil. €/rok; návratnost 53,9 let; TCO 60 let 8 404,5 mil. €; NKI −755,1 mil. €).
+The 25 % risk buffer applies uniformly to total base CAPEX incl. nodes: P1 = (150 km × €22.5m/km + 2 × €150m) × 1.25 = **€4,593.75m**; OPEX €261.73m/yr (incl. electricity), discounted 60-yr TCO €15,567.3m, NKI **−€10,439.3m** (BCR 0.262). All three multi-utility options + buffer: gross CAPEX €4,808.75m, net €4,508.75m, OPEX €266.46m/yr, TCO €23,042.7m, NKI **−€10,827.0m** (BCR 0.255).
 
-Kalkulačka odděluje **NKI (mil. €)** a **BCR (poměr přínosů/nákladů)** a vedle hrubé reference ukazuje **poctivý režim** (rebound 10 %, odpočty stupně 9 vč. rebound 13,36 %, výstavba 3,5 roku, volitelný ramp-up 3 roky). Diskontované TCO (1,8 %): TSB **6 627 mil. €** vs železnice **17 971 mil. €** = **+11,3 mld. €** (nediskontovaně +16,6 mld. €); symetrická citlivost OPEX 2,2 % vs 2,2 % p.a. = **+7,25 mld. €**. Přínosy osobní dopravy NBS Drážďany–Praha nejsou zahrnuty (hranice srovnání).
+The calculator separates **NKI (€m)** and **BCR** and shows the honest mode (10 % rebound, stage-9 deduction 13.36 %, 3.5 yrs construction, optional 3-year ramp-up). Discounted TCO (1.8 %): TSB **€13,758.3m** vs rail **€14,799.8m** = **+€1,041.4m** (undiscounted +€625.1m); symmetric OPEX sensitivity 2.2 % vs 2.2 % p.a. = **+€2,537.0m** undiscounted (+€2,204.7m discounted). Passenger benefits of the Dresden–Prague NBS are excluded.
 
-## 2. Geologicko-topologické vrstevnicové trasování (varianta B)
+## 2. Geological-topological contour alignment (variant B): DEM finding
 
-### 2.1 Technický rozdíl oproti konvenční železnici
+### 2.1 Technical difference from conventional rail
 
-Konvenční železniční novostavby vynucují kvůli vysokým rychlostem a vedení kola na kolejnici **poloměry oblouků 1 500–4 000 m** a **sklony většinou 1,25–4 %**. Narazí-li takto téměř přímé vedení na kras, zvodeň, svahy náchylné k sesuvům, záplavové zóny nebo drahé stavební pozemky, často zbývají jen miliardové tunely nebo dlouhé okliky.
+Conventional new rail lines require **curve radii of 1,500–4,000 m** and **gradients of mostly 1.25–4 %**. TSB technology cites **45 m minimum radius** and **up to 10 % gradient** (`src_01`) as reference values; for TSB Cargo these are **not physically validated** (H2: 45 m / 10 % / 150 km/h = `open_research_question`/`unvalidated`). EU-DEM 25 m profiles of the three variants B show maximum gradients of **27.247 % (P1-B, 162.955 km)**, **12.691 % (P2-B, 268.446 km)** and **15.037 % (P3-B, 165.577 km)**, contradicting the 10 % design assumption. Variants B are therefore **contradicted and require retracing**; tunnel demand remains open. DEM lengths feed CAPEX/OPEX/NKI (P1-B €4,883.1m; P2-B €8,000.0m; P3-B €4,956.9m base CAPEX).
 
-Technologie TSB umožňuje **minimální poloměr 45 m** a **sklon až 10 %** (`src_01`). Varianta B je proto důsledně plánována jako **geologicko-topologická vrstevnicová trasa**:
+### 2.2 Variant B of the core corridors
 
-- Sleduje **únosné vrstevnice a hrany terénu**, a tedy příznivé podmínky podloží a zakládání.
-- **Lokálně obtéká** záplavové zóny (např. údolí Labe), krasové a poruchové zóny, svahy náchylné k sesuvům, sídla a chráněná území – místo aby je překonávala tunely nebo dlouhými mosty.
-- **Vyhýbá se drahým tunelovým stavbám** a výrazně snižuje geologické riziko nákladů oproti konvenční železnici.
-- Cenou jsou větší délky oblouků, náročnější optimalizace trasy a vyšší měrný CAPEX na km (+25 % ve středohoří, `src_12`).
-
-### 2.2 Varianta B klíčových koridorů
-
-Geometrie v `data/route_variants.json` jsou zvlněné, topografii přizpůsobené aproximace (plánovací ukazatele `length_km` a CAPEX zůstávají jako hodnoty koridoru; `geometry_length_km` dokumentuje délku linie na mapě). Každá varianta B nese pole `geology_advantage`, `tunnel_avoided_km` a `min_radius_used_m` (`src_19`).
-
-| Koridor | Varianta B | Použitý poloměr | Vyhnutý tunel oproti C | Geologická výhoda |
+| Corridor | Variant B (DEM finding) | Radius used | Tunnel demand | Status |
 |---|---|---|---|---|
-| P1 Drážďany–Praha | Vrstevnicová trasa Krušné hory, 132 km, sklon až 9,8 %, CAPEX 4 013 mil. € | 45 m | **přibližně 30 km** (Krušnohorský tunel) | Vrstevnice/skalní hřbety místo přímé linie VRT; záplavové zóny údolí Labe, poruchové zóny, svahy náchylné k sesuvům a chráněná území jsou lokálně obcházeny |
-| P2 Norimberk–Plzeň–Praha | Vrstevnicová trasa Horní Falc–Český les, 254 km, sklon až 9,9 %, CAPEX 7 594 mil. € | 45 m | **35,0 km** | Zvlněné vedení po hranách terénu a skalních hřebenech; obchází poruchové zóny Českého lesa, svahy náchylné k sesuvům a plochy FFH |
-| P3 Norimberk–Stuttgart | Vrstevnicová trasa Frankenské výšiny, 184 km, sklon až 9,7 %, CAPEX 5 475 mil. € | 45 m | 0 km (reference C je nadzemní rozšíření silnice/železnice) | Sleduje hrany terénu Frankenských výšin, lokálně obtéká svahy náchylné k sesuvům a chráněná území; žádné tunely a žádná dlouhá dálniční staveniště |
+| P1 Dresden–Prague | DEM 162.955 km (nominal 132 km), max 27.247 % gradient, CAPEX €4,883.1m | 45 m design target (not proven); profile radius 4,843.7 m | open after retracing | contradicted, retrace required |
+| P2 Nuremberg–Pilsen–Prague | DEM 268.446 km (nominal 254 km), max 12.691 % gradient, CAPEX €8,000.0m | 45 m design target (not proven); profile radius 9,568.4 m | open after retracing | contradicted, retrace required |
+| P3 Nuremberg–Stuttgart | DEM 165.577 km (nominal 184 km), max 15.037 % gradient, CAPEX €4,956.9m | 45 m design target (not proven); profile radius 5,335.5 m | open after retracing | contradicted, retrace required |
 
-**Zařazení z hlediska stavebního práva:** Varianta A (sdružování s dálnicí) zůstává z hlediska stavebního práva nejjednodušší cestou, ale kupuje si to oklikami a konflikty sdružování. Varianta B je technicko-geologickou optimalizací výhody TSB; nahrazuje tuhou přímou linii železniční reference C křivkovým vedením, které respektuje podloží, vodu a chráněné hodnoty. Popupy mapy zobrazují `geology_advantage`, `tunnel_avoided_km` a `min_radius_used_m` přímo.
+**Planning assessment:** Variant A (motorway bundling) remains the simplest route but requires detours and bundling compromises. Variant B is not a proven low-tunnel route: DEM profiles contradict the 10 % gradient; retracing, ground investigation, EIA/FFH and DE/CZ coordination are required before planning. Map popups show `min_radius_used_m` (= profile radius), `design_min_radius_target_m` (45 m) and DEM status.
 
-**Hranice:** Zobrazené vrstevnice jsou plánovací aproximace, nikoli trasové návrhy podložené geologickým průzkumem. Před povolením stojí průzkum podloží, hydrogeologické a geotechnické posudky, posouzení EIA/FFH a sladění se spolkovými zeměmi, obcemi a sousedními státy. Poloměr 45 m a sklon 10 % jsou technické horní hranice, nikoli záruka pro každou topografii.
+**Limits:** DEM elevations are an elevation model, not a ground-investigated alignment; horizontal geometry remains a sketch (`gis_used = false`). 45 m radius and 10 % gradient are unvalidated reference values, no guarantee for any terrain.
 
-## 3. Datový model a zdroje
+## 3. Data model and sources
 
-| Soubor / pole | Obsah | Zdroje |
+| File / field | Content | Sources |
 |---|---|---|
-| `data/route_variants.json` | 9 variant; B s vrstevnicovou geometrií, `geology_advantage`, `tunnel_avoided_km`, `min_radius_used_m`, `geometry_length_km` | `src_01`, `src_19` |
-| `data/cost_model.json` → `multi_utility` | Parametry FV, HVDC, tmavého vlákna, tepla, SHM a geologie včetně `source_ids` | `src_18`, `src_19` |
-| `data/cost_model.json` → `computed_results.multi_utility` | Scénáře (FV, HVDC, vlákno, všechny tři, s rizikovým bufferem) | `src_17`, `src_18` |
-| `paper.html` | Podkapitola „Multi-utility infrastrukturní koridor“ a zaškrtávací pole kalkulačky | `src_18`, `src_19` |
-| `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | Tento dokument | – |
+| `data/route_variants.json` | 9 variants; B with DEM profile, `dem_profile_length_km`, `max_gradient_pct`, `h2_status`, `min_radius_used_m`, `design_min_radius_target_m` | `src_01`, `src_19` |
+| `data/cost_model.json` → `multi_utility` | PV, HVDC, dark-fibre, heat, SHM and geology parameters incl. `source_ids` | `src_18`, `src_19` |
+| `data/cost_model.json` → `computed_results.multi_utility` | Scenarios (PV, HVDC, fibre, all three, with risk buffer) | `src_17`, `src_18` |
+| `paper.html` | Subchapter “Multi-utility infrastructure corridor” and calculator checkboxes | `src_18`, `src_19` |
+| `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | This document | – |
 
-> **Rámec M7: `reliefRules` a `tsbShiftPct` jsou exogenní přesunové vstupy (scénářové vstupy), nikoli endogenní model poptávky, volby trasy či elasticity; model deterministicky ověřuje routing, sdružování, fyzikální kapacitu hran, úzká místa a zpětný tlak.**
+> **M7 framing: `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; the model deterministically tests routing, bundling, physical edge capacity, bottlenecks and backpressure.**

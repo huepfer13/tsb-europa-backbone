@@ -23,7 +23,7 @@
 - `live_damping_semantics` um gemessene/extrapolierte Korridore und Sensitivitätsband erweitert.
 
 ## Quellen & Hygiene
-- `src_uba_texte_50_2022` auf korrekte UBA-Texte-50/2022-Publikation (Seite + PDF) umgestellt, `src_scsne_2026` auf offizielle Domain `canal-seine-nord-europe.fr`; beide `url_status: "verified"`.
+- `src_uba_texte_50_2022` auf korrekte UBA-Texte-50/2022-Publikation (Seite + PDF) umgestellt, `src_scsne_2026` auf offizielle Domain `canal-canal-seine-nord-europe.fr`; beide `url_status: "verified"`.
 - Provenance-Gate akzeptiert `verified`/`unverified_url`; DEM-Profil-Deltas bleiben als Warnungen sichtbar.
 - `impressum.html` bleibt bewusst Platzhalter (nicht Teil dieses Releases).
 

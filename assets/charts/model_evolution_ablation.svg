@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- chart=model_evolution_ablation; schema_version=1.3.1; umd_sha256=3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c; git_commit=1e7087c; mc_seed=20261225; discount_rate_base=0.018; generated_at_utc=2026-12-27T00:00:00Z -->
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" role="img" aria-label="Modell-Evolution / Ablation-Bridge: NKI (Mio. €)">
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#14202b">Modell-Evolution / Ablation-Bridge: NKI (Mio. €)</text>
+<text x="24" y="54" font-family="sans-serif" font-size="10" fill="#5a6b7b">Quelle: data/chart_series.json#model_evolution · Schema 1.3.1 · Seed 20261225</text>
+<line x1="250" y1="66" x2="250" y2="380" stroke="#94a3b8" stroke-dasharray="3 3"/><text x="18" y="87" font-family="sans-serif" font-size="10" fill="#14202b">Pre-P0 Baseline (ohne Kapazitätsdeckel, ohne Stromkosten)</text>
+<rect x="250" y="72" width="380" height="20" rx="3" fill="#eef2f6"/>
+<rect x="250.00" y="72" width="15.60" height="20" rx="3" fill="#0b6bcb"/>
+<text x="640" y="86" font-family="monospace" font-size="9" fill="#14202b">360,6 (Δ 0,0)</text>
+<text x="18" y="131" font-family="sans-serif" font-size="10" fill="#14202b">+ Kapazitätskopplung 5.760 LKW/Tag</text>
+<rect x="250" y="116" width="380" height="20" rx="3" fill="#eef2f6"/>
+<rect x="123.78" y="116" width="126.22" height="20" rx="3" fill="#0b6bcb"/>
+<text x="640" y="130" font-family="monospace" font-size="9" fill="#14202b">-2917,2 (Δ -3277,9)</text>
+<text x="18" y="175" font-family="sans-serif" font-size="10" fill="#14202b">+ Bauzeit-S-Kurve (3,5 J.)</text>
+<rect x="250" y="160" width="380" height="20" rx="3" fill="#eef2f6"/>
+<rect x="125.97" y="160" width="124.03" height="20" rx="3" fill="#0b6bcb"/>
+<text x="640" y="174" font-family="monospace" font-size="9" fill="#14202b">-2866,6 (Δ 50,6)</text>
+<text x="18" y="219" font-family="sans-serif" font-size="10" fill="#14202b">+ DEM-Längen (Variante B; P1-A unverändert)</text>
+<rect x="250" y="204" width="380" height="20" rx="3" fill="#eef2f6"/>
+<rect x="125.97" y="204" width="124.03" height="20" rx="3" fill="#0b6bcb"/>
+<text x="640" y="218" font-family="monospace" font-size="9" fill="#14202b">-2866,6 (Δ 0,0)</text>
+<text x="18" y="263" font-family="sans-serif" font-size="10" fill="#14202b">+ Betriebsstrom 160,67 Mio. €/a</text>
+<rect x="250" y="248" width="380" height="20" rx="3" fill="#eef2f6"/>
+<rect x="-114.58" y="248" width="364.58" height="20" rx="3" fill="#0b6bcb"/>
+<text x="640" y="262" font-family="monospace" font-size="9" fill="#14202b">-8426,4 (Δ -5559,7)</text>
+<text x="18" y="307" font-family="sans-serif" font-size="10" fill="#14202b">+ grossCapex &amp; HVDC-Neutralität</text>
+<rect x="250" y="292" width="380" height="20" rx="3" fill="#eef2f6"/>
+<rect x="-114.58" y="292" width="364.58" height="20" rx="3" fill="#0b6bcb"/>
+<text x="640" y="306" font-family="monospace" font-size="9" fill="#14202b">-8426,4 (Δ 0,0)</text>
+<text x="18" y="351" font-family="sans-serif" font-size="10" fill="#14202b">v1.3.1 kanonische P1-Referenz</text>
+<rect x="250" y="336" width="380" height="20" rx="3" fill="#eef2f6"/>
+<rect x="-130.00" y="336" width="380.00" height="20" rx="3" fill="#0f766e"/>
+<text x="640" y="350" font-family="monospace" font-size="9" fill="#14202b">-8782,7 (Δ -356,3)</text>
+<text x="24" y="386" font-family="monospace" font-size="9" fill="#5a6b7b">schema 1.3.1 · umd 3ef9b05fd8a4 · commit 1e7087c · mc_seed 20261225 · r 0.018</text>
+</svg>

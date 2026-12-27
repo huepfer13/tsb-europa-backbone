@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- chart=game_lever_dominance; schema_version=1.3.1; umd_sha256=3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c; git_commit=1e7087c; mc_seed=20261225; discount_rate_base=0.018; generated_at_utc=2026-12-27T00:00:00Z -->
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img" aria-label="Hebel-Dominanz &amp;amp; No-Regret-Frequenz in Top-10-%-Runs">
+<rect width="760" height="500" fill="#ffffff"/>
+<text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#14202b">Hebel-Dominanz &amp;amp; No-Regret-Frequenz in Top-10-%-Runs</text>
+<text x="24" y="54" font-family="sans-serif" font-size="10" fill="#5a6b7b">Quelle: data/game_pareto.json#lever_dominance · Schema 1.3.1 · Seed 20261225</text>
+<line x1="180" y1="76" x2="180" y2="460" stroke="#e2e8f0" stroke-dasharray="2 2"/><text x="180" y="466" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b7b">0%</text><line x1="285" y1="76" x2="285" y2="460" stroke="#e2e8f0" stroke-dasharray="2 2"/><text x="285" y="466" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b7b">25%</text><line x1="390" y1="76" x2="390" y2="460" stroke="#e2e8f0" stroke-dasharray="2 2"/><text x="390" y="466" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b7b">50%</text><line x1="495" y1="76" x2="495" y2="460" stroke="#e2e8f0" stroke-dasharray="2 2"/><text x="495" y="466" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b7b">75%</text><line x1="600" y1="76" x2="600" y2="460" stroke="#e2e8f0" stroke-dasharray="2 2"/><text x="600" y="466" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b7b">100%</text><text x="18" y="110" font-family="sans-serif" font-size="10" font-weight="700">Runde 1</text><rect x="180" y="90" width="0.0" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="99" font-family="monospace" font-size="8">R1_A 0,0 % (ΔNKI -2678)</text><rect x="180" y="105" width="0.0" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="114" font-family="monospace" font-size="8">R1_B 0,0 % (ΔNKI 34)</text><rect x="180" y="120" width="333.1" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="129" font-family="monospace" font-size="8">R1_C 79,3 % (ΔNKI 1942)</text><rect x="180" y="135" width="86.9" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="144" font-family="monospace" font-size="8">R1_D 20,7 % (ΔNKI 703)</text>
+<text x="18" y="184" font-family="sans-serif" font-size="10" font-weight="700">Runde 2</text><rect x="180" y="164" width="0.0" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="173" font-family="monospace" font-size="8">R2_A 0,0 % (ΔNKI -2089)</text><rect x="180" y="179" width="108.6" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="188" font-family="monospace" font-size="8">R2_B 25,9 % (ΔNKI 456)</text><rect x="180" y="194" width="311.4" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="203" font-family="monospace" font-size="8">R2_C 74,1 % (ΔNKI 1890)</text><rect x="180" y="209" width="0.0" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="218" font-family="monospace" font-size="8">R2_D 0,0 % (ΔNKI -257)</text>
+<text x="18" y="258" font-family="sans-serif" font-size="10" font-weight="700">Runde 3</text><rect x="180" y="238" width="130.3" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="247" font-family="monospace" font-size="8">R3_A 31,0 % (ΔNKI 480)</text><rect x="180" y="253" width="29.0" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="262" font-family="monospace" font-size="8">R3_B 6,9 % (ΔNKI -1441)</text><rect x="180" y="268" width="130.3" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="277" font-family="monospace" font-size="8">R3_C 31,0 % (ΔNKI 480)</text><rect x="180" y="283" width="130.3" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="292" font-family="monospace" font-size="8">R3_D 31,0 % (ΔNKI 480)</text>
+<text x="18" y="332" font-family="sans-serif" font-size="10" font-weight="700">Runde 4</text><rect x="180" y="312" width="144.8" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="321" font-family="monospace" font-size="8">R4_A 34,5 % (ΔNKI 63)</text><rect x="180" y="327" width="166.6" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="336" font-family="monospace" font-size="8">R4_B 39,7 % (ΔNKI 63)</text><rect x="180" y="342" width="108.6" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="351" font-family="monospace" font-size="8">R4_C 25,9 % (ΔNKI -126)</text>
+<text x="18" y="406" font-family="sans-serif" font-size="10" font-weight="700">Runde 5</text><rect x="180" y="386" width="166.6" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="395" font-family="monospace" font-size="8">R5_A 39,7 % (ΔNKI 66)</text><rect x="180" y="401" width="65.2" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="410" font-family="monospace" font-size="8">R5_B 15,5 % (ΔNKI -132)</text><rect x="180" y="416" width="188.3" height="11" rx="2" fill="#0b6bcb"/>
+<text x="608" y="425" font-family="monospace" font-size="8">R5_C 44,8 % (ΔNKI 66)</text>
+<rect x="18" y="438" width="11" height="11" fill="#0f766e"/><text x="34" y="447" font-family="sans-serif" font-size="10">No-Regret (Top-10-%-Anteil ≥ 95 %)</text><rect x="300" y="438" width="11" height="11" fill="#0b6bcb"/><text x="316" y="447" font-family="sans-serif" font-size="10">Option (Top-10-%-Anteil)</text>
+<text x="18" y="482" font-family="sans-serif" font-size="9" fill="#5a6b7b">x: Top-10-%-Anteil (%), Balken je Option; Klammer: mittleres ΔNKI vs. Rundenmittel (Mio. €) · 58 von 576 Pfaden</text>
+<text x="24" y="486" font-family="monospace" font-size="9" fill="#5a6b7b">schema 1.3.1 · umd 3ef9b05fd8a4 · commit 1e7087c · mc_seed 20261225 · r 0.018</text>
+</svg>

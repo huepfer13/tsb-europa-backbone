@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25",
+  "generated_at": "2026-12-27",
   "note": "Zentrale Quellen- und Referenzbasis. Jeder empirische Wert in Paper, cost_model.json, route_variants.json und Karten-Popups referenziert eine source_id. Eigene Modellparameter sind als type=model_assumption gekennzeichnet und im Rechner variierbar. Standard-Literaturquellen für das Kapitel „Stand der Forschung & Abgrenzung“ (BVWP 2030, Flyvbjerg, Ostrom, UBA Texte 50/2022, SVR, PyPSA-Eur) sind als kanonische src_*-IDs ergänzt.",
   "sources": [
     {
@@ -287,8 +287,8 @@
       "claims": "[Modellannahme] 1 LKW-Äquivalent = 1,5 TEU; TSB-Kantenkapazität 5.760 LKW-Äq./Tag je Doppelspur; Trichter-Raten 30 % (Leaf) / 12 % (Grad 2); Rebound-Standard 10 %; Terminal-Baseline und max_teu_day sind Planungsannahmen.",
       "values": {
         "teu_per_lkw": 1.5,
-        "edge_capacity_base_lkw": 15000,
-        "edge_capacity_per_km_lkw": 52,
+        "edge_capacity_base_lkw": 5760,
+        "edge_capacity_per_km_lkw": 0,
         "funnel_leaf_rate": 0.3,
         "funnel_deg2_rate": 0.12,
         "default_rebound_pct": 10
@@ -433,7 +433,21 @@
         "anord_ultranet_gw": 2.0,
         "hvdc_voltage_kv": 525,
         "ac_coupling_voltage_kv": 380
-      }
+      },
+      "cite_key": "bnetza_nep",
+      "category": "power_grid_hvdc",
+      "authors": [
+        "Bundesnetzagentur"
+      ],
+      "year": "laufend (NEP-Planung)",
+      "venue_or_publisher": "Bundesnetzagentur / netzausbau.de",
+      "doi": null,
+      "chapters": [
+        "docs/06",
+        "docs/07",
+        "docs/08"
+      ],
+      "claim_scope": "Netzentwicklungsplan Strom und Netzausbau-Projekte als Referenz für HGÜ-Ausbaustufen und Konverterstandorte."
     },
     {
       "id": "src_22",
@@ -450,7 +464,21 @@
         "baltic_cable_gw": 0.6,
         "alegro_gw": 1.0,
         "inelfe_gw": 2.0
-      }
+      },
+      "cite_key": "entsoe_tyndp",
+      "category": "power_grid_hvdc",
+      "authors": [
+        "ENTSO-E"
+      ],
+      "year": "laufend (TYNDP)",
+      "venue_or_publisher": "ENTSO-E",
+      "doi": null,
+      "chapters": [
+        "docs/06",
+        "docs/07",
+        "docs/08"
+      ],
+      "claim_scope": "Europäische TYNDP-Netzentwicklungs- und Interkonnektorplanung als Referenz für HGÜ-Verbindungen und Grenzkuppelstellen."
     },
     {
       "id": "src_23",
@@ -464,7 +492,20 @@
       "values": {
         "economic_discount_rate_benchmark_pct": 3.0,
         "financial_discount_rate_benchmark_pct": 4.0
-      }
+      },
+      "cite_key": "cinea_cef",
+      "category": "cba_methodology",
+      "authors": [
+        "CINEA / European Commission"
+      ],
+      "year": 2022,
+      "venue_or_publisher": "European Commission (CINEA)",
+      "doi": null,
+      "chapters": [
+        "docs/05",
+        "docs/08"
+      ],
+      "claim_scope": "CEF-T-Leitfaden zur ökonomischen Bewertung mit inkrementeller Analyse, Kontrafaktual und ENPV/ERR."
     },
     {
       "id": "src_24",
@@ -480,7 +521,21 @@
       "values": {
         "economic_discount_rate_pct": 3.0,
         "financial_discount_rate_pct": 4.0
-      }
+      },
+      "cite_key": "eu_cba_guide",
+      "category": "cba_methodology",
+      "authors": [
+        "European Commission (DG REGIO)"
+      ],
+      "year": 2021,
+      "venue_or_publisher": "European Commission (DG REGIO)",
+      "doi": null,
+      "chapters": [
+        "docs/04",
+        "docs/05",
+        "docs/08"
+      ],
+      "claim_scope": "EU-CBA-Leitfaden und Vademecum 2021–2027 mit ENPV, ERR, BCR und den Referenzdiskontsätzen 3 % ökonomisch / 4 % finanziell."
     },
     {
       "id": "src_25",
@@ -497,7 +552,22 @@
         "mc_climate_years": 35,
         "mc_outage_patterns": 15,
         "mc_years_total": 525
-      }
+      },
+      "cite_key": "entsoe_tyndp_cba",
+      "category": "power_grid_hvdc",
+      "authors": [
+        "ENTSO-E",
+        "ENTSOG"
+      ],
+      "year": 2025,
+      "venue_or_publisher": "ENTSO-E / ENTSOG",
+      "doi": null,
+      "chapters": [
+        "docs/06",
+        "docs/07",
+        "docs/08"
+      ],
+      "claim_scope": "TYNDP-2024-CBA-Leitlinien: DC-Lastfluss mit PTDF, N-1-Redispatch, EENS/VoLL und Monte-Carlo-Szenarien."
     },
     {
       "id": "src_26",
@@ -527,7 +597,23 @@
       "claims": "Referenzstandard für die volkswirtschaftliche Nutzen-Kosten-Analyse (NKI/NKV, Diskontsatz 1,7 %, Bauzeit-/Ramp-up-Bewertung, Abgrenzung externer Kosten).",
       "values": {
         "discount_rate": 0.017
-      }
+      },
+      "cite_key": "bvwp_2030",
+      "category": "cba_methodology",
+      "authors": [
+        "PTV Group",
+        "TCI Röhling",
+        "Hans-Ulrich Mann (im Auftrag des BMVI/BMDV)"
+      ],
+      "year": 2016,
+      "venue_or_publisher": "Bundesministerium für Verkehr und digitale Infrastruktur (BMDV)",
+      "doi": null,
+      "chapters": [
+        "docs/04",
+        "docs/05",
+        "docs/08"
+      ],
+      "claim_scope": "BVWP-2030-Referenzstandard für NKI/NKV, Diskontsatz 1,7 %, Bauzeit- und Ramp-up-Bewertung sowie Abgrenzung externer Kosten."
     },
     {
       "id": "src_flyvbjerg_2003_megaprojects",
@@ -538,7 +624,22 @@
       "url": "https://doi.org/10.1017/CBO9781107050891",
       "additional_urls": [],
       "claims": "Empirische Referenz zu Optimism Bias, Kostenüberschreitungen bei Schienen-/Tunnelgroßprojekten und Reference Class Forecasting (RCF) als Einordnung der Monte-Carlo-Risikoverteilung.",
-      "values": {}
+      "values": {},
+      "cite_key": "flyvbjerg_2003",
+      "category": "megaproject_costs",
+      "authors": [
+        "Bent Flyvbjerg",
+        "Nils Bruzelius",
+        "Werner Rothengatter"
+      ],
+      "year": 2003,
+      "venue_or_publisher": "Cambridge University Press",
+      "doi": "10.1017/CBO9781107050891",
+      "chapters": [
+        "docs/05",
+        "docs/08"
+      ],
+      "claim_scope": "Empirische Referenz für Optimism Bias, Kostenüberschreitungen und Reference Class Forecasting bei Großprojekten."
     },
     {
       "id": "src_ostrom_1990_commons",
@@ -549,7 +650,20 @@
       "url": "https://doi.org/10.1017/CBO9780511807763",
       "additional_urls": [],
       "claims": "Theoretische Grundlage für polyzentrische Infrastruktur-Governance, kollektive Eigentumsregeln und Schutz vor Trittbrettfahrern/Übernahme (hier formalisiert als ausführbare SCE-Guards).",
-      "values": {}
+      "values": {},
+      "cite_key": "ostrom_1990",
+      "category": "governance_sce",
+      "authors": [
+        "Elinor Ostrom"
+      ],
+      "year": 1990,
+      "venue_or_publisher": "Cambridge University Press",
+      "doi": "10.1017/CBO9780511807763",
+      "chapters": [
+        "docs/03",
+        "docs/08"
+      ],
+      "claim_scope": "Theorie polyzentrischer Governance und kollektiver Eigentumsregeln als Grundlage für SCE-Schutzregeln."
     },
     {
       "id": "src_uba_texte_50_2022",
@@ -586,7 +700,23 @@
       "url": "https://doi.org/10.1016/j.esr.2018.08.012",
       "additional_urls": [],
       "claims": "Open-Source-Benchmark für europäische Stromnetz- und Sektorkopplungsmodellierung (8760-h-Optimierung) zur methodischen Abgrenzung des strukturellen DC-OPF-Snapshots im Repo.",
-      "values": {}
+      "values": {},
+      "cite_key": "pypsa_eur_2018",
+      "category": "power_grid_hvdc",
+      "authors": [
+        "Jonas Hörsch",
+        "Fabian Hofmann",
+        "David Schlachtberger",
+        "Tom Brown"
+      ],
+      "year": 2018,
+      "venue_or_publisher": "Energy Strategy Reviews 22, 207–215",
+      "doi": "10.1016/j.esr.2018.08.012",
+      "chapters": [
+        "docs/07",
+        "docs/08"
+      ],
+      "claim_scope": "PyPSA-Eur als Open-Source-Benchmark für 8760-h-Sektorkopplung, von dem sich die DC-PTDF-Snapshot-Rechnung methodisch abgrenzt."
     },
     {
       "id": "src_tent_reg_2024_1679",
@@ -597,7 +727,20 @@
       "url": "https://eur-lex.europa.eu/eli/reg/2024/1679/oj",
       "additional_urls": [],
       "claims": "Revidierte TEN-V-Verordnung (EU) 2024/1679: Korridore Baltic Sea–Black Sea–Aegean Sea und Rhine–Danube sowie Anbindung Lwiw–Odessa und Bukarest–Chișinău–Odessa an das transeuropäische Verkehrsnetz.",
-      "values": {}
+      "values": {},
+      "cite_key": "tent_reg_2024",
+      "category": "cba_methodology",
+      "authors": [
+        "Europäische Union"
+      ],
+      "year": 2024,
+      "venue_or_publisher": "Amtsblatt der EU",
+      "doi": null,
+      "chapters": [
+        "docs/02",
+        "docs/08"
+      ],
+      "claim_scope": "Revidierte TEN-V-Verordnung 2024/1679 als Rahmen für Korridore und Komplementärperspektive."
     },
     {
       "id": "src_scsne_2026",
@@ -635,6 +778,370 @@
       "additional_urls": [],
       "claims": "JASPERS/EC/EIB-Strategie zur Integration der ukrainischen und moldauischen Eisenbahnsysteme: 1435-mm-Backbone, Kostenschätzung 11,5–15 Mrd. €; Moldau überwiegend Breitspur (1520 mm, 98 %) und nicht elektrifiziert; Machbarkeitsstudie Ungheni–Chișinău erst Anfang 2028.",
       "values": {}
+    },
+    {
+      "id": "src_flyvbjerg_2014_megaprojects",
+      "type": "primary",
+      "title": "What You Should Know About Megaprojects and Why: An Overview",
+      "publisher": "Bent Flyvbjerg · Project Management Journal 45(2), 6–19",
+      "date": "2014-04",
+      "url": "https://doi.org/10.1002/pmj.21409",
+      "additional_urls": [],
+      "claims": "Überblick zur Empirie großer Infrastrukturprojekte: Kostenüberschreitungen, Nutzenverkürzungen und Terminverzögerungen als „Iron Law of Megaprojects“; begründet Reference Class Forecasting und Optimism-Bias-Korrektur, die die Verschiebung zwischen deterministischem NKI und pessimistischerem MC-P50 einordnen.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1002/pmj.21409 am 2026-12-27 über OpenAlex/Crossref-Metadaten verifiziert (Titel, Autor, Jahr, Band/Seiten); Verlag liefert für automatisierte Abrufe HTTP 403 (Bot-Schutz).",
+      "cite_key": "flyvbjerg_2014",
+      "category": "megaproject_costs",
+      "authors": [
+        "Bent Flyvbjerg"
+      ],
+      "year": 2014,
+      "venue_or_publisher": "Project Management Journal 45(2), 6–19",
+      "doi": "10.1002/pmj.21409",
+      "chapters": [
+        "docs/05",
+        "docs/08"
+      ],
+      "claim_scope": "Iron Law of Megaprojects und Reference Class Forecasting begründen die Abwärtsverschiebung vom deterministischen NKI zum MC-P50."
+    },
+    {
+      "id": "src_haasnoot_2013_dapp",
+      "type": "primary",
+      "title": "Dynamic adaptive policy pathways: A method for crafting robust decisions for a deeply uncertain world",
+      "publisher": "Marjolijn Haasnoot, Jan H. Kwakkel, Warren E. Walker, Judith ter Maat · Global Environmental Change 23(2), 485–498",
+      "date": "2013-04",
+      "url": "https://doi.org/10.1016/j.gloenvcha.2012.12.006",
+      "additional_urls": [],
+      "claims": "Dynamic Adaptive Policy Pathways (DAPP): systematische Konstruktion adaptiver Handlungspfade unter tiefer Unsicherheit mit Pfadabzweigen, Signposts und Trigger-Punkten; theoretische Grundlage für die sequenzielle 5-Runden-Pfadanalyse und Contingency-Routen.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1016/j.gloenvcha.2012.12.006 am 2026-12-27 verifiziert (OpenAlex/Crossref; HTTP 200 über DOI-Resolver).",
+      "cite_key": "haasnoot_2013",
+      "category": "adaptive_planning",
+      "authors": [
+        "Marjolijn Haasnoot",
+        "Jan H. Kwakkel",
+        "Warren E. Walker",
+        "Judith ter Maat"
+      ],
+      "year": 2013,
+      "venue_or_publisher": "Global Environmental Change 23(2), 485–498",
+      "doi": "10.1016/j.gloenvcha.2012.12.006",
+      "chapters": [
+        "docs/08",
+        "paper.html"
+      ],
+      "claim_scope": "Dynamic Adaptive Policy Pathways fundieren die sequenzielle 576-Pfad-Analyse mit Contingency-Abzweigen und Trigger-Punkten."
+    },
+    {
+      "id": "src_kwakkel_2016_rdm_dapp",
+      "type": "primary",
+      "title": "Comparing Robust Decision-Making and Dynamic Adaptive Policy Pathways for model-based decision support under deep uncertainty",
+      "publisher": "Jan H. Kwakkel, Marjolijn Haasnoot, Warren E. Walker · Environmental Modelling & Software 86, 168–183",
+      "date": "2016-10",
+      "url": "https://doi.org/10.1016/j.envsoft.2016.09.017",
+      "additional_urls": [],
+      "claims": "Methodenvergleich von Robust Decision Making (RDM) und DAPP: beide prüfen Strategien über viele plausible Zukünfte statt über ein einzelnes Optimum; Unterschiede liegen in der expliziten Abfolge adaptiver Pfade und der Signpost-/Trigger-Logik.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1016/j.envsoft.2016.09.017 am 2026-12-27 über OpenAlex/Crossref verifiziert.",
+      "cite_key": "kwakkel_2016",
+      "category": "adaptive_planning",
+      "authors": [
+        "Jan H. Kwakkel",
+        "Marjolijn Haasnoot",
+        "Warren E. Walker"
+      ],
+      "year": 2016,
+      "venue_or_publisher": "Environmental Modelling & Software 86, 168–183",
+      "doi": "10.1016/j.envsoft.2016.09.017",
+      "chapters": [
+        "docs/08"
+      ],
+      "claim_scope": "Vergleich von RDM und DAPP: beide bewerten Strategien über viele plausible Zukünfte statt über ein einzelnes Optimum."
+    },
+    {
+      "id": "src_lempert_2002_decision_science",
+      "type": "primary",
+      "title": "A new decision sciences for complex systems",
+      "publisher": "Robert J. Lempert · Proceedings of the National Academy of Sciences 99(Suppl. 3), 7309–7313",
+      "date": "2002-05-14",
+      "url": "https://doi.org/10.1073/pnas.082081699",
+      "additional_urls": [],
+      "claims": "Robust Decision Making (RDM) für komplexe Systeme unter tiefer Unsicherheit: explorative Modellierung vieler plausibler Zukünfte und Suche nach robusten Strategien statt Prognose eines einzigen Erwartungswerts.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1073/pnas.082081699 am 2026-12-27 über OpenAlex/Crossref verifiziert.",
+      "cite_key": "lempert_2002",
+      "category": "adaptive_planning",
+      "authors": [
+        "Robert J. Lempert"
+      ],
+      "year": 2002,
+      "venue_or_publisher": "Proceedings of the National Academy of Sciences 99(Suppl. 3), 7309–7313",
+      "doi": "10.1073/pnas.082081699",
+      "chapters": [
+        "docs/08"
+      ],
+      "claim_scope": "Robust Decision Making sucht über explorative Szenarien nach Strategien, die unter tiefer Unsicherheit über viele Zukünfte robust sind."
+    },
+    {
+      "id": "src_lempert_2003_rdm",
+      "type": "primary",
+      "title": "Shaping the Next One Hundred Years: New Methods for Quantitative, Long-Term Policy Analysis",
+      "publisher": "Robert J. Lempert, Steven W. Popper, Steven C. Bankes · RAND Corporation (MR-1626-RPC)",
+      "date": "2003",
+      "url": "https://doi.org/10.7249/MR1626",
+      "additional_urls": [
+        "https://www.rand.org/pubs/monograph_reports/MR1626.html"
+      ],
+      "claims": "RDM-Monografie: quantitative Langfristanalyse durch Computerszenarien über breite Unsicherheitsräume; robuste Entscheidungen werden anhand ihres Abschneidens über viele Zukünfte statt anhand einer Punktschätzung beurteilt.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.7249/MR1626 am 2026-12-27 über OpenAlex/Crossref verifiziert (RAND-Monografie MR-1626-RPC, 2003).",
+      "cite_key": "lempert_2003",
+      "category": "adaptive_planning",
+      "authors": [
+        "Robert J. Lempert",
+        "Steven W. Popper",
+        "Steven C. Bankes"
+      ],
+      "year": 2003,
+      "venue_or_publisher": "RAND Corporation (MR-1626-RPC)",
+      "doi": "10.7249/MR1626",
+      "chapters": [
+        "docs/08"
+      ],
+      "claim_scope": "RDM-Monografie zur quantitativen Langfristanalyse robuster Politiken über breite Unsicherheitsräume."
+    },
+    {
+      "id": "src_stott_2009_dc_power_flow",
+      "type": "primary",
+      "title": "DC Power Flow Revisited",
+      "publisher": "Brian Stott, Jorge Jardim, Onofre Alsaç · IEEE Transactions on Power Systems 24(3), 1290–1300",
+      "date": "2009-08",
+      "url": "https://doi.org/10.1109/TPWRS.2009.2021235",
+      "additional_urls": [],
+      "claims": "DC-Power-Flow als linearisierte Wirkleistungs-Näherung für Planung und Betrieb: vernachlässigt Blindleistung, Spannungsniveau und Verluste; belastbar für Wirkleistungsflüsse und Sensitivitätsrechnung, aber kein AC-Lastfluss/OPF.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1109/TPWRS.2009.2021235 am 2026-12-27 über OpenAlex/Crossref verifiziert.",
+      "cite_key": "stott_2009",
+      "category": "power_grid_hvdc",
+      "authors": [
+        "Brian Stott",
+        "Jorge Jardim",
+        "Onofre Alsaç"
+      ],
+      "year": 2009,
+      "venue_or_publisher": "IEEE Transactions on Power Systems 24(3), 1290–1300",
+      "doi": "10.1109/TPWRS.2009.2021235",
+      "chapters": [
+        "docs/06",
+        "docs/07",
+        "docs/08"
+      ],
+      "claim_scope": "DC-Power-Flow als lineare Wirkleistungsnäherung ohne Blindleistung, Spannungsniveau und Verluste."
+    },
+    {
+      "id": "src_purchala_2005_dc_power_flow",
+      "type": "primary",
+      "title": "Usefulness of DC power flow for active power flow analysis",
+      "publisher": "Konrad Purchala, Leonardo Meeus, Daniel Van Dommelen, Ronnie Belmans · IEEE Power Engineering Society General Meeting, 2457–2462",
+      "date": "2005-08",
+      "url": "https://doi.org/10.1109/PES.2005.1489581",
+      "additional_urls": [],
+      "claims": "Vergleich der DC-Power-Flow-Näherung mit dem AC-Lastfluss für Wirkleistungsflüsse: unter passenden Annahmen nützlich für schnelle Netzanalysen, mit bekannten Abweichungen bei Spannung/Blindleistung und stark belasteten Netzen.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1109/PES.2005.1489581 am 2026-12-27 über OpenAlex/Crossref verifiziert.",
+      "cite_key": "purchala_2005",
+      "category": "power_grid_hvdc",
+      "authors": [
+        "Konrad Purchala",
+        "Leonardo Meeus",
+        "Daniel Van Dommelen",
+        "Ronnie Belmans"
+      ],
+      "year": 2005,
+      "venue_or_publisher": "IEEE Power Engineering Society General Meeting, 2457–2462",
+      "doi": "10.1109/PES.2005.1489581",
+      "chapters": [
+        "docs/06",
+        "docs/07",
+        "docs/08"
+      ],
+      "claim_scope": "Vergleich der DC-Näherung mit dem AC-Lastfluss zeigt Nützlichkeit und Abweichungsgrenzen für Wirkleistungsanalysen."
+    },
+    {
+      "id": "src_van_hertem_2010_hvdc",
+      "type": "primary",
+      "title": "Multi-terminal VSC HVDC for the European supergrid: Obstacles",
+      "publisher": "Dirk Van Hertem, Mehrdad Ghandhari · Renewable and Sustainable Energy Reviews 14(9), 3156–3163",
+      "date": "2010-12",
+      "url": "https://doi.org/10.1016/j.rser.2010.07.068",
+      "additional_urls": [],
+      "claims": "Überblick zu technischen und regulatorischen Hürden multipler VSC-HGÜ-Terminals für ein europäisches Supergrid (u. a. Schutz, Steuerung, Netzintegration, Standards); Grundlage für die Modellgrenze, dass Konverter- und HGÜ-Schnittstellen nur vereinfacht als Transferkapazitäten abgebildet werden.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1016/j.rser.2010.07.068 am 2026-12-27 über OpenAlex/Crossref verifiziert.",
+      "cite_key": "van_hertem_2010",
+      "category": "power_grid_hvdc",
+      "authors": [
+        "Dirk Van Hertem",
+        "Mehrdad Ghandhari"
+      ],
+      "year": 2010,
+      "venue_or_publisher": "Renewable and Sustainable Energy Reviews 14(9), 3156–3163",
+      "doi": "10.1016/j.rser.2010.07.068",
+      "chapters": [
+        "docs/06",
+        "docs/07",
+        "docs/08"
+      ],
+      "claim_scope": "Technische und regulatorische Hürden mehrerer VSC-HGÜ-Terminals im europäischen Supergrid."
+    },
+    {
+      "id": "src_hunt_2014_multi_utility_tunnels",
+      "type": "primary",
+      "title": "Sustainable utility placement via Multi-Utility Tunnels",
+      "publisher": "Dexter V. L. Hunt, David Nash, Christopher D. F. Rogers · Tunnelling and Underground Space Technology 39, 15–26",
+      "date": "2014-01",
+      "url": "https://doi.org/10.1016/j.tust.2012.02.001",
+      "additional_urls": [],
+      "claims": "Untersuchung gebündelter Multi-Utility-Infrastrukturen (Tunnel): Synergiepotenziale durch gemeinsame Trassen- und Bauerschließung sowie Koordinations- und Kostengrenzen; dient als Literaturbezug für die Bündelung von Verkehrs- und Energieträgern im Korridor.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1016/j.tust.2012.02.001 am 2026-12-27 über OpenAlex/Crossref verifiziert (TUST 39, 15–26, 2014).",
+      "cite_key": "hunt_2014",
+      "category": "power_grid_hvdc",
+      "authors": [
+        "Dexter V. L. Hunt",
+        "David Nash",
+        "Christopher D. F. Rogers"
+      ],
+      "year": 2014,
+      "venue_or_publisher": "Tunnelling and Underground Space Technology 39, 15–26",
+      "doi": "10.1016/j.tust.2012.02.001",
+      "chapters": [
+        "docs/06",
+        "docs/08"
+      ],
+      "claim_scope": "Analyse gebündelter Multi-Utility-Infrastruktur: Synergiepotenziale und Koordinationsgrenzen gemeinsamer Trassenerschließung."
+    },
+    {
+      "id": "src_sce_reg_2003_1435",
+      "type": "primary",
+      "title": "Council Regulation (EC) No 1435/2003 of 22 July 2003 on the Statute for a European Cooperative Society (SCE)",
+      "publisher": "Rat der Europäischen Union · Amtsblatt der EU L 207, 18.8.2003, S. 1–24",
+      "date": "2003-08-18",
+      "url": "https://eur-lex.europa.eu/eli/reg/2003/1435/oj",
+      "additional_urls": [],
+      "claims": "EU-Rechtsrahmen der Europäischen Genossenschaft (SCE) mit Regelungen zu Mitgliedschaft, Kapital, Stimmrechten und Governance; Grundlage für die rechtliche Einordnung der SCE-Struktur und der Anti-Übernahme-/Stimmrechtsprüfung (counsel-vorbehalten).",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "EUR-Lex ELI-Permalink am 2026-12-27 mit HTTP 202 (Bot-Schutz/Redirect) erreichbar; Rechtsakt und Titel über EUR-Lex/ELI verifiziert.",
+      "cite_key": "sce_reg_2003",
+      "category": "governance_sce",
+      "authors": [
+        "Rat der Europäischen Union"
+      ],
+      "year": 2003,
+      "venue_or_publisher": "Amtsblatt der EU L 207, 18.8.2003, S. 1–24",
+      "doi": null,
+      "chapters": [
+        "docs/03",
+        "GOVERNANCE_SCE_ECKPOINTS.md",
+        "docs/08"
+      ],
+      "claim_scope": "EU-Rechtsrahmen der Europäischen Genossenschaft (SCE) für Mitgliedschaft, Kapital, Stimmrechte und Governance."
+    },
+    {
+      "id": "src_yildiz_2014_citizen_financing",
+      "type": "primary",
+      "title": "Financing renewable energy infrastructures via financial citizen participation – The case of Germany",
+      "publisher": "Özgür Yildiz · Renewable Energy 68, 677–685",
+      "date": "2014-08",
+      "url": "https://doi.org/10.1016/j.renene.2014.02.038",
+      "additional_urls": [],
+      "claims": "Empirische Untersuchung der Finanzierung erneuerbarer Energien durch Bürgerbeteiligung in Deutschland: Rolle von Genossenschaften und Bürgeranlagen bei Kapitalakquise und Risikoteilung; dient als empirischer Bezug für die SCE-Beteiligungslogik, ohne deren Cashflow-Tragfähigkeit zu behaupten.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1016/j.renene.2014.02.038 am 2026-12-27 verifiziert (OpenAlex/Crossref; HTTP 200 über DOI-Resolver).",
+      "cite_key": "yildiz_2014",
+      "category": "governance_sce",
+      "authors": [
+        "Özgür Yildiz"
+      ],
+      "year": 2014,
+      "venue_or_publisher": "Renewable Energy 68, 677–685",
+      "doi": "10.1016/j.renene.2014.02.038",
+      "chapters": [
+        "docs/03",
+        "docs/08",
+        "GOVERNANCE_SCE_ECKPOINTS.md"
+      ],
+      "claim_scope": "Empirische Analyse der Finanzierung erneuerbarer Energien durch Bürgerbeteiligung und Genossenschaften in Deutschland."
+    },
+    {
+      "id": "src_bauwens_2016_community_energy",
+      "type": "primary",
+      "title": "What drives the development of community energy in Europe? The case of wind power cooperatives",
+      "publisher": "Thomas Bauwens, Boris Gotchev, Lars Holstenkamp · Energy Research & Social Science 13, 136–147",
+      "date": "2016-03",
+      "url": "https://doi.org/10.1016/j.erss.2015.12.016",
+      "additional_urls": [],
+      "claims": "Vergleichende empirische Analyse europäischer Windenergie-Genossenschaften: institutionelle, finanzielle und politische Treiber sowie Grenzen bürgerschaftlicher Energieprojekte; dient als empirischer Bezug für Beteiligung und Skalierungsgrenzen einer SCE.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1016/j.erss.2015.12.016 am 2026-12-27 verifiziert (OpenAlex/Crossref; HTTP 200 über DOI-Resolver).",
+      "cite_key": "bauwens_2016",
+      "category": "governance_sce",
+      "authors": [
+        "Thomas Bauwens",
+        "Boris Gotchev",
+        "Lars Holstenkamp"
+      ],
+      "year": 2016,
+      "venue_or_publisher": "Energy Research & Social Science 13, 136–147",
+      "doi": "10.1016/j.erss.2015.12.016",
+      "chapters": [
+        "docs/03",
+        "docs/08",
+        "GOVERNANCE_SCE_ECKPOINTS.md"
+      ],
+      "claim_scope": "Vergleichende Empirie europäischer Windenergie-Genossenschaften zu Treibern und Skalierungsgrenzen bürgerschaftlicher Energieprojekte."
+    },
+    {
+      "id": "src_sainati_2020_spv",
+      "type": "primary",
+      "title": "Types and functions of special purpose vehicles in infrastructure megaprojects",
+      "publisher": "Tristano Sainati, Giorgio Locatelli, Nigel Smith, Naomi J. Brookes, Graham Olver · International Journal of Project Management 38(5), 243–255",
+      "date": "2020-07",
+      "url": "https://doi.org/10.1016/j.ijproman.2020.05.002",
+      "additional_urls": [],
+      "claims": "Empirisch-konzeptionelle Analyse von Special Purpose Vehicles (SPV) in Infrastrukturgroßprojekten: Strukturen trennen Projektrisiken, Finanzierungsansprüche und Haftung; belegt die Bedeutung sauberen Asset-Splittings für bankfähige Teil-Vehikel.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DOI 10.1016/j.ijproman.2020.05.002 am 2026-12-27 verifiziert (OpenAlex/Crossref; HTTP 200 über DOI-Resolver).",
+      "cite_key": "sainati_2020",
+      "category": "governance_sce",
+      "authors": [
+        "Tristano Sainati",
+        "Giorgio Locatelli",
+        "Nigel Smith",
+        "Naomi J. Brookes",
+        "Graham Olver"
+      ],
+      "year": 2020,
+      "venue_or_publisher": "International Journal of Project Management 38(5), 243–255",
+      "doi": "10.1016/j.ijproman.2020.05.002",
+      "chapters": [
+        "docs/03",
+        "docs/08"
+      ],
+      "claim_scope": "SPV-Strukturen in Infrastrukturgroßprojekten trennen Risiken, Finanzierungsansprüche und Haftung und ermöglichen Asset-Splitting."
     }
   ]
 }

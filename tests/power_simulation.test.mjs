@@ -739,11 +739,26 @@ test('coupling_rent_rejects_overlapping_stub_as_physical_proof', () => {
   assert.equal(powerGrid.shared_corridor_synergy.headline_coupling_rent_eur, null);
   assert.ok(Array.isArray(powerGrid.shared_corridor_synergy.range_mio_eur_per_km_year));
 
-  const trafficWithPv = { kpis: { tsbKm: 150 }, motorways: {}, edges: {}, terminals: {} };
-  const live = computePowerSimulation({ ...baseInput, trafficState: trafficWithPv });
+  // Leerer/inkompletter Traffic-State bleibt uncoupled_stub (B-06/M2) und liefert keinen physischen Kopplungsnachweis.
+  const emptyTraffic = { kpis: { tsbKm: 150 }, motorways: {}, edges: {}, terminals: {} };
+  const emptyRes = computePowerSimulation({ ...baseInput, trafficState: emptyTraffic });
+  assert.equal(emptyRes.welfare_traffic_mode, 'uncoupled_stub');
+  assert.equal(emptyRes.physical_coupling_proof_available, false);
+  assert.equal(emptyRes.traffic_coupling.stub_reason, 'incomplete_or_empty_traffic_state');
+
+  const validTraffic = {
+    kpis: { tsbKm: 150 },
+    motorways: { MW1: { servedLkw: 5760 } },
+    edges: { E1: { loadLkw: 5760, km: 150 } },
+    terminals: {},
+    trafficCoupling: { requested_lkw_per_day: 10850, served_lkw_per_day: 5760 }
+  };
+  const live = computePowerSimulation({ ...baseInput, trafficState: validTraffic });
   assert.equal(live.welfare_traffic_mode, 'traffic_state');
   assert.equal(live.physical_coupling_proof_available, true);
   assert.ok(live.cost_ledger.runs.joint.shared_corridor_basis.active_km < live.cost_ledger.runs.joint.shared_corridor_basis.raw_edge_sum_km);
+  // Verkehrsnutzen ist an bediente Menge (5.760), nicht an ungedeckelte Wunschmenge (10.850), gebunden.
+  assert.ok(Math.abs(live.cost_ledger.runs.joint.annual_mio_eur_per_year.transport_benefit - 101.6064) < 1e-4);
 });
 
 test('traffic_coupling_adapter_coupled_and_stub_fallback', () => {
@@ -757,15 +772,40 @@ test('traffic_coupling_adapter_coupled_and_stub_fallback', () => {
   assert.equal(stub.traffic_coupling.mode, 'uncoupled_stub');
   assert.equal(stub.traffic_coupling.requested_lkw_per_day, null);
   assert.equal(stub.traffic_coupling.coupled_traffic_proof_available, false);
-  assert.equal(stub.traffic_coupling.reserve_lkw_per_day, 627);
-  assert.equal(stub.traffic_coupling.corridor_lkw_per_day, 12508);
+  assert.equal(stub.traffic_coupling.reserve_lkw_per_day, undefined, 'keine erfundene Restreserve 627');
+  assert.equal(stub.traffic_coupling.corridor_lkw_per_day, undefined, 'kein inkonsistenter Korridorwert 12.508');
   assert.equal(stub.traffic_coupling.capacity_lkw_per_day, 5760);
-  const traffic = { kpis: { tsbKm: 150 }, trafficCoupling: { requested_lkw_per_day: 10850 } };
+  // Inkompletter State (nur trafficCoupling, keine motorways/edges) bleibt Stub.
+  const incomplete = { kpis: { tsbKm: 150 }, trafficCoupling: { requested_lkw_per_day: 10850 } };
+  const incompleteRes = computePowerSimulation({ ...baseInput, trafficState: incomplete });
+  assert.equal(incompleteRes.traffic_coupling.mode, 'uncoupled_stub');
+  assert.equal(incompleteRes.traffic_coupling.stub_reason, 'incomplete_or_empty_traffic_state');
+  assert.equal(incompleteRes.physical_coupling_proof_available, false);
+  // Gekoppelter State: served wird auf Kapazität gedeckelt; spill = requested - served.
+  const traffic = {
+    kpis: { tsbKm: 150 },
+    motorways: { MW1: { servedLkw: 5760 } },
+    edges: { E1: { loadLkw: 5760, km: 150 } },
+    terminals: {},
+    trafficCoupling: { requested_lkw_per_day: 10850, served_lkw_per_day: 5760 }
+  };
   const coupled = computePowerSimulation({ ...baseInput, trafficState: traffic });
   assert.equal(coupled.traffic_coupling.mode, 'coupled_traffic_state');
   assert.equal(coupled.traffic_coupling.requested_lkw_per_day, 10850);
   assert.equal(coupled.traffic_coupling.served_lkw_per_day, 5760);
   assert.equal(coupled.traffic_coupling.spilled_lkw_per_day, 5090);
   assert.equal(coupled.traffic_coupling.coupled_traffic_proof_available, true);
+  assert.equal(coupled.traffic_coupling.traffic_benefit_basis, 'served_lkw_per_day');
   assert.equal(coupled.physical_coupling_proof_available, true);
+  // Überschreitung von served > Kapazität wird auf 5.760 gedeckelt, Benefit bleibt served-gebunden.
+  const overServed = {
+    kpis: { tsbKm: 150 },
+    motorways: { MW1: { servedLkw: 5760 } },
+    edges: { E1: { loadLkw: 5760, km: 150 } },
+    terminals: {},
+    trafficCoupling: { requested_lkw_per_day: 10850, served_lkw_per_day: 99999 }
+  };
+  const overRes = computePowerSimulation({ ...baseInput, trafficState: overServed });
+  assert.equal(overRes.traffic_coupling.served_lkw_per_day, 5760);
+  assert.equal(overRes.traffic_coupling.spilled_lkw_per_day, 5090);
 });
