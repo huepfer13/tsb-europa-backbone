@@ -74,7 +74,7 @@
         annuity = debtAmount * (rDebt * pow) / (pow - 1);
       }
     }
-    var opexAnnual = grossInfraCapex * (params.opexPct / 100);
+    var opexAnnual = grossInfraCapex * (params.opexPct / 100) + num(params.energyCostMio, 0);
     var decommAnnual = grossInfraCapex * (params.decommPctInfra / 100);
     var depInfra = horizon > 0 ? netInfraCapex / horizon : 0;
     var depFleet = params.fleetLifespanYears > 0 ? fleetCapex / params.fleetLifespanYears : 0;
@@ -376,11 +376,21 @@
       : 0;
     var muCapexFiber = opts.fiber ? num(muCapexCfg.fiber_conduit_eur, 5000000) * muCapexScale / 1e6 : 0;
     var muCapexTotal = muCapexPv + muCapexFiber;
+    var energyCfg = c.energy_balance_params || {};
+    var tractionKwhPerKm = num(energyCfg.traction_kwh_per_km, 3.3);
+    var auxiliaryPct = num(energyCfg.auxiliary_pct, 15);
+    var electricityPrice = num(energyCfg.electricity_price_eur_per_kwh, 0.14);
+    var pvYieldKwhPerKwp = num(energyCfg.pv_yield_kwh_per_kwp_year, 950);
+    var pvMwpPerKm = num(mu.pv && mu.pv.mwp_per_km, 1.0);
     var grossCapex = length * capexPerKm + nodes * nodeCost + muCapexTotal;
     var cofin = 0;
     if (opts.hvdc && mu.hvdc) cofin = length * num(mu.hvdc.cofinancing_mio_per_km, 0);
     var netCapex = grossCapex - cofin;
-    var opex = grossCapex * (tsbOpexPct / 100);
+    var grossServedLkw = Math.min(trucksPerDay * (shiftPct / 100), effectiveCapacityLkwPerDay);
+    var baseEnergyKwh = grossServedLkw * operatingDays * length * tractionKwhPerKm * (1 + auxiliaryPct / 100);
+    var baseEnergyCostMio = baseEnergyKwh * electricityPrice / 1e6;
+    var opexNonEnergy = grossCapex * (tsbOpexPct / 100);
+    var opex = opexNonEnergy + baseEnergyCostMio;
 
     var pvRev = 0;
     if (opts.pv && mu.pv) {
@@ -431,12 +441,6 @@
     function annualBenefitWithoutExternalFor(trips) {
       return trips * length * (co2Factor * co2Price) / 1e6;
     }
-    var energyCfg = c.energy_balance_params || {};
-    var tractionKwhPerKm = num(energyCfg.traction_kwh_per_km, 3.3);
-    var auxiliaryPct = num(energyCfg.auxiliary_pct, 15);
-    var electricityPrice = num(energyCfg.electricity_price_eur_per_kwh, 0.14);
-    var pvYieldKwhPerKwp = num(energyCfg.pv_yield_kwh_per_kwp_year, 950);
-    var pvMwpPerKm = num(mu.pv && mu.pv.mwp_per_km, 1.0);
     function energyBalanceFor(trips, opexValue) {
       var tractionKwh = trips * length * tractionKwhPerKm;
       var auxiliaryKwh = tractionKwh * (auxiliaryPct / 100);
@@ -460,6 +464,10 @@
         self_consumption_mode: energyCfg.self_consumption_mode || 'time_resolved_pending',
         energy_cost_mio_eur_per_year: round6(energyCostMio),
         opex_mio_eur_per_year: round6(opexValue),
+        opex_non_energy_mio_eur_per_year: round6(opexValue - energyCostMio),
+        energy_cost_in_opex: true,
+        electricity_price_sensitivity_eur_per_kwh: [0.06, 0.14],
+        energy_cost_at_low_price_mio_eur_per_year: round6(totalKwh * 0.06 / 1e6),
         energy_cost_vs_opex_ratio: opexValue > 0 ? round6(energyCostMio / opexValue) : null,
         energy_cost_exceeds_opex: energyCostMio > opexValue,
         warning: energyCfg.warning || ''
@@ -494,7 +502,7 @@
     var annualBenefitNoExt = annualBenefitWithoutExternalFor(grossTrips);
     var pvBenefits = annualBenefit * pvFactor;
     var pvBenefitsNoExt = annualBenefitNoExt * pvFactor;
-    var pvCosts = netCapex + opex * pvFactor;
+    var pvCosts = grossCapex + opex * pvFactor;
     var nki = pvBenefits - pvCosts;
     var bcr = pvCosts > 0 ? pvBenefits / pvCosts : null;
     var nkiWithoutExternal = pvBenefitsNoExt - pvCosts;
@@ -529,11 +537,11 @@
     var rampUpYears = opts.rampUp ? Math.max(1, num(realism.ramp_up_years, 3)) : 0;
     var curve = normalizeCurve(finCfg.construction_curve);
     var nBuild = opts.construction ? curve.length : 0;
-    var pvCapexHonest = netCapex;
+    var pvCapexHonest = grossCapex;
     if (opts.construction) {
       pvCapexHonest = 0;
       for (var ci = 0; ci < curve.length; ci++) {
-        pvCapexHonest += netCapex * curve[ci] / Math.pow(1 + r, ci);
+        pvCapexHonest += grossCapex * curve[ci] / Math.pow(1 + r, ci);
       }
     }
     var honestPvFactor = 0;
@@ -565,23 +573,22 @@
     var fleetCapexTco = num(fleetCfg.fleet_capex_mio_eur, num(fleetCfg.fleet_units_base, 500) * num(fleetCfg.fleet_unit_cost_mio_eur, 0.6));
     var ctrlShareTco = num(fleetCfg.control_power_electronics_share_infra_capex, 0.10);
     var statorShareTco = num(fleetCfg.stator_components_share_infra_capex, 0.08);
-    var recapexUndiscountedTco = 3 * fleetCapexTco + (2 * ctrlShareTco + statorShareTco) * grossCapex;
-    var recapexDiscountedTco = fleetCapexTco
-      + (fleetCapexTco + ctrlShareTco * grossCapex) / Math.pow(1 + r, 20)
+    var recapexUndiscountedTco = 2 * fleetCapexTco + (2 * ctrlShareTco + statorShareTco) * grossCapex;
+    var recapexDiscountedTco = (fleetCapexTco + ctrlShareTco * grossCapex) / Math.pow(1 + r, 20)
       + (fleetCapexTco + ctrlShareTco * grossCapex) / Math.pow(1 + r, 40)
       + (statorShareTco * grossCapex) / Math.pow(1 + r, 30);
-    // TCO = Infrastruktur-Lebenszykluskosten-Vergleich inkl. Flotte/Re-CAPEX; private PV-/Fiber-Erloese werden NICHT abgezogen.
-    var tcoTsb = netCapex + fleetCapexTco + horizon * opex + recapexUndiscountedTco;
+    // B-02/B-04: Ressourcenkostenbasis grossCapex; Initialflotte genau 1x (t=0), Ersatz Jahre 20/40 = 2x.
+    var tcoTsb = grossCapex + fleetCapexTco + horizon * opex + recapexUndiscountedTco;
     var tcoRail = num(rail.tco_60_mio_eur, railCapex + horizon * railOpex);
     var tcoAdv = tcoRail - tcoTsb;
-    var tcoTsbDiscounted = netCapex + fleetCapexTco + opex * pvFactor + recapexDiscountedTco;
+    var tcoTsbDiscounted = grossCapex + fleetCapexTco + opex * pvFactor + recapexDiscountedTco;
     var tcoRailDiscounted = railCapex + railOpex * pvFactor;
     var tcoAdvDiscounted = tcoRailDiscounted - tcoTsbDiscounted;
     var symRate = tsbOpexPct / 100;
-    var tcoTsbSymmetric = netCapex + fleetCapexTco + horizon * grossCapex * symRate + recapexUndiscountedTco;
+    var tcoTsbSymmetric = grossCapex + fleetCapexTco + horizon * grossCapex * symRate + recapexUndiscountedTco;
     var tcoRailSymmetric = railCapex + horizon * railCapex * symRate;
     var tcoAdvSymmetricOpex = tcoRailSymmetric - tcoTsbSymmetric;
-    var tcoTsbSymmetricDiscounted = netCapex + fleetCapexTco + grossCapex * symRate * pvFactor + recapexDiscountedTco;
+    var tcoTsbSymmetricDiscounted = grossCapex + fleetCapexTco + grossCapex * symRate * pvFactor + recapexDiscountedTco;
     var tcoRailSymmetricDiscounted = railCapex + railCapex * symRate * pvFactor;
     var tcoAdvSymmetricOpexDiscounted = tcoRailSymmetricDiscounted - tcoTsbSymmetricDiscounted;
 
@@ -626,6 +633,7 @@
         lockupDscrThreshold: finAssumptions.lockupDscrThreshold,
         minDscrCovenant: finAssumptions.minDscrCovenant,
         opexPct: tsbOpexPct,
+        energyCostMio: baseEnergyCostMio,
         decommPctInfra: o.decommissioningReservePctInfraCapex !== undefined
           ? num(o.decommissioningReservePctInfraCapex, 0.15)
           : num(finCfg.decommissioning_reserve_pct_infra_capex, 0.15),
@@ -760,6 +768,8 @@
         railCapexMeanSensitivity: num(rail.capex_mean_mio_eur, 6800),
         railCapexRiskMax: num(rail.capex_risk_max_mio_eur, 8000),
         includesFleetAndRecapex: true,
+        fleet_purchase_count: 3,
+        initial_fleet_counted_once: true,
         excludesPrivateRevenues: true,
         passengerBenefitBoundary: 'Infrastruktur-Lebenszykluskosten-Vergleich ohne Personenverkehrsnutzen der Schiene'
       },

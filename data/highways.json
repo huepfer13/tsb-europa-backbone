@@ -36,12 +36,13 @@
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
     "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
     "coverage_mode": "measured_damping_heuristic_mapping",
-    "coverage_source": "Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A6; Dämpfungsfaktor 0.88 (heuristische Zuordnung)",
+    "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A6; Dämpfungsfaktor 0.88 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      0.0,
-      0.0
+      -10.0,
+      10.0
     ],
-    "measured_damping_factor": 0.88
+    "measured_damping_factor": 0.88,
+    "coverage_status": "heuristic_api_mapping_not_calibrated"
   },
   {
     "id": "MW2",
@@ -76,12 +77,13 @@
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
     "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
     "coverage_mode": "measured_damping_heuristic_mapping",
-    "coverage_source": "Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A17; Dämpfungsfaktor 0.94 (heuristische Zuordnung)",
+    "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A17; Dämpfungsfaktor 0.94 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      0.0,
-      0.0
+      -10.0,
+      10.0
     ],
-    "measured_damping_factor": 0.94
+    "measured_damping_factor": 0.94,
+    "coverage_status": "heuristic_api_mapping_not_calibrated"
   },
   {
     "id": "MW3",
@@ -120,16 +122,17 @@
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
     "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
     "coverage_mode": "measured_damping_heuristic_mapping",
-    "coverage_source": "Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A6, A81; Dämpfungsfaktor 0.88 (heuristische Zuordnung)",
+    "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A6, A81; Dämpfungsfaktor 0.88 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      0.0,
-      0.0
+      -10.0,
+      10.0
     ],
-    "measured_damping_factor": 0.88
+    "measured_damping_factor": 0.88,
+    "coverage_status": "heuristic_api_mapping_not_calibrated"
   },
   {
     "id": "MW4",
-    "name": "A3 / A8 / A1: GVZ Nürnberg – Linz-Stadthafen – WienCont",
+    "name": "A3 / A8 / A9: GVZ Nürnberg – Linz-Stadthafen – WienCont",
     "baseLkw": 22500,
     "baseLoad2026": 118,
     "annualGrowth": 0.01,
@@ -168,12 +171,13 @@
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
     "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
     "coverage_mode": "measured_damping_heuristic_mapping",
-    "coverage_source": "Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A3, A8, A9; Dämpfungsfaktor 0.84 (heuristische Zuordnung)",
+    "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A3, A8, A9; Dämpfungsfaktor 0.84 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      0.0,
-      0.0
+      -10.0,
+      10.0
     ],
-    "measured_damping_factor": 0.84
+    "measured_damping_factor": 0.84,
+    "coverage_status": "heuristic_api_mapping_not_calibrated"
   },
   {
     "id": "MW5",
@@ -220,12 +224,13 @@
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
     "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
     "coverage_mode": "measured_damping_heuristic_mapping",
-    "coverage_source": "Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A2, A24; Dämpfungsfaktor 0.89 (heuristische Zuordnung)",
+    "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A2, A24; Dämpfungsfaktor 0.89 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      0.0,
-      0.0
+      -10.0,
+      10.0
     ],
-    "measured_damping_factor": 0.89
+    "measured_damping_factor": 0.89,
+    "coverage_status": "heuristic_api_mapping_not_calibrated"
   },
   {
     "id": "MW6",
@@ -264,12 +269,13 @@
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
     "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
     "coverage_mode": "measured_damping_heuristic_mapping",
-    "coverage_source": "Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A1, A7; Dämpfungsfaktor 0.78 (heuristische Zuordnung)",
+    "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A1, A7; Dämpfungsfaktor 0.78 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      0.0,
-      0.0
+      -10.0,
+      10.0
     ],
-    "measured_damping_factor": 0.78
+    "measured_damping_factor": 0.78,
+    "coverage_status": "heuristic_api_mapping_not_calibrated"
   },
   {
     "id": "MW7",
@@ -308,7 +314,8 @@
     "damping_sensitivity_band_pct": [
       -15.0,
       15.0
-    ]
+    ],
+    "coverage_status": "model_extrapolation"
   },
   {
     "id": "MW8",
@@ -351,12 +358,13 @@
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
     "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
     "coverage_mode": "measured_damping_heuristic_mapping",
-    "coverage_source": "Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A4; Dämpfungsfaktor 0.81 (heuristische Zuordnung)",
+    "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A4; Dämpfungsfaktor 0.81 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      0.0,
-      0.0
+      -10.0,
+      10.0
     ],
-    "measured_damping_factor": 0.81
+    "measured_damping_factor": 0.81,
+    "coverage_status": "heuristic_api_mapping_not_calibrated"
   },
   {
     "id": "MW9",
@@ -395,12 +403,13 @@
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
     "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
     "coverage_mode": "measured_damping_heuristic_mapping",
-    "coverage_source": "Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A5; Dämpfungsfaktor 0.93 (heuristische Zuordnung)",
+    "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A5; Dämpfungsfaktor 0.93 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      0.0,
-      0.0
+      -10.0,
+      10.0
     ],
-    "measured_damping_factor": 0.93
+    "measured_damping_factor": 0.93,
+    "coverage_status": "heuristic_api_mapping_not_calibrated"
   },
   {
     "id": "MW10",
@@ -443,7 +452,8 @@
     "damping_sensitivity_band_pct": [
       -15.0,
       15.0
-    ]
+    ],
+    "coverage_status": "model_extrapolation"
   },
   {
     "id": "MW11",
@@ -482,7 +492,8 @@
     "damping_sensitivity_band_pct": [
       -15.0,
       15.0
-    ]
+    ],
+    "coverage_status": "model_extrapolation"
   },
   {
     "id": "MW12",
@@ -521,7 +532,8 @@
     "damping_sensitivity_band_pct": [
       -15.0,
       15.0
-    ]
+    ],
+    "coverage_status": "model_extrapolation"
   },
   {
     "id": "MW13",
@@ -568,7 +580,8 @@
     "damping_sensitivity_band_pct": [
       -15.0,
       15.0
-    ]
+    ],
+    "coverage_status": "model_extrapolation"
   },
   {
     "id": "MW14",
@@ -611,7 +624,8 @@
     "damping_sensitivity_band_pct": [
       -15.0,
       15.0
-    ]
+    ],
+    "coverage_status": "model_extrapolation"
   },
   {
     "id": "MW15",
@@ -650,7 +664,8 @@
     "damping_sensitivity_band_pct": [
       -15.0,
       15.0
-    ]
+    ],
+    "coverage_status": "model_extrapolation"
   },
   {
     "id": "MW16",
@@ -689,7 +704,8 @@
     "damping_sensitivity_band_pct": [
       -15.0,
       15.0
-    ]
+    ],
+    "coverage_status": "model_extrapolation"
   },
   {
     "id": "MW17",
@@ -724,12 +740,13 @@
     "assumptions_status": "[Modellannahme] baseLkw, baseLoad2026, annualGrowth und reliefRules sind Planungsannahmen ohne primaeren Quellennachweis.",
     "live_damping_heuristic": "Heuristische Abdeckung: 13 DE-Autobahnen auf 9/18 Korridore; keine kalibrierte Verkehrslagenprognose.",
     "coverage_mode": "measured_damping_heuristic_mapping",
-    "coverage_source": "Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A9, A72; Dämpfungsfaktor 0.9 (heuristische Zuordnung)",
+    "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A9, A72; Dämpfungsfaktor 0.9 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      0.0,
-      0.0
+      -10.0,
+      10.0
     ],
-    "measured_damping_factor": 0.9
+    "measured_damping_factor": 0.9,
+    "coverage_status": "heuristic_api_mapping_not_calibrated"
   },
   {
     "id": "MW18",
@@ -768,6 +785,7 @@
     "damping_sensitivity_band_pct": [
       -15.0,
       15.0
-    ]
+    ],
+    "coverage_status": "model_extrapolation"
   }
 ]

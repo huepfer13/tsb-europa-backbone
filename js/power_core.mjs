@@ -2045,12 +2045,14 @@ function deriveTrafficCoupling(trafficState, costModel) {
   const capCfg = (costModel && costModel.calculator && costModel.calculator.capacity_coupling) || {};
   const cap = num(capCfg.edge_capacity_trucks_per_day, 5760) * Math.max(1, num(capCfg.tracks, 1)) * Math.max(0, num(capCfg.availability_factor, 1));
   const reserveRef = { reserve_lkw_per_day: 627, corridor_lkw_per_day: 12508, reserve_share_pct: round(627 / 12508 * 100, 6) };
-  if (!trafficState) {
-    return Object.assign({ mode: 'uncoupled_stub', capacity_lkw_per_day: cap, requested_lkw_per_day: null, served_lkw_per_day: null, spilled_lkw_per_day: null, coupled_traffic_proof_available: false }, reserveRef);
+  const validTraffic = !!(trafficState && trafficState.motorways && Object.keys(trafficState.motorways).length > 0 && trafficState.edges && Object.keys(trafficState.edges).length > 0 && ((trafficState.trafficCoupling && trafficState.trafficCoupling.served_lkw_per_day !== undefined) || trafficState.servedLkwDay !== undefined || (trafficState.kpis && trafficState.kpis.servedLkwDay !== undefined)));
+  if (!validTraffic) {
+    return Object.assign({ mode: 'uncoupled_stub', stub_reason: trafficState ? 'incomplete_or_empty_traffic_state' : 'no_traffic_state', capacity_lkw_per_day: cap, requested_lkw_per_day: null, served_lkw_per_day: null, spilled_lkw_per_day: null, coupled_traffic_proof_available: false }, reserveRef);
   }
   const tc = trafficState.trafficCoupling || {};
-  const requested = num(tc.requested_lkw_per_day !== undefined ? tc.requested_lkw_per_day : trafficState.requestedLkwPerDay, 10850);
-  const served = Math.min(requested, cap);
+  const servedRaw = tc.served_lkw_per_day !== undefined ? tc.served_lkw_per_day : (trafficState.servedLkwDay !== undefined ? trafficState.servedLkwDay : trafficState.kpis.servedLkwDay);
+  const served = Math.min(num(servedRaw, 0), cap);
+  const requested = num(tc.requested_lkw_per_day !== undefined ? tc.requested_lkw_per_day : trafficState.requestedLkwPerDay, served);
   return Object.assign({
     mode: 'coupled_traffic_state', capacity_lkw_per_day: cap,
     requested_lkw_per_day: round(requested, 6), served_lkw_per_day: round(served, 6),
@@ -2506,6 +2508,7 @@ export function computePowerSimulation({
     welfare_traffic_mode: welfareTrafficMode,
     traffic_coupling: trafficCoupling,
     headline_coupling_rent_eur: null,
+    coupling_rent_sensitivity_range_mio_eur_per_km_y: [0.005, 0.01, 0.02],
     physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub' && trafficCoupling.coupled_traffic_proof_available === true,
     unit: 'Mio. € (Barwert, konsistenter Horizont/Diskontsatz je Lauf)',
     boundary: {

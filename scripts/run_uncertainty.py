@@ -303,8 +303,6 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     gross = base_gross + mu_capex
     cofin = length * mu["hvdc"]["cofinancing_mio_per_km"] * v["mu_hvdc_factor"] if scen["hvdc"] else 0.0
     net = max(1.0, gross - cofin)
-    opex_rate = v["opex_pct"] / 100.0
-    opex = gross * opex_rate
     cap_cfg = calc.get("capacity_coupling") or {}
     edge_cap_day = float(cap_cfg.get("edge_capacity_trucks_per_day", 5760.0)) * float(cap_cfg.get("tracks", 1))
     availability = float(cap_cfg.get("availability_factor", 1.0))
@@ -316,6 +314,13 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     demand_to_capacity_pct = (requested_lkw_day / effective_capacity * 100.0) if effective_capacity > 0 else 0.0
     spill_share_pct = (spill_lkw_day / requested_lkw_day * 100.0) if requested_lkw_day > 0 else 0.0
     trips = served_lkw_day * calc["operating_days_per_year"]
+    opex_rate = v["opex_pct"] / 100.0
+    energy_cfg = calc.get("energy_balance_params") or {}
+    traction_kwh_per_km = float(energy_cfg.get("traction_kwh_per_km", 3.3))
+    auxiliary_pct = float(energy_cfg.get("auxiliary_pct", 15.0))
+    electricity_price = float(energy_cfg.get("electricity_price_eur_per_kwh", 0.14))
+    base_energy_cost = served_lkw_day * calc["operating_days_per_year"] * length * traction_kwh_per_km * (1.0 + auxiliary_pct / 100.0) * electricity_price / 1e6
+    opex = gross * opex_rate + base_energy_cost
     pv_rev = (length * mu["pv"]["mwp_per_km"] * v["mu_pv_factor"] * mu["pv"]["full_load_hours"] * mu["pv"]["value_eur_per_kwh"] / 1000.0) if scen["pv"] else 0.0
     fiber_rev = (length * mu["dark_fiber"]["lease_eur_per_km_year"] * v["mu_fiber_factor"] / 1e6) if scen["fiber"] else 0.0
     base_rev = trips * length * (v["route_price_ct_per_km"] / 100.0) / 1e6
@@ -328,12 +333,12 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     fleet_capex = float(fleet_cfg.get("fleet_capex_mio_eur", float(fleet_cfg.get("fleet_units_base", 500)) * float(fleet_cfg.get("fleet_unit_cost_mio_eur", 0.6))))
     ctrl_share = float(fleet_cfg.get("control_power_electronics_share_infra_capex", 0.10))
     stator_share = float(fleet_cfg.get("stator_components_share_infra_capex", 0.08))
-    recapex_undisc = 3.0 * fleet_capex + (2.0 * ctrl_share + stator_share) * gross
+    recapex_undisc = 2.0 * fleet_capex + (2.0 * ctrl_share + stator_share) * gross
     r = v["discount_rate"]
-    recapex_disc = fleet_capex + (fleet_capex + ctrl_share * gross) / ((1 + r) ** 20) + (fleet_capex + ctrl_share * gross) / ((1 + r) ** 40) + (stator_share * gross) / ((1 + r) ** 30)
+    recapex_disc = (fleet_capex + ctrl_share * gross) / ((1 + r) ** 20) + (fleet_capex + ctrl_share * gross) / ((1 + r) ** 40) + (stator_share * gross) / ((1 + r) ** 30)
     horizon = calc["horizon_years"]
     # TCO inkl. Flotte/Re-CAPEX; private PV-/Fiber-Erloese werden NICHT abgezogen.
-    tco = net + fleet_capex + horizon * opex + recapex_undisc
+    tco = gross + fleet_capex + horizon * opex + recapex_undisc
     co2_t = trips * length * float(v.get("co2_saved_t_per_truck_km", calc["co2_saved_t_per_truck_km"]))
     co2_factor = float(v.get("co2_saved_t_per_truck_km", calc["co2_saved_t_per_truck_km"]))
     ext_factor = float(v.get("external_cost_eur_per_truck_km", calc["external_cost_saved_eur_per_truck_km"]))
@@ -342,7 +347,7 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
     pv_factor = (1 - (1 + r) ** (-horizon)) / r
     pv_benefits = annual_benefit * pv_factor
     pv_benefits_noext = annual_benefit_noext * pv_factor
-    pv_costs = net + opex * pv_factor
+    pv_costs = gross + opex * pv_factor
     nki = pv_benefits - pv_costs
     bcr = pv_benefits / pv_costs if pv_costs > 0 else None
     nki_without_external = pv_benefits_noext - pv_costs
@@ -356,7 +361,7 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
         derived_annual = (float(rail_ref["tco_60_mio_eur"]) - rail_capex) / horizon
         if derived_annual > 0:
             rail_opex_annual = derived_annual
-    tco_tsb_discounted = net + fleet_capex + opex * pv_factor + recapex_disc
+    tco_tsb_discounted = gross + fleet_capex + opex * pv_factor + recapex_disc
     tco_rail_discounted = rail_capex + rail_opex_annual * pv_factor
     tco_rail_60 = rail_capex + rail_opex_annual * horizon
     tco_adv_discounted = tco_rail_discounted - tco_tsb_discounted
@@ -380,9 +385,9 @@ def compute_metrics(calc: dict, mu: dict, v: dict, scen: dict) -> dict:
         n_build = len(curve) if construction else 0
         ramp_years = float(scen.get("ramp_up_years", 0) or 0)
         if construction:
-            pv_capex_honest = sum(net * curve[t] / ((1 + r) ** t) for t in range(len(curve)))
+            pv_capex_honest = sum(gross * curve[t] / ((1 + r) ** t) for t in range(len(curve)))
         else:
-            pv_capex_honest = net
+            pv_capex_honest = gross
         pv_factor_honest = 0.0
         for year in range(1, calc["horizon_years"] + 1):
             ramp_weight = min(1.0, year / ramp_years) if ramp_years > 0 else 1.0
@@ -796,13 +801,13 @@ def main() -> int:
         "grant_sensitivity": {
             "contract_base": [w5_fin_summary(w5_eval({"grant_share_pct": g, "financing_mode": "contract_base"})) for g in grant_grid],
             "debt_reducing_grant": [w5_fin_summary(w5_eval({"grant_share_pct": g, "financing_mode": "debt_reducing_grant"})) for g in grant_grid],
-            "breakeven_grant_pct_dscr_1_2": round(w5_bisect(lambda g: w5_eval({"grant_share_pct": g, "financing_mode": "debt_reducing_grant"})["financial"]["t2_bond_eligible"], 0.0, 100.0), 6),
+            "breakeven_grant_pct_dscr_1_2": (lambda v: round(v, 6) if v is not None else None)(w5_bisect(lambda g: w5_eval({"grant_share_pct": g, "financing_mode": "debt_reducing_grant"})["financial"]["t2_bond_eligible"], 0.0, 100.0)),
             "note": "contract_base: debtAmount = totalCapex x debtSharePct (W1-Referenz). debt_reducing_grant: debtBase = max(0, totalCapex - grantAmount); Aliase spec_total_capex = contract_base, grant_reduces_debt = debt_reducing_grant.",
         },
         "hvdc_lease_path": [w5_fin_summary(w5_eval({"hvdc_lease_mio_eur": l})) for l in lease_grid],
-        "breakeven_hvdc_lease_mio_eur_dscr_1_2": round(w5_bisect(lambda l: w5_eval({"hvdc_lease_mio_eur": l})["financial"]["t2_bond_eligible"], 0.0, 500.0), 6),
+        "breakeven_hvdc_lease_mio_eur_dscr_1_2": (lambda v: round(v, 6) if v is not None else None)(w5_bisect(lambda l: w5_eval({"hvdc_lease_mio_eur": l})["financial"]["t2_bond_eligible"], 0.0, 500.0)),
         "take_or_pay_floor": [w5_fin_summary(w5_eval({"take_or_pay_uplift_pct": t})) for t in topup_grid],
-        "breakeven_take_or_pay_uplift_pct_dscr_1_2": round(w5_bisect(lambda t: w5_eval({"take_or_pay_uplift_pct": t})["financial"]["t2_bond_eligible"], 0.0, 300.0), 6),
+        "breakeven_take_or_pay_uplift_pct_dscr_1_2": (lambda v: round(v, 6) if v is not None else None)(w5_bisect(lambda t: w5_eval({"take_or_pay_uplift_pct": t})["financial"]["t2_bond_eligible"], 0.0, 300.0)),
         "combined_path": [
             {"label": "lease_30_plus_take_or_pay_15", **w5_fin_summary(w5_eval({"hvdc_lease_mio_eur": 30, "take_or_pay_uplift_pct": 15}))},
             {"label": "debt_reducing_grant_50_plus_lease_30_plus_take_or_pay_15", **w5_fin_summary(w5_eval({"financing_mode": "debt_reducing_grant", "grant_share_pct": 50, "hvdc_lease_mio_eur": 30, "take_or_pay_uplift_pct": 15}))},
@@ -822,7 +827,7 @@ def main() -> int:
             "Monte-Carlo-Pfade sind bedingte Szenario-Wahrscheinlichkeiten unter Annahmen, keine frequentistische Prognose.",
             "Das Verkehrsmodell ist eine transparente Szenario-Heuristik (kein Wardrop-/Queuing-Gleichgewicht).",
             "PTDF-basierte DC-Netzberechnung, N-1-LODF, EENS/VoLL und die Kopplungsrente sind in M2 umgesetzt (js/power_core.mjs, Tests tests/power_simulation.test.mjs).",
-            "Die Bahnreferenz (CAPEX 6.800 Mio. €, 4,5 % OPEX) bleibt als deterministischer Vergleichspunkt gesetzt; der diskontierte MC-TCO-Vergleich nutzt für TSB und Bahn denselben Diskontsatz je Pfad.",
+            "Die Bahnreferenz (CAPEX 5.600 Mio. € (Risiko-Max 8.000, Mittel 6.800), 4,5 % OPEX) bleibt als deterministischer Vergleichspunkt gesetzt; der diskontierte MC-TCO-Vergleich nutzt für TSB und Bahn denselben Diskontsatz je Pfad.",
             "Ehrliche MC-Szenarien integrieren Stufe-9-Abzug 13,36 % (Rebound 10 % + Trichter/Backpressure 3,36 %), 4 diskrete Baujahre (3,5 J. S-Kurve) und optional 3 Jahre Ramp-up; FNPV bei 4 % real und P(DSCR >= 1,2) stammen aus demselben Cashflow-Wasserfall wie js/economics.js."
         ]
     }

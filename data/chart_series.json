@@ -15,13 +15,13 @@
       "electricity_cost_mio_eur_per_year": 160.67,
       "gross_capex_mio_eur": 3890,
       "multi_utility_capex_eur": 215000000,
-      "opex_mio_eur_per_year": 85.58
+      "opex_mio_eur_per_year": 246.25
     },
     "base": {
       "auxiliary_kwh_per_year": 149688000,
-      "energy_cost_exceeds_opex": true,
+      "energy_cost_exceeds_opex": false,
       "energy_cost_mio_eur_per_year": 160.67,
-      "opex_mio_eur_per_year": 80.85,
+      "opex_mio_eur_per_year": 241.52,
       "self_consumption_mode": "time_resolved_pending",
       "total_demand_kwh_per_year": 1147608000,
       "traction_kwh_per_year": 997920000
@@ -46,32 +46,32 @@
   "generated_by": "scripts/export_chart_series.mjs",
   "mc_honest_bands": {
     "bcr_60": {
-      "p05": 0.174,
-      "p25": 0.239,
-      "p50": 0.313,
-      "p75": 0.409,
-      "p95": 0.552
+      "p05": 0.127,
+      "p25": 0.165,
+      "p50": 0.2,
+      "p75": 0.241,
+      "p95": 0.299
     },
     "bcr_without_external_costs": {
-      "p05": 0.101,
-      "p25": 0.146,
-      "p50": 0.193,
-      "p75": 0.258,
-      "p95": 0.363
+      "p05": 0.073,
+      "p25": 0.1,
+      "p50": 0.123,
+      "p75": 0.153,
+      "p95": 0.2
     },
     "nki_pv_60_mio_eur": {
-      "p05": -12244.7,
-      "p25": -8708.3,
-      "p50": -6088.7,
-      "p75": -4158.9,
-      "p95": -2619.7
+      "p05": -17317.2,
+      "p25": -13755.6,
+      "p50": -11160.7,
+      "p75": -9221.5,
+      "p95": -7614
     },
     "nki_without_external_costs": {
-      "p05": -13278.3,
-      "p25": -9749.8,
-      "p50": -7172.5,
-      "p75": -5238,
-      "p95": -3719.6
+      "p05": -18410.7,
+      "p25": -14780.2,
+      "p50": -12223.5,
+      "p75": -10293.9,
+      "p95": -8653.3
     },
     "prob_dscr_ge_1_2": 0,
     "quantiles": "P05/P25/P50/P75/P95 aus data/uncertainty_summary.json",
@@ -123,21 +123,21 @@
         "opex_all_on_mio_eur": 85.58
       },
       {
-        "all_on_bcr": 0.5525,
+        "all_on_bcr": 0.288,
         "all_on_gross_capex_mio_eur": 3890,
-        "all_on_nki": -3004.92,
-        "all_on_opex_mio_eur": 85.58,
+        "all_on_nki": -9170.33,
+        "all_on_opex_mio_eur": 246.25,
         "archived": false,
-        "bcr_without_external_costs": 0.3599,
+        "bcr_without_external_costs": 0.1909,
         "commit": "c50c498",
         "energy_cost_mio_eur_per_year": 160.67,
-        "gross_bcr": 0.5598,
-        "gross_nki": -2917.24,
-        "honest_bcr": 0.5598,
-        "honest_nki": -2917.24,
+        "gross_bcr": 0.2969,
+        "gross_nki": -8782.66,
+        "honest_bcr": 0.2969,
+        "honest_nki": -8782.66,
         "id": "current_p0_3",
         "label": "P0-3 NKI-Split & TCO",
-        "nki_without_external_costs": -4242.01
+        "nki_without_external_costs": -10107.42
       }
     ],
     "unit": "Mio. EUR"
@@ -145,11 +145,11 @@
   "provenance": {
     "cost_model_schema_version": "1.0",
     "git_commit_sha": "c50c498",
-    "power_umd_sha256": "4b0da535cce961296a291ebff612e7cd847147fdcfc9a2d3320be7cac77b6a51",
+    "power_umd_sha256": "ed933740f6f4bdd554d9835736eb086aa1bdb416595f0bc36efae747fec5395f",
     "schema_version": "1.0",
     "uncertainty_n_samples": 10000,
     "uncertainty_seed": 20261225,
-    "uncertainty_summary_sha256": "3386c041ec57face340eb952df7b305f510f8633bcfb5466c18fdc2dc9008c8e"
+    "uncertainty_summary_sha256": "d4b1c443de0286b0c2d6a71717fee43f4d3a7c37089e3d479e73bea0b658b664"
   },
   "rounding": {
     "bcr": 4,

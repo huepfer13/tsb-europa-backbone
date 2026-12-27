@@ -156,7 +156,7 @@
       "tunnel_km": 0.0,
       "construction_years": 4.5,
       "planning_status": "Neue Trasse als Kontur-Trasse entlang tragfähiger Höhenlinien und Felsrücken des Erzgebirges; umkurrt kleinräumig Hochwasserzonen des Elbtals, Karst-/Störzonen, Rutschhänge und Naturschutzflächen. UVP und DE/CZ-Abstimmung erforderlich.",
-      "planning_assessment": "Nutzt 45 m Mindestradius und bis zu 10 % Steigung für eine geschwungene Linienführung ohne Basistunnel; vermeidet etwa 30 km Tunnel der Schienenreferenz C und senkt das geologische Kostenrisiko deutlich.",
+      "planning_assessment": "[Widerlegt durch EU-DEM-25m-Profil] Maximale DEM-Steigung 27.247 % > 10-%-Designlimit; neu zu trassieren. CAPEX auf DEM-Laenge 162.955 km.",
       "pros": [
         "Kürzeste TSB-Verbindung (~132 km)",
         "Kein etwa 30-km-Basistunnel – 45 m Radius, bis 10 % Steigung",
@@ -171,14 +171,14 @@
       "dash_array": "10 5",
       "terrain_factor": 1.25,
       "nodes": 2,
-      "capex_base_mio_eur": 4012.5,
-      "capex_low_mio_eur": 3540.0,
-      "capex_high_mio_eur": 4485.0,
+      "capex_base_mio_eur": 4883.1,
+      "capex_low_mio_eur": 4308.1,
+      "capex_high_mio_eur": 5458.1,
       "capex_range_mio_eur": [
-        3540.0,
-        4485.0
+        4308.1,
+        5458.1
       ],
-      "capex_with_risk_buffer_mio_eur": 5015.6,
+      "capex_with_risk_buffer_mio_eur": 6103.9,
       "coords": [
         [
           51.058,
@@ -272,19 +272,21 @@
       ],
       "geology_advantage": "Konturführung folgt tragfähigen Höhenlinien/Felsrücken, umkurrt Elbtal-Hochwasserzonen, Störzonen, Rutschhänge und Schutzgebiete kleinräumig – kein Erzgebirgsbasistunnel nötig.",
       "tunnel_avoided_km": 30.0,
-      "min_radius_used_m": 45,
+      "min_radius_used_m": 4843.7,
       "geometry_length_km": 163.0,
       "gradient_uses_10pct": true,
-      "geometry_status": "dem_gis_validated_profile",
+      "geometry_status": "dem_profile_contradicts_h2_retrace_required",
       "dem_gis_validated": true,
-      "h2_status": "unvalidated_design_assumption",
+      "h2_status": "contradicted_by_dem_profile_requires_retracing",
       "nominal_length_km": 132.0,
       "dem_profile_length_km": 162.955,
       "dem_profile_provenance": {
         "source": "OpenTopoData EU-DEM 25 m (api.opentopodata.org/v1/eudem25m), abgerufen 2026-12-26",
         "crs": "EPSG:4326 (Eingabe), EU-DEM 25 m (elevation)",
         "resolution_m": 25
-      }
+      },
+      "capex_length_basis": "dem_profile_length_km",
+      "design_min_radius_target_m": 45
     },
     {
       "id": "P1-C",
@@ -463,7 +465,7 @@
       "tunnel_km": 0.0,
       "construction_years": 5.5,
       "planning_status": "Neue Trasse als Kontur-Trasse durch Oberpfalz und Böhmerwald; umkurrt Karst-/Störzonen, Rutschhänge, Hochwasserzonen und FFH-/Naturschutzflächen kleinräumig. UVP und Raumordnung erforderlich.",
-      "planning_assessment": "Ersetzt die gerade Linienführung der Schienenreferenz C durch eine topografieangepasste Kurvenführung mit 45 m Radius und bis 10 % Steigung; vermeidet 35 km Tunnel und verteilt das geologische Risiko auf kurze Kunstbauwerke.",
+      "planning_assessment": "[Widerlegt durch EU-DEM-25m-Profil] Maximale DEM-Steigung 12.691 % > 10-%-Designlimit; neu zu trassieren. CAPEX auf DEM-Laenge 268.446 km.",
       "pros": [
         "~28 km kürzer als Variante A",
         "Vermeidet 35 km Tunnel der Schienenreferenz C",
@@ -478,14 +480,14 @@
       "dash_array": "10 5",
       "terrain_factor": 1.25,
       "nodes": 3,
-      "capex_base_mio_eur": 7593.8,
-      "capex_low_mio_eur": 6710.0,
-      "capex_high_mio_eur": 8477.5,
+      "capex_base_mio_eur": 8000.0,
+      "capex_low_mio_eur": 7068.9,
+      "capex_high_mio_eur": 8931.0,
       "capex_range_mio_eur": [
-        6710.0,
-        8477.5
+        7068.9,
+        8931.0
       ],
-      "capex_with_risk_buffer_mio_eur": 9492.2,
+      "capex_with_risk_buffer_mio_eur": 10000.0,
       "coords": [
         [
           49.386,
@@ -591,19 +593,21 @@
       ],
       "geology_advantage": "Geschwungene Kontur-Trasse an Geländekanten und Felsrücken; umgeht Böhmerwald-Störzonen, Rutschhänge und Schutzgebiete – 35 km Tunnel der Referenz C entfallen.",
       "tunnel_avoided_km": 35.0,
-      "min_radius_used_m": 45,
+      "min_radius_used_m": 9568.4,
       "geometry_length_km": 268.4,
       "gradient_uses_10pct": true,
-      "geometry_status": "dem_gis_validated_profile",
+      "geometry_status": "dem_profile_contradicts_h2_retrace_required",
       "dem_gis_validated": true,
-      "h2_status": "unvalidated_design_assumption",
+      "h2_status": "contradicted_by_dem_profile_requires_retracing",
       "nominal_length_km": 254.0,
       "dem_profile_length_km": 268.446,
       "dem_profile_provenance": {
         "source": "OpenTopoData EU-DEM 25 m (api.opentopodata.org/v1/eudem25m), abgerufen 2026-12-26",
         "crs": "EPSG:4326 (Eingabe), EU-DEM 25 m (elevation)",
         "resolution_m": 25
-      }
+      },
+      "capex_length_basis": "dem_profile_length_km",
+      "design_min_radius_target_m": 45
     },
     {
       "id": "P2-C",
@@ -780,7 +784,7 @@
       "tunnel_km": 0.0,
       "construction_years": 4.5,
       "planning_status": "Neue Trasse als Kontur-Trasse über die Frankenhöhe; umkurrt Rutschhänge, Störzonen, Hochwasserzonen und Schutzgebiete kleinräumig. Raumordnung und UVP erforderlich, keine Autobahnbündelung.",
-      "planning_assessment": "Kürzeste und geologisch angepasste Variante: 45 m Radius und bis 9,7 % Steigung erlauben eine geschwungene Linienführung ohne Tunnel; vermeidet die langen Baustellen und Rebound-Effekte der Referenz C.",
+      "planning_assessment": "[Widerlegt durch EU-DEM-25m-Profil] Maximale DEM-Steigung 15.037 % > 10-%-Designlimit; neu zu trassieren. CAPEX auf DEM-Laenge 165.577 km.",
       "pros": [
         "~21 km kürzer als Variante A",
         "Keine Tunnel und keine langjährigen Autobahn-Baustellen",
@@ -795,14 +799,14 @@
       "dash_array": "10 5",
       "terrain_factor": 1.25,
       "nodes": 2,
-      "capex_base_mio_eur": 5475.0,
-      "capex_low_mio_eur": 4840.0,
-      "capex_high_mio_eur": 6110.0,
+      "capex_base_mio_eur": 4956.9,
+      "capex_low_mio_eur": 4382.0,
+      "capex_high_mio_eur": 5531.8,
       "capex_range_mio_eur": [
-        4840.0,
-        6110.0
+        4382.0,
+        5531.8
       ],
-      "capex_with_risk_buffer_mio_eur": 6843.8,
+      "capex_with_risk_buffer_mio_eur": 6196.1,
       "coords": [
         [
           49.386,
@@ -896,19 +900,21 @@
       ],
       "geology_advantage": "Folgt Geländekanten der Frankenhöhe, umkurrt Rutschhänge, Störzonen und Schutzgebiete; keine Tunnel, keine langwierigen Autobahnausbau-Baustellen.",
       "tunnel_avoided_km": 0.0,
-      "min_radius_used_m": 45,
+      "min_radius_used_m": 5335.5,
       "geometry_length_km": 165.6,
       "gradient_uses_10pct": true,
-      "geometry_status": "dem_gis_validated_profile",
+      "geometry_status": "dem_profile_contradicts_h2_retrace_required",
       "dem_gis_validated": true,
-      "h2_status": "unvalidated_design_assumption",
+      "h2_status": "contradicted_by_dem_profile_requires_retracing",
       "nominal_length_km": 184.0,
       "dem_profile_length_km": 165.577,
       "dem_profile_provenance": {
         "source": "OpenTopoData EU-DEM 25 m (api.opentopodata.org/v1/eudem25m), abgerufen 2026-12-26",
         "crs": "EPSG:4326 (Eingabe), EU-DEM 25 m (elevation)",
         "resolution_m": 25
-      }
+      },
+      "capex_length_basis": "dem_profile_length_km",
+      "design_min_radius_target_m": 45
     },
     {
       "id": "P3-C",
@@ -1278,18 +1284,20 @@
     "hypothesis_status": "open_research_question",
     "physical_validation": "unvalidated",
     "reference_origin": "Passagier-/Strassenbahn-Referenzwerte (src_01); nicht als TSB-Cargo-Spezifikation belegt.",
-    "note": "45 m Radius, 10 % Steigung und 150 km/h sind in Kombination physikalisch ungeprueft (bei 45 m/150 km/h ca. 3,9 g Querbeschleunigung; Hubleistung bei 10 % Steigung und 150 km/h offen). Keine DEM-/GIS-Trassierung vorhanden."
+    "note": "EU-DEM-25m-Profile zeigen Maximalsteigungen 27,25 / 12,69 / 15,04 % und widerlegen die 10-%-Designannahme; 45 m / 10 % / 150 km/h bleiben open_research_question. Keine GIS-Vektor-/Design-Trassierung; Variante B ist neu zu trassieren.",
+    "dem_evidence": "data/dem_profiles/P1-B.json, P2-B.json, P3-B.json"
   },
   "geometry_assessment": {
-    "status": "[Modellannahme] Polylinien sind illustrative Skizzen ohne DEM-/GIS-Hoehenmodell",
-    "dem_used": false,
+    "status": "[Modellannahme] EU-DEM-25m-Hoehenprofile vorhanden; keine GIS-Vektor-/Design-Trassierung",
+    "dem_used": true,
     "gis_used": false,
     "variant_b_label": "illustrative_contour_sketch_without_dem_gis",
-    "length_delta_note": "Differenzen zwischen geometry_length_km (Haversine-Polylinie) und angegebener length_km werden in scripts/check_provenance.py als Warnung ausgewiesen."
+    "length_delta_note": "Differenzen zwischen geometry_length_km (Haversine-Polylinie) und angegebener length_km werden in scripts/check_provenance.py als Warnung ausgewiesen.",
+    "note": "DEM-Hoehen (EU-DEM 25 m) importiert; Horizontalgeometrie bleibt Skizze. Varianten B durch DEM-Steigungen >10 % widerlegt und neu zu trassieren."
   },
   "msf_corridor_km": 3720.0,
   "geometry_baselines": {
-    "status": "[Modellannahme] Getrennte Laengenfuehrung: nominal_length_km (Planungsannahme), dem_profile_length_km (nur aus verifiziertem DEM/GIS-Profil, sonst null) und msf_corridor_km (eindeutige physische Trasse, P0-3).",
+    "status": "[Modellannahme] nominal_length_km, dem_profile_length_km (EU-DEM), msf_corridor_km getrennt; CAPEX der B-Varianten auf DEM-Laenge.",
     "nominal_length_field": "nominal_length_km",
     "dem_profile_length_field": "dem_profile_length_km",
     "msf_corridor_km": 3720.0,

@@ -287,8 +287,8 @@
       "claims": "[Modellannahme] 1 LKW-Äquivalent = 1,5 TEU; TSB-Kantenkapazität 5.760 LKW-Äq./Tag je Doppelspur; Trichter-Raten 30 % (Leaf) / 12 % (Grad 2); Rebound-Standard 10 %; Terminal-Baseline und max_teu_day sind Planungsannahmen.",
       "values": {
         "teu_per_lkw": 1.5,
-        "edge_capacity_base_lkw": 15000,
-        "edge_capacity_per_km_lkw": 52,
+        "edge_capacity_base_lkw": 5760,
+        "edge_capacity_per_km_lkw": 0,
         "funnel_leaf_rate": 0.3,
         "funnel_deg2_rate": 0.12,
         "default_rebound_pct": 10
