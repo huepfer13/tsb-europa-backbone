@@ -70,6 +70,7 @@ jobs:
         run: |
           node --test tests/game_engine.test.mjs
           node scripts/solve_game.mjs --objective pareto --check
+          node scripts/build_canonical_metrics.mjs --check
 
       - name: M2-Stromkern Tests (Diskontsatz 1,8 %)
         env:

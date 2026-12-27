@@ -5,7 +5,7 @@
 - prueft Paper-Quellen [31]/[35] gegen data/sources.json
 - prueft DEM/H2-Konsistenz und Highway-Ledger
 """
-import json, re, math, sys
+import json, re, math, sys, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -349,12 +349,176 @@ def validate_game_artifacts():
         for key in needed:
             if not key or key not in ui: err(f"i18n/{lang}/ui.json: game key {key} fehlt")
 
+
+def validate_ssot():
+    """SSOT-Gate: canonical_metrics.json, Quellen-Metadaten und {{M:...}}/{{CITE:...}}-Platzhalter."""
+    try:
+        manifest = load('data/canonical_metrics.json')
+        sources = load('data/sources.json')
+        gp = load('data/game_pareto.json')
+    except Exception as e:
+        err(f"SSOT: Artefakte unlesbar: {e}")
+        return
+    allowed_top = {'schema_version', 'provenance', 'baseline', 'strategy_pareto', 'reverse_cba'}
+    if set(manifest.keys()) != allowed_top:
+        err(f"SSOT: canonical_metrics Top-Level-Keys ungueltig: {sorted(manifest.keys())}")
+    if manifest.get('schema_version') != '1.0.0':
+        err("SSOT: canonical_metrics.schema_version != 1.0.0")
+    prov = manifest.get('provenance', {})
+    if set(prov.keys()) != {'version', 'commit_sha', 'umd_sha256', 'evaluated_paths', 'tests_total', 'charts_total', 'languages'}:
+        err(f"SSOT: provenance Keys ungueltig: {sorted(prov.keys())}")
+    if prov.get('version') != 'v1.4.0': err("SSOT: provenance.version != v1.4.0")
+    if prov.get('umd_sha256') != gp.get('provenance', {}).get('umd_sha256'):
+        err("SSOT: umd_sha256 != game_pareto.provenance.umd_sha256")
+    if prov.get('evaluated_paths') != gp.get('provenance', {}).get('evaluated_paths'):
+        err("SSOT: evaluated_paths != game_pareto.provenance.evaluated_paths")
+    if prov.get('commit_sha') != gp.get('provenance', {}).get('git_commit'):
+        err("SSOT: commit_sha != game_pareto.provenance.git_commit")
+    charts_actual = len(list((ROOT / 'assets' / 'charts').glob('*.svg')))
+    if prov.get('charts_total') != charts_actual:
+        err(f"SSOT: charts_total {prov.get('charts_total')} != {charts_actual} SVGs")
+    langs_expected = [l['code'] for l in load('i18n/languages.json').get('languages', [])]
+    if prov.get('languages') != langs_expected:
+        err(f"SSOT: languages {prov.get('languages')} != {langs_expected}")
+    if not isinstance(prov.get('tests_total'), int) or prov.get('tests_total') < 1:
+        err("SSOT: tests_total ungueltig")
+
+    # Struktur und Kernwerte gegen Primärartefakte prüfen
+    def need_num(obj, path, label):
+        cur = obj
+        for part in path.split('.'):
+            if not isinstance(cur, dict) or part not in cur:
+                err(f"SSOT: Pfad {label}.{path} fehlt"); return None
+            cur = cur[part]
+        return cur
+    try:
+        cm = load('data/cost_model.json')
+        unc = load('data/uncertainty_summary.json')
+        pref = cm['computed_results']['p1_reference_default']
+        fin_base = cm['computed_results']['financial_reference']['base_honest']['financial']
+        fin_base_econ = cm['computed_results']['financial_reference']['base_honest']['economic']
+        fin_allon = cm['computed_results']['financial_reference']['all_on_honest']['financial']
+        b0e = cm['baulos0_business_case']['computed']['economic_honest']
+        b0f = cm['baulos0_business_case']['computed']['financial_honest']
+        b_p1 = manifest.get('baseline', {}).get('p1', {})
+        b_b0 = manifest.get('baseline', {}).get('baulos0', {})
+        checks = [
+            ('baseline.p1.nki_mio_eur', abs(float(b_p1.get('nki_mio_eur', 0)) - float(fin_base_econ.get('nkiMioEur', 0))) <= 0.001),
+            ('baseline.p1.bcr', abs(float(b_p1.get('bcr', 0)) - float(fin_base_econ.get('bcr', 0))) <= 0.001),
+            ('baseline.p1.tco_diff_disc_mio_eur', abs(float(b_p1.get('tco_diff_disc_mio_eur', 0)) - float(cm['computed_results']['discounted_tco_reference']['advantage_discounted_mio_eur'])) <= 0.05),
+            ('baseline.p1.mc_p50_mio_eur', abs(float(b_p1.get('mc_p50_mio_eur', 0)) - float(unc['scenarios']['base']['metrics']['nki_pv_60_mio_eur']['p50'])) <= 0.05),
+            ('baseline.p1.honest_all_on_mio_eur', abs(float(b_p1.get('honest_all_on_mio_eur', 0)) - float(unc['scenarios']['honest_all_on']['metrics']['nki_pv_60_mio_eur']['p50'])) <= 0.05),
+            ('baseline.p1.min_dscr_base', abs(float(b_p1.get('min_dscr_base', 0)) - float(fin_base.get('minDscr', 0))) <= 0.001),
+            ('baseline.p1.min_dscr_all_on', abs(float(b_p1.get('min_dscr_all_on', 0)) - float(fin_allon.get('minDscr', 0))) <= 0.001),
+            ('baseline.p1.funding_gap_pct', abs(float(b_p1.get('funding_gap_pct', -1)) - float(fin_base.get('fundingGapPct', -1))) <= 1e-9),
+            ('baseline.baulos0.nki_mio_eur', abs(float(b_b0.get('nki_mio_eur', 0)) - float(b0e.get('nkiMioEur', 0))) <= 0.05),
+            ('baseline.baulos0.bcr', abs(float(b_b0.get('bcr', 0)) - float(b0e.get('bcr', 0))) <= 0.001),
+            ('baseline.baulos0.min_dscr', abs(float(b_b0.get('min_dscr', 0)) - float(b0f.get('minDscr', 0))) <= 0.001),
+            ('baseline.baulos0.funding_gap_pct', abs(float(b_b0.get('funding_gap_pct', -1)) - float(b0f.get('fundingGapPct', -1))) <= 1e-9),
+        ]
+        for label, ok in checks:
+            if not ok: err(f"SSOT: {label} weicht von cost_model/uncertainty ab")
+    except Exception as e:
+        err(f"SSOT: Quellabgleich fehlgeschlagen: {e}")
+
+    sp = manifest.get('strategy_pareto', {})
+    expected_sp = {'pareto_count', 'no_regret_threshold_pct', 'no_regret_count', 'core_levers_ge_70pct', 'contingency_rounds_3_to_5_range_pct', 'nki_opt_and_best_h2_free', 'financing_opt', 'debt_free_dscr_semantics'}
+    if set(sp.keys()) != expected_sp:
+        err(f"SSOT: strategy_pareto Keys ungueltig: {sorted(sp.keys())}")
+    if sp.get('pareto_count') != gp.get('provenance', {}).get('pareto_count'):
+        err("SSOT: pareto_count != game_pareto.provenance.pareto_count")
+    if sp.get('nki_opt_and_best_h2_free', {}).get('path') != ','.join(gp.get('top_picks', {}).get('best_h2_free', {}).get('path', [])):
+        err("SSOT: strategy_pareto.nki_opt_and_best_h2_free.path != best_h2_free.path")
+    if sp.get('nki_opt_and_best_h2_free', {}).get('is_pareto') is not True:
+        err("SSOT: nki_opt_and_best_h2_free.is_pareto muss true sein")
+    if sp.get('financing_opt', {}).get('path') != ','.join(gp.get('top_picks', {}).get('lowest_funding_gap', [{}])[0].get('path', [])):
+        err("SSOT: strategy_pareto.financing_opt.path != lowest_funding_gap[0].path")
+    dfs = sp.get('debt_free_dscr_semantics', {})
+    if dfs.get('min_dscr_value') is not None:
+        err("SSOT: debt_free_dscr_semantics.min_dscr_value muss null sein")
+    if dfs.get('paths_count') != gp.get('provenance', {}).get('evaluated_paths', 0) // 3:
+        err("SSOT: debt_free_dscr_semantics.paths_count inkonsistent")
+    if sp.get('no_regret_count') != sum(1 for r in gp.get('lever_dominance', []) for o in r.get('options', []) if o.get('is_no_regret')):
+        err("SSOT: no_regret_count != Summe der is_no_regret-Optionen")
+    rc = manifest.get('reverse_cba', {})
+    expected_rc = {'horizon_years', 'discount_rate_pct', 'pv_factor', 'already_included_external_mio_a', 'annual_benefit_gap_to_bcr_1_mio_a', 'pareto_ccc_bc_required_annual_benefit_mio_a', 'unmodeled_non_claims'}
+    if set(rc.keys()) != expected_rc:
+        err(f"SSOT: reverse_cba Keys ungueltig: {sorted(rc.keys())}")
+    for k in ['passenger_transport_time_savings', 'avoided_redispatch_and_grid_relief', 'supply_security_resilience', 'h2_open_research_question', 'rollout_detour_delay_stranded_asset_costs']:
+        if k not in (rc.get('unmodeled_non_claims') or []):
+            err(f"SSOT: reverse_cba.unmodeled_non_claims fehlt {k}")
+
+    # Quellen-Metadaten für akademische Kernbelege
+    allowed_categories = {'megaproject_costs', 'adaptive_planning', 'cba_methodology', 'power_grid_hvdc', 'governance_sce'}
+    srcs = sources.get('sources', [])
+    cite_keys = {}
+    category_counts = {c: 0 for c in allowed_categories}
+    metadata_keys = {'cite_key', 'category', 'authors', 'year', 'title', 'venue_or_publisher', 'doi', 'url', 'chapters', 'claim_scope'}
+    for s in srcs:
+        if not isinstance(s, dict): continue
+        if 'cite_key' in s or 'category' in s or 'claim_scope' in s:
+            missing = sorted(k for k in metadata_keys if k not in s)
+            if missing: err(f"SSOT: Quelle {s.get('id')} fehlende Metadaten {missing}")
+            ck = s.get('cite_key')
+            if ck in cite_keys: err(f"SSOT: doppelter cite_key {ck} ({cite_keys[ck]}, {s.get('id')})")
+            if ck: cite_keys[ck] = s.get('id')
+            cat = s.get('category')
+            if cat not in allowed_categories: err(f"SSOT: Quelle {s.get('id')} ungueltige category {cat}")
+            else: category_counts[cat] += 1
+            if not isinstance(s.get('authors'), list) or not s.get('authors'): err(f"SSOT: Quelle {s.get('id')} authors fehlt/leer")
+            if not str(s.get('year', '')).strip(): err(f"SSOT: Quelle {s.get('id')} year fehlt")
+            if not str(s.get('venue_or_publisher', '')).strip(): err(f"SSOT: Quelle {s.get('id')} venue_or_publisher fehlt")
+            if not s.get('doi') and not str(s.get('url', '')).startswith('https://'):
+                err(f"SSOT: Quelle {s.get('id')} braucht DOI oder https-URL")
+            if not isinstance(s.get('chapters'), list) or not s.get('chapters'): err(f"SSOT: Quelle {s.get('id')} chapters fehlt/leer")
+            if not str(s.get('claim_scope', '')).strip(): err(f"SSOT: Quelle {s.get('id')} claim_scope fehlt")
+    for cat, n in category_counts.items():
+        if n < 2: err(f"SSOT: Kategorie {cat} hat nur {n} Kernquellen (min. 2 erforderlich)")
+
+    # Platzhalter-Konvention: {{M:<dot.path>}} und {{CITE:<cite_key>}}
+    def get_dot(obj, dotted):
+        cur = obj
+        for part in dotted.split('.'):
+            if not isinstance(cur, dict) or part not in cur:
+                return False, None
+            cur = cur[part]
+        return True, cur
+    scan_files = []
+    for rel in ['README.md', 'REPRODUCIBILITY.md', 'CHANGELOG.md', 'EXECUTIVE_BRIEF_Baulos0.md', 'BUERGER_FAQ_Baulos0.md', 'OUTREACH_ENTWUERFE_Baulos0.md', 'GOVERNANCE_SCE_ECKPOINTS.md', 'REGULATORY_ROADMAP_Baulos0.md', 'LOI_MUSTER_Baulos0.md', 'paper.html', 'game.html', 'index.html', 'map.html']:
+        p = ROOT / rel
+        if p.exists(): scan_files.append(p)
+    scan_files += sorted((ROOT / 'docs').rglob('*.md'))
+    scan_files += sorted((ROOT / 'i18n').rglob('*.json'))
+    n_metric_refs = 0; n_cite_refs = 0
+    for p in scan_files:
+        try: txt = p.read_text(encoding='utf-8')
+        except Exception: continue
+        for ref in re.findall(r'\{\{M:([^}]+)\}\}', txt):
+            n_metric_refs += 1
+            ok, _ = get_dot(manifest, ref.strip())
+            if not ok: err(f"SSOT: Platzhalter {{{{M:{ref}}}}} in {p.relative_to(ROOT)} existiert nicht in canonical_metrics.json")
+        for ref in re.findall(r'\{\{CITE:([^}]+)\}\}', txt):
+            n_cite_refs += 1
+            key = ref.strip()
+            if key not in cite_keys:
+                err(f"SSOT: Platzhalter {{{{CITE:{key}}}}} in {p.relative_to(ROOT)} hat keinen cite_key in sources.json")
+
+    # Deterministischer Generator-Driftcheck
+    try:
+        pr = subprocess.run(['node', 'scripts/build_canonical_metrics.mjs', '--check'], cwd=str(ROOT), capture_output=True, text=True, timeout=60)
+        if pr.returncode != 0:
+            err(f"SSOT: build_canonical_metrics --check fehlgeschlagen: {(pr.stderr or pr.stdout).strip()[:300]}")
+    except Exception as e:
+        err(f"SSOT: build_canonical_metrics --check nicht ausfuehrbar: {e}")
+    warnings.append(f"SSOT: {len(cite_keys)} cite_keys, {n_metric_refs} M-Platzhalter, {n_cite_refs} CITE-Platzhalter geprueft")
+
 def main():
     check_banned()
     check_sources()
     check_dem_h2()
     validate_chart_schema()
     validate_game_artifacts()
+    validate_ssot()
     if warnings:
         for w in warnings: print("HINWEIS:", w)
     if errors:
@@ -362,7 +526,7 @@ def main():
         for e in errors[:120]: print(" -", e)
         print(f"Gesamt: {len(errors)}")
         return 1
-    print("OK: semantische Konsistenz (Altstrings, Paper-Quellen, DEM/H2, Highway-Ledger, Chart-Schema 1.3.1)")
+    print("OK: semantische Konsistenz (Altstrings, Paper-Quellen, DEM/H2, Highway-Ledger, Chart-Schema 1.3.1, SSOT/Platzhalter)")
     return 0
 
 if __name__ == '__main__':
