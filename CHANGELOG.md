@@ -2,6 +2,12 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [Unreleased]
+
+### Added
+- **Baulos-0a-Verdichtungs- und Brückenargument verankert:** drei verifizierte Standortquellen (`src_bayernhafen_nbg_2023`, `src_gnf_daten_fakten`, `src_bast_zaehlstellen_2025`) und fünf verifizierte Brücken-Ersatzneubauquellen (`src_hafenbruecken_nbg`, `src_brueckenbericht_soer_2023`, `src_schwarzachbruecke_a9`, `src_wendelsteinbruecke_a73`, `src_talbruecke_unterrieden_a6`, neue Kategorie `regional_infrastructure`) in `data/sources.json`.
+- **`docs/09`, `EXECUTIVE_BRIEF_Baulos0.md`, `OUTREACH_ENTWUERFE_Baulos0.md`:** Kurzstrecken-Shuttle-Argument bayernhafen/GVZ ↔ Gewerbepark Feucht (~1.000+ LKW-Bewegungen/Werktag als `[Modellannahme]`), „Verdichtung durch das Netz“ auf GRZ 0,8/GFZ 2,4 statt neuer Logistikversiegelung sowie qualitativer, nicht monetarisierter Brückenentlastungsnutzen (Vierte-Potenz-Regel, dokumentierte Ersatzneubauten im Korridor) ergänzt.
+
 ## [v1.6.0] - 2026-12-27 (Serious Game: Baulos-für-Baulos-Kampagnenmodus)
 
 ### Added
