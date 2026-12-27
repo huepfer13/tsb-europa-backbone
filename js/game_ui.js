@@ -291,6 +291,76 @@ async function replayTo(actions) {
   }
   replaying = false;
 }
+function directorKpiText(name) {
+  const el = document.querySelector(`[data-game-kpi="${name}"]`);
+  return el ? el.textContent : null;
+}
+function directorSnapshot() {
+  const m = state.metrics;
+  return {
+    view: 'game',
+    path: serializePath(state),
+    actions: clone(state.actions),
+    roundIndex: state.roundIndex,
+    round: state.roundIndex,
+    nextRound: state.roundIndex < ROUNDS.length ? state.roundIndex + 1 : null,
+    metrics: clone(m),
+    display: {
+      nki: directorKpiText('nki'), bcr: directorKpiText('bcr'), min_dscr: directorKpiText('min_dscr'),
+      tco_diff: directorKpiText('tco_diff'), funding_gap: directorKpiText('funding_gap'),
+      fnpv: directorKpiText('fnpv'), capex: directorKpiText('capex'), served: directorKpiText('served')
+    },
+    flags: clone(state.flags),
+    replay_url: `game.html?path=${serializePath(state)}`
+  };
+}
+function directorReset(initialState) {
+  runA = null; runB = null;
+  const rawPath = initialState && Array.isArray(initialState.path) ? initialState.path.join(',') : (initialState && initialState.path ? String(initialState.path) : '');
+  let acts = [];
+  if (rawPath && rawPath.trim()) {
+    try { acts = parsePath(rawPath); } catch (err) { acts = []; }
+  }
+  state = acts.length ? replayPath(acts, ctx) : createInitialState(ctx);
+  updateUrl();
+  render();
+  return Promise.resolve();
+}
+function directorApplyAction(action) {
+  if (!action || typeof action !== 'object') throw new Error('director: action-Objekt erforderlich');
+  const type = action.type;
+  if (type === 'show_baseline') {
+    runA = null; runB = null;
+    state = createInitialState(ctx);
+    updateUrl(); render();
+    return Promise.resolve();
+  }
+  if (type === 'select_option') {
+    const round = Number(action.round);
+    const option = String(action.option || '').toUpperCase();
+    if (!Number.isInteger(round) || round < 1 || round > ROUNDS.length) throw new Error(`director: ungültige Runde ${action.round}`);
+    if (!ROUNDS[round - 1].options.some((o) => o.id === option)) throw new Error(`director: ungültige Option ${option} in Runde ${round}`);
+    let base = state;
+    if (base.actions.length > round - 1) base = undo(base, round - 1, ctx);
+    if (base.actions.length < round - 1) throw new Error(`director: Runde ${round} benötigt ${round - 1} vorherige Aktionen`);
+    runA = null; runB = null;
+    state = step(base, option, ctx);
+    updateUrl(); render();
+    return Promise.resolve();
+  }
+  if (type === 'jump_path') {
+    let acts;
+    if (Array.isArray(action.path)) acts = action.path.map((x) => String(x).toUpperCase());
+    else acts = parsePath(String(action.path || ''));
+    runA = null; runB = null;
+    state = replayPath(acts, ctx);
+    updateUrl(); render();
+    return Promise.resolve();
+  }
+  if (type === 'pause' || type === 'toggle_panel' || type === 'focus_map') return Promise.resolve();
+  throw new Error(`director: unbekannter Aktionstyp ${type}`);
+}
+
 async function init() {
   const [uiDe, uiLang, cm, pareto] = await Promise.all([
     fetch('i18n/de/ui.json', { cache: 'no-store' }).then((r) => r.json()),
@@ -373,6 +443,15 @@ async function init() {
   });
   if (state.actions.length === ROUNDS.length) saveRun(true);
   render();
+  if (params.get('director') === '1') {
+    const { installDirector } = await import('./game_director.mjs');
+    installDirector({
+      reset: directorReset,
+      applyAction: directorApplyAction,
+      getSnapshot: directorSnapshot,
+      label: (key, fallback) => t(key, fallback)
+    });
+  }
 }
 init().catch((err) => {
   const status = document.getElementById('gameStatus');

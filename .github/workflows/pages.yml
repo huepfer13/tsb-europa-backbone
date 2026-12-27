@@ -41,15 +41,19 @@ jobs:
           node --check js/cooperative_model.mjs
           node --check js/game_engine.mjs
           node --check js/game_ui.js
+          node --check js/game_director.mjs
           node --check js/app.js
           node --check js/portal.js
           node --check js/paper.js
           node --check scripts/build_power_umd.mjs
           node --check scripts/solve_game.mjs
+          node --check scripts/compile_storyboard.mjs
+          node --check scripts/render_storyboard.mjs
           node --check tests/simulation.test.mjs
           node --check tests/power_simulation.test.mjs
           node --check tests/cooperative_model.test.mjs
           node --check tests/game_engine.test.mjs
+          node --check tests/director_smoke.mjs
 
       - name: UMD-Adapter-Drift prüfen (Single Source of Truth)
         run: node scripts/build_power_umd.mjs --check
@@ -256,6 +260,9 @@ jobs:
 
       - name: Run game.html browser smoke test
         run: node tests/game_smoke.mjs
+
+      - name: Run game.html director dry-run smoke test
+        run: node tests/director_smoke.mjs
 
       - name: Upload failure screenshot
         if: failure()

@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0.0",
+  "storyboard_id": "baulos0_intro_v1",
+  "lang": "de",
+  "viewport": { "width": 1920, "height": 1080, "fps": 30 },
+  "initial_state": { "view": "game", "path": [], "round": 1 },
+  "cues": [
+    {
+      "cue_id": "01_baseline",
+      "action": {
+        "type": "show_baseline",
+        "highlight_selectors": ["#kpi-nki", "#kpi-bcr"],
+        "transition_ms": 200
+      },
+      "narration": "Starten wir ehrlich: Ohne gezielte Hebel liegt die P1-Baseline bei {{M:baseline.p1.nki_mio_eur}} Mio. Euro NKI und einem BCR von {{M:baseline.p1.bcr}}.",
+      "subtitle": "Baseline P1: {{M:baseline.p1.nki_mio_eur}} Mio. € NKI · BCR {{M:baseline.p1.bcr}}",
+      "min_duration_ms": 3500,
+      "pad_after_ms": 600
+    },
+    {
+      "cue_id": "02_round1_c",
+      "action": {
+        "type": "select_option",
+        "round": 1,
+        "option": "C",
+        "highlight_selectors": ["#kpi-nki"],
+        "transition_ms": 200
+      },
+      "narration": "Runde eins wählt den Baulos-0-Minimalstart C. Dieser Hebel trägt {{M:strategy_pareto.core_levers_ge_70pct.r1_c_top_decile_pct}} Prozent der Top-zehn-Prozent-Pfade bei.",
+      "subtitle": "Runde 1 (C): High-Confidence Core Lever · {{M:strategy_pareto.core_levers_ge_70pct.r1_c_top_decile_pct}} %",
+      "min_duration_ms": 2800,
+      "pad_after_ms": 600
+    },
+    {
+      "cue_id": "03_round2_c",
+      "action": {
+        "type": "select_option",
+        "round": 2,
+        "option": "C",
+        "highlight_selectors": ["#kpi-nki", "#kpi-bcr"],
+        "transition_ms": 200
+      },
+      "narration": "Auch Runde zwei setzt auf den Industriestrom-Deckel C mit {{M:strategy_pareto.core_levers_ge_70pct.r2_c_top_decile_pct}} Prozent Top-Dezil-Anteil.",
+      "subtitle": "Runde 2 (C): High-Confidence Core Lever · {{M:strategy_pareto.core_levers_ge_70pct.r2_c_top_decile_pct}} %",
+      "min_duration_ms": 2800,
+      "pad_after_ms": 600
+    },
+    {
+      "cue_id": "04_round3_c",
+      "action": {
+        "type": "select_option",
+        "round": 3,
+        "option": "C",
+        "highlight_selectors": ["#kpi-min-dscr"],
+        "transition_ms": 200
+      },
+      "narration": "Runde drei entscheidet mit dynamischem Slot-Pricing über die Finanzierungsstruktur und verbessert den Min-DSCR.",
+      "subtitle": "Runde 3 (C): Dynamisches Slot-Pricing",
+      "min_duration_ms": 2600,
+      "pad_after_ms": 600
+    },
+    {
+      "cue_id": "05_round4_b",
+      "action": {
+        "type": "select_option",
+        "round": 4,
+        "option": "B",
+        "highlight_selectors": ["#kpi-min-dscr", "#kpi-funding-gap"],
+        "transition_ms": 200
+      },
+      "narration": "Runde vier wählt die HVDC-Kofinanzierung B: Sie ist NKI- und TCO-neutral und wirkt als Finanzierungstransfer.",
+      "subtitle": "Runde 4 (B): HVDC-Kofinanzierung · NKI/TCO-neutral",
+      "min_duration_ms": 2600,
+      "pad_after_ms": 600
+    },
+    {
+      "cue_id": "06_round5_c",
+      "action": {
+        "type": "select_option",
+        "round": 5,
+        "option": "C",
+        "highlight_selectors": ["#kpi-nki", "#kpi-bcr", "#kpi-min-dscr", "#kpi-funding-gap"],
+        "transition_ms": 200
+      },
+      "narration": "Runde fünf schließt mit dem PPP-Verfügbarkeitsentgelt C. Der Zielpfad C, C, C, B, C erreicht einen NKI von {{M:strategy_pareto.nki_opt_and_best_h2_free.nki_mio_eur}} Mio. Euro und einen Min-DSCR von {{M:strategy_pareto.nki_opt_and_best_h2_free.min_dscr}}.",
+      "subtitle": "Zielpfad C,C,C,B,C: {{M:strategy_pareto.nki_opt_and_best_h2_free.nki_mio_eur}} Mio. € NKI · BCR {{M:strategy_pareto.nki_opt_and_best_h2_free.bcr}} · Min-DSCR {{M:strategy_pareto.nki_opt_and_best_h2_free.min_dscr}}",
+      "min_duration_ms": 3600,
+      "pad_after_ms": 600
+    },
+    {
+      "cue_id": "07_panel_pareto",
+      "action": {
+        "type": "toggle_panel",
+        "panel": "pareto",
+        "open": true,
+        "transition_ms": 200
+      },
+      "narration": "Die Pareto-Front zeigt sechs nicht-dominierte Pfade; der Zielpfad bleibt bei {{M:strategy_pareto.nki_opt_and_best_h2_free.funding_gap_pct}} Prozent Förderbedarf.",
+      "subtitle": "Pareto-Front: {{M:strategy_pareto.pareto_count}} Punkte · Förderbedarf {{M:strategy_pareto.nki_opt_and_best_h2_free.funding_gap_pct}} %",
+      "min_duration_ms": 3000,
+      "pad_after_ms": 600
+    },
+    {
+      "cue_id": "08_panel_rollout",
+      "action": {
+        "type": "toggle_panel",
+        "panel": "rollout",
+        "open": true,
+        "transition_ms": 200
+      },
+      "narration": "Die Rollout-Brücke bleibt komparativ-statisch: Für BCR eins fehlen beim besten H2-freien Pfad rund {{M:reverse_cba.annual_benefit_gap_to_bcr_1_mio_a.pareto_ccc_bc}} Mio. Euro jährlich aus heute nicht bewerteten Nutzen.",
+      "subtitle": "Reverse-CBA: +{{M:reverse_cba.annual_benefit_gap_to_bcr_1_mio_a.pareto_ccc_bc}} Mio. €/a bis BCR 1,0",
+      "min_duration_ms": 3400,
+      "pad_after_ms": 600
+    },
+    {
+      "cue_id": "09_pause",
+      "action": {
+        "type": "pause",
+        "duration_ms": 500,
+        "transition_ms": 0
+      },
+      "narration": "Halten wir kurz inne.",
+      "subtitle": "Zielpfad C,C,C,B,C",
+      "min_duration_ms": 800,
+      "pad_after_ms": 0
+    },
+    {
+      "cue_id": "10_focus_map",
+      "action": {
+        "type": "focus_map",
+        "layer": "power",
+        "corridor": "P1",
+        "transition_ms": 100
+      },
+      "narration": "Die Karte verortet denselben Korridor im europäischen Netzverbund.",
+      "subtitle": "Kartenfokus: Layer power · Korridor P1",
+      "min_duration_ms": 2200,
+      "pad_after_ms": 600
+    },
+    {
+      "cue_id": "11_jump_target",
+      "action": {
+        "type": "jump_path",
+        "path": ["C", "C", "C", "B", "C"],
+        "highlight_selectors": ["#kpi-nki", "#kpi-bcr", "#kpi-min-dscr", "#kpi-funding-gap"],
+        "transition_ms": 200
+      },
+      "narration": "Der direkte Sprung bestätigt den Zielpfad: {{M:strategy_pareto.nki_opt_and_best_h2_free.nki_mio_eur}} Mio. Euro NKI, BCR {{M:strategy_pareto.nki_opt_and_best_h2_free.bcr}}, Min-DSCR {{M:strategy_pareto.nki_opt_and_best_h2_free.min_dscr}}.",
+      "subtitle": "Replay: game.html?path=C,C,C,B,C · NKI {{M:strategy_pareto.nki_opt_and_best_h2_free.nki_mio_eur}} Mio. €",
+      "min_duration_ms": 3600,
+      "pad_after_ms": 600
+    }
+  ]
+}

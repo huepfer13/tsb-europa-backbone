@@ -489,6 +489,8 @@ def validate_ssot():
         if p.exists(): scan_files.append(p)
     scan_files += sorted((ROOT / 'docs').rglob('*.md'))
     scan_files += sorted((ROOT / 'i18n').rglob('*.json'))
+    storyboard_files = sorted((ROOT / 'storyboards').glob('*.json'))
+    scan_files += storyboard_files
     n_metric_refs = 0; n_cite_refs = 0
     for p in scan_files:
         try: txt = p.read_text(encoding='utf-8')
@@ -502,6 +504,47 @@ def validate_ssot():
             key = ref.strip()
             if key not in cite_keys:
                 err(f"SSOT: Platzhalter {{{{CITE:{key}}}}} in {p.relative_to(ROOT)} hat keinen cite_key in sources.json")
+
+    # Storyboard-Schema + Sprach-/Cue-Integritaet
+    schema_path = ROOT / 'schemas' / 'storyboard.v1.schema.json'
+    if not schema_path.exists():
+        err("SSOT: schemas/storyboard.v1.schema.json fehlt")
+    elif not storyboard_files:
+        err("SSOT: keine storyboards/*.json gefunden")
+    else:
+        try:
+            sb_schema = load('schemas/storyboard.v1.schema.json')
+        except Exception as e:
+            sb_schema = None
+            err(f"SSOT: Storyboard-Schema unlesbar: {e}")
+        if sb_schema is not None:
+            try:
+                import jsonschema
+                try:
+                    jsonschema.Draft202012Validator.check_schema(sb_schema)
+                except Exception as e:
+                    err(f"SSOT: Storyboard-Schema ungueltig: {e}")
+                validator = jsonschema.Draft202012Validator(sb_schema)
+            except ImportError:
+                validator = None
+                warnings.append("SSOT: jsonschema nicht installiert; Storyboard-Schemapruefung nur strukturell")
+            for sbp in storyboard_files:
+                try:
+                    sb = json.loads(sbp.read_text(encoding='utf-8'))
+                except Exception as e:
+                    err(f"SSOT: Storyboard {sbp.relative_to(ROOT)} unlesbar: {e}"); continue
+                if validator is not None:
+                    schema_errors = sorted(validator.iter_errors(sb), key=lambda e: list(e.path))
+                    for se in schema_errors[:10]:
+                        err(f"SSOT: Storyboard {sbp.relative_to(ROOT)} Schemafehler: {se.message}")
+                else:
+                    if not isinstance(sb, dict) or sb.get('schema_version') != '1.0.0' or not isinstance(sb.get('cues'), list) or not sb.get('cues'):
+                        err(f"SSOT: Storyboard {sbp.relative_to(ROOT)} Struktur ungueltig")
+                if sb.get('lang') not in langs_expected:
+                    err(f"SSOT: Storyboard {sbp.relative_to(ROOT)} lang ungueltig: {sb.get('lang')}")
+                ids = [c.get('cue_id') for c in sb.get('cues', []) if isinstance(c, dict)]
+                if len(ids) != len(set(ids)):
+                    err(f"SSOT: Storyboard {sbp.relative_to(ROOT)} doppelte cue_ids")
 
     # Deterministischer Generator-Driftcheck
     try:

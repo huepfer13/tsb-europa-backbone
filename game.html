@@ -36,6 +36,14 @@
     .game-deltas div{background:#f8fafc;border-radius:8px;padding:7px 9px}
     .game-status{font-size:13px;color:#526277}
     .game-completed{font-weight:700;color:#0f766e}
+    .director-highlight{outline:4px solid #0f766e !important;outline-offset:3px;box-shadow:0 0 0 6px rgba(15,118,110,.22) !important;border-radius:10px}
+    #gameDirectorSubtitle{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);max-width:84vw;padding:16px 28px;border-radius:14px;background:rgba(7,27,24,.9);color:#fff;font:600 30px/1.35 system-ui,sans-serif;text-align:center;z-index:9999;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+    #gameDirectorSubtitle[hidden]{display:none}
+    .director-panel{margin:16px 0;padding:14px;background:#fff;border:1px solid #dbe3ea;border-radius:14px}
+    .director-panel img{display:block;width:100%;height:auto}
+    .director-panel[hidden]{display:none}
+    html.director-mode *,html.director-mode *::before,html.director-mode *::after{animation:none !important;transition-duration:var(--director-transition-ms,0ms) !important;transition-delay:0ms !important;scroll-behavior:auto !important}
+    html.hud-clean .game-top,html.hud-clean .game-lang,html.hud-clean #gameStatus{display:none !important}
   </style>
   <script src="js/economics.js"></script>
 </head>
@@ -62,14 +70,14 @@
     <p data-i18n="game_subtitle">Triff fünf Entscheidungen zu Trasse, Energie, Kapazität, Netzkopplung und Finanzierung. Jede Kennzahl stammt direkt aus dem kanonischen Rechenkern; gleicher Pfad = bit-identisches Ergebnis.</p>
 
     <div class="game-grid" aria-live="polite">
-      <div class="game-kpi"><span data-i18n="game_kpi_nki">NKI (Mio. €)</span><strong data-game-kpi="nki">–</strong></div>
-      <div class="game-kpi"><span data-i18n="game_kpi_bcr">BCR (Quotient)</span><strong data-game-kpi="bcr">–</strong></div>
-      <div class="game-kpi"><span data-i18n="game_kpi_min_dscr">Min-DSCR</span><strong data-game-kpi="min_dscr">–</strong></div>
-      <div class="game-kpi"><span data-i18n="game_kpi_tco_diff">TCO-Differenz diskontiert (Mio. €)</span><strong data-game-kpi="tco_diff">–</strong></div>
-      <div class="game-kpi"><span data-i18n="game_kpi_funding_gap">Förderbedarf (%)</span><strong data-game-kpi="funding_gap">–</strong></div>
-      <div class="game-kpi"><span data-i18n="game_kpi_fnpv">FNPV(C) @ 4 % (Mio. €)</span><strong data-game-kpi="fnpv">–</strong></div>
-      <div class="game-kpi"><span data-i18n="game_kpi_capex">Brutto-CAPEX (Mio. €)</span><strong data-game-kpi="capex">–</strong></div>
-      <div class="game-kpi"><span data-i18n="game_kpi_served">Bedient / Spill (LKW/Tag)</span><strong data-game-kpi="served">–</strong></div>
+      <div class="game-kpi" id="kpi-nki"><span data-i18n="game_kpi_nki">NKI (Mio. €)</span><strong data-game-kpi="nki">–</strong></div>
+      <div class="game-kpi" id="kpi-bcr"><span data-i18n="game_kpi_bcr">BCR (Quotient)</span><strong data-game-kpi="bcr">–</strong></div>
+      <div class="game-kpi" id="kpi-min-dscr"><span data-i18n="game_kpi_min_dscr">Min-DSCR</span><strong data-game-kpi="min_dscr">–</strong></div>
+      <div class="game-kpi" id="kpi-tco-diff"><span data-i18n="game_kpi_tco_diff">TCO-Differenz diskontiert (Mio. €)</span><strong data-game-kpi="tco_diff">–</strong></div>
+      <div class="game-kpi" id="kpi-funding-gap"><span data-i18n="game_kpi_funding_gap">Förderbedarf (%)</span><strong data-game-kpi="funding_gap">–</strong></div>
+      <div class="game-kpi" id="kpi-fnpv"><span data-i18n="game_kpi_fnpv">FNPV(C) @ 4 % (Mio. €)</span><strong data-game-kpi="fnpv">–</strong></div>
+      <div class="game-kpi" id="kpi-capex"><span data-i18n="game_kpi_capex">Brutto-CAPEX (Mio. €)</span><strong data-game-kpi="capex">–</strong></div>
+      <div class="game-kpi" id="kpi-served"><span data-i18n="game_kpi_served">Bedient / Spill (LKW/Tag)</span><strong data-game-kpi="served">–</strong></div>
     </div>
 
     <section class="game-panel" id="gameRound" data-game-round-index="0">
