@@ -263,7 +263,7 @@ def main() -> int:
     import hashlib as _hashlib
     chart_path = ROOT / "data" / "chart_series.json"
     chart_svg_dir = ROOT / "assets" / "charts"
-    expected_svgs = ["capacity_spill_waterfall.svg", "nki_bcr_bridge.svg", "energy_opex_ledger.svg", "mc_honest_bands.svg", "model_evolution_ablation.svg", "modulation_energy_price.svg", "modulation_discount_rate.svg", "modulation_traffic_coupling.svg", "mc_distribution_quantiles.svg", "dem_profiles_gradients.svg", "highway_damping_ledger.svg"]
+    expected_svgs = ["capacity_spill_waterfall.svg", "nki_bcr_bridge.svg", "energy_opex_ledger.svg", "mc_honest_bands.svg", "model_evolution_ablation.svg", "modulation_energy_price.svg", "modulation_discount_rate.svg", "modulation_traffic_coupling.svg", "mc_distribution_quantiles.svg", "dem_profiles_gradients.svg", "highway_damping_ledger.svg", "game_pareto_scatter.svg", "game_lever_dominance.svg", "game_rollout_bridge.svg"]
     if not chart_path.exists():
         errors.append("Chart-Gate: data/chart_series.json fehlt")
     else:

@@ -179,7 +179,7 @@ def validate_chart_schema():
     if not isinstance(ms, list) or len(ms) < 1:
         err("chart_series.modulation_series fehlt/leer"); return
     allowed_series = {'series_id', 'category', 'title_key', 'x_param', 'x_unit', 'y_metrics', 'points'}
-    cats = {'energy_price', 'discount_rate', 'traffic_coupling', 'monte_carlo', 'dem_profile', 'highway_damping'}
+    cats = {'energy_price', 'discount_rate', 'traffic_coupling', 'monte_carlo', 'dem_profile', 'highway_damping', 'game_pareto'}
     seen_cats = set()
     ui = {lang: load(f'i18n/{lang}/ui.json') for lang in LANGS}
     for i, s in enumerate(ms):
@@ -228,7 +228,7 @@ def validate_chart_schema():
     expected = ['capacity_spill_waterfall.svg', 'nki_bcr_bridge.svg', 'energy_opex_ledger.svg',
                 'mc_honest_bands.svg', 'model_evolution_ablation.svg', 'modulation_energy_price.svg',
                 'modulation_discount_rate.svg', 'modulation_traffic_coupling.svg',
-                'mc_distribution_quantiles.svg', 'dem_profiles_gradients.svg', 'highway_damping_ledger.svg']
+                'mc_distribution_quantiles.svg', 'dem_profiles_gradients.svg', 'highway_damping_ledger.svg', 'game_pareto_scatter.svg', 'game_lever_dominance.svg', 'game_rollout_bridge.svg']
     ad = ROOT / 'assets/charts'
     for svg in expected:
         sp = ad / svg
@@ -239,11 +239,104 @@ def validate_chart_schema():
     extras = [f.name for f in ad.glob('*.svg') if f.name not in expected]
     if extras: err(f"unerwartete Chart-SVGs: {sorted(extras)}")
 
+
+def validate_game_artifacts():
+    try:
+        gr = load('data/game_runs.json'); gp = load('data/game_pareto.json')
+    except Exception as e:
+        err(f"game artifacts unlesbar: {e}"); return
+    allowed_flags = {'h2_open_research_question', 'uncoupled_stub', 'political_price_cap_dependency', 'high_public_funding_gap'}
+    if gr.get('provenance', {}).get('evaluated_paths') != 576 or len(gr.get('runs', [])) != 576:
+        err("game_runs muss 576 Pfade enthalten")
+    if len({','.join(r.get('path')) if isinstance(r.get('path'), list) else r.get('path') for r in gr.get('runs', [])}) != 576:
+        err("game_runs Pfade nicht eindeutig")
+    if gp.get('schema_version') != '1.4.0': err("game_pareto.schema_version != 1.4.0")
+    allowed_top = {'schema_version', 'provenance', 'pareto_frontier', 'top_picks', 'lever_dominance', 'rollout_bridge'}
+    if set(gp.keys()) != allowed_top: err(f"game_pareto Top-Level-Keys ungueltig: {sorted(gp.keys())}")
+    prov = gp.get('provenance', {})
+    if set(prov.keys()) != {'generated_at_utc', 'git_commit', 'umd_sha256', 'evaluated_paths', 'pareto_count', 'baseline_version'}:
+        err(f"game_pareto.provenance Keys ungueltig: {sorted(prov.keys())}")
+    if prov.get('evaluated_paths') != 576: err("game_pareto.provenance.evaluated_paths != 576")
+    if prov.get('pareto_count') != len(gp.get('pareto_frontier', [])): err("game_pareto.pareto_count inkonsistent")
+    if not re.match(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$', str(prov.get('generated_at_utc',''))): err("game_pareto generated_at_utc ungueltig")
+    if not re.match(r'^[0-9a-f]{7,40}$', str(prov.get('git_commit',''))): err("game_pareto git_commit ungueltig")
+    if not re.match(r'^[0-9a-f]{12,64}$', str(prov.get('umd_sha256',''))): err("game_pareto umd_sha256 ungueltig")
+    if prov.get('baseline_version') != 'v1.3.1': err("game_pareto baseline_version != v1.3.1")
+    def check_entry(e, label):
+        if not isinstance(e, dict) or set(e.keys()) != {'path', 'replay_url', 'is_pareto', 'risk_flags', 'metrics'}:
+            err(f"{label}: run_entry Keys ungueltig"); return
+        path = e.get('path')
+        if not isinstance(path, list) or len(path) != 5 or not all(isinstance(x, str) and re.match(r'^[A-Z0-9_]+$', x) for x in path):
+            err(f"{label}: path ungueltig")
+        if e.get('replay_url') != 'game.html?path=' + ','.join(path or []): err(f"{label}: replay_url inkonsistent")
+        if not isinstance(e.get('is_pareto'), bool): err(f"{label}: is_pareto kein Boolean")
+        flags = e.get('risk_flags')
+        if not isinstance(flags, list) or not all(f in allowed_flags for f in flags) or len(set(flags)) != len(flags): err(f"{label}: risk_flags ungueltig")
+        m = e.get('metrics', {})
+        if set(m.keys()) - {'nki_mio_eur','nki_no_ext_mio_eur','bcr','min_dscr','tco_diff_discounted_mio_eur','funding_gap_pct'}: err(f"{label}: metrics unerlaubte Keys")
+        for k in ['nki_mio_eur','bcr','min_dscr','tco_diff_discounted_mio_eur','funding_gap_pct']:
+            if not isinstance(m.get(k),(int,float)) or not math.isfinite(m[k]): err(f"{label}: metrics.{k} ungueltig")
+        if isinstance(m.get('funding_gap_pct'),(int,float)) and not (0 <= m['funding_gap_pct'] <= 100): err(f"{label}: funding_gap_pct ausserhalb 0..100")
+    for i,e in enumerate(gp.get('pareto_frontier', [])):
+        check_entry(e, f"pareto_frontier[{i}]")
+        if isinstance(e,dict) and e.get('is_pareto') is not True: err("pareto_frontier is_pareto != true")
+    tp = gp.get('top_picks', {})
+    if set(tp.keys()) != {'top_nki','top_dscr','lowest_funding_gap','best_h2_free'}: err(f"top_picks Keys ungueltig: {sorted(tp.keys())}")
+    for key in ['top_nki','top_dscr','lowest_funding_gap']:
+        rows = tp.get(key)
+        if not isinstance(rows,list) or not rows: err(f"top_picks.{key} leer")
+        else:
+            for i,e in enumerate(rows): check_entry(e, f"top_picks.{key}[{i}]")
+    best = tp.get('best_h2_free')
+    if isinstance(best,dict):
+        check_entry(best, 'top_picks.best_h2_free')
+        if 'h2_open_research_question' in (best.get('risk_flags') or []): err("H2-Schutz verletzt: best_h2_free enthaelt h2_open_research_question")
+    else: err("top_picks.best_h2_free fehlt")
+    ld = gp.get('lever_dominance', [])
+    if not isinstance(ld,list) or len(ld) != 5: err("lever_dominance muss 5 Runden enthalten")
+    needed = set()
+    for ri,round_obj in enumerate(ld if isinstance(ld,list) else []):
+        if set(round_obj.keys()) != {'round_index','round_key','options'}: err(f"lever_dominance[{ri}] Keys ungueltig")
+        if round_obj.get('round_index') != ri: err(f"lever_dominance[{ri}].round_index != {ri}")
+        needed.add(round_obj.get('round_key'))
+        opts = round_obj.get('options', [])
+        if not isinstance(opts,list) or not (3 <= len(opts) <= 4): err(f"lever_dominance[{ri}].options Anzahl ungueltig")
+        share_sum = 0.0
+        for o in opts:
+            if set(o.keys()) != {'option_id','label_key','top_decile_share_pct','mean_delta_nki_mio_eur','mean_delta_dscr','is_no_regret'}: err(f"lever_dominance[{ri}] option Keys ungueltig")
+            needed.add(o.get('label_key')); share_sum += float(o.get('top_decile_share_pct',0))
+            for k in ['mean_delta_nki_mio_eur','mean_delta_dscr']:
+                if not isinstance(o.get(k),(int,float)) or not math.isfinite(o[k]): err(f"lever_dominance[{ri}].{k} ungueltig")
+            if not isinstance(o.get('is_no_regret'), bool): err("lever_dominance is_no_regret kein Boolean")
+        if abs(share_sum - 100.0) > 0.1: err(f"Dominanz-Summe Runde {ri+1} = {share_sum} != 100 ±0,1")
+    rb = gp.get('rollout_bridge', {})
+    if set(rb.keys()) != {'baseline_metrics','target_path','steps'}: err("rollout_bridge Keys ungueltig")
+    target = rb.get('target_path')
+    if not isinstance(target,list) or len(target) != 5: err("rollout_bridge.target_path muss 5 Optionen enthalten")
+    steps = rb.get('steps', [])
+    if not isinstance(steps,list) or not (1 <= len(steps) <= 5): err("rollout_bridge.steps ungueltig")
+    if steps:
+        sum_delta = sum(float(s.get('delta_nki_mio_eur',0)) for s in steps)
+        base_nki = float((rb.get('baseline_metrics') or {}).get('nki_mio_eur',0))
+        last_nki = float((steps[-1].get('cumulative_metrics') or {}).get('nki_mio_eur',0))
+        if abs(base_nki + sum_delta - last_nki) > 1e-3: err("Bruecken-Konsistenz verletzt")
+        if [s.get('chosen_option_id') for s in steps] != target: err("rollout_bridge steps != target_path")
+    for s in steps:
+        if set(s.keys()) != {'step_index','round_index','chosen_option_id','label_key','rationale_key','delta_nki_mio_eur','delta_dscr','cumulative_metrics'}: err("rollout_bridge step Keys ungueltig")
+        needed.add(s.get('label_key')); needed.add(s.get('rationale_key'))
+        for k in ['delta_nki_mio_eur','delta_dscr']:
+            if not isinstance(s.get(k),(int,float)) or not math.isfinite(s[k]): err(f"rollout_bridge {k} ungueltig")
+    for lang in LANGS:
+        ui = load(f'i18n/{lang}/ui.json')
+        for key in needed:
+            if not key or key not in ui: err(f"i18n/{lang}/ui.json: game key {key} fehlt")
+
 def main():
     check_banned()
     check_sources()
     check_dem_h2()
     validate_chart_schema()
+    validate_game_artifacts()
     if warnings:
         for w in warnings: print("HINWEIS:", w)
     if errors:

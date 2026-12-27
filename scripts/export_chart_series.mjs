@@ -361,6 +361,129 @@ modulationSeries.push({
   points: hwPoints
 });
 
+
+// --- game strategy series from data/game_runs.json + data/game_pareto.json ---
+const gameRuns = read('data/game_runs.json');
+const gamePareto = read('data/game_pareto.json');
+const paretoPathSet = new Set((gamePareto.pareto_frontier || []).map((e) => e.path.join(',')));
+const h2BestPath = ((gamePareto.top_picks || {}).best_h2_free || {}).path;
+const h2BestKey = Array.isArray(h2BestPath) ? h2BestPath.join(',') : '';
+const baselineMetrics = (gamePareto.rollout_bridge || {}).baseline_metrics || {};
+const scatterPoints = gameRuns.runs.map((r) => ({
+  x: Array.isArray(r.path) ? r.path.join(',') : String(r.path),
+  values: {
+    nki_mio_eur: rnd(r.nki_mio_eur, 4),
+    bcr: rnd(r.bcr, 6),
+    min_dscr_value: rnd(typeof r.min_dscr === 'number' ? r.min_dscr : 0, 6),
+    min_dscr_defined: typeof r.min_dscr === 'number' ? 1 : 0,
+    funding_gap_pct: rnd(r.funding_gap_pct, 4),
+    tco_diff_discounted_mio_eur: rnd(r.tco_diff_discounted_mio_eur, 4),
+    is_pareto: paretoPathSet.has(r.path) ? 1 : 0,
+    is_h2_free: r.risk_flags.includes('open_research_question') ? 0 : 1,
+    is_h2_free_best: r.path === h2BestKey ? 1 : 0,
+    is_baseline: 0
+  }
+}));
+scatterPoints.push({
+  x: 'v1.3.1_baseline', flag: 'baseline',
+  values: {
+    nki_mio_eur: rnd(baselineMetrics.nki_mio_eur, 4),
+    bcr: rnd(baselineMetrics.bcr, 6),
+    min_dscr_value: rnd(typeof baselineMetrics.min_dscr === 'number' ? baselineMetrics.min_dscr : 0, 6),
+    min_dscr_defined: 1,
+    funding_gap_pct: rnd(baselineMetrics.funding_gap_pct, 4),
+    tco_diff_discounted_mio_eur: rnd(baselineMetrics.tco_diff_discounted_mio_eur, 4),
+    is_pareto: 0, is_h2_free: 1, is_h2_free_best: 0, is_baseline: 1
+  }
+});
+modulationSeries.push({
+  series_id: 'game_pareto_scatter', category: 'game_pareto', title_key: 'chart_mod_game_pareto_scatter_title',
+  x_param: 'path', x_unit: 'id',
+  y_metrics: [
+    { key: 'nki_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_nki_mio_eur' },
+    { key: 'bcr', unit: 'ratio', label_key: 'chart_metric_bcr' },
+    { key: 'min_dscr_value', unit: 'ratio', label_key: 'chart_metric_min_dscr_value' },
+    { key: 'min_dscr_defined', unit: 'flag', label_key: 'chart_metric_min_dscr_defined' },
+    { key: 'funding_gap_pct', unit: '%', label_key: 'chart_metric_funding_gap_pct' },
+    { key: 'tco_diff_discounted_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_tco_diff_discounted_mio_eur' },
+    { key: 'is_pareto', unit: 'flag', label_key: 'chart_metric_is_pareto' },
+    { key: 'is_h2_free', unit: 'flag', label_key: 'chart_metric_is_h2_free' },
+    { key: 'is_h2_free_best', unit: 'flag', label_key: 'chart_metric_is_h2_free_best' },
+    { key: 'is_baseline', unit: 'flag', label_key: 'chart_metric_is_baseline' }
+  ],
+  points: scatterPoints
+});
+const leverPoints = [];
+for (const round of gamePareto.lever_dominance || []) {
+  for (const opt of round.options || []) {
+    leverPoints.push({
+      x: `R${round.round_index + 1}_${opt.option_id}`,
+      flag: opt.is_no_regret ? 'no_regret' : 'option',
+      values: {
+        round_index: round.round_index,
+        top_decile_share_pct: opt.top_decile_share_pct,
+        mean_delta_nki_mio_eur: opt.mean_delta_nki_mio_eur,
+        mean_delta_dscr: opt.mean_delta_dscr,
+        is_no_regret: opt.is_no_regret ? 1 : 0
+      }
+    });
+  }
+}
+modulationSeries.push({
+  series_id: 'game_lever_dominance', category: 'game_pareto', title_key: 'chart_mod_game_lever_dominance_title',
+  x_param: 'round_option', x_unit: 'id',
+  y_metrics: [
+    { key: 'top_decile_share_pct', unit: '%', label_key: 'chart_metric_top_decile_share_pct' },
+    { key: 'mean_delta_nki_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_mean_delta_nki_mio_eur' },
+    { key: 'mean_delta_dscr', unit: 'ratio', label_key: 'chart_metric_mean_delta_dscr' },
+    { key: 'is_no_regret', unit: 'flag', label_key: 'chart_metric_is_no_regret' }
+  ],
+  points: leverPoints
+});
+const bridge = gamePareto.rollout_bridge || { baseline_metrics: {}, steps: [] };
+const rolloutPoints = [{
+  x: 'baseline', flag: 'baseline',
+  values: {
+    nki_mio_eur: rnd(bridge.baseline_metrics.nki_mio_eur, 4),
+    bcr: rnd(bridge.baseline_metrics.bcr, 6),
+    min_dscr_value: rnd(typeof bridge.baseline_metrics.min_dscr === 'number' ? bridge.baseline_metrics.min_dscr : 0, 6),
+    tco_diff_discounted_mio_eur: rnd(bridge.baseline_metrics.tco_diff_discounted_mio_eur, 4),
+    funding_gap_pct: rnd(bridge.baseline_metrics.funding_gap_pct, 4),
+    delta_nki_mio_eur: 0,
+    delta_dscr: 0
+  }
+}];
+for (const st of bridge.steps || []) {
+  const cmx = st.cumulative_metrics;
+  rolloutPoints.push({
+    x: `step_${st.step_index}_${st.chosen_option_id}`,
+    flag: st.step_index === 5 ? 'target' : 'step',
+    values: {
+      nki_mio_eur: rnd(cmx.nki_mio_eur, 4),
+      bcr: rnd(cmx.bcr, 6),
+      min_dscr_value: rnd(typeof cmx.min_dscr === 'number' ? cmx.min_dscr : 0, 6),
+      tco_diff_discounted_mio_eur: rnd(cmx.tco_diff_discounted_mio_eur, 4),
+      funding_gap_pct: rnd(cmx.funding_gap_pct, 4),
+      delta_nki_mio_eur: rnd(st.delta_nki_mio_eur, 4),
+      delta_dscr: rnd(st.delta_dscr, 6)
+    }
+  });
+}
+modulationSeries.push({
+  series_id: 'game_rollout_bridge', category: 'game_pareto', title_key: 'chart_mod_game_rollout_bridge_title',
+  x_param: 'rollout_step', x_unit: 'id',
+  y_metrics: [
+    { key: 'nki_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_nki_mio_eur' },
+    { key: 'bcr', unit: 'ratio', label_key: 'chart_metric_bcr' },
+    { key: 'min_dscr_value', unit: 'ratio', label_key: 'chart_metric_min_dscr_value' },
+    { key: 'tco_diff_discounted_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_tco_diff_discounted_mio_eur' },
+    { key: 'funding_gap_pct', unit: '%', label_key: 'chart_metric_funding_gap_pct' },
+    { key: 'delta_nki_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_delta_nki_mio_eur' },
+    { key: 'delta_dscr', unit: 'ratio', label_key: 'chart_metric_delta_dscr' }
+  ],
+  points: rolloutPoints
+});
+
 const chartSeries = {
   schema_version: '1.3.1',
   provenance: {
@@ -379,7 +502,9 @@ const chartSeries = {
       'data/highways.json',
       'js/economics.js',
       'js/power_core.mjs',
-      'js/power_simulation.js'
+      'js/power_simulation.js',
+      'data/game_runs.json',
+      'data/game_pareto.json'
     ]
   },
   model_evolution: modelEvolution,

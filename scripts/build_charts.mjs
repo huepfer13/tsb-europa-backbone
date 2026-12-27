@@ -264,6 +264,107 @@ function linePanelSVG(title, s, xVals, metrics, w = 760, h = 520, xLabel = '') {
 }
 function rndDelta(v) { return Number(v.toFixed(4)); }
 
+
+// 12 game pareto scatter (NKI vs min DSCR / funding gap)
+{
+  const s = seriesById.game_pareto_scatter;
+  if (s) {
+    const pts = s.points;
+    const front = pts.filter((p) => p.values.is_pareto === 1);
+    const base = pts.find((p) => p.values.is_baseline === 1);
+    const h2best = pts.find((p) => p.values.is_h2_free_best === 1);
+    const scatter = (x0, y0, w, h, xKey, xLabel, xMin, xMax, onlyDefined) => {
+      const subset = pts.filter((p) => !onlyDefined || p.values.min_dscr_defined === 1);
+      const ys = subset.map((p) => p.values.nki_mio_eur);
+      const yMin = Math.min(...ys, 0), yMax = Math.max(...ys, 0);
+      const spanX = Math.max(xMax - xMin, 1e-9), spanY = Math.max(yMax - yMin, 1e-9);
+      const px = (v) => x0 + ((v - xMin) / spanX) * w;
+      const py = (v) => y0 + h - ((v - yMin) / spanY) * h;
+      const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+        const yy = y0 + f * h; const val = yMax - f * spanY;
+        return `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x0 + w}" y2="${yy.toFixed(1)}" stroke="#e2e8f0"/><text x="${x0 - 6}" y="${(yy + 3).toFixed(1)}" text-anchor="end" font-family="monospace" font-size="8" fill="#5a6b7b">${fmt(val, 0)}</text>`;
+      }).join('');
+      const dots = subset.map((p) => {
+        if (p.values.is_baseline === 1) return '';
+        const col = p.values.is_pareto === 1 ? '#0f766e' : (p.values.is_h2_free === 1 ? '#93c5fd' : '#cbd5e1');
+        return `<circle cx="${px(p.values[xKey]).toFixed(1)}" cy="${py(p.values.nki_mio_eur).toFixed(1)}" r="${p.values.is_pareto === 1 ? 3.5 : 1.6}" fill="${col}" fill-opacity="${p.values.is_pareto === 1 ? 1 : 0.55}"><title>${esc(p.x)} · NKI ${fmt(p.values.nki_mio_eur, 1)}</title></circle>`;
+      }).join('');
+      const marks = [];
+      if (base) marks.push(`<polygon points="${px(base.values[xKey]).toFixed(1)},${(py(base.values.nki_mio_eur) - 6).toFixed(1)} ${(px(base.values[xKey]) - 5).toFixed(1)},${(py(base.values.nki_mio_eur) + 5).toFixed(1)} ${(px(base.values[xKey]) + 5).toFixed(1)},${(py(base.values.nki_mio_eur) + 5).toFixed(1)}" fill="#dc2626"/>`);
+      if (h2best) marks.push(`<circle cx="${px(h2best.values[xKey]).toFixed(1)}" cy="${py(h2best.values.nki_mio_eur).toFixed(1)}" r="5" fill="none" stroke="#d97706" stroke-width="2"/>`);
+      const xt = [0, 0.5, 1].map((f) => `<text x="${(x0 + f * w).toFixed(1)}" y="${y0 + h + 14}" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b7b">${fmt(xMin + f * spanX, 2)}</text>`).join('');
+      return `<text x="${x0}" y="${y0 - 8}" font-family="sans-serif" font-size="11" font-weight="700">${esc(xLabel)}</text>${grid}${dots}${marks.join('')}${xt}`;
+    };
+    const definedMin = Math.min(...front.map((p) => p.values.min_dscr_value), -3);
+    const definedMax = Math.max(...front.map((p) => p.values.min_dscr_value), 1);
+    const p1 = scatter(60, 100, 300, 260, 'min_dscr_value', `${L('chart_metric_min_dscr_value', 'Min-DSCR')} (nur definierte)`, definedMin, definedMax, true);
+    const p2 = scatter(420, 100, 300, 260, 'funding_gap_pct', `${L('chart_metric_funding_gap_pct', 'Förderbedarf')} (%)`, 0, 100, false);
+    const body = `${p1}${p2}
+<text x="60" y="390" font-family="sans-serif" font-size="10">y: ${L('chart_metric_nki_mio_eur', 'NKI (Mio. €)')} · x links: Min-DSCR, rechts: Förderbedarf % · ${pts.length} Punkte (576 Pfade + Baseline)</text>
+<circle cx="70" cy="410" r="3" fill="#0f766e"/><text x="82" y="414" font-family="sans-serif" font-size="10">${L('chart_metric_is_pareto', 'Pareto-Front')} (${front.length})</text>
+<circle cx="260" cy="410" r="3" fill="#93c5fd"/><text x="272" y="414" font-family="sans-serif" font-size="10">H2-frei</text>
+<polygon points="390,404 396,416 384,416" fill="#dc2626"/><text x="402" y="414" font-family="sans-serif" font-size="10">v1.3.1-Baseline</text>
+<circle cx="540" cy="410" r="5" fill="none" stroke="#d97706" stroke-width="2"/><text x="552" y="414" font-family="sans-serif" font-size="10">bester H2-freier Pfad</text>`;
+    files['game_pareto_scatter.svg'] = wrap('game_pareto_scatter', L('chart_mod_game_pareto_scatter_title', 'Strategie-Pareto'), body, 760, 440, 'data/game_runs.json,data/game_pareto.json');
+  }
+}
+// 13 game lever dominance / no-regret
+{
+  const s = seriesById.game_lever_dominance;
+  if (s) {
+    const rounds = [...new Set(s.points.map((p) => p.values.round_index))].sort((a, b) => a - b);
+    const x0 = 180, w = 420;
+    const rows = rounds.map((r, idx) => {
+      const pts = s.points.filter((p) => p.values.round_index === r);
+      const yBase = 90 + idx * 74;
+      const bars = pts.map((p, i) => {
+        const y = yBase + i * 15;
+        const share = p.values.top_decile_share_pct;
+        const bw = Math.max(0, Math.min(1, share / 100)) * w;
+        const col = p.values.is_no_regret === 1 ? '#0f766e' : '#0b6bcb';
+        return `<rect x="${x0}" y="${y}" width="${bw.toFixed(1)}" height="11" rx="2" fill="${col}"/>
+<text x="${x0 + w + 8}" y="${y + 9}" font-family="monospace" font-size="8">${esc(p.x)} ${fmt(share, 1)} % (ΔNKI ${fmt(p.values.mean_delta_nki_mio_eur, 0)})</text>`;
+      }).join('');
+      return `<text x="18" y="${yBase + 20}" font-family="sans-serif" font-size="10" font-weight="700">Runde ${r + 1}</text>${bars}`;
+    }).join('\n');
+    const grid = [0, 25, 50, 75, 100].map((v) => `<line x1="${x0 + v / 100 * w}" y1="76" x2="${x0 + v / 100 * w}" y2="${90 + rounds.length * 74}" stroke="#e2e8f0" stroke-dasharray="2 2"/><text x="${x0 + v / 100 * w}" y="466" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b7b">${v}%</text>`).join('');
+    const body = `${grid}${rows}
+<rect x="18" y="438" width="11" height="11" fill="#0f766e"/><text x="34" y="447" font-family="sans-serif" font-size="10">No-Regret (Top-10-%-Anteil ≥ 95 %)</text><rect x="300" y="438" width="11" height="11" fill="#0b6bcb"/><text x="316" y="447" font-family="sans-serif" font-size="10">Option (Top-10-%-Anteil)</text>
+<text x="18" y="482" font-family="sans-serif" font-size="9" fill="#5a6b7b">x: Top-10-%-Anteil (%), Balken je Option; Klammer: mittleres ΔNKI vs. Rundenmittel (Mio. €) · 58 von 576 Pfaden</text>`;
+    files['game_lever_dominance.svg'] = wrap('game_lever_dominance', L('chart_mod_game_lever_dominance_title', 'Hebel-Dominanz'), body, 760, 500, 'data/game_pareto.json#lever_dominance');
+  }
+}
+// 14 strategic rollout bridge
+{
+  const s = seriesById.game_rollout_bridge;
+  if (s) {
+    const pts = s.points;
+    const xs = pts.map((p) => p.x);
+    const ys = pts.map((p) => p.values.nki_mio_eur);
+    const x0 = 80, y0 = 100, w = 620, h = 250;
+    const yMin = Math.min(...ys), yMax = Math.max(...ys), span = Math.max(yMax - yMin, 1);
+    const px = (i) => x0 + (pts.length > 1 ? i / (pts.length - 1) * w : w / 2);
+    const py = (v) => y0 + h - ((v - yMin) / span) * h;
+    const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+      const yy = y0 + f * h; const val = yMax - f * span;
+      return `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x0 + w}" y2="${yy.toFixed(1)}" stroke="#e2e8f0"/><text x="${x0 - 6}" y="${(yy + 3).toFixed(1)}" text-anchor="end" font-family="monospace" font-size="8" fill="#5a6b7b">${fmt(val, 0)}</text>`;
+    }).join('');
+    const pathD = ys.map((v, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)},${py(v).toFixed(1)}`).join(' ');
+    const dots = pts.map((p, i) => {
+      const col = p.flag === 'baseline' ? '#dc2626' : (p.flag === 'target' ? '#0f766e' : '#0b6bcb');
+      const dy = p.values.delta_nki_mio_eur;
+      return `<circle cx="${px(i).toFixed(1)}" cy="${py(p.values.nki_mio_eur).toFixed(1)}" r="${p.flag === 'baseline' || p.flag === 'target' ? 5 : 3.5}" fill="${col}"/>
+<text x="${px(i).toFixed(1)}" y="${(py(p.values.nki_mio_eur) - 9).toFixed(1)}" text-anchor="middle" font-family="monospace" font-size="8">${fmt(p.values.nki_mio_eur, 0)}</text>
+<text x="${px(i).toFixed(1)}" y="${y0 + h + 16}" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b7b">${esc(p.x.replace(/^step_/, '').replace(/_/g, ':').replace('baseline', 'Start'))}</text>
+<text x="${px(i).toFixed(1)}" y="${y0 + h + 28}" text-anchor="middle" font-family="monospace" font-size="8" fill="#0f766e">Δ ${p.flag === 'baseline' ? '–' : fmt(dy, 0)}</text>
+<text x="${px(i).toFixed(1)}" y="${y0 + h + 40}" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b7b">F ${fmt(p.values.funding_gap_pct, 0)}% · D ${fmt(p.values.min_dscr_value, 2)}</text>`;
+    }).join('');
+    const body = `${grid}<path d="${pathD}" fill="none" stroke="#0b6bcb" stroke-width="2"/>${dots}
+<text x="18" y="82" font-family="sans-serif" font-size="10">y: ${L('chart_metric_nki_mio_eur', 'NKI (Mio. €)')}, x: Baseline → 5 Schritte · Δ = Schritt-Delta NKI (Mio. €) · F=Förderbedarf, D=Min-DSCR</text>
+<text x="18" y="420" font-family="sans-serif" font-size="9" fill="#5a6b7b">Quelle: data/game_pareto.json#rollout_bridge · Regel: Top-10-%-Häufigkeit je Runde · Brücke: Baseline + ΣΔ = Ziel-NKI</text>`;
+    files['game_rollout_bridge.svg'] = wrap('game_rollout_bridge', L('chart_mod_game_rollout_bridge_title', 'Strategischer Ausbaupfad'), body, 760, 450, 'data/game_pareto.json#rollout_bridge');
+  }
+}
 if (process.argv.includes('--check')) {
   let dirty = false;
   for (const [name, content] of Object.entries(files)) {

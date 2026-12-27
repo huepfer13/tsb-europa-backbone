@@ -68,7 +68,7 @@ function schemaRiskFlags(p) {
 
 function runEntry(p, frontierSet) {
   return {
-    path: p.path.split(','),
+    path: p.path,
     replay_url: `game.html?path=${p.path}`,
     nki_mio_eur: p.metrics.nki_mio_eur,
     bcr: p.metrics.bcr,

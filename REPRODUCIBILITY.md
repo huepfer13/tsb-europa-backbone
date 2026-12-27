@@ -127,12 +127,12 @@ Re-CAPEX Jahre 20/40: Flotte 300 + 10 % `grossInfraCapex` (367,5) = 667,5 Mio. �
 
 Alle Szenarien: Verteilung in 100 % gesperrt (`share_distribution_locked = 1.0`); Break-even für NKI = 0 nicht erreichbar (null); Mindest-Trassenpreis für Amortisation ≤ 60 J.: Basis 100,12 ct/km, All-on 92,64 ct/km, All-on+Puffer 104,38 ct/km. Treiber Basis: CAPEX/km −0,962, OPEX-Satz −0,462, HGÜ-Faktor −0,252, CO₂-Preis +0,115.
 
-### 3.6 DEM-, Highway- und Chart-Evidenz
+### 3.6 DEM-, Highway-, Chart- und Spiel-Evidenz
 
 - **EU-DEM-25m-Profile:** P1-B 162,955 km / max. 27,247 %, P2-B 268,446 km / 12,691 %, P3-B 165,577 km / 15,037 %. Alle drei überschreiten die 10-%-H2-Grenze; `h2_status = contradicted_by_dem_profile_requires_retracing`, `gradient_uses_10pct = false`. H2 (`45 m / 10 % / 150 km/h`) bleibt `open_research_question`/`unvalidated`.
 - **Highway-Ledger:** 18 Korridore; 9 `heuristic_api_mapping` (Band ±10 %, nicht kalibriert), 9 `model_extrapolation` (Band ±15 %); MW4 = A3/A8/A9; `src_15` Kapazität 5.760 LKW-Äq./Tag je Doppelspur, keine km-Abhängigkeit (alter 15.000+52×km-Ansatz historisch abgelöst).
 - **Chart-Schema 1.3.1 (`data/chart_series.json`):** Provenance (`generated_at_utc`, `git_commit`, `umd_sha256`, `mc_seed`, `discount_rate_base`, `sources`), `model_evolution` (Ablation mit genau einer kanonischen Stufe `is_canonical: true`), `modulation_series` (Kategorien `energy_price`, `discount_rate`, `traffic_coupling`, `monte_carlo`, `dem_profile`, `highway_damping`) mit i18n-`*_key`, Unsicherheitsbändern und Flags. Schema: `schemas/chart_series.v1.schema.json`; Gate: `scripts/check_semantic_consistency.py` prüft Schema, kanonische Stufe und Altstring-Verbot.
-- **Statische Charts:** 11 deterministische SVGs in `assets/charts/` werden ausschließlich aus `data/chart_series.json` gerendert (`scripts/build_charts.mjs --check`).
+- **Statische Charts:** 14 deterministische SVGs in `assets/charts/` werden ausschließlich aus `data/chart_series.json` gerendert (`scripts/build_charts.mjs --check`).
 
 ## 4. Daten-Provenance, Literatur & Annahmen-Trennung
 

@@ -16,4 +16,4 @@ tsbmail
 .env
 
 # Node-Abhängigkeiten (nur lokal/CI)
-node_modules/
+node_modules
