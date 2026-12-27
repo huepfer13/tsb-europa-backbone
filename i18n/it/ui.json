@@ -1266,5 +1266,7 @@
   "game_rollout_rationale_2": "Step 2: most robust no-regret lever in this round (top-10 % dominance).",
   "game_rollout_rationale_3": "Step 3: most robust no-regret lever in this round (top-10 % dominance).",
   "game_rollout_rationale_4": "Step 4: most robust no-regret lever in this round (top-10 % dominance).",
-  "game_rollout_rationale_5": "Step 5: most robust no-regret lever in this round (top-10 % dominance)."
+  "game_rollout_rationale_5": "Step 5: most robust no-regret lever in this round (top-10 % dominance).",
+  "portal_nav_game": "Planning game",
+  "portal_hero_game": "Start planning game"
 }

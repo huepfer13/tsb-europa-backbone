@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de" data-page="game">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Deterministisches Planungsspiel TSB Europa-Backbone: 5 Runden, 4/4/4/3/3 Optionen, 576 Pfade, Rechenkern js/economics.js." />
+  <meta name="theme-color" content="#071b18" />
+  <link rel="icon" href="data:," />
+  <title data-i18n="game_page_title">TSB Europa-Backbone · Deterministisches Planungsspiel</title>
+  <link rel="stylesheet" href="css/portal.css" />
+  <style>
+    .game-shell{max-width:1180px;margin:0 auto;padding:24px 18px 56px}
+    .game-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .game-brand{font-weight:800;text-decoration:none;color:inherit}
+    .game-lang{display:flex;gap:8px;align-items:center}
+    .game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+    .game-kpi{background:#fff;border:1px solid #dbe3ea;border-radius:12px;padding:10px 12px}
+    .game-kpi span{display:block;font-size:12px;color:#526277}
+    .game-kpi strong{font-size:18px}
+    .game-panel{background:#fff;border:1px solid #dbe3ea;border-radius:14px;padding:16px;margin:14px 0}
+    .game-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .game-option{text-align:left;border:1px solid #cfd9e3;border-radius:12px;padding:12px;background:#fbfdff;cursor:pointer;font:inherit}
+    .game-option:hover{border-color:#0f766e;box-shadow:0 2px 10px rgba(15,118,110,.12)}
+    .game-option[data-selected="true"]{border-color:#0f766e;background:#ecfdf5}
+    .game-tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#075985;margin:2px 4px 2px 0}
+    .game-tag.h2{background:#fee2e2;color:#991b1b}
+    .game-tag.good{background:#dcfce7;color:#166534}
+    .game-history{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .game-history button,.game-btn{border:1px solid #cbd5e1;border-radius:999px;padding:7px 12px;background:#fff;cursor:pointer;font:inherit}
+    .game-history button:hover,.game-btn:hover{border-color:#0f766e}
+    .game-compare{display:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+    .game-compare.visible{display:grid}
+    .game-branch{border:1px solid #dbe3ea;border-radius:12px;padding:12px;background:#f8fafc}
+    .game-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+    .game-deltas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:13px}
+    .game-deltas div{background:#f8fafc;border-radius:8px;padding:7px 9px}
+    .game-status{font-size:13px;color:#526277}
+    .game-completed{font-weight:700;color:#0f766e}
+  </style>
+  <script src="js/economics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <div class="game-top">
+      <a class="game-brand" href="index.html" data-i18n="game_back_portal">← Zurück zum Portal</a>
+      <div class="game-lang">
+        <label for="gameLang" data-i18n="game_lang_label">Sprache</label>
+        <select id="gameLang" aria-label="Language">
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+          <option value="cs">Čeština</option>
+          <option value="pl">Polski</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="nl">Nederlands</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="game-status" data-i18n="game_kicker">Deterministische State-Machine auf js/economics.js · 5 Runden · 576 Pfade</p>
+    <h1 data-i18n="game_title">TSB Europa-Backbone: Planungsspiel</h1>
+    <p data-i18n="game_subtitle">Triff fünf Entscheidungen zu Trasse, Energie, Kapazität, Netzkopplung und Finanzierung. Jede Kennzahl stammt direkt aus dem kanonischen Rechenkern; gleicher Pfad = bit-identisches Ergebnis.</p>
+
+    <div class="game-grid" aria-live="polite">
+      <div class="game-kpi"><span data-i18n="game_kpi_nki">NKI (Mio. €)</span><strong data-game-kpi="nki">–</strong></div>
+      <div class="game-kpi"><span data-i18n="game_kpi_bcr">BCR (Quotient)</span><strong data-game-kpi="bcr">–</strong></div>
+      <div class="game-kpi"><span data-i18n="game_kpi_min_dscr">Min-DSCR</span><strong data-game-kpi="min_dscr">–</strong></div>
+      <div class="game-kpi"><span data-i18n="game_kpi_tco_diff">TCO-Differenz diskontiert (Mio. €)</span><strong data-game-kpi="tco_diff">–</strong></div>
+      <div class="game-kpi"><span data-i18n="game_kpi_funding_gap">Förderbedarf (%)</span><strong data-game-kpi="funding_gap">–</strong></div>
+      <div class="game-kpi"><span data-i18n="game_kpi_fnpv">FNPV(C) @ 4 % (Mio. €)</span><strong data-game-kpi="fnpv">–</strong></div>
+      <div class="game-kpi"><span data-i18n="game_kpi_capex">Brutto-CAPEX (Mio. €)</span><strong data-game-kpi="capex">–</strong></div>
+      <div class="game-kpi"><span data-i18n="game_kpi_served">Bedient / Spill (LKW/Tag)</span><strong data-game-kpi="served">–</strong></div>
+    </div>
+
+    <section class="game-panel" id="gameRound" data-game-round-index="0">
+      <div class="game-row">
+        <h2 id="gameRoundTitle" data-i18n="game_round_heading">Runde</h2>
+        <span id="gameRoundCounter" class="game-status"></span>
+      </div>
+      <div class="game-row">
+        <label><input type="checkbox" id="gameAssistToggle" checked /> <span data-i18n="game_assist_label">KI-Assistenz (1-Schritt-Lookahead &amp; Pareto-Tags)</span></label>
+      </div>
+      <div class="game-options" id="gameOptions"></div>
+      <div class="game-deltas" id="gameDeltas"></div>
+    </section>
+
+    <section class="game-panel">
+      <h2 data-i18n="game_compare_heading">Zeitreise &amp; Branch-Vergleich (Run A vs. Run B)</h2>
+      <div class="game-history" id="gameHistory"></div>
+      <div class="game-compare" data-game-compare id="gameCompare">
+        <div class="game-branch" data-game-branch="A" id="gameBranchA"></div>
+        <div class="game-branch" data-game-branch="B" id="gameBranchB"></div>
+        <div class="game-branch-delta" data-game-compare-delta="nki" id="gameCompareDeltaNki"></div>
+      </div>
+    </section>
+
+    <section class="game-panel">
+      <h2 data-i18n="game_best_heading">KI-Best-Runs aus data/game_pareto.json</h2>
+      <div class="game-row">
+        <button type="button" class="game-btn" data-game-best="nki" data-i18n="game_best_nki">Bester NKI</button>
+        <button type="button" class="game-btn" data-game-best="funding_gap" data-i18n="game_best_funding">Geringster Förderbedarf</button>
+        <button type="button" class="game-btn" data-game-best="dscr" data-i18n="game_best_dscr">Höchster Min-DSCR</button>
+        <button type="button" class="game-btn" id="gameReset" data-i18n="game_reset">Zurücksetzen</button>
+      </div>
+      <p class="game-status" id="gameParetoStatus"></p>
+    </section>
+
+    <section class="game-panel">
+      <h2 data-i18n="game_saved_heading">Gespeicherte Runs (localStorage) &amp; Export</h2>
+      <div class="game-row">
+        <button type="button" class="game-btn" id="gameSaveRun" data-i18n="game_save_run">Run speichern</button>
+        <button type="button" class="game-btn" id="gameExportJson" data-i18n="game_export_json">JSON-Export anzeigen</button>
+        <button type="button" class="game-btn" id="gameCopyReplay" data-i18n="game_copy_replay">Replay-Link kopieren</button>
+        <button type="button" class="game-btn" id="gameClearRuns" data-i18n="game_clear_runs">Gespeicherte Runs löschen</button>
+      </div>
+      <p class="game-status" id="gameSavedStatus"></p>
+      <div id="gameSavedRuns"></div>
+      <textarea id="gameExportArea" readonly style="width:100%;min-height:90px;margin-top:8px;font-family:monospace;font-size:11px"></textarea>
+    </section>
+
+    <p class="game-status" id="gameStatus" data-i18n="game_footer_note">Selbsttest- und Reproduktionsnachweis (externes Review ausstehend) · keine Rechts- oder Anlageberatung.</p>
+  </main>
+  <script type="module" src="js/game_ui.js"></script>
+</body>
+</html>

@@ -14,3 +14,6 @@ Thumbs.db
 tsbmail
 *.credentials
 .env
+
+# Node-Abhängigkeiten (nur lokal/CI)
+node_modules/

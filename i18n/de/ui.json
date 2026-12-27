@@ -1266,5 +1266,7 @@
   "game_rollout_rationale_2": "Schritt 2: robustester No-Regret-Hebel dieser Runde (Top-10-%-Dominanz).",
   "game_rollout_rationale_3": "Schritt 3: robustester No-Regret-Hebel dieser Runde (Top-10-%-Dominanz).",
   "game_rollout_rationale_4": "Schritt 4: robustester No-Regret-Hebel dieser Runde (Top-10-%-Dominanz).",
-  "game_rollout_rationale_5": "Schritt 5: robustester No-Regret-Hebel dieser Runde (Top-10-%-Dominanz)."
+  "game_rollout_rationale_5": "Schritt 5: robustester No-Regret-Hebel dieser Runde (Top-10-%-Dominanz).",
+  "portal_nav_game": "Planungsspiel",
+  "portal_hero_game": "Planungsspiel starten"
 }

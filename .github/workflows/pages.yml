@@ -39,13 +39,17 @@ jobs:
           node --check js/power_core.mjs
           node --check js/power_simulation.js
           node --check js/cooperative_model.mjs
+          node --check js/game_engine.mjs
+          node --check js/game_ui.js
           node --check js/app.js
           node --check js/portal.js
           node --check js/paper.js
           node --check scripts/build_power_umd.mjs
+          node --check scripts/solve_game.mjs
           node --check tests/simulation.test.mjs
           node --check tests/power_simulation.test.mjs
           node --check tests/cooperative_model.test.mjs
+          node --check tests/game_engine.test.mjs
 
       - name: UMD-Adapter-Drift prüfen (Single Source of Truth)
         run: node scripts/build_power_umd.mjs --check
@@ -61,6 +65,11 @@ jobs:
 
       - name: SCE-Genossenschaftsmodell Tests (Welle 4)
         run: node --test tests/cooperative_model.test.mjs
+
+      - name: Planungsspiel-State-Machine & Solver-Tests
+        run: |
+          node --test tests/game_engine.test.mjs
+          node scripts/solve_game.mjs --objective pareto --check
 
       - name: M2-Stromkern Tests (Diskontsatz 1,8 %)
         env:
@@ -202,7 +211,7 @@ jobs:
           set -euo pipefail
           rm -rf _site
           mkdir -p _site
-          cp index.html paper.html map.html impressum.html _site/
+          cp index.html paper.html map.html game.html impressum.html _site/
           cp EXECUTIVE_BRIEF_Baulos0.md BUERGER_FAQ_Baulos0.md REPRODUCIBILITY.md CHANGELOG.md README.md CITATION.cff GOVERNANCE_SCE_ECKPOINTS.md REGULATORY_ROADMAP_Baulos0.md LOI_MUSTER_Baulos0.md OUTREACH_ENTWUERFE_Baulos0.md _site/
           cp -R css js data docs i18n assets _site/
           touch _site/.nojekyll
@@ -213,12 +222,55 @@ jobs:
         with:
           path: _site
 
+  game-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright package
+        run: npm install --no-save playwright
+
+      - name: Get Playwright version
+        id: pw-version
+        run: echo "version=$(node -p "require('./node_modules/playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright Chromium binaries
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ steps.pw-version.outputs.version }}
+
+      - name: Install Chromium (full on cache miss, OS deps only on hit)
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Run game.html browser smoke test
+        run: node tests/game_smoke.mjs
+
+      - name: Upload failure screenshot
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-smoke-failure-screenshot
+          path: artifacts/game-smoke-failure.png
+          if-no-files-found: ignore
+          retention-days: 7
+
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: [build, game-smoke]
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
