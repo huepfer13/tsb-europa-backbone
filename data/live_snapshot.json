@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-27T13:17:38Z",
+  "generated_at": "2026-12-27T18:52:45Z",
   "source": "Autobahn GmbH des Bundes – verkehr.autobahn.de (offene API, ohne Key)",
   "api_base": "https://verkehr.autobahn.de/o/autobahn",
   "attribution": "Autobahn GmbH des Bundes / verkehr.autobahn.de – offene Daten ohne API-Key",
@@ -42,7 +42,7 @@
     "roads_ok": 13,
     "roads_partial": 0,
     "roads_fallback": 0,
-    "roadworks_total": 717,
+    "roadworks_total": 714,
     "warnings_total": 0,
     "corridors_with_live_feed": 9
   },
@@ -104,13 +104,13 @@
     "A4": {
       "road": "A4",
       "status": "ok",
-      "roadworks_count": 111,
+      "roadworks_count": 110,
       "warnings_count": 0,
       "damping_factor": 0.81,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 111
+          "count": 110
         },
         "warnings": {
           "status": "ok",
@@ -248,13 +248,13 @@
     "A72": {
       "road": "A72",
       "status": "ok",
-      "roadworks_count": 8,
+      "roadworks_count": 6,
       "warnings_count": 0,
-      "damping_factor": 0.95,
+      "damping_factor": 0.96,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 8
+          "count": 6
         },
         "warnings": {
           "status": "ok",
@@ -355,7 +355,7 @@
       "roads": [
         "A4"
       ],
-      "roadworks_count": 111,
+      "roadworks_count": 110,
       "warnings_count": 0,
       "damping_factor": 0.81
     },
@@ -430,7 +430,7 @@
         "A9",
         "A72"
       ],
-      "roadworks_count": 40,
+      "roadworks_count": 38,
       "warnings_count": 0,
       "damping_factor": 0.9
     },
@@ -445,7 +445,7 @@
   },
   "power_snapshot": {
     "schema_version": "1.0",
-    "generated_at": "2026-12-27T13:17:42Z",
+    "generated_at": "2026-12-27T18:52:48Z",
     "source": "Fraunhofer ISE Energy-Charts API (public_power, cbet) – offene Daten ohne API-Key",
     "api_base": "https://api.energy-charts.info",
     "attribution": "Fraunhofer ISE / Energy-Charts.info – öffentliche Stromerzeugungs- und Grenzhandelsdaten",
@@ -455,7 +455,7 @@
       "de": {
         "code": "DE",
         "name": "Deutschland",
-        "wind_gw": 33.02,
+        "wind_gw": 35.48,
         "solar_gw": 0.0,
         "net_export_gw": 3.2,
         "status": "ok",
@@ -465,19 +465,18 @@
       "cz": {
         "code": "CZ",
         "name": "Tschechien",
-        "wind_gw": 0.6,
-        "solar_gw": 1.8,
+        "wind_gw": 0.05,
+        "solar_gw": 0.0,
         "net_export_gw": -1.1,
-        "status": "fallback",
-        "errors": [
-          "public_power[cz]: TimeoutError: The read operation timed out"
-        ]
+        "status": "ok",
+        "errors": [],
+        "net_export_source": "fallback_modellannahme"
       },
       "pl": {
         "code": "PL",
         "name": "Polen",
-        "wind_gw": 5.79,
-        "solar_gw": 1.94,
+        "wind_gw": 4.28,
+        "solar_gw": 0.0,
         "net_export_gw": 0.8,
         "status": "ok",
         "errors": [],
@@ -486,8 +485,8 @@
       "fr": {
         "code": "FR",
         "name": "Frankreich",
-        "wind_gw": 6.77,
-        "solar_gw": 5.59,
+        "wind_gw": 6.84,
+        "solar_gw": 0.19,
         "net_export_gw": 2.0,
         "status": "ok",
         "errors": [],
@@ -496,8 +495,8 @@
       "nl": {
         "code": "NL",
         "name": "Niederlande",
-        "wind_gw": 5.72,
-        "solar_gw": 0.57,
+        "wind_gw": 7.3,
+        "solar_gw": 0.0,
         "net_export_gw": 1.2,
         "status": "ok",
         "errors": [],
@@ -506,19 +505,18 @@
       "at": {
         "code": "AT",
         "name": "Österreich",
-        "wind_gw": 1.2,
-        "solar_gw": 1.5,
+        "wind_gw": 1.68,
+        "solar_gw": 0.0,
         "net_export_gw": -0.4,
-        "status": "fallback",
-        "errors": [
-          "public_power[at]: TimeoutError: The read operation timed out"
-        ]
+        "status": "ok",
+        "errors": [],
+        "net_export_source": "fallback_modellannahme"
       },
       "ch": {
         "code": "CH",
         "name": "Schweiz",
         "wind_gw": 0.02,
-        "solar_gw": 0.68,
+        "solar_gw": 0.23,
         "net_export_gw": -1.5,
         "status": "ok",
         "errors": [],
@@ -526,22 +524,22 @@
       }
     },
     "wind_gw": {
-      "de": 33.02,
-      "cz": 0.6,
-      "pl": 5.79,
-      "fr": 6.77,
-      "nl": 5.72,
-      "at": 1.2,
+      "de": 35.48,
+      "cz": 0.05,
+      "pl": 4.28,
+      "fr": 6.84,
+      "nl": 7.3,
+      "at": 1.68,
       "ch": 0.02
     },
     "solar_gw": {
       "de": 0.0,
-      "cz": 1.8,
-      "pl": 1.94,
-      "fr": 5.59,
-      "nl": 0.57,
-      "at": 1.5,
-      "ch": 0.68
+      "cz": 0.0,
+      "pl": 0.0,
+      "fr": 0.19,
+      "nl": 0.0,
+      "at": 0.0,
+      "ch": 0.23
     },
     "net_export_gw": {
       "de": 3.2,
@@ -562,16 +560,13 @@
     },
     "summary": {
       "countries_total": 7,
-      "countries_ok": 5,
-      "countries_fallback": 2,
-      "wind_total_gw": 53.12,
-      "solar_total_gw": 12.08,
+      "countries_ok": 7,
+      "countries_fallback": 0,
+      "wind_total_gw": 55.65,
+      "solar_total_gw": 0.42,
       "net_export_de_gw": 3.2,
       "offline": false
     },
-    "errors": [
-      "public_power[cz]: TimeoutError: The read operation timed out",
-      "public_power[at]: TimeoutError: The read operation timed out"
-    ]
+    "errors": []
   }
 }
