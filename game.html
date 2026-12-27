@@ -1,33 +1,48 @@
 <!DOCTYPE html>
-<html lang="de" data-page="game">
+<html lang="de" data-page="game" data-game-mode="campaign">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Deterministisches Planungsspiel TSB Europa-Backbone: 5 Runden, 4/4/4/3/3 Optionen, 576 Pfade, Rechenkern js/economics.js." />
+  <meta name="description" content="TSB Europa-Backbone: rundenbasiertes Aufbauspiel Baulos für Baulos mit Strategie-Labor für 576 Pfade." />
   <meta name="theme-color" content="#071b18" />
   <link rel="icon" href="data:," />
   <title data-i18n="game_page_title">TSB Europa-Backbone · Deterministisches Planungsspiel</title>
   <link rel="stylesheet" href="css/portal.css" />
   <style>
-    .game-shell{max-width:1180px;margin:0 auto;padding:24px 18px 56px}
-    .game-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+    :root{--gm-ink:#071b18;--gm-ink-soft:#45605b;--gm-line:#d6e2df;--gm-surface:#fff;--gm-soft:#f4f8f7;--gm-accent:#0f766e;--gm-accent-2:#0b6bcb;--gm-amber:#d97706;--gm-red:#dc2626;--gm-green:#15803d;--gm-violet:#6d28d9}
+    [hidden]{display:none !important}
+    .game-shell{max-width:1220px;margin:0 auto;padding:24px 18px 56px}
+    .game-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
     .game-brand{font-weight:800;text-decoration:none;color:inherit}
     .game-lang{display:flex;gap:8px;align-items:center}
+    .mode-tabs{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;margin:0 0 22px;border-radius:999px;background:#e8f1ef;border:1px solid #d3e2df;max-width:100%}
+    .mode-tab{border:0;background:transparent;color:#36534e;font:800 13px/1.25 system-ui,sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+    .mode-tab:hover{color:var(--gm-ink)}
+    .mode-tab[aria-selected="true"]{background:var(--gm-ink);color:#fff;box-shadow:0 4px 14px rgba(7,27,24,.18)}
+    .mode-tab:focus-visible{outline:3px solid var(--gm-accent);outline-offset:2px}
+    .game-hero{margin:0 0 18px}
+    .game-kicker{margin:0 0 8px;font:800 12px/1.3 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gm-accent)}
+    .game-hero h1{margin:0 0 10px;font:850 clamp(30px,4vw,48px)/1.08 system-ui,sans-serif;letter-spacing:-.025em;color:var(--gm-ink)}
+    .game-subtitle{margin:0;max-width:820px;font-size:17px;line-height:1.55;color:#36534e}
+    .campaign-hint{margin:10px 0 0;font-size:13px;line-height:1.5;color:#5a716d;max-width:820px}
     .game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
     .game-kpi{background:#fff;border:1px solid #dbe3ea;border-radius:12px;padding:10px 12px}
     .game-kpi span{display:block;font-size:12px;color:#526277}
     .game-kpi strong{font-size:18px}
-    .game-panel{background:#fff;border:1px solid #dbe3ea;border-radius:14px;padding:16px;margin:14px 0}
+    .game-panel{background:#fff;border:1px solid var(--gm-line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 8px 24px rgba(7,27,24,.04)}
     .game-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-    .game-option{text-align:left;border:1px solid #cfd9e3;border-radius:12px;padding:12px;background:#fbfdff;cursor:pointer;font:inherit}
+    .game-option{text-align:left;border:1px solid #cfd9e3;border-radius:12px;padding:12px;background:#fbfdff;cursor:pointer;font:inherit;color:var(--gm-ink)}
     .game-option:hover{border-color:#0f766e;box-shadow:0 2px 10px rgba(15,118,110,.12)}
     .game-option[data-selected="true"]{border-color:#0f766e;background:#ecfdf5}
     .game-tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#075985;margin:2px 4px 2px 0}
     .game-tag.h2{background:#fee2e2;color:#991b1b}
     .game-tag.good{background:#dcfce7;color:#166534}
     .game-history{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-    .game-history button,.game-btn{border:1px solid #cbd5e1;border-radius:999px;padding:7px 12px;background:#fff;cursor:pointer;font:inherit}
-    .game-history button:hover,.game-btn:hover{border-color:#0f766e}
+    .game-history button,.game-btn{border:1px solid #cbd5e1;border-radius:999px;padding:8px 13px;background:#fff;cursor:pointer;font:700 13px/1.25 system-ui,sans-serif;color:var(--gm-ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+    .game-history button:hover,.game-btn:hover{border-color:var(--gm-accent);transform:translateY(-1px)}
+    .game-btn.primary{background:var(--gm-accent);border-color:var(--gm-accent);color:#fff}
+    .game-btn.primary:hover{background:#0d635c;border-color:#0d635c}
+    .game-btn.subtle{background:var(--gm-soft)}
     .game-compare{display:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
     .game-compare.visible{display:grid}
     .game-branch{border:1px solid #dbe3ea;border-radius:12px;padding:12px;background:#f8fafc}
@@ -36,6 +51,118 @@
     .game-deltas div{background:#f8fafc;border-radius:8px;padding:7px 9px}
     .game-status{font-size:13px;color:#526277}
     .game-completed{font-weight:700;color:#0f766e}
+    /* Campaign cockpit */
+    .campaign-cockpit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 16px}
+    .campaign-card{--tone:#64748b;position:relative;background:#fff;border:1px solid var(--gm-line);border-radius:16px;padding:16px 16px 14px;box-shadow:0 10px 28px rgba(7,27,24,.05);overflow:hidden;min-width:0;display:flex;flex-direction:column;gap:4px;transition:border-color .25s ease,box-shadow .25s ease}
+    .campaign-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--tone);opacity:.95}
+    .campaign-card.tone-good{--tone:#15803d}
+    .campaign-card.tone-mid{--tone:#d97706}
+    .campaign-card.tone-bad{--tone:#dc2626}
+    .campaign-card.tone-neutral{--tone:#0b6bcb}
+    .campaign-card-head{display:flex;align-items:center;gap:8px;font:750 12px/1.3 system-ui,sans-serif;letter-spacing:.01em;color:#45605b;text-transform:uppercase}
+    .campaign-card-dot{width:9px;height:9px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 18%,transparent);flex:0 0 auto}
+    .campaign-card-value{font:850 29px/1.15 system-ui,sans-serif;letter-spacing:-.02em;color:var(--gm-ink);margin-top:4px}
+    .campaign-card-sub{margin:0;font-size:12.5px;line-height:1.45;color:#526b66;min-height:2.9em}
+    .campaign-meter{height:8px;border-radius:999px;background:#e6f0ee;overflow:hidden;margin-top:8px}
+    .campaign-meter span{display:block;height:100%;width:0;border-radius:inherit;background:var(--tone);transition:width .55s cubic-bezier(.2,.8,.2,1),background .35s ease}
+    /* Campaign map */
+    .campaign-map-panel{background:#fff;border:1px solid var(--gm-line);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 10px 28px rgba(7,27,24,.05)}
+    .campaign-map-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+    .section-kicker{display:block;font:800 11px/1.3 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gm-accent);margin-bottom:4px}
+    .campaign-map-head h2,.campaign-history-head h2{margin:0;font:850 20px/1.2 system-ui,sans-serif;color:var(--gm-ink)}
+    .campaign-map-meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:430px}
+    .campaign-progress-pill{display:inline-flex;align-items:center;gap:6px;font:800 12px/1.2 system-ui,sans-serif;color:#0f4f49;background:#e6f5f2;border:1px solid #c5e3de;border-radius:999px;padding:5px 10px}
+    .campaign-map-status{font-size:12px;line-height:1.4;color:#57706b;text-align:right}
+    .campaign-map-wrap{overflow:hidden;border-radius:14px}
+    .campaign-map{display:block;width:100%;height:auto;max-width:100%;border-radius:14px;background:radial-gradient(circle at 20% 20%,#f8fcfb 0,#eef6f4 55%,#e7f1ef 100%);border:1px solid #d8e6e3}
+    .map-grid-line{stroke:#dbe9e6;stroke-width:1;stroke-dasharray:3 7;fill:none}
+    .map-river{fill:none;stroke:#c3dff0;stroke-width:9;stroke-linecap:round;opacity:.75}
+    .map-layer .map-route{fill:none;stroke:#a9c2bd;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 8;opacity:.7;transition:stroke .35s ease,stroke-width .35s ease,opacity .35s ease,filter .35s ease,stroke-dasharray .35s ease}
+    .map-layer.is-active .map-route{stroke:#0f766e;stroke-width:7;stroke-dasharray:none;opacity:1;filter:drop-shadow(0 0 5px rgba(15,118,110,.4))}
+    .map-layer-power.is-active .map-route{stroke:#0b6bcb;filter:drop-shadow(0 0 6px rgba(11,107,203,.45))}
+    .map-layer .map-solar,.map-layer .map-ship{opacity:.18;transition:opacity .35s ease}
+    .map-layer.is-active .map-solar,.map-layer.is-active .map-ship{opacity:1}
+    .map-solar-sun{fill:#f59e0b}
+    .map-solar-panel{fill:#0b6bcb;stroke:#fff;stroke-width:1.2}
+    .map-ship-hull{fill:#0f766e}
+    .map-ship-cabin{fill:#fff;stroke:#0f766e;stroke-width:1.2}
+    .map-node circle{fill:#fff;stroke:#9fbdb7;stroke-width:3;transition:fill .35s ease,stroke .35s ease,filter .35s ease}
+    .map-node.is-active circle{fill:#0f766e;stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 5px rgba(15,118,110,.5))}
+    .map-node text{font:750 10.5px/1 system-ui,sans-serif;fill:#385953;text-anchor:middle;pointer-events:none}
+    .map-node.is-active text{fill:#071b18}
+    .map-country-label{font:800 10px/1 system-ui,sans-serif;letter-spacing:.14em;fill:#a3bdb8;text-anchor:middle;pointer-events:none}
+    .map-marker{opacity:0;visibility:hidden;transition:opacity .25s ease;pointer-events:none}
+    .map-marker.is-active{opacity:1;visibility:visible}
+    .map-marker circle{fill:#fff7ed;stroke:#d97706;stroke-width:2}
+    .map-marker text{font:900 13px/1 system-ui,sans-serif;fill:#b45309;text-anchor:middle;dominant-baseline:central}
+    .map-marker[data-marker="blockade"] circle,.map-marker[data-marker="border_stop"] circle{fill:#fef2f2;stroke:#dc2626}
+    .map-marker[data-marker="blockade"] text,.map-marker[data-marker="border_stop"] text{fill:#b91c1c}
+    .map-marker[data-marker="blockade"].is-active{animation:campaignPulse 1.5s ease-in-out infinite}
+    @keyframes campaignPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.72}}
+    .campaign-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:#48645f}
+    .campaign-legend span{display:inline-flex;align-items:center;gap:6px}
+    .legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#a9c2bd}
+    .legend-dot.built{background:#0f766e}
+    .legend-dot.power{background:#0b6bcb}
+    .legend-dot.warning{background:#dc2626}
+    /* Campaign events, round, options */
+    .campaign-events{display:grid;gap:8px;margin:0 0 14px}
+    .campaign-event{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;border:1px solid #f2d28b;background:#fffbeb;color:#6b4705;font-size:13px;line-height:1.45}
+    .campaign-event.event-blockade,.campaign-event.event-budget_veto{border-color:#f3b4b4;background:#fef2f2;color:#8f1d1d}
+    .campaign-event.event-trust_dividend{border-color:#b9e3c5;background:#f0fdf4;color:#166534}
+    .campaign-event strong{display:block;font-size:13px;margin-bottom:2px}
+    .campaign-event p{margin:0}
+    .campaign-round-panel{background:#fff;border:1px solid var(--gm-line);border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 10px 28px rgba(7,27,24,.05)}
+    .campaign-round-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .campaign-round-counter{display:inline-block;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gm-accent);margin-bottom:5px}
+    .campaign-round-head h2{margin:0 0 4px;font:850 clamp(20px,2.4vw,27px)/1.2 system-ui,sans-serif;color:var(--gm-ink)}
+    .campaign-round-subtitle{margin:0;font-size:13px;font-weight:700;color:#45605b}
+    .campaign-round-context{margin:12px 0 16px;font-size:15px;line-height:1.6;color:#36534e;max-width:900px}
+    .campaign-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .campaign-option{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-width:0;border:1.5px solid #d5e2df;border-radius:15px;padding:16px;background:#fbfdfc;color:var(--gm-ink);font:inherit;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+    .campaign-option:hover{border-color:var(--gm-accent);background:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,118,110,.13)}
+    .campaign-option:focus-visible{outline:3px solid var(--gm-accent);outline-offset:2px}
+    .campaign-option-badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--gm-ink);color:#fff;font:850 14px/1 system-ui,sans-serif}
+    .campaign-option:hover .campaign-option-badge{background:var(--gm-accent)}
+    .campaign-option-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .campaign-option-body strong{font-size:15px;line-height:1.35;color:var(--gm-ink)}
+    .campaign-option-body span{font-size:13px;line-height:1.5;color:#4d6863}
+    .campaign-completed-note{margin:0;font-size:14px;line-height:1.55;color:#45605b}
+    /* Reaction and history */
+    .campaign-reaction{background:#fff;border:1px solid var(--gm-line);border-left:5px solid var(--gm-accent);border-radius:14px;padding:15px 18px;margin:0 0 16px;box-shadow:0 8px 22px rgba(7,27,24,.04)}
+    .campaign-reaction.is-fresh{animation:campaignPop .28s ease-out}
+    @keyframes campaignPop{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .campaign-reaction-label{display:block;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gm-accent);margin-bottom:6px}
+    .campaign-reaction blockquote{margin:0;font-size:15px;line-height:1.55;color:#173b36;font-weight:600}
+    .campaign-history-panel{background:#fff;border:1px solid var(--gm-line);border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 8px 22px rgba(7,27,24,.04)}
+    .campaign-history-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+    .campaign-history-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+    .campaign-history-item{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid #d6e2df;padding:6px 10px;font-size:12px;line-height:1.3;color:#5a706c;background:var(--gm-soft)}
+    .campaign-history-item.done{border-color:#b9e3c5;background:#f0fdf4;color:#166534}
+    .campaign-history-item.current{border-color:#f2d28b;background:#fffbeb;color:#854d0e;font-weight:700}
+    /* Final scorecard */
+    .campaign-final{--tone:#0b6bcb;background:#fff;border:1px solid var(--gm-line);border-top:6px solid var(--tone);border-radius:20px;padding:22px;margin:0 0 16px;box-shadow:0 14px 36px rgba(7,27,24,.07)}
+    .campaign-final.tone-green{--tone:#15803d}
+    .campaign-final.tone-yellow{--tone:#d97706}
+    .campaign-final.tone-orange{--tone:#ea580c}
+    .campaign-final.tone-red{--tone:#dc2626}
+    .campaign-final-kicker{display:block;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--tone);margin-bottom:6px}
+    .campaign-final h2{margin:0 0 8px;font:850 clamp(24px,3vw,34px)/1.15 system-ui,sans-serif;color:var(--gm-ink)}
+    .campaign-final-text{margin:0 0 16px;font-size:15px;line-height:1.6;color:#36534e;max-width:850px}
+    .campaign-final-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+    .campaign-final-stat{background:var(--gm-soft);border:1px solid #e0eae7;border-radius:12px;padding:11px 12px}
+    .campaign-final-stat span{display:block;font-size:11.5px;line-height:1.35;color:#526b66;margin-bottom:4px}
+    .campaign-final-stat strong{font:850 20px/1.2 system-ui,sans-serif;color:var(--gm-ink)}
+    .campaign-final-path{background:var(--gm-soft);border:1px solid #e0eae7;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+    .campaign-final-path-label{display:block;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5a716d;margin-bottom:5px}
+    .campaign-final-path p{margin:0;font-size:13px;line-height:1.55;color:#294a45}
+    .campaign-final-events{margin-top:10px;padding-top:10px;border-top:1px solid #d9e5e2}
+    .campaign-final-events strong{display:block;font-size:12px;margin-bottom:4px;color:#45605b}
+    .campaign-final-events ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.5;color:#48635e}
+    .campaign-final-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+    .campaign-reality-note{margin:0 0 4px;padding:11px 13px;border-radius:11px;background:#f7fbfa;border:1px dashed #cfe0dc;font-size:12.5px;line-height:1.5;color:#48635e}
+    .campaign-footnote{margin:14px 0 0;font-size:11.5px;line-height:1.5;color:#6b817c}
+    /* Director mode / Lab compatibility */
     .director-highlight{outline:4px solid #0f766e !important;outline-offset:3px;box-shadow:0 0 0 6px rgba(15,118,110,.22) !important;border-radius:10px}
     #gameDirectorSubtitle{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);max-width:84vw;padding:16px 28px;border-radius:14px;background:rgba(7,27,24,.9);color:#fff;font:600 30px/1.35 system-ui,sans-serif;text-align:center;z-index:9999;box-shadow:0 12px 32px rgba(0,0,0,.28)}
     #gameDirectorSubtitle[hidden]{display:none}
@@ -43,7 +170,20 @@
     .director-panel img{display:block;width:100%;height:auto}
     .director-panel[hidden]{display:none}
     html.director-mode *,html.director-mode *::before,html.director-mode *::after{animation:none !important;transition-duration:var(--director-transition-ms,0ms) !important;transition-delay:0ms !important;scroll-behavior:auto !important}
-    html.hud-clean .game-top,html.hud-clean .game-lang,html.hud-clean #gameStatus{display:none !important}
+    html.hud-clean .game-top,html.hud-clean .game-lang,html.hud-clean #gameStatus,html.hud-clean .mode-tabs{display:none !important}
+    @media (max-width:760px){
+      .game-shell{padding:16px 12px 42px}
+      .mode-tabs{display:flex;width:100%;border-radius:16px}
+      .mode-tab{flex:1 1 100%;border-radius:12px;text-align:left}
+      .campaign-map-meta{align-items:flex-start}
+      .campaign-map-status{text-align:left}
+      .campaign-option{flex-direction:row}
+      .campaign-final-actions .game-btn{width:100%}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .campaign-meter span,.map-layer .map-route,.map-node circle,.campaign-option,.game-btn{transition:none}
+      .campaign-reaction.is-fresh,.map-marker[data-marker="blockade"].is-active{animation:none}
+    }
   </style>
   <script src="js/economics.js"></script>
 </head>
@@ -65,65 +205,277 @@
       </div>
     </div>
 
-    <p class="game-status" data-i18n="game_kicker">Deterministische State-Machine auf js/economics.js · 5 Runden · 576 Pfade</p>
-    <h1 data-i18n="game_title">TSB Europa-Backbone: Planungsspiel</h1>
-    <p data-i18n="game_subtitle">Triff fünf Entscheidungen zu Trasse, Energie, Kapazität, Netzkopplung und Finanzierung. Jede Kennzahl stammt direkt aus dem kanonischen Rechenkern; gleicher Pfad = bit-identisches Ergebnis.</p>
+    <nav class="mode-tabs" role="tablist" aria-label="Spielmodus" data-i18n-label="game_mode_tabs_aria">
+      <button type="button" class="mode-tab" id="tabCampaign" role="tab" aria-selected="true" aria-controls="campaignMode" data-mode="campaign" data-i18n="game_tab_campaign">Kampagne: Baulos für Baulos</button>
+      <button type="button" class="mode-tab" id="tabLab" role="tab" aria-selected="false" aria-controls="labMode" data-mode="lab" data-i18n="game_tab_lab">Strategie-Labor (576 Pfade · Wissenschaft)</button>
+    </nav>
 
-    <div class="game-grid" aria-live="polite">
-      <div class="game-kpi" id="kpi-nki"><span data-i18n="game_kpi_nki">NKI (Mio. €)</span><strong data-game-kpi="nki">–</strong></div>
-      <div class="game-kpi" id="kpi-bcr"><span data-i18n="game_kpi_bcr">BCR (Quotient)</span><strong data-game-kpi="bcr">–</strong></div>
-      <div class="game-kpi" id="kpi-min-dscr"><span data-i18n="game_kpi_min_dscr">Min-DSCR</span><strong data-game-kpi="min_dscr">–</strong></div>
-      <div class="game-kpi" id="kpi-tco-diff"><span data-i18n="game_kpi_tco_diff">TCO-Differenz diskontiert (Mio. €)</span><strong data-game-kpi="tco_diff">–</strong></div>
-      <div class="game-kpi" id="kpi-funding-gap"><span data-i18n="game_kpi_funding_gap">Förderbedarf (%)</span><strong data-game-kpi="funding_gap">–</strong></div>
-      <div class="game-kpi" id="kpi-fnpv"><span data-i18n="game_kpi_fnpv">FNPV(C) @ 4 % (Mio. €)</span><strong data-game-kpi="fnpv">–</strong></div>
-      <div class="game-kpi" id="kpi-capex"><span data-i18n="game_kpi_capex">Brutto-CAPEX (Mio. €)</span><strong data-game-kpi="capex">–</strong></div>
-      <div class="game-kpi" id="kpi-served"><span data-i18n="game_kpi_served">Bedient / Spill (LKW/Tag)</span><strong data-game-kpi="served">–</strong></div>
-    </div>
+    <!-- ===================== KAMPAGNE: BAULOS FÜR BAULOS ===================== -->
+    <section id="campaignMode" class="campaign-mode" data-mode-panel="campaign" aria-labelledby="campaignHeroTitle">
+      <header class="game-hero campaign-hero">
+        <p class="game-kicker" data-i18n="campaign_hero_kicker">Europas Güter- &amp; Strom-Backbone · Aufbauspiel</p>
+        <h1 id="campaignHeroTitle" data-i18n="campaign_hero_title">Baue Europas Backbone – Baulos für Baulos</h1>
+        <p class="game-subtitle" data-i18n="campaign_hero_subtitle">Sechs Ausbaurunden zwischen Sengenthal, Nürnberg, Regensburg und Europa. Triff Entscheidungen, die wirklich etwas bewegen – und sieh zu, wie dein Netz wächst.</p>
+        <p class="campaign-hint" data-i18n="campaign_hero_hint">Wähle in jeder Runde eine von drei Möglichkeiten. Es gibt kein perfektes Ergebnis, nur ehrliche Zielkonflikte.</p>
+      </header>
 
-    <section class="game-panel" id="gameRound" data-game-round-index="0">
-      <div class="game-row">
-        <h2 id="gameRoundTitle" data-i18n="game_round_heading">Runde</h2>
-        <span id="gameRoundCounter" class="game-status"></span>
+      <div class="campaign-cockpit" id="campaignCockpit" aria-live="polite">
+        <article class="campaign-card tone-mid" id="campaignCardBalance">
+          <div class="campaign-card-head"><span class="campaign-card-dot"></span><span data-i18n="campaign_cockpit_balance_label">Gesamtbilanz fürs Land</span></div>
+          <strong class="campaign-card-value" id="campaignBalanceValue">–</strong>
+          <p class="campaign-card-sub" id="campaignBalanceSub"></p>
+          <div class="campaign-meter"><span id="campaignBalanceBar"></span></div>
+        </article>
+        <article class="campaign-card tone-mid" id="campaignCardFinance">
+          <div class="campaign-card-head"><span class="campaign-card-dot"></span><span data-i18n="campaign_cockpit_finance_label">Kasse &amp; Steuer-Anteil</span></div>
+          <strong class="campaign-card-value" id="campaignFinanceValue">–</strong>
+          <p class="campaign-card-sub" id="campaignFinanceSub"></p>
+          <div class="campaign-meter"><span id="campaignFinanceBar"></span></div>
+        </article>
+        <article class="campaign-card tone-mid" id="campaignCardTrucks">
+          <div class="campaign-card-head"><span class="campaign-card-dot"></span><span data-i18n="campaign_cockpit_trucks_label">LKW von der Straße</span></div>
+          <strong class="campaign-card-value" id="campaignTrucksValue">–</strong>
+          <p class="campaign-card-sub" data-i18n="campaign_cockpit_trucks_sub">von der Autobahn verlagert · Zielband bis 12.000 LKW/Tag</p>
+          <div class="campaign-meter"><span id="campaignTrucksBar"></span></div>
+        </article>
+        <article class="campaign-card tone-mid" id="campaignCardSupport">
+          <div class="campaign-card-head"><span class="campaign-card-dot"></span><span data-i18n="campaign_cockpit_support_label">Rückhalt in Bevölkerung &amp; Politik</span></div>
+          <strong class="campaign-card-value" id="campaignSupportValue">–</strong>
+          <p class="campaign-card-sub" id="campaignSupportSub"></p>
+          <div class="campaign-meter"><span id="campaignSupportBar"></span></div>
+        </article>
       </div>
-      <div class="game-row">
-        <label><input type="checkbox" id="gameAssistToggle" checked /> <span data-i18n="game_assist_label">KI-Assistenz (1-Schritt-Lookahead &amp; Pareto-Tags)</span></label>
-      </div>
-      <div class="game-options" id="gameOptions"></div>
-      <div class="game-deltas" id="gameDeltas"></div>
+
+      <section class="campaign-map-panel" aria-labelledby="campaignMapTitle">
+        <div class="campaign-map-head">
+          <div>
+            <span class="section-kicker" data-i18n="campaign_map_kicker">Dein Netz wächst</span>
+            <h2 id="campaignMapTitle" data-i18n="campaign_map_title">Dein Korridor auf der Karte</h2>
+          </div>
+          <div class="campaign-map-meta">
+            <span class="campaign-progress-pill" id="campaignMapProgress">0 / 6</span>
+            <span class="campaign-map-status" id="campaignMapStatus" data-i18n="campaign_map_status_start">Noch ist nur die Planungslinie sichtbar. Starte mit Baulos 0a.</span>
+          </div>
+        </div>
+        <div class="campaign-map-wrap">
+          <svg id="campaignMap" class="campaign-map" viewBox="0 0 900 420" role="img" aria-labelledby="campaignMapTitle campaignMapDesc" data-layers-active="0" data-layers-total="6" data-warnings="0" data-blockade="false" data-progress="0">
+            <desc id="campaignMapDesc" data-i18n="campaign_map_desc">Schematische Karte des Korridors von Sengenthal über Nürnberg und Regensburg nach Prag, Wien, Duisport und Südosteuropa. Aktive Baulose leuchten auf, Blockaden sind rot markiert.</desc>
+            <defs>
+              <pattern id="mapGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+                <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#dbe9e6" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="900" height="420" fill="url(#mapGrid)" opacity=".6"/>
+            <path class="map-river" d="M 40 70 Q 140 95 155 150 Q 190 220 255 265"/>
+            <path class="map-river" d="M 310 370 Q 430 385 520 365 Q 610 345 700 360 Q 790 375 880 345"/>
+            <text class="map-country-label" x="255" y="395" data-i18n-ignore="true">DEUTSCHLAND</text>
+            <text class="map-country-label" x="585" y="170" data-i18n-ignore="true">TSCHECHIEN</text>
+            <text class="map-country-label" x="700" y="390" data-i18n-ignore="true">ÖSTERREICH / OSTEN</text>
+
+            <g class="map-layer" data-layer="0a" id="map-layer-0a">
+              <path class="map-route" d="M 250 310 L 330 280 L 385 278"/>
+            </g>
+            <g class="map-layer" data-layer="0b" id="map-layer-0b">
+              <path class="map-route" d="M 250 310 Q 340 365 430 340"/>
+            </g>
+            <g class="map-layer map-layer-power" data-layer="power_pv" id="map-layer-power-pv">
+              <path class="map-route map-route-power" d="M 250 300 L 385 268 L 430 330 L 575 212 L 650 322"/>
+              <g class="map-solar" transform="translate(505 205)" data-i18n-ignore="true">
+                <circle cx="0" cy="0" r="7" class="map-solar-sun"/>
+                <rect x="-10" y="10" width="20" height="11" rx="2" class="map-solar-panel"/>
+                <line x1="-3" y1="10" x2="-3" y2="21" stroke="#fff" stroke-width="1"/>
+                <line x1="4" y1="10" x2="4" y2="21" stroke="#fff" stroke-width="1"/>
+              </g>
+              <g class="map-solar" transform="translate(333 250)" data-i18n-ignore="true">
+                <circle cx="0" cy="0" r="6" class="map-solar-sun"/>
+                <rect x="-9" y="9" width="18" height="10" rx="2" class="map-solar-panel"/>
+              </g>
+            </g>
+            <g class="map-layer" data-layer="prag_wien" id="map-layer-prag-wien">
+              <path class="map-route" d="M 385 278 L 575 220"/>
+              <path class="map-route" d="M 430 340 L 650 330"/>
+            </g>
+            <g class="map-layer" data-layer="duisport" id="map-layer-duisport">
+              <path class="map-route" d="M 250 310 Q 170 205 130 105"/>
+              <g class="map-ship" transform="translate(176 196)" data-i18n-ignore="true">
+                <path d="M -17 4 L 17 4 L 10 15 L -9 15 Z" class="map-ship-hull"/>
+                <rect x="-8" y="-5" width="12" height="9" rx="1" class="map-ship-cabin"/>
+                <line x1="0" y1="-12" x2="0" y2="-5" stroke="#0f766e" stroke-width="2"/>
+              </g>
+            </g>
+            <g class="map-layer" data-layer="southeast" id="map-layer-southeast">
+              <path class="map-route" d="M 650 330 L 710 285 L 785 350 L 845 300"/>
+            </g>
+
+            <g class="map-node" data-node-layers="0a 0b power_pv" transform="translate(250 310)">
+              <circle r="8"/><text x="0" y="25" data-i18n-ignore="true">Sengenthal</text>
+            </g>
+            <g class="map-node" data-node-layers="0a" transform="translate(330 280)">
+              <circle r="6"/><text x="0" y="-14" data-i18n-ignore="true">Feucht</text>
+            </g>
+            <g class="map-node" data-node-layers="0a power_pv prag_wien" transform="translate(385 278)">
+              <circle r="8"/><text x="0" y="-14" data-i18n-ignore="true">Nürnberg</text>
+            </g>
+            <g class="map-node" data-node-layers="0b power_pv prag_wien" transform="translate(430 340)">
+              <circle r="8"/><text x="0" y="24" data-i18n-ignore="true">Regensburg</text>
+            </g>
+            <g class="map-node" data-node-layers="prag_wien power_pv" transform="translate(575 220)">
+              <circle r="8"/><text x="0" y="-15" data-i18n-ignore="true">Prag</text>
+            </g>
+            <g class="map-node" data-node-layers="prag_wien power_pv" transform="translate(650 330)">
+              <circle r="8"/><text x="0" y="25" data-i18n-ignore="true">Wien</text>
+            </g>
+            <g class="map-node" data-node-layers="duisport" transform="translate(130 105)">
+              <circle r="8"/><text x="0" y="24" data-i18n-ignore="true">Duisport</text>
+            </g>
+            <g class="map-node" data-node-layers="southeast" transform="translate(710 285)">
+              <circle r="7"/><text x="0" y="-15" data-i18n-ignore="true">Budapest</text>
+            </g>
+            <g class="map-node" data-node-layers="southeast" transform="translate(785 350)">
+              <circle r="6"/><text x="0" y="22" data-i18n-ignore="true">Rumänien</text>
+            </g>
+            <g class="map-node" data-node-layers="southeast" transform="translate(845 300)">
+              <circle r="7"/><text x="0" y="-15" data-i18n-ignore="true">Odessa</text>
+            </g>
+
+            <g class="map-marker" data-marker="citizen_protest" transform="translate(330 242)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+            <g class="map-marker" data-marker="surface_sealing" transform="translate(480 370)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+            <g class="map-marker" data-marker="credit_pressure" transform="translate(315 232)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+            <g class="map-marker" data-marker="neighbor_resistance" transform="translate(548 200)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+            <g class="map-marker" data-marker="border_stop" transform="translate(610 285)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+            <g class="map-marker" data-marker="truck_transports" transform="translate(485 292)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+            <g class="map-marker" data-marker="capacity_cap" transform="translate(462 320)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+            <g class="map-marker" data-marker="budget_overstretch" transform="translate(694 250)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+            <g class="map-marker" data-marker="pilot_only" transform="translate(228 356)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+            <g class="map-marker" data-marker="blockade" transform="translate(624 248)"><circle r="12"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+            <g class="map-marker" data-marker="budget_veto" transform="translate(405 232)"><circle r="11"/><text x="0" y="0" data-i18n-ignore="true">!</text><title data-i18n-ignore="true">Hinweis</title></g>
+          </svg>
+        </div>
+        <div class="campaign-legend">
+          <span><i class="legend-dot"></i><span data-i18n="campaign_legend_planned">Geplant</span></span>
+          <span><i class="legend-dot built"></i><span data-i18n="campaign_legend_built">Gebaut</span></span>
+          <span><i class="legend-dot power"></i><span data-i18n="campaign_legend_power">Stromtrasse</span></span>
+          <span><i class="legend-dot warning"></i><span data-i18n="campaign_legend_warning">Hinweis / Blockade</span></span>
+        </div>
+      </section>
+
+      <div id="campaignEvents" class="campaign-events" aria-live="polite" hidden></div>
+
+      <section class="campaign-round-panel" id="campaignRound" data-campaign-round-index="0" aria-labelledby="campaignRoundTitle">
+        <div class="campaign-round-head">
+          <div>
+            <span class="campaign-round-counter" id="campaignRoundCounter"></span>
+            <h2 id="campaignRoundTitle"></h2>
+            <p class="campaign-round-subtitle" id="campaignRoundSubtitle"></p>
+          </div>
+        </div>
+        <p class="campaign-round-context" id="campaignRoundContext"></p>
+        <div class="campaign-options" id="campaignOptions"></div>
+      </section>
+
+      <section class="campaign-reaction" id="campaignReaction" hidden aria-live="polite">
+        <span class="campaign-reaction-label" data-i18n="campaign_reaction_label">Stimme aus der Praxis</span>
+        <blockquote id="campaignReactionText"></blockquote>
+      </section>
+
+      <section class="campaign-history-panel" aria-labelledby="campaignHistoryTitle">
+        <div class="campaign-history-head">
+          <h2 id="campaignHistoryTitle" data-i18n="campaign_history_title">Dein bisheriger Weg</h2>
+          <button type="button" class="game-btn subtle" id="campaignRestartTop" data-i18n="campaign_final_restart">Neue Kampagne starten</button>
+        </div>
+        <ol class="campaign-history-list" id="campaignHistoryList"></ol>
+      </section>
+
+      <section class="campaign-final" id="campaignFinal" hidden aria-live="polite" aria-labelledby="campaignFinalVerdict" data-outcome="">
+        <span class="campaign-final-kicker" data-i18n="campaign_final_kicker">Dein Ergebnis</span>
+        <h2 id="campaignFinalVerdict">–</h2>
+        <p id="campaignFinalText" class="campaign-final-text"></p>
+        <div class="campaign-final-stats">
+          <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_balance">Gesamtbilanz fürs Land</span><strong id="campaignFinalBalance">–</strong></div>
+          <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_share">Staatlicher Anteil</span><strong id="campaignFinalShare">–</strong></div>
+          <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_trucks">LKW von der Straße</span><strong id="campaignFinalTrucks">–</strong></div>
+          <div class="campaign-final-stat"><span data-i18n="campaign_final_stats_support">Rückhalt</span><strong id="campaignFinalSupport">–</strong></div>
+        </div>
+        <div class="campaign-final-path">
+          <span class="campaign-final-path-label" data-i18n="campaign_final_path_label">Dein Weg</span>
+          <p id="campaignFinalPath"></p>
+          <div id="campaignFinalEvents" class="campaign-final-events" hidden></div>
+        </div>
+        <p class="campaign-reality-note" data-i18n="campaign_final_reality_note">Ehrlich gesagt: Selbst ein sehr guter Ausbau bleibt im Minus und braucht öffentliche Grundfinanzierung – dazu kommen Nutzen, die hier noch nicht bewertet sind.</p>
+        <div class="campaign-final-actions">
+          <button type="button" class="game-btn primary" id="campaignToLab" data-i18n="campaign_final_lab_cta">Im Strategie-Labor (576 Pfade) nachrechnen</button>
+          <button type="button" class="game-btn" id="campaignRestartFinal" data-i18n="campaign_final_restart">Neue Kampagne starten</button>
+          <a class="game-btn subtle" href="paper.html#kapitel-5" target="_blank" rel="noopener noreferrer" data-i18n="campaign_final_paper_link">Warum bleibt trotzdem eine Lücke? → Paper ansehen</a>
+        </div>
+      </section>
+
+      <p class="campaign-footnote" data-i18n="campaign_footnote">Die Kampagne ist eine vereinfachte Erzählung auf Basis der realen Größenordnungen. Die exakte Rechnung mit allen 576 Pfaden findest du im Strategie-Labor.</p>
     </section>
 
-    <section class="game-panel">
-      <h2 data-i18n="game_compare_heading">Zeitreise &amp; Branch-Vergleich (Run A vs. Run B)</h2>
-      <div class="game-history" id="gameHistory"></div>
-      <div class="game-compare" data-game-compare id="gameCompare">
-        <div class="game-branch" data-game-branch="A" id="gameBranchA"></div>
-        <div class="game-branch" data-game-branch="B" id="gameBranchB"></div>
-        <div class="game-branch-delta" data-game-compare-delta="nki" id="gameCompareDeltaNki"></div>
-      </div>
-    </section>
+    <!-- ===================== STRATEGIE-LABOR (576 PFADE) ===================== -->
+    <section id="labMode" class="lab-mode" data-mode-panel="lab" hidden aria-label="Strategie-Labor">
+      <header class="game-hero lab-hero">
+        <p class="game-status" data-i18n="game_kicker">Deterministische State-Machine auf js/economics.js · 5 Runden · 576 Pfade</p>
+        <h1 data-i18n="game_title">TSB Europa-Backbone: Planungsspiel</h1>
+        <p data-i18n="game_subtitle">Triff fünf Entscheidungen zu Trasse, Energie, Kapazität, Netzkopplung und Finanzierung. Jede Kennzahl stammt direkt aus dem kanonischen Rechenkern; gleicher Pfad = bit-identisches Ergebnis.</p>
+      </header>
 
-    <section class="game-panel">
-      <h2 data-i18n="game_best_heading">KI-Best-Runs aus data/game_pareto.json</h2>
-      <div class="game-row">
-        <button type="button" class="game-btn" data-game-best="nki" data-i18n="game_best_nki">Bester NKI</button>
-        <button type="button" class="game-btn" data-game-best="funding_gap" data-i18n="game_best_funding">Geringster Förderbedarf</button>
-        <button type="button" class="game-btn" data-game-best="dscr" data-i18n="game_best_dscr">Höchster Min-DSCR</button>
-        <button type="button" class="game-btn" id="gameReset" data-i18n="game_reset">Zurücksetzen</button>
+      <div class="game-grid" aria-live="polite">
+        <div class="game-kpi" id="kpi-nki"><span data-i18n="game_kpi_nki">NKI (Mio. €)</span><strong data-game-kpi="nki">–</strong></div>
+        <div class="game-kpi" id="kpi-bcr"><span data-i18n="game_kpi_bcr">BCR (Quotient)</span><strong data-game-kpi="bcr">–</strong></div>
+        <div class="game-kpi" id="kpi-min-dscr"><span data-i18n="game_kpi_min_dscr">Min-DSCR</span><strong data-game-kpi="min_dscr">–</strong></div>
+        <div class="game-kpi" id="kpi-tco-diff"><span data-i18n="game_kpi_tco_diff">TCO-Differenz diskontiert (Mio. €)</span><strong data-game-kpi="tco_diff">–</strong></div>
+        <div class="game-kpi" id="kpi-funding-gap"><span data-i18n="game_kpi_funding_gap">Förderbedarf (%)</span><strong data-game-kpi="funding_gap">–</strong></div>
+        <div class="game-kpi" id="kpi-fnpv"><span data-i18n="game_kpi_fnpv">FNPV(C) @ 4 % (Mio. €)</span><strong data-game-kpi="fnpv">–</strong></div>
+        <div class="game-kpi" id="kpi-capex"><span data-i18n="game_kpi_capex">Brutto-CAPEX (Mio. €)</span><strong data-game-kpi="capex">–</strong></div>
+        <div class="game-kpi" id="kpi-served"><span data-i18n="game_kpi_served">Bedient / Spill (LKW/Tag)</span><strong data-game-kpi="served">–</strong></div>
       </div>
-      <p class="game-status" id="gameParetoStatus"></p>
-    </section>
 
-    <section class="game-panel">
-      <h2 data-i18n="game_saved_heading">Gespeicherte Runs (localStorage) &amp; Export</h2>
-      <div class="game-row">
-        <button type="button" class="game-btn" id="gameSaveRun" data-i18n="game_save_run">Run speichern</button>
-        <button type="button" class="game-btn" id="gameExportJson" data-i18n="game_export_json">JSON-Export anzeigen</button>
-        <button type="button" class="game-btn" id="gameCopyReplay" data-i18n="game_copy_replay">Replay-Link kopieren</button>
-        <button type="button" class="game-btn" id="gameClearRuns" data-i18n="game_clear_runs">Gespeicherte Runs löschen</button>
-      </div>
-      <p class="game-status" id="gameSavedStatus"></p>
-      <div id="gameSavedRuns"></div>
-      <textarea id="gameExportArea" readonly style="width:100%;min-height:90px;margin-top:8px;font-family:monospace;font-size:11px"></textarea>
+      <section class="game-panel" id="gameRound" data-game-round-index="0">
+        <div class="game-row">
+          <h2 id="gameRoundTitle" data-i18n="game_round_heading">Runde</h2>
+          <span id="gameRoundCounter" class="game-status"></span>
+        </div>
+        <div class="game-row">
+          <label><input type="checkbox" id="gameAssistToggle" checked /> <span data-i18n="game_assist_label">KI-Assistenz (1-Schritt-Lookahead &amp; Pareto-Tags)</span></label>
+        </div>
+        <div class="game-options" id="gameOptions"></div>
+        <div class="game-deltas" id="gameDeltas"></div>
+      </section>
+
+      <section class="game-panel">
+        <h2 data-i18n="game_compare_heading">Zeitreise &amp; Branch-Vergleich (Run A vs. Run B)</h2>
+        <div class="game-history" id="gameHistory"></div>
+        <div class="game-compare" data-game-compare id="gameCompare">
+          <div class="game-branch" data-game-branch="A" id="gameBranchA"></div>
+          <div class="game-branch" data-game-branch="B" id="gameBranchB"></div>
+          <div class="game-branch-delta" data-game-compare-delta="nki" id="gameCompareDeltaNki"></div>
+        </div>
+      </section>
+
+      <section class="game-panel">
+        <h2 data-i18n="game_best_heading">KI-Best-Runs aus data/game_pareto.json</h2>
+        <div class="game-row">
+          <button type="button" class="game-btn" data-game-best="nki" data-i18n="game_best_nki">Bester NKI</button>
+          <button type="button" class="game-btn" data-game-best="funding_gap" data-i18n="game_best_funding">Geringster Förderbedarf</button>
+          <button type="button" class="game-btn" data-game-best="dscr" data-i18n="game_best_dscr">Höchster Min-DSCR</button>
+          <button type="button" class="game-btn" id="gameReset" data-i18n="game_reset">Zurücksetzen</button>
+        </div>
+        <p class="game-status" id="gameParetoStatus"></p>
+      </section>
+
+      <section class="game-panel">
+        <h2 data-i18n="game_saved_heading">Gespeicherte Runs (localStorage) &amp; Export</h2>
+        <div class="game-row">
+          <button type="button" class="game-btn" id="gameSaveRun" data-i18n="game_save_run">Run speichern</button>
+          <button type="button" class="game-btn" id="gameExportJson" data-i18n="game_export_json">JSON-Export anzeigen</button>
+          <button type="button" class="game-btn" id="gameCopyReplay" data-i18n="game_copy_replay">Replay-Link kopieren</button>
+          <button type="button" class="game-btn" id="gameClearRuns" data-i18n="game_clear_runs">Gespeicherte Runs löschen</button>
+        </div>
+        <p class="game-status" id="gameSavedStatus"></p>
+        <div id="gameSavedRuns"></div>
+        <textarea id="gameExportArea" readonly style="width:100%;min-height:90px;margin-top:8px;font-family:monospace;font-size:11px"></textarea>
+      </section>
     </section>
 
     <p class="game-status" id="gameStatus" data-i18n="game_footer_note">Selbsttest- und Reproduktionsnachweis (externes Review ausstehend) · keine Rechts- oder Anlageberatung.</p>
