@@ -1024,31 +1024,67 @@ test('chart_series_export_is_deterministic_and_matches_core', () => {
   const cs = readJson('data/chart_series.json');
   const cr = costModel.computed_results;
   const prov = cs.provenance;
-  assert.equal(cs.schema_version, '1.0');
-  assert.equal(cs.seed, 20261225);
-  assert.equal(cs.seed_lock, true);
-  assert.equal(prov.schema_version, cs.schema_version);
-  assert.equal(prov.uncertainty_summary_sha256, costModel.computed_results.chart_provenance.uncertainty_summary_sha256);
-  assert.equal(prov.git_commit_sha, costModel.computed_results.chart_provenance.commit_sha);
-  assert.ok(prov.power_umd_sha256 && prov.power_umd_sha256.length === 64);
-  // Kanonische Sortierung
+  assert.equal(cs.schema_version, '1.3.1');
+  assert.deepEqual(Object.keys(cs).sort(), ['model_evolution', 'modulation_series', 'provenance', 'schema_version']);
+  assert.equal(prov.mc_seed, 20261225);
+  assert.equal(prov.discount_rate_base, 0.018);
+  assert.equal(prov.git_commit, costModel.computed_results.chart_provenance.commit_sha);
+  assert.match(prov.git_commit, /^[0-9a-f]{7,40}$/);
+  assert.match(prov.generated_at_utc, /^\d{4}-\d{2}-\d{2}T/);
+  assert.ok(prov.umd_sha256 && prov.umd_sha256.length === 64);
+  assert.ok(Array.isArray(prov.sources) && prov.sources.length >= 1);
   assert.equal(JSON.stringify(cs), JSON.stringify(Object.keys(cs).sort().reduce((o, k) => { o[k] = cs[k]; return o; }, {})));
-  // Kernserien gegen computed_results / economics
-  const cap = cs.capacity_spill_waterfall;
-  approx(cap.served_lkw_per_day, cr.p1_reference_default.served_lkw_per_day, 1e-6);
-  approx(cap.spilled_lkw_per_day, cr.p1_reference_default.spilled_lkw_per_day, 1e-6);
-  approx(cap.requested_lkw_per_day, 10850, 1e-6);
-  approx(cs.nki_bcr_bridge.snapshots.find((s) => s.id === 'current_p0_3').gross_nki, cr.p1_reference_default.nki_pv_60_mio_eur, 0.05);
-  approx(cs.energy_opex_ledger.base.energy_cost_mio_eur_per_year, 160.67, 0.02);
-  approx(cs.energy_opex_ledger.base.opex_mio_eur_per_year, cr.p1_reference_default.annual_opex_mio_eur, 0.05);
-  assert.equal(cs.energy_opex_ledger.pv_energy_value.line_class, 'private_revenue_or_transfer');
-  assert.equal(cs.energy_opex_ledger.pv_energy_value.included_in_welfare_core, false);
-  const m = cs.mc_honest_bands;
+  // model_evolution: exactly one canonical stage matching computed_results
+  const canonical = cs.model_evolution.filter((s) => s.is_canonical === true);
+  assert.equal(canonical.length, 1);
+  approx(canonical[0].metrics.nki_mio_eur, cr.p1_reference_default.nki_pv_60_mio_eur, 0.1);
+  approx(canonical[0].metrics.bcr, cr.p1_reference_default.bcr, 0.002);
+  approx(canonical[0].metrics.min_dscr, cr.financial_reference.base_honest.financial.minDscr, 0.001);
+  approx(canonical[0].metrics.tco_diff_discounted_mio_eur, cr.p1_reference_default.tco_advantage_discounted_mio_eur, 0.1);
+  approx(canonical[0].metrics.funding_gap_pct, 100, 0.01);
+  assert.ok(cs.model_evolution.length >= 6);
+  for (const stage of cs.model_evolution) {
+    for (const k of ['nki_mio_eur', 'bcr', 'min_dscr', 'tco_diff_discounted_mio_eur', 'funding_gap_pct']) {
+      assert.ok(Number.isFinite(stage.metrics[k]), `${stage.stage_id}.${k}`);
+    }
+    assert.ok(stage.label_key && stage.delta_description_key);
+  }
+  // modulation_series: all required categories and finite numeric values
+  const cats = new Set(cs.modulation_series.map((s) => s.category));
+  for (const c of ['energy_price', 'discount_rate', 'traffic_coupling', 'monte_carlo', 'dem_profile', 'highway_damping']) assert.ok(cats.has(c), c);
+  for (const s of cs.modulation_series) {
+    assert.ok(s.series_id && s.x_param && s.x_unit && Array.isArray(s.y_metrics) && s.y_metrics.length >= 1);
+    assert.ok(s.points.length >= 2);
+    for (const p of s.points) {
+      assert.ok(typeof p.x === 'number' || typeof p.x === 'string');
+      for (const v of Object.values(p.values)) assert.ok(Number.isFinite(v), `${s.series_id} value`);
+      if (p.ci_low) for (const v of Object.values(p.ci_low)) assert.ok(Number.isFinite(v));
+      if (p.ci_high) for (const v of Object.values(p.ci_high)) assert.ok(Number.isFinite(v));
+    }
+  }
+  const ep = cs.modulation_series.find((s) => s.series_id === 'energy_price_modulation');
+  assert.deepEqual(ep.points.map((p) => p.x), [0.06, 0.08, 0.10, 0.12, 0.14]);
+  approx(ep.points[4].values.energy_cost_mio_eur, 160.67, 0.02);
+  approx(ep.points[4].values.opex_mio_eur, cr.p1_reference_default.annual_opex_mio_eur, 0.05);
+  const dr = cs.modulation_series.find((s) => s.series_id === 'discount_rate_modulation');
+  assert.deepEqual(dr.points.map((p) => p.x), [0.018, 0.024, 0.030]);
+  const tc = cs.modulation_series.find((s) => s.series_id === 'traffic_coupling_states');
+  const coupled = tc.points.find((p) => p.x === 'coupled_served_5760').values;
+  approx(coupled.served_lkw_per_day, cr.p1_reference_default.served_lkw_per_day, 1e-6);
+  approx(coupled.spilled_lkw_per_day, cr.p1_reference_default.spilled_lkw_per_day, 1e-6);
+  assert.ok(tc.points.some((p) => p.flag === 'uncoupled_stub'));
+  const mcq = cs.modulation_series.find((s) => s.series_id === 'mc_quantiles');
   const u = readJson('data/uncertainty_summary.json').scenarios.honest_all_on.metrics;
-  approx(m.nki_pv_60_mio_eur.p50, u.nki_pv_60_mio_eur.p50, 1e-9);
-  approx(m.nki_without_external_costs.p50, u.nki_without_external_costs.p50, 1e-9);
-  assert.ok(m.nki_without_external_costs.p50 < m.nki_pv_60_mio_eur.p50);
-  for (const k of ['p05', 'p25', 'p50', 'p75', 'p95']) assert.ok(Number.isFinite(m.nki_pv_60_mio_eur[k]));
+  const p50 = mcq.points.find((p) => p.x === 50).values;
+  approx(p50.honest_all_on_nki_with_external_mio_eur, u.nki_pv_60_mio_eur.p50, 1e-9);
+  approx(p50.honest_all_on_nki_without_external_mio_eur, u.nki_without_external_costs.p50, 1e-9);
+  const dem = cs.modulation_series.find((s) => s.series_id === 'dem_profile_summary');
+  assert.equal(dem.points.length, 3);
+  assert.ok(dem.points.every((p) => p.flag === 'h2_exceeded'));
+  const hw = cs.modulation_series.find((s) => s.series_id === 'highway_damping_ledger');
+  assert.equal(hw.points.length, 18);
+  assert.equal(hw.points.filter((p) => p.flag === 'heuristic_api').length, 9);
+  assert.equal(hw.points.filter((p) => p.flag === 'model_extrapolation').length, 9);
 });
 
 test('route_variants_flag_unverified_h2_and_length_delta', () => {
@@ -1116,7 +1152,7 @@ test('v13_b1_geometry_baselines_and_highway_coverage_ledger', () => {
   for (const h of hw) {
     assert.ok(h.coverage_source && h.coverage_source.trim().length > 0, `${h.id}: coverage_source fehlt`);
     assert.ok(['heuristic_api_mapping', 'model_extrapolation'].includes(h.coverage_mode), `${h.id}: coverage_mode`);
-    assert.deepEqual(h.damping_sensitivity_band_pct, [-15, 15]);
+    assert.deepEqual(h.damping_sensitivity_band_pct, h.coverage_mode === 'heuristic_api_mapping' ? [-10, 10] : [-15, 15]);
   }
   assert.equal(hw.filter((h) => h.coverage_mode === 'heuristic_api_mapping').length, 9);
   assert.equal(hw.filter((h) => h.coverage_mode === 'model_extrapolation').length, 9);
@@ -1124,6 +1160,8 @@ test('v13_b1_geometry_baselines_and_highway_coverage_ledger', () => {
   const res = runStage(5);
   assert.equal(res.live_damping_semantics.heuristic_api_mapped_corridors, 9);
   assert.equal(res.live_damping_semantics.model_extrapolated_corridors, 9);
+  assert.deepEqual(res.live_damping_semantics.heuristic_band_pct, [-10, 10]);
+  assert.deepEqual(res.live_damping_semantics.extrapolation_band_pct, [-15, 15]);
   assert.deepEqual(res.live_damping_semantics.sensitivity_band_pct, [-15, 15]);
   assert.deepEqual(res.live_damping_semantics.kpi_sensitivity_band_pct, [-15, 15]);
 });

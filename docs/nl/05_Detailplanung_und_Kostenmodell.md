@@ -6,7 +6,7 @@
 
 | Referentie | Kernwaarde | Source-ID | Betekenis voor het project |
 |---|---|---|---|
-| TSB & TSB Cargo (magnetbahn.de) | 150 km/h reguliere exploitatie, 181 km/h record (Chengdu 2024), 10 % helling, 45 m minimale radius, 180 containers/h en richting in 20-s-interval, 3,3 vs. 4,2 kWh/km, onderhoud 0,27 vs. 0,87 €/km | `src_01` | Technische haalbaarheid van de hybride varianten B zonder basistunnel; OPEX-voordeel |
+| TSB & TSB Cargo (magnetbahn.de) | 150 km/h reguliere exploitatie, 181 km/h record (Chengdu 2024), 10 % helling, 45 m minimale radius, 180 containers/h en richting in 20-s-interval, 3,3 vs. 4,2 kWh/km, onderhoud 0,27 vs. 0,87 €/km | `src_01` | Technische haalbaarheid van de hybride varianten B met open tunnelbehoefte (H2 niet gevalideerd); OPEX-voordeel |
 | TSB Nürnberg (stad Neurenberg) | Bauernfeindstraße–Klinikum Süd: 71,1 mln. € evenementgeval of 63,8 mln. € reguliere exploitatie vs. 68,1 mln. € tram, LOI 2024, **afwijzing april 2026 wegens gering nut** | `src_02` | Aantoont: TSB als stedelijk eilandsysteem faalt – kernthese „intermodale langeafstands-goederenbackbone" |
 | TSB Spandau (Senaatsadministratie Berlijn, dossierinzage feb./okt. 2026) | 592,1–888,1 mln. € kostenraming in dichte bestaande bebouwing, geen neutrale haalbaarheidsstudie | `src_03` | Kritisch tegenwicht: kostenrisico in dichte bestaande bebouwing, 46–68 mln. €/km (592,1–888,1 mln. € op ~13 km; 19 mln. €/km verworpen) |
 | NBS Dresde–Praag (rapport federale regering 12.05.2026; DIE GÜTERBAHNEN 21.05.2026) | 5,6 mld. € basis, 8,0 mld. € risicomaximumprognose; ongeveer 30 km Ertsgebergte-basistunnel; bouwstart dec. 2032, ingebruikname tunnel dec. 2044 | `src_04`, `src_04b` | Spoorreferentie voor P1 C: hoge CAPEX, ca. 12 jaar bouwtijd |
@@ -28,17 +28,17 @@ Alle varianten zijn in `data/route_variants.json` vastgelegd met coördinaten, C
 | Variant | Lengte | max. helling | Radius | Tunnel | CAPEX basis (bandbreedte) | Bouwtijd | Planologisch-juridische beoordeling |
 |---|---|---|---|---|---|---|---|
 | **A · Bundeling autosnelweg A17/D8** | 150 km | 4,0 % | 250 m | 0 km | 3.675 mln. € (3.240–4.110) | 3,5 jaar | Bundeling, geringste ingrijpingsrisico, DE/CZ-afstemming |
-| **B · Ertsgebergte-directe oversteek** | 132 km | 9,8 % | 45 m | 0 km | 4.013 mln. € (3.540–4.485) | 4,5 jaar | Nieuw tracé, MER/natuurbescherming, benut 10 % helling |
+| **B · Ertsgebergte-directe oversteek** | 162,955 km | 27,247 % | 45 m (Ziel) | offen | 4883.1 Mio. € (4308.1–5458.1) | 4,5 J. | DEM-helling > 10 % (aanname 10 % weerlegd); nieuw tracé vereist |
 | **C · NBS Ertsgebergte-basistunnel** | 131 km | 2,5 % | 3.000 m | ongeveer 30 km | 6.800 mln. € (5.600–8.000) | 12 jaar | Spoorreferentie, bouwstart vanaf 2032, planningsstatus open |
 
-De TSB-varianten A/B kosten inclusief twee grote knooppunten (basis 150 mln. €/knooppunt, `src_11`, [Modelaanname]) en 22,5 mln. €/km (`src_12`, [Modelaanname], bandbreedte 20–25 mln. €/km) circa 3,7–4,0 mld. € – duidelijk onder de spoorreferentie C (5,6–8,0 mld. €), maar met andere risicoprofielen. Met 25 % risicobuffer (`src_13`, [Modelaanname]) ligt P1 A op 4.593,75 mln. €.
+TSB-varianten A kosten inclusief grote knooppunten (150 mln. €/knooppunt, `src_11`, `[Modelaanname]`) en 22,5 mln. €/km (`src_12`, bandbreedte 20–25 mln. €/km) 3.675–6.795 mln. €. De EU-DEM 25 m-profielen weerleggen de aanname van 10 % helling van varianten B; hun CAPEX is berekend op DEM-lengte (P1-B 4.883,1; P2-B 8.000,0; P3-B 4.956,9 mln. €) en de tracés moeten opnieuw worden ontworpen. Met 25 % risicobuffer (`src_13`) is P1 A 4.593,75 mln. €.
 
 ### P2: Neurenberg (Feucht/GVZ) – Pilsen – Praag
 
 | Variant | Lengte | max. helling | CAPEX basis (bandbreedte) | Bouwtijd | Beoordeling |
 |---|---|---|---|---|---|
 | **A · A6/D5-bundeling** | 282 km | 4,5 % | 6.795 mln. € (6.000–7.590) | 5,0 jaar | Drie knooppunten incl. Pilsen, robuuste bundeling |
-| **B · Boven-Palts-Bohemerwoud-verkorting** | 254 km | 9,9 % | 7.594 mln. € (6.710–8.478) | 5,5 jaar | ca. 28 km korter, maar FFH-/natuurbeschermingsrisico en +25 % CAPEX/km |
+| **B · Boven-Palts-Bohemerwoud-verkorting** | 268,446 km | 12,691 % | 8000.0 Mio. € (7068.9–8931.0) | 4,5 J. | DEM-helling > 10 % (aanname 10 % weerlegd); nieuw tracé vereist |
 | **C · NBS/ABS Neurenberg–Praag (spoor)** | 295 km | 2,0 % | 11.000 mln. € (9.500–12.500) | 12 jaar | Duur en traag; planningsstatus niet gegarandeerd (`src_05`, `src_04`) |
 
 ### P3: Neurenberg – Heilbronn – Stuttgart (Kornwestheim)
@@ -46,10 +46,10 @@ De TSB-varianten A/B kosten inclusief twee grote knooppunten (basis 150 mln. €
 | Variant | Lengte | max. helling | CAPEX basis (bandbreedte) | Bouwtijd | Beoordeling |
 |---|---|---|---|---|---|
 | **A · A6/A81-bundeling** | 205 km | 4,5 % | 4.913 mln. € (4.340–5.485) | 4,0 jaar | Eenvoudigste planning, synergie met autosnelweg |
-| **B · Direct tracé Frankenhöhe** | 184 km | 9,7 % | 5.475 mln. € (4.840–6.110) | 4,5 jaar | ca. 21 km korter, nieuw tracé in gevoelig landschap |
+| **B · Direct tracé Frankenhöhe** | 165,577 km | 15,037 % | 4956.9 Mio. € (4382.0–5531.8) | 4,5 J. | DEM-helling > 10 % (aanname 10 % weerlegd); nieuw tracé vereist |
 | **C · 6-strooks uitbouw van de autosnelweg + spooruitbouw** | 205 km | 4,5 % | 3.000 mln. € (2.400–3.600) | 9 jaar | Goedkoper in CAPEX, maar langdurige bouwplaatsen, rebound en hoge instandhoudingskosten |
 
-**Planologische indeling:** Variant A volgt het Bundelingsprincipe en is planologisch het snelst en het minst conflictgevoelig, maar kost door omwegen lengte. Variant B benut de TSB-specifieke 10 % helling en 45 m radius voor directe trajecten zonder basistunnel, maar moet daarvoor MER- en natuurbeschermingsprocedures in gevoelige middelgebergten doorstaan. Variant C is de conventionele referentie en dient als benchmark – niet als TSB-alternatief.
+**Planologische indeling:** Variant A volgt het Bundelingsprincipe en is planologisch het snelst en het minst conflictgevoelig, maar kost door omwegen lengte. Variant B benut de TSB-specifieke 10 % helling en 45 m radius voor directe trajecten met open tunnelbehoefte (H2 niet gevalideerd), maar moet daarvoor MER- en natuurbeschermingsprocedures in gevoelige middelgebergten doorstaan. Variant C is de conventionele referentie en dient als benchmark – niet als TSB-alternatief.
 
 ## 3. CAPEX-raming
 
@@ -63,7 +63,7 @@ De TSB-varianten A/B kosten inclusief twee grote knooppunten (basis 150 mln. €
 
 | Corridor | Lengte | Knooppunten | CAPEX basis | Bandbreedte | incl. 25 % risicobuffer | OPEX p.j. (2,2 %) | TCO 60 jaar |
 |---|---|---|---|---|---|---|---|
-| P1 Dresde–Praag (A) | 150 km | 2 | 3.675,0 mln. € | 3.240–4.110 | 4.593,75 mln. € | 80,8 mln. € | 8.526,0 mln. € |
+| P1 Dresde–Praag (A) | 150 km | 2 | 3.675,0 Mio. € | 3.240–4.110 | 4.593,75 Mio. € | 241,5 Mio. € | 20.094,9 Mio. € |
 | P2 Neurenberg–Pilsen–Praag (A) | 282 km | 3 | 6.795,0 mln. € | 6.000–7.590 | 8.493,8 mln. € | 149,5 mln. € | 15.764,4 mln. € |
 | P3 Neurenberg–Stuttgart (A) | 205 km | 2 | 4.912,5 mln. € | 4.340–5.485 | 6.140,6 mln. € | 108,1 mln. € | 11.397,0 mln. € |
 | Boheemse ruit Z1 | 1.120 km | 5 | 29.730,0 mln. € | 26.360–33.100 | 37.162,5 mln. € | 654,1 mln. € | 68.973,6 mln. € |
@@ -71,71 +71,72 @@ De TSB-varianten A/B kosten inclusief twee grote knooppunten (basis 150 mln. €
 
 *Opmerking:* De EU-volledige uitbouw somt alle pilottracés, ruiteomtrekken en dwarsverbindingen (netwerkkengetal 21.810 km) en is daarom een **bovengrens**, geen opgeschoonde unieke tracélengte. De Boheemse ruit bevat overlappingen met P1/P2/P3. Alle waarden in `data/cost_model.json` (`source_ids` per positie).
 
-## 4. OPEX, TCO (60 jaar) en sensitiviteit
+## 4. OPEX, TCO (60 years) and sensitivity
 
-- **TSB-OPEX:** 2,2 % van de CAPEX per jaar (onderhoud 0,8 %, energie/exploitatie 0,9 %, verzekering/overhead 0,5 %; `src_14`, [Modelaanname]). Door de contactloze rijwijze, automatisering en lange levensduur ligt de lopende inspanning duidelijk onder weg-/spoorreferenties (referentie 4,5 % per jaar, [Modelaanname]).
-- **TCO 60 jaar (verdisconteerd 1,8 %):** `CAPEX + OPEX × PV-factor 36,51`; P1 A: 3.675 + 80,85 × 36,51 = **6.627 mln. €** vs spoor 6.800 + 306 × 36,51 = **17.971 mln. €** → verdisconteerd TCO-voordeel **+11,3 mld. €** (niet-verdisconteerd 8.526 vs 25.160 mln. € = +16,6 mld. €). Symmetrische OPEX-gevoeligheid (2,2 % vs 2,2 % p.a., 60 jaar): **+7,25 mld. €** (verdisconteerd +5,63 mld. €).
-- **Kapitaaldienst:** De lange levensduur (60–80 jaar) verlaagt de jaarlijkse kapitaaldienst; de Berlijnse kostenraming (`src_03`) en het Neurenbergse debacle (`src_02`) tonen echter dat deze voordelen alleen bij geschikte tracékeuze (langeafstandscorridors in plaats van stedelijke eilandlijnen) en robuuste kostensturing kunnen worden gerealiseerd.
+- **TSB OPEX:** 2.2 % of gross CAPEX p.a. for maintenance/operation/overhead (`src_14`, `[Model assumption]`) **plus operating electricity**. Annual demand is 1,147.6 GWh (traction 3.3 kWh/km + 15 % auxiliary) at €0.14/kWh = **€160.7m/year** (sensitivity €0.06/kWh: €68.9m/year). Total P1 base OPEX: **€241.5m/year**. PV revenues are private revenues and are not added to NKI as social benefit.
+- **TCO 60 years (discounted at 1.8 %, incl. one initial fleet €300m and re-CAPEX years 20/40/30):** TSB base **€13,758.3m** vs. rail (NBS base €5,600m) **€14,799.8m** → discounted difference **+€1,041.4m** (≈ +€1.0bn; undiscounted €20,094.9 vs €20,720.0m = +€625.1m). Symmetric OPEX sensitivity (2.2 % vs 2.2 % p.a.): **+€2,537.0m** undiscounted (+€2,204.7m discounted). Passenger rail benefits are excluded.
+- **Capital service:** Long service life (60–80 years) lowers annual capital service; urban cost risks (`src_03`) and the Nuremberg cancellation (`src_02`) limit viability to long-distance corridors.
 
-**Sensitiviteit (P1-referentie, rekenmachine in het paper):**
+**Sensitivity (P1 reference, paper calculator):**
 
-| Stuurvariabele | Bandbreedte | Effect (voorbeelden) |
+| Parameter | Range | Effect (examples) |
 |---|---|---|
-| Bouwkosten TSB | 18–35 mln. €/km | Terugverdientijd 36,5 jaar (18 €/km) tot 213,4 jaar (35 €/km) bij 26 ct/km tracéprijs |
-| Verleggingsquote | 20–85 % | Netto contante waarde (BCR) −4.630 mln. € (20 %) tot +1.858 mln. € (85 %) |
-| CO₂-prijs | 150–400 €/t | Netto contante waarde (BCR) −1.885 mln. € (150 €/t) tot +1.858 mln. € (400 €/t) |
-| Tol-/tracéprijs | 15–50 ct/km | Terugverdientijd 800 jaar (15 ct/km) tot 18 jaar (50 ct/km) |
+| TSB construction cost | €18–35m/km | not amortisable at 26 ct/km slot (OPEX > revenue) |
+| Modal shift | 20–85 % | NKI NPV −€7,787.0m (20 %) to −€8,782.7m (85 %, capacity cap) |
+| CO₂ price | €150–400/t | NKI NPV −€9,974.9m (€150/t) to −€7,987.8m (€400/t) |
+| Toll/route price | 15–50 ct/km | not amortisable (OPEX > revenue across 15–50 ct/km) |
 
-## 5. Maatschappelijk-economische waardering: Baten-kostenratio (BCR)
+## 5. Socio-economic assessment (NKI/BCR)
 
-De rekenmachine in het paper waardeert de P1-referentiecorridor over 60 jaar met een disconteringsvoet van 1,8 % (`src_17`, [Modelaanname]):
+The paper calculator values P1 over 60 years at a 1.8 % discount rate (`src_17`, `[Model assumption]`):
 
-- **Ritten/jaar:** 15.500 vrachtwagens/dag × 350 dagen × 70 % verlegging = 3.797.500 ritten.
-- **CO₂-besparing:** 0,72 kg CO₂ per vrachtwagen-km × 150 km × 3.797.500 = **410.130 t CO₂/jaar**; bij 300 €/t (`src_08`) komt dat overeen met 123,0 mln. €/jaar.
-- **Externe kosten (zonder CO₂):** 0,12 €/vrachtwagen-km voor ongevals-, file-, geluids- en slijtagekosten (`src_17`, [Modelaanname]) → 68,4 mln. €/jaar.
-- **Jaarlijkse BCR-baten:** 191,4 mln. €; contante waarde over 60 jaar (factor 36,51): 6.986 mln. €.
-- **Contante waarde van de kosten:** CAPEX 3.675 + OPEX 80,85 × 36,51 = 6.626 mln. €.
-- **NKI-contantewaarde (gescheiden van BCR):** **+360,6 mln. €** in de basis; dimensieloze **BCR** is **1,054** (baten/kosten). Met 25 % risicobuffer (uniform op basis-CAPEX incl. knooppunten = 4.593,75 mln. €) wordt NKI negatief (−1.296,0 mln. €, BCR 0,844). **Eerlijke modus:** rebound 10 % → −338 mln. €; fase-9-aftrek incl. rebound (13,36 %) → −573 mln. €; bouwtijd 3,5 jaar → +240,4 mln. €; gecombineerd → −644,4 mln. €.
-- **FRP-indeling:** De Autobahn GmbH plant voor 2025–2029 circa 60 % van haar totale behoefte voor louter instandhouding in; de instandhoudingsbehoefte groeit met +69 % ten opzichte van 2021–2025 (`src_06`). De vergelijking met de weg moet daarom langetermijnpaden voor instandhouding en externaliteiten meenemen, niet alleen de eerste investeringen.
+- **Trips/year:** capacity cap 5,760 trucks/day × 350 days = 2,016,000 trips (requested 10,850; spill 5,090 trucks/day).
+- **CO₂ savings:** 0.72 kg CO₂ per truck-km × 150 km × 2,016,000 = **217,728 t CO₂/year**; at €300/t (`src_08`) = €65.3m/year.
+- **External costs (excl. CO₂):** €0.12/truck-km (`src_17`, `[Model assumption]`) → €36.3m/year.
+- **Annual NKI benefit:** €101.6m; present value over 60 years (factor 36.51): €3,709.4m.
+- **Present value of costs:** gross CAPEX €3,675m + OPEX €241.5m × 36.51 = €12,492.0m.
+- **NKI NPV (separate from BCR):** **−€8,782.7m** in the base scenario; dimensionless **BCR 0.297**. Without external costs: −€10,107.4m / BCR 0.191. With 25 % risk buffer (€4,593.75m): −€10,439.3m / BCR 0.262. **Honest mode:** 10 % rebound and stage-9 deduction (13.36 %) remain at −€8,782.7m due to the capacity cap; construction 3.5 yrs → −€8,426.4m (BCR 0.294; without external costs −€9,682.1m / 0.189); ramp-up → −€8,296.9m.
+- **FRP context:** about 60 % of 2025–2029 total needs are pure maintenance; maintenance needs grow by +69 % (`src_06`).
 
-**Monte-Carlo-duiding (M1, N = 10.000, seed 20261225):** De puntwaarde +360,6 mln. € (BCR 1,054) ligt aan de bovenrand van de eigen verdeling. Basis: NKI p10 −3.278, p50 −1.126, p90 +828 mln. €; P(NKI > 0) = 23,4 %; mediane terugverdientijd 66,6 jaar; mediane CAPEX 24,69 mln. €/km. Met 25 % risicobuffer: P(NKI > 0) = 4,3 %; alle multi-utility-opties: 34,7 % (met buffer 7,4 %). Als geïsoleerd goederenproject is NKI negatief in de meeste modelwerelden; haalbaarheid hangt af van sectorkoppeling (energiepot/HVDC), bundeling en gefaseerde pilotstart (Pakket 0). Verdisconteerde TCO (1,8 %): TSB 6.627 vs spoor 17.971 mln. € = +11,3 mld. €; symmetrische OPEX-gevoeligheid 2,2 % vs 2,2 % p.a. = +7,25 mld. €. Reizigersbaten van de NBS Dresden–Praag zijn niet inbegrepen.
+**Monte Carlo interpretation (M1, N = 10,000, seed 20261225):** base p10/p50/p90 **−€16,541.4 / −€11,381.5 / −€8,190.7m**, median BCR 0.208, P(NKI > 0) = **0.0 %**, distribution locked in 100 %; median CAPEX €36.17m/km. `honest_all_on` P50 **−€11,160.7m** (BCR 0.200; without external costs −€12,223.5m / 0.123), P(NKI > 0) = 0.0 %, distribution locked in 100 %. Viability depends on grants/de-risking, sector coupling, bundling and a staged pilot start (Package 0).
 
-### 5.2 NKI/BCR-scheiding, eerlijke modus en risicobuffer (Golf B)
+### 5.2 NKI/BCR separation, honest mode and risk buffer (Wave B)
 
-| Kengetal (P1, basis) | Bruto referentie | Rebound 10 % | Fase-9-aftrek 13,36 % | Bouwtijd 3,5 jr | Gecombineerd |
+| Metric (P1, base) | Gross reference | Rebound 10 % | Stage-9 deductions 13.36 % | Construction 3.5 yrs | Combined (deduction + construction) |
 |---|---:|---:|---:|---:|---:|
-| NKI (mln €) | +360,6 | −338,1 | −572,9 | +240,4 | −644,4 |
-| BCR (baten/kosten) | 1,054 | 0,949 | 0,914 | 1,038 | 0,899 |
+| NKI (€m) | −8,782.7 | −8,782.7 | −8,782.7 | −8,426.4 | −8,426.4 |
+| BCR (benefit/cost) | 0.297 | 0.297 | 0.297 | 0.294 | 0.294 |
 
-De eerlijke modus is deterministisch geïmplementeerd in `js/economics.js` en gedekt door `tests/simulation.test.mjs`. TCO gebruikt verdisconteerde waarden (1,8 %): TSB **6.627 mln. €** vs spoor **17.971 mln. €** = **+11,3 mld. €** (niet-verdisconteerd +16,6 mld. €). Symmetrische OPEX-gevoeligheid (2,2 % vs 2,2 % p.a.) geeft **+7,25 mld. €**. Reizigersbaten van de NBS Dresden–Praag zijn niet gewaardeerd in deze goederenrekenmachine. De risicobuffer is uniform **4.593,75 mln. €**.
+The honest mode is deterministic in `js/economics.js` and covered by `tests/simulation.test.mjs`. Discounted TCO (1.8 %): TSB **€13,758.3m** vs. rail **€14,799.8m** = **+€1,041.4m** (undiscounted +€625.1m); symmetric OPEX sensitivity (2.2 % vs 2.2 % p.a.) = **+€2,537.0m** undiscounted (+€2,204.7m discounted). The risk buffer is uniformly **€4,593.75m**.
 
-## 5.1 Bedrijfseconomische financierbaarheid (W1) & SCE-cashflowbrug (W2)
+## 5.1 Business-financial bankability (W1) & SCE cashflow bridge (W2)
 
-**Strict separation of socio-economic and business-financial views:** the socio-economic view appraises ENPV/NKI and BCR at 1.8 % / 3.0 % with shadow prices (CO₂ + external costs); the business-financial view runs the real cashflow waterfall at **4.0 % real** (EC CBA Guide) including taxes, re-CAPEX, debt service, DSCR and funding gap. Capital basis: `netInfraCapex = grossInfraCapex − hvdcCofinancing`; `totalCapex = netInfraCapex + fleetCapex` (P1: 500 units × €0.60m = €300.0m). `debtAmount = totalCapex × debt_share_pct/100` (default 40 %, 30-year annuity at 4.0 %), `grantAmount = totalCapex × grant_share_pct/100` (default 10 %) and `equityAndAnchorAmount = totalCapex − debtAmount − grantAmount`. The 4 construction years follow `construction_curve = [0.20, 0.35, 0.30, 0.15]` (t = 0..3); OPEX, revenue, taxes, reserves and debt service start only in operating year 1 (t = 4); in the honest socio-economic mode OPEX PV is also discounted only from operating start. Re-CAPEX: fleet + control/power electronics (10 % of `grossInfraCapex`) in operating years 20 and 40, stator components (8 %) in year 30; tax 30 % with loss carryforward (straight-line depreciation infrastructure 60 yrs, fleet 20 yrs); decommissioning reserve 0.15 % of `grossInfraCapex` p.a. **DSCR zones:** < 1.00 `breach` (cash trap `distribution_locked = true`, FCFE = 0, `debtServiceShortfallMioEur > 0`); 1.00–1.19 `watch_below_covenant` (neither bankable nor locked); ≥ 1.20 `bankable`. `fundingGapPct` is always a percentage 0–100: `max(0, PV(CAPEX+ReCAPEX) − PV(EBITDA−tax−decommissioning)) / PV(CAPEX) × 100`.
+**Strict separation of socio-economic and business-financial views:** the socio-economic view appraises ENPV/NKI and BCR at 1.8 % / 3.0 % with shadow prices; the business-financial view runs the real cashflow waterfall at **4.0 % real** (EC CBA Guide) with taxes, re-CAPEX, debt service, DSCR and funding gap. Capital basis: `netInfraCapex = grossInfraCapex − hvdcCofinancing`; `totalCapex = netInfraCapex + fleetCapex` (P1: 500 units × €0.60m = €300.0m). Financial OPEX = 2.2 % of gross CAPEX **plus electricity €160.665m/year**. `debtAmount = totalCapex × debt_share_pct/100` (default 40 %, 30-year annuity at 4.0 %), `grantAmount = totalCapex × grant_share_pct/100` (default 10 %), `equityAndAnchorAmount = totalCapex − debtAmount − grantAmount`. Four construction years follow `construction_curve = [0.20, 0.35, 0.30, 0.15]` (t = 0..3); OPEX, revenue, taxes, reserves and debt service start in operating year 1 (t = 4). Re-CAPEX: fleet + control/power electronics (10 % of `grossInfraCapex`) in operating years 20 and 40, stator components (8 %) in year 30; tax 30 % with loss carryforward; decommissioning reserve 0.15 % of `grossInfraCapex` p.a. **DSCR zones:** < 1.00 `breach` (cash trap `distribution_locked = true`, FCFE = 0); 1.00–1.19 `watch_below_covenant`; ≥ 1.20 `bankable`. `fundingGapPct` is bounded 0–100.
 
 | P1 metric (honest unless noted) | Base (no MU) | All-on (PV + HVDC co-financing + fibre) |
 |---|---:|---:|
-| `totalCapex` (€m) / of which fleet | 3,975.0 / 300.0 | 3,675.0 / 300.0 |
-| `debtAmount` (40 % `totalCapex`, €m) | 1,590.0 | 1,470.0 |
-| `grantAmount` (10 % `totalCapex`, €m) | 397.5 | 367.5 |
-| `equityAndAnchorAmount` (remainder, €m) | 1,987.5 | 1,837.5 |
-| Annuity 30 yrs / 4 % (€m/yr) | 91.95 | 85.01 |
-| EBITDA operating year 1 (€m) | 47.466 | 80.016 |
-| Min DSCR (status) | 0.516 (`breach`, locked) | 0.941 (`breach`, locked) |
-| FNPV(C) @ 4 % (€m) | −3,396.566 | −2,457.738 |
-| FIRR (%) | −3.395 | −0.754 |
-| Funding gap (€m / %) | 3,396.566 / 80.101 % | 2,457.738 / 62.124 % |
+| `totalCapex` (€m) / of which fleet | 3,975.0 / 300.0 | 3,890.0 / 300.0 |
+| `debtAmount` (40 % `totalCapex`, €m) | 1,590.0 | 1,556.0 |
+| `grantAmount` (10 % `totalCapex`, €m) | 397.5 | 389.0 |
+| `equityAndAnchorAmount` (remainder, €m) | 1,987.5 | 1,945.0 |
+| Annuity 30 yrs / 4 % (€m/yr) | 91.95 | 89.98 |
+| OPEX operating year 1 (€m) | 241.515 | 246.245 |
+| EBITDA operating year 1 (€m) | −162.891 | −141.671 |
+| Min DSCR (status) | −1.772 (`breach`, locked) | −1.574 (`breach`, locked) |
+| FNPV(C) @ 4 % (€m) | −7,627.311 | −7,143.918 |
+| FIRR (%) | null (all cashflows negative) | null (all cashflows negative) |
+| Funding gap (€m / %) | 7,627.311 / 100.0 % | 7,143.918 / 100.0 % |
 | FCFE operating year 1 (€m) | 0 | 0 |
 
-*Note:* Base gross (without 13.36 % deduction): min DSCR 0.731 (`breach`), FNPV −€2,998.616m, funding gap 70.716 %, FCFE Y1 = 0. All-on gross: min DSCR 1.174 (`watch_below_covenant`), FNPV −€2,084.861m, funding gap 52.699 %, FCFE Y1 = €9.280m. All values `[Model assumption]`, reproduced in `tests/simulation.test.mjs`.
+*Note:* Base and All-on share gross/honest DSCR/FNPV values because the capacity cap lies above demand and the financial model always applies the four-year construction curve. All values `[Model assumption]`, reproduced in `tests/simulation.test.mjs`.
 
 ### 5.1.1 SCE cashflow bridge (W2) and distribution rules
 
-The SCE layer (governance: `docs/03` section 3.1; parameters: `data/cooperative_model.json`; engine: `js/cooperative_model.mjs`; tests: `tests/cooperative_model.test.mjs`) distributes **real cashflows only**, taken from `cashflowLedger` (`js/economics.js#buildCashflowLedger`). The Wave-2 `cost_ledger` (`js/power_core.mjs`) remains the welfare, PV/CAPEX reference and anti-double-counting audit; `transport_benefit` (CO₂/external shadow prices) is locked for any payout. Without `cashflowLedger` the function fails deterministically (no legacy welfare payout mode).
+The SCE layer distributes **real cashflows only** from `cashflowLedger` (`js/economics.js#buildCashflowLedger`). The Wave-2 `cost_ledger` remains a welfare/CAPEX reference; `transport_benefit` (CO₂/external shadow prices) is locked for any payout. Without `cashflowLedger` the function fails deterministically.
 
 | Cashflow line (`cashflowLedger`) | Disposition | Use |
 |---|---|---|
-| `toll_revenue`, `dark_fiber_revenue`, `transport_opex` | `goods_pot_cash` | Goods pot (real net cashflow) |
+| `toll_revenue`, `dark_fiber_revenue`, `transport_opex` | `goods_pot_cash` | Goods pot (real net cashflow, OPEX incl. electricity) |
 | `pv_energy_value`, `hvdc_lease_revenue` | `energy_pot_cash` | Energy pot |
 | `senior_debt_service`, `reserves_and_decomm` | `senior_waterfall_deduction` | Senior deduction before any payout |
 | `transport_benefit` | `excluded_welfare_shadow` | Shadow price – locked for payouts |
@@ -143,36 +144,33 @@ The SCE layer (governance: `docs/03` section 3.1; parameters: `data/cooperative_
 | `shared_corridor_cost_synergy` | `excluded_cost_synergy` | Cost synergy, not distributed |
 | `tsb_capex` | `financing_reference_only` | Financing/collateral reference only |
 
-**Waterfall:** `G_cash = toll_revenue + dark_fiber_revenue + transport_opex`, `E_cash = pv_energy_value + hvdc_lease_revenue`, `SD = senior_debt_service + reserves_and_decomm`, `DSCR = (G_cash + E_cash − tax) / senior_debt_service`. If `DSCR < 1.0` or `G_cash + E_cash <= SD`, `distribution_locked = true` and **all** participant payouts are exactly 0. Otherwise `fcfe_distributable = max(0, cfads − SD)` and the senior deduction is served `goods_first` from the goods pot by default (remainder incl. negative goods cash from the energy pot); alternatively `pro_rata` in proportion to positive pot shares (`debt_service_allocation`). Always `G_dist + E_dist = fcfe_distributable`. Two-stage pool (65 % direct / 35 % network pool), tranche schedule (`T0 1.50 / T1 1.25 / T2 1.00`), transfer reset, SCE voting cap and core cap (10 % T2 in direct energy pot) operate unchanged on `G_dist`/`E_dist`; 100 % FCFE/pool conservation holds. New invariants: `no_welfare_shadow_payout`, `senior_debt_precedence`, `fcfe_conservation`; fault injections `welfare_in_goods_pot` and `payout_under_dscr_breach` must yield `guard.ok = false`.
+**Waterfall:** `G_cash = toll_revenue + dark_fiber_revenue + transport_opex`, `E_cash = pv_energy_value + hvdc_lease_revenue`, `SD = senior_debt_service + reserves_and_decomm`, `DSCR = (G_cash + E_cash − tax) / senior_debt_service`. If `DSCR < 1.0` or `G_cash + E_cash <= SD`, `distribution_locked = true` and all payouts are 0. Two-stage pool (65 % direct / 35 % network pool), tranches (`T0 1.50 / T1 1.25 / T2 1.00`), transfer reset, SCE voting cap and core cap operate unchanged.
 
-**Deterministic evidence (P1 operating-year fixture, bankable):** `G_cash = 126.000`, `E_cash = 29.950`, `SD = 90.000`, DSCR `1.949` (`bankable`), `goods_first`: `G_dist = 36.000`, `E_dist = 29.950`, `fcfe_distributable = €65.950m`; network pool `€23.0825m`; P1 total `44.140104` / ALPS `21.809896` €m, solidarity transfer P1 `−1.722396` / ALPS `+1.722396` €m; 5 % core cap binds in ALPS (excess `0.188667`), 10 %/15 % do not. Counter-check honest all-on cashflow: DSCR 0.941 < 1.0 → `distribution_locked = true`, all payouts 0; gross all-on (watch zone 1.174): `fcfe = €9.279754m` entirely from the energy pot. Mutating `transport_benefit` changes no payout; `pv_energy_value` and `transport_opex` act exactly once in their pot.
+**Deterministic evidence (P1 operating-year fixture, bankable):** `G_cash = 126.000`, `E_cash = 29.950`, `SD = 90.000`, DSCR `1.949` (`bankable`), `G_dist = 36.000`, `E_dist = 29.950`, `fcfe_distributable = €65.950m`; network pool `€23.0825m`; P1 total `44.140104` / ALPS `21.809896`. Counter-check honest all-on cashflow: DSCR −1.832 < 1.0 → `distribution_locked = true`, all payouts 0; gross all-on at 106 ct/km (watch zone 1.114): `fcfe = €4.430246m` entirely from the energy pot. Mutating `transport_benefit` changes no payout.
 
-## 5.2 Eigen businesscase Pakket 0 (W4, strikt gescheiden van P1)
+## 5.2 Standalone Package 0 business case (W4, strictly separated from P1)
 
-`data/cost_model.json#baulos0_business_case` is a standalone business case for the Bavarian nucleus (**112.5 km** = 38.0 km 0a north-west + 6.5 km Feucht loop + 68.0 km 0b Regensburg) and does not enter P1 metrics or `computed_results`. Own traffic basis: 8,500 trucks/day (3,200 / 1,300 / 4,000 per section), 350 days, 60 % shift; pilot construction-logistics range `[-2.0; -0.5]` €m/km (mean −1.25 → €21.25m/km), 3 nodes at €150m, fleet 120 × €0.60m = €72.0m; multi-utility: HVDC co-financing €2.0m/km and lease €0.10m/km/yr, PV 1 MWp/km, dark fibre €40,000/km/yr. Deterministic values (`computed`): gross ENPV −€2,253.1m (BCR 0.522), honest (13.36 % + construction) −€2,519.8m (BCR 0.445); honest `totalCapex` €2,687.625m (fleet €72.0m), `debtAmount` €1,075.05m, annuity €62.17m/yr, EBITDA Y1 €18.405m, min DSCR 0.296 (`breach`, locked), FNPV(C) @ 4 % −€2,534.089m, FIRR −5.967 %, funding gap €2,534.089m / 89.908 %; construction-logistics range (€20.5–22.0m/km): honest ENPV −€2,373.3m to −€2,666.4m. **Package 0 is therefore not bankable without grants/de-risking** – exactly what the two-phase refinancing cascade (`data/cooperative_model.json#financing_layer.refinancing_cascade`, `docs/03` section 4) is designed for.
+`data/cost_model.json#baulos0_business_case` is a standalone business case for the Bavarian nucleus (**112.5 km** = 38.0 km 0a north-west + 6.5 km Feucht loop + 68.0 km 0b Regensburg) and does not enter P1 metrics or `computed_results`. Traffic basis: 8,500 trucks/day, 350 days, 60 % shift; pilot construction-logistics range `[-2.0; -0.5]` €m/km (mean −1.25 → €21.25m/km), 3 nodes at €150m, fleet 120 × €0.60m = €72.0m; multi-utility: HVDC co-financing €2.0m/km and lease €0.10m/km/yr, PV 1 MWp/km, dark fibre €40,000/km/yr. Deterministic values (`computed`): gross ENPV **−€6,844.6m** (BCR 0.265), honest (13.36 % + construction) **−€6,882.7m** (BCR 0.227); honest `totalCapex` €2,848.875m (fleet €72.0m), `debtAmount` €1,139.55m, annuity €65.90m/yr, OPEX €172.73m/yr, EBITDA Y1 −€96.785m, min DSCR **−1.469** (`breach`, locked), FNPV(C) @ 4 % **−€5,021.471m**, FIRR null, funding gap €5,021.471m / **100.0 %**; construction-logistics range (€20.5–22.0m/km): honest ENPV −€6,736.1m to −€7,029.2m. **Package 0 is not bankable without grants/de-risking** – the refinancing cascade (`docs/03` section 4) is designed for this.
 
-### 5.2a W5-Bankability-Szenarien (DSCR-Pfad & T2-Reife)
+### 5.2a W5 bankability scenarios (DSCR path & T2 readiness)
 
-W5 adds an explicit sensitivity layer on top of W1–W4. The **W1 reference formula remains unchanged** (`debtAmount = 40 % × totalCapex`; grant share alone changes neither DSCR nor FNPV). For the grant sensitivity, the separate mode `financing_mode = "debt_reducing_grant"` reduces the debt base first (`debtBase = max(0, totalCapex − grantAmount)`, `debtAmount = 40 % × debtBase`); the grant does not change the pre-financing project FNPV/funding gap. **T2 refinancing readiness** is flagged only when `minDscr >= 1.20` and `distribution_locked === false`; the pension-fund target band is `minDscr >= 1.25`.
+W5 adds a sensitivity layer on W1–W4. The W1 reference formula remains unchanged (`debtAmount = 40 % × totalCapex`). In the separate mode `financing_mode = "debt_reducing_grant"`, the grant reduces the debt base first (`debtBase = max(0, totalCapex − grantAmount)`) but does not change FNPV/funding gap. **T2 refinancing readiness** requires `minDscr >= 1.20` and `distribution_locked === false`; pension-fund target band is `minDscr >= 1.25`. With negative EBITDA after electricity costs, no grant/uplift in the tested band reaches DSCR ≥ 1.20; break-even grant is at the 100 % boundary (then debt-free), HVDC lease break-even is €249.6515m/yr (P1 All-on) or €198.5426m/yr (Package 0), Take-or-Pay stays > 300 % (unreachable).
 
-| W5 scenario (P1 All-on honest unless noted) | Min-DSCR (Year 1) | DSCR status | T2 ready | FNPV @ 4 % (Mio. €) | Funding Gap (%) |
+| W5 scenario (P1 All-on honest) | Min DSCR | Status | T2 ready | FNPV @ 4 % (€m) | Funding gap (%) |
 |---|---:|---|---:|---:|---:|
-| Reference (grant 10 %, HFÜ lease 0, Take-or-Pay 0 %) | 0,941 (0,941) | `breach`, locked | no | −2.457,7 | 62,1 % |
-| `grant_share` 10–85 % in W1 mode `contract_base` | 0,941 (unchanged) | `breach`, locked | no | −2.457,7 | 62,1 % |
-| `debt_reducing_grant` 30 % / 50 % / 70 % | 1,345 / 1,883 / 3,138 | `bankable` | yes | −2.457,7 | 62,1 % |
-| HGÜ lease 30 Mio. €/a | 1,169 (1,294) | `watch_below_covenant` | no | −1.916,5 | 48,3 % |
-| HGÜ lease 60 Mio. €/a | 1,416 (1,612) | `bankable` | yes | −1.475,5 | 37,3 % |
-| Take-or-Pay uplift 15 % / 20 % | 1,168 / 1,243 | `watch` / `bankable` | no / yes | −2.094,0 / −1.986,8 | 53,0 % / 50,2 % |
-| Combined: HGÜ lease 30 + Take-or-Pay 15 % | 1,327 | `bankable` | yes | −1.626,9 | 41,1 % |
-| Combined: `debt_reducing_grant` 50 % + lease 30 + Take-or-Pay 15 % | 2,643 | `bankable` | yes | −1.722,1 | 43,5 % |
+| Reference (grant 10 %, HVDC lease 0, ToP 0 %) | −1.574 | `breach`, locked | no | −7,143.9 | 100.0 % |
+| `grant_share` 10–85 % (`contract_base`) | −1.574 (unchanged) | `breach`, locked | no | −7,143.9 | 100.0 % |
+| `debt_reducing_grant` 30 % / 50 % / 70 % | −2.249 / −3.149 / −5.248 | `breach`, locked | no | −7,143.9 | 100.0 % |
+| HVDC lease 30 / 60 €m/yr | −1.241 / −0.908 | `breach`, locked | no | −6,540.6 / −5,620.9 | 100.0 % |
+| Take-or-Pay uplift 15 % / 20 % | −1.443 / −1.400 | `breach`, locked | no | −6,906.7 / −6,827.7 | 100.0 % |
+| Combined: lease 30 + ToP 15 % | −1.110 | `breach`, locked | no | −6,303.4 | 100.0 % |
+| Combined: grant 50 % + lease 30 + ToP 15 % | −2.220 | `breach`, locked | no | −6,303.4 | 100.0 % |
 
-**Break-even thresholds for `Min-DSCR >= 1.20` (bisection):** P1 All-on: grant 21,5624 % (`debt_reducing_grant`), HGÜ lease 33,7789 Mio. €/a, Take-or-Pay uplift 17,1423 %. P1 Basis: grant 56,9820 %, lease 75,9681 Mio. €/a, Take-or-Pay 59,2040 %. **Baulos 0 (112,5 km, honest):** reference Min-DSCR 0,296; `contract_base` grants 10–85 % remain 0,296; `debt_reducing_grant` 70 % = 0,987 (not ready), 85 % = 1,974 (ready), break-even grant 75,3305 %; default HGÜ lease 11,25 Mio. €/a; break-even lease 78,1724 Mio. €/a; break-even Take-or-Pay 147,941 % (not realistic alone); combined `debt_reducing_grant` 70 % + lease 30 + Take-or-Pay 15 % reaches Min-DSCR 2,356 (T2 ready).
+**Break-even thresholds for `Min-DSCR >= 1.20`:** P1 All-on: grant 100 % (boundary, debt-free), HVDC lease €249.6515m/yr, Take-or-Pay unreachable (null). P1 base: grant 100 %, HVDC lease €286.3253m/yr, Take-or-Pay null. Package 0: reference min DSCR −1.469; `debt_reducing_grant` 70 % = −4.896 (not ready), 85 % = −9.791; break-even grant 100 %, lease €198.5426m/yr, Take-or-Pay null. **MC (N = 10,000):** `P(DSCR >= 1.2) = 0.0 %` in all W5 scenarios, distribution locked in 100 %; FNPV P50: `w5_grant_reduces_debt` −€9,791.1m, `w5_hvdc_lease_path` −€8,986.6m, `w5_take_or_pay_floor` −€9,469.7m. **Consequence:** Package 0 remains a grant/pilot corridor; T2 refinancing is not reached without grants/de-risking in any model world.
 
-**MC results (N = 10.000, P1 All-on honest basis variables):** `w5_grant_reduces_debt` (50 %) `P(DSCR >= 1.2) = 70,3 %`, FNPV-P50 −2.929,2 Mio. €; `w5_hvdc_lease_path` (40 Mio. €/a) `P(DSCR >= 1.2) = 44,8 %`, FNPV-P50 −2.174,3 Mio. €; `w5_take_or_pay_floor` (+20 %) `P(DSCR >= 1.2) = 32,0 %`, FNPV-P50 −2.422,1 Mio. €. **Consequence:** Baulos 0 remains a grant/pilot corridor without a T2 bond case; P1 All-on becomes a T2 refinancing candidate only in scenarios with verified `Min-DSCR >= 1.20`, no distribution lock and ideally in the pension-fund target band ≥ 1.25. Data: `data/cost_model.json#bankability_sensitivity`, `data/uncertainty_summary.json#w5_sensitivity`, `scripts/run_uncertainty.py`, tests in `tests/simulation.test.mjs`.
+### 5.2b Three-part container tariff for freight forwarders (W6)
 
-### 5.2b Dreiteiliger Container-Tarif für Speditionen (W6)
-
-`data/cost_model.json#calculator.shipper_tariff` explicitly separates the shipper tariff into three components: **infrastructure slot/toll** (default 26 ct/km, range 20–35 ct/km, goods pot), **traction & control** (default 18 ct/km, range 14–28 ct/km, excluding driver labour) and **terminal handling** (default €35/container, range €25–55, allocated over corridor length). The calculator value `routePriceCtPerKm = 26` is therefore explicitly only the slot, not the all-in price. Take-or-pay tiers: `spot` 0 %, `anchor_commit` from 30 % base commitment 5 % slot discount, `multi_year_take_or_pay` from 60 % 10 % slot discount; rebates run exclusively via goods points without a parallel expense.
+`data/cost_model.json#calculator.shipper_tariff` separates **infrastructure slot/toll** (26 ct/km, range 20–35 ct/km), **traction & control** (18 ct/km, range 14–28 ct/km) and **terminal handling** (€35/container, range €25–55). `routePriceCtPerKm = 26` is only the slot. Take-or-pay tiers: `spot` 0 %, `anchor_commit` from 30 % 5 % slot discount, `multi_year_take_or_pay` from 60 % 10 %; rebates run exclusively via goods points.
 
 | Metric | P1 (150 km) | Package 0 (112.5 km) |
 |---|---:|---:|
@@ -181,27 +179,26 @@ W5 adds an explicit sensitivity layer on top of W1–W4. The **W1 reference form
 | All-in anchor 30 % (−5 % slot) | 66.03 | 73.81 |
 | All-in take-or-pay 60 % (−10 % slot) | 64.73 | 72.51 |
 | Total spot cost per container (€) | 101.00 | 84.50 |
-| Break-even distance vs diesel truck (spot range; distance-independent) | 36.5–38.5 km | 36.5–38.5 km |
-| Break-even distance vs toll-exempt e-truck until 2031 (spot) | 57.2–62.3 km | 57.2–62.3 km |
+| Break-even distance vs diesel truck (spot) | 36.5–38.5 km | 36.5–38.5 km |
+| Break-even distance vs toll-exempt e-truck until 2031 | 57.2–62.3 km | 57.2–62.3 km |
 
-**E-truck counter-check (toll exemption until 30 June 2031):** in a pure toll comparison the TSB slot at 26 ct/km is 8.8 ct/km below diesel toll class 1 (34.8 ct/km) and 0.9 ct/km below class 4 (26.9 ct/km), but 26 ct/km above the toll-exempt e-truck (0 ct/km). Assuming the toll exemption passes 1:1 into total truck costs (`[model assumption]`), the break-even distance rises from about 37 km to about 60 km; on the 150-km reference the TSB all-in tariff at ~67 ct/km remains well below the diesel truck (~€1.38/km) and below the derived toll-exempt e-truck all-in (~€1.03/km). Across handling, traction and road ranges (all tiers) the break-even envelope spans about 24–68 km (diesel) and 37–119 km (toll-exempt e-truck) – tariff assumptions must therefore remain transparent in outreach and the sensitivity curve. Reproduced by `computeShipperTariff()` in `js/economics.js`, fixture in `tests/simulation.test.mjs`.
+**E-truck counter-check:** the TSB slot (26 ct/km) is 8.8 ct/km below diesel toll class 1 (34.8), 0.9 ct/km below class 4 (26.9), but 26 ct/km above toll-exempt e-trucks (0 ct/km until 30 June 2031). From 1 July 2031 the post-window rate is deliberately open (`null`, `postWindowTollPending = true`); sensitivities are 26.9 or 34.8 ct/km.
 
-**Time slice instead of a permanent discount (bank/investor review):** the toll exemption until 30 June 2031 is modelled exclusively as a temporary ramp-up sensitivity in years 1–5 (`horizon_treatment`, `affects_fcfe = false`, `affects_dscr = false`, no blanket deduction from `route_price_ct_per_km`). After 30 June 2031 the post-window rate is deliberately open (`e_truck_toll_after_window_ct_per_km = null`): `deltaVsETruckTollCtPerKm` and the e-truck break-even then stay `null` (`postWindowTollPending = true`) instead of silently computing against `0.0`; sensitivities are e.g. 26.9 ct/km (CO₂ class 4) or the full toll anchor of 34.8 ct/km. For the T2 pension-fund case, the exemption is a short-term ramp-up risk mitigated by take-or-pay contracts, HVDC lease and grants, while the 30–60-year return depends on structural drivers: throughput, OPEX, HVDC lease and debt service.
+## 5.1a Cooperative distribution and financing layer (short reference)
 
-## 5.1a Coöperatieve distributie- en financieringslaag (korte referentie)
+The former Wave-2 netting table is replaced by the cashflow bridge in section 5.1.1. The financing layer remains indicative: SCE shares/in-kind contributions 35 %, preferred shares/green infrastructure bonds without voting control 40 %, subordinated/capped public anchor shares 15 %, CEF/TEN-T grants 10 %. Legal checkpoints in `docs/03` section 3.1 and `data/cooperative_model.json`; not legal advice.
 
-The former Wave-2 netting table (`goods_pot_netting`/`energy_pot`) is replaced by the cashflow bridge in section 5.1.1. The financing layer (`financing_layer.instruments`) remains indicative: SCE shares/in-kind contributions 35 %, preferred shares/green infrastructure bonds without voting control 40 %, subordinated/capped public anchor shares 15 %, CEF/TEN-T grants 10 %; CAPEX remains a pure collateral and financing reference. Legal and state-aid checkpoints (SCE Regulation, Art. 107 TFEU/GBER/DAFI, CEF/TEN-T open access, valuation of in-kind contributions) are documented in `docs/03` section 3.1 and `data/cooperative_model.json`; this is a structural concept, not legal advice.
+## 6. Limits and open points
 
-## 6. Grenzen en open punten
+- All CAPEX values are planning assumptions; tenders and site-specific ground/nature assessments may differ.
+- The BCR calculator is a transparent screening estimate, not a full BVWP appraisal.
+- Rebound, construction time and deductions are shown separately and combined; simulation shows funnel, backpressure and physical edge capacity (5,760 truck equivalents/day) separately.
+- EU-DEM 25 m profiles contradict the 10 % gradient assumption of variants B (max. 27.25 / 12.69 / 15.04 %); H2 (45 m / 10 % / 150 km/h) remains `open_research_question`/`unvalidated`.
+- EU full build-out is an upper bound, not a fundable programme.
+- Urban cost criticism (`src_03`) and the Nuremberg cancellation (`src_02`) support focusing on intermodal long-distance corridors.
 
-- Alle CAPEX-waarden zijn planningsaannames; aanbestedingsresultaten en locatiespecifieke bodem-/natuurbeschermingstoetsen kunnen aanzienlijk afwijken. De spreiding 20–35 mln. €/km in de rekenmachine maakt dit risico zichtbaar.
-- De BCR-rekenmachine is een vereenvoudigde, transparante kosten-baten-schatting, geen volledige BVWP-beoordeling (geen reistijd-, bereikbaarheids- of geïnduceerde effecten, geen schaduwprijzen voor arbeid/grond).
-- Het reboundeffect wordt in de BCR-rekenmachine niet als welvaartsverlies afgetrokken; de simulatie toont het apart.
-- De EU-volledige uitbouw moet als bovengrens (som van alle netwerksegmenten) worden gelezen en niet als financierbaar afzonderlijk programma.
-- De stedelijke kostenkritiek (`src_03`) en de stopzetting van het Neurenbergse project (`src_02`) zijn bewust als tegenposities gedocumenteerd; zij versterken de focus op intermodale langeafstandscorridors in plaats van stedelijke eilandsystemen.
-
-> **M7-kadering: `reliefRules` en `tsbShiftPct` zijn exogene verleggingsinvoer (scenario-inputs), geen endogeen vraag-, routekeuze- of elasticiteitsmodel; het model toetst deterministisch routing, bundeling, fysieke randcapaciteit, knelpunten en backpressure.**
+> **M7 framing: `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; the model deterministically tests routing, bundling, physical edge capacity, bottlenecks and backpressure.**
 
 ### P0-2 energy balance, gross-basis OPEX & ledger separation
 
-`calculator.financial.opex_base = "gross_capex"`: OPEX is calculated on gross CAPEX so HVDC co-financing (a financing/transfer item, `is_welfare_resource_saving: false`) does not reduce maintenance. `calculator.multi_utility_capex` explicitly lists PV modules (€75m), battery storage (€120m), grid connection (€15m) and fibre conduits (€5m) for the P1 reference; `calculator.energy_balance_params` balances traction energy (3.3 kWh/km), auxiliary loads (15%), electricity price (€0.14/kWh) and PV yield (950 kWh/kWp·yr). Annual coverage without a time-series/battery profile is reported only as `unverified_annual_ratio` (`self_consumption_mode: "time_resolved_pending"`). In the welfare ledger, `pv_energy_value` is isolated as `private_revenue_or_transfer` and excluded from `W`.
+`calculator.financial.opex_base = "gross_capex"`: OPEX is calculated on gross CAPEX (HVDC co-financing is a financing transfer, `is_welfare_resource_saving: false`) and since v1.3.1 includes operating electricity (€160.665m/year at €0.14/kWh; sensitivity €0.06–0.14/kWh = €68.9–160.7m/year). `calculator.multi_utility_capex` lists PV modules (€75m), battery storage (€120m), grid connection (€15m) and fibre conduits (€5m); `calculator.energy_balance_params` balances traction energy (3.3 kWh/km), auxiliary loads (15 %), electricity price (€0.14/kWh) and PV yield (950 kWh/kWp·yr). Annual coverage without a time series is reported as `unverified_annual_ratio` (`self_consumption_mode: "time_resolved_pending"`). In the welfare ledger `pv_energy_value` is isolated as `private_revenue_or_transfer` and excluded from `W`.

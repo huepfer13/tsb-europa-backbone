@@ -16,56 +16,56 @@
 
 **Unità NUTS pull & no_data:** 279 regioni NUTS-2, di cui 226 con valore PIL/PPS; 53 senza `gdp_pps` (UK 41, CH 7, PT 3, NL 2) sono esplicitamente `no_data`/`unclassified`, non impostate silenziosamente a `g = 100` ed escluse dalla statistica di classificazione (base n = 226). Delta è espresso esclusivamente in **punti indice PPS (effetto di livello)**, non tassi di crescita. La soglia dura di 250 km è sostituita da una rampa coseno continua 200–300 km; prove in `tests/simulation.test.mjs`.
 
-## 2. Analisi di incertezza Monte-Carlo (M1)
+## 2. Monte Carlo uncertainty analysis (M1)
 
-`scripts/run_uncertainty.py` (libreria standard di Python) legge `config/model_runs.json` e `data/cost_model.json`, estrae **N = 10.000** campioni con seed fisso `20261225` (Latin Hypercube + Gauss copula, ranghi correlati Cholesky) e scrive `data/uncertainty_summary.json`.
+`scripts/run_uncertainty.py` reads `config/model_runs.json` and `data/cost_model.json`, draws **N = 10,000** samples with fixed seed `20261225` (Latin Hypercube + Gaussian copula) and writes `data/uncertainty_summary.json`.
 
-**Distribuzioni e correlazioni (estratto):** CAPEX/km triangolare (18; 22,5; 35) Mio. €; quota di trasferimento Beta(14,8; 6,4) limitata a 20–85 % (media ≈ 0,70, P05/P95 ≈ 52,7/84,7 %); prezzo CO₂ triangolare (150; 300; 400) €/t; tasso di sconto uniforme 1,8–3,0 %; prezzo di tratta triangolare (20; 26; 35) ct/km; tasso OPEX triangolare (1,6; 2,2; 3,0) %; fattori multi-utility per co-finanziamento HVDC (0,5–1,5), FV (0,8–1,2) e dark fiber (0,625–1,75). Correlazioni tra cui CAPEX↔OPEX (+0,35), CAPEX↔fattore HVDC (+0,25), trasferimento↔prezzo di tratta (−0,35), prezzo CO₂↔prezzo di tratta (+0,20).
+**Distributions and correlations (excerpt):** CAPEX/km triangular (18; 22.5; 35) €m; modal shift Beta(14.8; 6.4) bounded 20–85 %; CO₂ price triangular (150; 300; 400) €/t; discount rate uniform 1.8–3.0 %; route price triangular (20; 26; 35) ct/km; OPEX rate triangular (1.6; 2.2; 3.0) %; multi-utility factors HVDC (0.5–1.5), PV (0.8–1.2), dark fibre (0.625–1.75).
 
-**Verifica deterministica di riproduzione (superata):** CAPEX base 3.675,0 Mio. €, ammortamento 54,6 anni, TCO 8.526,0 Mio. €, NKI +360,6 Mio. € (BCR 1,054); tutte e tre le opzioni multi-utility: CAPEX netto 3.375,0 Mio. €, ammortamento 33,8 anni, TCO 6.273,0 Mio. €, NKI +901,6 Mio. €; tutte e tre + buffer di rischio 25 % (uniforme su CAPEX base incl. nodi): CAPEX netto **4.293,75 Mio. €**, ammortamento 53,9 anni, TCO **8.404,5 Mio. €**, NKI **−755,1 Mio. €** (BCR 0,902); base + buffer: CAPEX 4.593,75 Mio. €, NKI −1.296,0 Mio. €. Modalità onesta: rebound 10 % −338 Mio. €, deduzioni fase 9 13,36 % −573 Mio. €, costruzione 3,5 anni +240,4 Mio. €, combinato −644,4 Mio. €. TCO attualizzato (1,8 %): TSB 6.627 vs ferrovia 17.971 Mio. € = +11,3 Mrd€; sensibilità OPEX simmetrica 2,2 % vs 2,2 % p.a. = +7,25 Mrd€ (traffico passeggeri NBS Dresda–Praga escluso).
+**Deterministic reproduction check (passed):** base CAPEX €3,675.0m, OPEX €241.5m/yr (incl. electricity €160.7m), discounted TCO €13,758.3m, NKI **−€8,782.7m** (BCR 0.297); without external costs −€10,107.4m (BCR 0.191). All-on (PV + HVDC + fibre): gross CAPEX €3,890.0m, net €3,590.0m, TCO €14,181.7m, NKI **−€9,170.3m** (BCR 0.288). All-on + 25 % risk buffer: gross €4,808.75m, net €4,508.75m, OPEX €266.46m/yr, TCO €23,042.7m, NKI **−€10,827.0m** (BCR 0.255). Base + risk buffer: CAPEX €4,593.75m, NKI −€10,439.3m (BCR 0.262). Honest mode: 10 % rebound and stage-9 deduction 13.36 % remain at −€8,782.7m due to the capacity cap; construction 3.5 yrs −€8,426.4m (BCR 0.294; without external costs −€9,682.1m / 0.189); ramp-up −€8,296.9m. Discounted TCO (1.8 %): TSB €13,758.3m vs rail €14,799.8m = +€1,041.4m; symmetric OPEX sensitivity 2.2 % vs 2.2 % p.a. = +€2,537.0m undiscounted (passenger benefits excluded).
 
-### Risultati (valore attuale netto BCR 60 anni, Mio. €; P10 / P50 / P90)
+### Results (NKI present value 60 years, €m; P10 / P50 / P90)
 
-| Scenario | P10 | P50 | P90 | P(BCR > 0) | Ammortamento P50 | TCO P50 |
+| Scenario | P10 | P50 | P90 | P(NKI > 0) | Payback P50 | TCO P50 |
 |---|---:|---:|---:|---:|---:|---:|
-| Base (senza multi-utility, senza buffer) | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 66,6 anni | 9.456,3 |
-| solo ricavi FV | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 50,0 anni | 8.257,6 |
-| solo co-finanziamento HVDC | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 55,5 anni | 8.740,3 |
-| solo canone dark fiber | −3.278,2 | −1.125,9 | +828,3 | 23,4 % | 60,0 anni | 9.058,8 |
-| tutte e tre le opzioni multi-utility | −2.714,9 | −617,0 | +1.318,0 | 34,7 % | 39,6 anni | 7.142,0 |
-| Base + 25 % buffer di rischio | −5.329,4 | −2.839,7 | −704,7 | 4,3 % | 132,7 anni | 11.820,3 |
-| **tutte e tre le opzioni + 25 % buffer di rischio** | **−4.763,2** | **−2.338,0** | **−201,9** | **7,4 %** | **66,3 anni** | **9.505,1** |
+| Base (no multi-utility, no buffer) | −16,541.4 | −11,381.5 | −8,190.7 | 0.0 % | > 60 yrs | 24,849.6 |
+| PV revenues only | −16,915.2 | −11,744.0 | −8,541.7 | 0.0 % | > 60 yrs | 25,399.7 |
+| HVDC co-financing only | −16,541.4 | −11,381.5 | −8,190.7 | 0.0 % | > 60 yrs | 24,849.6 |
+| Dark-fibre lease only | −16,550.6 | −11,390.0 | −8,198.8 | 0.0 % | > 60 yrs | 24,863.2 |
+| all three multi-utility options | −16,923.6 | −11,752.1 | −8,550.2 | 0.0 % | > 60 yrs | 25,413.5 |
+| Base + 25 % risk buffer | −20,167.2 | −13,697.2 | −9,757.3 | 0.0 % | > 60 yrs | 28,427.0 |
+| **all three options + 25 % risk buffer** | **−20,538.5** | **−14,060.5** | **−10,118.3** | **0.0 %** | **> 60 yrs** | **28,987.6** |
 
-*Nota:* l'input puntuale deterministico (70 % di trasferimento, 22,5 Mio. €/km, 300 €/t, 1,8 %) si trova al margine superiore della distribuzione; per questo i valori P50 risultano più pessimistici del valore puntuale. È voluto: i valori puntuali non sono un valore atteso.
+*Note:* The deterministic point input (70 % shift, €22.5m/km, €300/t, 1.8 %) sits at the upper edge; P50 values are deliberately more pessimistic and are not an expected value.
 
-### Soglie di break-even (altri parametri alla baseline)
+### Break-even thresholds (other parameters at baseline)
 
-| Soglia | Base | tutte e tre le opzioni | tutte e tre + 25 % buffer |
+| Threshold | Base | all three options | all three + 25 % buffer |
 |---|---:|---:|---:|
-| max. CAPEX/km per BCR = 0 | 23,83 Mio. € | 25,83 Mio. € | 20,27 Mio. € |
-| min. quota di trasferimento per BCR = 0 | 66,39 % | 60,97 % | 77,56 % |
-| min. prezzo CO₂ per BCR = 0 | 275,91 €/t | 239,78 €/t | 350,43 €/t |
-| max. tasso di sconto per BCR = 0 | 2,19 % | 2,81 % | 1,05 % |
-| min. prezzo di tratta per ammortamento ≤ 60 anni | 24,95 ct/km | 18,35 ct/km | 24,59 ct/km |
+| max CAPEX/km for NKI = 0 | n/a (unreachable) | n/a | n/a |
+| min shift for NKI = 0 | n/a (capacity cap) | n/a | n/a |
+| min CO₂ price for NKI = 0 | n/a | n/a | n/a |
+| max discount rate for NKI = 0 | n/a | n/a | n/a |
+| min route price for payback ≤ 60 yrs | 100.12 ct/km | 92.64 ct/km | 104.38 ct/km |
 
-**Driver (correlazione di rango di Spearman con BCR, base):** CAPEX/km −0,66; quota di trasferimento +0,52; prezzo CO₂ +0,45; tasso OPEX −0,41. Nello scenario con buffer dominano CAPEX/km (−0,73), trasferimento (+0,47) e OPEX (−0,44).
+**Drivers (Spearman rank correlation with NKI, base):** CAPEX/km −0.962; OPEX rate −0.462; HVDC factor −0.252; CO₂ price +0.115; external costs +0.080; others < 0.07. CAPEX/km and OPEX dominate in the buffer scenario.
 
-**Lettura Monte Carlo (M1, N = 10.000, seed 20261225):** il valore puntuale +360,6 Mio. € (BCR 1,054) si trova al margine superiore della distribuzione propria. Base: NKI p10 −3.278, p50 −1.126, p90 +828 Mio. €; P(NKI > 0) = 23,4 %; payback mediano 66,6 anni; CAPEX mediano 24,69 Mio. €/km. Con buffer 25 %: P(NKI > 0) = **4,3 %**; tutte le opzioni multi-utility: 34,7 % (con buffer **7,4 %**). Come progetto merci isolato il NKI è negativo nella maggioranza dei mondi; la sostenibilità dipende da accoppiamento settoriale (paniere energia/CCHT), aggregazione e avvio pilota per fasi (lotto 0).
+**Monte Carlo interpretation (M1, N = 10,000, seed 20261225):** base p10/p50/p90 **−€16,541.4 / −€11,381.5 / −€8,190.7m**; P(NKI > 0) = **0.0 %**; median CAPEX €36.17m/km; distribution locked in **100 %**. `honest_all_on` P50 **−€11,160.7m** (BCR 0.200; without external costs −€12,223.5m / 0.123), P(NKI > 0) = 0.0 %, distribution locked in 100 %. Viability depends on grants/de-risking, sector coupling, bundling and pilot start (Package 0).
 
-### 2.1 W3: Scenari MC onesti, FNPV/DSCR e TCO attualizzato simmetricamente
+### 2.1 W3: Honest MC scenarios, FNPV/DSCR and symmetrically discounted TCO
 
-`scripts/run_uncertainty.py` estende l'analisi M1 con gli scenari onesti `honest_base`, `honest_all_on`, `honest_all_on_risk_buffer` e `honest_all_on_rampup`: deduzione fase 9 del 13,36 % (rebound 10 % + imbuto/backpressure 3,36 %), 4 anni di cantiere discreti (curva a S), ramp-up opzionale di 3 anni e lo stesso waterfall di cassa di `js/economics.js` (4 % reale, flotta, re-CAPEX negli anni 20/30/40, imposta del 30 % con riporto perdite, riserva di smantellamento 0,15 %, debito 40 % come annualità trentennale, contributo 10 % su `totalCapex`). Ogni scenario riporta inoltre FNPV al 4 %, DSCR min, funding gap e `P(DSCR >= 1,2)`. Il TCO MC confronta TSB e riferimento ferroviario con **lo stesso** tasso di sconto estratto per percorso (attualizzazione simmetrica); in modalità onesta il TCO TSB segue la curva di cantiere e l'avvio differito degli OPEX.
+`scripts/run_uncertainty.py` runs the honest scenarios `honest_base`, `honest_all_on`, `honest_all_on_risk_buffer` and `honest_all_on_rampup`: stage-9 deduction 13.36 %, 4 discrete construction years, optional 3-year ramp-up and the same cashflow waterfall as `js/economics.js` (4 % real, fleet, re-CAPEX years 20/30/40, 30 % tax, 0.15 % decommissioning reserve, 40 % debt, 10 % grant). Each scenario reports FNPV at 4 %, min DSCR, funding gap and `P(DSCR >= 1.2)`; MC TCO uses the same discount rate drawn per path.
 
-| Scenario MC onesto (N = 10.000) | NKI P10 / P50 / P90 (M€) | P(NKI > 0) | FNPV @ 4 % P50 (M€) | P(DSCR ≥ 1,2) | Vantaggio TCO attualizzato P50 (M€) |
+| Honest MC scenario (N = 10,000) | NKI P10 / P50 / P90 (€m) | P(NKI > 0) | FNPV @ 4 % P50 (€m) | P(DSCR ≥ 1.2) | Discounted TCO advantage P50 (€m) |
 |---|---:|---:|---:|---:|---:|
-| `honest_base` | −3.832,3 / −1.904,9 / −222,4 | 7,0 % | −3.885,1 | 0,3 % | +9.898,4 |
-| `honest_all_on` | −3.284,4 / −1.424,7 / +250,3 | 14,4 % | −2.928,4 | 10,4 % | +11.168,9 |
-| `honest_all_on_risk_buffer` | −5.257,6 / −3.065,1 / −1.196,4 | 1,5 % | −4.440,7 | 0,3 % | +9.539,7 |
-| `honest_all_on_rampup` | −5.265,4 / −3.110,9 / −1.278,7 | 1,2 % | −4.551,4 | 0,0 % | +9.612,3 |
+| `honest_base` | −15,700.6 / −10,800.2 / −7,769.1 | 0.0 % | −10,280.0 | 0.0 % | −1,409.0 |
+| `honest_all_on` | −16,047.1 / −11,160.7 / −8,108.1 | 0.0 % | −9,791.1 | 0.0 % | −1,793.3 |
+| `honest_all_on_risk_buffer` | −19,497.3 / −13,353.0 / −9,594.4 | 0.0 % | −11,852.2 | 0.0 % | −4,204.0 |
+| `honest_all_on_rampup` | −19,212.2 / −13,151.8 / −9,452.3 | 0.0 % | −11,921.1 | 0.0 % | −3,919.5 |
 
-Riferimento deterministico: P1 base onesto (cantiere + 13,36 %) ENPV −644,4 M€ (BCR 0,899); all-on onesto ENPV −123,4 M€ (BCR 0,979), FNPV(C) @ 4 % −2.457,7 M€, DSCR min 0,941 (breach, distribuzione bloccata), funding gap 62,124 % (2.457,7 M€). Le percentuali di funding gap sono limitate a 0–100; `P(DSCR >= 1,2)` è bassa in tutti gli scenari onesti (< 11 %).
+Deterministic reference: P1 base honest (construction + 13.36 %) ENPV −€8,426.4m (BCR 0.294); All-on honest ENPV −€9,170.3m (BCR 0.288), FNPV(C) @ 4 % −€7,143.9m, min DSCR −1.574 (`breach`, locked), funding gap 100.0 % (€7,143.9m). `P(DSCR >= 1.2)` is 0.0 % in all honest scenarios.
 
-**W5 bankability addendum:** P1 All-on honest break-even thresholds for `Min-DSCR >= 1.20` are 21.56 % grant in the separate `debt_reducing_grant` mode, 33.78 Mio. €/a HGÜ lease and 17.14 % Take-or-Pay uplift; the W1 `contract_base` grant share alone leaves DSCR unchanged at 0.941. Baulos 0 needs 75.33 % grant (`debt_reducing_grant`), 78.17 Mio. €/a lease or 147.94 % Take-or-Pay uplift for the 1.20 threshold, so it remains a grant/pilot corridor without a T2 bond case. MC W5 scenarios yield `P(DSCR >= 1.2)` of 70.3 % (`w5_grant_reduces_debt`), 44.8 % (`w5_hvdc_lease_path`, 40 Mio. €/a) and 32.0 % (`w5_take_or_pay_floor`, +20 %). Details in docs/05 section 5.2a and `data/uncertainty_summary.json#w5_sensitivity`.
+**W5 bankability addendum:** break-even for `Min-DSCR >= 1.20`: P1 All-on grant 100 % (boundary, debt-free), HVDC lease €249.6515m/yr, Take-or-Pay unreachable (null); P1 base grant 100 %, lease €286.3253m/yr, Take-or-Pay null; Package 0 grant 100 %, lease €198.5426m/yr, Take-or-Pay null. W5 MC scenarios yield `P(DSCR >= 1.2) = 0.0 %` (`w5_grant_reduces_debt`, `w5_hvdc_lease_path`, `w5_take_or_pay_floor`) and 100 % locked distribution. Details in docs/05 section 5.2a and `data/uncertainty_summary.json#w5_sensitivity`.
 
 ## 3. Implementazione M2: rete DC PTDF, N-1, EENS/VoLL e rendita di accoppiamento
 
@@ -128,7 +128,7 @@ Fonte unica di verità (Ondata 3): `js/power_simulation.js` è generato determin
 ## 4. Falsificabilità e limitazioni
 
 - **I percorsi Monte-Carlo non sono una previsione frequentista:** le probabilità sono pesi condizionali di scenario sotto ipotesi; forme di distribuzione e correlazioni sono impostabili e dichiarate in `config/model_runs.json`.
-- **Rischio di cantiere, rebound e autorizzazioni:** la modalità onesta del calcolatore riporta separatamente e combinati rebound (10 %), deduzioni fase 9 (13,36 %) e 3,5 anni di costruzione (combinato −644,4 Mio. €); sforamenti dinamici e ritardi autorizzativi restano aperti, il buffer 25 % non è una prova.
+- **Rischio di cantiere, rebound e autorizzazioni:** la modalità onesta del calcolatore riporta separatamente e combinati rebound (10 %), deduzioni fase 9 (13,36 %) e 3,5 anni di costruzione (combinato −8.426,4 Mio. €); sforamenti dinamici e ritardi autorizzativi restano aperti, il buffer 25 % non è una prova.
 - **Cannibalizzazione della ferrovia:** il riferimento ferroviario resta fisso; effetti di spostamento, interazioni di capacità e perdite di cambio non sono endogenizzati.
 - **Rebound:** l'evidenza DfT (elasticità di capacità ~0,2; 10 % di capacità → 1–4 % di traffico indotto; `src_26`) sostiene la banda 5–25 %, ma non sostituisce alcun modello comportamentale.
 - **Modello di pianificazione invece di flusso di carico del gestore di rete:** il calcolo M2 PTDF/LODF utilizza capacità arrotondate e reattanze sintetiche ([Ipotesi di modello]); non sostituisce alcun calcolo operativo di flusso di carico o di sicurezza di rete dei gestori del sistema di trasmissione.
@@ -157,9 +157,9 @@ Riproduzione: `python3 scripts/run_uncertainty.py` → `data/uncertainty_summary
 | Metodologia economica | NKI/BCR separati, 1,8 %/3,0 %, MC N=10.000, deduzioni cantiere/rebound, TCO attualizzato | Business case privato (CAPEX/OPEX, tariffa), nessuna ACB aperta | ACB standard BVWP (NKV > 1,0), alta sensibilità cantiere/tunnel | Gold standard ACB infrastrutturale tedesca (tasso 1,7 %, costi esterni) | Minimizzazione costi sistema (CAPEX+OPEX, prezzi ombra), nessuna ACB trasporti|
 | Finanziamento e governance | SCE: pool a due stadi, tranche T0/T1/T2, guardie anti-scalata eseguibili | SA privata (UGüTG), partecipazione classica | Finanziamento bilancio/UE CEF da Stato/DB/Repubblica Ceca | Nessuna architettura finanziaria o di proprietà | Nessuno strato finanziario, tranche o governance|
 | Classe di modello e riproducibilità | 100 % open source, node:test, fault injection, REPRODUCIBILITY.md, 7 lingue | Perizie/studi di fattibilità proprietari, nessun codice aperto | Valutazioni pubbliche, ma non riproducibili come repo eseguibile | Manuali metodologici pubblici, modelli di traffico proprietari | Gold standard open science: codice Python e dati aperti|
-| Limite principale | Input esogeni di trasferimento (nessun modello domanda); snapshot DC-OPF invece di 8760 h; parametri TSB Cargo in parte non validati | CAPEX tunnel elevato, lunghi tempi, nessun container intermodale | Cantiere molto lungo, rischi di costo (optimism bias), nessuna sinergia energetica | Non modella accoppiamento settoriale o allocazione cooperativa del rischio | Nessuna modellazione di contropressione merci, terminal o autorizzazioni|
+| Limite principale | Input esogeni di trasferimento (nessun modello domanda); snapshot DC-PTDF invece di 8760 h; parametri TSB Cargo in parte non validati | CAPEX tunnel elevato, lunghi tempi, nessun container intermodale | Cantiere molto lungo, rischi di costo (optimism bias), nessuna sinergia energetica | Non modella accoppiamento settoriale o allocazione cooperativa del rischio | Nessuna modellazione di contropressione merci, terminal o autorizzazioni|
 
-**Lacuna di ricerca e posizionamento:****Realismo di Flyvbjerg e rigore ACB standard:** il paper adotta il rigore dei quadri BVWP/UBA (separazione NKI/BCR, tempi di cantiere, rebound, incertezza) e mostra apertamente che il corridoio merci isolato diventa negativo nella mediana Monte Carlo (optimism bias di Flyvbjerg; ACB standard `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`).**Corridoio sopraelevato e nucleo pilota lotto 0 vs CAPEX tunnel:** rispetto a Cargo Sous Terrain, l’aggregazione lungo autostrade evita CAPEX tunnel estremi e consente compatibilità container e un nucleo pilota avviabile senza previa espansione completa.**Identità contabile cost_ledger vs unit commitment 8760 h:** rispetto a PyPSA-Eur, il nucleo DC-OPF/PTDF non pretende ottimizzazione cronologica 8760 h; il contributo è l’identità contabile esatta senza doppio conteggio che separa sinergia di costo e interazione fisica di rete `src_pypsa_eur_hoersch_2018`.**Governance Ostrom come codice eseguibile:** mentre la letteratura sulla governance policentrica descrive la partecipazione soprattutto qualitativamente, il modello traduce scala tranche, transfer reset, art. 59 SCE-VO e core cap 10 % in invarianti testabili deterministicamente e rafforzate contro fault injection `src_ostrom_1990_commons`.
+**Lacuna di ricerca e posizionamento:****Realismo di Flyvbjerg e rigore ACB standard:** il paper adotta il rigore dei quadri BVWP/UBA (separazione NKI/BCR, tempi di cantiere, rebound, incertezza) e mostra apertamente che il corridoio merci isolato diventa negativo nella mediana Monte Carlo (optimism bias di Flyvbjerg; ACB standard `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`).**Corridoio sopraelevato e nucleo pilota lotto 0 vs CAPEX tunnel:** rispetto a Cargo Sous Terrain, l’aggregazione lungo autostrade evita CAPEX tunnel estremi e consente compatibilità container e un nucleo pilota avviabile senza previa espansione completa.**Identità contabile cost_ledger vs unit commitment 8760 h:** rispetto a PyPSA-Eur, il nucleo DC-PTDF/PTDF non pretende ottimizzazione cronologica 8760 h; il contributo è l’identità contabile esatta senza doppio conteggio che separa sinergia di costo e interazione fisica di rete `src_pypsa_eur_hoersch_2018`.**Governance Ostrom come codice eseguibile:** mentre la letteratura sulla governance policentrica descrive la partecipazione soprattutto qualitativamente, il modello traduce scala tranche, transfer reset, art. 59 SCE-VO e core cap 10 % in invarianti testabili deterministicamente e rafforzate contro fault injection `src_ostrom_1990_commons`.
 
 **Posizionamento nel paesaggio infrastrutturale europeo RTE-T (stato 2026):** una dorsale europea merci e CCHT non deve essere pianificata contro grandi progetti già in cantiere, ma inserirsi rigorosamente in modo **complementare** nell’architettura RTE-T revisionata (regolamento (UE) 2024/1679). La ricognizione separa corridoi a cui solo collegarsi e colli di bottiglia strutturali dove un sistema TSB+CCHT sopraelevato e indipendente dallo scartamento offre un vero vantaggio sistemico `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`.
 

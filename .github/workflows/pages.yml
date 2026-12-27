@@ -53,6 +53,9 @@ jobs:
       - name: Provenance-, Annahmen- & Pilot-Trennungs-Check
         run: python3 scripts/check_provenance.py
 
+      - name: Semantische Konsistenz (Altstrings, Paper-Quellen, DEM/H2, Chart-Schema)
+        run: python3 scripts/check_semantic_consistency.py
+
       - name: Verkehrs-, Wirtschaftlichkeits- & NUTS-Tests (Welle B/C)
         run: node --test tests/simulation.test.mjs
 

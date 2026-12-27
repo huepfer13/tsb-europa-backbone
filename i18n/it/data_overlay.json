@@ -198,7 +198,7 @@
     "src_ostrom_1990_commons": "Ostrom (1990): governance policentrica, regole di proprietà collettiva",
     "src_uba_texte_50_2022": "UBA Texte 50/2022: elasticità di prezzo del trasporto merci, confine dei reliefRules esogeni",
     "src_svr_jg_2024_25": "Rapporto annuale SVR 2024/25: colli di bottiglia, trasferimento modale limitato",
-    "src_pypsa_eur_hoersch_2018": "Hörsch et al. (2018): PyPSA-Eur, accoppiamento settoriale 8760 h vs snapshot DC-OPF",
+    "src_pypsa_eur_hoersch_2018": "Hörsch et al. (2018): PyPSA-Eur, accoppiamento settoriale 8760 h vs snapshot DC-PTDF",
     "src_tent_reg_2024_1679": "Regolamento RTE-T (UE) 2024/1679: corridoi Baltico–Mar Nero–Egeo e Reno–Danubio, Leopoli–Odessa, Bucarest–Chișinău–Odessa.",
     "src_scsne_2026": "Canal Seine-Nord Europe: cantiere attivo, apertura 2033–2034; complementare, senza costruzione parallela.",
     "src_rail_baltica_2026": "Rail Baltica: >40 % della fase 1 in costruzione, esercizio previsto 2028–2034; rischio costi/tempi Flyvbjerg, collegarsi senza duplicare.",

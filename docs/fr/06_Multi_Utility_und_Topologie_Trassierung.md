@@ -44,61 +44,52 @@ La chaleur à distance classique sur 300 km en rase campagne n'est pas rentable 
 
 Une capteurique intégrée aux piliers (vibration, inclinaison, tassement) sécurise de manière prédictive la **durée de vie supposée de 60–80 ans** : tassements de fondation, glissements de fréquence propres, contraintes thermiques ou écarts d'entrefer sont détectés avant que surviennent des dommages ou des perturbations d'exploitation. Les coûts SHM sont inclus dans l'hypothèse OPEX (`src_18`) ; des concepts de capteurs ou de coopération plus poussés ne font pas partie de ce document public.
 
-### 1.6 Interaction dans le calculateur de coûts et de BCR
+### 1.6 Interaction in the cost and NKI calculator
 
-Le calculateur dans `paper.html` propose trois cases à cocher : **recettes PV**, **cofinancement CCHT** et **loyer dark fiber**. Pour le corridor de référence P1 (150 km, 15 500 poids lourds/jour, 70 % de report, prix du tracé 26 ct/km, 300 €/t CO₂), on obtient dans le scénario de base (`src_17`, `src_18`) :
+The calculator offers three checkboxes: **PV revenues**, **HVDC co-financing** and **dark-fibre lease**. For P1 (150 km, 5,760 served trucks/day of 10,850 requested, 26 ct/km slot, €300/t CO₂; OPEX incl. electricity €160.7m/yr):
 
-| Scénario | CAPEX net | CAPEX net/km incl. nœuds | Recettes p. a. (péage + multi-utility) | Amortissement | TCO 60 ans | Valeur actualisée BCR 60 ans |
+| Scenario | Net CAPEX | Net CAPEX/km incl. nodes | Annual revenue (toll + multi-utility) | Payback | 60-yr TCO discounted | 60-yr NKI NPV |
 |---|---|---|---|---|---|---|
-| Base sans multi-utility | 3 675,0 M€ | 24,5 M€/km | 148,1 M€ | 54,6 ans | 8 526,0 M€ | +360,6 M€ |
-| uniquement recettes PV | 3 675,0 M€ | 24,5 M€/km | 168,1 M€ | 42,1 ans | 7 329,0 M€ | +360,6 M€ |
-| uniquement cofinancement CCHT | 3 375,0 M€ | 22,5 M€/km | 148,1 M€ | 45,7 ans | 7 830,0 M€ | +901,6 M€ |
-| uniquement loyer dark fiber | 3 675,0 M€ | 24,5 M€/km | 154,1 M€ | 50,2 ans | 8 166,0 M€ | +360,6 M€ |
-| **les trois options** | **3 375,0 M€** | **22,5 M€/km** | **174,1 M€** | **33,8 ans** | **6 273,0 M€** | **+901,6 M€** |
+| Base without multi-utility | €3,675.0m | €24.5m/km | €78.6m | not amortisable | €13,758.3m | −€8,782.7m |
+| PV revenues only | €3,885.0m | €25.9m/km | €98.6m | not amortisable | €20,640.9m | −€9,161.3m |
+| HVDC co-financing only | €3,375.0m | €22.5m/km | €78.6m | not amortisable | €20,094.9m | −€8,782.7m |
+| Dark-fibre lease only | €3,680.0m | €24.5m/km | €84.6m | not amortisable | €20,107.9m | −€8,791.7m |
+| **all three options** | **€3,590.0m** | **€23.9m/km** | **€104.6m** | **not amortisable** | **€20,653.9m** | **−€9,170.3m** |
 
-**Aide à la lecture :** les recettes PV et dark fiber sont des recettes privées et améliorent l'amortissement et le TCO ; elles ne sont pas comptabilisées en plus comme bénéfice sociétal dans le BCR. Le cofinancement CCHT réduit en revanche le CAPEX net à supporter par le secteur public/l'exploitation et améliore ainsi aussi la valeur actualisée du BCR. Avec 25 % de réserve de risque, la rentabilité reste sensible (`computed_results.multi_utility.all_on_with_risk_buffer` dans `data/cost_model.json`).
+**Reading note:** PV and dark-fibre revenues are private revenues and improve payback/TCO; they are not added to NKI. HVDC co-financing is a financing transfer and thus NKI/TCO-neutral (gross CAPEX remains the resource basis). With the 25 % risk buffer economic viability remains sensitive.
 
-### 1.7 Réserve de risque uniforme, mode honnête et TCO actualisé (Vague B)
+### 1.7 Uniform risk buffer, honest mode and discounted TCO (Wave B)
 
-La réserve de risque de 25 % s’applique uniformément au **CAPEX de base total incl. nœuds** : P1 = (150 km × 22,5 M€/km + 2 × 150 M€) × 1,25 = **4 593,75 M€** (net après 300 M€ de cofinancement CCHT : 4 293,75 M€ ; OPEX 94,46 M€/an ; amortissement 53,9 ans ; TCO 60 ans 8 404,5 M€ ; NKI −755,1 M€).
+The 25 % risk buffer applies uniformly to total base CAPEX incl. nodes: P1 = (150 km × €22.5m/km + 2 × €150m) × 1.25 = **€4,593.75m**; OPEX €261.73m/yr (incl. electricity), discounted 60-yr TCO €15,567.3m, NKI **−€10,439.3m** (BCR 0.262). All three multi-utility options + buffer: gross CAPEX €4,808.75m, net €4,508.75m, OPEX €266.46m/yr, TCO €23,042.7m, NKI **−€10,827.0m** (BCR 0.255).
 
-Le calculateur sépare **NKI (M€)** et **BCR (ratio bénéfices/coûts)** et affiche le **mode honnête** à côté de la référence brute (rebond 10 %, déductions étape 9 incl. rebond 13,36 %, construction 3,5 ans, ramp-up optionnel 3 ans). TCO actualisé (1,8 %) : TSB **6 627 M€** vs rail **17 971 M€** = **+11,3 Md€** (non actualisé +16,6 Md€) ; sensibilité OPEX symétrique 2,2 % vs 2,2 % p.a. = **+7,25 Md€**. Les bénéfices voyageurs de la LGV Dresde–Prague ne sont pas inclus (limite de comparaison).
+The calculator separates **NKI (€m)** and **BCR** and shows the honest mode (10 % rebound, stage-9 deduction 13.36 %, 3.5 yrs construction, optional 3-year ramp-up). Discounted TCO (1.8 %): TSB **€13,758.3m** vs rail **€14,799.8m** = **+€1,041.4m** (undiscounted +€625.1m); symmetric OPEX sensitivity 2.2 % vs 2.2 % p.a. = **+€2,537.0m** undiscounted (+€2,204.7m discounted). Passenger benefits of the Dresden–Prague NBS are excluded.
 
-## 2. Tracé de contour géologique-topologique (variante B)
+## 2. Geological-topological contour alignment (variant B): DEM finding
 
-### 2.1 Différence technique avec le rail conventionnel
+### 2.1 Technical difference from conventional rail
 
-Les nouvelles lignes ferroviaires conventionnelles imposent, en raison des vitesses élevées et du guidage roue-rail, des **rayons de courbe de 1 500–4 000 m** et des **pentes généralement de 1,25–4 %**. Lorsque le tracé ainsi presque rectiligne rencontre des karsts, des nappes phréatiques, des versants instables, des zones inondables ou des terrains constructibles coûteux, il ne reste souvent que des tunnels à milliards ou de longs détours.
+Conventional new rail lines require **curve radii of 1,500–4,000 m** and **gradients of mostly 1.25–4 %**. TSB technology cites **45 m minimum radius** and **up to 10 % gradient** (`src_01`) as reference values; for TSB Cargo these are **not physically validated** (H2: 45 m / 10 % / 150 km/h = `open_research_question`/`unvalidated`). EU-DEM 25 m profiles of the three variants B show maximum gradients of **27.247 % (P1-B, 162.955 km)**, **12.691 % (P2-B, 268.446 km)** and **15.037 % (P3-B, 165.577 km)**, contradicting the 10 % design assumption. Variants B are therefore **contradicted and require retracing**; tunnel demand remains open. DEM lengths feed CAPEX/OPEX/NKI (P1-B €4,883.1m; P2-B €8,000.0m; P3-B €4,956.9m base CAPEX).
 
-La technologie TSB autorise un **rayon minimal de 45 m** et **jusqu'à 10 % de pente** (`src_01`). La variante B est donc planifiée de manière conséquente comme **tracé de contour géologique-topologique** :
+### 2.2 Variant B of the core corridors
 
-- Elle suit les **courbes de niveau porteuses et les lignes de crête du terrain** et donc des conditions favorables de sol et de fondation.
-- Elle **contourne localement** les zones inondables (p. ex. vallée de l'Elbe), les zones karstiques et faillées, les versants instables, les habitations et les surfaces protégées – au lieu de les franchir par des tunnels ou de longs ponts.
-- Elle **évite les coûteux ouvrages en tunnel** et réduit drastiquement le risque géologique de coûts par rapport au rail conventionnel.
-- Le prix à payer sont des longueurs de courbe plus grandes, une optimisation de tracé plus exigeante et un CAPEX spécifique par km plus élevé (+25 % en moyenne montagne, `src_12`).
-
-### 2.2 Variante B des corridors centraux
-
-Les géométries dans `data/route_variants.json` sont des approximations courbes adaptées à la topographie (les indicateurs de planification `length_km` et le CAPEX restent des valeurs de corridor ; `geometry_length_km` documente la longueur de la ligne cartographique). Chaque variante B comporte les champs `geology_advantage`, `tunnel_avoided_km` et `min_radius_used_m` (`src_19`).
-
-| Corridor | Variante B | Rayon utilisé | Tunnel évité par rapport à C | Avantage géologique |
+| Corridor | Variant B (DEM finding) | Radius used | Tunnel demand | Status |
 |---|---|---|---|---|
-| P1 Dresde–Prague | Tracé de contour monts Métallifères, 132 km, jusqu'à 9,8 % de pente, CAPEX 4 013 M€ | 45 m | **environ 30 km** (tunnel de base des monts Métallifères) | Courbes de niveau/crêtes rocheuses au lieu d'une nouvelle ligne droite ; zones inondables de la vallée de l'Elbe, zones faillées, versants instables et zones protégées sont contournés localement |
-| P2 Nuremberg–Pilsen–Prague | Tracé de contour Haut-Palatinat–Forêt de Bohême, 254 km, jusqu'à 9,9 % de pente, CAPEX 7 594 M€ | 45 m | **35,0 km** | Guidage courbe le long des lignes de terrain et des crêtes rocheuses ; évite les zones faillées de la Forêt de Bohême, les versants instables et les surfaces FFH |
-| P3 Nuremberg–Stuttgart | Tracé de contour Frankenhöhe, 184 km, jusqu'à 9,7 % de pente, CAPEX 5 475 M€ | 45 m | 0 km (la référence C est un développement routier/ferroviaire en surface) | Suit les lignes de terrain de la Frankenhöhe, contourne les versants instables et les zones protégées ; aucun tunnel et aucun chantier autoroutier de longue durée |
+| P1 Dresden–Prague | DEM 162.955 km (nominal 132 km), max 27.247 % gradient, CAPEX €4,883.1m | 45 m design target (not proven); profile radius 4,843.7 m | open after retracing | contradicted, retrace required |
+| P2 Nuremberg–Pilsen–Prague | DEM 268.446 km (nominal 254 km), max 12.691 % gradient, CAPEX €8,000.0m | 45 m design target (not proven); profile radius 9,568.4 m | open after retracing | contradicted, retrace required |
+| P3 Nuremberg–Stuttgart | DEM 165.577 km (nominal 184 km), max 15.037 % gradient, CAPEX €4,956.9m | 45 m design target (not proven); profile radius 5,335.5 m | open after retracing | contradicted, retrace required |
 
-**Classement au regard de la planification :** la variante A (regroupement le long de l'autoroute) reste la voie la plus simple sur le plan du droit de l'aménagement, mais le paie par des détours et des conflits de regroupement. La variante B est l'optimisation technico-géologique de l'avantage TSB ; elle remplace la droite rigide de la référence ferroviaire C par un tracé courbe qui respecte le sol, l'eau et les biens protégés. Les popups de la carte affichent directement `geology_advantage`, `tunnel_avoided_km` et `min_radius_used_m`.
+**Planning assessment:** Variant A (motorway bundling) remains the simplest route but requires detours and bundling compromises. Variant B is not a proven low-tunnel route: DEM profiles contradict the 10 % gradient; retracing, ground investigation, EIA/FFH and DE/CZ coordination are required before planning. Map popups show `min_radius_used_m` (= profile radius), `design_min_radius_target_m` (45 m) and DEM status.
 
-**Limites :** les contours représentés sont des approximations de planification, et non des projets de tracé appuyés sur des études de sol. Avant une autorisation, il faut une reconnaissance du sol, des expertises hydrogéologiques et géotechniques, une procédure EIE/FFH ainsi qu'une concertation avec les Länder, les communes et les États voisins. Le rayon de 45 m et la pente de 10 % sont des limites techniques supérieures, et non une garantie pour chaque topographie.
+**Limits:** DEM elevations are an elevation model, not a ground-investigated alignment; horizontal geometry remains a sketch (`gis_used = false`). 45 m radius and 10 % gradient are unvalidated reference values, no guarantee for any terrain.
 
-## 3. Modèle de données et sources
+## 3. Data model and sources
 
-| Fichier / champ | Contenu | Sources |
+| File / field | Content | Sources |
 |---|---|---|
-| `data/route_variants.json` | 9 variantes ; B avec géométrie de contour, `geology_advantage`, `tunnel_avoided_km`, `min_radius_used_m`, `geometry_length_km` | `src_01`, `src_19` |
-| `data/cost_model.json` → `multi_utility` | paramètres PV, CCHT, dark fiber, chaleur, SHM et géologie incl. `source_ids` | `src_18`, `src_19` |
-| `data/cost_model.json` → `computed_results.multi_utility` | scénarios (PV, CCHT, fibre, les trois, avec réserve de risque) | `src_17`, `src_18` |
-| `paper.html` | sous-chapitre « Corridor d'infrastructure multi-utility » et cases à cocher du calculateur | `src_18`, `src_19` |
-| `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | ce document | – |
+| `data/route_variants.json` | 9 variants; B with DEM profile, `dem_profile_length_km`, `max_gradient_pct`, `h2_status`, `min_radius_used_m`, `design_min_radius_target_m` | `src_01`, `src_19` |
+| `data/cost_model.json` → `multi_utility` | PV, HVDC, dark-fibre, heat, SHM and geology parameters incl. `source_ids` | `src_18`, `src_19` |
+| `data/cost_model.json` → `computed_results.multi_utility` | Scenarios (PV, HVDC, fibre, all three, with risk buffer) | `src_17`, `src_18` |
+| `paper.html` | Subchapter “Multi-utility infrastructure corridor” and calculator checkboxes | `src_18`, `src_19` |
+| `docs/06_Multi_Utility_und_Topologie_Trassierung.md` | This document | – |
 
-> **Cadrage M7 : `reliefRules` et `tsbShiftPct` sont des entrées exogènes de report modal (scénario), pas un modèle endogène de demande, de choix d’itinéraire ou d’élasticité ; le modèle teste de manière déterministe routage, groupement, capacité physique des arêtes, goulets et contre-pression.**
+> **M7 framing: `reliefRules` and `tsbShiftPct` are exogenous modal-shift scenario inputs, not an endogenous demand, route-choice or elasticity model; the model deterministically tests routing, bundling, physical edge capacity, bottlenecks and backpressure.**

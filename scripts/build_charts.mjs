@@ -1,93 +1,269 @@
 #!/usr/bin/env node
-// Deterministic SVG renderer: reads ONLY data/chart_series.json. Supports --check.
+// Deterministic SVG renderer: reads ONLY data/chart_series.json + i18n master labels. Supports --check.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/chart_series.json'), 'utf8'));
+const ui = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/de/ui.json'), 'utf8'));
 const outDir = path.join(ROOT, 'assets/charts');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const meta = `schema_version=${series.schema_version}; uncertainty_summary_sha256=${series.provenance.uncertainty_summary_sha256}; power_umd_sha256=${series.provenance.power_umd_sha256}; commit_sha=${series.provenance.git_commit_sha}; seed=${series.seed}`;
-const wrap = (id, title, body, w = 760, h = 420) => `<?xml version="1.0" encoding="UTF-8"?>
+const L = (key, fallback) => esc(ui[key] || fallback || key);
+const prov = series.provenance;
+const meta = `schema_version=${series.schema_version}; umd_sha256=${prov.umd_sha256}; git_commit=${prov.git_commit}; mc_seed=${prov.mc_seed}; discount_rate_base=${prov.discount_rate_base}; generated_at_utc=${prov.generated_at_utc}`;
+const wrap = (id, title, body, w = 760, h = 420, source = '') => `<?xml version="1.0" encoding="UTF-8"?>
 <!-- chart=${id}; ${meta} -->
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">
 <rect width="${w}" height="${h}" fill="#ffffff"/>
 <text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#14202b">${esc(title)}</text>
-<text x="24" y="${h - 14}" font-family="monospace" font-size="9" fill="#5a6b7b">schema ${esc(series.schema_version)} · seed ${series.seed} · power ${esc(series.provenance.power_umd_sha256.slice(0, 12))} · commit ${esc(series.provenance.git_commit_sha)}</text>
+<text x="24" y="54" font-family="sans-serif" font-size="10" fill="#5a6b7b">Quelle: ${esc(source || prov.sources.join(', '))} · Schema ${esc(series.schema_version)} · Seed ${prov.mc_seed}</text>
 ${body}
+<text x="24" y="${h - 14}" font-family="monospace" font-size="9" fill="#5a6b7b">schema ${esc(series.schema_version)} · umd ${esc(prov.umd_sha256.slice(0, 12))} · commit ${esc(prov.git_commit)} · mc_seed ${prov.mc_seed} · r ${prov.discount_rate_base}</text>
 </svg>
 `;
-const barRow = (y, label, value, max, color, fmt = (v) => v.toFixed(0)) => {
-  const x0 = 230, width = 420, w = max > 0 ? Math.max(0, Math.min(1, value / max)) * width : 0;
+const fmt = (v, d = 1) => Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : String(v);
+const barRow = (y, label, value, maxAbs, color, digits = 1) => {
+  const x0 = 250, width = 380, w = maxAbs > 0 ? Math.max(0, Math.min(1, Math.abs(value) / maxAbs)) * width : 0;
+  const x = value >= 0 ? x0 : x0 - w;
   return `<text x="24" y="${y + 16}" font-family="sans-serif" font-size="12" fill="#14202b">${esc(label)}</text>
 <rect x="${x0}" y="${y}" width="${width}" height="22" rx="3" fill="#eef2f6"/>
-<rect x="${x0}" y="${y}" width="${w.toFixed(2)}" height="22" rx="3" fill="${color}"/>
-<text x="${x0 + width + 12}" y="${y + 16}" font-family="monospace" font-size="11" fill="#14202b">${esc(fmt(value))}</text>`;
+<rect x="${x.toFixed(2)}" y="${y}" width="${w.toFixed(2)}" height="22" rx="3" fill="${color}"/>
+<text x="${x0 + width + 12}" y="${y + 16}" font-family="monospace" font-size="11" fill="#14202b">${fmt(value, digits)}</text>`;
+};
+const panelLine = (x, y, w, h, title, xs, vals, color, unit = '', digits = 1, extra = null) => {
+  const vmin = Math.min(...vals), vmax = Math.max(...vals), span = Math.max(vmax - vmin, Math.abs(vmax) * 0.01, 1e-9);
+  const px = (i) => x + (xs.length > 1 ? (i / (xs.length - 1)) * w : w / 2);
+  const py = (v) => y + h - ((v - vmin) / span) * h;
+  const grid = [0, 0.5, 1].map((f) => `<line x1="${x}" y1="${(y + h - f * h).toFixed(2)}" x2="${x + w}" y2="${(y + h - f * h).toFixed(2)}" stroke="#e2e8f0" stroke-width="1"/><text x="${x - 6}" y="${(y + h - f * h + 3).toFixed(2)}" text-anchor="end" font-family="monospace" font-size="8" fill="#5a6b7b">${fmt(vmin + f * span, digits)}</text>`).join('');
+  const pathD = vals.map((v, i) => `${i ? 'L' : 'M'}${px(i).toFixed(2)},${py(v).toFixed(2)}`).join(' ');
+  const dots = vals.map((v, i) => `<circle cx="${px(i).toFixed(2)}" cy="${py(v).toFixed(2)}" r="3" fill="${color}"/>`).join('');
+  return `<text x="${x}" y="${y - 8}" font-family="sans-serif" font-size="11" font-weight="700" fill="#14202b">${esc(title)} ${esc(unit)}</text>
+${grid}<path d="${pathD}" fill="none" stroke="${color}" stroke-width="2"/>${dots}${extra || ''}`;
 };
 const files = {};
+const evo = series.model_evolution;
+const seriesById = {};
+for (const s of series.modulation_series) seriesById[s.series_id] = s;
+
+// 1 capacity_spill_waterfall
 {
-  const d = series.capacity_spill_waterfall;
-  const max = Math.max(d.requested_lkw_per_day, d.served_lkw_per_day, d.spilled_lkw_per_day, d.effective_capacity_lkw_per_day);
+  const p = seriesById.traffic_coupling_states.points.find((x) => x.x === 'coupled_served_5760');
+  const v = p.values;
+  const max = Math.max(v.requested_lkw_per_day, v.served_lkw_per_day, v.spilled_lkw_per_day, v.capacity_lkw_per_day);
   const body = [
-    barRow(76, 'Wunschmenge LKW/Tag', d.requested_lkw_per_day, max, '#0b6bcb'),
-    barRow(116, 'Effektive Kapazitaet LKW/Tag', d.effective_capacity_lkw_per_day, max, '#5a6b7b'),
-    barRow(156, 'Bedient LKW/Tag', d.served_lkw_per_day, max, '#0f766e'),
-    barRow(196, 'Spill LKW/Tag', d.spilled_lkw_per_day, max, '#d97706'),
-    `<text x="24" y="256" font-family="sans-serif" font-size="13" fill="#14202b">Auslastung: ${d.capacity_utilization_pct.toFixed(2)} % · Spill-Anteil: ${d.spill_share_pct.toFixed(2)} %</text>`
+    barRow(76, L('chart_metric_requested_lkw', 'Wunschmenge LKW/Tag'), v.requested_lkw_per_day, max, '#0b6bcb', 0),
+    barRow(116, L('chart_metric_capacity_lkw', 'Kapazität LKW-Äq./Tag'), v.capacity_lkw_per_day, max, '#5a6b7b', 0),
+    barRow(156, L('chart_metric_served_lkw', 'Bedient LKW/Tag'), v.served_lkw_per_day, max, '#0f766e', 0),
+    barRow(196, L('chart_metric_spilled_lkw', 'Spill LKW/Tag'), v.spilled_lkw_per_day, max, '#d97706', 0),
+    `<text x="24" y="256" font-family="sans-serif" font-size="12" fill="#14202b">${L('chart_metric_capacity_utilization', 'Auslastung')}: ${fmt(v.capacity_utilization_pct, 2)} % · ${L('chart_metric_transport_benefit', 'Verkehrsnutzen')}: ${fmt(v.transport_benefit_mio_eur, 2)} Mio. €/a</text>`,
+    `<line x1="250" y1="70" x2="250" y2="230" stroke="#94a3b8" stroke-dasharray="3 3"/><text x="24" y="286" font-family="sans-serif" font-size="10" fill="#5a6b7b">Achse: LKW/Tag (0 … ${fmt(max, 0)}) · Logik: gekoppelter Traffic-State, served-gebunden</text>`
   ].join('\n');
-  files['capacity_spill_waterfall.svg'] = wrap('capacity_spill_waterfall', 'Kapazitaets- und Spill-Wasserfall (P0-1)', body);
+  files['capacity_spill_waterfall.svg'] = wrap('capacity_spill_waterfall', L('chart_caption_capacity', 'Kapazitäts- und Spill-Wasserfall'), body, 760, 340, 'data/chart_series.json#traffic_coupling_states');
 }
+// 2 nki_bcr_bridge
 {
-  const snaps = series.nki_bcr_bridge.snapshots;
-  const vals = snaps.flatMap((s) => [s.gross_nki, s.honest_nki, s.nki_without_external_costs].filter((v) => typeof v === 'number'));
-  const maxAbs = Math.max(...vals.map((v) => Math.abs(v)), 1);
-  const rows = snaps.map((s, i) => {
-    const y = 64 + i * 76;
-    return [
-      `<text x="24" y="${y + 14}" font-family="sans-serif" font-size="12" font-weight="700" fill="#14202b">${esc(s.label)} (${esc(s.commit)})</text>`,
-      barRow(y + 20, 'Brutto NKI', s.gross_nki, maxAbs, '#0b6bcb', (v) => `${v.toFixed(2)} Mio.`),
-      barRow(y + 42, 'ohne ext. Kosten', typeof s.nki_without_external_costs === 'number' ? s.nki_without_external_costs : 0, maxAbs, '#8b5cf6', (v) => typeof s.nki_without_external_costs === 'number' ? `${v.toFixed(2)} Mio.` : 'n/a')
-    ].join('\n');
+  const vals = evo.flatMap((s) => [s.metrics.nki_mio_eur, s.metrics.nki_no_ext_mio_eur].filter((x) => typeof x === 'number'));
+  const maxAbs = Math.max(...vals.map(Math.abs), 1);
+  const rows = evo.map((s, i) => {
+    const y = 68 + i * 44;
+    const label = ui[s.label_key] || s.stage_id;
+    return barRow(y, label, s.metrics.nki_mio_eur, maxAbs, s.is_canonical ? '#0f766e' : '#0b6bcb', 1) +
+      `<text x="660" y="${y + 16}" font-family="monospace" font-size="10" fill="#5a6b7b">BCR ${fmt(s.metrics.bcr, 3)}</text>`;
+  }).join('\n');
+  files['nki_bcr_bridge.svg'] = wrap('nki_bcr_bridge', 'NKI-/BCR-Brücke über Modellstufen (Mio. €)', rows + `<line x1="250" y1="62" x2="250" y2="${68 + evo.length * 44}" stroke="#94a3b8" stroke-dasharray="3 3"/>`, 760, 400, 'data/chart_series.json#model_evolution');
+}
+// 3 energy_opex_ledger
+{
+  const s = seriesById.energy_price_modulation;
+  const p = s.points[s.points.length - 1].values;
+  const max = Math.max(p.opex_mio_eur, p.energy_cost_mio_eur, Math.abs(p.ebitda_mio_eur), 1);
+  const rows = [
+    barRow(74, L('chart_metric_traction_gwh', 'Traktion GWh/a'), p.traction_gwh, 1200, '#0f766e', 1) + `<text x="660" y="90" font-family="monospace" font-size="9" fill="#5a6b7b">GWh/a</text>`,
+    barRow(112, L('chart_metric_auxiliary_gwh', 'Hilfsbetriebe GWh/a'), p.auxiliary_gwh, 1200, '#64748b', 1),
+    barRow(150, L('chart_metric_total_demand_gwh', 'Gesamtbedarf GWh/a'), p.total_demand_gwh, 1200, '#1d4ed8', 1),
+    barRow(188, L('chart_metric_pv_yield_gwh', 'PV-Potenzial GWh/a'), p.pv_yield_gwh_potential, 1200, '#f59e0b', 1),
+    barRow(230, L('chart_metric_energy_cost_mio_eur', 'Stromkosten Mio. €/a'), p.energy_cost_mio_eur, max, '#dc2626', 2),
+    barRow(268, L('chart_metric_opex_mio_eur', 'OPEX Mio. €/a'), p.opex_mio_eur, max, '#0b6bcb', 2),
+    barRow(306, L('chart_metric_ebitda_mio_eur', 'EBITDA Mio. €/a'), p.ebitda_mio_eur, max, '#7c3aed', 2)
+  ].join('\n');
+  files['energy_opex_ledger.svg'] = wrap('energy_opex_ledger', 'Energie-, OPEX- und Stromkosten-Ledger (0,14 €/kWh)', rows, 760, 380, 'data/chart_series.json#energy_price_modulation');
+}
+// 4 mc_honest_bands (quantile range bars)
+{
+  const q = seriesById.mc_quantiles;
+  const at = (p) => q.points.find((x) => x.x === p).values;
+  const rowDefs = [
+    ['base NKI mit ext.', 'base_nki_with_external_mio_eur', '#0b6bcb'],
+    ['base NKI ohne ext.', 'base_nki_without_external_mio_eur', '#8b5cf6'],
+    ['honest_all_on NKI mit ext.', 'honest_all_on_nki_with_external_mio_eur', '#0f766e'],
+    ['honest_all_on NKI ohne ext.', 'honest_all_on_nki_without_external_mio_eur', '#d97706']
+  ];
+  const maxAbs = Math.max(...rowDefs.flatMap(([, k]) => [Math.abs(at(5)[k]), Math.abs(at(95)[k])]), 1);
+  const x0 = 250, width = 360;
+  const x = (v) => x0 + ((v / maxAbs) + 1) * width / 2;
+  const rows = rowDefs.map(([label, k, color], i) => {
+    const y = 92 + i * 52;
+    const lo = at(5)[k], hi = at(95)[k], med = at(50)[k];
+    return `<text x="24" y="${y + 14}" font-family="sans-serif" font-size="11" fill="#14202b">${esc(label)}</text>
+<line x1="${x(lo).toFixed(2)}" y1="${y + 9}" x2="${x(hi).toFixed(2)}" y2="${y + 9}" stroke="${color}" stroke-width="10" stroke-linecap="round"/>
+<circle cx="${x(med).toFixed(2)}" cy="${y + 9}" r="4" fill="#14202b"/>
+<text x="${x(hi).toFixed(2) + 8}" y="${y + 13}" font-family="monospace" font-size="9" fill="#14202b">${fmt(lo, 0)} / ${fmt(med, 0)} / ${fmt(hi, 0)}</text>`;
+  }).join('\n');
+  const pr = seriesById.mc_probabilities.points.find((p) => p.x === 'honest_all_on').values;
+  const body = `
+<line x1="${x(0).toFixed(2)}" y1="72" x2="${x(0).toFixed(2)}" y2="290" stroke="#dc2626" stroke-dasharray="4 3"/>
+${rows}
+<text x="24" y="322" font-family="sans-serif" font-size="11" fill="#14202b">Achse: NKI 60 J. (Mio. €), P05/P50/P95; Nulllinie rot · P(NKI&gt;0)=${fmt(pr.prob_nki_positive * 100, 1)} % · gesperrt=${fmt(pr.share_distribution_locked * 100, 1)} %</text>`;
+  files['mc_honest_bands.svg'] = wrap('mc_honest_bands', 'MC-Bänder: base vs. honest_all_on (P05/P50/P95)', body, 760, 360, 'data/chart_series.json#mc_quantiles');
+}
+// 5 model_evolution_ablation_waterfall
+{
+  const maxAbs = Math.max(...evo.map((s) => Math.abs(s.metrics.nki_mio_eur)), 1);
+  const x0 = 250, width = 380;
+  const rows = evo.map((s, i) => {
+    const y = 72 + i * 44;
+    const v = s.metrics.nki_mio_eur;
+    const w = Math.abs(v) / maxAbs * width;
+    const x = v >= 0 ? x0 : x0 - w;
+    const delta = i === 0 ? 0 : rndDelta(v - evo[i - 1].metrics.nki_mio_eur);
+    const label = ui[s.label_key] || s.stage_id;
+    return `<text x="18" y="${y + 15}" font-family="sans-serif" font-size="10" fill="#14202b">${esc(label)}</text>
+<rect x="${x0}" y="${y}" width="${width}" height="20" rx="3" fill="#eef2f6"/>
+<rect x="${x.toFixed(2)}" y="${y}" width="${w.toFixed(2)}" height="20" rx="3" fill="${s.is_canonical ? '#0f766e' : '#0b6bcb'}"/>
+<text x="${x0 + width + 10}" y="${y + 14}" font-family="monospace" font-size="9" fill="#14202b">${fmt(v, 1)} (Δ ${fmt(delta, 1)})</text>`;
+  }).join('\n');
+  const body = `<line x1="${x0}" y1="66" x2="${x0}" y2="${72 + evo.length * 44}" stroke="#94a3b8" stroke-dasharray="3 3"/>${rows}`;
+  files['model_evolution_ablation.svg'] = wrap('model_evolution_ablation', 'Modell-Evolution / Ablation-Bridge: NKI (Mio. €)', body, 760, 400, 'data/chart_series.json#model_evolution');
+}
+// helper for small line panels
+function linePanelSVG(title, s, xVals, metrics, w = 760, h = 520, xLabel = '') {
+  const cols = metrics.length;
+  const pw = (w - 72) / cols;
+  const panels = metrics.map((m, i) => {
+    const vals = s.points.map((p) => p.values[m.key]);
+    const x = 60 + i * pw;
+    return panelLine(x, 110, pw - 28, 280, ui[m.label_key] || m.key, xVals, vals, ['#0b6bcb', '#0f766e', '#d97706', '#7c3aed', '#dc2626'][i % 5], m.unit, 2);
+  }).join('\n');
+  const xTicks = xVals.map((x, i) => `<text x="${(60 + (i / Math.max(1, xVals.length - 1)) * (pw - 28)).toFixed(2)}" y="410" text-anchor="middle" font-family="monospace" font-size="9" fill="#5a6b7b">${esc(String(x))}</text>`).join('');
+  return wrap(s.series_id, title, panels + `<text x="60" y="430" font-family="sans-serif" font-size="10" fill="#5a6b7b">x: ${esc(s.x_param)} (${esc(s.x_unit)})</text>` + xTicks, w, h, 'data/chart_series.json#' + s.series_id);
+}
+// 6 energy price modulation
+{
+  const s = seriesById.energy_price_modulation;
+  files['modulation_energy_price.svg'] = linePanelSVG(ui.chart_mod_energy_price_title || 'Strompreis-Modulation', s, s.points.map((p) => p.x), [
+    { key: 'nki_mio_eur', unit: 'Mio. €', label_key: 'chart_metric_nki_mio_eur' },
+    { key: 'opex_mio_eur', unit: 'Mio. €/a', label_key: 'chart_metric_opex_mio_eur' },
+    { key: 'ebitda_mio_eur', unit: 'Mio. €/a', label_key: 'chart_metric_ebitda_mio_eur' },
+    { key: 'min_dscr', unit: 'ratio', label_key: 'chart_metric_min_dscr' }
+  ], 760, 500);
+}
+// 7 discount rate modulation
+{
+  const s = seriesById.discount_rate_modulation;
+  files['modulation_discount_rate.svg'] = linePanelSVG(ui.chart_mod_discount_rate_title || 'Diskontsatz-Modulation', s, s.points.map((p) => p.x), [
+    { key: 'nki_mio_eur', unit: 'Mio. €', label_key: 'chart_metric_nki_mio_eur' },
+    { key: 'bcr', unit: 'ratio', label_key: 'chart_metric_bcr' },
+    { key: 'tco_diff_discounted_mio_eur', unit: 'Mio. €', label_key: 'chart_metric_tco_diff_discounted_mio_eur' }
+  ], 760, 500);
+}
+// 8 traffic coupling + synergy modulation
+{
+  const st = seriesById.traffic_coupling_states;
+  const syn = seriesById.traffic_synergy_sensitivity;
+  const c = st.points.find((p) => p.x === 'coupled_served_5760').values;
+  const u = st.points.find((p) => p.x === 'uncoupled_stub').values;
+  const max = Math.max(c.requested_lkw_per_day, c.served_lkw_per_day, c.spilled_lkw_per_day, c.capacity_lkw_per_day);
+  const rows = [
+    barRow(74, 'uncoupled: served', u.served_lkw_per_day, max, '#94a3b8', 0),
+    barRow(112, 'coupled: requested', c.requested_lkw_per_day, max, '#0b6bcb', 0),
+    barRow(150, 'coupled: served', c.served_lkw_per_day, max, '#0f766e', 0),
+    barRow(188, 'coupled: spilled', c.spilled_lkw_per_day, max, '#d97706', 0)
+  ].join('\n');
+  const xs = syn.points.map((p) => p.x);
+  const a = syn.points.map((p) => p.values.annual_150km_mio_eur);
+  const pv = syn.points.map((p) => p.values.pv_60y_1_8pct_mio_eur);
+  const panel = panelLine(60, 300, 620, 120, 'Synergie-Band 150 km (Mio. €/a)', xs, a, '#0f766e', 'Mio. €/a', 2) +
+    `<text x="60" y="448" font-family="sans-serif" font-size="10" fill="#5a6b7b">Szenario-Band x=${xs.map((x) => fmt(x, 3)).join(' / ')} Mio. €/km/a · PV 60 J.: ${pv.map((v) => fmt(v, 1)).join(' / ')} Mio. € · keine Headline-Kopplungsrente</text>`;
+  files['modulation_traffic_coupling.svg'] = wrap('modulation_traffic_coupling', ui.chart_mod_traffic_states_title || 'Traffic-Kopplung & Synergieband', rows + panel, 760, 500, 'data/chart_series.json#traffic_coupling_states,traffic_synergy_sensitivity');
+}
+// 9 mc distribution quantiles
+{
+  const s = seriesById.mc_quantiles;
+  const xs = s.points.map((p) => p.x);
+  const keys = ['base_nki_with_external_mio_eur', 'base_nki_without_external_mio_eur', 'honest_all_on_nki_with_external_mio_eur', 'honest_all_on_nki_without_external_mio_eur'];
+  const valsAll = s.points.flatMap((p) => keys.map((k) => p.values[k]));
+  const vmin = Math.min(...valsAll, 0), vmax = Math.max(...valsAll, 0);
+  const x0 = 70, y0 = 100, w = 640, h = 270;
+  const px = (x) => x0 + ((x - 5) / 90) * w;
+  const py = (v) => y0 + h - ((v - vmin) / Math.max(vmax - vmin, 1)) * h;
+  const colors = ['#0b6bcb', '#8b5cf6', '#0f766e', '#d97706'];
+  const lines = keys.map((k, i) => {
+    const d = s.points.map((p, j) => `${j ? 'L' : 'M'}${px(p.x).toFixed(2)},${py(p.values[k]).toFixed(2)}`).join(' ');
+    return `<path d="${d}" fill="none" stroke="${colors[i]}" stroke-width="2"/>`;
+  }).join('\n');
+  const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+    const yy = y0 + f * h; const val = vmax - f * (vmax - vmin);
+    return `<line x1="${x0}" y1="${yy}" x2="${x0 + w}" y2="${yy}" stroke="#e2e8f0"/><text x="${x0 - 6}" y="${yy + 3}" text-anchor="end" font-family="monospace" font-size="8" fill="#5a6b7b">${fmt(val, 0)}</text>`;
+  }).join('');
+  const xt = xs.map((x) => `<text x="${px(x).toFixed(2)}" y="${y0 + h + 16}" text-anchor="middle" font-family="monospace" font-size="9" fill="#5a6b7b">P${x}</text>`).join('');
+  const legend = keys.map((k, i) => `<line x1="${24 + (i % 2) * 360}" y1="${410 + Math.floor(i / 2) * 18}" x2="${54 + (i % 2) * 360}" y2="${410 + Math.floor(i / 2) * 18}" stroke="${colors[i]}" stroke-width="2"/><text x="${60 + (i % 2) * 360}" y="${414 + Math.floor(i / 2) * 18}" font-family="sans-serif" font-size="10" fill="#14202b">${esc(ui[k.includes('without') ? 'chart_metric_nki_no_ext_mio_eur' : 'chart_metric_nki_mio_eur'] || k)} ${k.startsWith('base') ? 'base' : 'honest_all_on'}</text>`).join('');
+  const body = `${grid}<line x1="${x0}" y1="${py(0).toFixed(2)}" x2="${x0 + w}" y2="${py(0).toFixed(2)}" stroke="#dc2626" stroke-dasharray="4 3"/>${lines}${xt}
+<text x="24" y="86" font-family="sans-serif" font-size="10" fill="#5a6b7b">y: NKI 60 J. (Mio. €), x: Quantil (%) · Nulllinie rot</text>${legend}
+<text x="24" y="460" font-family="sans-serif" font-size="10" fill="#14202b">P(NKI&gt;0)=0,0 % in beiden Szenarien · Verteilung 100 % gesperrt · rote Linie = 0 Mio. €</text>`;
+  files['mc_distribution_quantiles.svg'] = wrap('mc_distribution_quantiles', 'Monte-Carlo-Verteilung: NKI-Quantile mit/ohne externe Kosten', body, 760, 500, 'data/chart_series.json#mc_quantiles');
+}
+// 10 DEM profiles gradients + elevation
+{
+  const variants = ['P1-B', 'P2-B', 'P3-B'];
+  const parts = [];
+  variants.forEach((id, idx) => {
+    const sid = `dem_profile_${id.toLowerCase().replace('-', '_')}`;
+    const s = seriesById[sid];
+    const xs = s.points.map((p) => p.x);
+    const grad = s.points.map((p) => p.values.gradient_pct);
+    const elev = s.points.map((p) => p.values.elevation_m);
+    const x0 = 70, yE = 90 + idx * 240, w = 620, h = 72;
+    const maxElev = Math.max(...elev), minElev = Math.min(...elev), spanE = Math.max(maxElev - minElev, 1);
+    const maxGrad = Math.max(...grad, 10), maxX = Math.max(...xs, 1);
+    const pe = (i) => `${(x0 + xs[i] / maxX * w).toFixed(1)},${(yE + h - ((elev[i] - minElev) / spanE) * h).toFixed(1)}`;
+    const pg = (i) => `${(x0 + xs[i] / maxX * w).toFixed(1)},${(yE + 92 + h - (grad[i] / maxGrad) * h).toFixed(1)}`;
+    const maxGradVal = Math.max(...grad);
+    parts.push(`<text x="18" y="${yE - 6}" font-family="sans-serif" font-size="11" font-weight="700" fill="#14202b">${id}: DEM ${fmt(s.points.length ? maxX : 0, 1)} km · max ${fmt(maxGradVal, 2)} % · 10-%-H2-Grenze</text>
+<path d="M${elev.map((_, i) => pe(i)).join(' L')}" fill="none" stroke="#0b6bcb" stroke-width="1.5"/>
+<text x="70" y="${yE + 10}" font-family="monospace" font-size="8" fill="#5a6b7b">Höhe ${fmt(minElev, 0)}–${fmt(maxElev, 0)} m</text>
+<path d="M${grad.map((_, i) => pg(i)).join(' L')}" fill="none" stroke="#d97706" stroke-width="1.5"/>
+<line x1="${x0}" y1="${(yE + 92 + h - (10 / maxGrad) * h).toFixed(1)}" x2="${x0 + w}" y2="${(yE + 92 + h - (10 / maxGrad) * h).toFixed(1)}" stroke="#dc2626" stroke-dasharray="4 3"/>
+<text x="${x0 + w - 150}" y="${(yE + 92 + h - (10 / maxGrad) * h - 3).toFixed(1)}" font-family="monospace" font-size="8" fill="#dc2626">H2-Grenze 10 %</text>
+<text x="70" y="${yE + 182}" font-family="monospace" font-size="8" fill="#5a6b7b">Steigung % (0–${fmt(maxGrad, 1)}); x: Kette km (0–${fmt(maxX, 1)})</text>`);
   });
-  files['nki_bcr_bridge.svg'] = wrap('nki_bcr_bridge', 'NKI-/BCR-Bruecke ueber Modellstaende (Mio. EUR)', rows.join('\n'), 760, 400);
+  files['dem_profiles_gradients.svg'] = wrap('dem_profiles_gradients', 'EU-DEM-25m-Profile: Höhe & Steigung (P1-B/P2-B/P3-B)', parts.join('\n'), 760, 850, 'data/dem_profiles/P1-B.json,P2-B.json,P3-B.json');
 }
+// 11 highway damping ledger
 {
-  const e = series.energy_opex_ledger;
-  const rows = [
-    barRow(76, 'Traktion GWh/a', e.base.traction_kwh_per_year / 1e6, 1300, '#0f766e', (v) => `${v.toFixed(1)} GWh`),
-    barRow(116, 'Hilfsbetriebe GWh/a', e.base.auxiliary_kwh_per_year / 1e6, 1300, '#64748b', (v) => `${v.toFixed(1)} GWh`),
-    barRow(156, 'PV-Ertrag GWh/a (PV-Fall)', e.pv_case.pv_yield_kwh_per_year / 1e6, 1300, '#f59e0b', (v) => `${v.toFixed(1)} GWh`),
-    barRow(196, 'Stromkosten Mio. EUR/a', e.base.energy_cost_mio_eur_per_year, 200, '#dc2626', (v) => `${v.toFixed(2)} Mio.`),
-    barRow(236, 'OPEX Basis (Brutto-CAPEX)', e.base.opex_mio_eur_per_year, 200, '#0b6bcb', (v) => `${v.toFixed(2)} Mio.`),
-    barRow(276, 'OPEX All-on', e.all_on.opex_mio_eur_per_year, 200, '#0369a1', (v) => `${v.toFixed(2)} Mio.`),
-    `<text x="24" y="330" font-family="sans-serif" font-size="12" fill="#14202b">Jahresdeckung PV: ${(e.pv_case.annual_coverage_ratio * 100).toFixed(2)} % (${esc(e.pv_case.self_consumption_mode)} / unverified_annual_ratio)</text>`,
-    `<text x="24" y="352" font-family="sans-serif" font-size="12" fill="#14202b">pv_energy_value = private_revenue_or_transfer, nicht in Wohlfahrt W · HGÜ-Kofinanzierung: Transfer</text>`
-  ].join('\n');
-  files['energy_opex_ledger.svg'] = wrap('energy_opex_ledger', 'Energie-, OPEX- und Transfer-Ledger (P0-2)', rows, 760, 440);
+  const s = seriesById.highway_damping_ledger;
+  const pts = s.points;
+  const x0 = 60, y0 = 90, w = 660, h = 270;
+  const bw = w / pts.length;
+  const y = (v) => y0 + h - ((v - 0.65) / (1.0 - 0.65)) * h;
+  const grid = [0.7, 0.8, 0.9, 1.0].map((v) => `<line x1="${x0}" y1="${y(v).toFixed(1)}" x2="${x0 + w}" y2="${y(v).toFixed(1)}" stroke="#e2e8f0"/><text x="${x0 - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end" font-family="monospace" font-size="8" fill="#5a6b7b">${fmt(v, 2)}</text>`).join('');
+  const bars = pts.map((p, i) => {
+    const cx = x0 + i * bw + bw / 2;
+    const v = p.values.damping_factor;
+    const lo = p.ci_low ? p.ci_low.damping_factor : v;
+    const hi = p.ci_high ? p.ci_high.damping_factor : v;
+    const col = p.flag === 'heuristic_api' ? '#0b6bcb' : '#d97706';
+    return `<rect x="${(cx - bw * 0.3).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw * 0.6).toFixed(1)}" height="${Math.max(0, y(0.65) - y(v)).toFixed(1)}" fill="${col}"/>
+<line x1="${cx.toFixed(1)}" y1="${y(lo).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${y(hi).toFixed(1)}" stroke="#14202b" stroke-width="1.5"/>
+<line x1="${(cx - 4).toFixed(1)}" y1="${y(lo).toFixed(1)}" x2="${(cx + 4).toFixed(1)}" y2="${y(lo).toFixed(1)}" stroke="#14202b"/>
+<line x1="${(cx - 4).toFixed(1)}" y1="${y(hi).toFixed(1)}" x2="${(cx + 4).toFixed(1)}" y2="${y(hi).toFixed(1)}" stroke="#14202b"/>
+<text x="${cx.toFixed(1)}" y="${(y0 + h + 14).toFixed(1)}" text-anchor="middle" font-family="monospace" font-size="8" fill="#14202b">${esc(p.x)}</text>`;
+  }).join('\n');
+  const legend = `<rect x="60" y="430" width="12" height="12" fill="#0b6bcb"/><text x="78" y="441" font-family="sans-serif" font-size="10">heuristisch API (Band ±10 %, nicht kalibriert)</text><rect x="400" y="430" width="12" height="12" fill="#d97706"/><text x="418" y="441" font-family="sans-serif" font-size="10">Modell-Extrapolation (±15 %)</text>`;
+  const body = `${grid}${bars}${legend}<text x="60" y="465" font-family="sans-serif" font-size="10" fill="#5a6b7b">y: Dämpfungsfaktor (0,65–1,00) · Fehlerbalken = ci_low/ci_high · x: MW1–MW18</text>`;
+  files['highway_damping_ledger.svg'] = wrap('highway_damping_ledger', 'Autobahn-Dämpfungsledger MW1–MW18 (9 heuristisch / 9 extrapoliert)', body, 760, 500, 'data/highways.json');
 }
-{
-  const mc = series.mc_honest_bands;
-  const panel = (y, label, d, color, digits) => {
-    const x0 = 230, width = 420;
-    const vmin = d.p05, vmax = d.p95, span = Math.max(vmax - vmin, 1e-9);
-    const x = (v) => x0 + ((v - vmin) / span) * width;
-    return `<text x="24" y="${y + 16}" font-family="sans-serif" font-size="12" fill="#14202b">${esc(label)}</text>
-<line x1="${x0}" y1="${y + 11}" x2="${x0 + width}" y2="${y + 11}" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
-<line x1="${x(d.p05).toFixed(2)}" y1="${y + 11}" x2="${x(d.p95).toFixed(2)}" y2="${y + 11}" stroke="${color}" stroke-width="10" stroke-linecap="round"/>
-<line x1="${x(d.p25).toFixed(2)}" y1="${y + 11}" x2="${x(d.p75).toFixed(2)}" y2="${y + 11}" stroke="${color}" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
-<circle cx="${x(d.p50).toFixed(2)}" cy="${y + 11}" r="5" fill="#14202b"/>
-<text x="${x0 + width + 12}" y="${y + 16}" font-family="monospace" font-size="10" fill="#14202b">${d.p05.toFixed(digits)} / ${d.p50.toFixed(digits)} / ${d.p95.toFixed(digits)}</text>`;
-  };
-  const rows = [
-    panel(76, 'NKI mit ext. (P05/P50/P95)', mc.nki_pv_60_mio_eur, '#0b6bcb', 2),
-    panel(126, 'NKI ohne ext.', mc.nki_without_external_costs, '#8b5cf6', 2),
-    panel(176, 'BCR mit ext.', mc.bcr_60, '#0f766e', 4),
-    panel(226, 'BCR ohne ext.', mc.bcr_without_external_costs, '#d97706', 4),
-    `<text x="24" y="284" font-family="sans-serif" font-size="12" fill="#14202b">Szenario: ${esc(mc.scenario)} · Verteilung gesperrt: ${(mc.share_distribution_locked * 100).toFixed(2)} % · P(DSCR>=1,2): ${(mc.prob_dscr_ge_1_2 * 100).toFixed(2)} %</text>`,
-    `<text x="24" y="306" font-family="sans-serif" font-size="11" fill="#5a6b7b">${esc(mc.quantiles)}</text>`
-  ].join('\n');
-  files['mc_honest_bands.svg'] = wrap('mc_honest_bands', 'MC-Hochrechnungsbaender honest_all_on (P05/P25/P50/P75/P95)', rows, 760, 400);
-}
+function rndDelta(v) { return Number(v.toFixed(4)); }
+
 if (process.argv.includes('--check')) {
   let dirty = false;
   for (const [name, content] of Object.entries(files)) {
@@ -98,10 +274,10 @@ if (process.argv.includes('--check')) {
   const extra = fs.existsSync(outDir) ? fs.readdirSync(outDir).filter((f) => !Object.prototype.hasOwnProperty.call(files, f)) : [];
   if (extra.length) { console.error('FEHLER: unerwartete Chart-Dateien: ' + extra.join(', ')); dirty = true; }
   if (dirty) process.exit(1);
-  console.log('OK: 4 SVGs deterministisch (--check)');
+  console.log('OK: ' + Object.keys(files).length + ' SVGs deterministisch (--check)');
 } else {
   fs.mkdirSync(outDir, { recursive: true });
   for (const old of fs.existsSync(outDir) ? fs.readdirSync(outDir) : []) if (!files[old]) fs.rmSync(path.join(outDir, old));
   for (const [name, content] of Object.entries(files)) fs.writeFileSync(path.join(outDir, name), content);
-  console.log('OK: 4 SVGs in assets/charts/');
+  console.log('OK: ' + Object.keys(files).length + ' SVGs in assets/charts/');
 }

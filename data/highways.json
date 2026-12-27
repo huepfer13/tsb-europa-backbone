@@ -38,8 +38,8 @@
     "coverage_mode": "heuristic_api_mapping",
     "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A6; Dämpfungsfaktor 0.88 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      -15.0,
-      15.0
+      -10.0,
+      10.0
     ],
     "measured_damping_factor": 0.88,
     "coverage_status": "heuristic_api_mapping_not_calibrated"
@@ -79,8 +79,8 @@
     "coverage_mode": "heuristic_api_mapping",
     "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A17; Dämpfungsfaktor 0.94 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      -15.0,
-      15.0
+      -10.0,
+      10.0
     ],
     "measured_damping_factor": 0.94,
     "coverage_status": "heuristic_api_mapping_not_calibrated"
@@ -124,8 +124,8 @@
     "coverage_mode": "heuristic_api_mapping",
     "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A6, A81; Dämpfungsfaktor 0.88 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      -15.0,
-      15.0
+      -10.0,
+      10.0
     ],
     "measured_damping_factor": 0.88,
     "coverage_status": "heuristic_api_mapping_not_calibrated"
@@ -173,8 +173,8 @@
     "coverage_mode": "heuristic_api_mapping",
     "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A3, A8, A9; Dämpfungsfaktor 0.84 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      -15.0,
-      15.0
+      -10.0,
+      10.0
     ],
     "measured_damping_factor": 0.84,
     "coverage_status": "heuristic_api_mapping_not_calibrated"
@@ -226,8 +226,8 @@
     "coverage_mode": "heuristic_api_mapping",
     "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A2, A24; Dämpfungsfaktor 0.89 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      -15.0,
-      15.0
+      -10.0,
+      10.0
     ],
     "measured_damping_factor": 0.89,
     "coverage_status": "heuristic_api_mapping_not_calibrated"
@@ -271,8 +271,8 @@
     "coverage_mode": "heuristic_api_mapping",
     "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A1, A7; Dämpfungsfaktor 0.78 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      -15.0,
-      15.0
+      -10.0,
+      10.0
     ],
     "measured_damping_factor": 0.78,
     "coverage_status": "heuristic_api_mapping_not_calibrated"
@@ -360,8 +360,8 @@
     "coverage_mode": "heuristic_api_mapping",
     "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A4; Dämpfungsfaktor 0.81 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      -15.0,
-      15.0
+      -10.0,
+      10.0
     ],
     "measured_damping_factor": 0.81,
     "coverage_status": "heuristic_api_mapping_not_calibrated"
@@ -405,8 +405,8 @@
     "coverage_mode": "heuristic_api_mapping",
     "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A5; Dämpfungsfaktor 0.93 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      -15.0,
-      15.0
+      -10.0,
+      10.0
     ],
     "measured_damping_factor": 0.93,
     "coverage_status": "heuristic_api_mapping_not_calibrated"
@@ -742,8 +742,8 @@
     "coverage_mode": "heuristic_api_mapping",
     "coverage_source": "Heuristische API-Zuordnung (Autobahn-API Live-Snapshot (data/live_snapshot.json, 2026-12-25T20:33:56Z), zugeordnete Autobahnen: A9, A72; Dämpfungsfaktor 0.9 (heuristische Zuordnung)",
     "damping_sensitivity_band_pct": [
-      -15.0,
-      15.0
+      -10.0,
+      10.0
     ],
     "measured_damping_factor": 0.9,
     "coverage_status": "heuristic_api_mapping_not_calibrated"

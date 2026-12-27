@@ -1,24 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- chart=capacity_spill_waterfall; schema_version=1.0; uncertainty_summary_sha256=d4b1c443de0286b0c2d6a71717fee43f4d3a7c37089e3d479e73bea0b658b664; power_umd_sha256=3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c; commit_sha=324c7ec; seed=20261225 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="Kapazitaets- und Spill-Wasserfall (P0-1)">
-<rect width="760" height="420" fill="#ffffff"/>
-<text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#14202b">Kapazitaets- und Spill-Wasserfall (P0-1)</text>
-<text x="24" y="406" font-family="monospace" font-size="9" fill="#5a6b7b">schema 1.0 · seed 20261225 · power 3ef9b05fd8a4 · commit 324c7ec</text>
-<text x="24" y="92" font-family="sans-serif" font-size="12" fill="#14202b">Wunschmenge LKW/Tag</text>
-<rect x="230" y="76" width="420" height="22" rx="3" fill="#eef2f6"/>
-<rect x="230" y="76" width="420.00" height="22" rx="3" fill="#0b6bcb"/>
-<text x="662" y="92" font-family="monospace" font-size="11" fill="#14202b">10850</text>
-<text x="24" y="132" font-family="sans-serif" font-size="12" fill="#14202b">Effektive Kapazitaet LKW/Tag</text>
-<rect x="230" y="116" width="420" height="22" rx="3" fill="#eef2f6"/>
-<rect x="230" y="116" width="222.97" height="22" rx="3" fill="#5a6b7b"/>
-<text x="662" y="132" font-family="monospace" font-size="11" fill="#14202b">5760</text>
-<text x="24" y="172" font-family="sans-serif" font-size="12" fill="#14202b">Bedient LKW/Tag</text>
-<rect x="230" y="156" width="420" height="22" rx="3" fill="#eef2f6"/>
-<rect x="230" y="156" width="222.97" height="22" rx="3" fill="#0f766e"/>
-<text x="662" y="172" font-family="monospace" font-size="11" fill="#14202b">5760</text>
-<text x="24" y="212" font-family="sans-serif" font-size="12" fill="#14202b">Spill LKW/Tag</text>
-<rect x="230" y="196" width="420" height="22" rx="3" fill="#eef2f6"/>
-<rect x="230" y="196" width="197.03" height="22" rx="3" fill="#d97706"/>
-<text x="662" y="212" font-family="monospace" font-size="11" fill="#14202b">5090</text>
-<text x="24" y="256" font-family="sans-serif" font-size="13" fill="#14202b">Auslastung: 100.00 % · Spill-Anteil: 46.91 %</text>
+<!-- chart=capacity_spill_waterfall; schema_version=1.3.1; umd_sha256=3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c; git_commit=633b84f; mc_seed=20261225; discount_rate_base=0.018; generated_at_utc=2026-12-27T00:00:00Z -->
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-label="P0-1: 10.850 LKW/Tag Wunschmenge vs. 5.760 bedient vs. 5.090 Spill.">
+<rect width="760" height="340" fill="#ffffff"/>
+<text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#14202b">P0-1: 10.850 LKW/Tag Wunschmenge vs. 5.760 bedient vs. 5.090 Spill.</text>
+<text x="24" y="54" font-family="sans-serif" font-size="10" fill="#5a6b7b">Quelle: data/chart_series.json#traffic_coupling_states · Schema 1.3.1 · Seed 20261225</text>
+<text x="24" y="92" font-family="sans-serif" font-size="12" fill="#14202b">Wunschmenge (LKW/Tag)</text>
+<rect x="250" y="76" width="380" height="22" rx="3" fill="#eef2f6"/>
+<rect x="250.00" y="76" width="380.00" height="22" rx="3" fill="#0b6bcb"/>
+<text x="642" y="92" font-family="monospace" font-size="11" fill="#14202b">10850</text>
+<text x="24" y="132" font-family="sans-serif" font-size="12" fill="#14202b">Kapazität (LKW-Äq./Tag)</text>
+<rect x="250" y="116" width="380" height="22" rx="3" fill="#eef2f6"/>
+<rect x="250.00" y="116" width="201.73" height="22" rx="3" fill="#5a6b7b"/>
+<text x="642" y="132" font-family="monospace" font-size="11" fill="#14202b">5760</text>
+<text x="24" y="172" font-family="sans-serif" font-size="12" fill="#14202b">Bedient (LKW/Tag)</text>
+<rect x="250" y="156" width="380" height="22" rx="3" fill="#eef2f6"/>
+<rect x="250.00" y="156" width="201.73" height="22" rx="3" fill="#0f766e"/>
+<text x="642" y="172" font-family="monospace" font-size="11" fill="#14202b">5760</text>
+<text x="24" y="212" font-family="sans-serif" font-size="12" fill="#14202b">Spill (LKW/Tag)</text>
+<rect x="250" y="196" width="380" height="22" rx="3" fill="#eef2f6"/>
+<rect x="250.00" y="196" width="178.27" height="22" rx="3" fill="#d97706"/>
+<text x="642" y="212" font-family="monospace" font-size="11" fill="#14202b">5090</text>
+<text x="24" y="256" font-family="sans-serif" font-size="12" fill="#14202b">Auslastung (%): 100,00 % · Verkehrsnutzen (Mio. €/a): 101,61 Mio. €/a</text>
+<line x1="250" y1="70" x2="250" y2="230" stroke="#94a3b8" stroke-dasharray="3 3"/><text x="24" y="286" font-family="sans-serif" font-size="10" fill="#5a6b7b">Achse: LKW/Tag (0 … 10850) · Logik: gekoppelter Traffic-State, served-gebunden</text>
+<text x="24" y="326" font-family="monospace" font-size="9" fill="#5a6b7b">schema 1.3.1 · umd 3ef9b05fd8a4 · commit 633b84f · mc_seed 20261225 · r 0.018</text>
 </svg>

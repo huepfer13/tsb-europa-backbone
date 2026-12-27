@@ -1,8 +1,8 @@
 # Outreach-Entwürfe: Baulos 0 (`tsb-europa-backbone`)
 
-> **STATUS: ÖFFENTLICHER ENTWURF – NICHT VERSENDET / Freigabe-Gate Punkt 9 noch geschlossen** (Major Revision M2–M8 & m1–m7 in Arbeit; Review-Runde 2: Major Revision, 4/10).  
-> **Stand Modellzahlen:** `main` @ `6f714f9` (P0-1 Kapazitätskopplung auf **5.760 LKW-Äq./Tag**, P0-2 Brutto-OPEX/Energiebilanz/Ledger-Trennung, P0-3 NKI-Split/TCO 5.600 Mio. €/Bottom-up-Kopplungsrente, P0-4 H2/N-1/NUTS-Abgrenzung; Chart-Export `7751a8e`).  
-> **Verwendung:** Erst nach positivem Re-Review (Runde 3) und vollständiger Befüllung von `impressum.html` mit echten Anbieterdaten extern nutzen. Es wurde keine E-Mail versendet.
+> **STATUS: ÖFFENTLICHER ENTWURF – NICHT VERSENDET / Freigabe-Gate Punkt 9 noch geschlossen** (Stand Branch `fix/v1.3.1-audit-remediation`, Audit-Remediation v1.3.1; externes Re-Review ausstehend).  
+> **Stand Modellzahlen:** v1.3.1 (P0-1 Kapazitätskopplung 5.760 LKW-Äq./Tag, P0-2 Brutto-OPEX/Energiebilanz/Ledger-Trennung, Stromkosten in OPEX/EBITDA/FNPV/DSCR/NKI, B-02 grossCapex/HVDC-Neutralität, B-04 Flottenkorrektur, B-05 DEM-Befund, B-06 Traffic-Kopplung, B-07 Highway-Ledger).  
+> **Verwendung:** Erst nach positivem externem Re-Review und vollständiger Befüllung von `impressum.html` mit echten Anbieterdaten extern nutzen. Es wurde keine E-Mail versendet.
 
 **Verlinkte Referenz-Artefakte (Single Source of Truth):**
 * **Portal-Startseite:** [https://huepfer13.github.io/tsb-europa-backbone/](https://huepfer13.github.io/tsb-europa-backbone/)
@@ -15,12 +15,12 @@
 ## Gemeinsamer Fakten- & Non-Claim-Block (für alle 4 Entwürfe)
 
 - **Charakter:** Offenes, deterministisch reproduzierbares Konzept- und Forschungsmodell (Open Source / GitHub Pages) – **kein** baureifes Infrastrukturprojekt, **kein** öffentliches Beteiligungsangebot, **keine** Anlage-, Rechts- oder Steuerberatung.
-- **Ehrliche Kernzahlen (P1-Referenz, gedeckelt auf 5.760 LKW-Äq./Tag, Stand P0-3/P0-4):**
+- **Ehrliche Kernzahlen (P1-Referenz, gedeckelt auf 5.760 LKW-Äq./Tag, v1.3.1):**
   - Wunsch-Verlagerung `10.850 LKW/Tag` → **bedient `5.760 LKW/Tag`** (`5.090 LKW/Tag` Spill, `100 %` Auslastung).
-  - Brutto-NKI (P1 Basis): **−2.917,2 Mio. €** (BCR `0,560`) mit externen Kosten / **−4.242,0 Mio. €** (BCR `0,360`) ohne externe Kosten; ehrlich inkl. Bauzeit ohne externe Kosten **−4.122,4 Mio. €** (BCR `0,354`); Basis-FNPV: **−4.395,98 Mio. €**; Min-DSCR: **−0,024**. All-on ehrlich: NKI **−3.004,9 Mio. €** (BCR `0,552`), FNPV **−3.912,59 Mio. €**, Min-DSCR **0,211**.
-  - Monte-Carlo (`honest_all_on`, P0-3): P50 **−6.088,7 Mio. €** (ohne externe Kosten **−7.172,5 Mio. €**), BCR `0,313`, Ausschüttung in **100 %** der Läufe gesperrt (`DSCR < 1,0`).
-  - Finanzierungslücke (PV-CAPEX): rund **94–100 %** öffentlicher Förderbedarf im ehrlichen Modellmodus (P1 Basis 100 %, P1 All-on 93,7 %, Baulos 0 96,4 %); NBS-Basis **5.600 Mio. €** inkl. Flotte/Re-CAPEX, MSF **3.720 km**.
-- **Methodische Vorbehalte:** `45 m / 10 % / 150 km/h` (H2) ist eine **offene technische Forschungsfrage / unvalidierte Design-Annahme** und für Güter-TSB nicht physikalisch validiert; Variante B ist eine Skizze ohne DEM-/GIS-Höhenmodell; Donau-Resilienz und NUTS-Pull (illustrative Heuristik) sind qualitativ; N-1 meint topologische Ring-Konnektivität (keine kapazitative N-1-Sicherheit); der TCO-Vergleich ist ein Infrastruktur-Lebenszykluskosten-Vergleich ohne Personenverkehrsnutzen. HGÜ-Kofinanzierung ist eine Transfergröße, kein Wohlfahrtsnutzen; PV-Erträge sind private Erlöse und nicht Teil des Wohlfahrtsbarwerts `W`.
+  - Brutto-NKI (P1 Basis): **−8.782,7 Mio. €** (BCR `0,297`) mit externen Kosten / **−10.107,4 Mio. €** (BCR `0,191`) ohne externe Kosten; ehrlich inkl. Bauzeit ohne externe Kosten **−9.682,1 Mio. €** (BCR `0,189`); Basis-FNPV: **−7.627,31 Mio. €**; Min-DSCR: **−1,772**. All-on ehrlich: NKI **−9.170,3 Mio. €** (BCR `0,288`), FNPV **−7.143,92 Mio. €**, Min-DSCR **−1,574** (jeweils `breach`, Verteilung gesperrt).
+  - Monte-Carlo (`honest_all_on`): P50 **−11.160,7 Mio. €** (ohne externe Kosten **−12.223,5 Mio. €**), BCR `0,200`, Ausschüttung in **100 %** der Läufe gesperrt (`DSCR < 1,0`); Basis-MC P50 −11.381,5 Mio. €.
+  - Finanzierungslücke (PV-CAPEX): **100 %** öffentlicher Förderbedarf im ehrlichen Modellmodus (P1 Basis 100,0 %, P1 All-on 100,0 %, Baulos 0 100,0 %); NBS-Basis **5.600 Mio. €** inkl. Flotte/Re-CAPEX, MSF **3.720 km**.
+- **Methodische Vorbehalte:** `45 m / 10 % / 150 km/h` (H2) ist eine **offene technische Forschungsfrage / unvalidierte Design-Annahme** und für Güter-TSB nicht physikalisch validiert; die EU-DEM-25m-Profile der Variante B zeigen Steigungen bis 27,25 / 12,69 / 15,04 % > 10 % und widerlegen die 10-%-Annahme (Variante B neu zu trassieren; keine Design-Trassierung, `gis_used = false`); Donau-Resilienz und NUTS-Pull (illustrative Heuristik) sind qualitativ; N-1 meint topologische Ring-Konnektivität (keine kapazitative N-1-Sicherheit); der TCO-Vergleich ist ein Infrastruktur-Lebenszykluskosten-Vergleich ohne Personenverkehrsnutzen. HGÜ-Kofinanzierung ist eine Transfergröße, kein Wohlfahrtsnutzen; PV-Erträge sind private Erlöse und nicht Teil des Wohlfahrtsbarwerts `W`.
 
 **Was kostet der Container-Kilometer?** Der Rechnerwert von `26 ct/km` (`20–35 ct/km`) ist nur der **Infrastruktur-Slot** (Maut an die SCE), nicht der All-in-Preis. Der kalkulatorische All-in-Tarif besteht aus: (1) **Slot/Maut** (26,0 ct/km), (2) **Traktion & Leitbetrieb** (18,0 ct/km, ohne Fahrerlohn) und (3) **Terminal-Handling** (35 €/Container, umgelegt auf die Korridorlänge). Die **Take-or-Pay-Staffeln** (`spot` 0 %, `anchor_commit` ab 30 % → 5 % Slot-Rabatt, `multi_year_take_or_pay` ab 60 % → 10 %) laufen ausschließlich über `goods_pot_points` ohne parallelen Kostenabzug. Die **E-LKW-Mautbefreiung bis 2031** ist eine befristete Ramp-up-Sensitivität; ab 01.07.2031 wird das Post-Window-Regime als offene Sensitivität geführt (z. B. CO₂-Klasse 4 mit 26,9 ct/km) und nicht still gegen 0,0 ct/km gerechnet. Details: `data/cost_model.json#calculator.shipper_tariff`.
 
@@ -34,7 +34,7 @@ Sehr geehrte Damen und Herren,
 
 mit **TSB Europa-Backbone** liegt ein vollständig offengelegtes Open-Source-Konzeptmodell zur Entlastung hochbelasteter Güterkorridore und zur möglichen Kombination von Schienen-Güterverkehr (TSB) mit Energieinfrastruktur vor. Für ein etwaiges Pilotvorhaben (**Baulos 0**) haben wir bewusst keine geschönten Wirtschaftlichkeitsversprechen veröffentlicht, sondern sämtliche Annahmen, Code, Tests und negativen Kennzahlen offen dokumentiert.
 
-Im aktuellen, kapazitätsgedeckelten Modellstand (`5.760 LKW-Äq./Tag`) ist das System **nicht eigenwirtschaftlich bankfähig** (Brutto-NKI **−2.917,2 Mio. €**, BCR `0,560`, Funding Gap rund `94–100 %`; ohne externe Kosten **−4.242,0 Mio. €** / BCR `0,360`). Eine vertiefte Prüfung ist daher nur sinnvoll, wenn öffentliche Stellen die Methodik kritisch gegenprüfen – insbesondere die Flächen-, Genehmigungs- und Governance-Fragen.
+Im aktuellen, kapazitätsgedeckten Modellstand (`5.760 LKW-Äq./Tag`) ist das System **nicht eigenwirtschaftlich bankfähig** (Brutto-NKI **−8.782,7 Mio. €**, BCR `0,297`, Funding Gap `100 %`; ohne externe Kosten **−10.107,4 Mio. €** / BCR `0,191`). Eine vertiefte Prüfung ist daher nur sinnvoll, wenn öffentliche Stellen die Methodik kritisch gegenprüfen – insbesondere die Flächen-, Genehmigungs- und Governance-Fragen.
 
 **Explizite Abgrenzung (Governance):** Dieses Schreiben ist **keine** Aufforderung zu einer Vorab-Beteiligung (`T0`) oder politischen Festlegung. Etwaige kommunale Beteiligungsoptionen müssen strikt von hoheitlichen Planungs- und Abwägungsentscheidungen vor bestandskräftiger Planfeststellung getrennt bleiben.
 
@@ -75,10 +75,10 @@ Sehr geehrte Damen und Herren,
 
 Infrastrukturprojekte scheitern häufig an intransparenten Annahmen über Flächenbedarf und Nutzenverteilung. Das Open-Source-Projekt **TSB Europa-Backbone** legt deshalb vor jeder realen Planung offen, wie ein möglicher Multi-Utility-Korridor (Gütertrasse, Energie, Glasfaser) rechnerisch abgebildet wird – inklusive der offenen Schwachstellen.
 
-Wichtig vorab: **Es existiert derzeit keine festgelegte Trasse, kein Flächenzugriff und kein Zeichnungsangebot.** Alle im Portal gezeigten Linien für ein mögliches **Baulos 0** sind grobe Polylinien-Skizzen ohne DEM-/GIS-Höhenmodell oder Katasterprüfung.
+Wichtig vorab: **Es existiert derzeit keine festgelegte Trasse, kein Flächenzugriff und kein Zeichnungsangebot.** Alle im Portal gezeigten Linien für ein mögliches **Baulos 0** sind grobe Polylinien-Skizzen ohne Design-Trassierung oder Katasterprüfung; die EU-DEM-25m-Profile der Varianten B widerlegen die 10-%-Steigungsannahme.
 
 Auch bei einer späteren genossenschaftlichen Beteiligungslogik weisen wir offen darauf hin, dass:
-- im aktuellen Modellstand keine Überschüsse für Ausschüttungen entstehen (`Min-DSCR −0,024`, Ausschüttung in `100 %` der MC-Läufe gesperrt), und
+- im aktuellen Modellstand keine Überschüsse für Ausschüttungen entstehen (`Min-DSCR −1,772`, Ausschüttung in `100 %` der MC-Läufe gesperrt), und
 - ein etwaiger `T0`-Multiplikator (`1,5×` bei 10 Jahren Haltepflicht) **nicht** zur Vorfestlegung vor bestandskräftiger Planfeststellung genutzt werden darf; ein Genossenschaftsanteil ist Eigenkapital mit Totalverlustrisiko.
 
 Über Ihre sachliche Einschätzung zu Flächenkonflikten, Bewirtschaftungsfähigkeit und fairen Beteiligungsregeln freuen wir uns. Die unverbindliche Interessenbekundung finden Sie im Muster `LOI_MUSTER_Baulos0.md` (kein Zeichnungsangebot).
@@ -92,16 +92,16 @@ Mit freundlichen Grüßen
 
 ## 4. Entwurf: Presse & Fachjournalismus
 
-**Betreff:** Transparenz-Hinweis zum Open-Source-Konzept „TSB Europa-Backbone“ – offenes Peer-Review statt Hochglanz-Prognose
+**Betreff:** Transparenz-Hinweis zum Open-Source-Konzept „TSB Europa-Backbone“ – Selbsttest- und Reproduktionsnachweis (externes Review ausstehend)
 
 Sehr geehrte Redaktion,
 
-das Projekt **TSB Europa-Backbone** veröffentlicht ein vollständig offenes, reproduzierbares Berechnungsmodell für einen möglichen europäischen Güter- und Energiekorridor (**Baulos 0**). Statt ein positives Ergebnis zu behaupten, dokumentiert das Projekt öffentlich ein wissenschaftliches **Major-Revision-Review** – inklusive der Schwachstellen des eigenen Modells.
+das Projekt **TSB Europa-Backbone** veröffentlicht ein vollständig offenes, reproduzierbares Berechnungsmodell für einen möglichen europäischen Güter- und Energiekorridor (**Baulos 0**). Statt ein positives Ergebnis zu behaupten, dokumentiert das Projekt öffentlich die Audit-Remediation und die Schwachstellen des eigenen Modells.
 
-Die aktuell wichtigsten Zahlen (Stand `6f714f9` / P0-3+P0-4, auf **5.760 LKW-Äq./Tag** gedeckelt):
-- **NKI:** **−2.917,2 Mio. €** brutto (`BCR 0,560`) mit externen Kosten / **−4.242,0 Mio. €** (`BCR 0,360`) ohne externe Kosten; ehrlich inkl. Bauzeit ohne externe Kosten **−4.122,4 Mio. €** (`BCR 0,354`); All-on ehrlich **−3.004,9 Mio. €** (`BCR 0,552`).
-- **Bankfähigkeit:** Nicht gegeben (`Basis-FNPV −4.395,98 Mio. €`, `Min-DSCR −0,024`, `100 %` der MC-Läufe mit gesperrter Ausschüttung; Funding Gap rund `94–100 %`; ohne externe Kosten **−4.242,0 Mio. €** / BCR `0,360`).
-- **Methodenstatus:** P0-1 bis P0-4 sind umgesetzt (Kapazitätsdeckel, Brutto-OPEX/Ledger-Trennung, NKI-Split/TCO 5.600 Mio. €/Bottom-up-Kopplungsrente, H2-/N-1-/NUTS-Abgrenzung); P0-5 Quellen-/Lizenzhygiene und das unabhängige Runde-3-Re-Review stehen aus.
+Die aktuell wichtigsten Zahlen (v1.3.1, auf **5.760 LKW-Äq./Tag** gedeckelt):
+- **NKI:** **−8.782,7 Mio. €** brutto (`BCR 0,297`) mit externen Kosten / **−10.107,4 Mio. €** (`BCR 0,191`) ohne externe Kosten; ehrlich inkl. Bauzeit ohne externe Kosten **−9.682,1 Mio. €** (`BCR 0,189`); All-on ehrlich **−9.170,3 Mio. €** (`BCR 0,288`).
+- **Bankfähigkeit:** Nicht gegeben (`Basis-FNPV −7.627,31 Mio. €`, `Min-DSCR −1,772`, `100 %` der MC-Läufe mit gesperrter Ausschüttung; Funding Gap `100 %`; ohne externe Kosten **−10.107,4 Mio. €** / BCR `0,191`).
+- **Methodenstatus:** Audit-Remediation v1.3.1 umgesetzt (Kapazitätsdeckel, Brutto-OPEX inkl. Stromkosten, grossCapex/HVDC-Neutralität, Flottenkorrektur, DEM-Befund, Traffic-Kopplung, Highway-Ledger, semantische CI-Gates); externes unabhängiges Re-Review steht aus.
 
 Das Projekt versteht sich als **offenes Diskussions- und Forschungsartefakt**, nicht als fertige Machbarkeitsstudie oder Investitionsprojekt. Für Rückfragen zur Methodik, zu den offenen Review-Befunden oder zum Reproduzierbarkeits-Code stehen wir gerne zur Verfügung.
 

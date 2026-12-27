@@ -263,33 +263,66 @@ def main() -> int:
     import hashlib as _hashlib
     chart_path = ROOT / "data" / "chart_series.json"
     chart_svg_dir = ROOT / "assets" / "charts"
-    expected_svgs = ["capacity_spill_waterfall.svg", "nki_bcr_bridge.svg", "energy_opex_ledger.svg", "mc_honest_bands.svg"]
+    expected_svgs = ["capacity_spill_waterfall.svg", "nki_bcr_bridge.svg", "energy_opex_ledger.svg", "mc_honest_bands.svg", "model_evolution_ablation.svg", "modulation_energy_price.svg", "modulation_discount_rate.svg", "modulation_traffic_coupling.svg", "mc_distribution_quantiles.svg", "dem_profiles_gradients.svg", "highway_damping_ledger.svg"]
     if not chart_path.exists():
         errors.append("Chart-Gate: data/chart_series.json fehlt")
     else:
         try:
             cs = json.loads(chart_path.read_text(encoding="utf-8"))
             prov = cs.get("provenance") or {}
-            unc_sha = _hashlib.sha256((ROOT / "data" / "uncertainty_summary.json").read_bytes()).hexdigest()
             power_sha = _hashlib.sha256((ROOT / "js" / "power_simulation.js").read_bytes()).hexdigest()
             cref = ((cost.get("computed_results") or {}).get("chart_provenance") or {})
-            if prov.get("uncertainty_summary_sha256") != unc_sha:
-                errors.append("Chart-Gate: chart_series uncertainty_summary_sha256 != aktueller uncertainty_summary.json")
-            if prov.get("power_umd_sha256") != power_sha:
-                errors.append("Chart-Gate: chart_series power_umd_sha256 != aktueller js/power_simulation.js")
-            if cref.get("uncertainty_summary_sha256") != unc_sha:
-                errors.append("Chart-Gate: computed_results.chart_provenance uncertainty_summary_sha256 != aktueller SHA")
-            if cref.get("schema_version") != cs.get("schema_version"):
-                errors.append("Chart-Gate: schema_version zwischen chart_series und computed_results.chart_provenance ungleich")
-            if cref.get("commit_sha") != prov.get("git_commit_sha"):
-                errors.append("Chart-Gate: commit_sha zwischen chart_series und computed_results.chart_provenance ungleich")
+            if cs.get("schema_version") != "1.3.1":
+                errors.append("Chart-Gate: schema_version muss 1.3.1 sein")
+            if set(cs.keys()) != {"schema_version", "provenance", "model_evolution", "modulation_series"}:
+                errors.append("Chart-Gate: Top-Level-Keys entsprechen nicht Schema 1.3.1")
+            for key in ("generated_at_utc", "git_commit", "umd_sha256", "mc_seed", "discount_rate_base"):
+                if key not in prov:
+                    errors.append(f"Chart-Gate: provenance.{key} fehlt")
+            if prov.get("umd_sha256") != power_sha:
+                errors.append("Chart-Gate: provenance.umd_sha256 != aktueller js/power_simulation.js")
+            if not isinstance(prov.get("mc_seed"), int):
+                errors.append("Chart-Gate: provenance.mc_seed muss integer sein")
+            if not isinstance(prov.get("sources"), list) or not prov.get("sources"):
+                errors.append("Chart-Gate: provenance.sources fehlt/leer")
+            evo = cs.get("model_evolution") or []
+            if not isinstance(evo, list) or not evo:
+                errors.append("Chart-Gate: model_evolution fehlt/leer")
+            else:
+                canonical = [s for s in evo if s.get("is_canonical") is True]
+                if len(canonical) != 1:
+                    errors.append("Chart-Gate: genau eine kanonische Stufe in model_evolution erforderlich")
+                else:
+                    cm = ((canonical[0].get("metrics") or {}))
+                    cr = cost.get("computed_results") or {}
+                    pref = cr.get("p1_reference_default") or {}
+                    if abs(float(cm.get("nki_mio_eur", 0)) - float(pref.get("nki_pv_60_mio_eur", 0))) > 0.1:
+                        errors.append("Chart-Gate: kanonische NKI-Stufe weicht von p1_reference_default ab")
+                    if abs(float(cm.get("bcr", 0)) - float(pref.get("bcr", 0))) > 0.002:
+                        errors.append("Chart-Gate: kanonische BCR-Stufe weicht von p1_reference_default ab")
+                    fin = ((cr.get("financial_reference") or {}).get("base_honest") or {}).get("financial") or {}
+                    if fin.get("minDscr") is not None and abs(float(cm.get("min_dscr", 0)) - float(fin["minDscr"])) > 0.002:
+                        errors.append("Chart-Gate: kanonische Min-DSCR-Stufe weicht von financial_reference ab")
+                for s in evo:
+                    m = s.get("metrics") or {}
+                    for mk in ("nki_mio_eur", "bcr", "min_dscr", "tco_diff_discounted_mio_eur", "funding_gap_pct"):
+                        if not isinstance(m.get(mk), (int, float)) or not math.isfinite(float(m[mk])):
+                            errors.append(f"Chart-Gate: model_evolution.{s.get('stage_id')}.metrics.{mk} ungueltig")
+            ms = cs.get("modulation_series") or []
+            cats = {s.get("category") for s in ms if isinstance(s, dict)}
+            for cat in ("energy_price", "discount_rate", "traffic_coupling", "monte_carlo", "dem_profile", "highway_damping"):
+                if cat not in cats:
+                    errors.append(f"Chart-Gate: modulation_series Kategorie {cat} fehlt")
+            for s in ms:
+                if not isinstance(s.get("points"), list) or len(s.get("points", [])) < 2:
+                    errors.append(f"Chart-Gate: modulation_series.{s.get('series_id')} braucht min. 2 Punkte")
+                for pt in s.get("points", []):
+                    for k, v in (pt.get("values") or {}).items():
+                        if not isinstance(v, (int, float)) or not math.isfinite(float(v)):
+                            errors.append(f"Chart-Gate: modulation_series.{s.get('series_id')} Wert {k} ungueltig")
             # kanonisch sortierte JSON-Keys
             if json.dumps(cs, ensure_ascii=False, sort_keys=True) != json.dumps(cs, ensure_ascii=False):
                 errors.append("Chart-Gate: chart_series.json ist nicht alphabetisch sortiert")
-            req_series = ["capacity_spill_waterfall", "nki_bcr_bridge", "energy_opex_ledger", "mc_honest_bands"]
-            for key in req_series:
-                if key not in cs:
-                    errors.append(f"Chart-Gate: Serie {key} fehlt in chart_series.json")
             if not chart_svg_dir.exists():
                 errors.append("Chart-Gate: assets/charts/ fehlt")
             else:
@@ -299,8 +332,8 @@ def main() -> int:
                         errors.append(f"Chart-Gate: assets/charts/{svg} fehlt")
                         continue
                     st = sp.read_text(encoding="utf-8")
-                    if f"schema_version={cs.get('schema_version')}" not in st or unc_sha not in st or power_sha not in st:
-                        errors.append(f"Chart-Gate: SVG-Header {svg} traegt nicht dieselbe schema_version/SHA-256 wie chart_series")
+                    if f"schema_version={cs.get('schema_version')}" not in st or f"umd_sha256={power_sha}" not in st or f"git_commit={prov.get('git_commit')}" not in st:
+                        errors.append(f"Chart-Gate: SVG-Header {svg} traegt nicht dieselbe schema_version/SHA-256/Commit wie chart_series")
                 extras = [f.name for f in chart_svg_dir.glob("*.svg") if f.name not in expected_svgs]
                 if extras:
                     errors.append(f"Chart-Gate: unerwartete SVG-Dateien in assets/charts: {sorted(extras)}")

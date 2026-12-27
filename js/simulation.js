@@ -852,10 +852,12 @@
         covered_corridors: '9/18',
         heuristic_api_mapped_corridors: 9,
         model_extrapolated_corridors: 9,
+        heuristic_band_pct: [-10, 10],
+        extrapolation_band_pct: [-15, 15],
         sensitivity_band_pct: [-15, 15],
         kpi_sensitivity_band_pct: [-15, 15],
-        worst_case_damping_factor_rule: 'corridor_factor * 0.85, begrenzt auf [0.70, 1.00]',
-        note: '9 Korridore mit heuristischer API-Zuordnung (13 DE-Autobahnen, nicht kalibriert); 9 Korridore Modell-Extrapolation. Fuer alle 18 Korridore gilt ein Unsicherheitsband +/-15 % (KPI/Worst-Case Sensitivitaet; kein Korridor ohne coverage_source).'
+        worst_case_damping_factor_rule: 'corridor_factor * 0.85 (Extrapolation) bzw. 0.90 (heuristisch), begrenzt auf [0.70, 1.00]',
+        note: '9 Korridore mit heuristischer API-Zuordnung (13 DE-Autobahnen, nicht kalibriert, Band +/-10 %); 9 Korridore Modell-Extrapolation (Band +/-15 %). KPI/Worst-Case-Sensitivitaet bis +/-15 %; kein Korridor ohne coverage_source.'
       },
       nuts_pull_label: 'illustrative_heuristic',
       hypotheses_status: {

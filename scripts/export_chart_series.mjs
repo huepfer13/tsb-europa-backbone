@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Deterministic chart-series export (P0): canonical JSON only, no timestamp.
+// Deterministic chart-series export, schema 1.3.1 (canonical JSON only, no runtime timestamps).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -10,20 +10,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ECON = require(path.join(ROOT, 'js/economics.js'));
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const sha256 = (p) => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, p))).digest('hex');
-const costModel = read('data/cost_model.json');
-const unc = read('data/uncertainty_summary.json');
-const uncSha = sha256('data/uncertainty_summary.json');
-const powerUmdSha = sha256('js/power_simulation.js');
-const prov = costModel.computed_results.chart_provenance || {};
-const commitSha = process.env.MODEL_COMMIT_SHA || prov.commit_sha || 'c50c498';
-const schemaVersion = '1.0';
-if (prov.uncertainty_summary_sha256 && prov.uncertainty_summary_sha256 !== uncSha) throw new Error(`uncertainty_summary_sha256 mismatch: ref=${prov.uncertainty_summary_sha256} actual=${uncSha}`);
-const rBase = ECON.computeProjectEconomics(costModel, {});
-const rPv = ECON.computeProjectEconomics(costModel, { pv: true });
-const rAll = ECON.computeProjectEconomics(costModel, { pv: true, hvdc: true, fiber: true });
-const r3 = (v) => typeof v === 'number' && Number.isFinite(v) ? Number(v.toFixed(3)) : v;
-const r4 = (v) => typeof v === 'number' && Number.isFinite(v) ? Number(v.toFixed(4)) : v;
-const r2 = (v) => typeof v === 'number' && Number.isFinite(v) ? Number(v.toFixed(2)) : v;
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const rnd = (v, d = 4) => typeof v === 'number' && Number.isFinite(v) ? Number(v.toFixed(d)) : v;
 const canon = (obj) => {
   if (Array.isArray(obj)) return obj.map(canon);
   if (obj && typeof obj === 'object') {
@@ -33,79 +21,379 @@ const canon = (obj) => {
   }
   return obj;
 };
-const m = unc.scenarios.honest_all_on.metrics;
-const q = (metric) => ({ p05: metric.p05, p25: metric.p25, p50: metric.p50, p75: metric.p75, p95: metric.p95 });
-const series = {
-  schema_version: schemaVersion,
-  generated_by: 'scripts/export_chart_series.mjs',
-  seed: unc.seed,
-  seed_lock: true,
-  rounding: { mio_eur: 2, bcr: 4, ratios: 4 },
+
+const costModel = read('data/cost_model.json');
+const unc = read('data/uncertainty_summary.json');
+const routes = read('data/route_variants.json');
+const highways = read('data/highways.json');
+const powerUmdSha = sha256('js/power_simulation.js');
+const prov = costModel.computed_results.chart_provenance || {};
+const commitSha = process.env.MODEL_COMMIT_SHA || prov.commit_sha || '633b84f';
+const base = costModel.calculator.discount_rate || 0.018;
+
+function metricsOf(r, mode = 'gross', withNoExt = true) {
+  const b = mode === 'honest' ? r.honest : r.gross;
+  const out = {
+    nki_mio_eur: rnd(b.nki, 4),
+    bcr: rnd(b.bcr, 6),
+    min_dscr: rnd(r.financial.honest.minDscr != null ? r.financial.honest.minDscr : 0, 6),
+    tco_diff_discounted_mio_eur: rnd(r.tco.advantageDiscounted, 4),
+    funding_gap_pct: rnd(r.financial.honest.fundingGapPct != null ? r.financial.honest.fundingGapPct : 100, 4)
+  };
+  if (withNoExt && typeof b.nki_without_external_costs === 'number') out.nki_no_ext_mio_eur = rnd(b.nki_without_external_costs, 4);
+  return out;
+}
+
+// --- model_evolution (Ablation-Bridge) ---
+const cmNoEnergy = clone(costModel);
+cmNoEnergy.calculator.energy_balance_params.electricity_price_eur_per_kwh = 0;
+const cmUncoupled = clone(cmNoEnergy);
+cmUncoupled.calculator.capacity_coupling.edge_capacity_trucks_per_day = 1e6;
+const rPre = ECON.computeProjectEconomics(cmUncoupled, {});
+const rCap = ECON.computeProjectEconomics(cmNoEnergy, {});
+const rConstr = ECON.computeProjectEconomics(cmNoEnergy, { construction: true });
+const rEnergy = ECON.computeProjectEconomics(costModel, { construction: true });
+const rCanon = ECON.computeProjectEconomics(costModel, {});
+const modelEvolution = [
+  {
+    stage_id: 'pre_p0_baseline', version: 'v1.0-pre-P0', commit_ref: 'pre_p0',
+    label_key: 'chart_evolution_stage_0', delta_description_key: 'chart_evolution_delta_0',
+    is_canonical: false, metrics: metricsOf(rPre, 'gross')
+  },
+  {
+    stage_id: 'capacity_coupling_5760', version: 'v1.3.0-P0-1', commit_ref: '0058046',
+    label_key: 'chart_evolution_stage_1', delta_description_key: 'chart_evolution_delta_1',
+    is_canonical: false, metrics: metricsOf(rCap, 'gross')
+  },
+  {
+    stage_id: 'construction_s_curve', version: 'v1.3.0-P0-2', commit_ref: '03563c6',
+    label_key: 'chart_evolution_stage_2', delta_description_key: 'chart_evolution_delta_2',
+    is_canonical: false, metrics: metricsOf(rConstr, 'honest')
+  },
+  {
+    stage_id: 'dem_lengths', version: 'v1.3.0-B-05', commit_ref: 'b05_dem',
+    label_key: 'chart_evolution_stage_3', delta_description_key: 'chart_evolution_delta_3',
+    is_canonical: false, metrics: metricsOf(rConstr, 'honest')
+  },
+  {
+    stage_id: 'electricity_opex', version: 'v1.3.1-B-03', commit_ref: 'b03_energy_opex',
+    label_key: 'chart_evolution_stage_4', delta_description_key: 'chart_evolution_delta_4',
+    is_canonical: false, metrics: metricsOf(rEnergy, 'honest')
+  },
+  {
+    stage_id: 'gross_capex_hvdc_neutral', version: 'v1.3.1-B-02', commit_ref: 'b02_gross_capex',
+    label_key: 'chart_evolution_stage_5', delta_description_key: 'chart_evolution_delta_5',
+    is_canonical: false, metrics: metricsOf(rEnergy, 'honest')
+  },
+  {
+    stage_id: 'v1_3_1_canonical', version: 'v1.3.1', commit_ref: commitSha,
+    label_key: 'chart_evolution_stage_6', delta_description_key: 'chart_evolution_delta_6',
+    is_canonical: true, metrics: metricsOf(rCanon, 'gross')
+  }
+];
+
+// --- modulation series ---
+const modulationSeries = [];
+
+// energy price 0.06..0.14
+const energyPrices = [0.06, 0.08, 0.10, 0.12, 0.14];
+const rPv = ECON.computeProjectEconomics(costModel, { pv: true });
+const energyPoints = energyPrices.map((price) => {
+  const cm = clone(costModel);
+  cm.calculator.energy_balance_params.electricity_price_eur_per_kwh = price;
+  const r = ECON.computeProjectEconomics(cm, {});
+  return {
+    x: price,
+    values: {
+      opex_mio_eur: rnd(r.gross.opex, 4),
+      ebitda_mio_eur: rnd(r.financial.honest.ebitdaYear1, 4),
+      min_dscr: rnd(r.financial.honest.minDscr, 6),
+      nki_mio_eur: rnd(r.gross.nki, 4),
+      energy_cost_mio_eur: rnd(r.energy_balance.energy_cost_mio_eur_per_year, 4),
+      traction_gwh: rnd(r.energy_balance.traction_kwh_per_year / 1e6, 3),
+      auxiliary_gwh: rnd(r.energy_balance.auxiliary_kwh_per_year / 1e6, 3),
+      total_demand_gwh: rnd(r.energy_balance.total_demand_kwh_per_year / 1e6, 3),
+      pv_yield_gwh_potential: rnd(rPv.energy_balance.pv_yield_kwh_per_year / 1e6, 3)
+    }
+  };
+});
+modulationSeries.push({
+  series_id: 'energy_price_modulation', category: 'energy_price', title_key: 'chart_mod_energy_price_title',
+  x_param: 'electricity_price_eur_per_kwh', x_unit: 'EUR/kWh',
+  y_metrics: [
+    { key: 'opex_mio_eur', unit: 'Mio. EUR/a', label_key: 'chart_metric_opex_mio_eur' },
+    { key: 'ebitda_mio_eur', unit: 'Mio. EUR/a', label_key: 'chart_metric_ebitda_mio_eur' },
+    { key: 'min_dscr', unit: 'ratio', label_key: 'chart_metric_min_dscr' },
+    { key: 'nki_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_nki_mio_eur' },
+    { key: 'energy_cost_mio_eur', unit: 'Mio. EUR/a', label_key: 'chart_metric_energy_cost_mio_eur' },
+    { key: 'traction_gwh', unit: 'GWh/a', label_key: 'chart_metric_traction_gwh' },
+    { key: 'auxiliary_gwh', unit: 'GWh/a', label_key: 'chart_metric_auxiliary_gwh' },
+    { key: 'total_demand_gwh', unit: 'GWh/a', label_key: 'chart_metric_total_demand_gwh' },
+    { key: 'pv_yield_gwh_potential', unit: 'GWh/a', label_key: 'chart_metric_pv_yield_gwh' }
+  ],
+  points: energyPoints
+});
+
+// discount rate 1.8 / 2.4 / 3.0 %
+const discountRates = [0.018, 0.024, 0.030];
+const discountPoints = discountRates.map((dr) => {
+  const cm = clone(costModel);
+  cm.calculator.discount_rate = dr;
+  const r = ECON.computeProjectEconomics(cm, {});
+  return {
+    x: dr,
+    values: {
+      nki_mio_eur: rnd(r.gross.nki, 4),
+      bcr: rnd(r.gross.bcr, 6),
+      tco_diff_discounted_mio_eur: rnd(r.tco.advantageDiscounted, 4),
+      min_dscr: rnd(r.financial.honest.minDscr, 6)
+    }
+  };
+});
+modulationSeries.push({
+  series_id: 'discount_rate_modulation', category: 'discount_rate', title_key: 'chart_mod_discount_rate_title',
+  x_param: 'discount_rate', x_unit: 'ratio',
+  y_metrics: [
+    { key: 'nki_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_nki_mio_eur' },
+    { key: 'bcr', unit: 'ratio', label_key: 'chart_metric_bcr' },
+    { key: 'tco_diff_discounted_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_tco_diff_discounted_mio_eur' },
+    { key: 'min_dscr', unit: 'ratio', label_key: 'chart_metric_min_dscr' }
+  ],
+  points: discountPoints
+});
+
+// traffic coupling states + synergy sensitivity band
+const served = rCanon.gross.servedLkwPerDay;
+const requested = rCanon.gross.requestedLkwPerDay;
+const spill = rCanon.gross.spilledLkwPerDay;
+const benefitBase = rCanon.gross.annualBenefit;
+modulationSeries.push({
+  series_id: 'traffic_coupling_states', category: 'traffic_coupling', title_key: 'chart_mod_traffic_states_title',
+  x_param: 'traffic_coupling_state', x_unit: 'state',
+  y_metrics: [
+    { key: 'requested_lkw_per_day', unit: 'LKW/day', label_key: 'chart_metric_requested_lkw' },
+    { key: 'served_lkw_per_day', unit: 'LKW/day', label_key: 'chart_metric_served_lkw' },
+    { key: 'spilled_lkw_per_day', unit: 'LKW/day', label_key: 'chart_metric_spilled_lkw' },
+    { key: 'capacity_lkw_per_day', unit: 'LKW/day', label_key: 'chart_metric_capacity_lkw' },
+    { key: 'capacity_utilization_pct', unit: '%', label_key: 'chart_metric_capacity_utilization' },
+    { key: 'transport_benefit_mio_eur', unit: 'Mio. EUR/a', label_key: 'chart_metric_transport_benefit' }
+  ],
+  points: [
+    { x: 'uncoupled_stub', flag: 'uncoupled_stub', values: { requested_lkw_per_day: 0, served_lkw_per_day: 0, spilled_lkw_per_day: 0, capacity_lkw_per_day: 5760, capacity_utilization_pct: 0, transport_benefit_mio_eur: 0 } },
+    { x: 'coupled_served_5760', flag: 'coupled_traffic_state', values: { requested_lkw_per_day: rnd(requested, 3), served_lkw_per_day: rnd(served, 3), spilled_lkw_per_day: rnd(spill, 3), capacity_lkw_per_day: 5760, capacity_utilization_pct: rnd(served / 5760 * 100, 3), transport_benefit_mio_eur: rnd(benefitBase, 4) } }
+  ]
+});
+const synergyVals = [0.005, 0.01, 0.02];
+const pv60 = (1 - Math.pow(1 + base, -60)) / base;
+modulationSeries.push({
+  series_id: 'traffic_synergy_sensitivity', category: 'traffic_coupling', title_key: 'chart_mod_traffic_synergy_title',
+  x_param: 'shared_corridor_synergy_mio_eur_per_km_year', x_unit: 'Mio. EUR/km/a',
+  y_metrics: [
+    { key: 'annual_150km_mio_eur', unit: 'Mio. EUR/a', label_key: 'chart_metric_annual_synergy_150km' },
+    { key: 'pv_60y_1_8pct_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_pv_synergy_60y' },
+    { key: 'headline_coupling_rent_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_headline_coupling_rent' }
+  ],
+  points: synergyVals.map((x) => ({
+    x,
+    flag: 'sensitivity_only_no_headline',
+    values: {
+      annual_150km_mio_eur: rnd(x * 150, 4),
+      pv_60y_1_8pct_mio_eur: rnd(x * 150 * pv60, 4),
+      headline_coupling_rent_mio_eur: 0
+    }
+  }))
+});
+
+// Monte Carlo quantile curves + probabilities
+const qKeyMap = { 5: 'p05', 10: 'p10', 25: 'p25', 50: 'p50', 75: 'p75', 90: 'p90', 95: 'p95' };
+const mBase = unc.scenarios.base.metrics;
+const mHA = unc.scenarios.honest_all_on.metrics;
+modulationSeries.push({
+  series_id: 'mc_quantiles', category: 'monte_carlo', title_key: 'chart_mod_mc_quantiles_title',
+  x_param: 'quantile_pct', x_unit: '%',
+  y_metrics: [
+    { key: 'base_nki_with_external_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_nki_mio_eur' },
+    { key: 'base_nki_without_external_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_nki_no_ext_mio_eur' },
+    { key: 'honest_all_on_nki_with_external_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_nki_mio_eur' },
+    { key: 'honest_all_on_nki_without_external_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_nki_no_ext_mio_eur' },
+    { key: 'base_bcr', unit: 'ratio', label_key: 'chart_metric_bcr' },
+    { key: 'honest_all_on_bcr', unit: 'ratio', label_key: 'chart_metric_bcr' }
+  ],
+  points: Object.keys(qKeyMap).map((x) => {
+    const q = qKeyMap[x];
+    return {
+      x: Number(x),
+      ...(Number(x) === 50 ? { flag: 'median' } : {}),
+      values: {
+        base_nki_with_external_mio_eur: mBase.nki_pv_60_mio_eur[q],
+        base_nki_without_external_mio_eur: mBase.nki_without_external_costs[q],
+        honest_all_on_nki_with_external_mio_eur: mHA.nki_pv_60_mio_eur[q],
+        honest_all_on_nki_without_external_mio_eur: mHA.nki_without_external_costs[q],
+        base_bcr: mBase.bcr_60[q],
+        honest_all_on_bcr: mHA.bcr_60[q]
+      }
+    };
+  })
+});
+modulationSeries.push({
+  series_id: 'mc_probabilities', category: 'monte_carlo', title_key: 'chart_mod_mc_probabilities_title',
+  x_param: 'scenario', x_unit: 'id',
+  y_metrics: [
+    { key: 'prob_nki_positive', unit: 'share', label_key: 'chart_metric_prob_nki_positive' },
+    { key: 'share_distribution_locked', unit: 'share', label_key: 'chart_metric_share_locked' },
+    { key: 'prob_dscr_ge_1_2', unit: 'share', label_key: 'chart_metric_prob_dscr' },
+    { key: 'fnpv_p50_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_fnpv_p50' }
+  ],
+  points: [
+    { x: 'base', flag: 'locked_100pct', values: { prob_nki_positive: mBase.prob_nki_positive, share_distribution_locked: mBase.share_distribution_locked, prob_dscr_ge_1_2: mBase.prob_dscr_ge_1_2, fnpv_p50_mio_eur: mBase.fnpv_4_mio_eur.p50 } },
+    { x: 'honest_all_on', flag: 'locked_100pct', values: { prob_nki_positive: mHA.prob_nki_positive, share_distribution_locked: mHA.share_distribution_locked, prob_dscr_ge_1_2: mHA.prob_dscr_ge_1_2, fnpv_p50_mio_eur: mHA.fnpv_4_mio_eur.p50 } }
+  ]
+});
+
+// DEM profile summary + elevation/gradient series
+const variantProfiles = ['P1-B', 'P2-B', 'P3-B'];
+const demSummaryPoints = variantProfiles.map((id) => {
+  const v = routes.variants.find((x) => x.id === id);
+  const nominalCapex = v.nominal_length_km * 22.5 * (v.terrain_factor || 1.25) + (v.nodes || 0) * 150;
+  const demCapex = v.capex_base_mio_eur;
+  return {
+    x: id,
+    flag: v.max_gradient_pct > 10 ? 'h2_exceeded' : 'within_h2_limit',
+    values: {
+      nominal_length_km: v.nominal_length_km,
+      dem_profile_length_km: v.dem_profile_length_km,
+      max_gradient_pct: v.max_gradient_pct,
+      h2_limit_pct: 10,
+      nominal_capex_mio_eur: rnd(nominalCapex, 2),
+      dem_capex_mio_eur: demCapex,
+      capex_delta_mio_eur: rnd(demCapex - nominalCapex, 2),
+      min_radius_m: v.min_radius_m
+    }
+  };
+});
+modulationSeries.push({
+  series_id: 'dem_profile_summary', category: 'dem_profile', title_key: 'chart_mod_dem_summary_title',
+  x_param: 'variant_id', x_unit: 'id',
+  y_metrics: [
+    { key: 'nominal_length_km', unit: 'km', label_key: 'chart_metric_nominal_length_km' },
+    { key: 'dem_profile_length_km', unit: 'km', label_key: 'chart_metric_dem_length_km' },
+    { key: 'max_gradient_pct', unit: '%', label_key: 'chart_metric_max_gradient_pct' },
+    { key: 'h2_limit_pct', unit: '%', label_key: 'chart_metric_h2_limit_pct' },
+    { key: 'nocminal_capex_placeholder', unit: 'x', label_key: 'chart_metric_h2_limit_pct' }
+  ].filter((m) => m.key !== 'nocminal_capex_placeholder').concat([
+    { key: 'nominal_capex_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_nominal_capex' },
+    { key: 'dem_capex_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_dem_capex' },
+    { key: 'capex_delta_mio_eur', unit: 'Mio. EUR', label_key: 'chart_metric_capex_delta' },
+    { key: 'min_radius_m', unit: 'm', label_key: 'chart_metric_min_radius' }
+  ]),
+  points: demSummaryPoints
+});
+function havKm(a, b) {
+  const R = 6371.0088;
+  const toRad = (d) => d * Math.PI / 180;
+  const dLat = toRad(b.lat - a.lat), dLon = toRad(b.lon - a.lon);
+  const lat1 = toRad(a.lat), lat2 = toRad(b.lat);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+for (const id of variantProfiles) {
+  const prof = read(`data/dem_profiles/${id}.json`);
+  const pts = prof.points;
+  let chain = 0;
+  const points = pts.map((pt, i) => {
+    let grad = 0;
+    if (i > 0) {
+      const d = havKm(pts[i - 1], pt);
+      chain += d;
+      grad = d > 1e-9 ? Math.abs(pt.elev_m - pts[i - 1].elev_m) / (d * 1000) * 100 : 0;
+    }
+    const p = {
+      x: rnd(chain, 3),
+      values: { elevation_m: pt.elev_m, gradient_pct: rnd(grad, 3), h2_gradient_limit_pct: 10 }
+    };
+    if (grad > 10) p.flag = 'h2_exceeded';
+    return p;
+  });
+  modulationSeries.push({
+    series_id: `dem_profile_${id.toLowerCase().replace('-', '_')}`, category: 'dem_profile',
+    title_key: `chart_mod_dem_profile_${id.replace('-', '_')}_title`,
+    x_param: 'chainage_km', x_unit: 'km',
+    y_metrics: [
+      { key: 'elevation_m', unit: 'm', label_key: 'chart_metric_elevation_m' },
+      { key: 'gradient_pct', unit: '%', label_key: 'chart_metric_gradient_pct' },
+      { key: 'h2_gradient_limit_pct', unit: '%', label_key: 'chart_metric_h2_limit_pct' }
+    ],
+    points
+  });
+}
+
+// highway damping ledger
+const hwPoints = highways.map((h) => {
+  const mode = h.coverage_mode || 'model_extrapolation';
+  const band = Array.isArray(h.damping_sensitivity_band_pct) && h.damping_sensitivity_band_pct.length === 2
+    ? h.damping_sensitivity_band_pct : (mode === 'heuristic_api_mapping' ? [-10, 10] : [-15, 15]);
+  const loPct = band[0], hiPct = band[1];
+  const factor = typeof h.measured_damping_factor === 'number' ? h.measured_damping_factor : 1.0;
+  const ciLow = Math.max(0.70, factor * (1 + loPct / 100));
+  const ciHigh = Math.min(1.0, factor * (1 + hiPct / 100));
+  return {
+    x: h.id,
+    flag: mode === 'heuristic_api_mapping' ? 'heuristic_api' : 'model_extrapolation',
+    values: {
+      damping_factor: rnd(factor, 4),
+      band_low_pct: loPct,
+      band_high_pct: hiPct,
+      ci_low_factor: rnd(ciLow, 4),
+      ci_high_factor: rnd(ciHigh, 4)
+    },
+    ci_low: { damping_factor: rnd(ciLow, 4) },
+    ci_high: { damping_factor: rnd(ciHigh, 4) }
+  };
+});
+modulationSeries.push({
+  series_id: 'highway_damping_ledger', category: 'highway_damping', title_key: 'chart_mod_highway_damping_title',
+  x_param: 'corridor_id', x_unit: 'id',
+  y_metrics: [
+    { key: 'damping_factor', unit: 'ratio', label_key: 'chart_metric_damping_factor' },
+    { key: 'band_low_pct', unit: '%', label_key: 'chart_metric_band_low_pct' },
+    { key: 'band_high_pct', unit: '%', label_key: 'chart_metric_band_high_pct' }
+  ],
+  points: hwPoints
+});
+
+const chartSeries = {
+  schema_version: '1.3.1',
   provenance: {
-    schema_version: schemaVersion,
-    git_commit_sha: commitSha,
-    uncertainty_summary_sha256: uncSha,
-    power_umd_sha256: powerUmdSha,
-    uncertainty_seed: unc.seed,
-    uncertainty_n_samples: unc.n_samples,
-    cost_model_schema_version: costModel.schema_version
-  },
-  capacity_spill_waterfall: {
-    source: 'P0-1 / calculator.capacity_coupling',
-    requested_lkw_per_day: r2(rBase.gross.requestedLkwPerDay),
-    served_lkw_per_day: r2(rBase.gross.servedLkwPerDay),
-    spilled_lkw_per_day: r2(rBase.gross.spilledLkwPerDay),
-    effective_capacity_lkw_per_day: r2(rBase.gross.effectiveCapacityLkwPerDay),
-    capacity_utilization_pct: r4(rBase.gross.capacityUtilizationPct),
-    spill_share_pct: r4(rBase.gross.spillSharePct),
-    edge_capacity_trucks_per_day: costModel.calculator.capacity_coupling.edge_capacity_trucks_per_day,
-    availability_factor: costModel.calculator.capacity_coupling.availability_factor
-  },
-  nki_bcr_bridge: {
-    unit: 'Mio. EUR',
-    snapshots: [
-      { id: 'pre_p0_1_snapshot', label: 'vor P0-1 (ungedeckelt, historisch)', commit: 'pre-0058046', gross_nki: 360.6, gross_bcr: 1.054, honest_nki: -644.4, honest_bcr: 0.899, all_on_nki: 901.6, all_on_bcr: 1.148, nki_without_external_costs: null, archived: true },
-      { id: 'p0_1_0058046', label: 'P0-1 Kapazitaetsdeckel', commit: '0058046', gross_nki: -2917.24, gross_bcr: 0.5598, honest_nki: -2866.62, honest_bcr: 0.5509, all_on_nki: -2376.30, all_on_bcr: 0.6095, nki_without_external_costs: null, archived: true },
-      { id: 'p0_2_03563c6', label: 'P0-2 Brutto-OPEX & Ledger', commit: '03563c6', gross_nki: -2917.24, gross_bcr: 0.5598, honest_nki: -2866.62, honest_bcr: 0.5509, all_on_nki: -3004.92, all_on_bcr: 0.5525, gross_capex_all_on_mio_eur: 3890.0, opex_all_on_mio_eur: 85.58, energy_cost_mio_eur_per_year: 160.67, nki_without_external_costs: null, archived: true },
-      { id: 'current_p0_3', label: 'P0-3 NKI-Split & TCO', commit: commitSha, gross_nki: r2(rBase.gross.nki), gross_bcr: r4(rBase.gross.bcr), honest_nki: r2(rBase.gross.nki), honest_bcr: r4(rBase.gross.bcr), all_on_nki: r2(rAll.gross.nki), all_on_bcr: r4(rAll.gross.bcr), all_on_gross_capex_mio_eur: r2(rAll.gross.capex), all_on_opex_mio_eur: r2(rAll.gross.opex), energy_cost_mio_eur_per_year: r2(rBase.energy_balance.energy_cost_mio_eur_per_year), nki_without_external_costs: r2(rBase.gross.nki_without_external_costs), bcr_without_external_costs: r4(rBase.gross.bcr_without_external_costs), archived: false }
+    generated_at_utc: process.env.SOURCE_DATE_UTC || '2026-12-27T00:00:00Z',
+    git_commit: commitSha,
+    umd_sha256: powerUmdSha,
+    mc_seed: unc.seed,
+    discount_rate_base: base,
+    sources: [
+      'data/cost_model.json',
+      'data/uncertainty_summary.json',
+      'data/route_variants.json',
+      'data/dem_profiles/P1-B.json',
+      'data/dem_profiles/P2-B.json',
+      'data/dem_profiles/P3-B.json',
+      'data/highways.json',
+      'js/economics.js',
+      'js/power_core.mjs',
+      'js/power_simulation.js'
     ]
   },
-  energy_opex_ledger: {
-    unit_demand: 'kWh/year', unit_cost: 'Mio. EUR/year',
-    base: {
-      traction_kwh_per_year: rBase.energy_balance.traction_kwh_per_year,
-      auxiliary_kwh_per_year: rBase.energy_balance.auxiliary_kwh_per_year,
-      total_demand_kwh_per_year: rBase.energy_balance.total_demand_kwh_per_year,
-      opex_mio_eur_per_year: r2(rBase.energy_balance.opex_mio_eur_per_year),
-      energy_cost_mio_eur_per_year: r2(rBase.energy_balance.energy_cost_mio_eur_per_year),
-      energy_cost_exceeds_opex: rBase.energy_balance.energy_cost_exceeds_opex,
-      self_consumption_mode: rBase.energy_balance.self_consumption_mode
-    },
-    pv_case: { pv_yield_kwh_per_year: rPv.energy_balance.pv_yield_kwh_per_year, annual_coverage_ratio: r4(rPv.energy_balance.annual_coverage_ratio), unverified_annual_ratio: r4(rPv.energy_balance.unverified_annual_ratio), self_consumption_mode: rPv.energy_balance.self_consumption_mode },
-    all_on: { gross_capex_mio_eur: r2(rAll.gross.capex), opex_mio_eur_per_year: r2(rAll.gross.opex), multi_utility_capex_eur: rAll.multi_utility_capex.total_active_eur, electricity_cost_mio_eur_per_year: r2(rAll.energy_balance.energy_cost_mio_eur_per_year) },
-    pv_energy_value: { line_class: 'private_revenue_or_transfer', included_in_welfare_core: false, pv_capex_eur: rPv.multi_utility_capex.total_active_eur, annual_pv_revenue_mio_eur: r2(rPv.pvRev) },
-    opex_base: 'gross_capex',
-    hvdc_cofinancing_is_welfare_resource_saving: false
-  },
-  mc_honest_bands: {
-    scenario: 'honest_all_on',
-    quantiles: 'P05/P25/P50/P75/P95 aus data/uncertainty_summary.json',
-    nki_pv_60_mio_eur: q(m.nki_pv_60_mio_eur),
-    nki_without_external_costs: q(m.nki_without_external_costs),
-    bcr_60: q(m.bcr_60),
-    bcr_without_external_costs: q(m.bcr_without_external_costs),
-    share_distribution_locked: m.share_distribution_locked,
-    prob_dscr_ge_1_2: m.prob_dscr_ge_1_2
-  }
+  model_evolution: modelEvolution,
+  modulation_series: modulationSeries
 };
-const text = JSON.stringify(canon(series), null, 2) + '\n';
+
+const text = JSON.stringify(canon(chartSeries), null, 2) + '\n';
 const outPath = path.join(ROOT, 'data/chart_series.json');
 if (process.argv.includes('--check')) {
   const cur = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : null;
   if (cur !== text) { console.error('FEHLER: data/chart_series.json weicht von kanonischer Generierung ab'); process.exit(1); }
-  console.log('OK: data/chart_series.json deterministisch (--check)');
+  console.log('OK: data/chart_series.json (schema 1.3.1) deterministisch (--check)');
 } else {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, text);
-  console.log(`OK: data/chart_series.json (sha256 ${crypto.createHash('sha256').update(text).digest('hex')})`);
+  console.log(`OK: data/chart_series.json (schema 1.3.1, sha256 ${crypto.createHash('sha256').update(text).digest('hex')})`);
 }

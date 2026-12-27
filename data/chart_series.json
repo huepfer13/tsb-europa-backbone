@@ -1,162 +1,6149 @@
 {
-  "capacity_spill_waterfall": {
-    "availability_factor": 1,
-    "capacity_utilization_pct": 100,
-    "edge_capacity_trucks_per_day": 5760,
-    "effective_capacity_lkw_per_day": 5760,
-    "requested_lkw_per_day": 10850,
-    "served_lkw_per_day": 5760,
-    "source": "P0-1 / calculator.capacity_coupling",
-    "spill_share_pct": 46.9124,
-    "spilled_lkw_per_day": 5090
-  },
-  "energy_opex_ledger": {
-    "all_on": {
-      "electricity_cost_mio_eur_per_year": 160.67,
-      "gross_capex_mio_eur": 3890,
-      "multi_utility_capex_eur": 215000000,
-      "opex_mio_eur_per_year": 246.25
-    },
-    "base": {
-      "auxiliary_kwh_per_year": 149688000,
-      "energy_cost_exceeds_opex": false,
-      "energy_cost_mio_eur_per_year": 160.67,
-      "opex_mio_eur_per_year": 241.52,
-      "self_consumption_mode": "time_resolved_pending",
-      "total_demand_kwh_per_year": 1147608000,
-      "traction_kwh_per_year": 997920000
-    },
-    "hvdc_cofinancing_is_welfare_resource_saving": false,
-    "opex_base": "gross_capex",
-    "pv_case": {
-      "annual_coverage_ratio": 0.1242,
-      "pv_yield_kwh_per_year": 142500000,
-      "self_consumption_mode": "time_resolved_pending",
-      "unverified_annual_ratio": 0.1242
-    },
-    "pv_energy_value": {
-      "annual_pv_revenue_mio_eur": 19.95,
-      "included_in_welfare_core": false,
-      "line_class": "private_revenue_or_transfer",
-      "pv_capex_eur": 210000000
-    },
-    "unit_cost": "Mio. EUR/year",
-    "unit_demand": "kWh/year"
-  },
-  "generated_by": "scripts/export_chart_series.mjs",
-  "mc_honest_bands": {
-    "bcr_60": {
-      "p05": 0.127,
-      "p25": 0.165,
-      "p50": 0.2,
-      "p75": 0.241,
-      "p95": 0.299
-    },
-    "bcr_without_external_costs": {
-      "p05": 0.073,
-      "p25": 0.1,
-      "p50": 0.123,
-      "p75": 0.153,
-      "p95": 0.2
-    },
-    "nki_pv_60_mio_eur": {
-      "p05": -17317.2,
-      "p25": -13755.6,
-      "p50": -11160.7,
-      "p75": -9221.5,
-      "p95": -7614
-    },
-    "nki_without_external_costs": {
-      "p05": -18410.7,
-      "p25": -14780.2,
-      "p50": -12223.5,
-      "p75": -10293.9,
-      "p95": -8653.3
-    },
-    "prob_dscr_ge_1_2": 0,
-    "quantiles": "P05/P25/P50/P75/P95 aus data/uncertainty_summary.json",
-    "scenario": "honest_all_on",
-    "share_distribution_locked": 1
-  },
-  "nki_bcr_bridge": {
-    "snapshots": [
-      {
-        "all_on_bcr": 1.148,
-        "all_on_nki": 901.6,
-        "archived": true,
-        "commit": "pre-0058046",
-        "gross_bcr": 1.054,
-        "gross_nki": 360.6,
-        "honest_bcr": 0.899,
-        "honest_nki": -644.4,
-        "id": "pre_p0_1_snapshot",
-        "label": "vor P0-1 (ungedeckelt, historisch)",
-        "nki_without_external_costs": null
+  "model_evolution": [
+    {
+      "commit_ref": "pre_p0",
+      "delta_description_key": "chart_evolution_delta_0",
+      "is_canonical": false,
+      "label_key": "chart_evolution_stage_0",
+      "metrics": {
+        "bcr": 1.054422,
+        "funding_gap_pct": 70.7164,
+        "min_dscr": 0.731404,
+        "nki_mio_eur": 360.6358,
+        "nki_no_ext_mio_eur": -2134.8039,
+        "tco_diff_discounted_mio_eur": 6906.8429
       },
-      {
-        "all_on_bcr": 0.6095,
-        "all_on_nki": -2376.3,
-        "archived": true,
-        "commit": "0058046",
-        "gross_bcr": 0.5598,
-        "gross_nki": -2917.24,
-        "honest_bcr": 0.5509,
-        "honest_nki": -2866.62,
-        "id": "p0_1_0058046",
-        "label": "P0-1 Kapazitaetsdeckel",
-        "nki_without_external_costs": null
+      "stage_id": "pre_p0_baseline",
+      "version": "v1.0-pre-P0"
+    },
+    {
+      "commit_ref": "0058046",
+      "delta_description_key": "chart_evolution_delta_1",
+      "is_canonical": false,
+      "label_key": "chart_evolution_stage_1",
+      "metrics": {
+        "bcr": 0.559767,
+        "funding_gap_pct": 100,
+        "min_dscr": -0.024209,
+        "nki_mio_eur": -2917.245,
+        "nki_no_ext_mio_eur": -4242.013,
+        "tco_diff_discounted_mio_eur": 6906.8429
       },
-      {
-        "all_on_bcr": 0.5525,
-        "all_on_nki": -3004.92,
-        "archived": true,
-        "commit": "03563c6",
-        "energy_cost_mio_eur_per_year": 160.67,
-        "gross_bcr": 0.5598,
-        "gross_capex_all_on_mio_eur": 3890,
-        "gross_nki": -2917.24,
-        "honest_bcr": 0.5509,
-        "honest_nki": -2866.62,
-        "id": "p0_2_03563c6",
-        "label": "P0-2 Brutto-OPEX & Ledger",
-        "nki_without_external_costs": null,
-        "opex_all_on_mio_eur": 85.58
+      "stage_id": "capacity_coupling_5760",
+      "version": "v1.3.0-P0-1"
+    },
+    {
+      "commit_ref": "03563c6",
+      "delta_description_key": "chart_evolution_delta_2",
+      "is_canonical": false,
+      "label_key": "chart_evolution_stage_2",
+      "metrics": {
+        "bcr": 0.550874,
+        "funding_gap_pct": 100,
+        "min_dscr": -0.024209,
+        "nki_mio_eur": -2866.6199,
+        "nki_no_ext_mio_eur": -4122.3505,
+        "tco_diff_discounted_mio_eur": 6906.8429
       },
-      {
-        "all_on_bcr": 0.288,
-        "all_on_gross_capex_mio_eur": 3890,
-        "all_on_nki": -9170.33,
-        "all_on_opex_mio_eur": 246.25,
-        "archived": false,
-        "bcr_without_external_costs": 0.1909,
-        "commit": "324c7ec",
-        "energy_cost_mio_eur_per_year": 160.67,
-        "gross_bcr": 0.2969,
-        "gross_nki": -8782.66,
-        "honest_bcr": 0.2969,
-        "honest_nki": -8782.66,
-        "id": "current_p0_3",
-        "label": "P0-3 NKI-Split & TCO",
-        "nki_without_external_costs": -10107.42
-      }
-    ],
-    "unit": "Mio. EUR"
-  },
+      "stage_id": "construction_s_curve",
+      "version": "v1.3.0-P0-2"
+    },
+    {
+      "commit_ref": "b05_dem",
+      "delta_description_key": "chart_evolution_delta_3",
+      "is_canonical": false,
+      "label_key": "chart_evolution_stage_3",
+      "metrics": {
+        "bcr": 0.550874,
+        "funding_gap_pct": 100,
+        "min_dscr": -0.024209,
+        "nki_mio_eur": -2866.6199,
+        "nki_no_ext_mio_eur": -4122.3505,
+        "tco_diff_discounted_mio_eur": 6906.8429
+      },
+      "stage_id": "dem_lengths",
+      "version": "v1.3.0-B-05"
+    },
+    {
+      "commit_ref": "b03_energy_opex",
+      "delta_description_key": "chart_evolution_delta_4",
+      "is_canonical": false,
+      "label_key": "chart_evolution_stage_4",
+      "metrics": {
+        "bcr": 0.294417,
+        "funding_gap_pct": 100,
+        "min_dscr": -1.771521,
+        "nki_mio_eur": -8426.3673,
+        "nki_no_ext_mio_eur": -9682.0979,
+        "tco_diff_discounted_mio_eur": 1041.4327
+      },
+      "stage_id": "electricity_opex",
+      "version": "v1.3.1-B-03"
+    },
+    {
+      "commit_ref": "b02_gross_capex",
+      "delta_description_key": "chart_evolution_delta_5",
+      "is_canonical": false,
+      "label_key": "chart_evolution_stage_5",
+      "metrics": {
+        "bcr": 0.294417,
+        "funding_gap_pct": 100,
+        "min_dscr": -1.771521,
+        "nki_mio_eur": -8426.3673,
+        "nki_no_ext_mio_eur": -9682.0979,
+        "tco_diff_discounted_mio_eur": 1041.4327
+      },
+      "stage_id": "gross_capex_hvdc_neutral",
+      "version": "v1.3.1-B-02"
+    },
+    {
+      "commit_ref": "633b84f",
+      "delta_description_key": "chart_evolution_delta_6",
+      "is_canonical": true,
+      "label_key": "chart_evolution_stage_6",
+      "metrics": {
+        "bcr": 0.296938,
+        "funding_gap_pct": 100,
+        "min_dscr": -1.771521,
+        "nki_mio_eur": -8782.6552,
+        "nki_no_ext_mio_eur": -10107.4232,
+        "tco_diff_discounted_mio_eur": 1041.4327
+      },
+      "stage_id": "v1_3_1_canonical",
+      "version": "v1.3.1"
+    }
+  ],
+  "modulation_series": [
+    {
+      "category": "energy_price",
+      "points": [
+        {
+          "values": {
+            "auxiliary_gwh": 149.688,
+            "ebitda_mio_eur": -71.0825,
+            "energy_cost_mio_eur": 68.8565,
+            "min_dscr": -0.773057,
+            "nki_mio_eur": -5430.9922,
+            "opex_mio_eur": 149.7065,
+            "pv_yield_gwh_potential": 142.5,
+            "total_demand_gwh": 1147.608,
+            "traction_gwh": 997.92
+          },
+          "x": 0.06
+        },
+        {
+          "values": {
+            "auxiliary_gwh": 149.688,
+            "ebitda_mio_eur": -94.0346,
+            "energy_cost_mio_eur": 91.8086,
+            "min_dscr": -1.022673,
+            "nki_mio_eur": -6268.908,
+            "opex_mio_eur": 172.6586,
+            "pv_yield_gwh_potential": 142.5,
+            "total_demand_gwh": 1147.608,
+            "traction_gwh": 997.92
+          },
+          "x": 0.08
+        },
+        {
+          "values": {
+            "auxiliary_gwh": 149.688,
+            "ebitda_mio_eur": -116.9868,
+            "energy_cost_mio_eur": 114.7608,
+            "min_dscr": -1.272289,
+            "nki_mio_eur": -7106.8237,
+            "opex_mio_eur": 195.6108,
+            "pv_yield_gwh_potential": 142.5,
+            "total_demand_gwh": 1147.608,
+            "traction_gwh": 997.92
+          },
+          "x": 0.1
+        },
+        {
+          "values": {
+            "auxiliary_gwh": 149.688,
+            "ebitda_mio_eur": -139.939,
+            "energy_cost_mio_eur": 137.713,
+            "min_dscr": -1.521905,
+            "nki_mio_eur": -7944.7395,
+            "opex_mio_eur": 218.563,
+            "pv_yield_gwh_potential": 142.5,
+            "total_demand_gwh": 1147.608,
+            "traction_gwh": 997.92
+          },
+          "x": 0.12
+        },
+        {
+          "values": {
+            "auxiliary_gwh": 149.688,
+            "ebitda_mio_eur": -162.8911,
+            "energy_cost_mio_eur": 160.6651,
+            "min_dscr": -1.771521,
+            "nki_mio_eur": -8782.6552,
+            "opex_mio_eur": 241.5151,
+            "pv_yield_gwh_potential": 142.5,
+            "total_demand_gwh": 1147.608,
+            "traction_gwh": 997.92
+          },
+          "x": 0.14
+        }
+      ],
+      "series_id": "energy_price_modulation",
+      "title_key": "chart_mod_energy_price_title",
+      "x_param": "electricity_price_eur_per_kwh",
+      "x_unit": "EUR/kWh",
+      "y_metrics": [
+        {
+          "key": "opex_mio_eur",
+          "label_key": "chart_metric_opex_mio_eur",
+          "unit": "Mio. EUR/a"
+        },
+        {
+          "key": "ebitda_mio_eur",
+          "label_key": "chart_metric_ebitda_mio_eur",
+          "unit": "Mio. EUR/a"
+        },
+        {
+          "key": "min_dscr",
+          "label_key": "chart_metric_min_dscr",
+          "unit": "ratio"
+        },
+        {
+          "key": "nki_mio_eur",
+          "label_key": "chart_metric_nki_mio_eur",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "energy_cost_mio_eur",
+          "label_key": "chart_metric_energy_cost_mio_eur",
+          "unit": "Mio. EUR/a"
+        },
+        {
+          "key": "traction_gwh",
+          "label_key": "chart_metric_traction_gwh",
+          "unit": "GWh/a"
+        },
+        {
+          "key": "auxiliary_gwh",
+          "label_key": "chart_metric_auxiliary_gwh",
+          "unit": "GWh/a"
+        },
+        {
+          "key": "total_demand_gwh",
+          "label_key": "chart_metric_total_demand_gwh",
+          "unit": "GWh/a"
+        },
+        {
+          "key": "pv_yield_gwh_potential",
+          "label_key": "chart_metric_pv_yield_gwh",
+          "unit": "GWh/a"
+        }
+      ]
+    },
+    {
+      "category": "discount_rate",
+      "points": [
+        {
+          "values": {
+            "bcr": 0.296938,
+            "min_dscr": -1.771521,
+            "nki_mio_eur": -8782.6552,
+            "tco_diff_discounted_mio_eur": 1041.4327
+          },
+          "x": 0.018
+        },
+        {
+          "values": {
+            "bcr": 0.284039,
+            "min_dscr": -1.771521,
+            "nki_mio_eur": -8099.66,
+            "tco_diff_discounted_mio_eur": 1138.3787
+          },
+          "x": 0.024
+        },
+        {
+          "values": {
+            "bcr": 0.271454,
+            "min_dscr": -1.771521,
+            "nki_mio_eur": -7547.0527,
+            "tco_diff_discounted_mio_eur": 1219.8456
+          },
+          "x": 0.03
+        }
+      ],
+      "series_id": "discount_rate_modulation",
+      "title_key": "chart_mod_discount_rate_title",
+      "x_param": "discount_rate",
+      "x_unit": "ratio",
+      "y_metrics": [
+        {
+          "key": "nki_mio_eur",
+          "label_key": "chart_metric_nki_mio_eur",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "bcr",
+          "label_key": "chart_metric_bcr",
+          "unit": "ratio"
+        },
+        {
+          "key": "tco_diff_discounted_mio_eur",
+          "label_key": "chart_metric_tco_diff_discounted_mio_eur",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "min_dscr",
+          "label_key": "chart_metric_min_dscr",
+          "unit": "ratio"
+        }
+      ]
+    },
+    {
+      "category": "traffic_coupling",
+      "points": [
+        {
+          "flag": "uncoupled_stub",
+          "values": {
+            "capacity_lkw_per_day": 5760,
+            "capacity_utilization_pct": 0,
+            "requested_lkw_per_day": 0,
+            "served_lkw_per_day": 0,
+            "spilled_lkw_per_day": 0,
+            "transport_benefit_mio_eur": 0
+          },
+          "x": "uncoupled_stub"
+        },
+        {
+          "flag": "coupled_traffic_state",
+          "values": {
+            "capacity_lkw_per_day": 5760,
+            "capacity_utilization_pct": 100,
+            "requested_lkw_per_day": 10850,
+            "served_lkw_per_day": 5760,
+            "spilled_lkw_per_day": 5090,
+            "transport_benefit_mio_eur": 101.6064
+          },
+          "x": "coupled_served_5760"
+        }
+      ],
+      "series_id": "traffic_coupling_states",
+      "title_key": "chart_mod_traffic_states_title",
+      "x_param": "traffic_coupling_state",
+      "x_unit": "state",
+      "y_metrics": [
+        {
+          "key": "requested_lkw_per_day",
+          "label_key": "chart_metric_requested_lkw",
+          "unit": "LKW/day"
+        },
+        {
+          "key": "served_lkw_per_day",
+          "label_key": "chart_metric_served_lkw",
+          "unit": "LKW/day"
+        },
+        {
+          "key": "spilled_lkw_per_day",
+          "label_key": "chart_metric_spilled_lkw",
+          "unit": "LKW/day"
+        },
+        {
+          "key": "capacity_lkw_per_day",
+          "label_key": "chart_metric_capacity_lkw",
+          "unit": "LKW/day"
+        },
+        {
+          "key": "capacity_utilization_pct",
+          "label_key": "chart_metric_capacity_utilization",
+          "unit": "%"
+        },
+        {
+          "key": "transport_benefit_mio_eur",
+          "label_key": "chart_metric_transport_benefit",
+          "unit": "Mio. EUR/a"
+        }
+      ]
+    },
+    {
+      "category": "traffic_coupling",
+      "points": [
+        {
+          "flag": "sensitivity_only_no_headline",
+          "values": {
+            "annual_150km_mio_eur": 0.75,
+            "headline_coupling_rent_mio_eur": 0,
+            "pv_60y_1_8pct_mio_eur": 27.3803
+          },
+          "x": 0.005
+        },
+        {
+          "flag": "sensitivity_only_no_headline",
+          "values": {
+            "annual_150km_mio_eur": 1.5,
+            "headline_coupling_rent_mio_eur": 0,
+            "pv_60y_1_8pct_mio_eur": 54.7606
+          },
+          "x": 0.01
+        },
+        {
+          "flag": "sensitivity_only_no_headline",
+          "values": {
+            "annual_150km_mio_eur": 3,
+            "headline_coupling_rent_mio_eur": 0,
+            "pv_60y_1_8pct_mio_eur": 109.5212
+          },
+          "x": 0.02
+        }
+      ],
+      "series_id": "traffic_synergy_sensitivity",
+      "title_key": "chart_mod_traffic_synergy_title",
+      "x_param": "shared_corridor_synergy_mio_eur_per_km_year",
+      "x_unit": "Mio. EUR/km/a",
+      "y_metrics": [
+        {
+          "key": "annual_150km_mio_eur",
+          "label_key": "chart_metric_annual_synergy_150km",
+          "unit": "Mio. EUR/a"
+        },
+        {
+          "key": "pv_60y_1_8pct_mio_eur",
+          "label_key": "chart_metric_pv_synergy_60y",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "headline_coupling_rent_mio_eur",
+          "label_key": "chart_metric_headline_coupling_rent",
+          "unit": "Mio. EUR"
+        }
+      ]
+    },
+    {
+      "category": "monte_carlo",
+      "points": [
+        {
+          "values": {
+            "base_bcr": 0.132,
+            "base_nki_with_external_mio_eur": -17858,
+            "base_nki_without_external_mio_eur": -19021.4,
+            "honest_all_on_bcr": 0.127,
+            "honest_all_on_nki_with_external_mio_eur": -17317.2,
+            "honest_all_on_nki_without_external_mio_eur": -18410.7
+          },
+          "x": 5
+        },
+        {
+          "values": {
+            "base_bcr": 0.145,
+            "base_nki_with_external_mio_eur": -16541.4,
+            "base_nki_without_external_mio_eur": -17660.8,
+            "honest_all_on_bcr": 0.14,
+            "honest_all_on_nki_with_external_mio_eur": -16047.1,
+            "honest_all_on_nki_without_external_mio_eur": -17119.3
+          },
+          "x": 10
+        },
+        {
+          "values": {
+            "base_bcr": 0.172,
+            "base_nki_with_external_mio_eur": -14106.4,
+            "base_nki_without_external_mio_eur": -15230.1,
+            "honest_all_on_bcr": 0.165,
+            "honest_all_on_nki_with_external_mio_eur": -13755.6,
+            "honest_all_on_nki_without_external_mio_eur": -14780.2
+          },
+          "x": 25
+        },
+        {
+          "flag": "median",
+          "values": {
+            "base_bcr": 0.208,
+            "base_nki_with_external_mio_eur": -11381.5,
+            "base_nki_without_external_mio_eur": -12518.4,
+            "honest_all_on_bcr": 0.2,
+            "honest_all_on_nki_with_external_mio_eur": -11160.7,
+            "honest_all_on_nki_without_external_mio_eur": -12223.5
+          },
+          "x": 50
+        },
+        {
+          "values": {
+            "base_bcr": 0.251,
+            "base_nki_with_external_mio_eur": -9350,
+            "base_nki_without_external_mio_eur": -10504,
+            "honest_all_on_bcr": 0.241,
+            "honest_all_on_nki_with_external_mio_eur": -9221.5,
+            "honest_all_on_nki_without_external_mio_eur": -10293.9
+          },
+          "x": 75
+        },
+        {
+          "values": {
+            "base_bcr": 0.291,
+            "base_nki_with_external_mio_eur": -8190.7,
+            "base_nki_without_external_mio_eur": -9349,
+            "honest_all_on_bcr": 0.279,
+            "honest_all_on_nki_with_external_mio_eur": -8108.1,
+            "honest_all_on_nki_without_external_mio_eur": -9173.8
+          },
+          "x": 90
+        },
+        {
+          "values": {
+            "base_bcr": 0.313,
+            "base_nki_with_external_mio_eur": -7690.3,
+            "base_nki_without_external_mio_eur": -8826.8,
+            "honest_all_on_bcr": 0.299,
+            "honest_all_on_nki_with_external_mio_eur": -7614,
+            "honest_all_on_nki_without_external_mio_eur": -8653.3
+          },
+          "x": 95
+        }
+      ],
+      "series_id": "mc_quantiles",
+      "title_key": "chart_mod_mc_quantiles_title",
+      "x_param": "quantile_pct",
+      "x_unit": "%",
+      "y_metrics": [
+        {
+          "key": "base_nki_with_external_mio_eur",
+          "label_key": "chart_metric_nki_mio_eur",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "base_nki_without_external_mio_eur",
+          "label_key": "chart_metric_nki_no_ext_mio_eur",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "honest_all_on_nki_with_external_mio_eur",
+          "label_key": "chart_metric_nki_mio_eur",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "honest_all_on_nki_without_external_mio_eur",
+          "label_key": "chart_metric_nki_no_ext_mio_eur",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "base_bcr",
+          "label_key": "chart_metric_bcr",
+          "unit": "ratio"
+        },
+        {
+          "key": "honest_all_on_bcr",
+          "label_key": "chart_metric_bcr",
+          "unit": "ratio"
+        }
+      ]
+    },
+    {
+      "category": "monte_carlo",
+      "points": [
+        {
+          "flag": "locked_100pct",
+          "values": {
+            "fnpv_p50_mio_eur": -10279.8,
+            "prob_dscr_ge_1_2": 0,
+            "prob_nki_positive": 0,
+            "share_distribution_locked": 1
+          },
+          "x": "base"
+        },
+        {
+          "flag": "locked_100pct",
+          "values": {
+            "fnpv_p50_mio_eur": -9791.1,
+            "prob_dscr_ge_1_2": 0,
+            "prob_nki_positive": 0,
+            "share_distribution_locked": 1
+          },
+          "x": "honest_all_on"
+        }
+      ],
+      "series_id": "mc_probabilities",
+      "title_key": "chart_mod_mc_probabilities_title",
+      "x_param": "scenario",
+      "x_unit": "id",
+      "y_metrics": [
+        {
+          "key": "prob_nki_positive",
+          "label_key": "chart_metric_prob_nki_positive",
+          "unit": "share"
+        },
+        {
+          "key": "share_distribution_locked",
+          "label_key": "chart_metric_share_locked",
+          "unit": "share"
+        },
+        {
+          "key": "prob_dscr_ge_1_2",
+          "label_key": "chart_metric_prob_dscr",
+          "unit": "share"
+        },
+        {
+          "key": "fnpv_p50_mio_eur",
+          "label_key": "chart_metric_fnpv_p50",
+          "unit": "Mio. EUR"
+        }
+      ]
+    },
+    {
+      "category": "dem_profile",
+      "points": [
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "capex_delta_mio_eur": 870.6,
+            "dem_capex_mio_eur": 4883.1,
+            "dem_profile_length_km": 162.955,
+            "h2_limit_pct": 10,
+            "max_gradient_pct": 27.247,
+            "min_radius_m": 4843.7,
+            "nominal_capex_mio_eur": 4012.5,
+            "nominal_length_km": 132
+          },
+          "x": "P1-B"
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "capex_delta_mio_eur": 406.25,
+            "dem_capex_mio_eur": 8000,
+            "dem_profile_length_km": 268.446,
+            "h2_limit_pct": 10,
+            "max_gradient_pct": 12.691,
+            "min_radius_m": 9568.4,
+            "nominal_capex_mio_eur": 7593.75,
+            "nominal_length_km": 254
+          },
+          "x": "P2-B"
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "capex_delta_mio_eur": -518.1,
+            "dem_capex_mio_eur": 4956.9,
+            "dem_profile_length_km": 165.577,
+            "h2_limit_pct": 10,
+            "max_gradient_pct": 15.037,
+            "min_radius_m": 5335.5,
+            "nominal_capex_mio_eur": 5475,
+            "nominal_length_km": 184
+          },
+          "x": "P3-B"
+        }
+      ],
+      "series_id": "dem_profile_summary",
+      "title_key": "chart_mod_dem_summary_title",
+      "x_param": "variant_id",
+      "x_unit": "id",
+      "y_metrics": [
+        {
+          "key": "nominal_length_km",
+          "label_key": "chart_metric_nominal_length_km",
+          "unit": "km"
+        },
+        {
+          "key": "dem_profile_length_km",
+          "label_key": "chart_metric_dem_length_km",
+          "unit": "km"
+        },
+        {
+          "key": "max_gradient_pct",
+          "label_key": "chart_metric_max_gradient_pct",
+          "unit": "%"
+        },
+        {
+          "key": "h2_limit_pct",
+          "label_key": "chart_metric_h2_limit_pct",
+          "unit": "%"
+        },
+        {
+          "key": "nominal_capex_mio_eur",
+          "label_key": "chart_metric_nominal_capex",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "dem_capex_mio_eur",
+          "label_key": "chart_metric_dem_capex",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "capex_delta_mio_eur",
+          "label_key": "chart_metric_capex_delta",
+          "unit": "Mio. EUR"
+        },
+        {
+          "key": "min_radius_m",
+          "label_key": "chart_metric_min_radius",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "category": "dem_profile",
+      "points": [
+        {
+          "values": {
+            "elevation_m": 117.2,
+            "gradient_pct": 0,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 0
+        },
+        {
+          "values": {
+            "elevation_m": 118.5,
+            "gradient_pct": 0.139,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 0.935
+        },
+        {
+          "values": {
+            "elevation_m": 130.2,
+            "gradient_pct": 1.251,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 1.87
+        },
+        {
+          "values": {
+            "elevation_m": 129.9,
+            "gradient_pct": 0.032,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 2.805
+        },
+        {
+          "values": {
+            "elevation_m": 182.4,
+            "gradient_pct": 5.615,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 3.74
+        },
+        {
+          "values": {
+            "elevation_m": 225.7,
+            "gradient_pct": 4.631,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 4.675
+        },
+        {
+          "values": {
+            "elevation_m": 239.2,
+            "gradient_pct": 1.444,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 5.61
+        },
+        {
+          "values": {
+            "elevation_m": 278.8,
+            "gradient_pct": 4.236,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 6.544
+        },
+        {
+          "values": {
+            "elevation_m": 315.2,
+            "gradient_pct": 3.893,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 7.479
+        },
+        {
+          "values": {
+            "elevation_m": 287.7,
+            "gradient_pct": 2.941,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 8.414
+        },
+        {
+          "values": {
+            "elevation_m": 281.6,
+            "gradient_pct": 0.652,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 9.349
+        },
+        {
+          "values": {
+            "elevation_m": 295.8,
+            "gradient_pct": 1.459,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 10.322
+        },
+        {
+          "values": {
+            "elevation_m": 283,
+            "gradient_pct": 1.315,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 11.296
+        },
+        {
+          "values": {
+            "elevation_m": 265.2,
+            "gradient_pct": 1.829,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 12.269
+        },
+        {
+          "values": {
+            "elevation_m": 210.6,
+            "gradient_pct": 5.61,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 13.242
+        },
+        {
+          "values": {
+            "elevation_m": 184.6,
+            "gradient_pct": 2.672,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 14.215
+        },
+        {
+          "values": {
+            "elevation_m": 172,
+            "gradient_pct": 1.295,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 15.188
+        },
+        {
+          "values": {
+            "elevation_m": 174.6,
+            "gradient_pct": 0.284,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 16.105
+        },
+        {
+          "values": {
+            "elevation_m": 207.2,
+            "gradient_pct": 3.551,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 17.023
+        },
+        {
+          "values": {
+            "elevation_m": 227,
+            "gradient_pct": 2.16,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 17.94
+        },
+        {
+          "values": {
+            "elevation_m": 271.5,
+            "gradient_pct": 4.854,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 18.857
+        },
+        {
+          "values": {
+            "elevation_m": 292.2,
+            "gradient_pct": 2.255,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 19.775
+        },
+        {
+          "values": {
+            "elevation_m": 291.4,
+            "gradient_pct": 0.087,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 20.692
+        },
+        {
+          "values": {
+            "elevation_m": 240.2,
+            "gradient_pct": 5.584,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 21.608
+        },
+        {
+          "values": {
+            "elevation_m": 307.4,
+            "gradient_pct": 7.321,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 22.526
+        },
+        {
+          "values": {
+            "elevation_m": 258.7,
+            "gradient_pct": 5.312,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 23.443
+        },
+        {
+          "values": {
+            "elevation_m": 240.9,
+            "gradient_pct": 1.846,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 24.408
+        },
+        {
+          "values": {
+            "elevation_m": 223.8,
+            "gradient_pct": 1.771,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 25.373
+        },
+        {
+          "values": {
+            "elevation_m": 277.2,
+            "gradient_pct": 5.533,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 26.338
+        },
+        {
+          "values": {
+            "elevation_m": 274.6,
+            "gradient_pct": 0.269,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 27.303
+        },
+        {
+          "values": {
+            "elevation_m": 299.5,
+            "gradient_pct": 2.571,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 28.271
+        },
+        {
+          "values": {
+            "elevation_m": 384,
+            "gradient_pct": 8.726,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 29.239
+        },
+        {
+          "values": {
+            "elevation_m": 381.2,
+            "gradient_pct": 0.289,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 30.208
+        },
+        {
+          "values": {
+            "elevation_m": 396.2,
+            "gradient_pct": 1.549,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 31.176
+        },
+        {
+          "values": {
+            "elevation_m": 372.6,
+            "gradient_pct": 2.434,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 32.146
+        },
+        {
+          "values": {
+            "elevation_m": 326.7,
+            "gradient_pct": 4.74,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 33.114
+        },
+        {
+          "values": {
+            "elevation_m": 343,
+            "gradient_pct": 1.683,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 34.083
+        },
+        {
+          "values": {
+            "elevation_m": 394.2,
+            "gradient_pct": 5.287,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 35.051
+        },
+        {
+          "values": {
+            "elevation_m": 397.5,
+            "gradient_pct": 0.341,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 36.019
+        },
+        {
+          "values": {
+            "elevation_m": 440.3,
+            "gradient_pct": 4.42,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 36.988
+        },
+        {
+          "values": {
+            "elevation_m": 479.8,
+            "gradient_pct": 4.079,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 37.956
+        },
+        {
+          "values": {
+            "elevation_m": 472.3,
+            "gradient_pct": 0.774,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 38.926
+        },
+        {
+          "values": {
+            "elevation_m": 521.8,
+            "gradient_pct": 5.112,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 39.894
+        },
+        {
+          "values": {
+            "elevation_m": 561.3,
+            "gradient_pct": 4.079,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 40.862
+        },
+        {
+          "values": {
+            "elevation_m": 537.7,
+            "gradient_pct": 2.437,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 41.831
+        },
+        {
+          "values": {
+            "elevation_m": 474.9,
+            "gradient_pct": 6.485,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 42.799
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 565.1,
+            "gradient_pct": 10.86,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 43.63
+        },
+        {
+          "values": {
+            "elevation_m": 595.2,
+            "gradient_pct": 3.624,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 44.46
+        },
+        {
+          "values": {
+            "elevation_m": 594.4,
+            "gradient_pct": 0.096,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 45.291
+        },
+        {
+          "values": {
+            "elevation_m": 607.3,
+            "gradient_pct": 1.553,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 46.122
+        },
+        {
+          "values": {
+            "elevation_m": 633.1,
+            "gradient_pct": 3.106,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 46.953
+        },
+        {
+          "values": {
+            "elevation_m": 639.9,
+            "gradient_pct": 0.737,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 47.875
+        },
+        {
+          "values": {
+            "elevation_m": 672.1,
+            "gradient_pct": 3.494,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 48.797
+        },
+        {
+          "values": {
+            "elevation_m": 666.2,
+            "gradient_pct": 0.639,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 49.72
+        },
+        {
+          "values": {
+            "elevation_m": 651.9,
+            "gradient_pct": 1.55,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 50.642
+        },
+        {
+          "values": {
+            "elevation_m": 696.5,
+            "gradient_pct": 4.84,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 51.564
+        },
+        {
+          "values": {
+            "elevation_m": 736.8,
+            "gradient_pct": 4.368,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 52.486
+        },
+        {
+          "values": {
+            "elevation_m": 723.7,
+            "gradient_pct": 1.42,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 53.409
+        },
+        {
+          "values": {
+            "elevation_m": 753.3,
+            "gradient_pct": 3.212,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 54.331
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 641.2,
+            "gradient_pct": 12.148,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 55.253
+        },
+        {
+          "values": {
+            "elevation_m": 605.3,
+            "gradient_pct": 3.891,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 56.176
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 354,
+            "gradient_pct": 27.268,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 57.098
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 239.3,
+            "gradient_pct": 12.431,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 58.02
+        },
+        {
+          "values": {
+            "elevation_m": 276.6,
+            "gradient_pct": 3.779,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 59.007
+        },
+        {
+          "values": {
+            "elevation_m": 301.3,
+            "gradient_pct": 2.503,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 59.994
+        },
+        {
+          "values": {
+            "elevation_m": 316,
+            "gradient_pct": 1.49,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 60.981
+        },
+        {
+          "values": {
+            "elevation_m": 348.8,
+            "gradient_pct": 3.324,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 61.968
+        },
+        {
+          "values": {
+            "elevation_m": 340.6,
+            "gradient_pct": 0.831,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 62.955
+        },
+        {
+          "values": {
+            "elevation_m": 252.3,
+            "gradient_pct": 9.654,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 63.869
+        },
+        {
+          "values": {
+            "elevation_m": 221.7,
+            "gradient_pct": 3.345,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 64.784
+        },
+        {
+          "values": {
+            "elevation_m": 188.1,
+            "gradient_pct": 3.674,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 65.699
+        },
+        {
+          "values": {
+            "elevation_m": 173.7,
+            "gradient_pct": 1.574,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 66.613
+        },
+        {
+          "values": {
+            "elevation_m": 176.7,
+            "gradient_pct": 0.328,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 67.528
+        },
+        {
+          "values": {
+            "elevation_m": 182.7,
+            "gradient_pct": 0.657,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 68.442
+        },
+        {
+          "values": {
+            "elevation_m": 126.9,
+            "gradient_pct": 6.101,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 69.356
+        },
+        {
+          "values": {
+            "elevation_m": 183.5,
+            "gradient_pct": 6.188,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 70.271
+        },
+        {
+          "values": {
+            "elevation_m": 254.5,
+            "gradient_pct": 7.762,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 71.186
+        },
+        {
+          "values": {
+            "elevation_m": 296.2,
+            "gradient_pct": 4.558,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 72.1
+        },
+        {
+          "values": {
+            "elevation_m": 222.1,
+            "gradient_pct": 8.101,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 73.015
+        },
+        {
+          "values": {
+            "elevation_m": 168.1,
+            "gradient_pct": 5.992,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 73.916
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 279.8,
+            "gradient_pct": 12.395,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 74.818
+        },
+        {
+          "values": {
+            "elevation_m": 333.5,
+            "gradient_pct": 5.958,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 75.719
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 447.7,
+            "gradient_pct": 12.671,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 76.62
+        },
+        {
+          "values": {
+            "elevation_m": 366.9,
+            "gradient_pct": 8.964,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 77.521
+        },
+        {
+          "values": {
+            "elevation_m": 341.5,
+            "gradient_pct": 2.677,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 78.47
+        },
+        {
+          "values": {
+            "elevation_m": 299.5,
+            "gradient_pct": 4.421,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 79.42
+        },
+        {
+          "values": {
+            "elevation_m": 245.4,
+            "gradient_pct": 5.702,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 80.369
+        },
+        {
+          "values": {
+            "elevation_m": 229.2,
+            "gradient_pct": 1.707,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 81.318
+        },
+        {
+          "values": {
+            "elevation_m": 220.4,
+            "gradient_pct": 0.926,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 82.268
+        },
+        {
+          "values": {
+            "elevation_m": 194.5,
+            "gradient_pct": 2.73,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 83.217
+        },
+        {
+          "values": {
+            "elevation_m": 284.7,
+            "gradient_pct": 9.495,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 84.167
+        },
+        {
+          "values": {
+            "elevation_m": 258.4,
+            "gradient_pct": 2.772,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 85.115
+        },
+        {
+          "values": {
+            "elevation_m": 291.1,
+            "gradient_pct": 3.446,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 86.064
+        },
+        {
+          "values": {
+            "elevation_m": 223.4,
+            "gradient_pct": 7.127,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 87.014
+        },
+        {
+          "values": {
+            "elevation_m": 164.2,
+            "gradient_pct": 6.239,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 87.963
+        },
+        {
+          "values": {
+            "elevation_m": 160.5,
+            "gradient_pct": 0.389,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 88.913
+        },
+        {
+          "values": {
+            "elevation_m": 158.1,
+            "gradient_pct": 0.253,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 89.862
+        },
+        {
+          "values": {
+            "elevation_m": 165.9,
+            "gradient_pct": 0.822,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 90.811
+        },
+        {
+          "values": {
+            "elevation_m": 175.9,
+            "gradient_pct": 1.053,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 91.761
+        },
+        {
+          "values": {
+            "elevation_m": 169.2,
+            "gradient_pct": 0.706,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 92.71
+        },
+        {
+          "values": {
+            "elevation_m": 173.2,
+            "gradient_pct": 0.423,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 93.656
+        },
+        {
+          "values": {
+            "elevation_m": 179.5,
+            "gradient_pct": 0.666,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 94.603
+        },
+        {
+          "values": {
+            "elevation_m": 199.4,
+            "gradient_pct": 2.102,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 95.549
+        },
+        {
+          "values": {
+            "elevation_m": 210.9,
+            "gradient_pct": 1.215,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 96.496
+        },
+        {
+          "values": {
+            "elevation_m": 210,
+            "gradient_pct": 0.095,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 97.442
+        },
+        {
+          "values": {
+            "elevation_m": 194.2,
+            "gradient_pct": 1.614,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 98.421
+        },
+        {
+          "values": {
+            "elevation_m": 210.5,
+            "gradient_pct": 1.665,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 99.4
+        },
+        {
+          "values": {
+            "elevation_m": 206.8,
+            "gradient_pct": 0.378,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 100.379
+        },
+        {
+          "values": {
+            "elevation_m": 166.4,
+            "gradient_pct": 4.126,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 101.358
+        },
+        {
+          "values": {
+            "elevation_m": 160.3,
+            "gradient_pct": 0.623,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 102.337
+        },
+        {
+          "values": {
+            "elevation_m": 164.3,
+            "gradient_pct": 0.409,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 103.316
+        },
+        {
+          "values": {
+            "elevation_m": 174.5,
+            "gradient_pct": 1.042,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 104.295
+        },
+        {
+          "values": {
+            "elevation_m": 183.8,
+            "gradient_pct": 0.95,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 105.274
+        },
+        {
+          "values": {
+            "elevation_m": 220.1,
+            "gradient_pct": 3.708,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 106.253
+        },
+        {
+          "values": {
+            "elevation_m": 265.4,
+            "gradient_pct": 4.627,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 107.231
+        },
+        {
+          "values": {
+            "elevation_m": 265.5,
+            "gradient_pct": 0.01,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 108.211
+        },
+        {
+          "values": {
+            "elevation_m": 264.4,
+            "gradient_pct": 0.112,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 109.19
+        },
+        {
+          "values": {
+            "elevation_m": 249.6,
+            "gradient_pct": 1.512,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 110.169
+        },
+        {
+          "values": {
+            "elevation_m": 246.7,
+            "gradient_pct": 0.296,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 111.148
+        },
+        {
+          "values": {
+            "elevation_m": 242.3,
+            "gradient_pct": 0.458,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 112.108
+        },
+        {
+          "values": {
+            "elevation_m": 233.9,
+            "gradient_pct": 0.876,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 113.067
+        },
+        {
+          "values": {
+            "elevation_m": 244.8,
+            "gradient_pct": 1.135,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 114.027
+        },
+        {
+          "values": {
+            "elevation_m": 226.6,
+            "gradient_pct": 1.896,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 114.988
+        },
+        {
+          "values": {
+            "elevation_m": 238.1,
+            "gradient_pct": 1.199,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 115.947
+        },
+        {
+          "values": {
+            "elevation_m": 232.7,
+            "gradient_pct": 0.562,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 116.907
+        },
+        {
+          "values": {
+            "elevation_m": 234.8,
+            "gradient_pct": 0.219,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 117.867
+        },
+        {
+          "values": {
+            "elevation_m": 231.7,
+            "gradient_pct": 0.323,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 118.827
+        },
+        {
+          "values": {
+            "elevation_m": 236.4,
+            "gradient_pct": 0.489,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 119.787
+        },
+        {
+          "values": {
+            "elevation_m": 235.5,
+            "gradient_pct": 0.09,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 120.784
+        },
+        {
+          "values": {
+            "elevation_m": 175,
+            "gradient_pct": 6.064,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 121.782
+        },
+        {
+          "values": {
+            "elevation_m": 226.6,
+            "gradient_pct": 5.173,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 122.78
+        },
+        {
+          "values": {
+            "elevation_m": 184.5,
+            "gradient_pct": 4.215,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 123.779
+        },
+        {
+          "values": {
+            "elevation_m": 170.4,
+            "gradient_pct": 1.413,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 124.776
+        },
+        {
+          "values": {
+            "elevation_m": 179.2,
+            "gradient_pct": 0.882,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 125.774
+        },
+        {
+          "values": {
+            "elevation_m": 176.8,
+            "gradient_pct": 0.241,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 126.772
+        },
+        {
+          "values": {
+            "elevation_m": 179.3,
+            "gradient_pct": 0.251,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 127.77
+        },
+        {
+          "values": {
+            "elevation_m": 194.2,
+            "gradient_pct": 1.493,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 128.767
+        },
+        {
+          "values": {
+            "elevation_m": 201.9,
+            "gradient_pct": 0.771,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 129.766
+        },
+        {
+          "values": {
+            "elevation_m": 228.8,
+            "gradient_pct": 2.696,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 130.764
+        },
+        {
+          "values": {
+            "elevation_m": 237.7,
+            "gradient_pct": 0.892,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 131.762
+        },
+        {
+          "values": {
+            "elevation_m": 255.1,
+            "gradient_pct": 1.744,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 132.76
+        },
+        {
+          "values": {
+            "elevation_m": 276.4,
+            "gradient_pct": 2.258,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 133.703
+        },
+        {
+          "values": {
+            "elevation_m": 281.1,
+            "gradient_pct": 0.498,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 134.647
+        },
+        {
+          "values": {
+            "elevation_m": 283.2,
+            "gradient_pct": 0.223,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 135.59
+        },
+        {
+          "values": {
+            "elevation_m": 270.4,
+            "gradient_pct": 1.356,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 136.534
+        },
+        {
+          "values": {
+            "elevation_m": 281,
+            "gradient_pct": 1.123,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 137.478
+        },
+        {
+          "values": {
+            "elevation_m": 275.5,
+            "gradient_pct": 0.583,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 138.422
+        },
+        {
+          "values": {
+            "elevation_m": 273.9,
+            "gradient_pct": 0.17,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 139.365
+        },
+        {
+          "values": {
+            "elevation_m": 297.3,
+            "gradient_pct": 2.478,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 140.31
+        },
+        {
+          "values": {
+            "elevation_m": 269.2,
+            "gradient_pct": 2.812,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 141.309
+        },
+        {
+          "values": {
+            "elevation_m": 300.1,
+            "gradient_pct": 3.095,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 142.307
+        },
+        {
+          "values": {
+            "elevation_m": 297.5,
+            "gradient_pct": 0.26,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 143.307
+        },
+        {
+          "values": {
+            "elevation_m": 295.8,
+            "gradient_pct": 0.17,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 144.306
+        },
+        {
+          "values": {
+            "elevation_m": 275.1,
+            "gradient_pct": 2.073,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 145.305
+        },
+        {
+          "values": {
+            "elevation_m": 296.9,
+            "gradient_pct": 2.181,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 146.304
+        },
+        {
+          "values": {
+            "elevation_m": 306.2,
+            "gradient_pct": 0.931,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 147.304
+        },
+        {
+          "values": {
+            "elevation_m": 297.5,
+            "gradient_pct": 0.871,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 148.302
+        },
+        {
+          "values": {
+            "elevation_m": 275.8,
+            "gradient_pct": 2.171,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 149.301
+        },
+        {
+          "values": {
+            "elevation_m": 195.3,
+            "gradient_pct": 8.054,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 150.301
+        },
+        {
+          "values": {
+            "elevation_m": 238.2,
+            "gradient_pct": 4.296,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 151.299
+        },
+        {
+          "values": {
+            "elevation_m": 260.4,
+            "gradient_pct": 2.221,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 152.299
+        },
+        {
+          "values": {
+            "elevation_m": 248.6,
+            "gradient_pct": 1.181,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 153.298
+        },
+        {
+          "values": {
+            "elevation_m": 230.9,
+            "gradient_pct": 1.773,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 154.297
+        },
+        {
+          "values": {
+            "elevation_m": 247.1,
+            "gradient_pct": 1.621,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 155.296
+        },
+        {
+          "values": {
+            "elevation_m": 246.9,
+            "gradient_pct": 0.021,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 156.253
+        },
+        {
+          "values": {
+            "elevation_m": 259.1,
+            "gradient_pct": 1.273,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 157.211
+        },
+        {
+          "values": {
+            "elevation_m": 261.7,
+            "gradient_pct": 0.272,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 158.168
+        },
+        {
+          "values": {
+            "elevation_m": 286.9,
+            "gradient_pct": 2.633,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 159.125
+        },
+        {
+          "values": {
+            "elevation_m": 289.3,
+            "gradient_pct": 0.251,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 160.082
+        },
+        {
+          "values": {
+            "elevation_m": 283.6,
+            "gradient_pct": 0.595,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 161.04
+        },
+        {
+          "values": {
+            "elevation_m": 286.5,
+            "gradient_pct": 0.303,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 161.998
+        },
+        {
+          "values": {
+            "elevation_m": 287.3,
+            "gradient_pct": 0.084,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 162.955
+        }
+      ],
+      "series_id": "dem_profile_p1_b",
+      "title_key": "chart_mod_dem_profile_P1_B_title",
+      "x_param": "chainage_km",
+      "x_unit": "km",
+      "y_metrics": [
+        {
+          "key": "elevation_m",
+          "label_key": "chart_metric_elevation_m",
+          "unit": "m"
+        },
+        {
+          "key": "gradient_pct",
+          "label_key": "chart_metric_gradient_pct",
+          "unit": "%"
+        },
+        {
+          "key": "h2_gradient_limit_pct",
+          "label_key": "chart_metric_h2_limit_pct",
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "category": "dem_profile",
+      "points": [
+        {
+          "values": {
+            "elevation_m": 356.2,
+            "gradient_pct": 0,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 0
+        },
+        {
+          "values": {
+            "elevation_m": 378.2,
+            "gradient_pct": 2.724,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 0.808
+        },
+        {
+          "values": {
+            "elevation_m": 353.1,
+            "gradient_pct": 3.108,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 1.615
+        },
+        {
+          "values": {
+            "elevation_m": 345,
+            "gradient_pct": 1.003,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 2.423
+        },
+        {
+          "values": {
+            "elevation_m": 337.5,
+            "gradient_pct": 0.929,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 3.23
+        },
+        {
+          "values": {
+            "elevation_m": 337.9,
+            "gradient_pct": 0.05,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 4.038
+        },
+        {
+          "values": {
+            "elevation_m": 341.8,
+            "gradient_pct": 0.417,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 4.972
+        },
+        {
+          "values": {
+            "elevation_m": 357.5,
+            "gradient_pct": 1.679,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 5.907
+        },
+        {
+          "values": {
+            "elevation_m": 377.4,
+            "gradient_pct": 2.129,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 6.842
+        },
+        {
+          "values": {
+            "elevation_m": 399.7,
+            "gradient_pct": 2.384,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 7.777
+        },
+        {
+          "values": {
+            "elevation_m": 401.1,
+            "gradient_pct": 0.15,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 8.712
+        },
+        {
+          "values": {
+            "elevation_m": 411.1,
+            "gradient_pct": 1.069,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 9.647
+        },
+        {
+          "values": {
+            "elevation_m": 421.5,
+            "gradient_pct": 1.113,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 10.582
+        },
+        {
+          "values": {
+            "elevation_m": 427.1,
+            "gradient_pct": 0.599,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 11.517
+        },
+        {
+          "values": {
+            "elevation_m": 424.7,
+            "gradient_pct": 0.257,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 12.452
+        },
+        {
+          "values": {
+            "elevation_m": 433.8,
+            "gradient_pct": 0.973,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 13.387
+        },
+        {
+          "values": {
+            "elevation_m": 433.7,
+            "gradient_pct": 0.011,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 14.322
+        },
+        {
+          "values": {
+            "elevation_m": 429.5,
+            "gradient_pct": 0.489,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 15.181
+        },
+        {
+          "values": {
+            "elevation_m": 409.6,
+            "gradient_pct": 2.317,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 16.04
+        },
+        {
+          "values": {
+            "elevation_m": 419.1,
+            "gradient_pct": 1.106,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 16.899
+        },
+        {
+          "values": {
+            "elevation_m": 424.2,
+            "gradient_pct": 0.594,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 17.758
+        },
+        {
+          "values": {
+            "elevation_m": 446.7,
+            "gradient_pct": 2.62,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 18.616
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 561.7,
+            "gradient_pct": 11.913,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 19.582
+        },
+        {
+          "values": {
+            "elevation_m": 567.5,
+            "gradient_pct": 0.6,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 20.548
+        },
+        {
+          "values": {
+            "elevation_m": 543.8,
+            "gradient_pct": 2.455,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 21.513
+        },
+        {
+          "values": {
+            "elevation_m": 546.5,
+            "gradient_pct": 0.28,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 22.478
+        },
+        {
+          "values": {
+            "elevation_m": 466.7,
+            "gradient_pct": 8.261,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 23.444
+        },
+        {
+          "values": {
+            "elevation_m": 506,
+            "gradient_pct": 4.072,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 24.409
+        },
+        {
+          "values": {
+            "elevation_m": 554.6,
+            "gradient_pct": 5.035,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 25.374
+        },
+        {
+          "values": {
+            "elevation_m": 568.5,
+            "gradient_pct": 1.439,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 26.34
+        },
+        {
+          "values": {
+            "elevation_m": 549.4,
+            "gradient_pct": 1.979,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 27.305
+        },
+        {
+          "values": {
+            "elevation_m": 570.6,
+            "gradient_pct": 2.197,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 28.271
+        },
+        {
+          "values": {
+            "elevation_m": 555.5,
+            "gradient_pct": 1.563,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 29.236
+        },
+        {
+          "values": {
+            "elevation_m": 556,
+            "gradient_pct": 0.052,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 30.202
+        },
+        {
+          "values": {
+            "elevation_m": 537.5,
+            "gradient_pct": 1.917,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 31.167
+        },
+        {
+          "values": {
+            "elevation_m": 501,
+            "gradient_pct": 3.779,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 32.132
+        },
+        {
+          "values": {
+            "elevation_m": 463.2,
+            "gradient_pct": 3.917,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 33.097
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 561,
+            "gradient_pct": 10.199,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 34.056
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 463,
+            "gradient_pct": 10.22,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 35.015
+        },
+        {
+          "values": {
+            "elevation_m": 547.9,
+            "gradient_pct": 8.843,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 35.975
+        },
+        {
+          "values": {
+            "elevation_m": 506.5,
+            "gradient_pct": 4.318,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 36.934
+        },
+        {
+          "values": {
+            "elevation_m": 556.5,
+            "gradient_pct": 5.215,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 37.893
+        },
+        {
+          "values": {
+            "elevation_m": 528,
+            "gradient_pct": 2.973,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 38.851
+        },
+        {
+          "values": {
+            "elevation_m": 490.5,
+            "gradient_pct": 3.912,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 39.81
+        },
+        {
+          "values": {
+            "elevation_m": 510.4,
+            "gradient_pct": 2.076,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 40.768
+        },
+        {
+          "values": {
+            "elevation_m": 496.2,
+            "gradient_pct": 1.48,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 41.728
+        },
+        {
+          "values": {
+            "elevation_m": 501.7,
+            "gradient_pct": 0.574,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 42.687
+        },
+        {
+          "values": {
+            "elevation_m": 507,
+            "gradient_pct": 0.553,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 43.645
+        },
+        {
+          "values": {
+            "elevation_m": 506.6,
+            "gradient_pct": 0.043,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 44.58
+        },
+        {
+          "values": {
+            "elevation_m": 456,
+            "gradient_pct": 5.411,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 45.515
+        },
+        {
+          "values": {
+            "elevation_m": 442.7,
+            "gradient_pct": 1.422,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 46.451
+        },
+        {
+          "values": {
+            "elevation_m": 435.4,
+            "gradient_pct": 0.781,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 47.386
+        },
+        {
+          "values": {
+            "elevation_m": 434.1,
+            "gradient_pct": 0.139,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 48.321
+        },
+        {
+          "values": {
+            "elevation_m": 406.3,
+            "gradient_pct": 2.973,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 49.256
+        },
+        {
+          "values": {
+            "elevation_m": 439.7,
+            "gradient_pct": 3.572,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 50.191
+        },
+        {
+          "values": {
+            "elevation_m": 418.3,
+            "gradient_pct": 2.289,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 51.126
+        },
+        {
+          "values": {
+            "elevation_m": 426.9,
+            "gradient_pct": 0.92,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 52.061
+        },
+        {
+          "values": {
+            "elevation_m": 409.4,
+            "gradient_pct": 1.872,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 52.996
+        },
+        {
+          "values": {
+            "elevation_m": 402.9,
+            "gradient_pct": 0.695,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 53.931
+        },
+        {
+          "values": {
+            "elevation_m": 381.7,
+            "gradient_pct": 2.268,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 54.866
+        },
+        {
+          "values": {
+            "elevation_m": 418.4,
+            "gradient_pct": 3.926,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 55.801
+        },
+        {
+          "values": {
+            "elevation_m": 444.4,
+            "gradient_pct": 2.781,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 56.736
+        },
+        {
+          "values": {
+            "elevation_m": 401.6,
+            "gradient_pct": 4.578,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 57.671
+        },
+        {
+          "values": {
+            "elevation_m": 457.2,
+            "gradient_pct": 5.782,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 58.632
+        },
+        {
+          "values": {
+            "elevation_m": 448.3,
+            "gradient_pct": 0.926,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 59.593
+        },
+        {
+          "values": {
+            "elevation_m": 438.6,
+            "gradient_pct": 1.009,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 60.554
+        },
+        {
+          "values": {
+            "elevation_m": 460.5,
+            "gradient_pct": 2.278,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 61.516
+        },
+        {
+          "values": {
+            "elevation_m": 466.1,
+            "gradient_pct": 0.583,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 62.476
+        },
+        {
+          "values": {
+            "elevation_m": 459.9,
+            "gradient_pct": 0.645,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 63.438
+        },
+        {
+          "values": {
+            "elevation_m": 477.6,
+            "gradient_pct": 1.841,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 64.399
+        },
+        {
+          "values": {
+            "elevation_m": 453,
+            "gradient_pct": 2.561,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 65.36
+        },
+        {
+          "values": {
+            "elevation_m": 443.6,
+            "gradient_pct": 0.978,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 66.321
+        },
+        {
+          "values": {
+            "elevation_m": 427.1,
+            "gradient_pct": 1.718,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 67.281
+        },
+        {
+          "values": {
+            "elevation_m": 451.2,
+            "gradient_pct": 2.509,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 68.242
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 562.8,
+            "gradient_pct": 11.613,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 69.203
+        },
+        {
+          "values": {
+            "elevation_m": 515.2,
+            "gradient_pct": 4.892,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 70.176
+        },
+        {
+          "values": {
+            "elevation_m": 565.8,
+            "gradient_pct": 5.204,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 71.148
+        },
+        {
+          "values": {
+            "elevation_m": 561.4,
+            "gradient_pct": 0.452,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 72.121
+        },
+        {
+          "values": {
+            "elevation_m": 541.8,
+            "gradient_pct": 2.014,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 73.094
+        },
+        {
+          "values": {
+            "elevation_m": 511.3,
+            "gradient_pct": 3.137,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 74.066
+        },
+        {
+          "values": {
+            "elevation_m": 530.3,
+            "gradient_pct": 1.953,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 75.039
+        },
+        {
+          "values": {
+            "elevation_m": 520.3,
+            "gradient_pct": 1.028,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 76.012
+        },
+        {
+          "values": {
+            "elevation_m": 499.8,
+            "gradient_pct": 2.109,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 76.984
+        },
+        {
+          "values": {
+            "elevation_m": 469.5,
+            "gradient_pct": 3.114,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 77.957
+        },
+        {
+          "values": {
+            "elevation_m": 443.5,
+            "gradient_pct": 2.674,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 78.93
+        },
+        {
+          "values": {
+            "elevation_m": 395.6,
+            "gradient_pct": 4.924,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 79.902
+        },
+        {
+          "values": {
+            "elevation_m": 379.4,
+            "gradient_pct": 1.665,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 80.875
+        },
+        {
+          "values": {
+            "elevation_m": 437.5,
+            "gradient_pct": 5.976,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 81.848
+        },
+        {
+          "values": {
+            "elevation_m": 455.5,
+            "gradient_pct": 1.85,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 82.82
+        },
+        {
+          "values": {
+            "elevation_m": 494.3,
+            "gradient_pct": 3.988,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 83.793
+        },
+        {
+          "values": {
+            "elevation_m": 493.5,
+            "gradient_pct": 0.082,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 84.766
+        },
+        {
+          "values": {
+            "elevation_m": 426.5,
+            "gradient_pct": 6.887,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 85.738
+        },
+        {
+          "values": {
+            "elevation_m": 441.8,
+            "gradient_pct": 1.569,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 86.713
+        },
+        {
+          "values": {
+            "elevation_m": 432.5,
+            "gradient_pct": 0.955,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 87.688
+        },
+        {
+          "values": {
+            "elevation_m": 434.5,
+            "gradient_pct": 0.205,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 88.663
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 538.8,
+            "gradient_pct": 10.701,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 89.638
+        },
+        {
+          "values": {
+            "elevation_m": 504.6,
+            "gradient_pct": 3.511,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 90.612
+        },
+        {
+          "values": {
+            "elevation_m": 526,
+            "gradient_pct": 2.196,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 91.586
+        },
+        {
+          "values": {
+            "elevation_m": 559.7,
+            "gradient_pct": 3.458,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 92.561
+        },
+        {
+          "values": {
+            "elevation_m": 524.8,
+            "gradient_pct": 3.584,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 93.535
+        },
+        {
+          "values": {
+            "elevation_m": 531,
+            "gradient_pct": 0.636,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 94.51
+        },
+        {
+          "values": {
+            "elevation_m": 551.9,
+            "gradient_pct": 2.145,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 95.484
+        },
+        {
+          "values": {
+            "elevation_m": 558.8,
+            "gradient_pct": 0.709,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 96.458
+        },
+        {
+          "values": {
+            "elevation_m": 575,
+            "gradient_pct": 1.663,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 97.432
+        },
+        {
+          "values": {
+            "elevation_m": 648.3,
+            "gradient_pct": 7.619,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 98.394
+        },
+        {
+          "values": {
+            "elevation_m": 627.2,
+            "gradient_pct": 2.192,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 99.357
+        },
+        {
+          "values": {
+            "elevation_m": 549.1,
+            "gradient_pct": 8.118,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 100.319
+        },
+        {
+          "values": {
+            "elevation_m": 533.6,
+            "gradient_pct": 1.611,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 101.281
+        },
+        {
+          "values": {
+            "elevation_m": 524.4,
+            "gradient_pct": 0.956,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 102.243
+        },
+        {
+          "values": {
+            "elevation_m": 577.8,
+            "gradient_pct": 5.551,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 103.205
+        },
+        {
+          "values": {
+            "elevation_m": 545.8,
+            "gradient_pct": 3.327,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 104.167
+        },
+        {
+          "values": {
+            "elevation_m": 561.6,
+            "gradient_pct": 1.641,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 105.13
+        },
+        {
+          "values": {
+            "elevation_m": 538.2,
+            "gradient_pct": 2.433,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 106.092
+        },
+        {
+          "values": {
+            "elevation_m": 550.8,
+            "gradient_pct": 1.31,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 107.054
+        },
+        {
+          "values": {
+            "elevation_m": 614,
+            "gradient_pct": 6.566,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 108.016
+        },
+        {
+          "values": {
+            "elevation_m": 571.4,
+            "gradient_pct": 4.429,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 108.978
+        },
+        {
+          "values": {
+            "elevation_m": 521,
+            "gradient_pct": 5.24,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 109.94
+        },
+        {
+          "values": {
+            "elevation_m": 541.7,
+            "gradient_pct": 2.151,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 110.902
+        },
+        {
+          "values": {
+            "elevation_m": 594.3,
+            "gradient_pct": 5.469,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 111.864
+        },
+        {
+          "values": {
+            "elevation_m": 561,
+            "gradient_pct": 3.471,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 112.823
+        },
+        {
+          "values": {
+            "elevation_m": 542,
+            "gradient_pct": 1.979,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 113.784
+        },
+        {
+          "values": {
+            "elevation_m": 547.8,
+            "gradient_pct": 0.604,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 114.744
+        },
+        {
+          "values": {
+            "elevation_m": 518.9,
+            "gradient_pct": 3.013,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 115.704
+        },
+        {
+          "values": {
+            "elevation_m": 550.8,
+            "gradient_pct": 3.323,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 116.664
+        },
+        {
+          "values": {
+            "elevation_m": 585,
+            "gradient_pct": 3.565,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 117.623
+        },
+        {
+          "values": {
+            "elevation_m": 593.4,
+            "gradient_pct": 0.876,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 118.582
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 691.2,
+            "gradient_pct": 10.189,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 119.542
+        },
+        {
+          "values": {
+            "elevation_m": 631.8,
+            "gradient_pct": 6.194,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 120.501
+        },
+        {
+          "values": {
+            "elevation_m": 636.2,
+            "gradient_pct": 0.458,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 121.461
+        },
+        {
+          "values": {
+            "elevation_m": 561.8,
+            "gradient_pct": 7.759,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 122.42
+        },
+        {
+          "values": {
+            "elevation_m": 587.7,
+            "gradient_pct": 2.699,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 123.38
+        },
+        {
+          "values": {
+            "elevation_m": 516.4,
+            "gradient_pct": 7.632,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 124.314
+        },
+        {
+          "values": {
+            "elevation_m": 499.1,
+            "gradient_pct": 1.853,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 125.248
+        },
+        {
+          "values": {
+            "elevation_m": 498.9,
+            "gradient_pct": 0.021,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 126.182
+        },
+        {
+          "values": {
+            "elevation_m": 495.7,
+            "gradient_pct": 0.343,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 127.116
+        },
+        {
+          "values": {
+            "elevation_m": 491.5,
+            "gradient_pct": 0.45,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 128.049
+        },
+        {
+          "values": {
+            "elevation_m": 501.3,
+            "gradient_pct": 1.049,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 128.983
+        },
+        {
+          "values": {
+            "elevation_m": 505.7,
+            "gradient_pct": 0.471,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 129.918
+        },
+        {
+          "values": {
+            "elevation_m": 497.2,
+            "gradient_pct": 0.911,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 130.851
+        },
+        {
+          "values": {
+            "elevation_m": 496,
+            "gradient_pct": 0.128,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 131.785
+        },
+        {
+          "values": {
+            "elevation_m": 493.9,
+            "gradient_pct": 0.225,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 132.719
+        },
+        {
+          "values": {
+            "elevation_m": 535.5,
+            "gradient_pct": 4.458,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 133.652
+        },
+        {
+          "values": {
+            "elevation_m": 524.9,
+            "gradient_pct": 1.135,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 134.586
+        },
+        {
+          "values": {
+            "elevation_m": 518.3,
+            "gradient_pct": 0.707,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 135.52
+        },
+        {
+          "values": {
+            "elevation_m": 509.8,
+            "gradient_pct": 0.911,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 136.453
+        },
+        {
+          "values": {
+            "elevation_m": 506.7,
+            "gradient_pct": 0.332,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 137.387
+        },
+        {
+          "values": {
+            "elevation_m": 461.5,
+            "gradient_pct": 4.9,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 138.309
+        },
+        {
+          "values": {
+            "elevation_m": 434.9,
+            "gradient_pct": 2.885,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 139.231
+        },
+        {
+          "values": {
+            "elevation_m": 417.2,
+            "gradient_pct": 1.918,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 140.154
+        },
+        {
+          "values": {
+            "elevation_m": 437.7,
+            "gradient_pct": 2.224,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 141.076
+        },
+        {
+          "values": {
+            "elevation_m": 416.9,
+            "gradient_pct": 2.255,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 141.998
+        },
+        {
+          "values": {
+            "elevation_m": 477.1,
+            "gradient_pct": 6.531,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 142.92
+        },
+        {
+          "values": {
+            "elevation_m": 510.7,
+            "gradient_pct": 3.644,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 143.842
+        },
+        {
+          "values": {
+            "elevation_m": 482.1,
+            "gradient_pct": 3.103,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 144.764
+        },
+        {
+          "values": {
+            "elevation_m": 487.6,
+            "gradient_pct": 0.596,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 145.687
+        },
+        {
+          "values": {
+            "elevation_m": 481.5,
+            "gradient_pct": 0.662,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 146.608
+        },
+        {
+          "values": {
+            "elevation_m": 499.5,
+            "gradient_pct": 1.952,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 147.53
+        },
+        {
+          "values": {
+            "elevation_m": 489.8,
+            "gradient_pct": 0.992,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 148.508
+        },
+        {
+          "values": {
+            "elevation_m": 466.7,
+            "gradient_pct": 2.361,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 149.486
+        },
+        {
+          "values": {
+            "elevation_m": 464.5,
+            "gradient_pct": 0.225,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 150.464
+        },
+        {
+          "values": {
+            "elevation_m": 467.1,
+            "gradient_pct": 0.266,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 151.442
+        },
+        {
+          "values": {
+            "elevation_m": 461.2,
+            "gradient_pct": 0.603,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 152.421
+        },
+        {
+          "values": {
+            "elevation_m": 439.9,
+            "gradient_pct": 2.178,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 153.398
+        },
+        {
+          "values": {
+            "elevation_m": 421.6,
+            "gradient_pct": 1.871,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 154.376
+        },
+        {
+          "values": {
+            "elevation_m": 354.1,
+            "gradient_pct": 6.898,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 155.355
+        },
+        {
+          "values": {
+            "elevation_m": 354.1,
+            "gradient_pct": 0,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 156.333
+        },
+        {
+          "values": {
+            "elevation_m": 376.8,
+            "gradient_pct": 2.32,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 157.311
+        },
+        {
+          "values": {
+            "elevation_m": 354.1,
+            "gradient_pct": 2.321,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 158.289
+        },
+        {
+          "values": {
+            "elevation_m": 356.8,
+            "gradient_pct": 0.276,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 159.267
+        },
+        {
+          "values": {
+            "elevation_m": 380.8,
+            "gradient_pct": 2.453,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 160.245
+        },
+        {
+          "values": {
+            "elevation_m": 429.3,
+            "gradient_pct": 4.96,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 161.223
+        },
+        {
+          "values": {
+            "elevation_m": 429.9,
+            "gradient_pct": 0.061,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 162.201
+        },
+        {
+          "values": {
+            "elevation_m": 427.7,
+            "gradient_pct": 0.225,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 163.179
+        },
+        {
+          "values": {
+            "elevation_m": 457.3,
+            "gradient_pct": 3.027,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 164.157
+        },
+        {
+          "values": {
+            "elevation_m": 442.9,
+            "gradient_pct": 1.506,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 165.113
+        },
+        {
+          "values": {
+            "elevation_m": 382.1,
+            "gradient_pct": 6.361,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 166.069
+        },
+        {
+          "values": {
+            "elevation_m": 388.3,
+            "gradient_pct": 0.649,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 167.025
+        },
+        {
+          "values": {
+            "elevation_m": 406,
+            "gradient_pct": 1.851,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 167.981
+        },
+        {
+          "values": {
+            "elevation_m": 458.2,
+            "gradient_pct": 5.462,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 168.936
+        },
+        {
+          "values": {
+            "elevation_m": 417.8,
+            "gradient_pct": 4.226,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 169.892
+        },
+        {
+          "values": {
+            "elevation_m": 428.5,
+            "gradient_pct": 1.12,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 170.848
+        },
+        {
+          "values": {
+            "elevation_m": 417,
+            "gradient_pct": 1.203,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 171.804
+        },
+        {
+          "values": {
+            "elevation_m": 381,
+            "gradient_pct": 3.769,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 172.759
+        },
+        {
+          "values": {
+            "elevation_m": 384.8,
+            "gradient_pct": 0.398,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 173.714
+        },
+        {
+          "values": {
+            "elevation_m": 368,
+            "gradient_pct": 1.758,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 174.67
+        },
+        {
+          "values": {
+            "elevation_m": 430.7,
+            "gradient_pct": 6.34,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 175.659
+        },
+        {
+          "values": {
+            "elevation_m": 404.9,
+            "gradient_pct": 2.61,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 176.647
+        },
+        {
+          "values": {
+            "elevation_m": 393.6,
+            "gradient_pct": 1.144,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 177.636
+        },
+        {
+          "values": {
+            "elevation_m": 382.7,
+            "gradient_pct": 1.102,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 178.624
+        },
+        {
+          "values": {
+            "elevation_m": 383.1,
+            "gradient_pct": 0.04,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 179.613
+        },
+        {
+          "values": {
+            "elevation_m": 351.2,
+            "gradient_pct": 3.226,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 180.602
+        },
+        {
+          "values": {
+            "elevation_m": 335.8,
+            "gradient_pct": 1.559,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 181.59
+        },
+        {
+          "values": {
+            "elevation_m": 362.2,
+            "gradient_pct": 2.671,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 182.578
+        },
+        {
+          "values": {
+            "elevation_m": 375.6,
+            "gradient_pct": 1.355,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 183.567
+        },
+        {
+          "values": {
+            "elevation_m": 396.5,
+            "gradient_pct": 2.114,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 184.555
+        },
+        {
+          "values": {
+            "elevation_m": 363.5,
+            "gradient_pct": 3.34,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 185.543
+        },
+        {
+          "values": {
+            "elevation_m": 331.7,
+            "gradient_pct": 3.217,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 186.532
+        },
+        {
+          "values": {
+            "elevation_m": 364.2,
+            "gradient_pct": 3.288,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 187.52
+        },
+        {
+          "values": {
+            "elevation_m": 434,
+            "gradient_pct": 7.061,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 188.509
+        },
+        {
+          "values": {
+            "elevation_m": 454.7,
+            "gradient_pct": 2.096,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 189.497
+        },
+        {
+          "values": {
+            "elevation_m": 448.3,
+            "gradient_pct": 0.648,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 190.485
+        },
+        {
+          "values": {
+            "elevation_m": 437.6,
+            "gradient_pct": 1.083,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 191.473
+        },
+        {
+          "values": {
+            "elevation_m": 403.4,
+            "gradient_pct": 3.444,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 192.467
+        },
+        {
+          "values": {
+            "elevation_m": 428.6,
+            "gradient_pct": 2.538,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 193.46
+        },
+        {
+          "values": {
+            "elevation_m": 486.2,
+            "gradient_pct": 5.801,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 194.453
+        },
+        {
+          "values": {
+            "elevation_m": 430.1,
+            "gradient_pct": 5.65,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 195.446
+        },
+        {
+          "values": {
+            "elevation_m": 465.2,
+            "gradient_pct": 3.535,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 196.438
+        },
+        {
+          "values": {
+            "elevation_m": 450.7,
+            "gradient_pct": 1.461,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 197.431
+        },
+        {
+          "values": {
+            "elevation_m": 426.4,
+            "gradient_pct": 2.451,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 198.423
+        },
+        {
+          "values": {
+            "elevation_m": 414.2,
+            "gradient_pct": 1.229,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 199.415
+        },
+        {
+          "values": {
+            "elevation_m": 393.7,
+            "gradient_pct": 2.065,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 200.408
+        },
+        {
+          "values": {
+            "elevation_m": 451.5,
+            "gradient_pct": 5.824,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 201.4
+        },
+        {
+          "values": {
+            "elevation_m": 367.4,
+            "gradient_pct": 8.474,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 202.393
+        },
+        {
+          "values": {
+            "elevation_m": 408.7,
+            "gradient_pct": 4.162,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 203.385
+        },
+        {
+          "values": {
+            "elevation_m": 397.5,
+            "gradient_pct": 1.129,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 204.378
+        },
+        {
+          "values": {
+            "elevation_m": 321.2,
+            "gradient_pct": 7.933,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 205.339
+        },
+        {
+          "values": {
+            "elevation_m": 413.8,
+            "gradient_pct": 9.63,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 206.301
+        },
+        {
+          "values": {
+            "elevation_m": 406.1,
+            "gradient_pct": 0.8,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 207.264
+        },
+        {
+          "values": {
+            "elevation_m": 484.6,
+            "gradient_pct": 8.162,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 208.225
+        },
+        {
+          "values": {
+            "elevation_m": 564.2,
+            "gradient_pct": 8.278,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 209.187
+        },
+        {
+          "values": {
+            "elevation_m": 594.5,
+            "gradient_pct": 3.151,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 210.149
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 472.5,
+            "gradient_pct": 12.686,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 211.11
+        },
+        {
+          "values": {
+            "elevation_m": 491.6,
+            "gradient_pct": 1.987,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 212.072
+        },
+        {
+          "values": {
+            "elevation_m": 512.3,
+            "gradient_pct": 2.151,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 213.034
+        },
+        {
+          "values": {
+            "elevation_m": 463,
+            "gradient_pct": 5.128,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 213.995
+        },
+        {
+          "values": {
+            "elevation_m": 413.8,
+            "gradient_pct": 5.117,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 214.957
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 515.8,
+            "gradient_pct": 10.608,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 215.918
+        },
+        {
+          "values": {
+            "elevation_m": 515.4,
+            "gradient_pct": 0.042,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 216.88
+        },
+        {
+          "values": {
+            "elevation_m": 510.8,
+            "gradient_pct": 0.478,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 217.841
+        },
+        {
+          "values": {
+            "elevation_m": 501.3,
+            "gradient_pct": 0.987,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 218.803
+        },
+        {
+          "values": {
+            "elevation_m": 445.2,
+            "gradient_pct": 5.836,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 219.764
+        },
+        {
+          "values": {
+            "elevation_m": 421.6,
+            "gradient_pct": 2.455,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 220.726
+        },
+        {
+          "values": {
+            "elevation_m": 381.1,
+            "gradient_pct": 4.186,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 221.693
+        },
+        {
+          "values": {
+            "elevation_m": 361.9,
+            "gradient_pct": 1.984,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 222.661
+        },
+        {
+          "values": {
+            "elevation_m": 337.3,
+            "gradient_pct": 2.543,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 223.629
+        },
+        {
+          "values": {
+            "elevation_m": 305.4,
+            "gradient_pct": 3.297,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 224.596
+        },
+        {
+          "values": {
+            "elevation_m": 398.6,
+            "gradient_pct": 9.635,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 225.564
+        },
+        {
+          "values": {
+            "elevation_m": 382.3,
+            "gradient_pct": 1.685,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 226.531
+        },
+        {
+          "values": {
+            "elevation_m": 449.4,
+            "gradient_pct": 6.938,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 227.498
+        },
+        {
+          "values": {
+            "elevation_m": 399,
+            "gradient_pct": 5.211,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 228.465
+        },
+        {
+          "values": {
+            "elevation_m": 343.1,
+            "gradient_pct": 5.778,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 229.433
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 241.6,
+            "gradient_pct": 10.496,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 230.4
+        },
+        {
+          "values": {
+            "elevation_m": 316.3,
+            "gradient_pct": 7.722,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 231.367
+        },
+        {
+          "values": {
+            "elevation_m": 386.3,
+            "gradient_pct": 7.239,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 232.334
+        },
+        {
+          "values": {
+            "elevation_m": 367.8,
+            "gradient_pct": 1.913,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 233.302
+        },
+        {
+          "values": {
+            "elevation_m": 323.6,
+            "gradient_pct": 4.571,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 234.268
+        },
+        {
+          "values": {
+            "elevation_m": 285.2,
+            "gradient_pct": 3.983,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 235.233
+        },
+        {
+          "values": {
+            "elevation_m": 258.9,
+            "gradient_pct": 2.73,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 236.196
+        },
+        {
+          "values": {
+            "elevation_m": 317.7,
+            "gradient_pct": 6.098,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 237.16
+        },
+        {
+          "values": {
+            "elevation_m": 411.6,
+            "gradient_pct": 9.739,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 238.124
+        },
+        {
+          "values": {
+            "elevation_m": 403,
+            "gradient_pct": 0.893,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 239.088
+        },
+        {
+          "values": {
+            "elevation_m": 416.4,
+            "gradient_pct": 1.39,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 240.052
+        },
+        {
+          "values": {
+            "elevation_m": 402.6,
+            "gradient_pct": 1.431,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 241.016
+        },
+        {
+          "values": {
+            "elevation_m": 393.4,
+            "gradient_pct": 0.955,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 241.979
+        },
+        {
+          "values": {
+            "elevation_m": 355.3,
+            "gradient_pct": 3.952,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 242.944
+        },
+        {
+          "values": {
+            "elevation_m": 354.9,
+            "gradient_pct": 0.041,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 243.908
+        },
+        {
+          "values": {
+            "elevation_m": 361.5,
+            "gradient_pct": 0.685,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 244.871
+        },
+        {
+          "values": {
+            "elevation_m": 336,
+            "gradient_pct": 2.645,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 245.835
+        },
+        {
+          "values": {
+            "elevation_m": 304.5,
+            "gradient_pct": 3.267,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 246.799
+        },
+        {
+          "values": {
+            "elevation_m": 346.5,
+            "gradient_pct": 4.36,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 247.763
+        },
+        {
+          "values": {
+            "elevation_m": 313.7,
+            "gradient_pct": 3.402,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 248.727
+        },
+        {
+          "values": {
+            "elevation_m": 310.7,
+            "gradient_pct": 0.311,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 249.691
+        },
+        {
+          "values": {
+            "elevation_m": 317.9,
+            "gradient_pct": 0.747,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 250.654
+        },
+        {
+          "values": {
+            "elevation_m": 272.9,
+            "gradient_pct": 4.668,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 251.618
+        },
+        {
+          "values": {
+            "elevation_m": 192.2,
+            "gradient_pct": 8.371,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 252.582
+        },
+        {
+          "values": {
+            "elevation_m": 192.1,
+            "gradient_pct": 0.01,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 253.545
+        },
+        {
+          "values": {
+            "elevation_m": 238.6,
+            "gradient_pct": 4.824,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 254.51
+        },
+        {
+          "values": {
+            "elevation_m": 266.2,
+            "gradient_pct": 2.772,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 255.505
+        },
+        {
+          "values": {
+            "elevation_m": 261.2,
+            "gradient_pct": 0.502,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 256.501
+        },
+        {
+          "values": {
+            "elevation_m": 292.6,
+            "gradient_pct": 3.154,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 257.497
+        },
+        {
+          "values": {
+            "elevation_m": 302.1,
+            "gradient_pct": 0.954,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 258.492
+        },
+        {
+          "values": {
+            "elevation_m": 297,
+            "gradient_pct": 0.512,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 259.488
+        },
+        {
+          "values": {
+            "elevation_m": 282.4,
+            "gradient_pct": 1.466,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 260.484
+        },
+        {
+          "values": {
+            "elevation_m": 290.1,
+            "gradient_pct": 0.774,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 261.479
+        },
+        {
+          "values": {
+            "elevation_m": 293.4,
+            "gradient_pct": 0.332,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 262.474
+        },
+        {
+          "values": {
+            "elevation_m": 302.9,
+            "gradient_pct": 0.954,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 263.47
+        },
+        {
+          "values": {
+            "elevation_m": 290.7,
+            "gradient_pct": 1.226,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 264.465
+        },
+        {
+          "values": {
+            "elevation_m": 265.2,
+            "gradient_pct": 2.562,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 265.46
+        },
+        {
+          "values": {
+            "elevation_m": 281.3,
+            "gradient_pct": 1.618,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 266.455
+        },
+        {
+          "values": {
+            "elevation_m": 295.6,
+            "gradient_pct": 1.436,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 267.451
+        },
+        {
+          "values": {
+            "elevation_m": 287.3,
+            "gradient_pct": 0.834,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 268.446
+        }
+      ],
+      "series_id": "dem_profile_p2_b",
+      "title_key": "chart_mod_dem_profile_P2_B_title",
+      "x_param": "chainage_km",
+      "x_unit": "km",
+      "y_metrics": [
+        {
+          "key": "elevation_m",
+          "label_key": "chart_metric_elevation_m",
+          "unit": "m"
+        },
+        {
+          "key": "gradient_pct",
+          "label_key": "chart_metric_gradient_pct",
+          "unit": "%"
+        },
+        {
+          "key": "h2_gradient_limit_pct",
+          "label_key": "chart_metric_h2_limit_pct",
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "category": "dem_profile",
+      "points": [
+        {
+          "values": {
+            "elevation_m": 356.2,
+            "gradient_pct": 0,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 0
+        },
+        {
+          "values": {
+            "elevation_m": 347.5,
+            "gradient_pct": 0.998,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 0.872
+        },
+        {
+          "values": {
+            "elevation_m": 340.6,
+            "gradient_pct": 0.792,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 1.743
+        },
+        {
+          "values": {
+            "elevation_m": 346.4,
+            "gradient_pct": 0.665,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 2.615
+        },
+        {
+          "values": {
+            "elevation_m": 338.5,
+            "gradient_pct": 0.906,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 3.486
+        },
+        {
+          "values": {
+            "elevation_m": 335.2,
+            "gradient_pct": 0.345,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 4.443
+        },
+        {
+          "values": {
+            "elevation_m": 330.3,
+            "gradient_pct": 0.513,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 5.398
+        },
+        {
+          "values": {
+            "elevation_m": 325.1,
+            "gradient_pct": 0.544,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 6.355
+        },
+        {
+          "values": {
+            "elevation_m": 303.9,
+            "gradient_pct": 2.217,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 7.311
+        },
+        {
+          "values": {
+            "elevation_m": 350.8,
+            "gradient_pct": 4.904,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 8.267
+        },
+        {
+          "values": {
+            "elevation_m": 359.1,
+            "gradient_pct": 0.868,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 9.224
+        },
+        {
+          "values": {
+            "elevation_m": 364.2,
+            "gradient_pct": 0.534,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 10.179
+        },
+        {
+          "values": {
+            "elevation_m": 366.7,
+            "gradient_pct": 0.261,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 11.135
+        },
+        {
+          "values": {
+            "elevation_m": 394.5,
+            "gradient_pct": 3.179,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 12.01
+        },
+        {
+          "values": {
+            "elevation_m": 403.3,
+            "gradient_pct": 1.006,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 12.885
+        },
+        {
+          "values": {
+            "elevation_m": 407.3,
+            "gradient_pct": 0.457,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 13.76
+        },
+        {
+          "values": {
+            "elevation_m": 389.7,
+            "gradient_pct": 2.012,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 14.634
+        },
+        {
+          "values": {
+            "elevation_m": 403.7,
+            "gradient_pct": 1.445,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 15.603
+        },
+        {
+          "values": {
+            "elevation_m": 345.9,
+            "gradient_pct": 5.964,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 16.572
+        },
+        {
+          "values": {
+            "elevation_m": 384.6,
+            "gradient_pct": 3.995,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 17.541
+        },
+        {
+          "values": {
+            "elevation_m": 382.7,
+            "gradient_pct": 0.196,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 18.509
+        },
+        {
+          "values": {
+            "elevation_m": 364.2,
+            "gradient_pct": 1.909,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 19.479
+        },
+        {
+          "values": {
+            "elevation_m": 367.2,
+            "gradient_pct": 0.31,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 20.447
+        },
+        {
+          "values": {
+            "elevation_m": 389.2,
+            "gradient_pct": 2.271,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 21.416
+        },
+        {
+          "values": {
+            "elevation_m": 406.5,
+            "gradient_pct": 1.785,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 22.386
+        },
+        {
+          "values": {
+            "elevation_m": 399.7,
+            "gradient_pct": 0.702,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 23.354
+        },
+        {
+          "values": {
+            "elevation_m": 394.2,
+            "gradient_pct": 0.568,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 24.323
+        },
+        {
+          "values": {
+            "elevation_m": 430.7,
+            "gradient_pct": 3.765,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 25.293
+        },
+        {
+          "values": {
+            "elevation_m": 411.6,
+            "gradient_pct": 1.971,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 26.262
+        },
+        {
+          "values": {
+            "elevation_m": 442.4,
+            "gradient_pct": 3.271,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 27.203
+        },
+        {
+          "values": {
+            "elevation_m": 452.3,
+            "gradient_pct": 1.051,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 28.145
+        },
+        {
+          "values": {
+            "elevation_m": 456.6,
+            "gradient_pct": 0.457,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 29.087
+        },
+        {
+          "values": {
+            "elevation_m": 443,
+            "gradient_pct": 1.444,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 30.029
+        },
+        {
+          "values": {
+            "elevation_m": 444.8,
+            "gradient_pct": 0.191,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 30.97
+        },
+        {
+          "values": {
+            "elevation_m": 453.8,
+            "gradient_pct": 0.956,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 31.912
+        },
+        {
+          "values": {
+            "elevation_m": 452.4,
+            "gradient_pct": 0.149,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 32.854
+        },
+        {
+          "values": {
+            "elevation_m": 453.7,
+            "gradient_pct": 0.138,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 33.796
+        },
+        {
+          "values": {
+            "elevation_m": 387.6,
+            "gradient_pct": 7.016,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 34.738
+        },
+        {
+          "values": {
+            "elevation_m": 440.7,
+            "gradient_pct": 5.636,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 35.68
+        },
+        {
+          "values": {
+            "elevation_m": 454.8,
+            "gradient_pct": 1.495,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 36.624
+        },
+        {
+          "values": {
+            "elevation_m": 458.4,
+            "gradient_pct": 0.381,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 37.568
+        },
+        {
+          "values": {
+            "elevation_m": 463.5,
+            "gradient_pct": 0.541,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 38.511
+        },
+        {
+          "values": {
+            "elevation_m": 459.6,
+            "gradient_pct": 0.413,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 39.455
+        },
+        {
+          "values": {
+            "elevation_m": 447.2,
+            "gradient_pct": 1.313,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 40.399
+        },
+        {
+          "values": {
+            "elevation_m": 468.4,
+            "gradient_pct": 2.247,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 41.342
+        },
+        {
+          "values": {
+            "elevation_m": 473.1,
+            "gradient_pct": 0.498,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 42.286
+        },
+        {
+          "values": {
+            "elevation_m": 487.9,
+            "gradient_pct": 1.567,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 43.23
+        },
+        {
+          "values": {
+            "elevation_m": 479.8,
+            "gradient_pct": 0.859,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 44.174
+        },
+        {
+          "values": {
+            "elevation_m": 482.2,
+            "gradient_pct": 0.254,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 45.117
+        },
+        {
+          "values": {
+            "elevation_m": 491.6,
+            "gradient_pct": 0.996,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 46.061
+        },
+        {
+          "values": {
+            "elevation_m": 468,
+            "gradient_pct": 2.501,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 47.005
+        },
+        {
+          "values": {
+            "elevation_m": 486.1,
+            "gradient_pct": 1.844,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 47.987
+        },
+        {
+          "values": {
+            "elevation_m": 445,
+            "gradient_pct": 4.19,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 48.968
+        },
+        {
+          "values": {
+            "elevation_m": 432.7,
+            "gradient_pct": 1.254,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 49.948
+        },
+        {
+          "values": {
+            "elevation_m": 429.7,
+            "gradient_pct": 0.306,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 50.93
+        },
+        {
+          "values": {
+            "elevation_m": 419.1,
+            "gradient_pct": 1.08,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 51.911
+        },
+        {
+          "values": {
+            "elevation_m": 423.7,
+            "gradient_pct": 0.469,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 52.893
+        },
+        {
+          "values": {
+            "elevation_m": 428.8,
+            "gradient_pct": 0.52,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 53.874
+        },
+        {
+          "values": {
+            "elevation_m": 441,
+            "gradient_pct": 1.243,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 54.856
+        },
+        {
+          "values": {
+            "elevation_m": 474.3,
+            "gradient_pct": 3.394,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 55.837
+        },
+        {
+          "values": {
+            "elevation_m": 501.9,
+            "gradient_pct": 2.812,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 56.818
+        },
+        {
+          "values": {
+            "elevation_m": 449.1,
+            "gradient_pct": 5.377,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 57.8
+        },
+        {
+          "values": {
+            "elevation_m": 501.5,
+            "gradient_pct": 5.259,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 58.797
+        },
+        {
+          "values": {
+            "elevation_m": 514.9,
+            "gradient_pct": 1.346,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 59.792
+        },
+        {
+          "values": {
+            "elevation_m": 483.3,
+            "gradient_pct": 3.171,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 60.789
+        },
+        {
+          "values": {
+            "elevation_m": 507.6,
+            "gradient_pct": 2.439,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 61.785
+        },
+        {
+          "values": {
+            "elevation_m": 505.7,
+            "gradient_pct": 0.191,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 62.781
+        },
+        {
+          "values": {
+            "elevation_m": 463.3,
+            "gradient_pct": 4.258,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 63.777
+        },
+        {
+          "values": {
+            "elevation_m": 453.2,
+            "gradient_pct": 1.014,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 64.773
+        },
+        {
+          "values": {
+            "elevation_m": 463.5,
+            "gradient_pct": 1.034,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 65.77
+        },
+        {
+          "values": {
+            "elevation_m": 505.2,
+            "gradient_pct": 4.185,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 66.766
+        },
+        {
+          "values": {
+            "elevation_m": 520.4,
+            "gradient_pct": 1.527,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 67.762
+        },
+        {
+          "values": {
+            "elevation_m": 479.7,
+            "gradient_pct": 4.084,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 68.758
+        },
+        {
+          "values": {
+            "elevation_m": 454.6,
+            "gradient_pct": 2.519,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 69.755
+        },
+        {
+          "values": {
+            "elevation_m": 461.6,
+            "gradient_pct": 0.702,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 70.751
+        },
+        {
+          "values": {
+            "elevation_m": 482.2,
+            "gradient_pct": 2.067,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 71.748
+        },
+        {
+          "values": {
+            "elevation_m": 481.5,
+            "gradient_pct": 0.07,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 72.744
+        },
+        {
+          "values": {
+            "elevation_m": 485.8,
+            "gradient_pct": 0.431,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 73.74
+        },
+        {
+          "values": {
+            "elevation_m": 464.4,
+            "gradient_pct": 2.314,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 74.665
+        },
+        {
+          "values": {
+            "elevation_m": 462.4,
+            "gradient_pct": 0.216,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 75.589
+        },
+        {
+          "values": {
+            "elevation_m": 494.4,
+            "gradient_pct": 3.462,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 76.514
+        },
+        {
+          "values": {
+            "elevation_m": 505.6,
+            "gradient_pct": 1.21,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 77.439
+        },
+        {
+          "values": {
+            "elevation_m": 466.2,
+            "gradient_pct": 4.262,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 78.364
+        },
+        {
+          "values": {
+            "elevation_m": 430.8,
+            "gradient_pct": 3.827,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 79.288
+        },
+        {
+          "values": {
+            "elevation_m": 425.2,
+            "gradient_pct": 0.606,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 80.213
+        },
+        {
+          "values": {
+            "elevation_m": 434.3,
+            "gradient_pct": 0.984,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 81.138
+        },
+        {
+          "values": {
+            "elevation_m": 432,
+            "gradient_pct": 0.249,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 82.063
+        },
+        {
+          "values": {
+            "elevation_m": 421.5,
+            "gradient_pct": 1.135,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 82.989
+        },
+        {
+          "values": {
+            "elevation_m": 421.2,
+            "gradient_pct": 0.032,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 83.913
+        },
+        {
+          "values": {
+            "elevation_m": 430.3,
+            "gradient_pct": 0.984,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 84.839
+        },
+        {
+          "values": {
+            "elevation_m": 429.2,
+            "gradient_pct": 0.11,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 85.835
+        },
+        {
+          "values": {
+            "elevation_m": 428.8,
+            "gradient_pct": 0.04,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 86.831
+        },
+        {
+          "values": {
+            "elevation_m": 436.1,
+            "gradient_pct": 0.733,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 87.827
+        },
+        {
+          "values": {
+            "elevation_m": 437.8,
+            "gradient_pct": 0.171,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 88.823
+        },
+        {
+          "values": {
+            "elevation_m": 436.8,
+            "gradient_pct": 0.1,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 89.82
+        },
+        {
+          "values": {
+            "elevation_m": 437.5,
+            "gradient_pct": 0.07,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 90.816
+        },
+        {
+          "values": {
+            "elevation_m": 428.8,
+            "gradient_pct": 0.873,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 91.813
+        },
+        {
+          "values": {
+            "elevation_m": 435.4,
+            "gradient_pct": 0.662,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 92.809
+        },
+        {
+          "values": {
+            "elevation_m": 436.8,
+            "gradient_pct": 0.14,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 93.806
+        },
+        {
+          "values": {
+            "elevation_m": 437.2,
+            "gradient_pct": 0.04,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 94.802
+        },
+        {
+          "values": {
+            "elevation_m": 439.3,
+            "gradient_pct": 0.211,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 95.799
+        },
+        {
+          "values": {
+            "elevation_m": 427.8,
+            "gradient_pct": 1.153,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 96.796
+        },
+        {
+          "values": {
+            "elevation_m": 385.1,
+            "gradient_pct": 4.285,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 97.792
+        },
+        {
+          "values": {
+            "elevation_m": 406.9,
+            "gradient_pct": 2.188,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 98.788
+        },
+        {
+          "values": {
+            "elevation_m": 327.2,
+            "gradient_pct": 7.99,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 99.786
+        },
+        {
+          "values": {
+            "elevation_m": 418.1,
+            "gradient_pct": 9.124,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 100.782
+        },
+        {
+          "values": {
+            "elevation_m": 387.3,
+            "gradient_pct": 3.089,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 101.779
+        },
+        {
+          "values": {
+            "elevation_m": 385.7,
+            "gradient_pct": 0.16,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 102.776
+        },
+        {
+          "values": {
+            "elevation_m": 398.6,
+            "gradient_pct": 1.294,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 103.773
+        },
+        {
+          "values": {
+            "elevation_m": 444.7,
+            "gradient_pct": 4.624,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 104.77
+        },
+        {
+          "values": {
+            "elevation_m": 508,
+            "gradient_pct": 6.347,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 105.768
+        },
+        {
+          "values": {
+            "elevation_m": 500.6,
+            "gradient_pct": 0.742,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 106.764
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 397.5,
+            "gradient_pct": 10.33,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 107.762
+        },
+        {
+          "values": {
+            "elevation_m": 419.3,
+            "gradient_pct": 2.187,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 108.759
+        },
+        {
+          "values": {
+            "elevation_m": 359.3,
+            "gradient_pct": 6.151,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 109.734
+        },
+        {
+          "values": {
+            "elevation_m": 319.6,
+            "gradient_pct": 4.072,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 110.709
+        },
+        {
+          "values": {
+            "elevation_m": 367.9,
+            "gradient_pct": 4.952,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 111.685
+        },
+        {
+          "values": {
+            "elevation_m": 370.8,
+            "gradient_pct": 0.297,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 112.66
+        },
+        {
+          "values": {
+            "elevation_m": 339.8,
+            "gradient_pct": 3.178,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 113.635
+        },
+        {
+          "values": {
+            "elevation_m": 360,
+            "gradient_pct": 2.072,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 114.61
+        },
+        {
+          "values": {
+            "elevation_m": 366.7,
+            "gradient_pct": 0.687,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 115.586
+        },
+        {
+          "values": {
+            "elevation_m": 412,
+            "gradient_pct": 4.646,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 116.561
+        },
+        {
+          "values": {
+            "elevation_m": 506.5,
+            "gradient_pct": 9.685,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 117.537
+        },
+        {
+          "values": {
+            "elevation_m": 494.7,
+            "gradient_pct": 1.21,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 118.512
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 383.3,
+            "gradient_pct": 11.417,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 119.488
+        },
+        {
+          "values": {
+            "elevation_m": 457.2,
+            "gradient_pct": 7.577,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 120.463
+        },
+        {
+          "values": {
+            "elevation_m": 485,
+            "gradient_pct": 2.849,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 121.439
+        },
+        {
+          "values": {
+            "elevation_m": 483.4,
+            "gradient_pct": 0.161,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 122.433
+        },
+        {
+          "values": {
+            "elevation_m": 509.1,
+            "gradient_pct": 2.583,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 123.428
+        },
+        {
+          "values": {
+            "elevation_m": 500.8,
+            "gradient_pct": 0.835,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 124.422
+        },
+        {
+          "values": {
+            "elevation_m": 460.4,
+            "gradient_pct": 4.063,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 125.417
+        },
+        {
+          "values": {
+            "elevation_m": 510,
+            "gradient_pct": 4.989,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 126.411
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 410.5,
+            "gradient_pct": 10.007,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 127.405
+        },
+        {
+          "values": {
+            "elevation_m": 446.8,
+            "gradient_pct": 3.647,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 128.401
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 297.3,
+            "gradient_pct": 15.034,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 129.395
+        },
+        {
+          "values": {
+            "elevation_m": 387.8,
+            "gradient_pct": 9.762,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 130.322
+        },
+        {
+          "values": {
+            "elevation_m": 465.2,
+            "gradient_pct": 8.349,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 131.249
+        },
+        {
+          "values": {
+            "elevation_m": 449.2,
+            "gradient_pct": 1.726,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 132.176
+        },
+        {
+          "values": {
+            "elevation_m": 373.5,
+            "gradient_pct": 8.166,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 133.103
+        },
+        {
+          "flag": "h2_exceeded",
+          "values": {
+            "elevation_m": 272.4,
+            "gradient_pct": 10.906,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 134.03
+        },
+        {
+          "values": {
+            "elevation_m": 315.4,
+            "gradient_pct": 4.639,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 134.957
+        },
+        {
+          "values": {
+            "elevation_m": 331.3,
+            "gradient_pct": 1.715,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 135.884
+        },
+        {
+          "values": {
+            "elevation_m": 332.7,
+            "gradient_pct": 0.151,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 136.811
+        },
+        {
+          "values": {
+            "elevation_m": 395.7,
+            "gradient_pct": 6.796,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 137.738
+        },
+        {
+          "values": {
+            "elevation_m": 330.6,
+            "gradient_pct": 7.023,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 138.665
+        },
+        {
+          "values": {
+            "elevation_m": 299.9,
+            "gradient_pct": 3.185,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 139.629
+        },
+        {
+          "values": {
+            "elevation_m": 301.4,
+            "gradient_pct": 0.156,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 140.593
+        },
+        {
+          "values": {
+            "elevation_m": 304.5,
+            "gradient_pct": 0.322,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 141.558
+        },
+        {
+          "values": {
+            "elevation_m": 299.2,
+            "gradient_pct": 0.55,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 142.522
+        },
+        {
+          "values": {
+            "elevation_m": 282.2,
+            "gradient_pct": 1.763,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 143.486
+        },
+        {
+          "values": {
+            "elevation_m": 313.6,
+            "gradient_pct": 3.256,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 144.45
+        },
+        {
+          "values": {
+            "elevation_m": 334,
+            "gradient_pct": 2.115,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 145.415
+        },
+        {
+          "values": {
+            "elevation_m": 318.8,
+            "gradient_pct": 1.576,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 146.379
+        },
+        {
+          "values": {
+            "elevation_m": 252.7,
+            "gradient_pct": 7.057,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 147.316
+        },
+        {
+          "values": {
+            "elevation_m": 239.3,
+            "gradient_pct": 1.432,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 148.251
+        },
+        {
+          "values": {
+            "elevation_m": 298.1,
+            "gradient_pct": 6.278,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 149.188
+        },
+        {
+          "values": {
+            "elevation_m": 288.3,
+            "gradient_pct": 1.046,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 150.125
+        },
+        {
+          "values": {
+            "elevation_m": 295.3,
+            "gradient_pct": 0.748,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 151.061
+        },
+        {
+          "values": {
+            "elevation_m": 281.8,
+            "gradient_pct": 1.441,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 151.997
+        },
+        {
+          "values": {
+            "elevation_m": 266.9,
+            "gradient_pct": 1.626,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 152.914
+        },
+        {
+          "values": {
+            "elevation_m": 259.3,
+            "gradient_pct": 0.83,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 153.829
+        },
+        {
+          "values": {
+            "elevation_m": 269.9,
+            "gradient_pct": 1.157,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 154.745
+        },
+        {
+          "values": {
+            "elevation_m": 262.6,
+            "gradient_pct": 0.798,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 155.661
+        },
+        {
+          "values": {
+            "elevation_m": 216.2,
+            "gradient_pct": 5.063,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 156.577
+        },
+        {
+          "values": {
+            "elevation_m": 219.8,
+            "gradient_pct": 0.393,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 157.492
+        },
+        {
+          "values": {
+            "elevation_m": 254.8,
+            "gradient_pct": 3.819,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 158.409
+        },
+        {
+          "values": {
+            "elevation_m": 246.1,
+            "gradient_pct": 0.951,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 159.324
+        },
+        {
+          "values": {
+            "elevation_m": 210.2,
+            "gradient_pct": 3.917,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 160.24
+        },
+        {
+          "values": {
+            "elevation_m": 243.8,
+            "gradient_pct": 3.778,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 161.13
+        },
+        {
+          "values": {
+            "elevation_m": 267.3,
+            "gradient_pct": 2.643,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 162.019
+        },
+        {
+          "values": {
+            "elevation_m": 275.2,
+            "gradient_pct": 0.888,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 162.908
+        },
+        {
+          "values": {
+            "elevation_m": 276.5,
+            "gradient_pct": 0.146,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 163.798
+        },
+        {
+          "values": {
+            "elevation_m": 295,
+            "gradient_pct": 2.08,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 164.687
+        },
+        {
+          "values": {
+            "elevation_m": 305.5,
+            "gradient_pct": 1.18,
+            "h2_gradient_limit_pct": 10
+          },
+          "x": 165.577
+        }
+      ],
+      "series_id": "dem_profile_p3_b",
+      "title_key": "chart_mod_dem_profile_P3_B_title",
+      "x_param": "chainage_km",
+      "x_unit": "km",
+      "y_metrics": [
+        {
+          "key": "elevation_m",
+          "label_key": "chart_metric_elevation_m",
+          "unit": "m"
+        },
+        {
+          "key": "gradient_pct",
+          "label_key": "chart_metric_gradient_pct",
+          "unit": "%"
+        },
+        {
+          "key": "h2_gradient_limit_pct",
+          "label_key": "chart_metric_h2_limit_pct",
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "category": "highway_damping",
+      "points": [
+        {
+          "ci_high": {
+            "damping_factor": 0.968
+          },
+          "ci_low": {
+            "damping_factor": 0.792
+          },
+          "flag": "heuristic_api",
+          "values": {
+            "band_high_pct": 10,
+            "band_low_pct": -10,
+            "ci_high_factor": 0.968,
+            "ci_low_factor": 0.792,
+            "damping_factor": 0.88
+          },
+          "x": "MW1"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.846
+          },
+          "flag": "heuristic_api",
+          "values": {
+            "band_high_pct": 10,
+            "band_low_pct": -10,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.846,
+            "damping_factor": 0.94
+          },
+          "x": "MW2"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 0.968
+          },
+          "ci_low": {
+            "damping_factor": 0.792
+          },
+          "flag": "heuristic_api",
+          "values": {
+            "band_high_pct": 10,
+            "band_low_pct": -10,
+            "ci_high_factor": 0.968,
+            "ci_low_factor": 0.792,
+            "damping_factor": 0.88
+          },
+          "x": "MW3"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 0.924
+          },
+          "ci_low": {
+            "damping_factor": 0.756
+          },
+          "flag": "heuristic_api",
+          "values": {
+            "band_high_pct": 10,
+            "band_low_pct": -10,
+            "ci_high_factor": 0.924,
+            "ci_low_factor": 0.756,
+            "damping_factor": 0.84
+          },
+          "x": "MW4"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 0.979
+          },
+          "ci_low": {
+            "damping_factor": 0.801
+          },
+          "flag": "heuristic_api",
+          "values": {
+            "band_high_pct": 10,
+            "band_low_pct": -10,
+            "ci_high_factor": 0.979,
+            "ci_low_factor": 0.801,
+            "damping_factor": 0.89
+          },
+          "x": "MW5"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 0.858
+          },
+          "ci_low": {
+            "damping_factor": 0.702
+          },
+          "flag": "heuristic_api",
+          "values": {
+            "band_high_pct": 10,
+            "band_low_pct": -10,
+            "ci_high_factor": 0.858,
+            "ci_low_factor": 0.702,
+            "damping_factor": 0.78
+          },
+          "x": "MW6"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.85
+          },
+          "flag": "model_extrapolation",
+          "values": {
+            "band_high_pct": 15,
+            "band_low_pct": -15,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.85,
+            "damping_factor": 1
+          },
+          "x": "MW7"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 0.891
+          },
+          "ci_low": {
+            "damping_factor": 0.729
+          },
+          "flag": "heuristic_api",
+          "values": {
+            "band_high_pct": 10,
+            "band_low_pct": -10,
+            "ci_high_factor": 0.891,
+            "ci_low_factor": 0.729,
+            "damping_factor": 0.81
+          },
+          "x": "MW8"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.837
+          },
+          "flag": "heuristic_api",
+          "values": {
+            "band_high_pct": 10,
+            "band_low_pct": -10,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.837,
+            "damping_factor": 0.93
+          },
+          "x": "MW9"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.85
+          },
+          "flag": "model_extrapolation",
+          "values": {
+            "band_high_pct": 15,
+            "band_low_pct": -15,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.85,
+            "damping_factor": 1
+          },
+          "x": "MW10"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.85
+          },
+          "flag": "model_extrapolation",
+          "values": {
+            "band_high_pct": 15,
+            "band_low_pct": -15,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.85,
+            "damping_factor": 1
+          },
+          "x": "MW11"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.85
+          },
+          "flag": "model_extrapolation",
+          "values": {
+            "band_high_pct": 15,
+            "band_low_pct": -15,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.85,
+            "damping_factor": 1
+          },
+          "x": "MW12"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.85
+          },
+          "flag": "model_extrapolation",
+          "values": {
+            "band_high_pct": 15,
+            "band_low_pct": -15,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.85,
+            "damping_factor": 1
+          },
+          "x": "MW13"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.85
+          },
+          "flag": "model_extrapolation",
+          "values": {
+            "band_high_pct": 15,
+            "band_low_pct": -15,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.85,
+            "damping_factor": 1
+          },
+          "x": "MW14"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.85
+          },
+          "flag": "model_extrapolation",
+          "values": {
+            "band_high_pct": 15,
+            "band_low_pct": -15,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.85,
+            "damping_factor": 1
+          },
+          "x": "MW15"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.85
+          },
+          "flag": "model_extrapolation",
+          "values": {
+            "band_high_pct": 15,
+            "band_low_pct": -15,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.85,
+            "damping_factor": 1
+          },
+          "x": "MW16"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 0.99
+          },
+          "ci_low": {
+            "damping_factor": 0.81
+          },
+          "flag": "heuristic_api",
+          "values": {
+            "band_high_pct": 10,
+            "band_low_pct": -10,
+            "ci_high_factor": 0.99,
+            "ci_low_factor": 0.81,
+            "damping_factor": 0.9
+          },
+          "x": "MW17"
+        },
+        {
+          "ci_high": {
+            "damping_factor": 1
+          },
+          "ci_low": {
+            "damping_factor": 0.85
+          },
+          "flag": "model_extrapolation",
+          "values": {
+            "band_high_pct": 15,
+            "band_low_pct": -15,
+            "ci_high_factor": 1,
+            "ci_low_factor": 0.85,
+            "damping_factor": 1
+          },
+          "x": "MW18"
+        }
+      ],
+      "series_id": "highway_damping_ledger",
+      "title_key": "chart_mod_highway_damping_title",
+      "x_param": "corridor_id",
+      "x_unit": "id",
+      "y_metrics": [
+        {
+          "key": "damping_factor",
+          "label_key": "chart_metric_damping_factor",
+          "unit": "ratio"
+        },
+        {
+          "key": "band_low_pct",
+          "label_key": "chart_metric_band_low_pct",
+          "unit": "%"
+        },
+        {
+          "key": "band_high_pct",
+          "label_key": "chart_metric_band_high_pct",
+          "unit": "%"
+        }
+      ]
+    }
+  ],
   "provenance": {
-    "cost_model_schema_version": "1.0",
-    "git_commit_sha": "324c7ec",
-    "power_umd_sha256": "3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c",
-    "schema_version": "1.0",
-    "uncertainty_n_samples": 10000,
-    "uncertainty_seed": 20261225,
-    "uncertainty_summary_sha256": "d4b1c443de0286b0c2d6a71717fee43f4d3a7c37089e3d479e73bea0b658b664"
+    "discount_rate_base": 0.018,
+    "generated_at_utc": "2026-12-27T00:00:00Z",
+    "git_commit": "633b84f",
+    "mc_seed": 20261225,
+    "sources": [
+      "data/cost_model.json",
+      "data/uncertainty_summary.json",
+      "data/route_variants.json",
+      "data/dem_profiles/P1-B.json",
+      "data/dem_profiles/P2-B.json",
+      "data/dem_profiles/P3-B.json",
+      "data/highways.json",
+      "js/economics.js",
+      "js/power_core.mjs",
+      "js/power_simulation.js"
+    ],
+    "umd_sha256": "3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c"
   },
-  "rounding": {
-    "bcr": 4,
-    "mio_eur": 2,
-    "ratios": 4
-  },
-  "schema_version": "1.0",
-  "seed": 20261225,
-  "seed_lock": true
+  "schema_version": "1.3.1"
 }
