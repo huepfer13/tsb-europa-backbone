@@ -451,7 +451,7 @@ def validate_ssot():
             err(f"SSOT: reverse_cba.unmodeled_non_claims fehlt {k}")
 
     # Quellen-Metadaten für akademische Kernbelege
-    allowed_categories = {'megaproject_costs', 'adaptive_planning', 'cba_methodology', 'power_grid_hvdc', 'governance_sce', 'sustainability_lca'}
+    allowed_categories = {'megaproject_costs', 'adaptive_planning', 'cba_methodology', 'power_grid_hvdc', 'governance_sce', 'sustainability_lca', 'regional_infrastructure'}
     srcs = sources.get('sources', [])
     cite_keys = {}
     category_counts = {c: 0 for c in allowed_categories}

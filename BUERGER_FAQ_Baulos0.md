@@ -1,5 +1,5 @@
 # BÜRGER- & LANDWIRTE-FAQ: TSB EUROPA-BACKBONE (BAULOS 0 BAYERN)
-**Kurz, ehrlich und ohne Fachchinesisch: Die 11 wichtigsten Fragen zur geplanten Güter- und Stromtrasse zwischen Nürnberg, Feucht, Sengenthal und Regensburg.**
+**Kurz, ehrlich und ohne Fachchinesisch: Die 12 wichtigsten Fragen zur geplanten Güter- und Stromtrasse zwischen Nürnberg, Feucht, Sengenthal und Regensburg.**
 
 *Stand: v1.4.0 @ 1e7087c (Branch `feat/v1.4.0-sim-game`, deterministisch selbstgetestet; externes Review ausstehend).*
 
@@ -45,6 +45,9 @@ Das Modell rechnet 576 Pfade über 5 Runden durch. Keine Einzeloption erreicht d
 
 ### 11. Was zeigt das Planungsspiel – und was nicht?
 `game.html` macht die Zielkonflikte selbst erlebbar: 5 Runden, **576 Pfade**, alle Kennzahlen direkt aus `js/economics.js`; gleicher Pfad = bit-identisches Ergebnis. Die ersten beiden Runden entscheiden über die NKI-Substanz (`R1=C` + `R2=C`: **+4.568,8 Mio. €** gegenüber der Baseline), die Runden 3–5 über Finanzierung und Risiko (Min-DSCR, Förderbedarf, Netzkopplung). Es ist kein Werbespiel: Es startet bei der ehrlichen Baseline −8.782,7 Mio. € und zeigt auch die Grenzen (kein Personenverkehr, kein AC-OPF, H2 offen, keine Umwegkosten; Min-DSCR bei schuldenfreiem Pfad = N/A). Wissenschaftlicher Hintergrund: Abb. 12–14 in `paper.html` und `docs/08_Wissenschaftliche_Methodik_und_Unsicherheit.md` Abschnitt 7.
+
+### 12. Warum kostet das nicht mehr als eine Straßenbahn – und warum braucht es kaum neue Fläche?
+Der reine Fahrweg liegt mit 22,5 Mio. €/km (Band 20–25) in der Größenordnung moderner Straßenbahn- und Stadtbahn-Neubauten: Der BMDV-Kostenvergleich (Preisstand 2020) nennt für zweigleisige oberirdische Straßenbahn-/Stadtbahnstrecken **15–25 Mio. €/km Gesamtkosten** inklusive Bauwerken und Haltestellen bzw. 10–15 Mio. €/km für den reinen Fahrweg; klassische Schienen-Neubaustrecken liegen deutlich darüber (BMDV/BMV 2021; `src_bmdv_tsb_machbarkeit_2021`). Das ist ein Größenordnungs-Anker, kein Gleichsetzen: Beim TSB kommen in die Gesamt-CAPEX zusätzlich Güter-Terminals, Fahrzeuge und die 525-kV-Mitverlegung hinzu. Der Flächenvorteil ist dagegen hart gerechnet: **320 m²/km Vollversiegelung** durch die Stützenfundamente stehen **32.000 m²/km** bei einem Autobahnausbau gegenüber – Faktor 100 weniger, und der Boden unter der Trasse bleibt unversiegelt. Die Linienführung nutzt das Bündelungsgebot entlang bestehender Autobahnen und vermeidet neue Landschaftszerschneidung. Ehrlich dazu: Nicht jeder Autobahnkilometer ist 1:1 nutzbar; die EU-DEM-Profile (Abb. 10) zeigen Steigungen bis 27,25 %, und an steilen Rampen oder engen Autobahnkreuzen sind punktuelle lokale Umfahrungen nötig.
 
 ---
 
