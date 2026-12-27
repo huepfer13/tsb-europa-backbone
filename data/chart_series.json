@@ -15216,6 +15216,185 @@
           "unit": "ratio"
         }
       ]
+    },
+    {
+      "category": "sustainability_lca",
+      "points": [
+        {
+          "values": {
+            "asphalt_t_per_km": 0,
+            "build_tco2e_per_km": 2422.5,
+            "co2_amortization_years": 2.06,
+            "concrete_t_per_km": 9400,
+            "eol_tco2e_per_km": 250,
+            "lifecycle_max_tco2e_per_km": 4920,
+            "lifecycle_min_tco2e_per_km": 1725,
+            "lifecycle_tco2e_per_km": 2984.5,
+            "maintenance_tco2e_per_km": 312,
+            "steel_t_per_km": 970
+          },
+          "x": "tsb_standard_concrete"
+        },
+        {
+          "values": {
+            "asphalt_t_per_km": 0,
+            "build_tco2e_per_km": 1062.5,
+            "co2_amortization_years": 0.9,
+            "concrete_t_per_km": 9400,
+            "eol_tco2e_per_km": 120,
+            "lifecycle_max_tco2e_per_km": 2422,
+            "lifecycle_min_tco2e_per_km": 680,
+            "lifecycle_tco2e_per_km": 1301,
+            "maintenance_tco2e_per_km": 118.5,
+            "steel_t_per_km": 950
+          },
+          "x": "tsb_low_carbon"
+        },
+        {
+          "values": {
+            "asphalt_t_per_km": 14000,
+            "build_tco2e_per_km": 1500,
+            "co2_amortization_years": 2.2,
+            "concrete_t_per_km": 6700,
+            "eol_tco2e_per_km": 600,
+            "lifecycle_max_tco2e_per_km": 5431,
+            "lifecycle_min_tco2e_per_km": 1704,
+            "lifecycle_tco2e_per_km": 3195,
+            "maintenance_tco2e_per_km": 1095,
+            "steel_t_per_km": 700
+          },
+          "x": "highway_expansion_6_to_8"
+        },
+        {
+          "values": {
+            "asphalt_t_per_km": 0,
+            "build_tco2e_per_km": 5270,
+            "co2_amortization_years": 4.9,
+            "concrete_t_per_km": 15000,
+            "eol_tco2e_per_km": 800,
+            "lifecycle_max_tco2e_per_km": 11855,
+            "lifecycle_min_tco2e_per_km": 3905,
+            "lifecycle_tco2e_per_km": 7110,
+            "maintenance_tco2e_per_km": 1040,
+            "steel_t_per_km": 2600
+          },
+          "x": "rail_nbs_reference"
+        }
+      ],
+      "series_id": "lca_60y_material_co2",
+      "title_key": "chart_mod_lca_material_co2_title",
+      "x_param": "scenario",
+      "x_unit": "id",
+      "y_metrics": [
+        {
+          "key": "build_tco2e_per_km",
+          "label_key": "chart_metric_build_tco2e_per_km",
+          "unit": "t CO2e/km"
+        },
+        {
+          "key": "maintenance_tco2e_per_km",
+          "label_key": "chart_metric_maintenance_tco2e_per_km",
+          "unit": "t CO2e/km"
+        },
+        {
+          "key": "eol_tco2e_per_km",
+          "label_key": "chart_metric_eol_tco2e_per_km",
+          "unit": "t CO2e/km"
+        },
+        {
+          "key": "lifecycle_min_tco2e_per_km",
+          "label_key": "chart_metric_lifecycle_tco2e_per_km",
+          "unit": "t CO2e/km"
+        },
+        {
+          "key": "lifecycle_max_tco2e_per_km",
+          "label_key": "chart_metric_lifecycle_tco2e_per_km",
+          "unit": "t CO2e/km"
+        },
+        {
+          "key": "lifecycle_tco2e_per_km",
+          "label_key": "chart_metric_lifecycle_tco2e_per_km",
+          "unit": "t CO2e/km"
+        },
+        {
+          "key": "co2_amortization_years",
+          "label_key": "chart_metric_co2_amortization_years",
+          "unit": "years"
+        },
+        {
+          "key": "concrete_t_per_km",
+          "label_key": "chart_metric_concrete_t_per_km",
+          "unit": "t/km"
+        },
+        {
+          "key": "asphalt_t_per_km",
+          "label_key": "chart_metric_asphalt_t_per_km",
+          "unit": "t/km"
+        },
+        {
+          "key": "steel_t_per_km",
+          "label_key": "chart_metric_steel_t_per_km",
+          "unit": "t/km"
+        }
+      ]
+    },
+    {
+      "category": "sustainability_lca",
+      "points": [
+        {
+          "values": {
+            "full_sealed_m2_per_km": 320,
+            "overbuilt_unsealed_m2_per_km": 3800,
+            "partial_sealed_m2_per_km": 150,
+            "total_corridor_m2_per_km": 4270
+          },
+          "x": "tsb_elevated"
+        },
+        {
+          "values": {
+            "full_sealed_m2_per_km": 32000,
+            "overbuilt_unsealed_m2_per_km": 2500,
+            "partial_sealed_m2_per_km": 2500,
+            "total_corridor_m2_per_km": 37000
+          },
+          "x": "highway_expansion_6_to_8"
+        },
+        {
+          "values": {
+            "full_sealed_m2_per_km": 1500,
+            "overbuilt_unsealed_m2_per_km": 6000,
+            "partial_sealed_m2_per_km": 12000,
+            "total_corridor_m2_per_km": 19500
+          },
+          "x": "rail_nbs_reference"
+        }
+      ],
+      "series_id": "soil_sealing_comparison",
+      "title_key": "chart_mod_soil_sealing_title",
+      "x_param": "scenario",
+      "x_unit": "id",
+      "y_metrics": [
+        {
+          "key": "full_sealed_m2_per_km",
+          "label_key": "chart_metric_full_sealed_m2_per_km",
+          "unit": "m2/km"
+        },
+        {
+          "key": "partial_sealed_m2_per_km",
+          "label_key": "chart_metric_partial_sealed_m2_per_km",
+          "unit": "m2/km"
+        },
+        {
+          "key": "overbuilt_unsealed_m2_per_km",
+          "label_key": "chart_metric_overbuilt_unsealed_m2_per_km",
+          "unit": "m2/km"
+        },
+        {
+          "key": "total_corridor_m2_per_km",
+          "label_key": "chart_metric_total_corridor_m2_per_km",
+          "unit": "m2/km"
+        }
+      ]
     }
   ],
   "provenance": {
@@ -15235,9 +15414,10 @@
       "js/power_core.mjs",
       "js/power_simulation.js",
       "data/game_runs.json",
-      "data/game_pareto.json"
+      "data/game_pareto.json",
+      "data/sustainability_lca.json"
     ],
     "umd_sha256": "3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c"
   },
-  "schema_version": "1.3.1"
+  "schema_version": "1.4.0"
 }

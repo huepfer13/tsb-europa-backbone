@@ -10,17 +10,19 @@ const outDir = path.join(ROOT, 'assets/charts');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const L = (key, fallback) => esc(ui[key] || fallback || key);
 const prov = series.provenance;
-const meta = `schema_version=${series.schema_version}; umd_sha256=${prov.umd_sha256}; git_commit=${prov.git_commit}; mc_seed=${prov.mc_seed}; discount_rate_base=${prov.discount_rate_base}; generated_at_utc=${prov.generated_at_utc}`;
-const wrap = (id, title, body, w = 760, h = 420, source = '') => `<?xml version="1.0" encoding="UTF-8"?>
+const wrap = (id, title, body, w = 760, h = 420, source = '', schemaVersion = '1.3.1') => {
+  const meta = `schema_version=${schemaVersion}; umd_sha256=${prov.umd_sha256}; git_commit=${prov.git_commit}; mc_seed=${prov.mc_seed}; discount_rate_base=${prov.discount_rate_base}; generated_at_utc=${prov.generated_at_utc}`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <!-- chart=${id}; ${meta} -->
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">
 <rect width="${w}" height="${h}" fill="#ffffff"/>
 <text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#14202b">${esc(title)}</text>
-<text x="24" y="54" font-family="sans-serif" font-size="10" fill="#5a6b7b">Quelle: ${esc(source || prov.sources.join(', '))} · Schema ${esc(series.schema_version)} · Seed ${prov.mc_seed}</text>
+<text x="24" y="54" font-family="sans-serif" font-size="10" fill="#5a6b7b">Quelle: ${esc(source || prov.sources.join(', '))} · Schema ${esc(schemaVersion)} · Seed ${prov.mc_seed}</text>
 ${body}
-<text x="24" y="${h - 14}" font-family="monospace" font-size="9" fill="#5a6b7b">schema ${esc(series.schema_version)} · umd ${esc(prov.umd_sha256.slice(0, 12))} · commit ${esc(prov.git_commit)} · mc_seed ${prov.mc_seed} · r ${prov.discount_rate_base}</text>
+<text x="24" y="${h - 14}" font-family="monospace" font-size="9" fill="#5a6b7b">schema ${esc(schemaVersion)} · umd ${esc(prov.umd_sha256.slice(0, 12))} · commit ${esc(prov.git_commit)} · mc_seed ${prov.mc_seed} · r ${prov.discount_rate_base}</text>
 </svg>
 `;
+};
 const fmt = (v, d = 1) => Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : String(v);
 const barRow = (y, label, value, maxAbs, color, digits = 1) => {
   const x0 = 250, width = 380, w = maxAbs > 0 ? Math.max(0, Math.min(1, Math.abs(value) / maxAbs)) * width : 0;
@@ -365,6 +367,76 @@ function rndDelta(v) { return Number(v.toFixed(4)); }
     files['game_rollout_bridge.svg'] = wrap('game_rollout_bridge', L('chart_mod_game_rollout_bridge_title', 'Strategischer Ausbaupfad'), body, 760, 450, 'data/game_pareto.json#rollout_bridge');
   }
 }
+
+// 15 lca_60y_material_co2 (sustainability screening LCA)
+{
+  const s = seriesById.lca_60y_material_co2;
+  if (s) {
+    const order = ['tsb_standard_concrete', 'tsb_low_carbon', 'highway_expansion_6_to_8', 'rail_nbs_reference'];
+    const labelMap = {
+      tsb_standard_concrete: 'lca_scenario_tsb_standard',
+      tsb_low_carbon: 'lca_scenario_tsb_low_carbon',
+      highway_expansion_6_to_8: 'lca_scenario_highway_expansion',
+      rail_nbs_reference: 'lca_scenario_rail_nbs'
+    };
+    const pts = order.map((id) => s.points.find((p) => p.x === id)).filter(Boolean);
+    const maxVal = Math.max(...pts.map((p) => p.values.lifecycle_max_tco2e_per_km || p.values.lifecycle_tco2e_per_km), 1);
+    const x0 = 250, w = 390;
+    const rows = pts.map((p, i) => {
+      const y = 84 + i * 78;
+      const v = p.values;
+      const wb = v.build_tco2e_per_km / maxVal * w;
+      const wm = v.maintenance_tco2e_per_km / maxVal * w;
+      const we = v.eol_tco2e_per_km / maxVal * w;
+      const xb = x0, xm = x0 + wb, xe = xm + wm;
+      const minX = x0 + (v.lifecycle_min_tco2e_per_km / maxVal) * w;
+      const maxX = x0 + (v.lifecycle_max_tco2e_per_km / maxVal) * w;
+      return `<text x="24" y="${y + 15}" font-family="sans-serif" font-size="11" fill="#14202b">${L(labelMap[p.x] || p.x, p.x)}</text>
+<rect x="${xb.toFixed(1)}" y="${y}" width="${wb.toFixed(1)}" height="24" rx="2" fill="#0b6bcb"/>
+<rect x="${xm.toFixed(1)}" y="${y}" width="${wm.toFixed(1)}" height="24" rx="2" fill="#d97706"/>
+<rect x="${xe.toFixed(1)}" y="${y}" width="${we.toFixed(1)}" height="24" rx="2" fill="#64748b"/>
+<line x1="${minX.toFixed(1)}" y1="${y + 32}" x2="${maxX.toFixed(1)}" y2="${y + 32}" stroke="#14202b" stroke-width="1.5"/>
+<line x1="${minX.toFixed(1)}" y1="${y + 28}" x2="${minX.toFixed(1)}" y2="${y + 36}" stroke="#14202b"/>
+<line x1="${maxX.toFixed(1)}" y1="${y + 28}" x2="${maxX.toFixed(1)}" y2="${y + 36}" stroke="#14202b"/>
+<text x="${(x0 + w + 10).toFixed(1)}" y="${y + 15}" font-family="monospace" font-size="10" fill="#14202b">${fmt(v.lifecycle_tco2e_per_km, 0)} t · ${fmt(v.co2_amortization_years, 1)} J.</text>`;
+    }).join('\n');
+    const legend = `<rect x="24" y="408" width="12" height="12" fill="#0b6bcb"/><text x="42" y="418" font-family="sans-serif" font-size="10">Bau A1–A3</text>
+<rect x="152" y="408" width="12" height="12" fill="#d97706"/><text x="170" y="418" font-family="sans-serif" font-size="10">Erhaltung B2–B4</text>
+<rect x="310" y="408" width="12" height="12" fill="#64748b"/><text x="328" y="418" font-family="sans-serif" font-size="10">Rückbau C1–C4</text>
+<text x="490" y="418" font-family="sans-serif" font-size="10" fill="#5a6b7b">Balken = Basisfall, Linie = Bandbreite min–max; CO₂-Amortisation gegen 1.451,5 t CO₂/km·a LKW-Einsparung</text>`;
+    files['lca_60y_material_co2.svg'] = wrap('lca_60y_material_co2', L('chart_mod_lca_material_co2_title', '60-Jahres-Material- und CO₂-Bilanz je km'), rows + legend, 760, 460, 'data/sustainability_lca.json', series.schema_version);
+  }
+}
+// 16 soil_sealing_comparison
+{
+  const s = seriesById.soil_sealing_comparison;
+  if (s) {
+    const order = ['tsb_elevated', 'highway_expansion_6_to_8', 'rail_nbs_reference'];
+    const labelMap = { tsb_elevated: 'lca_sealing_tsb_elevated', highway_expansion_6_to_8: 'lca_sealing_highway', rail_nbs_reference: 'lca_sealing_rail' };
+    const pts = order.map((id) => s.points.find((p) => p.x === id)).filter(Boolean);
+    const maxVal = Math.max(...pts.map((p) => p.values.total_corridor_m2_per_km || 0), 1);
+    const x0 = 250, w = 390;
+    const rows = pts.map((p, i) => {
+      const y = 90 + i * 82;
+      const v = p.values;
+      const wf = v.full_sealed_m2_per_km / maxVal * w;
+      const wp = v.partial_sealed_m2_per_km / maxVal * w;
+      const wo = v.overbuilt_unsealed_m2_per_km / maxVal * w;
+      return `<text x="24" y="${y + 15}" font-family="sans-serif" font-size="11" fill="#14202b">${L(labelMap[p.x] || p.x, p.x)}</text>
+<rect x="${x0}" y="${y}" width="${wf.toFixed(1)}" height="24" rx="2" fill="#b91c1c"/>
+<rect x="${(x0 + wf).toFixed(1)}" y="${y}" width="${wp.toFixed(1)}" height="24" rx="2" fill="#f59e0b"/>
+<rect x="${(x0 + wf + wp).toFixed(1)}" y="${y}" width="${wo.toFixed(1)}" height="24" rx="2" fill="#16a34a" fill-opacity="0.65"/>
+<text x="${x0}" y="${y + 40}" font-family="monospace" font-size="9" fill="#5a6b7b">voll ${fmt(v.full_sealed_m2_per_km, 0)} · teil ${fmt(v.partial_sealed_m2_per_km, 0)} · überbaut-unversiegelt ${fmt(v.overbuilt_unsealed_m2_per_km, 0)} m²/km</text>
+<text x="${(x0 + w + 10).toFixed(1)}" y="${y + 15}" font-family="monospace" font-size="10" fill="#14202b">${fmt(v.total_corridor_m2_per_km, 0)} m²</text>`;
+    }).join('\n');
+    const legend = `<rect x="24" y="366" width="12" height="12" fill="#b91c1c"/><text x="42" y="376" font-family="sans-serif" font-size="10">Vollversiegelt</text>
+<rect x="172" y="366" width="12" height="12" fill="#f59e0b"/><text x="190" y="376" font-family="sans-serif" font-size="10">Teilversiegelt</text>
+<rect x="322" y="366" width="12" height="12" fill="#16a34a" fill-opacity="0.65"/><text x="340" y="376" font-family="sans-serif" font-size="10">Überbaut, unversiegelt</text>
+<text x="24" y="402" font-family="sans-serif" font-size="9" fill="#5a6b7b">Quelle: data/sustainability_lca.json · Flächen-Screening mit Annahmebandbreiten; keine Grundwasser- oder Baugrundmodellierung</text>`;
+    files['soil_sealing_comparison.svg'] = wrap('soil_sealing_comparison', L('chart_mod_soil_sealing_title', 'Bodenversiegelung pro km Korridor'), rows + legend, 760, 420, 'data/sustainability_lca.json', series.schema_version);
+  }
+}
+
 if (process.argv.includes('--check')) {
   let dirty = false;
   for (const [name, content] of Object.entries(files)) {

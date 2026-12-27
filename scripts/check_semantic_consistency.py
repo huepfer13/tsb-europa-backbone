@@ -113,13 +113,13 @@ def validate_chart_schema():
     except Exception as e:
         err(f"chart_series.json unlesbar: {e}"); return
     schema = load('schemas/chart_series.v1.schema.json')
-    if schema.get('properties', {}).get('schema_version', {}).get('const') != '1.3.1':
-        warnings.append("Schema-const nicht 1.3.1?")
+    if schema.get('properties', {}).get('schema_version', {}).get('const') != '1.4.0':
+        err("Schema-const nicht 1.4.0")
     allowed_top = {'schema_version', 'provenance', 'model_evolution', 'modulation_series'}
     if set(cs.keys()) != allowed_top:
         err(f"chart_series: Top-Level-Keys {sorted(cs.keys())} != {sorted(allowed_top)}")
-    if cs.get('schema_version') != '1.3.1':
-        err("chart_series.schema_version != 1.3.1")
+    if cs.get('schema_version') != '1.4.0':
+        err("chart_series.schema_version != 1.4.0")
     prov = cs.get('provenance') or {}
     allowed_prov = {'generated_at_utc', 'git_commit', 'umd_sha256', 'mc_seed', 'discount_rate_base', 'sources'}
     if set(prov.keys()) - allowed_prov:
@@ -179,7 +179,7 @@ def validate_chart_schema():
     if not isinstance(ms, list) or len(ms) < 1:
         err("chart_series.modulation_series fehlt/leer"); return
     allowed_series = {'series_id', 'category', 'title_key', 'x_param', 'x_unit', 'y_metrics', 'points'}
-    cats = {'energy_price', 'discount_rate', 'traffic_coupling', 'monte_carlo', 'dem_profile', 'highway_damping', 'game_pareto'}
+    cats = {'energy_price', 'discount_rate', 'traffic_coupling', 'monte_carlo', 'dem_profile', 'highway_damping', 'game_pareto', 'sustainability_lca'}
     seen_cats = set()
     ui = {lang: load(f'i18n/{lang}/ui.json') for lang in LANGS}
     for i, s in enumerate(ms):
@@ -228,13 +228,15 @@ def validate_chart_schema():
     expected = ['capacity_spill_waterfall.svg', 'nki_bcr_bridge.svg', 'energy_opex_ledger.svg',
                 'mc_honest_bands.svg', 'model_evolution_ablation.svg', 'modulation_energy_price.svg',
                 'modulation_discount_rate.svg', 'modulation_traffic_coupling.svg',
-                'mc_distribution_quantiles.svg', 'dem_profiles_gradients.svg', 'highway_damping_ledger.svg', 'game_pareto_scatter.svg', 'game_lever_dominance.svg', 'game_rollout_bridge.svg']
+                'mc_distribution_quantiles.svg', 'dem_profiles_gradients.svg', 'highway_damping_ledger.svg', 'game_pareto_scatter.svg', 'game_lever_dominance.svg', 'game_rollout_bridge.svg', 'lca_60y_material_co2.svg', 'soil_sealing_comparison.svg']
+    legacy_svgs = set(expected[:14])
     ad = ROOT / 'assets/charts'
     for svg in expected:
         sp = ad / svg
         if not sp.exists(): err(f"Chart-SVG fehlt: {svg}"); continue
         st = sp.read_text(encoding='utf-8')
-        if f"schema_version={cs.get('schema_version')}" not in st or f"umd_sha256={prov.get('umd_sha256')}" not in st or f"git_commit={prov.get('git_commit')}" not in st:
+        expected_schema = '1.3.1' if svg in legacy_svgs else str(cs.get('schema_version'))
+        if f"schema_version={expected_schema}" not in st or f"umd_sha256={prov.get('umd_sha256')}" not in st or f"git_commit={prov.get('git_commit')}" not in st:
             err(f"SVG-Header {svg} inkonsistent zur chart_series-Provenance")
     extras = [f.name for f in ad.glob('*.svg') if f.name not in expected]
     if extras: err(f"unerwartete Chart-SVGs: {sorted(extras)}")
@@ -449,7 +451,7 @@ def validate_ssot():
             err(f"SSOT: reverse_cba.unmodeled_non_claims fehlt {k}")
 
     # Quellen-Metadaten für akademische Kernbelege
-    allowed_categories = {'megaproject_costs', 'adaptive_planning', 'cba_methodology', 'power_grid_hvdc', 'governance_sce'}
+    allowed_categories = {'megaproject_costs', 'adaptive_planning', 'cba_methodology', 'power_grid_hvdc', 'governance_sce', 'sustainability_lca'}
     srcs = sources.get('sources', [])
     cite_keys = {}
     category_counts = {c: 0 for c in allowed_categories}
@@ -555,6 +557,55 @@ def validate_ssot():
         err(f"SSOT: build_canonical_metrics --check nicht ausfuehrbar: {e}")
     warnings.append(f"SSOT: {len(cite_keys)} cite_keys, {n_metric_refs} M-Platzhalter, {n_cite_refs} CITE-Platzhalter geprueft")
 
+
+def validate_sustainability_lca():
+    try:
+        lca = load('data/sustainability_lca.json')
+    except Exception as e:
+        err(f"LCA: sustainability_lca.json unlesbar: {e}"); return
+    if lca.get('schema_version') != '1.0.0': err("LCA: schema_version != 1.0.0")
+    comp = lca.get('computed') or {}
+    if set(comp.keys()) != {'context', 'scenarios', 'soil_sealing'}:
+        err(f"LCA: computed Keys ungueltig: {sorted(comp.keys())}")
+    sc = comp.get('scenarios') or {}
+    for sid in ['tsb_standard_concrete', 'tsb_low_carbon', 'highway_expansion_6_to_8', 'rail_nbs_reference']:
+        if sid not in sc: err(f"LCA: Szenario {sid} fehlt"); continue
+        c = sc[sid]
+        for k in ['concrete_t_per_km', 'asphalt_t_per_km', 'steel_t_per_km', 'build_tco2e_per_km', 'maintenance_tco2e_per_km', 'eol_tco2e_per_km', 'lifecycle_tco2e_per_km', 'co2_amortization_years']:
+            if k not in c: err(f"LCA: {sid}.{k} fehlt")
+        try:
+            b = float(c['build_tco2e_per_km']['base']); m = float(c['maintenance_tco2e_per_km']['base'])
+            e = float(c['eol_tco2e_per_km']['base']); lc = float(c['lifecycle_tco2e_per_km']['base'])
+            if abs((b + m + e) - lc) > 0.05: err(f"LCA: {sid} Lifecycle-Summe inkonsistent")
+            if abs(float(c['co2_amortization_years']['base']) - lc / float(comp['context']['annual_saved_lkw_co2_t_per_km'])) > 0.05:
+                err(f"LCA: {sid} CO2-Amortisation inkonsistent")
+        except Exception as ex:
+            err(f"LCA: {sid} Kennzahlen ungueltig: {ex}")
+    seal = comp.get('soil_sealing') or {}
+    for sid in ['tsb_elevated', 'highway_expansion_6_to_8', 'rail_nbs_reference']:
+        if sid not in seal: err(f"LCA: Versiegelungsszenario {sid} fehlt"); continue
+        s = seal[sid]
+        try:
+            tot = float(s['full_sealed_m2_per_km']['base']) + float(s['partial_sealed_m2_per_km']['base']) + float(s['overbuilt_unsealed_m2_per_km']['base'])
+            if abs(tot - float(s['total_corridor_m2_per_km']['base'])) > 1.0:
+                err(f"LCA: Versiegelungssumme {sid} inkonsistent")
+        except Exception as ex:
+            err(f"LCA: Versiegelung {sid} ungueltig: {ex}")
+    docs09 = ROOT / 'docs' / '09_Nachhaltigkeit_Ressourcen_und_Kreislaufwirtschaft.md'
+    if not docs09.exists():
+        err("LCA: docs/09 fehlt")
+    else:
+        txt = docs09.read_text(encoding='utf-8')
+        for needle in ['DIN EN 15804', 'DIN EN 15978', 'Bodenversiegelung', 'Zweit-Hub', 'CO₂-Amortisation']:
+            if needle not in txt:
+                err(f"LCA: docs/09 enthaelt Pflichtbegriff '{needle}' nicht")
+    try:
+        pr = subprocess.run(['node', 'scripts/build_sustainability_lca.mjs', '--check'], cwd=str(ROOT), capture_output=True, text=True, timeout=60)
+        if pr.returncode != 0:
+            err(f"LCA: build_sustainability_lca --check fehlgeschlagen: {(pr.stderr or pr.stdout).strip()[:300]}")
+    except Exception as e:
+        err(f"LCA: build_sustainability_lca --check nicht ausfuehrbar: {e}")
+
 def main():
     check_banned()
     check_sources()
@@ -562,6 +613,7 @@ def main():
     validate_chart_schema()
     validate_game_artifacts()
     validate_ssot()
+    validate_sustainability_lca()
     if warnings:
         for w in warnings: print("HINWEIS:", w)
     if errors:
@@ -569,7 +621,7 @@ def main():
         for e in errors[:120]: print(" -", e)
         print(f"Gesamt: {len(errors)}")
         return 1
-    print("OK: semantische Konsistenz (Altstrings, Paper-Quellen, DEM/H2, Highway-Ledger, Chart-Schema 1.3.1, SSOT/Platzhalter)")
+    print("OK: semantische Konsistenz (Altstrings, Paper-Quellen, DEM/H2, Highway-Ledger, Chart-Schema 1.4.0, SSOT/Platzhalter)")
     return 0
 
 if __name__ == '__main__':

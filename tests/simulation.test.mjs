@@ -1024,7 +1024,7 @@ test('chart_series_export_is_deterministic_and_matches_core', () => {
   const cs = readJson('data/chart_series.json');
   const cr = costModel.computed_results;
   const prov = cs.provenance;
-  assert.equal(cs.schema_version, '1.3.1');
+  assert.equal(cs.schema_version, '1.4.0');
   assert.deepEqual(Object.keys(cs).sort(), ['model_evolution', 'modulation_series', 'provenance', 'schema_version']);
   assert.equal(prov.mc_seed, 20261225);
   assert.equal(prov.discount_rate_base, 0.018);
@@ -1051,7 +1051,7 @@ test('chart_series_export_is_deterministic_and_matches_core', () => {
   }
   // modulation_series: all required categories and finite numeric values
   const cats = new Set(cs.modulation_series.map((s) => s.category));
-  for (const c of ['energy_price', 'discount_rate', 'traffic_coupling', 'monte_carlo', 'dem_profile', 'highway_damping']) assert.ok(cats.has(c), c);
+  for (const c of ['energy_price', 'discount_rate', 'traffic_coupling', 'monte_carlo', 'dem_profile', 'highway_damping', 'game_pareto', 'sustainability_lca']) assert.ok(cats.has(c), c);
   for (const s of cs.modulation_series) {
     assert.ok(s.series_id && s.x_param && s.x_unit && Array.isArray(s.y_metrics) && s.y_metrics.length >= 1);
     assert.ok(s.points.length >= 2);

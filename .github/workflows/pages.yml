@@ -47,6 +47,7 @@ jobs:
           node --check js/paper.js
           node --check scripts/build_power_umd.mjs
           node --check scripts/solve_game.mjs
+          node --check scripts/build_sustainability_lca.mjs
           node --check scripts/compile_storyboard.mjs
           node --check scripts/render_storyboard.mjs
           node --check tests/simulation.test.mjs
@@ -75,6 +76,7 @@ jobs:
           node --test tests/game_engine.test.mjs
           node scripts/solve_game.mjs --objective pareto --check
           node scripts/build_canonical_metrics.mjs --check
+          node scripts/build_sustainability_lca.mjs --check
 
       - name: M2-Stromkern Tests (Diskontsatz 1,8 %)
         env:

@@ -1142,6 +1142,215 @@
         "docs/08"
       ],
       "claim_scope": "SPV-Strukturen in Infrastrukturgroßprojekten trennen Risiken, Finanzierungsansprüche und Haftung und ermöglichen Asset-Splitting."
+    },
+    {
+      "id": "src_oekobaudat",
+      "cite_key": "oekobaudat",
+      "category": "sustainability_lca",
+      "authors": [
+        "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen (BMWSB)",
+        "Bundesinstitut für Bau-, Stadt- und Raumforschung (BBSR)"
+      ],
+      "year": 2026,
+      "title": "ÖKOBAUDAT – Datenbank für Ökobilanzdaten von Baustoffen, Bau- und Transportprozessen (Version 2024-III)",
+      "venue_or_publisher": "BMWSB / BBSR",
+      "doi": null,
+      "url": "https://www.oekobaudat.de/",
+      "additional_urls": [
+        "https://www.oekobaudat.de/en/guidance/data-users.html"
+      ],
+      "chapters": [
+        "docs/09"
+      ],
+      "claim_scope": "Öffentliche deutsche LCA-Datenbasis für Baustoffe und Bauprozesse; liefert generische Screening-Faktoren für Beton, Zement, Stahl und Asphalt nach DIN EN 15804/15978, keine projektspezifische EPD.",
+      "type": "primary",
+      "publisher": "BMWSB / BBSR",
+      "date": "2026",
+      "claims": "Öffentliche Ökobilanzdatenbasis des Bundes für Baustoffe und Bauprozesse; generische Datensätze nach DIN EN 15804/15978 als Screening-Grundlage.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "Offizielle ÖKOBAUDAT-Seite am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_din_en_15978",
+      "cite_key": "din_en_15978",
+      "category": "sustainability_lca",
+      "authors": [
+        "DIN Deutsches Institut für Normung"
+      ],
+      "year": 2026,
+      "title": "DIN EN 15978:2026-09 Nachhaltigkeit von Bauwerken – Bewertung der Umweltqualität von Gebäuden – Methodik (ersetzt DIN EN 15978:2012-10)",
+      "venue_or_publisher": "DIN Media / Beuth",
+      "doi": null,
+      "url": "https://www.dinmedia.de/de/norm/din-en-15978/399836772",
+      "additional_urls": [
+        "https://www.dinmedia.de/de/norm/din-en-15978/164252701"
+      ],
+      "chapters": [
+        "docs/09"
+      ],
+      "claim_scope": "Normativer LCA-Bewertungsrahmen mit Lebenszyklusmodulen A1–A3, B2–B4 und C1–C4; Grundlage für die Screening-Modulstruktur, ohne zertifizierte Projekt-EPD zu ersetzen.",
+      "type": "primary",
+      "publisher": "DIN Media / Beuth",
+      "date": "2026-09",
+      "claims": "DIN EN 15978 definiert die modulare Berechnungsmethodik für Lebenszyklusbewertungen; die aktuelle Fassung 2026-09 ersetzt die Ausgabe 2012-10.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "DIN-Media-Normseite am 2026-12-27 über Websuche/Abruf verifiziert; DOI der Vorgängerfassung 10.31030/1917049."
+    },
+    {
+      "id": "src_uba_emissionsfaktoren",
+      "cite_key": "uba_emissionsfaktoren",
+      "category": "sustainability_lca",
+      "authors": [
+        "Umweltbundesamt (UBA)"
+      ],
+      "year": 2026,
+      "title": "Emissionsfaktoren zur Treibhausgasbilanzierung von Organisationen (Version 2.1)",
+      "venue_or_publisher": "Umweltbundesamt",
+      "doi": null,
+      "url": "https://www.umweltbundesamt.de/themen/wirtschaft-konsum/wirtschaft-umwelt/umwelt-energiemanagement/emissionsfaktoren-zur-treibhausgasbilanzierung-von",
+      "additional_urls": [],
+      "chapters": [
+        "docs/09"
+      ],
+      "claim_scope": "Qualitätsgesicherte UBA-Emissionsfaktoren für THG-Bilanzierung (Version 2.1, März 2026) als Hintergrund- und Transportbezug; ergänzt ÖKOBAUDAT, ersetzt keine Baustoff-EPD.",
+      "type": "primary",
+      "publisher": "Umweltbundesamt",
+      "date": "2026-03",
+      "claims": "UBA-Liste mit generischen Emissionsfaktoren zur THG-Bilanzierung von Organisationen, Version 2.1 (März 2026).",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "UBA-Seite am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_bast_vierte_potenz",
+      "cite_key": "bast_vierte_potenz",
+      "category": "sustainability_lca",
+      "authors": [
+        "Bundesanstalt für Straßenwesen (BASt)"
+      ],
+      "year": 2020,
+      "title": "Auswirkungen von neuen Fahrzeugkonzepten auf die Infrastruktur des Bundesfernstraßennetzes",
+      "venue_or_publisher": "BASt Fachveröffentlichung Verkehrstechnik",
+      "doi": null,
+      "url": "https://www.bast.de/DE/Publikationen/BerichteBASt/Fachveroeffentlichungen/Verkehrstechnik/Downloads/V-60-tonner-lang.pdf?__blob=publicationFile&v=1",
+      "additional_urls": [],
+      "chapters": [
+        "docs/09"
+      ],
+      "claim_scope": "BASt-Bericht zum AASHO-Road-Test und zur Vierten-Potenz-Regel: Straßenschädigung wächst im Mittel mit der vierten Potenz der Achslast; LKW beanspruchen Fahrbahn und Brücken um Größenordnungen stärker als PKW.",
+      "type": "primary",
+      "publisher": "Bundesanstalt für Straßenwesen",
+      "date": "2020",
+      "claims": "AASHO-Road-Test und Vierte-Potenz-Regel sowie Brückenbeanspruchung durch Schwerlastverkehr.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "BASt-PDF am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_uba_bodenversiegelung",
+      "cite_key": "uba_bodenversiegelung",
+      "category": "sustainability_lca",
+      "authors": [
+        "Umweltbundesamt (UBA)"
+      ],
+      "year": 2026,
+      "title": "Bebauung und Versiegelung",
+      "venue_or_publisher": "Umweltbundesamt",
+      "doi": null,
+      "url": "https://www.umweltbundesamt.de/themen/boden-flaeche/bodenbelastungen/bebauung-versiegelung",
+      "additional_urls": [
+        "https://www.umweltbundesamt.de/daten/umweltzustand-trends/flaeche-boden-land-oekosysteme/flaechennutzung-in-deutschland/siedlungs-verkehrsflaeche"
+      ],
+      "chapters": [
+        "docs/09"
+      ],
+      "claim_scope": "UBA-Methodik und Kennzahlen zu Bodenversiegelung, Siedlungs- und Verkehrsfläche sowie Flächenverbrauch; Abgrenzung von Flächeninanspruchnahme und Versiegelungsgrad.",
+      "type": "primary",
+      "publisher": "Umweltbundesamt",
+      "date": "2026",
+      "claims": "Bodenversiegelung, Flächeninanspruchnahme und Zerschneidungswirkung; keine Grundwasser-Modellierung.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "UBA-Seite am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_rq36_querschnitt",
+      "cite_key": "rq36_querschnitt",
+      "category": "sustainability_lca",
+      "authors": [
+        "Niedersächsische Landesbehörde für Straßenbau und Verkehr"
+      ],
+      "year": 2015,
+      "title": "Straßenquerschnitt A7 RQ 36 nach RAA (Regelquerschnitt 36 m)",
+      "venue_or_publisher": "NLStBV",
+      "doi": null,
+      "url": "https://www.strassenbau.niedersachsen.de/download/94641/Unterlage_6_Strassenquerschnitt.pdf",
+      "additional_urls": [],
+      "chapters": [
+        "docs/09"
+      ],
+      "claim_scope": "Offizielles Querschnittsbeispiel zum RQ 36 nach RAA: 36 m Regelquerschnitt, befestigte Breite 2 × 14,5 m; Grundlage für die Flächenversiegelungsannahme des Autobahnausbaus.",
+      "type": "primary",
+      "publisher": "Niedersächsische Landesbehörde für Straßenbau und Verkehr",
+      "date": "2015-02-24",
+      "claims": "RQ 36 nach RAA mit 36 m Gesamtbreite und 2 × 14,5 m befestigter Breite.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "NLStBV-PDF am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_maxboegl_standorte",
+      "cite_key": "maxboegl_standorte",
+      "category": "sustainability_lca",
+      "authors": [
+        "Firmengruppe Max Bögl"
+      ],
+      "year": 2026,
+      "title": "Standorte der Firmengruppe Max Bögl",
+      "venue_or_publisher": "Max Bögl",
+      "doi": null,
+      "url": "https://www.max-boegl.de/de/unternehmen/ueber-uns/standorte.html",
+      "additional_urls": [
+        "https://max-boegl.de/unternehmen/standorte/max-boegl-fertigteilwerke"
+      ],
+      "chapters": [
+        "docs/09"
+      ],
+      "claim_scope": "Offizielle Standortliste von Max Bögl mit Sengenthal, Hamminkeln, Gera und Leipzig; belegt Werkstandorte, nicht jedoch automatisch Gleisanschluss, Schiffsanbindung oder freie Kapazitäten.",
+      "type": "primary",
+      "publisher": "Max Bögl",
+      "date": "2026",
+      "claims": "Offizielle Unternehmensstandorte Sengenthal, Hamminkeln, Gera, Leipzig u. a.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "Max-Bögl-Standortseite am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_duisport_hafen",
+      "cite_key": "duisport_hafen",
+      "category": "sustainability_lca",
+      "authors": [
+        "Duisburger Hafen AG (duisport)"
+      ],
+      "year": 2026,
+      "title": "duisport – Hafen- und Logistikstandort Duisburg",
+      "venue_or_publisher": "Duisburger Hafen AG",
+      "doi": null,
+      "url": "https://www.duisport.de/",
+      "additional_urls": [],
+      "chapters": [
+        "docs/09"
+      ],
+      "claim_scope": "Offizieller Auftritt des Duisburger Hafens als Binnenhafen- und Logistikstandort; belegt die Existenz des Standorts, nicht die Eignung als TSB-Zweit-Hub.",
+      "type": "primary",
+      "publisher": "Duisburger Hafen AG",
+      "date": "2026",
+      "claims": "Duisport als Binnenhafen- und Logistikstandort.",
+      "values": {},
+      "url_status": "verified",
+      "locator_note": "duisport-Website am 2026-12-27 mit HTTP 200 verifiziert."
     }
   ]
 }

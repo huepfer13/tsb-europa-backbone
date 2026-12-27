@@ -263,7 +263,8 @@ def main() -> int:
     import hashlib as _hashlib
     chart_path = ROOT / "data" / "chart_series.json"
     chart_svg_dir = ROOT / "assets" / "charts"
-    expected_svgs = ["capacity_spill_waterfall.svg", "nki_bcr_bridge.svg", "energy_opex_ledger.svg", "mc_honest_bands.svg", "model_evolution_ablation.svg", "modulation_energy_price.svg", "modulation_discount_rate.svg", "modulation_traffic_coupling.svg", "mc_distribution_quantiles.svg", "dem_profiles_gradients.svg", "highway_damping_ledger.svg", "game_pareto_scatter.svg", "game_lever_dominance.svg", "game_rollout_bridge.svg"]
+    expected_svgs = ["capacity_spill_waterfall.svg", "nki_bcr_bridge.svg", "energy_opex_ledger.svg", "mc_honest_bands.svg", "model_evolution_ablation.svg", "modulation_energy_price.svg", "modulation_discount_rate.svg", "modulation_traffic_coupling.svg", "mc_distribution_quantiles.svg", "dem_profiles_gradients.svg", "highway_damping_ledger.svg", "game_pareto_scatter.svg", "game_lever_dominance.svg", "game_rollout_bridge.svg", "lca_60y_material_co2.svg", "soil_sealing_comparison.svg"]
+    legacy_svgs = set(expected_svgs[:14])
     if not chart_path.exists():
         errors.append("Chart-Gate: data/chart_series.json fehlt")
     else:
@@ -272,10 +273,10 @@ def main() -> int:
             prov = cs.get("provenance") or {}
             power_sha = _hashlib.sha256((ROOT / "js" / "power_simulation.js").read_bytes()).hexdigest()
             cref = ((cost.get("computed_results") or {}).get("chart_provenance") or {})
-            if cs.get("schema_version") != "1.3.1":
-                errors.append("Chart-Gate: schema_version muss 1.3.1 sein")
+            if cs.get("schema_version") != "1.4.0":
+                errors.append("Chart-Gate: schema_version muss 1.4.0 sein")
             if set(cs.keys()) != {"schema_version", "provenance", "model_evolution", "modulation_series"}:
-                errors.append("Chart-Gate: Top-Level-Keys entsprechen nicht Schema 1.3.1")
+                errors.append("Chart-Gate: Top-Level-Keys entsprechen nicht Schema 1.4.0")
             for key in ("generated_at_utc", "git_commit", "umd_sha256", "mc_seed", "discount_rate_base"):
                 if key not in prov:
                     errors.append(f"Chart-Gate: provenance.{key} fehlt")
@@ -310,7 +311,7 @@ def main() -> int:
                             errors.append(f"Chart-Gate: model_evolution.{s.get('stage_id')}.metrics.{mk} ungueltig")
             ms = cs.get("modulation_series") or []
             cats = {s.get("category") for s in ms if isinstance(s, dict)}
-            for cat in ("energy_price", "discount_rate", "traffic_coupling", "monte_carlo", "dem_profile", "highway_damping"):
+            for cat in ("energy_price", "discount_rate", "traffic_coupling", "monte_carlo", "dem_profile", "highway_damping", "game_pareto", "sustainability_lca"):
                 if cat not in cats:
                     errors.append(f"Chart-Gate: modulation_series Kategorie {cat} fehlt")
             for s in ms:
@@ -332,13 +333,32 @@ def main() -> int:
                         errors.append(f"Chart-Gate: assets/charts/{svg} fehlt")
                         continue
                     st = sp.read_text(encoding="utf-8")
-                    if f"schema_version={cs.get('schema_version')}" not in st or f"umd_sha256={power_sha}" not in st or f"git_commit={prov.get('git_commit')}" not in st:
-                        errors.append(f"Chart-Gate: SVG-Header {svg} traegt nicht dieselbe schema_version/SHA-256/Commit wie chart_series")
+                    expected_schema = "1.3.1" if svg in legacy_svgs else str(cs.get('schema_version'))
+                    if f"schema_version={expected_schema}" not in st or f"umd_sha256={power_sha}" not in st or f"git_commit={prov.get('git_commit')}" not in st:
+                        errors.append(f"Chart-Gate: SVG-Header {svg} traegt nicht die erwartete schema_version/SHA-256/Commit")
                 extras = [f.name for f in chart_svg_dir.glob("*.svg") if f.name not in expected_svgs]
                 if extras:
                     errors.append(f"Chart-Gate: unerwartete SVG-Dateien in assets/charts: {sorted(extras)}")
         except Exception as exc:
             errors.append(f"Chart-Gate: Fehler beim Pruefen der Chart-Artefakte: {exc}")
+    # 8c. Nachhaltigkeits-/LCA-Gate (v1.5.0)
+    lca_path = ROOT / "data" / "sustainability_lca.json"
+    docs09 = ROOT / "docs" / "09_Nachhaltigkeit_Ressourcen_und_Kreislaufwirtschaft.md"
+    if not lca_path.exists():
+        errors.append("LCA-Gate: data/sustainability_lca.json fehlt")
+    if not docs09.exists() or not docs09.read_text(encoding="utf-8").strip():
+        errors.append("LCA-Gate: docs/09_Nachhaltigkeit_Ressourcen_und_Kreislaufwirtschaft.md fehlt oder ist leer")
+    try:
+        lca = json.loads(lca_path.read_text(encoding="utf-8")) if lca_path.exists() else {}
+        if lca.get("schema_version") != "1.0.0":
+            errors.append("LCA-Gate: sustainability_lca.schema_version muss 1.0.0 sein")
+        if len((lca.get("computed") or {}).get("scenarios") or {}) != 4:
+            errors.append("LCA-Gate: vier LCA-Szenarien erwartet")
+        if len((lca.get("computed") or {}).get("soil_sealing") or {}) != 3:
+            errors.append("LCA-Gate: drei Bodenversiegelungsszenarien erwartet")
+    except Exception as exc:
+        errors.append(f"LCA-Gate: sustainability_lca.json unlesbar: {exc}")
+
     # B1: getrennte Laengenfuehrung nominal / DEM-Profil / MSF; Deltas nur bei Schwellwert-Überschreitung
     msf = (routes.get("geometry_baselines") or {}).get("msf_corridor_km")
     if msf != 3720.0:
