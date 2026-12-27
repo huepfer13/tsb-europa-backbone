@@ -132,3 +132,67 @@ test('game_engine: Solver exportiert objektive Ranglisten und Pareto-Frontier', 
     assertFiniteMetrics(p.metrics, p.path);
   }
 });
+
+test('game_solver: data/game_runs.json & data/game_pareto.json Schema 1.4.0, Invarianten, --check', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const out = execFileSync(process.execPath, ['scripts/solve_game.mjs', '--objective', 'pareto', '--check'], { cwd: ROOT, encoding: 'utf8' });
+  assert.match(out, /OK: data\/game_runs\.json \(576 Pfade\) & data\/game_pareto\.json deterministisch \(Schema 1\.4\.0/);
+  const gr = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game_runs.json'), 'utf8'));
+  const gp = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game_pareto.json'), 'utf8'));
+  assert.equal(gr.provenance.evaluated_paths, 576);
+  assert.equal(gr.runs.length, 576);
+  assert.equal(new Set(gr.runs.map((r) => r.path)).size, 576);
+  assert.match(gr.provenance.umd_sha256, /^[0-9a-f]{64}$/);
+  assert.equal(gp.schema_version, '1.4.0');
+  assert.deepEqual(Object.keys(gp).sort(), ['lever_dominance', 'pareto_frontier', 'provenance', 'rollout_bridge', 'schema_version', 'top_picks']);
+  assert.equal(gp.provenance.evaluated_paths, 576);
+  assert.equal(gp.provenance.pareto_count, gp.pareto_frontier.length);
+  assert.equal(gp.provenance.baseline_version, 'v1.3.1');
+  assert.match(gp.provenance.generated_at_utc, /^\d{4}-\d{2}-\d{2}T/);
+  assert.match(gp.provenance.umd_sha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual(Object.keys(gp.top_picks).sort(), ['best_h2_free', 'lowest_funding_gap', 'top_dscr', 'top_nki']);
+  assert.ok(!gp.top_picks.best_h2_free.risk_flags.includes('h2_open_research_question'));
+  for (const key of ['top_nki', 'top_dscr', 'lowest_funding_gap']) {
+    assert.ok(Array.isArray(gp.top_picks[key]) && gp.top_picks[key].length === 5);
+  }
+  const allowedFlags = new Set(['h2_open_research_question', 'uncoupled_stub', 'political_price_cap_dependency', 'high_public_funding_gap']);
+  const checkEntry = (e, label) => {
+    assert.equal(e.path.length, 5, label);
+    assert.equal(e.replay_url, `game.html?path=${e.path.join(',')}`);
+    assert.ok(Array.isArray(e.risk_flags) && e.risk_flags.every((f) => allowedFlags.has(f)));
+    assert.equal(new Set(e.risk_flags).size, e.risk_flags.length);
+    assert.ok(Number.isFinite(e.metrics.nki_mio_eur));
+    assert.ok(Number.isFinite(e.metrics.bcr));
+    assert.ok(Number.isFinite(e.metrics.min_dscr));
+    assert.ok(Number.isFinite(e.metrics.tco_diff_discounted_mio_eur));
+    assert.ok(e.metrics.funding_gap_pct >= 0 && e.metrics.funding_gap_pct <= 100);
+  };
+  for (const e of gp.pareto_frontier) { checkEntry(e, 'frontier'); assert.equal(e.is_pareto, true); }
+  for (const key of ['top_nki', 'top_dscr', 'lowest_funding_gap']) for (const e of gp.top_picks[key]) checkEntry(e, key);
+  checkEntry(gp.top_picks.best_h2_free, 'best_h2_free');
+  assert.equal(gp.lever_dominance.length, 5);
+  for (const round of gp.lever_dominance) {
+    assert.ok(round.round_index >= 0 && round.round_index <= 4);
+    assert.ok(round.options.length >= 3 && round.options.length <= 4);
+    const sum = round.options.reduce((s, o) => s + o.top_decile_share_pct, 0);
+    assert.ok(Math.abs(sum - 100) <= 0.1, `Dominanz-Summe Runde ${round.round_index + 1}: ${sum}`);
+    for (const o of round.options) {
+      assert.ok(Number.isFinite(o.mean_delta_nki_mio_eur) && Number.isFinite(o.mean_delta_dscr));
+      assert.equal(typeof o.is_no_regret, 'boolean');
+    }
+  }
+  const bridge = gp.rollout_bridge;
+  assert.equal(bridge.target_path.length, 5);
+  assert.equal(bridge.steps.length, 5);
+  const sumDelta = bridge.steps.reduce((s, st) => s + st.delta_nki_mio_eur, 0);
+  assert.ok(Math.abs(bridge.baseline_metrics.nki_mio_eur + sumDelta - bridge.steps[4].cumulative_metrics.nki_mio_eur) <= 1e-3);
+  assert.equal(bridge.steps[4].cumulative_metrics.nki_mio_eur, gp.top_picks.top_nki[0].metrics.nki_mio_eur);
+  // i18n coverage of all *_key values in all 7 languages
+  const needed = new Set();
+  for (const round of gp.lever_dominance) { needed.add(round.round_key); round.options.forEach((o) => needed.add(o.label_key)); }
+  bridge.steps.forEach((s) => { needed.add(s.label_key); needed.add(s.rationale_key); });
+  for (const lang of ['de', 'en', 'cs', 'pl', 'fr', 'it', 'nl']) {
+    const ui = JSON.parse(fs.readFileSync(path.join(ROOT, `i18n/${lang}/ui.json`), 'utf8'));
+    for (const key of needed) assert.ok(ui[key], `i18n/${lang}/ui.json: ${key} fehlt`);
+  }
+});

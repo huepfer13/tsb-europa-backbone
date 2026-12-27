@@ -1,0 +1,816 @@
+{
+  "lever_dominance": [
+    {
+      "options": [
+        {
+          "is_no_regret": false,
+          "label_key": "game_r1_a_label",
+          "mean_delta_dscr": -0.046441,
+          "mean_delta_nki_mio_eur": -2678.2693,
+          "option_id": "A",
+          "top_decile_share_pct": 0
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r1_b_label",
+          "mean_delta_dscr": -0.006383,
+          "mean_delta_nki_mio_eur": 33.8092,
+          "option_id": "B",
+          "top_decile_share_pct": 0
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r1_c_label",
+          "mean_delta_dscr": 0.053681,
+          "mean_delta_nki_mio_eur": 1941.8135,
+          "option_id": "C",
+          "top_decile_share_pct": 79.310345
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r1_d_label",
+          "mean_delta_dscr": -0.000857,
+          "mean_delta_nki_mio_eur": 702.6467,
+          "option_id": "D",
+          "top_decile_share_pct": 20.689655
+        }
+      ],
+      "round_index": 0,
+      "round_key": "game_round1_title"
+    },
+    {
+      "options": [
+        {
+          "is_no_regret": false,
+          "label_key": "game_r2_a_label",
+          "mean_delta_dscr": -0.612147,
+          "mean_delta_nki_mio_eur": -2089.4553,
+          "option_id": "A",
+          "top_decile_share_pct": 0
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r2_b_label",
+          "mean_delta_dscr": 0.201548,
+          "mean_delta_nki_mio_eur": 456.3063,
+          "option_id": "B",
+          "top_decile_share_pct": 25.862069
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r2_c_label",
+          "mean_delta_dscr": 0.438544,
+          "mean_delta_nki_mio_eur": 1889.9172,
+          "option_id": "C",
+          "top_decile_share_pct": 74.137931
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r2_d_label",
+          "mean_delta_dscr": -0.027945,
+          "mean_delta_nki_mio_eur": -256.7682,
+          "option_id": "D",
+          "top_decile_share_pct": 0
+        }
+      ],
+      "round_index": 1,
+      "round_key": "game_round2_title"
+    },
+    {
+      "options": [
+        {
+          "is_no_regret": false,
+          "label_key": "game_r3_a_label",
+          "mean_delta_dscr": -0.063768,
+          "mean_delta_nki_mio_eur": 480.4179,
+          "option_id": "A",
+          "top_decile_share_pct": 32.758621
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r3_b_label",
+          "mean_delta_dscr": -0.22866,
+          "mean_delta_nki_mio_eur": -1441.2537,
+          "option_id": "B",
+          "top_decile_share_pct": 6.896552
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r3_c_label",
+          "mean_delta_dscr": 0.226976,
+          "mean_delta_nki_mio_eur": 480.4179,
+          "option_id": "C",
+          "top_decile_share_pct": 32.758621
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r3_d_label",
+          "mean_delta_dscr": 0.065452,
+          "mean_delta_nki_mio_eur": 480.4179,
+          "option_id": "D",
+          "top_decile_share_pct": 27.586207
+        }
+      ],
+      "round_index": 2,
+      "round_key": "game_round3_title"
+    },
+    {
+      "options": [
+        {
+          "is_no_regret": false,
+          "label_key": "game_r4_a_label",
+          "mean_delta_dscr": 0.019837,
+          "mean_delta_nki_mio_eur": 63.1104,
+          "option_id": "A",
+          "top_decile_share_pct": 39.655172
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r4_b_label",
+          "mean_delta_dscr": -0.033409,
+          "mean_delta_nki_mio_eur": 63.1104,
+          "option_id": "B",
+          "top_decile_share_pct": 37.931034
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r4_c_label",
+          "mean_delta_dscr": 0.013571,
+          "mean_delta_nki_mio_eur": -126.2209,
+          "option_id": "C",
+          "top_decile_share_pct": 22.413793
+        }
+      ],
+      "round_index": 3,
+      "round_key": "game_round4_title"
+    },
+    {
+      "options": [
+        {
+          "is_no_regret": false,
+          "label_key": "game_r5_a_label",
+          "mean_delta_dscr": 0.809842,
+          "mean_delta_nki_mio_eur": 66.1157,
+          "option_id": "A",
+          "top_decile_share_pct": 43.103448
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r5_b_label",
+          "mean_delta_dscr": -1.000517,
+          "mean_delta_nki_mio_eur": -132.2314,
+          "option_id": "B",
+          "top_decile_share_pct": 15.517241
+        },
+        {
+          "is_no_regret": false,
+          "label_key": "game_r5_c_label",
+          "mean_delta_dscr": 0.190674,
+          "mean_delta_nki_mio_eur": 66.1157,
+          "option_id": "C",
+          "top_decile_share_pct": 41.37931
+        }
+      ],
+      "round_index": 4,
+      "round_key": "game_round5_title"
+    }
+  ],
+  "pareto_frontier": [
+    {
+      "is_pareto": true,
+      "metrics": {
+        "bcr": 0.46816240218806504,
+        "funding_gap_pct": 92.379805,
+        "min_dscr": 0.242946,
+        "nki_mio_eur": -4213.862470239353,
+        "nki_no_ext_mio_eur": -5538.63045034784,
+        "tco_diff_discounted_mio_eur": 5722.156353432443
+      },
+      "path": [
+        "C",
+        "C",
+        "C",
+        "B",
+        "C"
+      ],
+      "replay_url": "game.html?path=C,C,C,B,C",
+      "risk_flags": [
+        "political_price_cap_dependency",
+        "high_public_funding_gap"
+      ]
+    },
+    {
+      "is_pareto": true,
+      "metrics": {
+        "bcr": 0.4468087225504498,
+        "funding_gap_pct": 84.170255,
+        "min_dscr": 0.433506,
+        "nki_mio_eur": -4592.52506029946,
+        "nki_no_ext_mio_eur": -5917.293040407947,
+        "tco_diff_discounted_mio_eur": 5308.670816571879
+      },
+      "path": [
+        "C",
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "replay_url": "game.html?path=C,C,C,C,C",
+      "risk_flags": [
+        "political_price_cap_dependency"
+      ]
+    },
+    {
+      "is_pareto": true,
+      "metrics": {
+        "bcr": 0.5042229857934077,
+        "funding_gap_pct": 100,
+        "min_dscr": -0.258256,
+        "nki_mio_eur": -5398.007778253116,
+        "nki_no_ext_mio_eur": -7358.710387701876,
+        "tco_diff_discounted_mio_eur": 2595.716115978077
+      },
+      "path": [
+        "C",
+        "C",
+        "B",
+        "A",
+        "C"
+      ],
+      "replay_url": "game.html?path=C,C,B,A,C",
+      "risk_flags": [
+        "uncoupled_stub",
+        "political_price_cap_dependency",
+        "high_public_funding_gap"
+      ]
+    },
+    {
+      "is_pareto": true,
+      "metrics": {
+        "bcr": 0.4872764585969277,
+        "funding_gap_pct": 100,
+        "min_dscr": -0.105454,
+        "nki_mio_eur": -5776.670368313225,
+        "nki_no_ext_mio_eur": -7737.372977761985,
+        "tco_diff_discounted_mio_eur": 2182.2305791175095
+      },
+      "path": [
+        "C",
+        "C",
+        "B",
+        "C",
+        "C"
+      ],
+      "replay_url": "game.html?path=C,C,B,C,C",
+      "risk_flags": [
+        "political_price_cap_dependency",
+        "high_public_funding_gap"
+      ]
+    },
+    {
+      "is_pareto": true,
+      "metrics": {
+        "bcr": 0.5325727469861736,
+        "funding_gap_pct": 100,
+        "min_dscr": -0.276723,
+        "nki_mio_eur": -6132.537321555704,
+        "nki_no_ext_mio_eur": -8627.97700630867,
+        "tco_diff_discounted_mio_eur": 251.9918613936643
+      },
+      "path": [
+        "D",
+        "C",
+        "B",
+        "A",
+        "C"
+      ],
+      "replay_url": "game.html?path=D,C,B,A,C",
+      "risk_flags": [
+        "h2_open_research_question",
+        "uncoupled_stub",
+        "political_price_cap_dependency",
+        "high_public_funding_gap"
+      ]
+    },
+    {
+      "is_pareto": true,
+      "metrics": {
+        "bcr": 0.5176328346854708,
+        "funding_gap_pct": 100,
+        "min_dscr": -0.145486,
+        "nki_mio_eur": -6511.199911615812,
+        "nki_no_ext_mio_eur": -9006.63959636878,
+        "tco_diff_discounted_mio_eur": -161.49367546690337
+      },
+      "path": [
+        "D",
+        "C",
+        "B",
+        "C",
+        "C"
+      ],
+      "replay_url": "game.html?path=D,C,B,C,C",
+      "risk_flags": [
+        "h2_open_research_question",
+        "political_price_cap_dependency",
+        "high_public_funding_gap"
+      ]
+    }
+  ],
+  "provenance": {
+    "baseline_version": "v1.3.1",
+    "evaluated_paths": 576,
+    "generated_at_utc": "2026-12-27T00:00:00Z",
+    "git_commit": "633b84f",
+    "pareto_count": 6,
+    "umd_sha256": "3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c"
+  },
+  "rollout_bridge": {
+    "baseline_metrics": {
+      "bcr": 0.29693793579314726,
+      "funding_gap_pct": 100,
+      "min_dscr": -1.771521,
+      "nki_mio_eur": -8782.655213678463,
+      "nki_no_ext_mio_eur": -10107.42319378695,
+      "tco_diff_discounted_mio_eur": 1041.4327095632907
+    },
+    "steps": [
+      {
+        "chosen_option_id": "C",
+        "cumulative_metrics": {
+          "bcr": 0.32899256796391574,
+          "funding_gap_pct": 100,
+          "min_dscr": -1.939342,
+          "nki_mio_eur": -7565.525459913828,
+          "nki_no_ext_mio_eur": -8890.293440022315,
+          "tco_diff_discounted_mio_eur": 2370.493363757969
+        },
+        "delta_dscr": -0.167821,
+        "delta_nki_mio_eur": 1217.129753764635,
+        "label_key": "game_r1_c_label",
+        "rationale_key": "game_rollout_rationale_1",
+        "round_index": 0,
+        "step_index": 1
+      },
+      {
+        "chosen_option_id": "C",
+        "cumulative_metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 100,
+          "min_dscr": -0.736647,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "delta_dscr": 1.2026949999999998,
+        "delta_nki_mio_eur": 3351.6629896744753,
+        "label_key": "game_r2_c_label",
+        "rationale_key": "game_rollout_rationale_2",
+        "round_index": 1,
+        "step_index": 2
+      },
+      {
+        "chosen_option_id": "C",
+        "cumulative_metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 100,
+          "min_dscr": -0.380117,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "delta_dscr": 0.35653000000000007,
+        "delta_nki_mio_eur": 0,
+        "label_key": "game_r3_c_label",
+        "rationale_key": "game_rollout_rationale_3",
+        "round_index": 2,
+        "step_index": 3
+      },
+      {
+        "chosen_option_id": "A",
+        "cumulative_metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 100,
+          "min_dscr": -0.380117,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "delta_dscr": 0,
+        "delta_nki_mio_eur": 0,
+        "label_key": "game_r4_a_label",
+        "rationale_key": "game_rollout_rationale_4",
+        "round_index": 3,
+        "step_index": 4
+      },
+      {
+        "chosen_option_id": "A",
+        "cumulative_metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 100,
+          "min_dscr": 0,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "delta_dscr": 0.380117,
+        "delta_nki_mio_eur": 0,
+        "label_key": "game_r5_a_label",
+        "rationale_key": "game_rollout_rationale_5",
+        "round_index": 4,
+        "step_index": 5
+      }
+    ],
+    "target_path": [
+      "C",
+      "C",
+      "C",
+      "A",
+      "A"
+    ]
+  },
+  "schema_version": "1.4.0",
+  "top_picks": {
+    "best_h2_free": {
+      "is_pareto": false,
+      "metrics": {
+        "bcr": 0.46816240218806504,
+        "funding_gap_pct": 100,
+        "min_dscr": 0,
+        "nki_mio_eur": -4213.862470239353,
+        "nki_no_ext_mio_eur": -5538.63045034784,
+        "tco_diff_discounted_mio_eur": 5722.156353432443
+      },
+      "path": [
+        "C",
+        "C",
+        "A",
+        "A",
+        "A"
+      ],
+      "replay_url": "game.html?path=C,C,A,A,A",
+      "risk_flags": [
+        "uncoupled_stub",
+        "political_price_cap_dependency",
+        "high_public_funding_gap"
+      ]
+    },
+    "lowest_funding_gap": [
+      {
+        "is_pareto": true,
+        "metrics": {
+          "bcr": 0.4468087225504498,
+          "funding_gap_pct": 84.170255,
+          "min_dscr": 0.433506,
+          "nki_mio_eur": -4592.52506029946,
+          "nki_no_ext_mio_eur": -5917.293040407947,
+          "tco_diff_discounted_mio_eur": 5308.670816571879
+        },
+        "path": [
+          "C",
+          "C",
+          "C",
+          "C",
+          "C"
+        ],
+        "replay_url": "game.html?path=C,C,C,C,C",
+        "risk_flags": [
+          "political_price_cap_dependency"
+        ]
+      },
+      {
+        "is_pareto": true,
+        "metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 92.379805,
+          "min_dscr": 0.242946,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "path": [
+          "C",
+          "C",
+          "C",
+          "B",
+          "C"
+        ],
+        "replay_url": "game.html?path=C,C,C,B,C",
+        "risk_flags": [
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      },
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 92.990442,
+          "min_dscr": 0.22086,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "path": [
+          "C",
+          "C",
+          "C",
+          "A",
+          "C"
+        ],
+        "replay_url": "game.html?path=C,C,C,A,C",
+        "risk_flags": [
+          "uncoupled_stub",
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      },
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.4468087225504498,
+          "funding_gap_pct": 94.225138,
+          "min_dscr": 0.199337,
+          "nki_mio_eur": -4592.52506029946,
+          "nki_no_ext_mio_eur": -5917.293040407947,
+          "tco_diff_discounted_mio_eur": 5308.670816571879
+        },
+        "path": [
+          "C",
+          "C",
+          "D",
+          "C",
+          "C"
+        ],
+        "replay_url": "game.html?path=C,C,D,C,C",
+        "risk_flags": [
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      },
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.3896783626640849,
+          "funding_gap_pct": 94.450473,
+          "min_dscr": 0.192944,
+          "nki_mio_eur": -5809.654814064095,
+          "nki_no_ext_mio_eur": -7134.422794172582,
+          "tco_diff_discounted_mio_eur": 3979.6101623771992
+        },
+        "path": [
+          "D",
+          "C",
+          "C",
+          "C",
+          "C"
+        ],
+        "replay_url": "game.html?path=D,C,C,C,C",
+        "risk_flags": [
+          "h2_open_research_question",
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      }
+    ],
+    "top_dscr": [
+      {
+        "is_pareto": true,
+        "metrics": {
+          "bcr": 0.4468087225504498,
+          "funding_gap_pct": 84.170255,
+          "min_dscr": 0.433506,
+          "nki_mio_eur": -4592.52506029946,
+          "nki_no_ext_mio_eur": -5917.293040407947,
+          "tco_diff_discounted_mio_eur": 5308.670816571879
+        },
+        "path": [
+          "C",
+          "C",
+          "C",
+          "C",
+          "C"
+        ],
+        "replay_url": "game.html?path=C,C,C,C,C",
+        "risk_flags": [
+          "political_price_cap_dependency"
+        ]
+      },
+      {
+        "is_pareto": true,
+        "metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 92.379805,
+          "min_dscr": 0.242946,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "path": [
+          "C",
+          "C",
+          "C",
+          "B",
+          "C"
+        ],
+        "replay_url": "game.html?path=C,C,C,B,C",
+        "risk_flags": [
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      },
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 92.990442,
+          "min_dscr": 0.22086,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "path": [
+          "C",
+          "C",
+          "C",
+          "A",
+          "C"
+        ],
+        "replay_url": "game.html?path=C,C,C,A,C",
+        "risk_flags": [
+          "uncoupled_stub",
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      },
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.4468087225504498,
+          "funding_gap_pct": 94.225138,
+          "min_dscr": 0.199337,
+          "nki_mio_eur": -4592.52506029946,
+          "nki_no_ext_mio_eur": -5917.293040407947,
+          "tco_diff_discounted_mio_eur": 5308.670816571879
+        },
+        "path": [
+          "C",
+          "C",
+          "D",
+          "C",
+          "C"
+        ],
+        "replay_url": "game.html?path=C,C,D,C,C",
+        "risk_flags": [
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      },
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.3896783626640849,
+          "funding_gap_pct": 94.450473,
+          "min_dscr": 0.192944,
+          "nki_mio_eur": -5809.654814064095,
+          "nki_no_ext_mio_eur": -7134.422794172582,
+          "tco_diff_discounted_mio_eur": 3979.6101623771992
+        },
+        "path": [
+          "D",
+          "C",
+          "C",
+          "C",
+          "C"
+        ],
+        "replay_url": "game.html?path=D,C,C,C,C",
+        "risk_flags": [
+          "h2_open_research_question",
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      }
+    ],
+    "top_nki": [
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 100,
+          "min_dscr": 0,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "path": [
+          "C",
+          "C",
+          "A",
+          "A",
+          "A"
+        ],
+        "replay_url": "game.html?path=C,C,A,A,A",
+        "risk_flags": [
+          "uncoupled_stub",
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      },
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 100,
+          "min_dscr": -0.18915,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "path": [
+          "C",
+          "C",
+          "A",
+          "A",
+          "C"
+        ],
+        "replay_url": "game.html?path=C,C,A,A,C",
+        "risk_flags": [
+          "uncoupled_stub",
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      },
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 100,
+          "min_dscr": 0,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "path": [
+          "C",
+          "C",
+          "A",
+          "B",
+          "A"
+        ],
+        "replay_url": "game.html?path=C,C,A,B,A",
+        "risk_flags": [
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      },
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 100,
+          "min_dscr": -0.208065,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "path": [
+          "C",
+          "C",
+          "A",
+          "B",
+          "C"
+        ],
+        "replay_url": "game.html?path=C,C,A,B,C",
+        "risk_flags": [
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      },
+      {
+        "is_pareto": false,
+        "metrics": {
+          "bcr": 0.46816240218806504,
+          "funding_gap_pct": 100,
+          "min_dscr": 0,
+          "nki_mio_eur": -4213.862470239353,
+          "nki_no_ext_mio_eur": -5538.63045034784,
+          "tco_diff_discounted_mio_eur": 5722.156353432443
+        },
+        "path": [
+          "C",
+          "C",
+          "C",
+          "A",
+          "A"
+        ],
+        "replay_url": "game.html?path=C,C,C,A,A",
+        "risk_flags": [
+          "uncoupled_stub",
+          "political_price_cap_dependency",
+          "high_public_funding_gap"
+        ]
+      }
+    ]
+  }
+}
