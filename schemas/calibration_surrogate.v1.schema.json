@@ -135,7 +135,8 @@
         "corridor",
         "provenance",
         "counting_stations",
-        "shift_curves"
+        "shift_curves",
+        "interpretation"
       ],
       "additionalProperties": false,
       "properties": {
@@ -235,7 +236,8 @@
               "trucks_shifted_day",
               "avg_speed_gain_kmh",
               "delay_hours_saved_a",
-              "spill_trucks_day"
+              "delay_saved_share_of_baseline_pct",
+              "insertion_queue_max_trucks"
             ],
             "additionalProperties": false,
             "properties": {
@@ -252,10 +254,41 @@
               "delay_hours_saved_a": {
                 "type": "number"
               },
-              "spill_trucks_day": {
+              "insertion_queue_max_trucks": {
                 "type": "number",
                 "minimum": 0
+              },
+              "delay_saved_share_of_baseline_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
               }
+            }
+          }
+        },
+        "interpretation": {
+          "type": "object",
+          "required": [
+            "scope",
+            "capacity_cap_lkw_eq_per_day",
+            "capacity_cap_note",
+            "time_savings_note"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "scope": {
+              "const": "road_relief_sensitivity_not_tsb_track_capacity"
+            },
+            "capacity_cap_lkw_eq_per_day": {
+              "const": 5760
+            },
+            "capacity_cap_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "time_savings_note": {
+              "type": "string",
+              "minLength": 1
             }
           }
         }

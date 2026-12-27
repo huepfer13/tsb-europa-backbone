@@ -18,6 +18,12 @@ const CONFIG = 'calibration/pypsa/config.tsb_23zones.yaml';
 const SUMO_CONFIG = 'calibration/sumo/config.baulos0_corridor.yaml';
 const EXPECTED_REFERENCE_GAP = 115.4;
 const EXPECTED_CORRIDOR = 'A3_A6_A73_Sengenthal_Feucht_Nuernberg_Regensburg';
+const TRAFFIC_INTERPRETATION = {
+  scope: 'road_relief_sensitivity_not_tsb_track_capacity',
+  capacity_cap_lkw_eq_per_day: 5760,
+  capacity_cap_note: 'Die 55-%- und 75-%-Szenarien (9.724 bzw. 13.259 LKW/Tag) liegen oberhalb der kapazitätsgedeckelten TSB-Grenze von 5.760 LKW-Äq./Tag je Doppelspur; die Shift-Kurven beschreiben Straßen-Entlastungssensitivitäten, nicht die von einer einzelnen TSB-Doppelspur beförderte Menge.',
+  time_savings_note: 'Die Verzögerungsersparnis ist real und messbar, aber ökonomisch klein (bei üblichen Zeitwerten deutlich unter 1 Mio. €/a) und schließt die Reverse-CBA-Lücke nicht; der Nutzenhebel liegt bei CO₂, Brückenentlastung, Netzkopplung und Versorgungssicherheit.'
+};
 const EXPECTED_STAGES = [25, 55, 75];
 const EXPECTED_STATIONS = [
   { bast_id: '9753', highway: 'A6', location: 'AK Nuernberg-Ost', dtv_kfz_24h: 43676, dtv_sv_24h: 9723 },
@@ -71,7 +77,8 @@ export function initialSurrogate() {
         artifact_sha256: null
       },
       counting_stations: EXPECTED_STATIONS.map((s) => ({ ...s })),
-      shift_curves: []
+      shift_curves: [],
+      interpretation: { ...TRAFFIC_INTERPRETATION }
     }
   };
 }
@@ -176,8 +183,22 @@ export function validateSurrogate(data, { configSha256, sumoConfigSha256 } = {})
 
   // ---- Traffic block (SUMO Stufe B, Baulos 0a/0b) ----
   const traffic = data.traffic_baulos0_sumo || {};
-  if (JSON.stringify(sortedKeys(traffic)) !== JSON.stringify(['corridor', 'counting_stations', 'provenance', 'shift_curves', 'status'])) {
+  if (JSON.stringify(sortedKeys(traffic)) !== JSON.stringify(['corridor', 'counting_stations', 'interpretation', 'provenance', 'shift_curves', 'status'])) {
     err('traffic_baulos0_sumo-Keys ungueltig');
+  }
+  const interpretation = traffic.interpretation || {};
+  const interpKeys = ['capacity_cap_lkw_eq_per_day', 'capacity_cap_note', 'scope', 'time_savings_note'];
+  if (JSON.stringify(sortedKeys(interpretation)) !== JSON.stringify(interpKeys)) {
+    err('traffic_baulos0_sumo.interpretation-Keys ungueltig');
+  }
+  if (interpretation.scope !== TRAFFIC_INTERPRETATION.scope) err('traffic interpretation.scope ungueltig');
+  if (interpretation.capacity_cap_lkw_eq_per_day !== TRAFFIC_INTERPRETATION.capacity_cap_lkw_eq_per_day) {
+    err('traffic interpretation.capacity_cap_lkw_eq_per_day muss 5760 sein');
+  }
+  for (const key of ['capacity_cap_note', 'time_savings_note']) {
+    if (typeof interpretation[key] !== 'string' || !interpretation[key].trim()) {
+      err(`traffic interpretation.${key} muss nichtleer sein`);
+    }
   }
   if (!['pending_offline_run', 'calibrated'].includes(traffic.status)) {
     err('traffic_baulos0_sumo.status ungueltig');
@@ -243,7 +264,7 @@ export function validateSurrogate(data, { configSha256, sumoConfigSha256 } = {})
     if (!Array.isArray(curves) || curves.length !== 3) {
       err('traffic calibrated: shift_curves muss exakt 3 Stufen enthalten');
     } else {
-      const expectedKeys = ['avg_speed_gain_kmh', 'delay_hours_saved_a', 'spill_trucks_day', 'trucks_shifted_day', 'tsb_shift_pct'];
+      const expectedKeys = ['avg_speed_gain_kmh', 'delay_hours_saved_a', 'delay_saved_share_of_baseline_pct', 'insertion_queue_max_trucks', 'trucks_shifted_day', 'tsb_shift_pct'];
       const pcts = curves.map((c) => c && c.tsb_shift_pct);
       if (JSON.stringify(pcts) !== JSON.stringify(EXPECTED_STAGES)) {
         err(`traffic calibrated: tsb_shift_pct muss ${EXPECTED_STAGES.join(', ')} sein`);
@@ -254,16 +275,19 @@ export function validateSurrogate(data, { configSha256, sumoConfigSha256 } = {})
           err(`traffic calibrated: shift_curves[${idx}] Keys ungueltig`);
           return;
         }
-        for (const key of ['trucks_shifted_day', 'avg_speed_gain_kmh', 'delay_hours_saved_a', 'spill_trucks_day']) {
+        for (const key of ['trucks_shifted_day', 'avg_speed_gain_kmh', 'delay_hours_saved_a', 'delay_saved_share_of_baseline_pct', 'insertion_queue_max_trucks']) {
           if (!isFiniteNumber(curve[key])) err(`traffic calibrated: shift_curves[${idx}].${key} ungueltig`);
         }
-        if (isFiniteNumber(curve.trucks_shifted_day) && isFiniteNumber(curve.spill_trucks_day)) {
+        if (isFiniteNumber(curve.trucks_shifted_day) && isFiniteNumber(curve.insertion_queue_max_trucks)) {
           if (curve.trucks_shifted_day < 0) err(`traffic calibrated: shift_curves[${idx}].trucks_shifted_day darf nicht negativ sein`);
-          if (curve.spill_trucks_day < 0) err(`traffic calibrated: shift_curves[${idx}].spill_trucks_day darf nicht negativ sein`);
+          if (curve.insertion_queue_max_trucks < 0) err(`traffic calibrated: shift_curves[${idx}].insertion_queue_max_trucks darf nicht negativ sein`);
           if (prev !== null && curve.trucks_shifted_day <= prev) {
             err('traffic calibrated: trucks_shifted_day muss streng monoton steigend sein');
           }
           prev = curve.trucks_shifted_day;
+        }
+        if (isFiniteNumber(curve.delay_saved_share_of_baseline_pct) && (curve.delay_saved_share_of_baseline_pct < 0 || curve.delay_saved_share_of_baseline_pct > 100)) {
+          err(`traffic calibrated: shift_curves[${idx}].delay_saved_share_of_baseline_pct ausserhalb 0..100`);
         }
       });
     }

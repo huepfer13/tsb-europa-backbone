@@ -55,6 +55,18 @@ corridor:
       - "primary"
     note: "Korridor-Extrakt aus dem Bayern-Extrakt (Geofabrik) über Bounding Box; SHA-256 des tatsächlich verwendeten Extraktes wird beim Build/Export protokolliert."
   network:
+    motorway_link_min_lanes: 2
+    lane_assumption_note: "[Modellannahme] Autobahnkreuz-Rampen (highway=motorway_link) mindestens 2-streifig; OSM lanes=1 wird für die Kalibrierung auf 2 angehoben, um den künstlichen Flaschenhals am A3/A6-Kreuz zu vermeiden (BASt 9753 = 1.820 Kfz/h)."
+    lanes_overrides:
+      - way_id: "311562326"
+        lanes: 3
+        reason: "[Modellannahme] A3-Zulauf zum AK Nürnberg-Ost wird analog zum vorgelagerten 3-streifigen Abschnitt (way 311562323) durchgehend 3-streifig angesetzt (Teilstück way 311562326), damit der 2-streifige Abzweig zum A6-Rampenstrang nicht künstlich auf eine Zufahrtsspur begrenzt wird (BASt 9753 = 1.820 Kfz/h)."
+      - way_id: "311562319"
+        lanes: 3
+        reason: "[Modellannahme] Langes Teilstück des A3-Zulaufs zum AK Nürnberg-Ost (way 311562319, ~2,5 km) ebenfalls 3-streifig; OSM führt hier 2 Fahrstreifen, obwohl der vorgelagerte Abschnitt 3-streifig ist."
+      - way_id: "23336159"
+        lanes: 3
+        reason: "[Modellannahme] Letztes A3-Teilstück vor dem AK Nürnberg-Ost (way 23336159, ~1,2 km) 3-streifig, damit der 2-spurige Abzweig zum A6-Rampenstrang aus zwei Fahrstreifen bedient wird und nicht einstreifig auf ~1.400 Kfz/h begrenzt."
     build_dir: "calibration/sumo/network"
     net_file: "calibration/sumo/network/baulos0.net.xml"
     detectors_file: "calibration/sumo/network/detectors.add.xml"
@@ -91,15 +103,17 @@ calibration_stations:
     profile: "weekday_24h"
 
 demand_template:
-  note: "[Modellannahme] Platzhalter-Verteilung für den Offline-Demand; im echten Lauf mit BASt-24-h-Werktagsprofilen (Station 9753, SV-Anteil 22,3 %) zu kalibrieren."
+  note: "[Modellannahme] An BASt-Dauerzählstelle 9753 (A6 AK Nürnberg-Ost, 43.676 Kfz/24 h, 9.723 SV = 22,3 %) kalibriert. Die Route sengenthal_gvz ist die einzige Route über den A6-Referenzquerschnitt und trägt daher 100 % der BASt-Referenzmenge; der Gesamtdemand wird über route_shares so skaliert, dass diese Route exakt 43.676 Kfz/24 h (davon 9.723 LKW) fährt. Die übrigen Relationen behalten ihr ursprüngliches Verhältnis (45:20:10) untereinander und bleiben Planungsannahme."
   reference_station: "9753"
-  truck_trips_per_day: 9723
-  car_trips_per_day: 33953
+  reference_dtv_kfz_24h: 43676
+  reference_dtv_sv_24h: 9723
+  reference_sv_share_pct: 22.3
+  calibration_route: "sengenthal_gvz"
   route_shares:
-    gvz_feucht: 0.45
-    sengenthal_gvz: 0.25
-    sengenthal_regensburg: 0.20
-    feucht_gvz: 0.10
+    gvz_feucht: 0.27
+    sengenthal_gvz: 0.55
+    sengenthal_regensburg: 0.12
+    feucht_gvz: 0.06
 
 scenarios:
   - id: "baseline_0pct"

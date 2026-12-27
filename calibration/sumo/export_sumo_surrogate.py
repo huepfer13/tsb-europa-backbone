@@ -48,7 +48,22 @@ COUNTING_STATIONS = [
     {"bast_id": "9005", "highway": "A73", "location": "AD Nuernberg/Feucht", "dtv_kfz_24h": None, "dtv_sv_24h": None},
 ]
 STATION_KEYS = ["bast_id", "highway", "location", "dtv_kfz_24h", "dtv_sv_24h"]
-CURVE_KEYS = ["tsb_shift_pct", "trucks_shifted_day", "avg_speed_gain_kmh", "delay_hours_saved_a", "spill_trucks_day"]
+CURVE_KEYS = ["tsb_shift_pct", "trucks_shifted_day", "avg_speed_gain_kmh", "delay_hours_saved_a", "delay_saved_share_of_baseline_pct", "insertion_queue_max_trucks"]
+TRAFFIC_INTERPRETATION = {
+    "scope": "road_relief_sensitivity_not_tsb_track_capacity",
+    "capacity_cap_lkw_eq_per_day": 5760,
+    "capacity_cap_note": (
+        "Die 55-%- und 75-%-Szenarien (9.724 bzw. 13.259 LKW/Tag) liegen oberhalb der "
+        "kapazitätsgedeckelten TSB-Grenze von 5.760 LKW-Äq./Tag je Doppelspur; die Shift-Kurven "
+        "beschreiben Straßen-Entlastungssensitivitäten, nicht die von einer einzelnen TSB-Doppelspur "
+        "beförderte Menge."
+    ),
+    "time_savings_note": (
+        "Die Verzögerungsersparnis ist real und messbar, aber ökonomisch klein (bei üblichen "
+        "Zeitwerten deutlich unter 1 Mio. €/a) und schließt die Reverse-CBA-Lücke nicht; der "
+        "Nutzenhebel liegt bei CO₂, Brückenentlastung, Netzkopplung und Versorgungssicherheit."
+    ),
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -105,19 +120,25 @@ def _aggregate_scenarios(scenario_metrics: dict[str, dict], operating_days: int)
     base_trucks = require_finite(base.get("trucks_loaded_day"), "baseline.trucks_loaded_day")
     base_speed = require_finite(base.get("truck_mean_speed_kmh"), "baseline.truck_mean_speed_kmh")
     base_delay = require_finite(base.get("truck_delay_hours_day"), "baseline.truck_delay_hours_day")
+    if base_delay <= 0:
+        raise ValueError("baseline.truck_delay_hours_day muss > 0 sein (Anteil der eingesparten Verzögerung sonst nicht definierbar)")
     curves = []
     for pct in EXPECTED_STAGES:
         scen = scenario_metrics[SCENARIO_BY_PCT[pct]]
         trucks = require_finite(scen.get("trucks_loaded_day"), f"{SCENARIO_BY_PCT[pct]}.trucks_loaded_day")
         speed = require_finite(scen.get("truck_mean_speed_kmh"), f"{SCENARIO_BY_PCT[pct]}.truck_mean_speed_kmh")
         delay = require_finite(scen.get("truck_delay_hours_day"), f"{SCENARIO_BY_PCT[pct]}.truck_delay_hours_day")
-        spill = require_finite(scen.get("spill_trucks_day"), f"{SCENARIO_BY_PCT[pct]}.spill_trucks_day")
+        insertion_queue = require_finite(
+            scen.get("insertion_queue_max_trucks"), f"{SCENARIO_BY_PCT[pct]}.insertion_queue_max_trucks"
+        )
+        saved_day = base_delay - delay
         curves.append({
             "tsb_shift_pct": pct,
             "trucks_shifted_day": int(round(base_trucks - trucks)),
             "avg_speed_gain_kmh": round2(speed - base_speed),
-            "delay_hours_saved_a": round1((base_delay - delay) * operating_days),
-            "spill_trucks_day": int(round(spill)),
+            "delay_hours_saved_a": round1(saved_day * operating_days),
+            "delay_saved_share_of_baseline_pct": round1(saved_day / base_delay * 100.0),
+            "insertion_queue_max_trucks": int(round(insertion_queue)),
         })
     return curves
 
@@ -143,6 +164,7 @@ def build_traffic_block(
         },
         "counting_stations": [dict(s) for s in COUNTING_STATIONS],
         "shift_curves": curves,
+        "interpretation": dict(TRAFFIC_INTERPRETATION),
     }
 
 
@@ -166,6 +188,16 @@ def validate_traffic_block(block: dict, config_path: Path) -> None:
         r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$", prov["run_timestamp_utc"]
     ):
         raise ValueError("traffic provenance.run_timestamp_utc muss ISO-8601 sein")
+    interp = block.get("interpretation") or {}
+    if set(interp.keys()) != set(TRAFFIC_INTERPRETATION.keys()):
+        raise ValueError("traffic interpretation Keys ungueltig")
+    if interp.get("scope") != TRAFFIC_INTERPRETATION["scope"]:
+        raise ValueError("traffic interpretation.scope ungueltig")
+    if interp.get("capacity_cap_lkw_eq_per_day") != TRAFFIC_INTERPRETATION["capacity_cap_lkw_eq_per_day"]:
+        raise ValueError("traffic interpretation.capacity_cap_lkw_eq_per_day muss 5760 sein")
+    for key in ("capacity_cap_note", "time_savings_note"):
+        if not isinstance(interp.get(key), str) or not interp[key].strip():
+            raise ValueError(f"traffic interpretation.{key} muss nichtleer sein")
     stations = block.get("counting_stations")
     if stations != COUNTING_STATIONS:
         raise ValueError("traffic counting_stations weichen von den 3 BASt-Ankern ab")
@@ -178,10 +210,14 @@ def validate_traffic_block(block: dict, config_path: Path) -> None:
     for idx, curve in enumerate(curves):
         if set(curve.keys()) != set(CURVE_KEYS):
             raise ValueError(f"traffic shift_curves[{idx}] Keys ungueltig")
-        for key in ["trucks_shifted_day", "avg_speed_gain_kmh", "delay_hours_saved_a", "spill_trucks_day"]:
+        for key in ["trucks_shifted_day", "avg_speed_gain_kmh", "delay_hours_saved_a",
+                    "delay_saved_share_of_baseline_pct", "insertion_queue_max_trucks"]:
             value = require_finite(curve[key], f"shift_curves[{idx}].{key}")
-            if key in ("trucks_shifted_day", "spill_trucks_day") and value < 0:
+            if key in ("trucks_shifted_day", "insertion_queue_max_trucks") and value < 0:
                 raise ValueError(f"shift_curves[{idx}].{key} darf nicht negativ sein")
+        share = curve["delay_saved_share_of_baseline_pct"]
+        if not (0.0 <= share <= 100.0):
+            raise ValueError(f"shift_curves[{idx}].delay_saved_share_of_baseline_pct muss in 0..100 liegen")
         shifted = int(round(float(curve["trucks_shifted_day"])))
         if prev is not None and shifted <= prev:
             raise ValueError("trucks_shifted_day muss streng monoton steigend sein")
@@ -201,12 +237,24 @@ def _extract_fixture(fixture_path: Path) -> tuple[dict[str, dict], int, str, str
             "trucks_loaded_day": require_finite(metrics.get("trucks_loaded_day"), f"fixture.{sid}.trucks_loaded_day"),
             "truck_mean_speed_kmh": require_finite(metrics.get("truck_mean_speed_kmh"), f"fixture.{sid}.truck_mean_speed_kmh"),
             "truck_delay_hours_day": require_finite(metrics.get("truck_delay_hours_day"), f"fixture.{sid}.truck_delay_hours_day"),
-            "spill_trucks_day": require_finite(metrics.get("spill_trucks_day"), f"fixture.{sid}.spill_trucks_day"),
+            "insertion_queue_max_trucks": require_finite(
+                metrics.get("insertion_queue_max_trucks"), f"fixture.{sid}.insertion_queue_max_trucks"
+            ),
         }
     operating_days = int(raw.get("operating_days_per_year", 250))
     sumo_version = str(raw.get("sumo_version") or "").strip()
     run_timestamp = str(raw.get("run_timestamp_utc") or "").strip()
     return scenarios, operating_days, sumo_version, run_timestamp
+
+
+def _summary_int(step: ET.Element, key: str, path: Path) -> int:
+    raw = step.attrib.get(key)
+    if raw is None:
+        raise ValueError(f"{path}: <step> ohne Attribut {key}; SUMO-Summary unvollständig")
+    try:
+        return int(round(float(raw)))
+    except ValueError as exc:
+        raise ValueError(f"{path}: Attribut {key} nicht numerisch: {raw!r}") from exc
 
 
 def _parse_summary(path: Path) -> dict:
@@ -216,14 +264,47 @@ def _parse_summary(path: Path) -> dict:
     steps = root.findall("step")
     if not steps:
         raise ValueError(f"{path}: keine <step>-Einträge gefunden")
-    last_time = float(steps[-1].attrib.get("time", "0") or 0)
+    last = steps[-1]
+    last_time = float(last.attrib.get("time", "0") or 0)
     max_waiting = 0.0
+    max_running = 0.0
     for step in steps:
         try:
             max_waiting = max(max_waiting, float(step.attrib.get("waiting", "0") or 0))
+            max_running = max(max_running, float(step.attrib.get("running", "0") or 0))
         except ValueError:
             continue
-    return {"horizon_s": last_time, "max_waiting": max_waiting}
+    counters = {
+        key: _summary_int(last, key, path)
+        for key in ("loaded", "inserted", "running", "waiting", "ended", "teleports")
+    }
+    # SUMO summary counters are cumulative for loaded/inserted/ended/teleports and instantaneous for
+    # running/waiting. At the final step every loaded vehicle is either ended, running or waiting.
+    balance = counters["ended"] + counters["running"] + counters["waiting"]
+    if abs(balance - counters["loaded"]) > 2:
+        raise ValueError(
+            f"{path}: Summary-Zähler inkonsistent (loaded={counters['loaded']}, "
+            f"ended={counters['ended']}, running={counters['running']}, waiting={counters['waiting']})"
+        )
+    if counters["teleports"] > 0:
+        # Teleports invalidate congestion/delay measurement (vehicles are removed from jams).
+        share = counters["teleports"] / max(1, counters["loaded"])
+        if share > 0.005:
+            raise ValueError(
+                f"{path}: {counters['teleports']} Teleports ({share * 100:.2f} % der Fahrzeuge) "
+                "verfälschen die Stau-/Verzögerungsmessung"
+            )
+    return {
+        "horizon_s": last_time,
+        "max_waiting": max_waiting,
+        "max_running": max_running,
+        "loaded": counters["loaded"],
+        "inserted": counters["inserted"],
+        "running": counters["running"],
+        "waiting": counters["waiting"],
+        "ended": counters["ended"],
+        "teleports": counters["teleports"],
+    }
 
 
 def _parse_tripinfo(path: Path) -> dict:
@@ -238,22 +319,45 @@ def _parse_tripinfo(path: Path) -> dict:
             trucks.append(trip)
     if not trucks:
         raise ValueError(f"{path}: keine Truck-Tripinfos (vType mit 'truck') gefunden")
-    speeds = []
-    time_loss_sum = 0.0
+    completed_speeds = []
+    delay_hours_sum = 0.0
+    completed = 0
+    running = 0
+    waiting = 0
     for trip in trucks:
-        route_length = float(trip.attrib.get("routeLength", "0") or 0)
-        duration = float(trip.attrib.get("duration", "0") or 0)
-        if route_length > 0 and duration > 0:
-            speeds.append(route_length / duration * 3.6)
-        if "timeLoss" not in trip.attrib:
+        attrs = trip.attrib
+        if "timeLoss" not in attrs:
             raise ValueError(f"{path}: tripinfo ohne timeLoss-Attribut")
-        time_loss_sum += float(trip.attrib.get("timeLoss", "0") or 0)
-    if not speeds:
-        raise ValueError(f"{path}: keine gültigen Truck-Geschwindigkeiten")
+        try:
+            arrival = float(attrs.get("arrival", "-1") or -1)
+            depart = float(attrs.get("depart", "-1") or -1)
+            time_loss = float(attrs.get("timeLoss", "0") or 0)
+            depart_delay = float(attrs.get("departDelay", "0") or 0)
+            route_length = float(attrs.get("routeLength", "0") or 0)
+            duration = float(attrs.get("duration", "0") or 0)
+        except ValueError as exc:
+            raise ValueError(f"{path}: nicht-numerische Tripinfo-Attribute in {attrs.get('id')}") from exc
+        if arrival >= 0:
+            completed += 1
+            if route_length > 0 and duration > 0:
+                completed_speeds.append(route_length / duration * 3.6)
+        elif depart >= 0:
+            running += 1
+        else:
+            waiting += 1
+        # total delay of the loaded truck: network timeLoss so far/full + insertion waiting (departDelay).
+        delay_hours_sum += (max(0.0, time_loss) + max(0.0, depart_delay)) / 3600.0
+    if not completed_speeds:
+        raise ValueError(f"{path}: keine abgeschlossenen Truck-Trips mit gültiger Geschwindigkeit")
     return {
+        "total_entries": len(trips),
         "truck_count": len(trucks),
-        "truck_mean_speed_kmh": sum(speeds) / len(speeds),
-        "truck_time_loss_hours": time_loss_sum / 3600.0,
+        "truck_completed_count": completed,
+        "truck_running_count": running,
+        "truck_waiting_count": waiting,
+        "completed_truck_mean_speed_kmh": sum(completed_speeds) / len(completed_speeds),
+        "truck_delay_hours_all": delay_hours_sum,
+        "completed_trip_share_pct": (completed / len(trucks)) * 100.0,
     }
 
 
@@ -265,27 +369,93 @@ def _parse_detectors(path: Path) -> dict:
     if not intervals:
         raise ValueError(f"{path}: keine <interval>-Einträge gefunden")
     total = 0.0
+    by_id: dict[str, float] = {}
     for interval in intervals:
         if "nVehContrib" in interval.attrib:
-            total += float(interval.attrib["nVehContrib"])
+            value = float(interval.attrib["nVehContrib"])
         elif "nVehEntered" in interval.attrib:
-            total += float(interval.attrib["nVehEntered"])
-    return {"intervals": len(intervals), "total_veh": total}
+            value = float(interval.attrib["nVehEntered"])
+        else:
+            value = 0.0
+        total += value
+        det_id = interval.attrib.get("id", "")
+        by_id[det_id] = by_id.get(det_id, 0.0) + value
+    return {"intervals": len(intervals), "total_veh": total, "by_id": by_id}
 
 
 def _parse_sumo_run(run_dir: Path) -> dict:
     summary = _parse_summary(run_dir / "summary.xml")
     tripinfo = _parse_tripinfo(run_dir / "tripinfo.xml")
     detectors = _parse_detectors(run_dir / "detectors.xml")
+    # Tripinfo must cover every loaded vehicle (write-unfinished + write-undeparted). Completed-only
+    # tripinfo undercounts trucks exactly in congested scenarios and biases shifted/delay metrics.
+    loaded = summary["loaded"]
+    if loaded <= 0:
+        raise ValueError(f"{run_dir}: summary.xml meldet 0 geladene Fahrzeuge")
+    if tripinfo["total_entries"] != loaded:
+        raise ValueError(
+            f"{run_dir}: tripinfo unvollständig ({tripinfo['total_entries']} Einträge vs. "
+            f"{loaded} geladen in summary.xml); mit --tripinfo-output.write-unfinished true und "
+            "--tripinfo-output.write-undeparted true ausführen"
+        )
+    state_sum = tripinfo["truck_completed_count"] + tripinfo["truck_running_count"] + tripinfo["truck_waiting_count"]
+    if state_sum != tripinfo["truck_count"]:
+        raise ValueError(f"{run_dir}: Truck-Tripinfo-Zustände inkonsistent ({state_sum} != {tripinfo['truck_count']})")
     horizon = summary["horizon_s"] if summary["horizon_s"] > 0 else 86400.0
     scale = 86400.0 / horizon
+    detector_by_station: dict[str, float] = {}
+    for det_id, value in (detectors.get("by_id") or {}).items():
+        parts = det_id.split("_")
+        station_id = parts[1] if len(parts) >= 2 and parts[0] == "det" else det_id
+        detector_by_station[station_id] = detector_by_station.get(station_id, 0.0) + float(value)
     return {
+        # Loaded trucks = all truck tripinfo entries (completed + running + waiting at network/inflow).
         "trucks_loaded_day": int(round(tripinfo["truck_count"] * scale)),
-        "truck_mean_speed_kmh": round2(tripinfo["truck_mean_speed_kmh"]),
-        "truck_delay_hours_day": round2(tripinfo["truck_time_loss_hours"] * scale),
-        "spill_trucks_day": int(round(summary["max_waiting"])),
+        "truck_mean_speed_kmh": round2(tripinfo["completed_truck_mean_speed_kmh"]),
+        "truck_delay_hours_day": round2(tripinfo["truck_delay_hours_all"] * scale),
+        "insertion_queue_max_trucks": int(round(summary["max_waiting"])),
+        "truck_completed_share_pct": round2(tripinfo["completed_trip_share_pct"]),
+        "truck_completed_day": int(round(tripinfo["truck_completed_count"] * scale)),
+        "truck_running_day": int(round(tripinfo["truck_running_count"] * scale)),
+        "truck_waiting_day": int(round(tripinfo["truck_waiting_count"] * scale)),
+        "summary_loaded_day": int(round(loaded * scale)),
+        "summary_inserted_day": int(round(summary["inserted"] * scale)),
+        "summary_ended_day": int(round(summary["ended"] * scale)),
+        "summary_max_running": int(round(summary["max_running"])),
+        "summary_teleports": summary["teleports"],
         "detector_total_veh": round2(detectors["total_veh"]),
+        "detector_by_station": detector_by_station,
     }
+
+
+def validate_detector_sanity(scenario_metrics: dict[str, dict], config: dict) -> None:
+    stations = config.get("calibration_stations") or []
+    if not stations:
+        raise ValueError("Keine calibration_stations in der SUMO-Konfiguration definiert")
+    for scenario_id, metrics in scenario_metrics.items():
+        counts = metrics.get("detector_by_station") or {}
+        for station in stations:
+            station_id = str(station["bast_id"])
+            count = require_finite(counts.get(station_id, 0.0), f"{scenario_id}.detector_{station_id}")
+            if count <= 0:
+                raise ValueError(
+                    f"Detektor-Sanity-Check fehlgeschlagen: BASt-Anker {station_id} ({station.get('highway')}) "
+                    f"hat im Szenario {scenario_id} 0 Fahrzeuge"
+                )
+    baseline = scenario_metrics.get("baseline_0pct", {})
+    base_counts = baseline.get("detector_by_station") or {}
+    for station in stations:
+        dtv = station.get("dtv_kfz_24h")
+        if dtv is None:
+            continue
+        station_id = str(station["bast_id"])
+        count = float(base_counts.get(station_id, 0.0))
+        relative = abs(count - float(dtv)) / float(dtv)
+        if relative > 0.15:
+            raise ValueError(
+                f"BASt-Anker {station_id}: Detektor-Baseline {count:.0f} Kfz/24h weicht um "
+                f"{relative * 100:.1f} % von der Referenz {dtv} Kfz/24h ab (Toleranz 15 %)"
+            )
 
 
 def _resolve_sumo_version(explicit: str | None, config: dict) -> str:
@@ -358,7 +528,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.print_json:
             print(json.dumps(block, ensure_ascii=False, indent=2))
         fmt_curves = ", ".join(
-            f"{c['tsb_shift_pct']}%: +{c['avg_speed_gain_kmh']} km/h, {c['delay_hours_saved_a']} h/a, {c['trucks_shifted_day']} LKW/Tag, Spill {c['spill_trucks_day']}"
+            f"{c['tsb_shift_pct']}%: +{c['avg_speed_gain_kmh']} km/h, {c['delay_hours_saved_a']} h/a "
+            f"({c['delay_saved_share_of_baseline_pct']} % Baseline-Delay), {c['trucks_shifted_day']} LKW/Tag, "
+            f"Einfuegestau max {c['insertion_queue_max_trucks']}"
             for c in curves
         )
         print(f"OK: export_sumo_surrogate.py --dry-run (synthetische Fixture, keine SSOT-Änderung) · {fmt_curves}")
@@ -379,6 +551,7 @@ def main(argv: list[str] | None = None) -> int:
         metrics = _parse_sumo_run(run_dir)
         scenario_metrics[scenario_id] = metrics
         result_files.extend([run_dir / "summary.xml", run_dir / "tripinfo.xml", run_dir / "detectors.xml"])
+    validate_detector_sanity(scenario_metrics, config)
     curves = _aggregate_scenarios(scenario_metrics, operating_days)
     artifact_sha = artifact_digest([config_path, osm_path] + result_files)
     block = build_traffic_block(
@@ -403,6 +576,25 @@ def main(argv: list[str] | None = None) -> int:
     _write_json(out_path, full)
     if args.print_json:
         print(json.dumps(block, ensure_ascii=False, indent=2))
+    baseline = scenario_metrics["baseline_0pct"]
+    print(
+        "OK: Detektor-Sanity-Check: "
+        + ", ".join(f"det_{k}={v:.0f}" for k, v in sorted((baseline.get("detector_by_station") or {}).items()))
+    )
+    print(
+        f"OK: Baseline-Truckverzoegerung: {baseline['truck_delay_hours_day']} h/Tag "
+        f"(trucks_loaded_day={baseline['trucks_loaded_day']}, completed_share={baseline.get('truck_completed_share_pct')} %, "
+        f"mean_speed_completed={baseline['truck_mean_speed_kmh']} km/h, "
+        f"insertion_queue_max_trucks={baseline['insertion_queue_max_trucks']}, "
+        f"summary_loaded_day={baseline.get('summary_loaded_day')}, teleports={baseline.get('summary_teleports', 0)})"
+    )
+    for curve in curves:
+        print(
+            f"    {curve['tsb_shift_pct']} %: delay_saved={curve['delay_hours_saved_a']} h/a "
+            f"= {curve['delay_saved_share_of_baseline_pct']} % der Baseline-Truckverzoegerung, "
+            f"LKW verlagert={curve['trucks_shifted_day']}/Tag, "
+            f"Einfuegestau max={curve['insertion_queue_max_trucks']} LKW"
+        )
     print(f"OK: traffic_baulos0_sumo in {out_path} geschrieben (status=calibrated, artifact_sha256={artifact_sha[:12]}…)")
     return 0
 

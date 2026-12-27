@@ -22,14 +22,14 @@
     "reverse_cba_gap_remaining_mio_a": null
   },
   "traffic_baulos0_sumo": {
-    "status": "pending_offline_run",
+    "status": "calibrated",
     "corridor": "A3_A6_A73_Sengenthal_Feucht_Nuernberg_Regensburg",
     "provenance": {
-      "sumo_version": null,
-      "osm_extract_sha256": null,
-      "config_sha256": "a801cc19f4516e882491f45bdd4daa1daee8185b9e3fdfdc1a86adb9ebebc151",
-      "run_timestamp_utc": null,
-      "artifact_sha256": null
+      "sumo_version": "Eclipse SUMO sumo 1.25.0",
+      "osm_extract_sha256": "42fe8dc9fa89ee84e7f79d8b6b5d9e03aaf327c10c8425496e72277e94c3881d",
+      "config_sha256": "4f5c2c7eaab8fd952afb2f5ae0a6fd15ca10cdeaf834fff8435edebfbc0c0c48",
+      "run_timestamp_utc": "2026-12-27T17:58:36Z",
+      "artifact_sha256": "fce48aa441cdfe26a08c563ebb3ae635939a128299e6a2bf3adad82ab31fed97"
     },
     "counting_stations": [
       {
@@ -54,6 +54,37 @@
         "dtv_sv_24h": null
       }
     ],
-    "shift_curves": []
+    "shift_curves": [
+      {
+        "tsb_shift_pct": 25,
+        "trucks_shifted_day": 4421,
+        "avg_speed_gain_kmh": 0.26,
+        "delay_hours_saved_a": 12885.0,
+        "delay_saved_share_of_baseline_pct": 37.6,
+        "insertion_queue_max_trucks": 0
+      },
+      {
+        "tsb_shift_pct": 55,
+        "trucks_shifted_day": 9724,
+        "avg_speed_gain_kmh": 0.41,
+        "delay_hours_saved_a": 23017.5,
+        "delay_saved_share_of_baseline_pct": 67.2,
+        "insertion_queue_max_trucks": 0
+      },
+      {
+        "tsb_shift_pct": 75,
+        "trucks_shifted_day": 13259,
+        "avg_speed_gain_kmh": 0.46,
+        "delay_hours_saved_a": 28262.5,
+        "delay_saved_share_of_baseline_pct": 82.5,
+        "insertion_queue_max_trucks": 0
+      }
+    ],
+    "interpretation": {
+      "scope": "road_relief_sensitivity_not_tsb_track_capacity",
+      "capacity_cap_lkw_eq_per_day": 5760,
+      "capacity_cap_note": "Die 55-%- und 75-%-Szenarien (9.724 bzw. 13.259 LKW/Tag) liegen oberhalb der kapazitätsgedeckelten TSB-Grenze von 5.760 LKW-Äq./Tag je Doppelspur; die Shift-Kurven beschreiben Straßen-Entlastungssensitivitäten, nicht die von einer einzelnen TSB-Doppelspur beförderte Menge.",
+      "time_savings_note": "Die Verzögerungsersparnis ist real und messbar, aber ökonomisch klein (bei üblichen Zeitwerten deutlich unter 1 Mio. €/a) und schließt die Reverse-CBA-Lücke nicht; der Nutzenhebel liegt bei CO₂, Brückenentlastung, Netzkopplung und Versorgungssicherheit."
+    }
   }
 }

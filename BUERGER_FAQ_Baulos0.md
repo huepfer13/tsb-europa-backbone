@@ -1,7 +1,7 @@
 # BÜRGER- & LANDWIRTE-FAQ: TSB EUROPA-BACKBONE (BAULOS 0 BAYERN)
 **Kurz, ehrlich und ohne Fachchinesisch: Die 12 wichtigsten Fragen zur geplanten Güter- und Stromtrasse zwischen Nürnberg, Feucht, Sengenthal und Regensburg.**
 
-*Stand: v1.4.0 @ 1e7087c (Branch `feat/v1.4.0-sim-game`, deterministisch selbstgetestet; externes Review ausstehend).*
+*Stand: v1.7.1 @ 589c835 (Branch `main`, deterministisch selbstgetestet; externes Review ausstehend).*
 
 ---
 
