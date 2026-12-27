@@ -2,6 +2,14 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [Unreleased]
+
+### Added
+- **Netzwerk-Kampagne mit Quartals-Simulation (Q1 2027–Q4 2036):** Freie Baulos-Wahl auf dem Korridor-Graphen (8 Ausbauschritte inkl. Konsolidieren, Voraussetzungen, Synergien), parallele Baustellen (Start 2 Slots, Zweit-Hub +2), deterministische 40-Quartal-Simulation mit Projektkonto, Eigen-Einnahmen vs. Förderung (Staat/EU), Baukosten/Betrieb und Liquiditätswarnung.
+- **Stakeholder- & Kommunal-Ebene:** Stützpfeiler-Pacht an Grundstückseigentümer, Bürger-Einleger-Ausschüttung (SCE, nach 525-kV-Upgrade), kommunale Gewerbesteuer je Stützpfeiler (mit Rückhalt-Stabilisierung bis Cap) sowie 25-%-Rückkauf von Stützpfeilern (senkt private Pacht dauerhaft, Gewerbesteuer bleibt).
+- **Karten- & UI-Ausbau:** 4 Zustände je Baulos (gesperrt, startbereit/klickbar, im Bau, in Betrieb) auf der SVG-Karte inkl. RMD-/KV-Bestandsachse Nürnberg–Duisport und West-Nukleus Duisport–Rotterdam; Quartals-Cockpit mit Zeitsteuerung (+1 Q/+1 Jahr/Neustart), Cash-Aufschlüsselung, Stakeholder-Karte, aktiven Baustellen mit Fortschrittsbalken und Rückkauf-Buttons.
+- **Tests:** `tests/campaign_smoke.mjs` deckt parallelen Start 0a+0b, Quartalsfortschritt, eigene Einnahmen vs. Förderung, Kartenstatus (Südost bleibt grau), Stakeholder-Pacht/Einleger/Gewerbesteuer und 25-%-Rückkauf inkl. Folgequartal-Prüfung ab.
+
 ## [v1.6.2] - 2026-12-27 (Kampagnen-Karten- & Logik-Hotfix)
 
 ### Fixed

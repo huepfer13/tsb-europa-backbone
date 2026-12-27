@@ -2,7 +2,7 @@ import {
   ROUNDS, configureGame, createInitialState, step, undo, replayPath,
   adviseOptions, serializePath, parsePath, forkBranch
 } from './game_engine.mjs';
-import { evaluateCampaign } from './game_campaign.mjs';
+import { createInitialCampaignState, startCampaignProject, stepQuarter, advanceQuarters, buybackPillars, getBuybackOptions } from './game_campaign.mjs';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const params = new URLSearchParams(window.location.search);
@@ -305,7 +305,7 @@ async function replayTo(actions) {
 }
 
 /* ------------------------------------------------------------------------
-   Campaign mode: Baulos für Baulos (separate deterministic campaign engine)
+   Campaign mode: network building + quarterly cash simulation
    ------------------------------------------------------------------------ */
 function setCampaignText(id, text) {
   const el = document.getElementById(id);
@@ -321,11 +321,35 @@ function setCampaignCardTone(id, tone) {
   el.classList.remove('tone-good', 'tone-mid', 'tone-bad', 'tone-neutral');
   el.classList.add(`tone-${tone}`);
 }
+function formatMio(value, digits = 1) {
+  return `${fmt(value, digits)} Mio. €`;
+}
+function fillTemplate(key, fallback, params) {
+  let text = t(key, fallback);
+  Object.keys(params || {}).forEach((k) => {
+    text = text.split(`{${k}}`).join(String(params[k]));
+  });
+  return text;
+}
+function formatCampaignReason(reason) {
+  if (!reason) return '';
+  let text = t(reason.key, reason.key);
+  Object.keys(reason.params || {}).forEach((k) => {
+    text = text.split(`{${k}}`).join(String(reason.params[k]));
+  });
+  return text;
+}
+function campaignActionById() {
+  const map = new Map();
+  if (campaignData && Array.isArray(campaignData.actions)) {
+    campaignData.actions.forEach((action) => map.set(action.id, action));
+  }
+  return map;
+}
 function renderCampaignCockpit() {
   if (!campaignState || !campaignData) return;
   const m = campaignState.metrics;
   const d = campaignData.display || {};
-  // 1) Overall balance in € bn + simple traffic light
   const balance = Number(m.balance_mrd);
   const balanceTone = balance < d.balance_red_below_mrd ? 'bad'
     : (balance <= d.balance_green_above_mrd ? 'mid' : 'good');
@@ -336,7 +360,6 @@ function renderCampaignCockpit() {
   setCampaignCardTone('campaignCardBalance', balanceTone);
   setCampaignBar('campaignBalanceBar', ((balance - (-10)) / 10) * 100);
 
-  // 2) Treasury / taxpayer share + plain-language cash status
   const share = Number(m.state_share_pct);
   let financeKey = 'campaign_cockpit_finance_status_credit';
   let financeTone = 'good';
@@ -352,7 +375,6 @@ function renderCampaignCockpit() {
   setCampaignCardTone('campaignCardFinance', financeTone);
   setCampaignBar('campaignFinanceBar', share);
 
-  // 3) Trucks off the road (target band 0..12,000 trucks/day)
   const trucks = Number(m.trucks_off_road);
   const targetMax = (campaignData.bounds && campaignData.bounds.trucks_off_road_target_max) || 12000;
   const truckTone = trucks >= 7000 ? 'good' : (trucks >= 3500 ? 'mid' : 'bad');
@@ -360,7 +382,6 @@ function renderCampaignCockpit() {
   setCampaignCardTone('campaignCardTrucks', truckTone);
   setCampaignBar('campaignTrucksBar', (trucks / targetMax) * 100);
 
-  // 4) Public & political support (0..100%)
   const support = Number(m.support_pct);
   const supportTone = support < d.support_low_below_pct ? 'bad'
     : (support < d.support_mid_below_pct ? 'mid' : 'good');
@@ -371,166 +392,395 @@ function renderCampaignCockpit() {
   setCampaignCardTone('campaignCardSupport', supportTone);
   setCampaignBar('campaignSupportBar', support);
 }
+
+function renderCampaignQuarterPanel() {
+  if (!campaignState || !campaignData) return;
+  const actionById = campaignActionById();
+  setCampaignText('campaignQuarterLabel', campaignState.current_quarter_label);
+  const activeSlotBuilds = campaignState.building_ids.filter((id) => {
+    const action = actionById.get(id);
+    return !action || action.uses_build_slot !== false;
+  }).length;
+  const freeSlots = Math.max(0, campaignState.max_build_slots - activeSlotBuilds);
+  setCampaignText('campaignSlotsLabel', fillTemplate(
+    'campaign_slots_template',
+    '{active} / {max} Bau-Slots belegt · {free} frei',
+    { active: activeSlotBuilds, max: campaignState.max_build_slots, free: freeSlots }
+  ));
+  const flows = campaignState.flows || {};
+  const cumulative = campaignState.cumulative || {};
+  setCampaignText('campaignAccountValue', formatMio(campaignState.project_account_mio, 1));
+  setCampaignText('campaignAccountStatus', t(
+    campaignState.liquidity_warning ? 'campaign_cash_account_negative' : 'campaign_cash_account_positive',
+    ''
+  ));
+  setCampaignText('campaignInflowValue', formatMio(flows.total_inflow_mio || 0, 1));
+  setCampaignText('campaignInflowBreakdown', fillTemplate(
+    'campaign_cash_inflow_breakdown',
+    'Eigene Einnahmen: {own} Mio. € · Förderung (Staat/EU): {funding} Mio. €',
+    { own: fmt(flows.own_revenue_mio || 0, 1), funding: fmt(flows.funding_mio || 0, 1) }
+  ));
+  const stakeholderOutflow = (flows.stakeholder_landowners_mio || 0)
+    + (flows.stakeholder_investors_mio || 0) + (flows.stakeholder_municipalities_mio || 0);
+  setCampaignText('campaignOutflowValue', formatMio(flows.total_outflow_mio || 0, 1));
+  setCampaignText('campaignOutflowBreakdown', fillTemplate(
+    'campaign_cash_outflow_breakdown',
+    'Baukosten: {construction} Mio. € · Betrieb: {opex} Mio. € · Pacht/Ausschüttung: {stakeholders} Mio. €',
+    {
+      construction: fmt(flows.construction_cost_mio || 0, 1),
+      opex: fmt(flows.operating_opex_mio || 0, 1),
+      stakeholders: fmt(stakeholderOutflow, 1)
+    }
+  ));
+  const cumOwn = cumulative.own_revenue_mio || 0;
+  const cumFunding = cumulative.funding_mio || 0;
+  setCampaignText('campaignCumulativeValue', formatMio(cumOwn + cumFunding, 1));
+  setCampaignText('campaignCumulativeBreakdown', fillTemplate(
+    'campaign_cash_cumulative_breakdown',
+    'Bisher aus Einnahmen finanziert: {own} Mio. € · Bisher aus Förderung: {funding} Mio. €',
+    { own: fmt(cumOwn, 1), funding: fmt(cumFunding, 1) }
+  ));
+
+  const curTotal = campaignState.stakeholder_income_total_mio || 0;
+  const cumTotal = campaignState.cumulative_stakeholder_income_total_mio || 0;
+  setCampaignText('campaignStakeholderValue', `${formatMio(curTotal, 2)} / Quartal`);
+  setCampaignText('campaignStakeholderTotal', fillTemplate(
+    'campaign_stakeholder_total',
+    'Dieses Quartal: {quarter} Mio. € · kumuliert: {cumulative} Mio. €',
+    { quarter: fmt(curTotal, 2), cumulative: fmt(cumTotal, 2) }
+  ));
+  setCampaignText('campaignStakeholderLandowners', fillTemplate(
+    'campaign_stakeholder_landowners',
+    'Stützpfeiler-Pacht: {quarter} Mio. €/Q · kumuliert {cumulative} Mio. €',
+    {
+      quarter: fmt(campaignState.stakeholder_income_landowners_mio || 0, 2),
+      cumulative: fmt(campaignState.cumulative_stakeholder_income_landowners_mio || 0, 2)
+    }
+  ));
+  const sceActive = campaignState.completed_ids.includes('upgrade_525kv_sce');
+  if (sceActive) {
+    setCampaignText('campaignStakeholderInvestors', fillTemplate(
+      'campaign_stakeholder_investors',
+      'Bürger-Einleger: {quarter} Mio. €/Q · kumuliert {cumulative} Mio. €',
+      {
+        quarter: fmt(campaignState.stakeholder_income_investors_mio || 0, 2),
+        cumulative: fmt(campaignState.cumulative_stakeholder_income_investors_mio || 0, 2)
+      }
+    ));
+  } else {
+    setCampaignText('campaignStakeholderInvestors', t('campaign_stakeholder_investors_inactive', ''));
+  }
+  setCampaignText('campaignStakeholderMunicipalities', fillTemplate(
+    'campaign_stakeholder_municipalities',
+    'Kommunen (Gewerbesteuer je Stützpfeiler): {quarter} Mio. €/Q · kumuliert {cumulative} Mio. €',
+    {
+      quarter: fmt(campaignState.stakeholder_income_municipalities_mio || 0, 2),
+      cumulative: fmt(campaignState.cumulative_stakeholder_income_municipalities_mio || 0, 2)
+    }
+  ));
+
+  const warning = document.getElementById('campaignLiquidityWarning');
+  if (warning) {
+    warning.hidden = !campaignState.liquidity_warning;
+    warning.textContent = campaignState.liquidity_warning ? t('campaign_event_liquidity_text', '') : '';
+  }
+  const nextBtn = document.getElementById('campaignNextQuarter');
+  if (nextBtn) nextBtn.disabled = campaignState.timeline_complete;
+  const yearBtn = document.getElementById('campaignNextYear');
+  if (yearBtn) yearBtn.disabled = campaignState.timeline_complete;
+}
+
+function renderCampaignActiveBuilds() {
+  const box = document.getElementById('campaignActiveBuilds');
+  if (!box || !campaignState || !campaignData) return;
+  const actionById = campaignActionById();
+  box.innerHTML = '';
+  if (!campaignState.building_ids.length) {
+    const empty = document.createElement('p');
+    empty.className = 'campaign-completed-note';
+    empty.textContent = t('campaign_builds_none', '');
+    box.appendChild(empty);
+    return;
+  }
+  campaignData.actions.forEach((action) => {
+    if (!campaignState.building_ids.includes(action.id)) return;
+    const project = campaignState.projects[action.id];
+    const item = document.createElement('div');
+    item.className = 'campaign-build-item';
+    item.setAttribute('data-campaign-build-action', action.id);
+    const top = document.createElement('div');
+    top.className = 'campaign-build-top';
+    const label = document.createElement('strong');
+    label.textContent = fillTemplate(
+      'campaign_build_progress',
+      '{label}: {done}/{total} Quartale',
+      {
+        label: t(action.label_key, action.id),
+        done: project.progress_quarters,
+        total: action.build_quarters
+      }
+    );
+    const pct = Math.max(0, Math.min(100, (project.progress_quarters / action.build_quarters) * 100));
+    const status = document.createElement('span');
+    status.textContent = `${fmt(pct, 0)} %`;
+    top.appendChild(label);
+    top.appendChild(status);
+    const bar = document.createElement('div');
+    bar.className = 'campaign-build-bar';
+    const fill = document.createElement('span');
+    fill.style.width = `${pct}%`;
+    bar.appendChild(fill);
+    item.appendChild(top);
+    item.appendChild(bar);
+    box.appendChild(item);
+  });
+}
+
 function renderCampaignMap() {
   if (!campaignState || !campaignData) return;
   const svg = document.getElementById('campaignMap');
   if (!svg) return;
-  const map = campaignState.map;
-  const activeLayers = new Set(map.layers);
-  const plannedLayers = new Set(map.planned_layers || []);
-  const harborMissing = !!map.harbor_missing;
-  const pendingBlockade = !!campaignState.pending_blockade;
-  const blockadeActive = !!map.blockade || pendingBlockade;
-  svg.dataset.layersActive = String(map.layers.length);
-  svg.dataset.layersPlanned = String((map.planned_layers || []).length);
-  svg.dataset.layersTotal = String(map.layers_total);
-  svg.dataset.warnings = String(map.warnings.length + (pendingBlockade && !map.warnings.includes('blockade') ? 1 : 0));
-  svg.dataset.blockade = String(blockadeActive);
-  svg.dataset.progress = String(campaignState.current_round_index);
-  svg.dataset.layers = map.layers.join(' ');
-  svg.dataset.plannedLayers = (map.planned_layers || []).join(' ');
-  svg.classList.toggle('has-blockade', blockadeActive);
+  const actionById = campaignActionById();
+  const builtLayers = new Set();
+  const buildingLayers = new Set();
+  const availableLayers = new Set();
+  const availableActions = new Set(campaignState.available_actions || []);
+  for (const action of campaignData.actions) {
+    if (!action.map || !action.map.layer) continue;
+    const project = campaignState.projects[action.id];
+    if (project && project.status === 'operating') builtLayers.add(action.map.layer);
+    else if (project && project.status === 'building') buildingLayers.add(action.map.layer);
+    else if (availableActions.has(action.id)) availableLayers.add(action.map.layer);
+  }
+  const lockedLayers = new Set(campaignData.map_layers.filter((layer) => !builtLayers.has(layer) && !buildingLayers.has(layer) && !availableLayers.has(layer)));
+  svg.dataset.layersActive = String(builtLayers.size);
+  svg.dataset.layersBuilding = String(buildingLayers.size);
+  svg.dataset.layersPlanned = String(lockedLayers.size);
+  svg.dataset.layersTotal = String(campaignData.map_layers.length);
+  svg.dataset.progress = String(campaignState.quarter_index);
+  svg.dataset.layers = Array.from(builtLayers).join(' ');
+  svg.dataset.buildingLayers = Array.from(buildingLayers).join(' ');
+  svg.dataset.availableLayers = Array.from(availableLayers).join(' ');
+  svg.dataset.plannedLayers = Array.from(lockedLayers).join(' ');
   svg.querySelectorAll('.map-layer').forEach((el) => {
     const layer = el.getAttribute('data-layer');
-    const built = activeLayers.has(layer);
-    el.classList.toggle('built', built);
-    el.classList.toggle('is-active', built);
-    el.classList.toggle('planned', !built);
-    el.classList.toggle('is-planned', plannedLayers.has(layer));
+    const operating = builtLayers.has(layer);
+    const constructing = buildingLayers.has(layer);
+    const available = !operating && !constructing && availableLayers.has(layer);
+    const locked = !operating && !constructing && !available;
+    el.classList.toggle('built', operating);
+    el.classList.toggle('is-active', operating);
+    el.classList.toggle('state-operating', operating);
+    el.classList.toggle('building', constructing);
+    el.classList.toggle('state-building', constructing);
+    el.classList.toggle('is-available', available);
+    el.classList.toggle('state-available', available);
+    el.classList.toggle('planned', locked);
+    el.classList.toggle('locked', locked);
+    el.classList.toggle('state-locked', locked);
+    const action = campaignData.actions.find((a) => a.map && a.map.layer === layer);
+    if (constructing && action) {
+      const project = campaignState.projects[action.id];
+      el.dataset.progress = `${project.progress_quarters}/${action.build_quarters}`;
+    } else {
+      el.removeAttribute('data-progress');
+    }
   });
   svg.querySelectorAll('.map-node').forEach((el) => {
     const nodeId = el.getAttribute('data-node-id');
-    const nodeLayers = (el.getAttribute('data-node-layers') || '').split(/\s+/);
-    const isMissingNode = harborMissing && nodeId === 'nuernberg_hafen';
-    el.classList.toggle('is-active', !isMissingNode && nodeLayers.some((layer) => activeLayers.has(layer)));
-    el.classList.toggle('is-missing', isMissingNode);
+    const nodeLayers = (el.getAttribute('data-node-layers') || '').split(/\s+/).filter(Boolean);
+    const active = nodeId === 'sengenthal' || nodeLayers.some((layer) => builtLayers.has(layer) || buildingLayers.has(layer));
+    el.classList.toggle('is-active', active);
+    el.classList.remove('is-missing');
   });
-  const warnings = new Set(map.warnings);
-  if (pendingBlockade) warnings.add('blockade');
-  if (harborMissing) warnings.add('harbor_missing');
-  svg.querySelectorAll('.map-marker').forEach((el) => {
-    el.classList.toggle('is-active', warnings.has(el.getAttribute('data-marker')));
-  });
-  setCampaignText('campaignMapProgress', `${t('campaign_map_progress_label', 'Netz-Ebenen')}: ${map.layers.length} / ${map.layers_total}`);
-  const statusKey = campaignState.completed ? 'campaign_map_status_done'
-    : (campaignState.current_round_index === 0 ? 'campaign_map_status_start' : 'campaign_map_status_progress');
+  const box = document.getElementById('campaignEvents');
+  if (box) { box.hidden = true; box.innerHTML = ''; }
+  setCampaignText('campaignMapProgress', `${t('campaign_map_progress_label', 'Netz-Ebenen')}: ${builtLayers.size} / ${campaignData.map_layers.length}`);
+  const statusKey = campaignState.timeline_complete ? 'campaign_map_status_done'
+    : (campaignState.started_ids.length === 0 ? 'campaign_map_status_start' : 'campaign_map_status_progress');
   setCampaignText('campaignMapStatus', t(statusKey, ''));
 }
-function renderCampaignEvents() {
-  const box = document.getElementById('campaignEvents');
-  if (!box || !campaignState || !campaignData) return;
-  const events = [];
-  const history = campaignState.history || [];
-  const last = history[history.length - 1];
-  if (last && Array.isArray(last.events)) events.push(...last.events);
-  if (campaignState.pending_blockade && !events.some((ev) => ev.id === 'blockade')) {
-    const rule = campaignData.feedback_rules.blockade.event;
-    events.push({ id: rule.id, title_key: rule.title_key, text_key: rule.text_key, round_index: campaignState.current_round_index });
-  }
-  box.innerHTML = '';
-  if (!events.length) {
-    box.hidden = true;
-    return;
-  }
-  events.forEach((ev) => {
-    const item = document.createElement('div');
-    item.className = `campaign-event event-${ev.id}`;
-    item.setAttribute('data-campaign-event', ev.id);
-    const title = document.createElement('strong');
-    title.textContent = t(ev.title_key, ev.title_key);
-    const text = document.createElement('p');
-    text.textContent = t(ev.text_key, ev.text_key);
-    item.appendChild(title);
-    item.appendChild(text);
-    box.appendChild(item);
-  });
-  box.hidden = false;
-}
+
 function renderCampaignRound() {
   if (!campaignState || !campaignData) return;
   const roundEl = document.getElementById('campaignRound');
   const optsBox = document.getElementById('campaignOptions');
   if (!roundEl || !optsBox) return;
-  roundEl.setAttribute('data-campaign-round-index', String(campaignState.current_round_index));
-  if (campaignState.completed) {
+  roundEl.setAttribute('data-campaign-round-index', String(campaignState.quarter_index));
+  if (campaignState.timeline_complete) {
     roundEl.hidden = true;
     optsBox.innerHTML = '';
     return;
   }
   roundEl.hidden = false;
-  const idx = campaignState.current_round_index;
-  const round = campaignData.rounds[idx];
-  setCampaignText('campaignRoundCounter', `${t('campaign_round_counter_prefix', 'Runde')} ${idx + 1} / ${campaignData.rounds.length}`);
-  setCampaignText('campaignRoundTitle', t(round.title_key, round.id));
-  setCampaignText('campaignRoundSubtitle', t(round.subtitle_key, ''));
-  setCampaignText('campaignRoundContext', t(round.context_key, ''));
+  setCampaignText('campaignRoundCounter', `${campaignState.current_quarter_label} · ${fillTemplate(
+    'campaign_projects_progress_template',
+    '{started} von {max} Projekten gestartet',
+    { started: campaignState.started_ids.length, max: campaignData.max_projects || campaignData.actions.length }
+  )}`);
+  setCampaignText('campaignRoundTitle', t('campaign_network_round_title', ''));
+  setCampaignText('campaignRoundSubtitle', campaignState.current_quarter_label);
+  setCampaignText('campaignRoundContext', t('campaign_network_round_context', ''));
   optsBox.innerHTML = '';
-  round.options.forEach((opt) => {
+  const availableActions = new Set(campaignState.available_actions || []);
+  campaignData.actions.forEach((action, index) => {
+    const project = campaignState.projects[action.id] || { status: 'not_started', progress_quarters: 0 };
+    let status = 'locked';
+    if (project.status === 'operating') status = 'operating';
+    else if (project.status === 'building') status = 'building';
+    else if (availableActions.has(action.id)) status = 'available';
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'campaign-option';
-    btn.setAttribute('data-campaign-option', opt.id);
-    btn.setAttribute('data-selected', 'false');
+    btn.className = `campaign-option state-${status}`;
+    btn.setAttribute('data-campaign-action', action.id);
+    btn.setAttribute('data-campaign-option', action.id);
+    btn.setAttribute('data-campaign-state', status);
+    btn.disabled = status !== 'available';
     const badge = document.createElement('span');
     badge.className = 'campaign-option-badge';
-    badge.textContent = opt.id;
+    badge.textContent = String(index + 1);
     const body = document.createElement('span');
     body.className = 'campaign-option-body';
     const strong = document.createElement('strong');
-    strong.textContent = t(opt.label_key, opt.id);
+    strong.textContent = t(action.label_key, action.id);
     const note = document.createElement('span');
-    note.textContent = t(opt.note_key, '');
+    note.textContent = t(action.note_key, '');
+    const meta = document.createElement('span');
+    meta.className = 'campaign-option-meta';
+    meta.textContent = fillTemplate(
+      'campaign_action_meta_template',
+      '{quarters} Quartale Bauzeit · {cost} Mio. € Baukosten/Q · {funding} % Förderung · {revenue} Mio. € Einnahmen/Q ab Betrieb',
+      {
+        quarters: action.build_quarters,
+        cost: fmt(action.cost_per_quarter_mio, 0),
+        funding: fmt(action.funding_share_pct, 0),
+        revenue: fmt(action.revenue_per_quarter_mio, 1)
+      }
+    );
+    const statusEl = document.createElement('span');
+    statusEl.className = 'campaign-option-status';
+    if (status === 'operating') statusEl.textContent = t('campaign_network_operating_label', '');
+    else if (status === 'building') statusEl.textContent = `${t('campaign_network_building_label', '')} · ${project.progress_quarters}/${action.build_quarters}`;
+    else if (status === 'available') statusEl.textContent = t('campaign_network_available_cta', '');
+    else statusEl.textContent = `${t('campaign_network_locked_label', '')} · ${t(action.prereq_key, '')}`;
     body.appendChild(strong);
     body.appendChild(note);
+    body.appendChild(meta);
+    body.appendChild(statusEl);
     btn.appendChild(badge);
     btn.appendChild(body);
-    btn.addEventListener('click', () => chooseCampaignOption(opt.id));
+    if (status === 'available') {
+      btn.addEventListener('click', () => chooseCampaignAction(action.id));
+    }
     optsBox.appendChild(btn);
   });
 }
+
 function renderCampaignReaction() {
   const box = document.getElementById('campaignReaction');
   if (!box || !campaignState) return;
-  const history = campaignState.history || [];
-  if (!history.length) {
+  const events = campaignState.last_events || [];
+  const parts = [];
+  events.forEach((ev) => {
+    if (ev.type === 'completed' && Array.isArray(ev.reasons)) {
+      ev.reasons.forEach((reason) => parts.push(formatCampaignReason(reason)));
+    } else if (ev.type === 'buyback' && ev.reason_key) {
+      parts.push(t(ev.reason_key, ''));
+    } else if (ev.type === 'liquidity_warning' && ev.reason_key) {
+      parts.push(t(ev.reason_key, ''));
+    } else if (ev.type === 'liquidity_recovered' && ev.reason_key) {
+      parts.push(t(ev.reason_key, ''));
+    }
+  });
+  if (!parts.length) {
     box.hidden = true;
     setCampaignText('campaignReactionText', '');
     return;
   }
-  const last = history[history.length - 1];
-  setCampaignText('campaignReactionText', t(last.reaction_key, ''));
+  setCampaignText('campaignReactionText', parts.join(' '));
   box.hidden = false;
-  box.setAttribute('data-reaction-round', String(last.round_index));
-  box.setAttribute('data-reaction-option', last.option_id);
+  const last = events[events.length - 1];
+  box.setAttribute('data-reaction-event', last ? last.type : '');
+  if (last && last.action_id) box.setAttribute('data-reaction-action', last.action_id);
   box.classList.remove('is-fresh');
   void box.offsetWidth;
   box.classList.add('is-fresh');
 }
+
 function renderCampaignHistory() {
   const list = document.getElementById('campaignHistoryList');
   if (!list || !campaignState || !campaignData) return;
+  const actionById = campaignActionById();
   list.innerHTML = '';
-  campaignData.rounds.forEach((round, idx) => {
+  if (!campaignState.started_ids.length) {
     const item = document.createElement('li');
-    item.className = 'campaign-history-item';
-    const entry = campaignState.history[idx];
-    if (entry) {
-      item.classList.add('done');
-      const opt = round.options.find((o) => o.id === entry.option_id);
-      const label = t(opt ? opt.label_key : entry.option_id, entry.option_id);
-      item.textContent = `${t('campaign_round_counter_prefix', 'Runde')} ${idx + 1} · ${entry.option_id}: ${label}`;
-      item.setAttribute('data-campaign-history-round', String(idx));
-    } else {
-      if (idx === campaignState.current_round_index && !campaignState.completed) item.classList.add('current');
-      item.textContent = `${t('campaign_round_counter_prefix', 'Runde')} ${idx + 1}: ${t('campaign_history_open', 'offen')}`;
-    }
+    item.className = 'campaign-history-item current';
+    item.textContent = t('campaign_history_open', 'offen');
+    list.appendChild(item);
+    return;
+  }
+  campaignState.started_ids.forEach((actionId, idx) => {
+    const action = actionById.get(actionId);
+    const item = document.createElement('li');
+    item.className = 'campaign-history-item done';
+    item.setAttribute('data-campaign-history-action', actionId);
+    const project = campaignState.projects[actionId];
+    const suffix = project.status === 'operating'
+      ? t('campaign_network_operating_label', '')
+      : t('campaign_network_building_label', '');
+    item.textContent = `${t('campaign_round_counter_prefix', 'Runde')} ${idx + 1} · ${t(action ? action.label_key : actionId, actionId)} (${suffix})`;
     list.appendChild(item);
   });
 }
+
+function renderCampaignBuybackPanel() {
+  const panel = document.getElementById('campaignBuybackPanel');
+  const list = document.getElementById('campaignBuybackList');
+  if (!panel || !list || !campaignState || !campaignData) return;
+  const options = getBuybackOptions(campaignState, campaignData);
+  list.innerHTML = '';
+  if (!options.length) {
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  options.forEach((option) => {
+    const action = campaignData.actions.find((a) => a.id === option.action_id);
+    const item = document.createElement('div');
+    item.className = 'campaign-buyback-item';
+    const info = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = t(option.label_key, option.action_id);
+    const progress = document.createElement('small');
+    progress.textContent = ` · ${fillTemplate('campaign_buyback_progress', 'Zurückgekauft: {pct} %', { pct: fmt(option.buyback_pct * 100, 0) })}`;
+    title.appendChild(progress);
+    info.appendChild(title);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'game-btn';
+    btn.setAttribute('data-campaign-buyback', option.action_id);
+    btn.disabled = !option.affordable;
+    btn.textContent = fillTemplate(
+      'campaign_buyback_button',
+      '25 % Stützpfeiler zurückkaufen (−{cost} Mio. €) · dauerhaft −{saving} Mio. €/Quartal',
+      { cost: fmt(option.cost_mio, 1), saving: fmt(option.quarterly_saving_mio, 2) }
+    );
+    if (!option.affordable) {
+      btn.title = fillTemplate('campaign_buyback_insufficient', 'Konto reicht nicht (benötigt {cost} Mio. €)', { cost: fmt(option.cost_mio, 1) });
+    } else {
+      btn.addEventListener('click', () => chooseBuyback(option.action_id));
+    }
+    if (action && action.reason_key) info.setAttribute('data-action-reason', action.reason_key);
+    item.appendChild(info);
+    item.appendChild(btn);
+    list.appendChild(item);
+  });
+}
+
 function renderCampaignFinal() {
   const finalEl = document.getElementById('campaignFinal');
   if (!finalEl) return;
-  if (!campaignState || !campaignState.completed || !campaignState.outcome) {
+  if (!campaignState || !campaignState.timeline_complete || !campaignState.outcome) {
     finalEl.hidden = true;
     finalEl.dataset.outcome = '';
     return;
@@ -548,47 +798,33 @@ function renderCampaignFinal() {
   setCampaignText('campaignFinalShare', `${fmt(m.state_share_pct, 0)} %`);
   setCampaignText('campaignFinalTrucks', `${fmt(m.trucks_off_road, 0)} LKW/Tag`);
   setCampaignText('campaignFinalSupport', `${fmt(m.support_pct, 0)} %`);
-  const pathParts = campaignState.history.map((h, idx) => {
-    const round = campaignData.rounds[idx];
-    const opt = round.options.find((o) => o.id === h.option_id);
-    return `${t('campaign_round_counter_prefix', 'Runde')} ${idx + 1}: ${t(opt ? opt.label_key : h.option_id, h.option_id)}`;
+  const actionById = campaignActionById();
+  const pathParts = campaignState.started_ids.map((id) => {
+    const action = actionById.get(id);
+    return t(action ? action.label_key : id, id);
   });
-  setCampaignText('campaignFinalPath', pathParts.join(' · '));
+  setCampaignText('campaignFinalPath', pathParts.join(' → '));
   const eventsBox = document.getElementById('campaignFinalEvents');
-  if (eventsBox) {
-    eventsBox.innerHTML = '';
-    if (campaignState.events && campaignState.events.length) {
-      const title = document.createElement('strong');
-      title.textContent = t('campaign_final_events_title', '');
-      const ul = document.createElement('ul');
-      campaignState.events.forEach((ev) => {
-        const li = document.createElement('li');
-        li.textContent = `${t('campaign_round_counter_prefix', 'Runde')} ${ev.round_index + 1}: ${t(ev.title_key, ev.title_key)}`;
-        ul.appendChild(li);
-      });
-      eventsBox.appendChild(title);
-      eventsBox.appendChild(ul);
-      eventsBox.hidden = false;
-    } else {
-      eventsBox.hidden = true;
-    }
-  }
+  if (eventsBox) eventsBox.hidden = true;
 }
+
 function renderCampaign() {
   if (!campaignData || !campaignState) return;
   renderCampaignCockpit();
+  renderCampaignQuarterPanel();
+  renderCampaignActiveBuilds();
   renderCampaignMap();
-  renderCampaignEvents();
   renderCampaignRound();
   renderCampaignReaction();
+  renderCampaignBuybackPanel();
   renderCampaignHistory();
   renderCampaignFinal();
 }
-function chooseCampaignOption(optionId) {
-  if (!campaignData || !campaignState || campaignState.completed) return;
-  const nextChoices = campaignState.choices.concat(String(optionId).toUpperCase());
+
+function chooseCampaignAction(actionId) {
+  if (!campaignData || !campaignState || campaignState.timeline_complete) return;
   try {
-    campaignState = evaluateCampaign(nextChoices, campaignData);
+    campaignState = startCampaignProject(campaignState, actionId, campaignData);
   } catch (err) {
     const status = document.getElementById('gameStatus');
     if (status) status.textContent = `Fehler: ${err.message}`;
@@ -596,11 +832,37 @@ function chooseCampaignOption(optionId) {
   }
   renderCampaign();
 }
-function restartCampaign() {
-  if (!campaignData) return;
-  campaignState = evaluateCampaign([], campaignData);
+
+function advanceCampaignQuarters(count) {
+  if (!campaignData || !campaignState || campaignState.timeline_complete) return;
+  try {
+    campaignState = advanceQuarters(campaignState, count, campaignData, { stopOnCompletion: true });
+  } catch (err) {
+    const status = document.getElementById('gameStatus');
+    if (status) status.textContent = `Fehler: ${err.message}`;
+    return;
+  }
   renderCampaign();
 }
+
+function chooseBuyback(actionId) {
+  if (!campaignData || !campaignState) return;
+  try {
+    campaignState = buybackPillars(campaignState, actionId, campaignData);
+  } catch (err) {
+    const status = document.getElementById('gameStatus');
+    if (status) status.textContent = `Fehler: ${err.message}`;
+    return;
+  }
+  renderCampaign();
+}
+
+function restartCampaign() {
+  if (!campaignData) return;
+  campaignState = createInitialCampaignState(campaignData);
+  renderCampaign();
+}
+
 function setMode(mode, updateLocation) {
   activeMode = mode === 'lab' ? 'lab' : 'campaign';
   document.documentElement.dataset.gameMode = activeMode;
@@ -729,7 +991,7 @@ async function init() {
   t = (key, fallback) => ui[key] || fallback || key;
   paretoData = pareto;
   campaignData = campaign;
-  campaignState = evaluateCampaign([], campaignData);
+  campaignState = createInitialCampaignState(campaignData);
   document.documentElement.lang = lang;
   const sel = document.getElementById('gameLang');
   if (sel) {
@@ -814,6 +1076,21 @@ async function init() {
   if (restartFinal) restartFinal.addEventListener('click', restartCampaign);
   const toLab = document.getElementById('campaignToLab');
   if (toLab) toLab.addEventListener('click', switchToLabWithCampaignPath);
+  const restartQuarter = document.getElementById('campaignRestartQuarter');
+  if (restartQuarter) restartQuarter.addEventListener('click', restartCampaign);
+  const nextQuarter = document.getElementById('campaignNextQuarter');
+  if (nextQuarter) nextQuarter.addEventListener('click', () => advanceCampaignQuarters(1));
+  const nextYear = document.getElementById('campaignNextYear');
+  if (nextYear) nextYear.addEventListener('click', () => advanceCampaignQuarters(4));
+  const campaignMapEl = document.getElementById('campaignMap');
+  if (campaignMapEl) {
+    campaignMapEl.addEventListener('click', (ev) => {
+      const target = ev.target && ev.target.closest ? ev.target.closest('.map-layer[data-action]') : null;
+      if (!target) return;
+      if (!target.classList.contains('is-available')) return;
+      chooseCampaignAction(target.getAttribute('data-action'));
+    });
+  }
   if (state.actions.length === ROUNDS.length) saveRun(true);
   render();
   renderCampaign();

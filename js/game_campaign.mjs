@@ -1,9 +1,10 @@
-// Deterministic campaign engine for the "Baulos für Baulos" mode.
-// Pure, DOM-free module: evaluateCampaign(choices, campaignData) recomputes the
-// full state from the choice path, so identical choices always yield bit-identical results.
-// It is intentionally separate from js/game_engine.mjs (576-path strategy lab).
+// Deterministic quarterly network-building campaign engine for "Baulos für Baulos".
+// Pure, DOM-free module. It simulates a 40-quarter horizon (Q1 2027 - Q4 2036)
+// with parallel construction slots, project account cash flow (own revenues vs.
+// public/EU funding), prerequisites and deterministic synergies.
+// The 5-round 576-path strategy lab remains untouched in js/game_engine.mjs.
 
-export const CAMPAIGN_ENGINE_VERSION = '1.0.0';
+export const CAMPAIGN_ENGINE_VERSION = '2.1.0';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const isFiniteNumber = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -37,72 +38,585 @@ export function validateCampaignData(data) {
   if (!data.bounds || !data.bounds.state_share_pct || !data.bounds.support_pct) {
     throw new Error('game_campaign: bounds fehlen');
   }
-  if (!Array.isArray(data.rounds) || data.rounds.length !== 6) {
-    throw new Error('game_campaign: genau 6 Runden erwartet');
+  const q = data.quarterly || {};
+  for (const key of ['start_year', 'max_quarters', 'initial_build_slots', 'initial_project_account_mio']) {
+    if (!isFiniteNumber(q[key])) throw new Error(`game_campaign: quarterly.${key} fehlt/ungueltig`);
   }
-  const layerIds = new Set(Array.isArray(data.map_layers) ? data.map_layers : []);
-  data.rounds.forEach((round, idx) => {
-    if (round.round_index !== idx) throw new Error(`game_campaign: round_index ${idx} inkonsistent`);
-    for (const key of ['id', 'title_key', 'subtitle_key', 'context_key']) requireString(round, key, `rounds[${idx}]`);
-    if (!Array.isArray(round.options) || round.options.length !== 3) {
-      throw new Error(`game_campaign: Runde ${idx + 1} braucht 3 Optionen`);
+  if (!Array.isArray(data.map_layers)) throw new Error('game_campaign: map_layers fehlt');
+  const layerIds = new Set(data.map_layers);
+  if (!Array.isArray(data.actions) || data.actions.length < 2) throw new Error('game_campaign: actions fehlen');
+  const seen = new Set();
+  data.actions.forEach((action, idx) => {
+    requireString(action, 'id', `actions[${idx}]`);
+    if (seen.has(action.id)) throw new Error(`game_campaign: doppelte Action-ID ${action.id}`);
+    seen.add(action.id);
+    for (const key of ['label_key', 'note_key', 'reason_key', 'prereq_key']) {
+      requireString(action, key, `actions[${idx}].${action.id}`);
     }
-    const ids = round.options.map((o) => o.id).join('');
-    if (ids !== 'ABC') throw new Error(`game_campaign: Runde ${idx + 1} Optionen muessen A,B,C sein`);
-    for (const opt of round.options) {
-      for (const key of ['label_key', 'note_key', 'reaction_key']) requireString(opt, key, `rounds[${idx}].${opt.id}`);
-      const eff = opt.effects || {};
-      for (const key of ['balance_mrd', 'state_share_pct', 'trucks_off_road', 'support_pct']) {
-        if (!isFiniteNumber(eff[key])) throw new Error(`game_campaign: Runde ${idx + 1} ${opt.id} effects.${key} ungueltig`);
-      }
-      const map = opt.map || {};
-      if (!Array.isArray(map.add_layers) || !Array.isArray(map.warnings)) {
-        throw new Error(`game_campaign: Runde ${idx + 1} ${opt.id} map.add_layers/warnings fehlt`);
-      }
-      if (map.plan_layers !== undefined && !Array.isArray(map.plan_layers)) {
-        throw new Error(`game_campaign: Runde ${idx + 1} ${opt.id} map.plan_layers muss Array sein`);
-      }
-      for (const layer of map.add_layers) {
-        if (!layerIds.has(layer)) throw new Error(`game_campaign: unbekannte Karten-Ebene ${layer}`);
-      }
-      for (const layer of map.plan_layers || []) {
-        if (!layerIds.has(layer)) throw new Error(`game_campaign: unbekannte geplante Karten-Ebene ${layer}`);
-      }
+    for (const key of [
+      'build_quarters', 'cost_per_quarter_mio', 'revenue_per_quarter_mio',
+      'opex_per_quarter_mio', 'funding_share_pct', 'extra_build_slots',
+      'pillars_count', 'pillar_lease_per_quarter_mio',
+      'investor_payout_per_quarter_mio', 'buyback_cost_per_25pct_mio',
+      'municipal_tax_per_pillar_quarter_eur'
+    ]) {
+      if (!isFiniteNumber(action[key])) throw new Error(`game_campaign: ${action.id}.${key} ungueltig`);
+    }
+    for (const key of ['pillar_lease_per_quarter_mio', 'investor_payout_per_quarter_mio', 'buyback_cost_per_25pct_mio', 'municipal_tax_per_pillar_quarter_eur']) {
+      if (action[key] < 0) throw new Error(`game_campaign: ${action.id}.${key} darf nicht negativ sein`);
+    }
+    if (!Number.isInteger(action.build_quarters) || action.build_quarters < 1) {
+      throw new Error(`game_campaign: ${action.id}.build_quarters muss Integer >= 1 sein`);
+    }
+    if (action.funding_share_pct < 0 || action.funding_share_pct > 100) {
+      throw new Error(`game_campaign: ${action.id}.funding_share_pct ausserhalb 0..100`);
+    }
+    const eff = action.effects || {};
+    for (const key of ['balance_mrd', 'state_share_pct', 'trucks_off_road', 'support_pct']) {
+      if (!isFiniteNumber(eff[key])) throw new Error(`game_campaign: ${action.id} effects.${key} ungueltig`);
+    }
+    if (action.map && action.map.layer !== undefined && !layerIds.has(action.map.layer)) {
+      throw new Error(`game_campaign: unbekannte Karten-Ebene ${action.map.layer}`);
     }
   });
-  const rules = data.feedback_rules || {};
-  for (const key of ['blockade', 'budget_veto', 'trust_dividend']) {
-    if (!rules[key] || typeof rules[key] !== 'object') throw new Error(`game_campaign: feedback_rules.${key} fehlt`);
-    requireString(rules[key].event, 'id', `feedback_rules.${key}.event`);
-    requireString(rules[key].event, 'title_key', `feedback_rules.${key}.event`);
-    requireString(rules[key].event, 'text_key', `feedback_rules.${key}.event`);
-  }
-  const thresholds = data.outcomes && data.outcomes.thresholds;
-  if (!thresholds || typeof thresholds !== 'object') throw new Error('game_campaign: outcomes.thresholds fehlt');
-  for (const [id, verdict] of Object.entries((data.outcomes && data.outcomes.verdicts) || {})) {
-    requireString(verdict, 'title_key', `outcomes.verdicts.${id}`);
-    requireString(verdict, 'text_key', `outcomes.verdicts.${id}`);
+  if (!data.outcomes || !data.outcomes.thresholds || !data.outcomes.verdicts) {
+    throw new Error('game_campaign: outcomes fehlen');
   }
   for (const id of ['green', 'yellow', 'orange', 'red']) {
-    if (!data.outcomes.verdicts || !data.outcomes.verdicts[id]) {
-      throw new Error(`game_campaign: outcomes.verdicts.${id} fehlt`);
-    }
+    const verdict = data.outcomes.verdicts[id];
+    if (!verdict) throw new Error(`game_campaign: outcomes.verdicts.${id} fehlt`);
+    requireString(verdict, 'title_key', `outcomes.verdicts.${id}`);
+    requireString(verdict, 'text_key', `outcomes.verdicts.${id}`);
   }
   return true;
 }
 
-function evaluateOutcome(metrics, data, harborMissing = false) {
+function formatQuarterLabel(quarterIndex, startYear) {
+  if (quarterIndex < 0) quarterIndex = 0;
+  const year = startYear + Math.floor(quarterIndex / 4);
+  const q = (quarterIndex % 4) + 1;
+  return `Q${q} ${year}`;
+}
+
+function countBuiltBaulos(ids, actionById) {
+  let count = 0;
+  for (const id of ids) {
+    const action = actionById.get(id);
+    if (action && action.kind !== 'pause') count += 1;
+  }
+  return count;
+}
+
+function conditionPasses(cond, ctx) {
+  if (!cond || typeof cond !== 'object' || Object.keys(cond).length === 0) return true;
+  const { completedSet, metrics, quarterIndex, builtBaulosCount } = ctx;
+  const allCompleted = cond.all_completed || cond.all_selected;
+  const anyCompleted = cond.any_completed || cond.any_selected;
+  const notCompleted = cond.not_completed !== undefined ? cond.not_completed : cond.not_selected;
+  if (Array.isArray(allCompleted) && !allCompleted.every((id) => completedSet.has(id))) return false;
+  if (Array.isArray(anyCompleted) && !anyCompleted.some((id) => completedSet.has(id))) return false;
+  if (notCompleted !== undefined) {
+    const absent = Array.isArray(notCompleted) ? notCompleted : [notCompleted];
+    if (absent.some((id) => completedSet.has(id))) return false;
+  }
+  if (cond.min_built_baulose !== undefined && builtBaulosCount < cond.min_built_baulose) return false;
+  if (cond.min_quarter_index !== undefined && quarterIndex < cond.min_quarter_index) return false;
+  if (cond.max_quarter_index !== undefined && quarterIndex > cond.max_quarter_index) return false;
+  if (cond.min_step_index !== undefined && quarterIndex < cond.min_step_index) return false;
+  if (cond.step_index_lt !== undefined && !(quarterIndex < cond.step_index_lt)) return false;
+  if (cond.state_share_lte !== undefined && !(metrics.state_share_pct <= cond.state_share_lte)) return false;
+  if (cond.support_gte !== undefined && !(metrics.support_pct >= cond.support_gte)) return false;
+  if (cond.support_lt !== undefined && !(metrics.support_pct < cond.support_lt)) return false;
+  if (Array.isArray(cond.all) && !cond.all.every((sub) => conditionPasses(sub, ctx))) return false;
+  if (Array.isArray(cond.any) && !cond.any.some((sub) => conditionPasses(sub, ctx))) return false;
+  if (cond.not && conditionPasses(cond.not, ctx)) return false;
+  return true;
+}
+
+function makeConditionContext(state, actionById, optionalCompletedSet) {
+  const completed = optionalCompletedSet || new Set(state.completed_ids);
+  return {
+    completedSet: completed,
+    metrics: state.metrics,
+    quarterIndex: state.quarter_index,
+    builtBaulosCount: countBuiltBaulos(Array.from(completed), actionById)
+  };
+}
+
+function initialMetrics(data) {
+  return {
+    balance_mrd: roundTo(data.initial.balance_mrd, 2),
+    state_share_pct: roundTo(data.initial.state_share_pct, 1),
+    trucks_off_road: Math.round(data.initial.trucks_off_road),
+    support_pct: roundTo(data.initial.support_pct, 1)
+  };
+}
+
+function addEffects(deltas, effects) {
+  if (!effects) return;
+  for (const key of ['balance_mrd', 'state_share_pct', 'trucks_off_road', 'support_pct']) {
+    if (isFiniteNumber(effects[key])) deltas[key] += effects[key];
+  }
+}
+
+function evaluateActionEffects(action, ctx, data) {
+  const deltas = { balance_mrd: 0, state_share_pct: 0, trucks_off_road: 0, support_pct: 0 };
+  const reasons = [];
+  if (action.reason_key) reasons.push({ key: action.reason_key, params: {} });
+  addEffects(deltas, action.effects);
+  if (action.scaling && action.scaling.per_built_baulose) {
+    const n = ctx.builtBaulosCount;
+    if (n > 0) {
+      for (const key of ['balance_mrd', 'state_share_pct', 'trucks_off_road', 'support_pct']) {
+        const per = action.scaling.per_built_baulose[key];
+        if (isFiniteNumber(per)) deltas[key] += per * n;
+      }
+      if (action.scaling.reason_key) reasons.push({ key: action.scaling.reason_key, params: { n } });
+    }
+  }
+  for (const synergy of action.synergies || []) {
+    if (!conditionPasses(synergy.when || {}, ctx)) continue;
+    if (synergy.reason_key) reasons.push({ key: synergy.reason_key, params: {} });
+    if (isFiniteNumber(synergy.trucks_multiplier)) {
+      deltas.trucks_off_road = Math.round(deltas.trucks_off_road * synergy.trucks_multiplier);
+    }
+    addEffects(deltas, synergy.effects);
+  }
+  for (const conditional of action.conditional_effects || []) {
+    if (!conditionPasses(conditional.when || {}, ctx)) continue;
+    addEffects(deltas, conditional.effects);
+    if (conditional.reason_key) reasons.push({ key: conditional.reason_key, params: {} });
+  }
+  void data;
+  return { deltas, reasons };
+}
+
+function computeMaxBuildSlots(state, actionById) {
+  let slots = state._campaign.quarterly.initial_build_slots;
+  for (const id of state.completed_ids) {
+    const action = actionById.get(id);
+    if (action && isFiniteNumber(action.extra_build_slots)) slots += action.extra_build_slots;
+  }
+  return slots;
+}
+
+function computeStartableActions(state, data) {
+  if (state.timeline_complete) return [];
+  if (state.project_account_mio < 0) return [];
+  if (state.started_ids.length >= (data.max_projects || data.actions.length)) return [];
+  const actionById = new Map(data.actions.map((a) => [a.id, a]));
+  const activeSlotBuilds = state.building_ids.filter((id) => {
+    const a = actionById.get(id);
+    return !a || a.uses_build_slot !== false;
+  }).length;
+  const ctx = makeConditionContext(state, actionById);
+  const out = [];
+  for (const action of data.actions) {
+    const project = state.projects[action.id];
+    if (!project || project.status !== 'not_started') continue;
+    if (action.uses_build_slot !== false && activeSlotBuilds >= state.max_build_slots) continue;
+    if (!conditionPasses(action.prerequisites || {}, ctx)) continue;
+    out.push(action.id);
+  }
+  return out;
+}
+
+export function createInitialCampaignState(campaignData, surrogateData = null) {
+  validateCampaignData(campaignData);
+  const data = campaignData;
+  const q = data.quarterly;
+  const projects = {};
+  for (const action of data.actions) {
+    projects[action.id] = {
+      status: 'not_started',
+      progress_quarters: 0,
+      started_quarter_index: null,
+      completed_quarter_index: null,
+      buyback_pct: 0
+    };
+  }
+  const state = {
+    schema_version: data.schema_version,
+    campaign_id: data.campaign_id,
+    quarter_index: 0,
+    current_quarter_label: formatQuarterLabel(0, q.start_year),
+    start_year: q.start_year,
+    max_quarters: q.max_quarters,
+    timeline_complete: false,
+    max_build_slots: q.initial_build_slots,
+    project_account_mio: roundTo(q.initial_project_account_mio, 2),
+    metrics: initialMetrics(data),
+    projects,
+    completed_ids: [],
+    building_ids: [],
+    started_ids: [],
+    available_actions: [],
+    flows: {
+      own_revenue_mio: 0,
+      funding_mio: 0,
+      construction_cost_mio: 0,
+      operating_opex_mio: 0,
+      stakeholder_landowners_mio: 0,
+      stakeholder_investors_mio: 0,
+      stakeholder_municipalities_mio: 0,
+      total_inflow_mio: 0,
+      total_outflow_mio: 0,
+      net_change_mio: 0
+    },
+    cumulative: {
+      own_revenue_mio: 0,
+      funding_mio: 0,
+      construction_cost_mio: 0,
+      operating_opex_mio: 0,
+      stakeholder_landowners_mio: 0,
+      stakeholder_investors_mio: 0,
+      stakeholder_municipalities_mio: 0,
+      buyback_mio: 0
+    },
+    stakeholder_income_landowners_mio: 0,
+    stakeholder_income_investors_mio: 0,
+    stakeholder_income_municipalities_mio: 0,
+    stakeholder_income_total_mio: 0,
+    cumulative_stakeholder_income_landowners_mio: 0,
+    cumulative_stakeholder_income_investors_mio: 0,
+    cumulative_stakeholder_income_municipalities_mio: 0,
+    cumulative_stakeholder_income_total_mio: 0,
+    total_buyback_mio: 0,
+    liquidity_warning: q.initial_project_account_mio < 0,
+    history: [],
+    last_completions: [],
+    last_events: [],
+    outcome: null
+  };
+  state.available_actions = computeStartableActions(state, data);
+  void surrogateData;
+  // Keep the data model reachable for one-argument calls such as stepQuarter(state).
+  Object.defineProperty(state, '_campaign', { value: data, enumerable: false, writable: true });
+  return state;
+}
+
+function cloneState(state) {
+  const copy = clone(state);
+  Object.defineProperty(copy, '_campaign', { value: state._campaign, enumerable: false, writable: true });
+  return copy;
+}
+
+function resolveData(state, campaignData) {
+  const data = campaignData || state._campaign;
+  if (!data) throw new Error('game_campaign: campaignData erforderlich');
+  return data;
+}
+
+export function startCampaignProject(state, actionId, campaignData = null, surrogateData = null) {
+  const data = resolveData(state, campaignData);
+  if (state.timeline_complete) throw new Error('game_campaign: Zeitachse bereits abgeschlossen');
+  const actionById = new Map(data.actions.map((a) => [a.id, a]));
+  if (!actionById.has(actionId)) throw new Error(`game_campaign: unbekannte Aktion ${actionId}`);
+  const project = state.projects[actionId];
+  if (!project || project.status !== 'not_started') {
+    throw new Error(`game_campaign: Aktion ${actionId} wurde bereits gestartet oder ist in Betrieb`);
+  }
+  const available = computeStartableActions(state, data);
+  if (!available.includes(actionId)) {
+    throw new Error(`game_campaign: Aktion ${actionId} ist aktuell nicht startbar`);
+  }
+  const next = cloneState(state);
+  const action = actionById.get(actionId);
+  next.projects[actionId] = {
+    status: 'building',
+    progress_quarters: 0,
+    started_quarter_index: state.quarter_index,
+    completed_quarter_index: null
+  };
+  next.building_ids.push(actionId);
+  next.started_ids.push(actionId);
+  next.available_actions = computeStartableActions(next, data);
+  next.last_events = [{ type: 'started', action_id: actionId, reason_key: action.reason_key }];
+  next.last_completions = [];
+  void surrogateData;
+  return next;
+}
+
+export function stepQuarter(state, campaignData = null, surrogateData = null) {
+  const data = resolveData(state, campaignData);
+  if (state.timeline_complete) return cloneState(state);
+  const actionById = new Map(data.actions.map((a) => [a.id, a]));
+  const next = cloneState(state);
+  const quarterIndex = state.quarter_index;
+  const bounds = data.bounds;
+  let constructionCost = 0;
+  let fundingIncome = 0;
+  const completions = [];
+
+  // 1) advance active construction sites and pay construction cost / credit funding.
+  for (const actionId of state.building_ids) {
+    const action = actionById.get(actionId);
+    const progress = (next.projects[actionId].progress_quarters || 0) + 1;
+    const costThisQuarter = action.cost_per_quarter_mio;
+    constructionCost += costThisQuarter;
+    fundingIncome += costThisQuarter * (action.funding_share_pct / 100);
+    next.projects[actionId].progress_quarters = progress;
+    if (progress >= action.build_quarters) {
+      completions.push(actionId);
+    }
+  }
+  completions.sort((a, b) => data.actions.findIndex((x) => x.id === a) - data.actions.findIndex((x) => x.id === b));
+
+  // 2) complete projects in deterministic action order, apply network effects + unlock slots.
+  const completedSet = new Set(state.completed_ids);
+  const completionDetails = [];
+  for (const actionId of completions) {
+    const action = actionById.get(actionId);
+    const ctx = {
+      completedSet,
+      metrics: next.metrics,
+      quarterIndex,
+      builtBaulosCount: countBuiltBaulos(Array.from(completedSet), actionById)
+    };
+    const { deltas, reasons } = evaluateActionEffects(action, ctx, data);
+    const before = clone(next.metrics);
+    next.metrics = {
+      balance_mrd: roundTo(before.balance_mrd + deltas.balance_mrd, 2),
+      state_share_pct: roundTo(clamp(before.state_share_pct + deltas.state_share_pct, bounds.state_share_pct.min, bounds.state_share_pct.max), 1),
+      trucks_off_road: Math.max(bounds.trucks_off_road_min, Math.round(before.trucks_off_road + deltas.trucks_off_road)),
+      support_pct: roundTo(clamp(before.support_pct + deltas.support_pct, bounds.support_pct.min, bounds.support_pct.max), 1)
+    };
+    completedSet.add(actionId);
+    next.projects[actionId].status = 'operating';
+    next.projects[actionId].completed_quarter_index = quarterIndex;
+    next.building_ids = next.building_ids.filter((id) => id !== actionId);
+    next.completed_ids.push(actionId);
+    completionDetails.push({
+      action_id: actionId,
+      label_key: action.label_key,
+      reasons,
+      deltas: {
+        balance_mrd: roundTo(next.metrics.balance_mrd - before.balance_mrd, 2),
+        state_share_pct: roundTo(next.metrics.state_share_pct - before.state_share_pct, 1),
+        trucks_off_road: next.metrics.trucks_off_road - before.trucks_off_road,
+        support_pct: roundTo(next.metrics.support_pct - before.support_pct, 1)
+      },
+      metrics: clone(next.metrics)
+    });
+  }
+
+  // 3) operating revenues, opex and stakeholder payouts (projects finishing this quarter are already operating).
+  let ownRevenue = 0;
+  let operatingOpex = 0;
+  let stakeholderLandowners = 0;
+  let stakeholderInvestors = 0;
+  let stakeholderMunicipalities = 0;
+  const sceActive = next.completed_ids.includes('upgrade_525kv_sce');
+  const municipalMultiplier = sceActive ? (data.quarterly.municipal_tax_upgrade_multiplier || 1.0) : 1.0;
+  for (const actionId of next.completed_ids) {
+    const action = actionById.get(actionId);
+    ownRevenue += action.revenue_per_quarter_mio;
+    operatingOpex += action.opex_per_quarter_mio;
+    const remainingPct = 1 - (next.projects[actionId].buyback_pct || 0);
+    stakeholderLandowners += action.pillar_lease_per_quarter_mio * remainingPct;
+    if (sceActive) stakeholderInvestors += action.investor_payout_per_quarter_mio;
+    if (
+      action.revenue_per_quarter_mio > action.opex_per_quarter_mio &&
+      action.pillars_count > 0 &&
+      action.municipal_tax_per_pillar_quarter_eur > 0
+    ) {
+      stakeholderMunicipalities += (action.pillars_count * action.municipal_tax_per_pillar_quarter_eur * municipalMultiplier) / 1000000;
+    }
+  }
+  stakeholderLandowners = roundTo(stakeholderLandowners, 4);
+  stakeholderInvestors = roundTo(stakeholderInvestors, 4);
+  stakeholderMunicipalities = roundTo(stakeholderMunicipalities, 4);
+
+  // Municipal business tax stabilises local acceptance (+1 percentage point per quarter up to cap).
+  const supportCap = data.quarterly.municipal_support_cap_pct;
+  const supportBonusRate = data.quarterly.municipal_support_bonus_per_quarter_pct;
+  let municipalSupportBonus = 0;
+  if (stakeholderMunicipalities > 0 && supportCap !== undefined && supportBonusRate !== undefined && next.metrics.support_pct < supportCap) {
+    municipalSupportBonus = roundTo(Math.min(supportBonusRate, supportCap - next.metrics.support_pct), 1);
+    next.metrics.support_pct = roundTo(clamp(next.metrics.support_pct + municipalSupportBonus, data.bounds.support_pct.min, data.bounds.support_pct.max), 1);
+  }
+
+  // 4) cash account and cumulative totals.
+  const totalInflow = ownRevenue + fundingIncome;
+  const totalOutflow = constructionCost + operatingOpex + stakeholderLandowners + stakeholderInvestors + stakeholderMunicipalities;
+  const netChange = totalInflow - totalOutflow;
+  next.project_account_mio = roundTo(state.project_account_mio + netChange, 4);
+  next.cumulative = {
+    own_revenue_mio: roundTo(state.cumulative.own_revenue_mio + ownRevenue, 2),
+    funding_mio: roundTo(state.cumulative.funding_mio + fundingIncome, 2),
+    construction_cost_mio: roundTo(state.cumulative.construction_cost_mio + constructionCost, 2),
+    operating_opex_mio: roundTo(state.cumulative.operating_opex_mio + operatingOpex, 2),
+    stakeholder_landowners_mio: roundTo(state.cumulative.stakeholder_landowners_mio + stakeholderLandowners, 4),
+    stakeholder_investors_mio: roundTo(state.cumulative.stakeholder_investors_mio + stakeholderInvestors, 4),
+    stakeholder_municipalities_mio: roundTo((state.cumulative.stakeholder_municipalities_mio || 0) + stakeholderMunicipalities, 4),
+    buyback_mio: roundTo(state.cumulative.buyback_mio || 0, 2)
+  };
+  next.stakeholder_income_landowners_mio = stakeholderLandowners;
+  next.stakeholder_income_investors_mio = stakeholderInvestors;
+  next.stakeholder_income_municipalities_mio = stakeholderMunicipalities;
+  next.stakeholder_income_total_mio = roundTo(stakeholderLandowners + stakeholderInvestors + stakeholderMunicipalities, 4);
+  next.cumulative_stakeholder_income_landowners_mio = next.cumulative.stakeholder_landowners_mio;
+  next.cumulative_stakeholder_income_investors_mio = next.cumulative.stakeholder_investors_mio;
+  next.cumulative_stakeholder_income_municipalities_mio = next.cumulative.stakeholder_municipalities_mio;
+  next.cumulative_stakeholder_income_total_mio = roundTo(next.cumulative.stakeholder_landowners_mio + next.cumulative.stakeholder_investors_mio + next.cumulative.stakeholder_municipalities_mio, 4);
+  next.total_buyback_mio = next.cumulative.buyback_mio;
+  next.flows = {
+    own_revenue_mio: roundTo(ownRevenue, 2),
+    funding_mio: roundTo(fundingIncome, 2),
+    construction_cost_mio: roundTo(constructionCost, 2),
+    operating_opex_mio: roundTo(operatingOpex, 2),
+    stakeholder_landowners_mio: stakeholderLandowners,
+    stakeholder_investors_mio: stakeholderInvestors,
+    stakeholder_municipalities_mio: stakeholderMunicipalities,
+    total_inflow_mio: roundTo(totalInflow, 4),
+    total_outflow_mio: roundTo(totalOutflow, 4),
+    net_change_mio: roundTo(netChange, 4)
+  };
+  const wasWarning = !!state.liquidity_warning;
+  next.liquidity_warning = next.project_account_mio < 0;
+  const events = [];
+  for (const detail of completionDetails) {
+    events.push({
+      type: 'completed',
+      action_id: detail.action_id,
+      label_key: detail.label_key,
+      reasons: detail.reasons
+    });
+  }
+  if (next.liquidity_warning && !wasWarning) {
+    events.push({ type: 'liquidity_warning', reason_key: 'campaign_event_liquidity_text' });
+  } else if (!next.liquidity_warning && wasWarning) {
+    events.push({ type: 'liquidity_recovered', reason_key: 'campaign_event_liquidity_recovered_text' });
+  }
+
+  // 5) advance timeline.
+  next.quarter_index = quarterIndex + 1;
+  next.timeline_complete = next.quarter_index >= next.max_quarters;
+  next.max_build_slots = computeMaxBuildSlots(next, actionById);
+  next.current_quarter_label = next.timeline_complete
+    ? `${formatQuarterLabel(next.max_quarters - 1, next.start_year)} · Ende`
+    : formatQuarterLabel(next.quarter_index, next.start_year);
+  next.last_completions = completionDetails;
+  next.last_events = events;
+  next.available_actions = computeStartableActions(next, data);
+
+  const snapshot = {
+    quarter_index: quarterIndex,
+    label: formatQuarterLabel(quarterIndex, next.start_year),
+    flows: clone(next.flows),
+    account_mio: next.project_account_mio,
+    stakeholder_income_landowners_mio: stakeholderLandowners,
+    stakeholder_income_investors_mio: stakeholderInvestors,
+    stakeholder_income_municipalities_mio: stakeholderMunicipalities,
+    municipal_support_bonus_pct: municipalSupportBonus,
+    completed_this_quarter: completions.slice(),
+    completion_details: clone(completionDetails),
+    events: clone(events),
+    metrics: clone(next.metrics),
+    max_build_slots: next.max_build_slots
+  };
+  next.history = next.history.concat([snapshot]);
+
+  if (next.timeline_complete) {
+    const verdict = evaluateOutcome(next.metrics, data);
+    next.outcome = Object.assign(verdict, { metrics: clone(next.metrics) });
+  } else {
+    next.outcome = null;
+  }
+  void surrogateData;
+  return next;
+}
+
+export function advanceQuarters(state, count, campaignData = null, options = {}) {
+  const data = resolveData(state, campaignData);
+  const stopOnCompletion = options.stopOnCompletion !== false;
+  let current = cloneState(state);
+  const maxSteps = Math.max(0, Number(count) || 0);
+  for (let i = 0; i < maxSteps; i += 1) {
+    if (current.timeline_complete) break;
+    current = stepQuarter(current, data);
+    const last = current.history[current.history.length - 1];
+    if (stopOnCompletion && last && ((last.completed_this_quarter || []).length > 0 || (last.events || []).length > 0)) {
+      break;
+    }
+  }
+  return current;
+}
+
+export function buybackPillars(state, baulosId, campaignData = null, surrogateData = null) {
+  const data = resolveData(state, campaignData);
+  const actionById = new Map(data.actions.map((a) => [a.id, a]));
+  const action = actionById.get(baulosId);
+  if (!action) throw new Error(`game_campaign: unbekannte Aktion ${baulosId}`);
+  const project = state.projects[baulosId];
+  if (!project || project.status !== 'operating') {
+    throw new Error(`game_campaign: Rueckkauf nur fuer fertige Baulose in Betrieb moeglich (${baulosId})`);
+  }
+  if (!(action.pillars_count > 0) || !(action.buyback_cost_per_25pct_mio > 0)) {
+    throw new Error(`game_campaign: ${baulosId} hat keine rueckkauffaehigen Stuetzpfeiler`);
+  }
+  const currentPct = roundTo(project.buyback_pct || 0, 2);
+  if (currentPct >= 1) throw new Error(`game_campaign: ${baulosId} ist bereits vollstaendig zurueckgekauft`);
+  const cost = roundTo(action.buyback_cost_per_25pct_mio, 2);
+  if (state.project_account_mio < cost) {
+    throw new Error(`game_campaign: Projektkonto deckt den Rueckkaufpreis nicht (${state.project_account_mio} < ${cost})`);
+  }
+  const next = cloneState(state);
+  next.project_account_mio = roundTo(state.project_account_mio - cost, 2);
+  next.projects[baulosId].buyback_pct = roundTo(Math.min(1, currentPct + 0.25), 2);
+  const newPct = next.projects[baulosId].buyback_pct;
+  next.cumulative.buyback_mio = roundTo((state.cumulative.buyback_mio || 0) + cost, 2);
+  next.total_buyback_mio = next.cumulative.buyback_mio;
+  let reasonKey = 'campaign_reason_buyback_fair';
+  if (state.metrics.support_pct < 50) {
+    next.metrics.support_pct = roundTo(clamp(state.metrics.support_pct - 3, data.bounds.support_pct.min, data.bounds.support_pct.max), 1);
+    reasonKey = 'campaign_reason_buyback_low_support';
+  }
+  next.available_actions = computeStartableActions(next, data);
+  next.last_events = [{
+    type: 'buyback',
+    action_id: baulosId,
+    label_key: action.label_key,
+    buyback_pct: newPct,
+    cost_mio: cost,
+    quarterly_saving_mio: roundTo(action.pillar_lease_per_quarter_mio * 0.25, 2),
+    reason_key: reasonKey
+  }];
+  next.last_completions = [];
+  void surrogateData;
+  return next;
+}
+
+export function getBuybackOptions(state, campaignData = null) {
+  const data = resolveData(state, campaignData);
+  const out = [];
+  for (const action of data.actions) {
+    const project = state.projects[action.id];
+    if (!project || project.status !== 'operating') continue;
+    if (!(action.pillars_count > 0) || !(action.buyback_cost_per_25pct_mio > 0)) continue;
+    const pct = roundTo(project.buyback_pct || 0, 2);
+    if (pct >= 1) continue;
+    out.push({
+      action_id: action.id,
+      label_key: action.label_key,
+      buyback_pct: pct,
+      cost_mio: roundTo(action.buyback_cost_per_25pct_mio, 2),
+      quarterly_saving_mio: roundTo(action.pillar_lease_per_quarter_mio * 0.25, 4),
+      affordable: state.project_account_mio >= action.buyback_cost_per_25pct_mio
+    });
+  }
+  return out;
+}
+
+function evaluateOutcome(metrics, data) {
   const t = data.outcomes.thresholds;
   let verdictId = 'red';
   if (
-    !harborMissing &&
     metrics.support_pct >= t.green_min_support_pct &&
     metrics.trucks_off_road >= t.green_min_trucks_off_road &&
     metrics.balance_mrd >= t.green_min_balance_mrd
   ) {
     verdictId = 'green';
-  } else if (harborMissing && metrics.support_pct >= t.yellow_min_support_pct) {
-    verdictId = 'yellow';
   } else if (
     metrics.support_pct >= t.yellow_min_support_pct &&
     metrics.trucks_off_road < t.yellow_max_trucks_off_road
@@ -122,198 +636,63 @@ function evaluateOutcome(metrics, data, harborMissing = false) {
   };
 }
 
-export function evaluateCampaign(choices, campaignData) {
+// Backwards-compatible sequence evaluation: starts actions in the given order as
+// soon as they become startable (advancing quarters when necessary), then runs
+// until all selected projects are operating or the timeline ends.
+export function evaluateNetworkCampaign(selectedIds, campaignData, surrogateData = null) {
   validateCampaignData(campaignData);
   const data = campaignData;
-  const list = Array.isArray(choices) ? choices.map((x) => String(x).toUpperCase()) : [];
-  if (list.length > data.rounds.length) {
-    throw new Error('game_campaign: zu viele Entscheidungen');
+  const actionById = new Map(data.actions.map((a) => [a.id, a]));
+  const list = Array.isArray(selectedIds) ? selectedIds.map((x) => String(x)) : [];
+  if (list.length > (data.max_projects || data.actions.length)) {
+    throw new Error('game_campaign: zu viele Projekte gewaehlt');
   }
-  const normalized = [];
-  let metrics = {
-    balance_mrd: roundTo(data.initial.balance_mrd, 2),
-    state_share_pct: roundTo(data.initial.state_share_pct, 1),
-    trucks_off_road: Math.round(data.initial.trucks_off_road),
-    support_pct: roundTo(data.initial.support_pct, 1)
-  };
-  const history = [];
-  const allEvents = [];
-  const layerSet = new Set();
-  const planSet = new Set();
-  const warningList = [];
-  const variants = {};
-  let blockadeSeen = false;
-  let pendingBlockade = false;
-  let trustDividendPending = false;
-  let harborMissing = false;
-
-  const rules = data.feedback_rules;
-  const bounds = data.bounds;
-
-  for (let idx = 0; idx < list.length; idx += 1) {
-    const round = data.rounds[idx];
-    const optionId = list[idx];
-    const option = round.options.find((o) => o.id === optionId);
-    if (!option) throw new Error(`game_campaign: ungueltige Option ${optionId} in Runde ${idx + 1}`);
-    normalized.push(optionId);
-
-    const before = clone(metrics);
-    let balanceDelta = option.effects.balance_mrd;
-    let trucksDelta = option.effects.trucks_off_road;
-    let supportDelta = option.effects.support_pct;
-    const stateShareTarget = option.effects.state_share_pct;
-    const roundEvents = [];
-
-    const harborRule = rules.harbor_dependency || null;
-    if (harborRule && idx === harborRule.trigger_round_index && optionId === harborRule.trigger_option_id) {
-      harborMissing = true;
-    }
-    if (harborRule && idx === harborRule.applies_round_index && harborMissing) {
-      if (!(harborRule.skip_option_ids || []).includes(optionId)) {
-        trucksDelta += harborRule.trucks_delta_per_day;
-        if (typeof harborRule.support_delta_pct === 'number') supportDelta += harborRule.support_delta_pct;
+  let state = createInitialCampaignState(data, surrogateData);
+  const selected = [];
+  for (const actionId of list) {
+    if (!actionById.has(actionId)) throw new Error(`game_campaign: unbekannte Aktion ${actionId}`);
+    if (selected.includes(actionId)) throw new Error(`game_campaign: Aktion ${actionId} doppelt gewaehlt`);
+    let guard = 0;
+    while (state.projects[actionId].status === 'not_started') {
+      if (state.timeline_complete) throw new Error(`game_campaign: Aktion ${actionId} nicht mehr startbar (Zeitachse)`);
+      if (state.available_actions.includes(actionId)) {
+        state = startCampaignProject(state, actionId, data, surrogateData);
+        selected.push(actionId);
+        break;
       }
-      roundEvents.push({
-        id: harborRule.event.id,
-        title_key: harborRule.event.title_key,
-        text_key: harborRule.event.text_key,
-        round_index: idx
-      });
-    }
-
-    // Backlash rule 1: low support (<35%) at end of rounds 1-4 triggers a blockade in the next round.
-    if (pendingBlockade) {
-      balanceDelta += rules.blockade.balance_penalty_mrd;
-      trucksDelta *= rules.blockade.trucks_factor;
-      blockadeSeen = true;
-      roundEvents.push({
-        id: rules.blockade.event.id,
-        title_key: rules.blockade.event.title_key,
-        text_key: rules.blockade.event.text_key,
-        round_index: idx
-      });
-      pendingBlockade = false;
-    }
-
-    // Synergy bonus: support >=70% at end of round 2 lowers approval friction in round 4 by +0.4 Mrd €.
-    const prevStateShare = before.state_share_pct;
-    if (idx === rules.trust_dividend.applied_round_index && trustDividendPending) {
-      balanceDelta += rules.trust_dividend.balance_bonus_mrd;
-      roundEvents.push({
-        id: rules.trust_dividend.event.id,
-        title_key: rules.trust_dividend.event.title_key,
-        text_key: rules.trust_dividend.event.text_key,
-        round_index: idx
-      });
-      trustDividendPending = false;
-    }
-
-    // Backlash rule 2: state_share >=98% after round 3 adds -8% support in round 4.
-    if (idx === rules.budget_veto.round_index && prevStateShare >= rules.budget_veto.state_share_threshold_pct) {
-      supportDelta += rules.budget_veto.support_delta_pct;
-      roundEvents.push({
-        id: rules.budget_veto.event.id,
-        title_key: rules.budget_veto.event.title_key,
-        text_key: rules.budget_veto.event.text_key,
-        round_index: idx
-      });
-    }
-
-    const nextStateShare = clamp(stateShareTarget, bounds.state_share_pct.min, bounds.state_share_pct.max);
-    metrics = {
-      balance_mrd: roundTo(before.balance_mrd + balanceDelta, 2),
-      state_share_pct: roundTo(nextStateShare, 1),
-      trucks_off_road: Math.max(
-        bounds.trucks_off_road_min,
-        Math.round(before.trucks_off_road + trucksDelta)
-      ),
-      support_pct: roundTo(
-        clamp(before.support_pct + supportDelta, bounds.support_pct.min, bounds.support_pct.max),
-        1
-      )
-    };
-
-    const optMap = option.map || {};
-    for (const layer of optMap.add_layers || []) layerSet.add(layer);
-    for (const layer of optMap.plan_layers || []) planSet.add(layer);
-    if (optMap.variant) variants[round.id] = optMap.variant;
-    for (const warning of optMap.warnings || []) {
-      if (!warningList.includes(warning)) warningList.push(warning);
-    }
-    for (const ev of roundEvents) {
-      if (ev.id === 'blockade') {
-        blockadeSeen = true;
-        if (!warningList.includes('blockade')) warningList.push('blockade');
-      } else if (ev.id === 'budget_veto' && !warningList.includes('budget_veto')) {
-        warningList.push('budget_veto');
+      state = stepQuarter(state, data, surrogateData);
+      guard += 1;
+      if (guard > data.quarterly.max_quarters + 2) {
+        throw new Error(`game_campaign: Aktion ${actionId} konnte nicht gestartet werden`);
       }
     }
-
-    // End-of-round triggers for the following round.
-    if (rules.blockade.active_after_round_indices.includes(idx) && metrics.support_pct < rules.blockade.support_threshold_below_pct) {
-      pendingBlockade = true;
-    }
-    if (idx === rules.trust_dividend.earned_after_round_index && metrics.support_pct >= rules.trust_dividend.support_threshold_pct) {
-      trustDividendPending = true;
-    }
-
-    allEvents.push(...roundEvents);
-    history.push({
-      round_index: idx,
-      round_id: round.id,
-      option_id: optionId,
-      label_key: option.label_key,
-      note_key: option.note_key,
-      reaction_key: option.reaction_key,
-      events: roundEvents,
-      metrics: clone(metrics),
-      deltas: {
-        balance_mrd: roundTo(metrics.balance_mrd - before.balance_mrd, 2),
-        state_share_pct: roundTo(metrics.state_share_pct - before.state_share_pct, 1),
-        trucks_off_road: metrics.trucks_off_road - before.trucks_off_road,
-        support_pct: roundTo(metrics.support_pct - before.support_pct, 1)
-      },
-      modifiers: {
-        blockade_applied: roundEvents.some((ev) => ev.id === 'blockade'),
-        trust_dividend_applied: roundEvents.some((ev) => ev.id === 'trust_dividend'),
-        budget_veto_applied: roundEvents.some((ev) => ev.id === 'budget_veto')
-      },
-      map: {
-        added_layers: (optMap.add_layers || []).slice(),
-        planned_layers: (optMap.plan_layers || []).slice(),
-        variant: optMap.variant || null,
-        warnings: (optMap.warnings || []).slice()
-      }
-    });
   }
-
-  const completed = normalized.length === data.rounds.length;
-  const orderedLayers = data.map_layers.filter((layer) => layerSet.has(layer));
-  const orderedPlannedLayers = data.map_layers.filter((layer) => planSet.has(layer) && !layerSet.has(layer));
-  const outcome = completed
-    ? Object.assign(evaluateOutcome(metrics, data, harborMissing), { metrics: clone(metrics) })
-    : null;
-
+  let guard = 0;
+  while (!state.timeline_complete && selected.some((id) => state.projects[id] && state.projects[id].status === 'building')) {
+    state = stepQuarter(state, data, surrogateData);
+    guard += 1;
+    if (guard > data.quarterly.max_quarters + 2) break;
+  }
+  const builtLayers = data.map_layers.filter((layer) => state.completed_ids.some((id) => actionById.get(id).map && actionById.get(id).map.layer === layer));
+  const plannedLayers = data.map_layers.filter((layer) => !builtLayers.includes(layer));
+  const completed = selected.length > 0 && selected.every((id) => state.projects[id].status === 'operating');
   return {
     schema_version: data.schema_version,
     campaign_id: data.campaign_id,
-    choices: normalized,
+    selected: selected.slice(),
+    choices: selected.slice(),
     completed,
-    current_round_index: normalized.length,
-    metrics: clone(metrics),
-    pending_blockade: pendingBlockade,
-    pending_trust_dividend: trustDividendPending,
-    events: clone(allEvents),
-    map: {
-      layers: orderedLayers,
-      planned_layers: orderedPlannedLayers,
-      layers_total: data.map_layers.length,
-      variants: clone(variants),
-      warnings: warningList.slice(),
-      blockade: blockadeSeen,
-      harbor_missing: harborMissing
-    },
-    history: clone(history),
-    outcome
+    current_round_index: selected.length,
+    quarter_index: state.quarter_index,
+    metrics: clone(state.metrics),
+    project_account_mio: state.project_account_mio,
+    cumulative: clone(state.cumulative),
+    available_actions: state.available_actions.slice(),
+    map: { layers: builtLayers, planned_layers: plannedLayers, layers_total: data.map_layers.length },
+    outcome: state.timeline_complete ? clone(state.outcome) : (completed ? Object.assign(evaluateOutcome(state.metrics, data), { metrics: clone(state.metrics) }) : null)
   };
 }
+
+// Convenience aliases for callers that use the short names from the specification.
+export const startProject = startCampaignProject;
+export const startBaulos = startCampaignProject;
