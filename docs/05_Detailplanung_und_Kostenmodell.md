@@ -40,7 +40,7 @@ Variante A ist wegen der Bündelung planungsrechtlich am schnellsten und konflik
 
 > **Methodik-Box – CAPEX-Formel und Parameter:** `CAPEX = Länge × Baukosten/km × Terrainfaktor + Knoten × Knotenkosten`. Baukosten TSB: 22,5 Mio. €/km Basis, Bandbreite 20–25 Mio. €/km (Hersteller-/Studienansatz; kritischer Gegenpol 46–68 Mio. €/km im dichten Bestand laut Senatsverwaltung Berlin 2026). Terrainfaktor: 1,0 bei Autobahnbündelung, 1,25 im Mittelgebirge. Knoten: 150 Mio. € je vollautomatisiertem Groß-Terminal/Weichenknoten, Bandbreite 120–180 Mio. €. Risiko-Puffer: 25 % auf den Basis-CAPEX. Lebensdauer Fahrweg: 60–80 Jahre; der Kapitaldienst liegt rund 24 % unter konventionellen Systemen.
 
-| Korridor | Länge | Knoten | CAPEX Basis | Bandbreite | inkl. 25 % Risiko-Puffer | OPEX p. a. (2,2 %) | TCO 60 Jahre |
+| Korridor | Länge | Knoten | CAPEX Basis | Bandbreite | inkl. 25 % Risiko-Puffer | OPEX p. a. (2,2 % Instandhaltung + Energie) | TCO 60 Jahre |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | P1 Dresden–Prag (A) | 150 km | 2 | 3.675,0 Mio. € | 3.240–4.110 | 4.593,75 Mio. € | 241,5 Mio. € | 20.094,9 Mio. € |
 | P2 Nürnberg–Pilsen–Prag (A) | 282 km | 3 | 6.795,0 Mio. € | 6.000–7.590 | 8.493,8 Mio. € | 149,5 Mio. € | 15.764,4 Mio. € |

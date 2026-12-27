@@ -63,6 +63,16 @@ test('M3: Physikalische TSB-Cargo-Kantenkapazität 5.760 LKW-Äquivalente/Tag je
   assert.ok(drsPrg, 'DRS|PRG Kante vorhanden');
   assert.equal(drsPrg.capacityLkw, 5760);
   assert.equal(drsPrg.tracks, 1);
+  // Realistische Betriebskapazität 70 % = 4.032 LKW-Äq./Tag als Sensitivität (nicht Default).
+  const sensCfg = costModel.calculator.capacity_coupling.operational_sensitivity;
+  assert.equal(sensCfg.availability_factor, 0.70);
+  assert.equal(sensCfg.effective_capacity_lkw_per_day, 4032);
+  const baseEcon = ECON.computeProjectEconomics(costModel, {});
+  const sensEcon = ECON.computeProjectEconomics(costModel, { availabilityFactor: 0.70 });
+  assert.ok(Math.abs(sensEcon.gross.effectiveCapacityLkwPerDay - 4032) < 1e-6);
+  assert.ok(Math.abs(sensEcon.gross.servedLkwPerDay - 4032) < 1e-6);
+  assert.ok(sensEcon.gross.bcr < baseEcon.gross.bcr, '70 %-Auslastung senkt den BCR gegenüber der theoretischen Obergrenze');
+  assert.ok(sensEcon.gross.nki < 0 && sensEcon.gross.spilledLkwPerDay > baseEcon.gross.spilledLkwPerDay);
 });
 
 test('M3: Engpass- und Backpressure-Mechanik bindet im Standardlauf (Stufe 9, spilledLkw > 0)', () => {
@@ -180,6 +190,10 @@ test('M2: Ehrlicher Modus – Rebound 10 %, Stufe-9-Abzüge und Bauzeit-Kurve (K
   const shift20Gross = ECON.computeProjectEconomics(costModel, { shiftPct: 20 });
   const shift20Rebound = ECON.computeProjectEconomics(costModel, { shiftPct: 20, reboundPct: 10 });
   approx(shift20Gross.gross.nki, -7786.97, 0.2, 'Shift 20 % Brutto-NKI');
+  // Weniger LKW spart Betriebsstrom (160,7 -> ~46 Mio. €/a), daher ist der NKI bei 20 % weniger negativ als bei 70 % –
+  // der BCR sinkt dagegen klar von 0,297 auf 0,204. Kein Label-Tausch, sondern Kapazitätsdeckel + Energie-OPEX.
+  assert.ok(shift20Gross.gross.nki > gross.gross.nki, 'Shift 20 % NKI durch eingesparte Energie-OPEX höher');
+  assert.ok(shift20Gross.gross.bcr < gross.gross.bcr, 'Shift 20 % BCR deutlich niedriger');
   approx(shift20Rebound.honest.nki, -7986.61, 0.2, 'Shift 20 % Rebound-NKI');
   assert.ok(shift20Rebound.honest.trips < shift20Gross.gross.trips, 'Unter Kapazität sinkt bediente Menge mit Rebound');
 
@@ -1127,7 +1141,10 @@ test('n1_reporting_distinguishes_topology_from_capacity_reserve', () => {
   assert.match(res.n1_semantics.capacity_reserve_note, /6\.748/);
   assert.equal(/627|Restreserve/.test(res.n1_semantics.capacity_reserve_note), false);
   assert.equal(res.capacity_semantics.theoretical_upper_bound_lkw_per_day, 5760);
+  assert.equal(res.capacity_semantics.operational_sensitivity_lkw_per_day, 4032);
+  assert.equal(res.capacity_semantics.operational_sensitivity_availability_factor, 0.70);
   assert.match(res.capacity_semantics.note, /theoretische Obergrenze/);
+  assert.match(res.capacity_semantics.note, /4\.032/);
   assert.equal(res.live_damping_semantics.mode, 'heuristic_coverage');
   assert.equal(res.live_damping_semantics.covered_motorways_de, 13);
   assert.equal(res.live_damping_semantics.covered_corridors, '9/18');

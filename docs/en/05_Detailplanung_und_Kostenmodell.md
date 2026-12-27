@@ -53,7 +53,7 @@ All variants are stored in `data/route_variants.json` with coordinates, CAPEX ra
 
 `CAPEX = length × cost/km × terrain factor + nodes × node cost`. TSB cost: 22.5m EUR/km base (range 20–25; `src_12`, [Model assumption]; critical counterpoint 46–68m EUR/km (€592.1–888.1m over ~13 km; €19m/km rejected) in dense areas `src_03`). Terrain factor 1.0 for bundling, 1.25 in mountainous terrain. Node cost 150m EUR (range 120–180; `src_11`, [Model assumption]). Risk buffer 25 % (`src_13`, [Model assumption]). Guideway service life 60–80 years; capital service about 24 % lower than conventional systems (`src_01`, `src_12`).
 
-| Corridor | Length | Nodes | Base CAPEX | Range | incl. 25 % risk buffer | OPEX p.a. (2.2 %) | TCO 60 yrs |
+| Corridor | Length | Nodes | Base CAPEX | Range | incl. 25 % risk buffer | OPEX p.a. (2.2 % maintenance + energy) | TCO 60 yrs |
 |---|---|---|---|---|---|---|---|
 | P1 Dresden–Prague (A) | 150 km | 2 | 3,675.0m EUR | 3,240–4,110 | 4,593.75m EUR | 241,5m EUR | 20.094,9m EUR |
 | P2 Nürnberg–Pilsen–Prague (A) | 282 km | 3 | 6,795.0m EUR | 6,000–7,590 | 8,493.8m EUR | 149.5m EUR | 15,764.4m EUR |

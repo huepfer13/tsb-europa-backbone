@@ -30,16 +30,17 @@
       "public_burden_and_clawback": {
         "status": "[Modellannahme]",
         "funding_gap_pv_capex_pct_range": [
-          62.1,
-          89.9
+          100.0,
+          100.0
         ],
         "funding_gap_pv_capex_pct_detail": {
-          "p1_all_on_honest": 62.1,
-          "p1_base_honest": 80.1,
-          "baulos0_honest": 89.9
+          "p1_all_on_honest": 100.0,
+          "p1_base_honest": 100.0,
+          "baulos0_honest": 100.0
         },
-        "regressivity_risk_note": "[Modellannahme] Ohne Gegenregel trägt die Allgemeinheit 62–90 % der Kapitalbasis, während private Überschüsse vorrangig an Grundbesitz und T0/T1 fließen.",
-        "guardrail": "Private Überschussausschüttungen bleiben nachrangig oder gesperrt (distribution_locked), solange öffentliche Zuschüsse oder Bürgschaften offen sind bzw. minDscr < 1,20 gilt; Clawback-/Public-Return-Regel ist Pflicht."
+        "regressivity_risk_note": "[Modellannahme] Ohne Gegenregel trägt die Allgemeinheit 100 % der PV-CAPEX-Basis (ehrliche Fälle inkl. Stromkosten in der OPEX; p1_all_on_honest, p1_base_honest, baulos0_honest jeweils 100 %), während private Überschüsse vorrangig an Grundbesitz und T0/T1 fließen.",
+        "guardrail": "Private Überschussausschüttungen bleiben nachrangig oder gesperrt (distribution_locked), solange öffentliche Zuschüsse oder Bürgschaften offen sind bzw. minDscr < 1,20 gilt; Clawback-/Public-Return-Regel ist Pflicht.",
+        "status_note": "[Modellannahme] Aktualisiert auf den Stand mit Stromkosten in der OPEX: Förderbedarf 100 % des PV-CAPEX in allen drei ehrlichen Fällen; frühere 62,1/80,1/89,9 % waren Pre-Electricity-OPEX-Historienwerte."
       },
       "two_stage_pool_scope": "Der 65/35-Split schützt nur innerhalb der Genossenschaft vor Cherry-Picking, nicht die öffentliche Hand vor einseitiger Verlustübernahme.",
       "counsel_note": "Rechtliche Ausgestaltung (Satzung, Vergabe-/Beihilferecht, Kommunalbeteiligung) steht unter Counsel-/GVB-Vorbehalt."

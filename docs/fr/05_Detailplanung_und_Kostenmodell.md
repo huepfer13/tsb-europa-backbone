@@ -61,7 +61,7 @@ Les variantes TSB A coûtent, nœuds majeurs inclus (150 M€/nœud, `src_11`, `
 - Réserve de risque : 25 % sur le CAPEX de base (`src_13`, [Hypothèse de modèle]).
 - Durée de vie de la voie : 60–80 ans, service du capital environ 24 % inférieur à celui des systèmes conventionnels (`src_01`, `src_12`).
 
-| Corridor | Longueur | Nœuds | CAPEX base | Fourchette | incl. réserve de risque 25 % | OPEX p. a. (2,2 %) | TCO 60 ans |
+| Corridor | Longueur | Nœuds | CAPEX base | Fourchette | incl. réserve de risque 25 % | OPEX p. a. (2,2 % maintenance + energy) | TCO 60 ans |
 |---|---|---|---|---|---|---|---|
 | P1 Dresde–Prague (A) | 150 km | 2 | 3.675,0 Mio. € | 3.240–4.110 | 4.593,75 Mio. € | 241,5 Mio. € | 20.094,9 Mio. € |
 | P2 Nuremberg–Pilsen–Prague (A) | 282 km | 3 | 6 795,0 M€ | 6 000–7 590 | 8 493,8 M€ | 149,5 M€ | 15 764,4 M€ |

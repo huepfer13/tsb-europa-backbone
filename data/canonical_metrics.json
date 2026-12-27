@@ -3,9 +3,9 @@
   "provenance": {
     "version": "v1.4.0",
     "commit_sha": "1e7087c",
-    "umd_sha256": "3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c",
+    "umd_sha256": "fd33d4e08b84ef3ad36c49ed60cb2095fa35300a69aad8c8604b601bd352ae6d",
     "evaluated_paths": 576,
-    "tests_total": 96,
+    "tests_total": 107,
     "charts_total": 16,
     "languages": [
       "de",

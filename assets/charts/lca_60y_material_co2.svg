@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- chart=lca_60y_material_co2; schema_version=1.4.0; umd_sha256=3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c; git_commit=1e7087c; mc_seed=20261225; discount_rate_base=0.018; generated_at_utc=2026-12-27T00:00:00Z -->
+<!-- chart=lca_60y_material_co2; schema_version=1.4.0; umd_sha256=fd33d4e08b84ef3ad36c49ed60cb2095fa35300a69aad8c8604b601bd352ae6d; git_commit=1e7087c; mc_seed=20261225; discount_rate_base=0.018; generated_at_utc=2026-12-27T00:00:00Z -->
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" role="img" aria-label="60-Jahres-Material- und CO₂-Bilanz je km (Screening-LCA)">
 <rect width="760" height="460" fill="#ffffff"/>
 <text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#14202b">60-Jahres-Material- und CO₂-Bilanz je km (Screening-LCA)</text>
@@ -39,5 +39,5 @@
 <rect x="152" y="408" width="12" height="12" fill="#d97706"/><text x="170" y="418" font-family="sans-serif" font-size="10">Erhaltung B2–B4</text>
 <rect x="310" y="408" width="12" height="12" fill="#64748b"/><text x="328" y="418" font-family="sans-serif" font-size="10">Rückbau C1–C4</text>
 <text x="490" y="418" font-family="sans-serif" font-size="10" fill="#5a6b7b">Balken = Basisfall, Linie = Bandbreite min–max; CO₂-Amortisation gegen 1.451,5 t CO₂/km·a LKW-Einsparung (Autobahnausbau: N/A, kein Einspareffekt)</text>
-<text x="24" y="446" font-family="monospace" font-size="9" fill="#5a6b7b">schema 1.4.0 · umd 3ef9b05fd8a4 · commit 1e7087c · mc_seed 20261225 · r 0.018</text>
+<text x="24" y="446" font-family="monospace" font-size="9" fill="#5a6b7b">schema 1.4.0 · umd fd33d4e08b84 · commit 1e7087c · mc_seed 20261225 · r 0.018</text>
 </svg>

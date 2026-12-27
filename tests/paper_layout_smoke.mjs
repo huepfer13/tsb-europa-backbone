@@ -146,7 +146,20 @@ try {
     await context.close();
     activePage = null;
   }
-  console.log('PASS: Paper-Layout-Smoke-Test (16 Inline-Diagramme, kein Overflow/Overlap, kein &amp;, Lightbox 100/150 % + ESC, 0 Errors)');
+  // 5) Legacy-Hash-Redirect: index.html#kapitel-9 muss auf paper.html weiterleiten (Review P0).
+  {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+    page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
+    await page.goto(`${baseUrl}/index.html?lang=de#kapitel-9`, { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(/paper\.html\?lang=de#kapitel-9$/, { timeout: 10000 });
+    assert.equal(await page.evaluate(() => window.location.hash), '#kapitel-9');
+    assert.deepEqual(errors, [], `Browserfehler beim Kapitel-9-Redirect: ${errors.join(' | ')}`);
+    await context.close();
+  }
+  console.log('PASS: Paper-Layout-Smoke-Test (16 Inline-Diagramme, kein Overflow/Overlap, kein &amp;, Lightbox 100/150 % + ESC, Kapitel-9-Redirect, 0 Errors)');
 } catch (err) {
   if (activePage) {
     fs.mkdirSync(path.join(ROOT, 'artifacts'), { recursive: true });

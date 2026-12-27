@@ -26,6 +26,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Python-Abhängigkeiten installieren (jsonschema für Storyboard-Gate)
+        run: python3 -m pip install --user --break-system-packages -r requirements.txt
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
@@ -50,6 +53,8 @@ jobs:
           node --check scripts/solve_game.mjs
           node --check scripts/build_sustainability_lca.mjs
           node --check scripts/validate_calibration_surrogate.mjs
+          node --check scripts/build_game_world.mjs
+          node --check scripts/build_cost_model.mjs
           node --check js/game_campaign.mjs
           node --check scripts/compile_storyboard.mjs
           node --check scripts/render_storyboard.mjs
@@ -61,13 +66,20 @@ jobs:
           node --check tests/paper_layout_smoke.mjs
           node --check tests/campaign_smoke.mjs
           node --check tests/calibration_surrogate.test.mjs
+          node --check tests/europe_world.test.mjs
           python3 -m py_compile calibration/pypsa/export_surrogate.py calibration/sumo/build_network.py calibration/sumo/export_sumo_surrogate.py
 
       - name: UMD-Adapter-Drift prüfen (Single Source of Truth)
         run: node scripts/build_power_umd.mjs --check
 
+      - name: Ökonomie-SSOT deterministisch aus economics.js prüfen
+        run: node scripts/build_cost_model.mjs --check
+
       - name: Provenance-, Annahmen- & Pilot-Trennungs-Check
         run: python3 scripts/check_provenance.py
+
+      - name: Europa-195-Hub-Welt deterministisch prüfen
+        run: node scripts/build_game_world.mjs --check
 
       - name: Semantische Konsistenz (Altstrings, Paper-Quellen, DEM/H2, Chart-Schema)
         run: python3 scripts/check_semantic_consistency.py
@@ -77,9 +89,13 @@ jobs:
           node scripts/validate_calibration_surrogate.mjs --check
           python3 calibration/pypsa/export_surrogate.py --dry-run
           python3 calibration/sumo/export_sumo_surrogate.py --dry-run
+          python3 -m unittest discover -s calibration/sumo/tests -p 'test_*.py'
 
       - name: Verkehrs-, Wirtschaftlichkeits- & NUTS-Tests (Welle B/C)
         run: node --test tests/simulation.test.mjs
+
+      - name: Europa-195-Hub-Welt & Korridor-Solver-Tests
+        run: node --test tests/europe_world.test.mjs
 
       - name: SCE-Genossenschaftsmodell Tests (Welle 4)
         run: node --test tests/cooperative_model.test.mjs

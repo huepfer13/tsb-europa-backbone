@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- chart=highway_damping_ledger; schema_version=1.3.1; umd_sha256=3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c; git_commit=1e7087c; mc_seed=20261225; discount_rate_base=0.018; generated_at_utc=2026-12-27T00:00:00Z -->
+<!-- chart=highway_damping_ledger; schema_version=1.3.1; umd_sha256=fd33d4e08b84ef3ad36c49ed60cb2095fa35300a69aad8c8604b601bd352ae6d; git_commit=1e7087c; mc_seed=20261225; discount_rate_base=0.018; generated_at_utc=2026-12-27T00:00:00Z -->
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img" aria-label="Autobahn-Dämpfungsledger MW1–MW18 (9 heuristisch / 9 extrapoliert)">
 <rect width="760" height="500" fill="#ffffff"/>
 <text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#14202b">Autobahn-Dämpfungsledger MW1–MW18 (9 heuristisch / 9 extrapoliert)</text>
@@ -94,5 +94,5 @@
 <line x1="697.7" y1="205.7" x2="705.7" y2="205.7" stroke="#14202b"/>
 <line x1="697.7" y1="90.0" x2="705.7" y2="90.0" stroke="#14202b"/>
 <text x="701.7" y="374.0" text-anchor="middle" font-family="monospace" font-size="8" fill="#14202b">MW18</text><rect x="60" y="430" width="12" height="12" fill="#0b6bcb"/><text x="78" y="441" font-family="sans-serif" font-size="10">heuristisch API (Band ±10 %, nicht kalibriert)</text><rect x="400" y="430" width="12" height="12" fill="#d97706"/><text x="418" y="441" font-family="sans-serif" font-size="10">Modell-Extrapolation (±15 %)</text><text x="60" y="465" font-family="sans-serif" font-size="10" fill="#5a6b7b">y: Dämpfungsfaktor (0,65–1,00) · Fehlerbalken = ci_low/ci_high · x: MW1–MW18</text>
-<text x="24" y="486" font-family="monospace" font-size="9" fill="#5a6b7b">schema 1.3.1 · umd 3ef9b05fd8a4 · commit 1e7087c · mc_seed 20261225 · r 0.018</text>
+<text x="24" y="486" font-family="monospace" font-size="9" fill="#5a6b7b">schema 1.3.1 · umd fd33d4e08b84 · commit 1e7087c · mc_seed 20261225 · r 0.018</text>
 </svg>

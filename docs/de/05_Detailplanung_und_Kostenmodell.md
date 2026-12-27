@@ -61,7 +61,7 @@ Die TSB-Varianten A kosten inklusive Großknoten (150 Mio. €/Knoten, `src_11`,
 - Risiko-Puffer: 25 % auf den Basis-CAPEX (`src_13`, `[Modellannahme]`).
 - Lebensdauer Fahrweg: 60–80 Jahre, Kapitaldienst rund 24 % geringer als bei konventionellen Systemen (`src_01`, `src_12`).
 
-| Korridor | Länge | Knoten | CAPEX Basis | Bandbreite | inkl. 25 % Risiko-Puffer | OPEX p. a. (2,2 %) | TCO 60 Jahre |
+| Korridor | Länge | Knoten | CAPEX Basis | Bandbreite | inkl. 25 % Risiko-Puffer | OPEX p. a. (2,2 % Instandhaltung + Energie) | TCO 60 Jahre |
 |---|---|---|---|---|---|---|---|
 | P1 Dresden–Prag (A) | 150 km | 2 | 3.675,0 Mio. € | 3.240–4.110 | 4.593,75 Mio. € | 241,5 Mio. € | 20.094,9 Mio. € |
 | P2 Nürnberg–Pilsen–Prag (A) | 282 km | 3 | 6.795,0 Mio. € | 6.000–7.590 | 8.493,8 Mio. € | 149,5 Mio. € | 15.764,4 Mio. € |

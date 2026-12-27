@@ -1,0 +1,17 @@
+{
+  "name": "tsb-europa-backbone",
+  "version": "1.7.1",
+  "private": true,
+  "description": "Offenes Konzept- und Simulationsprojekt für einen automatisierten Güter- und Stromkorridor",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:power-018": "COUPLING_DISCOUNT_RATE=0.018 node --test tests/power_simulation.test.mjs",
+    "test:power-030": "COUPLING_DISCOUNT_RATE=0.030 node --test tests/power_simulation.test.mjs",
+    "test:smokes": "node tests/campaign_smoke.mjs && node tests/game_smoke.mjs && node tests/director_smoke.mjs && node tests/paper_layout_smoke.mjs",
+    "check": "npm run check:gates",
+    "check:gates": "node scripts/build_cost_model.mjs --check && node scripts/build_game_world.mjs --check && node scripts/solve_game.mjs --objective pareto --check && node scripts/build_power_umd.mjs --check && node scripts/validate_calibration_surrogate.mjs --check && node scripts/build_canonical_metrics.mjs --check && node scripts/export_chart_series.mjs --check && node scripts/build_charts.mjs --check && node scripts/build_sustainability_lca.mjs --check && python3 scripts/check_provenance.py && python3 scripts/validate_i18n.py && python3 scripts/check_semantic_consistency.py"
+  }
+}
