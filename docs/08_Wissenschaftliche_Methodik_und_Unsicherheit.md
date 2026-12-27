@@ -201,3 +201,16 @@ Die 6 nicht-dominierten Pfade (Abb. 12) spannen einen fünfdimensionalen Zielrau
 ### 7.3 Grenzen der diskreten Rollout-Brücke (Abb. 14)
 
 Das 576-Pfad-Raster ist vollfaktoriell über diskrete Hebelstufen definiert; nichtlineare Kipppunkte zwischen den Stufen (z. B. kritische Netzlast- oder Finanzierungsschwellen) werden nicht interpoliert. Die `rollout_bridge` (Abb. 14) endet auf dem NKI-optimalen Pareto-Punkt `C,C,C,B,C` (nicht auf einem dominierten modalen Pfad); Schritte 1–2 liefern die NKI-Substanz, Schritte 3–5 sind NKI-neutral und steuern Min-DSCR/Förderbedarf. Sie modelliert derzeit **keine Umweg-, Verzögerungs- oder Stranded-Asset-Kosten**, falls politische Blockaden eine temporäre Ausweichroute erzwingen; Akzeptanz- und Genehmigungsrisiken bleiben Risk-Flags. Die ausgewiesenen Schrittgewinne stellen daher komparativ-statische Potenziale dar, keine voll dynamischen Pfadabhängigkeitskosten.
+
+### 7.4 Reverse-CBA: Break-even der ausgeklammerten Non-Claims
+
+Die folgende Rechnung beantwortet ausschließlich die Frage, welcher zusätzliche Barwertnutzen nötig wäre, um die politische Förderschwelle $\text{BCR} = 1{,}0$ zu erreichen. Sie unterstellt **keine** Aufteilung auf einzelne Non-Claims und keine zusätzlichen Annahmen. Der heute angesetzte Jahresnutzen enthält den CO₂-Schattenpreis (65,3 Mio. €/a bei 300 €/t) und weitere externe Kosteneinsparungen (36,3 Mio. €/a); zusätzlich zu erschließen sind u. a. Personenverkehrs-Reisezeitgewinne, vermiedener Redispatch/Netzentlastung und Versorgungssicherheit.
+
+| Auslegung (honest) | PV-Kosten (Mio. €) | PV-Nutzen (Mio. €) | NKI (Mio. €) | BCR | ΔPV bis BCR 1,0 (Mio. €) | Δ pro Jahr (Mio. €/a) | Ziel-Jahresnutzen (Mio. €/a) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| P1-Baseline | 12.492,0 | 3.709,4 | −8.782,7 | 0,297 | 8.782,7 | +240,6 | 342,2 |
+| `C,C,C,B,C` (bester H2-freier Pareto-Punkt) | 7.923,2 | 3.709,4 | −4.213,9 | 0,468 | 4.213,9 | **+115,4** | 217,0 |
+| `C,C,C,C,C` (Finanzierungs-Punkt) | 8.301,9 | 3.709,4 | −4.592,5 | 0,447 | 4.592,5 | +125,8 | 227,4 |
+| Baulos 0 (ehrlich, 112,5 km) | 8.905,6 | 2.022,9 | −6.882,7 | 0,227 | 6.882,7 | +198,9 | 257,4 |
+
+*Berechnung:* ΔPV = PV-Kosten − PV-Nutzen = −NKI; Δ pro Jahr = ΔPV / PV-Faktor (60 Jahre, 1,8 % real: 36,5071 für P1-Pfade; 34,6046 für Baulos 0 mit 3,5 Jahren Bauzeit). Quelle: `js/economics.js` (`computeProjectEconomics`, `computeBaulos0BusinessCase`) auf `data/cost_model.json`; alle Werte deterministisch ohne Zusatzannahmen. Der beste H2-freie Pareto-Pfad müsste demnach zusätzlich **115,4 Mio. €/a** an heute nicht bewerteten Nutzen erschließen (Jahresnutzen 101,6 → 217,0 Mio. €/a); ob dies durch Personenverkehr, Redispatch-/Netzentlastung und Versorgungssicherheit erreichbar ist, bleibt offene Forschungs- und Politikfrage.

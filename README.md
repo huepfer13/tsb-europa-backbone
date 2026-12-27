@@ -1,8 +1,8 @@
 # TSB Europa-Backbone (Güterverkehr)
 
-Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbone (Güterverkehr)“**: Portal-Startseite (`index.html`), wissenschaftliches Konzeptpapier (`paper.html`), interaktive Vollbild-Karte & Simulation (`map.html`), deterministisches Planungsspiel (`game.html`, in Vorbereitung), offene Live-Verkehrs- und Stromdaten, Stromverbund-/HGÜ-Layer mit Sektor-Kopplung, Varianten- und Kostenmodell sowie NUTS-2-Wohlstandsanalyse. Kein Build-Step, kein Tailwind, keine API-Keys.
+Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbone (Güterverkehr)“**: Portal-Startseite (`index.html`), wissenschaftliches Konzeptpapier (`paper.html`), interaktive Vollbild-Karte & Simulation (`map.html`), deterministisches Planungsspiel (`game.html`, 576 Pfade), offene Live-Verkehrs- und Stromdaten, Stromverbund-/HGÜ-Layer mit Sektor-Kopplung, Varianten- und Kostenmodell sowie NUTS-2-Wohlstandsanalyse. Kein Build-Step, kein Tailwind, keine API-Keys.
 
-**GitHub-Pages-URL:** `https://huepfer13.github.io/tsb-europa-backbone/` · **Version:** `v1.3.1` (Branch `fix/v1.3.1-audit-remediation`) · **Zitierformat:** `CITATION.cff`
+**GitHub-Pages-URL:** `https://huepfer13.github.io/tsb-europa-backbone/` · **Version:** `v1.4.0` (Branch `feat/v1.4.0-sim-game`, Commit `1e7087c`) · **Zitierformat:** `CITATION.cff`
 
 ## Was die Anwendung bietet
 
@@ -70,4 +70,4 @@ node --test tests/game_engine.test.mjs
 - **Kein externes Review-Verfahren:** `REPRODUCIBILITY.md` ist ein Selbsttest- und Reproduktionsnachweis; ein externes Review steht aus.
 - **Spiel-Messreihen & Strategie-Diagramme:** `data/game_runs.json` (576 Pfade) und `data/game_pareto.json` (Schema 1.4.0, Top-Picks, No-Regret-Dominanz, Rollout-Bridge) speisen Abb. 12–14 (Pareto-Scatter, Hebel-Dominanz, Ausbaupfad) im Paper.
 
-**Selbstständiges Planungsspiel:** `game.html` + `js/game_engine.mjs` + `scripts/solve_game.mjs` nutzen denselben deterministischen Rechenkern (5 Runden × 4 Optionen = 1.024 Pfade, History-/Branch-Vergleich, Pareto-Solver).
+**Selbstständiges Planungsspiel:** `game.html` + `js/game_engine.mjs` + `scripts/solve_game.mjs` nutzen denselben deterministischen Rechenkern (5 Runden mit 4/4/4/3/3 Optionen = 576 Pfade, History-/Branch-Vergleich, Pareto-Solver).
