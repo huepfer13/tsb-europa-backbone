@@ -1351,6 +1351,334 @@
       "values": {},
       "url_status": "verified",
       "locator_note": "duisport-Website am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_bayernhafen_nbg_2023",
+      "cite_key": "bayernhafen_nbg_2023",
+      "category": "regional_infrastructure",
+      "authors": [
+        "bayernhafen GmbH & Co. KG"
+      ],
+      "year": 2023,
+      "title": "Versorgungsgarant: bayernhafen Nürnberg trotzt Herausforderungen (Geschäftsjahr 2022)",
+      "venue_or_publisher": "bayernhafen",
+      "doi": null,
+      "url": "https://www.bayernhafen.de/versorgungsgarant-bayernhafen-nuernberg-trotzt-herausforderungen/",
+      "additional_urls": [],
+      "chapters": [
+        "docs/09",
+        "EXECUTIVE_BRIEF_Baulos0",
+        "OUTREACH_ENTWUERFE_Baulos0"
+      ],
+      "claim_scope": "Offizielle bayernhafen-Pressemitteilung vom 14.03.2023 zum Geschäftsjahr 2022: 4,3 Mio. t Güterumschlag per Schiff und Bahn in Nürnberg/Roth, 356.501 TEU im Kombinierten Verkehr und Erweiterung der KV-Terminal-Kranleistung um rund 21 % auf über 400.000 TEU/Jahr wegen Kapazitätsgrenzen. Belegt Umschlagmengen und Erweiterungsbedarf, nicht jedoch die konkrete Verteilung der LKW-Vor- und Nachläufe.",
+      "type": "primary",
+      "publisher": "bayernhafen GmbH & Co. KG",
+      "date": "2023-03-14",
+      "claims": "4,3 Mio. t Güterumschlag 2022 per Schiff und Bahn; 356.501 TEU KV 2022; Erweiterung des KV-Terminals um rund 21 % auf über 400.000 TEU/Jahr wegen Kapazitätsgrenzen.",
+      "values": {
+        "umschlag_schiff_bahn_mio_t_2022": 4.3,
+        "kv_terminal_teu_2022": 356501,
+        "kv_terminal_teu_capacity_after_expansion": 400000,
+        "kv_expansion_pct": 21,
+        "article_date": "2023-03-14"
+      },
+      "url_status": "verified",
+      "locator_note": "bayernhafen-Pressemitteilung am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_gnf_daten_fakten",
+      "cite_key": "gnf_daten_fakten",
+      "category": "regional_infrastructure",
+      "authors": [
+        "Zweckverband Gewerbepark Nürnberg – Feucht – Wendelstein"
+      ],
+      "year": 2026,
+      "title": "Gewerbepark Nürnberg – Feucht – Wendelstein: Daten und Fakten",
+      "venue_or_publisher": "Zweckverband Gewerbepark Nürnberg – Feucht – Wendelstein",
+      "doi": null,
+      "url": "https://gewerbepark-nuernberg-feucht.de/daten-und-fakten",
+      "additional_urls": [],
+      "chapters": [
+        "docs/09",
+        "EXECUTIVE_BRIEF_Baulos0",
+        "OUTREACH_ENTWUERFE_Baulos0"
+      ],
+      "claim_scope": "Offizielle Standortseite des Zweckverbands: 843.896 m² (84,4 ha) Gesamtfläche, ca. 62 Unternehmen, über 3.000 Arbeitsplätze, direkter Autobahnanschluss zur A6 (Ausfahrt 59 Nürnberg-Langwasser), GRZ 0,8 und GFZ 2,4. Belegt Flächendichte und Standortgröße, nicht die realen Pendler- oder LKW-Fahrten.",
+      "type": "primary",
+      "publisher": "Zweckverband Gewerbepark Nürnberg – Feucht – Wendelstein",
+      "date": "2026",
+      "claims": "843.896 m² Gesamtfläche, ca. 62 Unternehmen, über 3.000 Arbeitsplätze, A6-Ausfahrt 59, GRZ 0,8 / GFZ 2,4.",
+      "values": {
+        "gesamtflaeche_m2": 843896,
+        "gesamtflaeche_ha": 84.4,
+        "unternehmen_approx": 62,
+        "arbeitsplaetze_over": 3000,
+        "grz": 0.8,
+        "gfz": 2.4,
+        "a6_exit": 59,
+        "a6_exit_label": "AS 59 Nürnberg-Langwasser"
+      },
+      "url_status": "verified",
+      "locator_note": "Offizielle Standortseite am 2026-12-27 mit HTTP 200 verifiziert; die im Auftrag genannte Domain ohne 'berg' (gewerbepark-nuern-feucht.de) ist nicht auflösbar, offizielle Domain ist gewerbepark-nuernberg-feucht.de."
+    },
+    {
+      "id": "src_bast_zaehlstellen_2025",
+      "cite_key": "bast_zaehlstellen_2025",
+      "category": "regional_infrastructure",
+      "authors": [
+        "Bundesanstalt für Straßenwesen (BASt)"
+      ],
+      "year": 2025,
+      "title": "Automatische Straßenverkehrszählung 2025 – Zählstellen A6 (9753, 9047) und A73 (9005)",
+      "venue_or_publisher": "Bundesanstalt für Straßenwesen (BASt)",
+      "doi": null,
+      "url": "https://www.bast.de/DE/Themen/Digitales/HF_1/Massnahmen/verkehrszaehlung/Daten/2025_1/Jawe2025.html",
+      "additional_urls": [
+        "https://www.bast.de/DE/Themen/Digitales/HF_1/Massnahmen/verkehrszaehlung/Daten/2025_1/Jawe2025.html?detail=9753&filter=true&map=0&nn=765372",
+        "https://www.bast.de/DE/Themen/Digitales/HF_1/Massnahmen/verkehrszaehlung/Daten/2025_1/Jawe2025.html?detail=9005&filter=true&map=1&nn=419442"
+      ],
+      "chapters": [
+        "docs/09",
+        "EXECUTIVE_BRIEF_Baulos0",
+        "OUTREACH_ENTWUERFE_Baulos0"
+      ],
+      "claim_scope": "Offizielle BASt-Jahresauswertung 2025 der automatischen Dauerzählstellen: A6 AK Nürnberg-Ost (O) BASt-Nr. 9753 mit 43.676 Kfz/24 h und 9.723 Schwerverkehr (22,3 %), A6 AK Nürnberg-Ost (W) Nr. 9047 sowie A73 AD Nürnberg/Feucht (W) Nr. 9005. Belegt hohe Korridor-Dauerbelastung an den Engpassstellen, nicht den Anteil lokaler Kurzstrecken-Shuttles.",
+      "type": "primary",
+      "publisher": "Bundesanstalt für Straßenwesen (BASt)",
+      "date": "2025",
+      "claims": "BASt-Dauerzählstellen A6 9753 (43.676 Kfz/24 h, 9.723 SV) und 9047 sowie A73 AD Nürnberg/Feucht 9005.",
+      "values": {
+        "stations": [
+          "9753",
+          "9047",
+          "9005"
+        ],
+        "station_9753_road": "A6",
+        "station_9753_name": "AK Nürnberg-Ost (O)",
+        "station_9753_dtv_kfz_2025": 43676,
+        "station_9753_dtv_sv_2025": 9723,
+        "station_9753_sv_share_pct_2025": 22.3,
+        "station_9047_road": "A6",
+        "station_9047_name": "AK Nürnberg-Ost (W)",
+        "station_9005_road": "A73",
+        "station_9005_name": "AD Nürnberg/Feucht (W)"
+      },
+      "url_status": "verified",
+      "locator_note": "BASt-Zählstellenseite 2025 und Detailseiten (9753, 9005) am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_hafenbruecken_nbg",
+      "cite_key": "hafenbruecken_nbg",
+      "category": "regional_infrastructure",
+      "authors": [
+        "Stadt Nürnberg – Servicebetrieb Öffentlicher Raum (SÖR)"
+      ],
+      "year": 2026,
+      "title": "Projekt Hafenbrücken – Erneuerung der Hafenbrücken über Südwesttangente und Main-Donau-Kanal",
+      "venue_or_publisher": "Stadt Nürnberg",
+      "doi": null,
+      "url": "https://www.nuernberg.de/internet/soer_nbg/hafenbruecken.html",
+      "additional_urls": [
+        "https://www.nuernberg.de/internet/soer_nbg/fsw_bruecke.html",
+        "https://www.nuernberg.de/internet/soer_nbg/phb_hafenstrassenbruecken.html"
+      ],
+      "chapters": [
+        "docs/09",
+        "EXECUTIVE_BRIEF_Baulos0",
+        "OUTREACH_ENTWUERFE_Baulos0"
+      ],
+      "claim_scope": "Offizielle Projektseite der Stadt Nürnberg: Erneuerung der Frankenschnellwegbrücke über Südwesttangente und Main-Donau-Kanal sowie der Hafenstraßenbrücken; die Frankenschnellwegbrücke musste nach einer Brückenprüfung im März 2026 vollständig gesperrt werden, weil sie den Verkehrsbelastungen nicht mehr sicher standhielt; Neubau der Brücken an der Hafenstraße bis 2030 vorgesehen. Belegt Sanierungs-/Ersatzbedarf im Hafenkorridor, nicht die Verursachung durch einzelne Verkehre.",
+      "type": "primary",
+      "publisher": "Stadt Nürnberg – Servicebetrieb Öffentlicher Raum (SÖR)",
+      "date": "2026",
+      "claims": "Frankenschnellwegbrücke über Südwesttangente und Main-Donau-Kanal im März 2026 vollständig gesperrt; Ersatzneubau der Hafenbrücken bis 2030 vorgesehen.",
+      "values": {
+        "closed_since": "2026-03",
+        "bridges_project_count": 3,
+        "completion_target": 2030
+      },
+      "url_status": "verified",
+      "locator_note": "Stadt-Nürnberg-Projektseiten (Hafenbrücken, Frankenschnellwegbrücke, Hafenstraßenbrücken) am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_brueckenbericht_soer_2023",
+      "cite_key": "brueckenbericht_soer_2023",
+      "category": "regional_infrastructure",
+      "authors": [
+        "Stadt Nürnberg – Servicebetrieb Öffentlicher Raum (SÖR)"
+      ],
+      "year": 2023,
+      "title": "Brückenbericht SÖR 2023",
+      "venue_or_publisher": "Stadt Nürnberg",
+      "doi": null,
+      "url": "https://www.nuernberg.de/imperia/md/soer_nbg/dokumente/grau/brueckenbericht_soer_2023_final.pdf",
+      "additional_urls": [],
+      "chapters": [
+        "docs/09",
+        "EXECUTIVE_BRIEF_Baulos0",
+        "OUTREACH_ENTWUERFE_Baulos0"
+      ],
+      "claim_scope": "Offizieller Brückenbericht des SÖR Nürnberg (2023): Abbruch und Neubau der Frankenschnellwegbrücke über Südwesttangente und Main-Donau-Kanal (Ost und West) wegen Spannungsrisskorrosion mit 336,2 Mio. € einschließlich flankierender Maßnahmen ohne Behelfsbrücken; auch die Hafenstraßenbrücken über Main-Donau-Kanal und Südwesttangente sind wegen Spannungsrisskorrosion zum Ersatz vorgesehen; Rothenburger Straße über Südwesttangente Ersatzneubau 10,0 Mio. €. Belegt konkrete Brücken-Ersatzneubauten und Kosten im Hafen-/Südwesttangenten-Korridor.",
+      "type": "primary",
+      "publisher": "Stadt Nürnberg – Servicebetrieb Öffentlicher Raum (SÖR)",
+      "date": "2023-09",
+      "claims": "Frankenschnellwegbrücke (Ost/West) wegen Spannungsrisskorrosion 336,2 Mio. €; Hafenstraßenbrücken ebenfalls betroffen; Rothenburger Straße über Südwesttangente 10,0 Mio. €.",
+      "values": {
+        "frankenschnellwegbruecke_cost_mio_eur": 336.2,
+        "rothenburger_strasse_bridge_cost_mio_eur": 10.0,
+        "cause": "Spannungsrisskorrosion"
+      },
+      "url_status": "verified",
+      "locator_note": "SÖR-Brückenbericht 2023 (PDF) am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_schwarzachbruecke_a9",
+      "cite_key": "schwarzachbruecke_a9",
+      "category": "regional_infrastructure",
+      "authors": [
+        "Die Autobahn GmbH des Bundes"
+      ],
+      "year": 2026,
+      "title": "Ersatzneubau Schwarzachbrücke (A9 zwischen AK Nürnberg-Ost und AD Nürnberg/Feucht)",
+      "venue_or_publisher": "Die Autobahn GmbH des Bundes",
+      "doi": null,
+      "url": "https://www.autobahn.de/planen-bauen/projekt/ersatzneubau-schwarzachbruecke",
+      "additional_urls": [],
+      "chapters": [
+        "docs/09",
+        "EXECUTIVE_BRIEF_Baulos0",
+        "OUTREACH_ENTWUERFE_Baulos0"
+      ],
+      "claim_scope": "Offizielles Projekt der Autobahn GmbH: Die 1936 gebaute Schwarzachbrücke zwischen AK Nürnberg-Ost und AD Nürnberg/Feucht wird wegen schlechten Bauwerkszustands und für die heutigen Verkehrsverhältnisse nicht mehr ausreichender Tragreserven ersetzt; als Ursache nennt die Autobahn GmbH die durch den rasant angestiegenen Güter- und Schwerverkehr eingetretene Nutzungsänderung. Ersatzneubau 2021 bis Ende 2026, Kosten ca. 35 Mio. €, Länge 76 m, Kostenträger Bund. Belegt einen konkreten Brücken-Ersatzneubau im Korridor Nürnberg-Ost/Feucht und die offizielle Begründung mit gestiegener Schwerverkehrsbelastung.",
+      "type": "primary",
+      "publisher": "Die Autobahn GmbH des Bundes",
+      "date": "2026",
+      "claims": "Schwarzachbrücke (A9, Baujahr 1936) zwischen AK Nürnberg-Ost und AD Nürnberg/Feucht wird bis Ende 2026 für ca. 35 Mio. € ersetzt; schlechter Zustand und nicht mehr ausreichende Tragreserven bei gestiegenem Güter-/Schwerverkehr.",
+      "values": {
+        "built": 1936,
+        "length_m": 76,
+        "cost_mio_eur": 35.0,
+        "construction_start": 2021,
+        "completion": "Ende 2026"
+      },
+      "url_status": "verified",
+      "locator_note": "Autobahn-GmbH-Projektseite am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_wendelsteinbruecke_a73",
+      "cite_key": "wendelsteinbruecke_a73",
+      "category": "regional_infrastructure",
+      "authors": [
+        "Die Autobahn GmbH des Bundes"
+      ],
+      "year": 2025,
+      "title": "Ersatzneubau des Bauwerks der Anschlussstelle Wendelstein – Brücke St 2225 über A73",
+      "venue_or_publisher": "Die Autobahn GmbH des Bundes",
+      "doi": null,
+      "url": "https://www.autobahn.de/planen-bauen/projekt/ersatzneubau-des-bauwerks-der-anschlussstelle-wendelstein",
+      "additional_urls": [
+        "https://www.autobahn.de/storage/user_upload/qbank/2025_08_05_A73_AS_Wendelstein_Infoblatt_web.pdf"
+      ],
+      "chapters": [
+        "docs/09",
+        "EXECUTIVE_BRIEF_Baulos0",
+        "OUTREACH_ENTWUERFE_Baulos0"
+      ],
+      "claim_scope": "Offizielles Projekt der Autobahn GmbH: Die gut 50 Jahre alte Brücke der St 2225 über die A73 an der Anschlussstelle Wendelstein (nahe Feucht) wird wegen baulicher und altersbedingter Defizite sowie nicht mehr ausreichender Tragreserven für die heutigen Verkehrsverhältnisse ersetzt; Ersatzneubau 2025–Ende 2026, Kosten 12,4 Mio. €, Kostenträger Bund. Belegt einen konkreten Brücken-Ersatzneubau direkt an der A73 im Korridor Feucht/Wendelstein.",
+      "type": "primary",
+      "publisher": "Die Autobahn GmbH des Bundes",
+      "date": "2025",
+      "claims": "Brücke St 2225 über die A73 an der AS Wendelstein: gut 50 Jahre alt, bauliche/altersbedingte Defizite und unzureichende Tragreserven; Ersatzneubau 2025–2026 für 12,4 Mio. €.",
+      "values": {
+        "bridge_age_years": 50,
+        "cost_mio_eur": 12.4,
+        "completion": "Ende 2026",
+        "span_m": 53
+      },
+      "url_status": "verified",
+      "locator_note": "Autobahn-GmbH-Projektseite und Infoblatt (Stand April 2025) am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_talbruecke_unterrieden_a6",
+      "cite_key": "talbruecke_unterrieden_a6",
+      "category": "regional_infrastructure",
+      "authors": [
+        "Die Autobahn GmbH des Bundes"
+      ],
+      "year": 2025,
+      "title": "Erneuerung der Talbrücke Unterrieden (A6 östlich von Nürnberg)",
+      "venue_or_publisher": "Die Autobahn GmbH des Bundes",
+      "doi": null,
+      "url": "https://www.autobahn.de/planen-bauen/projekt/erneuerung-der-talbruecke-unterrieden",
+      "additional_urls": [
+        "https://www.autobahn.de/aktuelles/aktuell/a6-fertigstellung-des-ersatzneubaus-der-talbruecke-unterrieden"
+      ],
+      "chapters": [
+        "docs/09",
+        "EXECUTIVE_BRIEF_Baulos0",
+        "OUTREACH_ENTWUERFE_Baulos0"
+      ],
+      "claim_scope": "Offizielles Projekt der Autobahn GmbH: Die 652 m lange Talbrücke Unterrieden im Zuge der A6 östlich von Nürnberg (Spannbeton-Hohlkasten) wurde 2019 bis Ende 2025 vollständig durch einen Neubau ersetzt; Kosten rund 97,5 Mio. €, Kostenträger Bund im Sonderprogramm Brückenmodernisierung; der Neubau wurde für heutige und künftige Verkehrslasten bemessen. Belegt einen abgeschlossenen, kostenintensiven Brücken-Ersatzneubau im A6-Korridor östlich von Nürnberg.",
+      "type": "primary",
+      "publisher": "Die Autobahn GmbH des Bundes",
+      "date": "2025-11-28",
+      "claims": "A6 Talbrücke Unterrieden östlich Nürnberg, 652 m, Spannbeton-Hohlkasten, Ersatzneubau 2019–Ende 2025, ca. 97,5 Mio. € im Sonderprogramm Brückenmodernisierung.",
+      "values": {
+        "length_m": 652,
+        "cost_mio_eur": 97.5,
+        "construction_start": 2019,
+        "completion": "Ende 2025"
+      },
+      "url_status": "verified",
+      "locator_note": "Autobahn-GmbH-Projektseite und Fertigstellungsmeldung vom 2025-11-28 am 2026-12-27 mit HTTP 200 verifiziert."
+    },
+    {
+      "id": "src_bmdv_tsb_machbarkeit_2021",
+      "cite_key": "bmdv_tsb_machbarkeit_2021",
+      "category": "megaproject_costs",
+      "authors": [
+        "Bundesministerium für Digitales und Verkehr (BMDV)",
+        "TTK GmbH"
+      ],
+      "year": 2021,
+      "title": "Machbarkeitsstudien zum Einsatz alternativer Verkehrssysteme im Vergleich zum konventionellen Schienenverkehr – Teil 1 (TSB)",
+      "venue_or_publisher": "Bundesministerium für Digitales und Verkehr (BMDV)",
+      "doi": null,
+      "url": "https://bmdv.bund.de/SharedDocs/DE/Anlage/E/machbarkeitsstudien-einsatz-alternative-verkehrssysteme.pdf?__blob=publicationFile",
+      "additional_urls": [
+        "https://www.bmv.de/SharedDocs/DE/Anlage/E/machbarkeitsstudien-einsatz-alternative-verkehrssysteme.pdf?__blob=publicationFile"
+      ],
+      "chapters": [
+        "EXECUTIVE_BRIEF_Baulos0",
+        "BUERGER_FAQ_Baulos0",
+        "OUTREACH_ENTWUERFE_Baulos0"
+      ],
+      "claim_scope": "Offizielle BMDV-Machbarkeitsstudie (TTK GmbH 12/2021), Tabellen 18/19 (Kostenstand 2020): generalisierte Gesamtkosten Straßenbahn/Stadtbahn zweigleisig oberirdisch 15–25 Mio. €/km inklusive Bauwerken und Haltestellen; reiner Fahrweg zweigleisig oberirdisch 10–15 Mio. €/km; TSB aufgeständert 20–25 Mio. €/km (generalisiert) bzw. 20–25 Mio. €/km Fahrweg zweigleisig; U-Bahn unterirdisch 140–160 Mio. €/km. Belegt einen Größenordnungs-Anker für Straßenbahn-Neubaukosten und TSB-Fahrwegkosten, nicht die Gesamtprojektkosten inklusive Terminals, Flotte und 525-kV-Mitverlegung.",
+      "type": "primary",
+      "publisher": "Bundesministerium für Digitales und Verkehr (BMDV)",
+      "date": "2021-12-07",
+      "claims": "Straßenbahn/Stadtbahn zweigleisig oberirdisch 15–25 Mio. €/km Gesamtkosten (10–15 Mio. €/km reiner Fahrweg), TSB aufgeständert 20–25 Mio. €/km (Kostenstand 2020, inkl. Bauwerke/Haltestellen bzw. Fahrweg).",
+      "values": {
+        "tram_stadtbahn_generalized_total_mio_eur_per_km": [
+          15,
+          25
+        ],
+        "tram_stadtbahn_route_mio_eur_per_km": [
+          10,
+          15
+        ],
+        "tsb_elevated_generalized_mio_eur_per_km": [
+          20,
+          25
+        ],
+        "tsb_elevated_route_mio_eur_per_km": [
+          20,
+          25
+        ],
+        "price_base": 2020
+      },
+      "url_status": "verified",
+      "locator_note": "BMDV-PDF am 2026-12-27 mit HTTP 200 und 7,68 MB verifiziert; Tabellen 18/19 auf den Seiten 137–138 (PDF-Seiten 136–138) geprüft."
     }
   ]
 }

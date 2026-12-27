@@ -2,6 +2,16 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [v1.6.1] - 2026-12-27 (Baulos-0a-Schärfung: Pendelverkehr, Flächenverdichtung, Brückenentlastung & Straßenbahn-Anker)
+
+### Added
+- **Baulos-0a-Verdichtungs- und Brückenargument verankert:** drei verifizierte Standortquellen (`src_bayernhafen_nbg_2023`, `src_gnf_daten_fakten`, `src_bast_zaehlstellen_2025`) und fünf verifizierte Brücken-Ersatzneubauquellen (`src_hafenbruecken_nbg`, `src_brueckenbericht_soer_2023`, `src_schwarzachbruecke_a9`, `src_wendelsteinbruecke_a73`, `src_talbruecke_unterrieden_a6`, neue Kategorie `regional_infrastructure`) in `data/sources.json`.
+- **`docs/09`, `EXECUTIVE_BRIEF_Baulos0.md`, `OUTREACH_ENTWUERFE_Baulos0.md`:** Kurzstrecken-Shuttle-Argument bayernhafen/GVZ ↔ Gewerbepark Feucht (~1.000+ LKW-Bewegungen/Werktag als `[Modellannahme]`), „Verdichtung durch das Netz“ auf GRZ 0,8/GFZ 2,4 statt neuer Logistikversiegelung sowie qualitativer, nicht monetarisierter Brückenentlastungsnutzen (Vierte-Potenz-Regel, dokumentierte Ersatzneubauten im Korridor) ergänzt.
+- **Größenordnungs-Anker „Straßenbahn-Niveau“ & Autobahn-Bündelung:** verifizierte BMDV-/TTK-Machbarkeitsstudie 2021 (`src_bmdv_tsb_machbarkeit_2021`, Tabellen 18/19, Preisstand 2020: Straßenbahn/Stadtbahn 15–25 Mio. €/km Gesamtkosten bzw. 10–15 Mio. €/km Fahrweg; TSB 20–25 Mio. €/km) in `EXECUTIVE_BRIEF_Baulos0.md`, `BUERGER_FAQ_Baulos0.md` (neue FAQ 12) und `OUTREACH_ENTWUERFE_Baulos0.md` (Brief 1 & 3) eingearbeitet; klare Trennung von Fahrweg und Gesamt-CAPEX (Terminals, Flotte, 525-kV), Verknüpfung mit 320 vs. 32.000 m²/km Vollversiegelung (Faktor 100) und Bündelungsgebot inklusive ehrlicher lokaler Umfahrungen bei Steigungs-/Kreuzungsengpässen (Abb. 10).
+
+### Verified
+- `validate_i18n.py`, `check_provenance.py` (67 Quellen, 67 referenziert), `check_semantic_consistency.py`, `build_canonical_metrics --check`, `build_sustainability_lca --check`, `solve_game --check`, `build_power_umd --check`, 16 SVG-Charts, 92/92 Tests sowie `campaign_smoke.mjs`, `game_smoke.mjs`, `director_smoke.mjs`, `paper_layout_smoke.mjs` – ALL EXIT 0.
+
 ## [v1.6.0] - 2026-12-27 (Serious Game: Baulos-für-Baulos-Kampagnenmodus)
 
 ### Added
