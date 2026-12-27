@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "status": "pending_offline_run",
+  "provenance": {
+    "pypsa_eur_version": null,
+    "solver": null,
+    "weather_year": 2019,
+    "config_sha256": "09fea5d4561f4f1ae335e6c2dfe323109370e21e1564af3c8211378e88d2ce9b",
+    "run_timestamp_utc": null,
+    "artifact_sha256": null
+  },
+  "power_8760h": {
+    "zones_count": 23,
+    "baseline_redispatch_mio_a": null,
+    "tsb_hvdc_redispatch_savings_mio_a": {
+      "min": null,
+      "base": null,
+      "max": null
+    },
+    "curtailment_reduction_gwh_a": null,
+    "reverse_cba_reference_gap_mio_a": 115.4,
+    "reverse_cba_gap_remaining_mio_a": null
+  },
+  "traffic_baulos0_sumo": {
+    "status": "not_started",
+    "corridor": "A3_A6_Sengenthal_Feucht_Nuernberg_Regensburg",
+    "shift_curves": []
+  }
+}

@@ -1,0 +1,82 @@
+# TSB Europa-Backbone – Offline-Kalibrierung Stufe A (PyPSA-Eur, 8760 h)
+# ---------------------------------------------------------------------------
+# Dieses Overlay ist für einen lokalen/offline PyPSA-Eur-Lauf gedacht
+# (Workstation/Homelab). Es wird NICHT von GitHub Pages oder der statischen CI
+# ausgeführt. Nach einem echten Lauf muss der Report über
+# calibration/pypsa/export_surrogate.py nach data/calibration_surrogate.json
+# exportiert und mit scripts/validate_calibration_surrogate.mjs --check geprüft
+# werden.
+#
+# Ziel:
+#   - 23 Zonen (Deutschland + Nachbarländer), Wetterjahr 2019, 8760 Stunden
+#   - Open-Source-Solver HiGHS
+#   - Zwei Vergleichsläufe:
+#       baseline_nep      : NEP-Referenznetz ohne TSB-525-kV-Mitverlegung
+#       joint_tsb_hvdc    : gekoppelte 525-kV-HGÜ-Korridorkapazität entlang
+#                           Baulos 0 / P1
+# ---------------------------------------------------------------------------
+tutorial: false
+
+run:
+  name: "tsb_23zones_2019"
+  disable_progressbar: true
+  shared_resources: false
+  shared_cutouts: false
+
+scenario:
+  clusters: [23]
+  opts: []
+  sector_opts: ["Co2L0-8760H"]
+  planning_horizons: [2030]
+
+# 23 Zonen über Deutschland und seine Nachbarländer (Clustering-Regel: 23).
+countries: [DE, AT, BE, CH, CZ, DK, FR, LU, NL, PL]
+
+atlite:
+  cutout: europe-2019
+  weather_year: 2019
+  snapshots:
+    start: "2019-01-01"
+    end: "2020-01-01"
+    inclusive: left
+  features: [influx, temperature, runoff]
+  dx: 0.25
+  dy: 0.25
+  time: "2019-01-01/2020-01-01"
+
+# HiGHS als Open-Source-Standard; deterministische Single-Thread-Optionen
+# können im Wrapper per --solver-options überschrieben werden.
+solving:
+  solver: highs
+  options: highs-default
+  solver_options:
+    highs-default:
+      threads: 1
+      run_crossover: "on"
+
+# Thematische Karten- und Netzannahmen für den Bayern-/P1-Korridor.
+# Die tatsächliche Netzerweiterung (525-kV-Mitverlegung) wird im Wrapper
+# über die nachfolgenden tsb_calibration-Parameter in das joint-Netz
+# eingespielt, damit derselbe PyPSA-Eur-Stand reproduzierbar bleibt.
+tsb_calibration:
+  schema_version: "1.0.0"
+  zones_count: 23
+  weather_year: 2019
+  hours: 8760
+  solver: highs
+  snapshot_count: 8760
+  sensitivity_band_pct: 20
+  corridor:
+    id: "P1_Baulos0_525kV_HVDC"
+    from: "Sengenthal_Feucht_Nuernberg_Regensburg"
+    voltage_kv: 525
+    coupled_with_tsb_guideway: true
+  runs:
+    baseline_nep:
+      netcdf: "baseline_nep.nc"
+      tsb_hvdc_coupling: false
+      description: "NEP-Referenznetz ohne TSB-525-kV-Mitverlegung (Wetterjahr 2019, 8760 h)."
+    joint_tsb_hvdc:
+      netcdf: "joint_tsb_hvdc.nc"
+      tsb_hvdc_coupling: true
+      description: "Gekoppelte 525-kV-HGÜ-Korridorkapazität entlang Baulos 0 / P1 (Wetterjahr 2019, 8760 h)."

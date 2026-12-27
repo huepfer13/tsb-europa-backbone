@@ -1,0 +1,19 @@
+{
+  "fixture_purpose": "Synthetische Test-Fixture für calibration/pypsa/export_surrogate.py --dry-run. Keine realen Kalibrierungswerte; darf nicht in data/calibration_surrogate.json geschrieben werden.",
+  "pypsa_eur_version": "fixture-synthetic-1.0",
+  "solver": "highs-fixture",
+  "weather_year": 2019,
+  "run_timestamp_utc": "2026-12-27T00:00:00Z",
+  "baseline_nep": {
+    "redispatch_mio_a": 120.0,
+    "curtailment_gwh_a": 480.0
+  },
+  "joint_tsb_hvdc": {
+    "redispatch_mio_a": {
+      "min": 80.0,
+      "base": 95.0,
+      "max": 110.0
+    },
+    "curtailment_gwh_a": 430.0
+  }
+}

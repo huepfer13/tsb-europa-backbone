@@ -3,7 +3,10 @@
   "campaign_id": "baulos_fuer_baulos_v1",
   "provenance": {
     "generated_at_utc": "2026-12-27T00:00:00Z",
-    "anchor_files": ["data/canonical_metrics.json", "data/sustainability_lca.json"],
+    "anchor_files": [
+      "data/canonical_metrics.json",
+      "data/sustainability_lca.json"
+    ],
     "note": "Deterministische Klartext-Kampagne, verankert an den Größenordnungen des kanonischen Modells und der Screening-LCA. Die Kampagne ist eine erzählerische Vereinfachung; die exakten 576 Pfade rechnet das Strategie-Labor."
   },
   "anchors": {
@@ -13,6 +16,13 @@
     "lca_tsb_standard_lifecycle_tco2e_per_km": 2984.5,
     "lca_tsb_low_carbon_lifecycle_tco2e_per_km": 1301.0
   },
+  "calibration_hook": {
+    "round_index": 2,
+    "metric": "power_8760h.tsb_hvdc_redispatch_savings_mio_a.base",
+    "horizon_years": 60,
+    "discount_rate": 0.018,
+    "unit_divisor": 1000
+  },
   "initial": {
     "balance_mrd": 0.0,
     "state_share_pct": 100,
@@ -20,8 +30,14 @@
     "support_pct": 55
   },
   "bounds": {
-    "state_share_pct": { "min": 50, "max": 100 },
-    "support_pct": { "min": 0, "max": 100 },
+    "state_share_pct": {
+      "min": 50,
+      "max": 100
+    },
+    "support_pct": {
+      "min": 0,
+      "max": 100
+    },
     "trucks_off_road_min": 0,
     "trucks_off_road_target_max": 12000
   },
@@ -34,7 +50,12 @@
   "feedback_rules": {
     "blockade": {
       "support_threshold_below_pct": 35,
-      "active_after_round_indices": [0, 1, 2, 3],
+      "active_after_round_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
       "balance_penalty_mrd": -0.8,
       "trucks_factor": 0.75,
       "event": {
@@ -94,7 +115,14 @@
       }
     }
   },
-  "map_layers": ["0a", "0b", "power_pv", "prag_wien", "duisport", "southeast"],
+  "map_layers": [
+    "0a",
+    "0b",
+    "power_pv",
+    "prag_wien",
+    "duisport",
+    "southeast"
+  ],
   "rounds": [
     {
       "id": "baulos_0a",
@@ -115,7 +143,9 @@
             "support_pct": 14
           },
           "map": {
-            "add_layers": ["0a"],
+            "add_layers": [
+              "0a"
+            ],
             "variant": "lease_vor_kopf",
             "warnings": []
           }
@@ -132,9 +162,13 @@
             "support_pct": -18
           },
           "map": {
-            "add_layers": ["0a"],
+            "add_layers": [
+              "0a"
+            ],
             "variant": "fast_track",
-            "warnings": ["citizen_protest"]
+            "warnings": [
+              "citizen_protest"
+            ]
           }
         },
         {
@@ -149,7 +183,9 @@
             "support_pct": 4
           },
           "map": {
-            "add_layers": ["0a"],
+            "add_layers": [
+              "0a"
+            ],
             "variant": "test_loop",
             "warnings": []
           }
@@ -175,7 +211,9 @@
             "support_pct": 10
           },
           "map": {
-            "add_layers": ["0b"],
+            "add_layers": [
+              "0b"
+            ],
             "variant": "ship_rail",
             "warnings": []
           }
@@ -192,9 +230,13 @@
             "support_pct": -14
           },
           "map": {
-            "add_layers": ["0b"],
+            "add_layers": [
+              "0b"
+            ],
             "variant": "highway_parallel",
-            "warnings": ["surface_sealing"]
+            "warnings": [
+              "surface_sealing"
+            ]
           }
         },
         {
@@ -235,7 +277,9 @@
             "support_pct": 12
           },
           "map": {
-            "add_layers": ["power_pv"],
+            "add_layers": [
+              "power_pv"
+            ],
             "variant": "asset_split",
             "warnings": []
           }
@@ -252,7 +296,9 @@
             "support_pct": -4
           },
           "map": {
-            "add_layers": ["power_pv"],
+            "add_layers": [
+              "power_pv"
+            ],
             "variant": "state_only",
             "warnings": []
           }
@@ -269,9 +315,13 @@
             "support_pct": -15
           },
           "map": {
-            "add_layers": ["power_pv"],
+            "add_layers": [
+              "power_pv"
+            ],
             "variant": "private_credit",
-            "warnings": ["credit_pressure"]
+            "warnings": [
+              "credit_pressure"
+            ]
           }
         }
       ]
@@ -295,7 +345,9 @@
             "support_pct": 8
           },
           "map": {
-            "add_layers": ["prag_wien"],
+            "add_layers": [
+              "prag_wien"
+            ],
             "variant": "dialogue",
             "warnings": []
           }
@@ -312,9 +364,13 @@
             "support_pct": -20
           },
           "map": {
-            "add_layers": ["prag_wien"],
+            "add_layers": [
+              "prag_wien"
+            ],
             "variant": "eu_topdown",
-            "warnings": ["neighbor_resistance"]
+            "warnings": [
+              "neighbor_resistance"
+            ]
           }
         },
         {
@@ -331,7 +387,9 @@
           "map": {
             "add_layers": [],
             "variant": "border_stop",
-            "warnings": ["border_stop"]
+            "warnings": [
+              "border_stop"
+            ]
           }
         }
       ]
@@ -355,7 +413,9 @@
             "support_pct": 10
           },
           "map": {
-            "add_layers": ["duisport"],
+            "add_layers": [
+              "duisport"
+            ],
             "variant": "eco_hub",
             "warnings": []
           }
@@ -374,7 +434,9 @@
           "map": {
             "add_layers": [],
             "variant": "bavaria_only",
-            "warnings": ["truck_transports"]
+            "warnings": [
+              "truck_transports"
+            ]
           }
         },
         {
@@ -391,7 +453,9 @@
           "map": {
             "add_layers": [],
             "variant": "capacity_cap",
-            "warnings": ["capacity_cap"]
+            "warnings": [
+              "capacity_cap"
+            ]
           }
         }
       ]
@@ -415,7 +479,9 @@
             "support_pct": 8
           },
           "map": {
-            "add_layers": ["southeast"],
+            "add_layers": [
+              "southeast"
+            ],
             "variant": "option_step",
             "warnings": []
           }
@@ -432,9 +498,13 @@
             "support_pct": -10
           },
           "map": {
-            "add_layers": ["southeast"],
+            "add_layers": [
+              "southeast"
+            ],
             "variant": "full_expansion",
-            "warnings": ["budget_overstretch"]
+            "warnings": [
+              "budget_overstretch"
+            ]
           }
         },
         {
@@ -451,7 +521,9 @@
           "map": {
             "add_layers": [],
             "variant": "retreat",
-            "warnings": ["pilot_only"]
+            "warnings": [
+              "pilot_only"
+            ]
           }
         }
       ]

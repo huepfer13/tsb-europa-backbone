@@ -303,8 +303,77 @@ try {
 
   await context2.close();
   activePage = null;
+
+  // Calibrated surrogate UI hook: provenance badge + round 3 calibration note (route-injected fixture).
+  const syntheticCalibrated = {
+    schema_version: '1.0.0',
+    status: 'calibrated',
+    provenance: {
+      pypsa_eur_version: 'vtest-fixture',
+      solver: 'highs',
+      weather_year: 2019,
+      config_sha256: '0'.repeat(64),
+      run_timestamp_utc: '2026-12-27T00:00:00Z',
+      artifact_sha256: '1'.repeat(64)
+    },
+    power_8760h: {
+      zones_count: 23,
+      baseline_redispatch_mio_a: 120.0,
+      tsb_hvdc_redispatch_savings_mio_a: { min: 10.0, base: 25.0, max: 40.0 },
+      curtailment_reduction_gwh_a: 50.0,
+      reverse_cba_reference_gap_mio_a: 115.4,
+      reverse_cba_gap_remaining_mio_a: 90.4
+    },
+    traffic_baulos0_sumo: {
+      status: 'not_started',
+      corridor: 'A3_A6_Sengenthal_Feucht_Nuernberg_Regensburg',
+      shift_curves: []
+    }
+  };
+  const context3 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page3 = await context3.newPage();
+  activePage = page3;
+  page3.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+  page3.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
+  await page3.route('**/data/calibration_surrogate.json', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify(syntheticCalibrated)
+  }));
+  await page3.goto(`${baseUrl}/game.html?lang=de`, { waitUntil: 'networkidle' });
+  await page3.waitForSelector('#campaignMode:not([hidden])', { timeout: 15000 });
+  const badge = await page3.evaluate(() => ({
+    hidden: document.getElementById('campaignCalibrationBadge').hidden,
+    text: document.getElementById('campaignCalibrationBadge').textContent,
+    noteHidden: document.getElementById('campaignCalibrationNote').hidden
+  }));
+  assert.equal(badge.hidden, false, 'Kalibriertes Surrogat muss Provenance-Badge anzeigen');
+  assert.match(badge.text, /Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h/);
+  assert.equal(badge.noteHidden, true);
+  await assertNoJargon(page3, 'Kalibriert Start');
+  await page3.locator('[data-campaign-option="A"]').click();
+  await page3.locator('[data-campaign-option="A"]').click();
+  const round3 = await page3.evaluate(() => ({
+    round: document.getElementById('campaignRound').dataset.campaignRoundIndex,
+    noteHidden: document.getElementById('campaignCalibrationNote').hidden,
+    note: document.getElementById('campaignCalibrationNote').textContent
+  }));
+  assert.equal(round3.round, '2');
+  assert.equal(round3.noteHidden, false, 'Runde 3 muss den kalibrierten Redispatch-Hinweis zeigen');
+  assert.match(round3.note, /\+0,91\s*Mrd\.\s*€/);
+  await assertNoJargon(page3, 'Kalibriert Runde 3');
+  await page3.locator('[data-campaign-option="A"]').click();
+  const afterRound3 = await page3.evaluate(() => ({
+    round: document.getElementById('campaignRound').dataset.campaignRoundIndex,
+    noteHidden: document.getElementById('campaignCalibrationNote').hidden
+  }));
+  assert.equal(afterRound3.round, '3');
+  assert.equal(afterRound3.noteHidden, true, 'Kalibrierungshinweis gilt nur für Runde 3');
+  await context3.close();
+  activePage = null;
+
   assert.deepEqual(errors, [], `Browserfehler aufgetreten:\n${errors.join('\n')}`);
-  console.log('PASS: Kampagnen-Smoke-Test (Standard=Kampagne, kein Fachjargon, 6 Runden kooperativ→grün, Konfliktpfad→Backlash+orange, Karte/Balken aktualisiert, CTA→Labor C,C,C,B,C, 0 Errors)');
+  console.log('PASS: Kampagnen-Smoke-Test (Standard=Kampagne, kein Fachjargon, 6 Runden kooperativ→grün, Konfliktpfad→Backlash+orange, Karte/Balken aktualisiert, CTA→Labor C,C,C,B,C, kalibriertes Badge/Runde-3-Hinweis, 0 Errors)');
 } catch (err) {
   if (activePage) {
     fs.mkdirSync(path.join(ROOT, 'artifacts'), { recursive: true });

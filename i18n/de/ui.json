@@ -1463,5 +1463,7 @@
   "campaign_r6_c_note": "Wir lassen das Netz, wie es ist, und starten keine neuen Großprojekte. Das spart Geld, verschenkt aber die europäische Perspektive.",
   "campaign_reaction_r6_a": "„Endlich ein realistischer, stufenweiser Plan statt Luftschlösser.“ — Rechnungshof",
   "campaign_reaction_r6_b": "„Strategisch spannend, aber finanziell derzeit nicht darstellbar.“ — Finanzministerium",
-  "campaign_reaction_r6_c": "„Als Forschungsprojekt okay, als Europa-Backbone zu klein.“ — Verkehrsministerium"
+  "campaign_reaction_r6_c": "„Als Forschungsprojekt okay, als Europa-Backbone zu klein.“ — Verkehrsministerium",
+  "campaign_calibration_badge": "Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h",
+  "campaign_calibration_round3_note": "Kalibrierter Stromnetz-Effekt dieser Runde: {bonus} Mrd. € aus der PyPSA-Eur-8760-h-Kalibrierung."
 }

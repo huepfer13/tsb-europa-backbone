@@ -1463,5 +1463,7 @@
   "campaign_r6_c_note": "We leave the network as it is and start no new major projects. Saves money, but gives away the European perspective.",
   "campaign_reaction_r6_a": "“Finally a realistic, step-by-step plan instead of castles in the air.” — Court of Audit",
   "campaign_reaction_r6_b": "“Strategically exciting, but financially not feasible right now.” — Finance ministry",
-  "campaign_reaction_r6_c": "“Fine as a research project, but too small as a European backbone.” — Transport ministry"
+  "campaign_reaction_r6_c": "“Fine as a research project, but too small as a European backbone.” — Transport ministry",
+  "campaign_calibration_badge": "Power-grid data calibrated with PyPSA-Eur 8760 h",
+  "campaign_calibration_round3_note": "Calibrated power-grid effect this round: {bonus} bn € from the PyPSA-Eur 8760 h calibration."
 }

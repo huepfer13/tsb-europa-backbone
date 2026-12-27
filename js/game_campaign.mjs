@@ -113,9 +113,35 @@ function evaluateOutcome(metrics, data) {
   };
 }
 
-export function evaluateCampaign(choices, campaignData) {
+function resolveCalibration(surrogateData, data) {
+  if (!surrogateData || typeof surrogateData !== 'object') return null;
+  if (surrogateData.status !== 'calibrated') return null;
+  const power = surrogateData.power_8760h || {};
+  const savings = power.tsb_hvdc_redispatch_savings_mio_a || {};
+  const base = savings.base;
+  if (typeof base !== 'number' || !Number.isFinite(base)) return null;
+  const hook = data.calibration_hook || {};
+  const roundIndex = Number.isInteger(hook.round_index) ? hook.round_index : 2;
+  const years = typeof hook.horizon_years === 'number' && Number.isFinite(hook.horizon_years) ? hook.horizon_years : 60;
+  const rate = typeof hook.discount_rate === 'number' && Number.isFinite(hook.discount_rate) ? hook.discount_rate : 0.018;
+  const divisor = typeof hook.unit_divisor === 'number' && Number.isFinite(hook.unit_divisor) ? hook.unit_divisor : 1000;
+  const pvFactor = rate === 0 ? years : (1 - Math.pow(1 + rate, -years)) / rate;
+  const balanceBonusMrd = roundTo((base * pvFactor) / divisor, 2);
+  return {
+    base: roundTo(base, 2),
+    min: typeof savings.min === 'number' && Number.isFinite(savings.min) ? roundTo(savings.min, 2) : null,
+    max: typeof savings.max === 'number' && Number.isFinite(savings.max) ? roundTo(savings.max, 2) : null,
+    roundIndex,
+    pvFactor: roundTo(pvFactor, 4),
+    balanceBonusMrd,
+    provenance: Object.assign({}, surrogateData.provenance || {})
+  };
+}
+
+export function evaluateCampaign(choices, campaignData, surrogateData = null) {
   validateCampaignData(campaignData);
   const data = campaignData;
+  const calibration = resolveCalibration(surrogateData, data);
   const list = Array.isArray(choices) ? choices.map((x) => String(x).toUpperCase()) : [];
   if (list.length > data.rounds.length) {
     throw new Error('game_campaign: zu viele Entscheidungen');
@@ -169,6 +195,10 @@ export function evaluateCampaign(choices, campaignData) {
 
     // Synergy bonus: support >=70% at end of round 2 lowers approval friction in round 4 by +0.4 Mrd €.
     const prevStateShare = before.state_share_pct;
+    const calibrationApplied = !!(calibration && idx === calibration.roundIndex);
+    if (calibrationApplied) {
+      balanceDelta += calibration.balanceBonusMrd;
+    }
     if (idx === rules.trust_dividend.applied_round_index && trustDividendPending) {
       balanceDelta += rules.trust_dividend.balance_bonus_mrd;
       roundEvents.push({
@@ -229,7 +259,7 @@ export function evaluateCampaign(choices, campaignData) {
     }
 
     allEvents.push(...roundEvents);
-    history.push({
+    const historyEntry = {
       round_index: idx,
       round_id: round.id,
       option_id: optionId,
@@ -254,7 +284,15 @@ export function evaluateCampaign(choices, campaignData) {
         variant: optMap.variant || null,
         warnings: (optMap.warnings || []).slice()
       }
-    });
+    };
+    if (calibrationApplied) {
+      historyEntry.calibration = {
+        round_index: idx,
+        redispatch_savings_base_mio_a: calibration.base,
+        balance_bonus_mrd: calibration.balanceBonusMrd
+      };
+    }
+    history.push(historyEntry);
   }
 
   const completed = normalized.length === data.rounds.length;
@@ -263,7 +301,7 @@ export function evaluateCampaign(choices, campaignData) {
     ? Object.assign(evaluateOutcome(metrics, data), { metrics: clone(metrics) })
     : null;
 
-  return {
+  const result = {
     schema_version: data.schema_version,
     campaign_id: data.campaign_id,
     choices: normalized,
@@ -283,4 +321,20 @@ export function evaluateCampaign(choices, campaignData) {
     history: clone(history),
     outcome
   };
+  if (calibration) {
+    result.calibration = {
+      active: true,
+      surrogate_status: surrogateData.status,
+      pypsa_eur_version: calibration.provenance.pypsa_eur_version ?? null,
+      solver: calibration.provenance.solver ?? null,
+      weather_year: calibration.provenance.weather_year ?? null,
+      round_index: calibration.roundIndex,
+      redispatch_savings_base_mio_a: calibration.base,
+      redispatch_savings_min_mio_a: calibration.min,
+      redispatch_savings_max_mio_a: calibration.max,
+      pv_factor: calibration.pvFactor,
+      balance_bonus_mrd: calibration.balanceBonusMrd
+    };
+  }
+  return result;
 }

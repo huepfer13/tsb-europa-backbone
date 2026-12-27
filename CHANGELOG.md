@@ -2,6 +2,14 @@
 
 Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. Die Versionierung folgt semantischen Meilensteinen des statischen Planungsmodells.
 
+## [Unreleased]
+
+### Added
+- **Offline-Kalibrierungs-Pipeline Stufe A (v2.0):** `schemas/calibration_surrogate.v1.schema.json` und initiales SSOT `data/calibration_surrogate.json` mit striktem `status: "pending_offline_run"` (alle Kalibrierungswerte `null`, `config_sha256` an die YAML gebunden); deterministischer Validator `scripts/validate_calibration_surrogate.mjs --check`.
+- **`calibration/pypsa/`:** reproduzierbares 23-Zonen-/8760-h-Konfigurationsoverlay (`config.tsb_23zones.yaml`, `baseline_nep` vs. `joint_tsb_hvdc`), gepinnte `environment.yml`, `export_surrogate.py` (Real-Modus + stdlib-only `--dry-run` gegen `tests/fixture_summary.json`) sowie README mit Hardware-/Kommando-Anleitung.
+- **Surrogat-Hook im Kampagnenspiel:** `evaluateCampaign(choices, campaignData, surrogateData = null)` bleibt bei `null`/`pending_offline_run` bit-identisch zu v1.6.0; bei `status: "calibrated"` erscheint das Provenance-Badge „Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h“ und der kalibrierte Redispatch-Wert wirkt deterministisch in Runde 3 (Energie & Kasse). Unit-Test `tests/calibration_surrogate.test.mjs` (2 Tests) und Route-Injection-Check in `tests/campaign_smoke.mjs`.
+- **Gates:** `validate_calibration_surrogate --check`, `export_surrogate.py --dry-run` und `tests/calibration_surrogate.test.mjs` in CI/`check_semantic_consistency.py` eingehängt; `data/canonical_metrics.json` auf 94 Tests aktualisiert (92 bestehende + 2 neue).
+
 ## [v1.6.0] - 2026-12-27 (Serious Game: Baulos-für-Baulos-Kampagnenmodus)
 
 ### Added

@@ -612,6 +612,14 @@ def validate_sustainability_lca():
     except Exception as e:
         err(f"LCA: build_sustainability_lca --check nicht ausfuehrbar: {e}")
 
+def validate_calibration_surrogate():
+    try:
+        pr = subprocess.run(['node', 'scripts/validate_calibration_surrogate.mjs', '--check'], cwd=str(ROOT), capture_output=True, text=True, timeout=60)
+        if pr.returncode != 0:
+            err(f"Surrogat: validate_calibration_surrogate --check fehlgeschlagen: {(pr.stderr or pr.stdout).strip()[:300]}")
+    except Exception as e:
+        err(f"Surrogat: validate_calibration_surrogate --check nicht ausfuehrbar: {e}")
+
 def main():
     check_banned()
     check_sources()
@@ -620,6 +628,7 @@ def main():
     validate_game_artifacts()
     validate_ssot()
     validate_sustainability_lca()
+    validate_calibration_surrogate()
     if warnings:
         for w in warnings: print("HINWEIS:", w)
     if errors:

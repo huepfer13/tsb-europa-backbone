@@ -20,6 +20,7 @@ const SAVED_KEY = 'tsbGameRuns.v1';
 let savedRuns = [];
 let campaignData = null;
 let campaignState = null;
+let calibrationSurrogate = null;
 let activeMode = 'campaign';
 
 function fmt(v, digits = 1) {
@@ -561,12 +562,41 @@ function renderCampaignFinal() {
     }
   }
 }
+function renderCampaignCalibration() {
+  const cal = campaignState && campaignState.calibration;
+  const active = !!(cal && cal.active);
+  const badge = document.getElementById('campaignCalibrationBadge');
+  if (badge) {
+    badge.hidden = !active;
+    if (active) {
+      badge.textContent = t('campaign_calibration_badge', 'Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h');
+      const provenance = [cal.pypsa_eur_version, cal.weather_year ? String(cal.weather_year) : null].filter(Boolean).join(' · ');
+      badge.title = provenance;
+      badge.dataset.calibrated = 'true';
+    } else {
+      badge.dataset.calibrated = 'false';
+      badge.removeAttribute('title');
+    }
+  }
+  const note = document.getElementById('campaignCalibrationNote');
+  if (note) {
+    const show = active && !campaignState.completed && campaignState.current_round_index === cal.round_index;
+    note.hidden = !show;
+    if (show) {
+      note.textContent = t(
+        'campaign_calibration_round3_note',
+        'Kalibrierter Stromnetz-Effekt dieser Runde: {bonus} Mrd. € aus der PyPSA-Eur-8760-h-Kalibrierung.'
+      ).replace('{bonus}', signed(cal.balance_bonus_mrd, 2));
+    }
+  }
+}
 function renderCampaign() {
   if (!campaignData || !campaignState) return;
   renderCampaignCockpit();
   renderCampaignMap();
   renderCampaignEvents();
   renderCampaignRound();
+  renderCampaignCalibration();
   renderCampaignReaction();
   renderCampaignHistory();
   renderCampaignFinal();
@@ -575,7 +605,7 @@ function chooseCampaignOption(optionId) {
   if (!campaignData || !campaignState || campaignState.completed) return;
   const nextChoices = campaignState.choices.concat(String(optionId).toUpperCase());
   try {
-    campaignState = evaluateCampaign(nextChoices, campaignData);
+    campaignState = evaluateCampaign(nextChoices, campaignData, calibrationSurrogate);
   } catch (err) {
     const status = document.getElementById('gameStatus');
     if (status) status.textContent = `Fehler: ${err.message}`;
@@ -585,7 +615,7 @@ function chooseCampaignOption(optionId) {
 }
 function restartCampaign() {
   if (!campaignData) return;
-  campaignState = evaluateCampaign([], campaignData);
+  campaignState = evaluateCampaign([], campaignData, calibrationSurrogate);
   renderCampaign();
 }
 function setMode(mode, updateLocation) {
@@ -705,18 +735,20 @@ function directorApplyAction(action) {
 }
 
 async function init() {
-  const [uiDe, uiLang, cm, pareto, campaign] = await Promise.all([
+  const [uiDe, uiLang, cm, pareto, campaign, surrogate] = await Promise.all([
     fetch('i18n/de/ui.json', { cache: 'no-store' }).then((r) => r.json()),
     fetch(`i18n/${lang}/ui.json`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
     fetch('data/cost_model.json', { cache: 'no-store' }).then((r) => r.json()),
     fetch('data/game_pareto.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
-    fetch('data/game_campaign.json', { cache: 'no-store' }).then((r) => r.json())
+    fetch('data/game_campaign.json', { cache: 'no-store' }).then((r) => r.json()),
+    fetch('data/calibration_surrogate.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null)
   ]);
   ui = Object.assign({}, uiDe, uiLang || {});
   t = (key, fallback) => ui[key] || fallback || key;
   paretoData = pareto;
   campaignData = campaign;
-  campaignState = evaluateCampaign([], campaignData);
+  calibrationSurrogate = surrogate || null;
+  campaignState = evaluateCampaign([], campaignData, calibrationSurrogate);
   document.documentElement.lang = lang;
   const sel = document.getElementById('gameLang');
   if (sel) {
