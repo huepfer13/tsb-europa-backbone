@@ -91,7 +91,7 @@ Jeder Verstoß liefert Exit-Code `1` mit Datei-/Zeilenreferenz.
 
 ## Aktueller Status
 
-* Manuskript: 10 Kapitel, DE/EN-Abstract, Anhänge A–H, 16 SVGs, ~30.300 Wörter.
+* Manuskript: 10 Kapitel, DE/EN-Abstract, Anhänge A–H, 16 SVGs, ~30.600 Wörter.
 * Alle 71 Quellen aus `data/sources.json` (inkl. sechs Vergleichsstudien) sind in `references.bib` und im Quellen-Dreieck verankert.
 * `power_grid_pypsa`: `calibrated` (23-Zonen-Overlay, `artefact_sha256` im Sync-Block; `power_8760h` bleibt `pending_offline_run`).
 * Keine normativen Optionsexklusionen; qualitative Realoptionen (autonomer ÖPNV im freien Mesh, H₂-/CO₂-Wegerechte) bleiben außerhalb des Güter-NKI.

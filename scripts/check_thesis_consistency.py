@@ -6,8 +6,9 @@ Prüft ausschließlich mit der Python-Standardbibliothek:
   2. Quellen-Dreieck: Manuskript (\\cite{...}) <-> thesis/references.bib <-> data/sources.json
   3. SVG-Existenz und Abdeckung der 16 deterministischen Diagramme in assets/charts/
   4. SSOT-Abgleich gegen data/canonical_metrics.json (ssot:<pfad>=<wert>-Marker)
-  5. PyPSA-Status-Guard gegen data/calibration_surrogate.json inkl. SSOT-Sync-Block
-  6. Struktur: DE/EN-Abstract, 10 Kapitel, vier Säulen je Kapitel, strikte Realoptions-Trennung
+  5. Evidenzprotokoll-Abgleich (evidence:<pfad>=<wert> gegen thesis/evidence.json + Drift-Check)
+  6. PyPSA-Status-Guard gegen data/calibration_surrogate.json inkl. SSOT-Sync-Block
+  7. Struktur: DE/EN-Abstract, 10 Kapitel, vier Säulen je Kapitel, strikte Realoptions-Trennung
 
 Zusatzoption:
   --sync  schreibt den Block zwischen
