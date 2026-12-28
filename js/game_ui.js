@@ -1924,8 +1924,29 @@ function freeRenderExport() {
 function freeEvaluate() {
   try {
     freeSyncFormToState();
+    const seedEl = document.getElementById('freeSeed');
+    if (seedEl && String(seedEl.value).trim() === '') {
+      throw new Error('Seed muss eine ganze Zahl zwischen 0 und 4294967295 sein.');
+    }
     if (!Number.isInteger(freeState.seed) || freeState.seed < 0 || freeState.seed > 4294967295) {
       throw new Error('Seed muss eine ganze Zahl zwischen 0 und 4294967295 sein.');
+    }
+    const checkSchemaRange = (value, min, max, label) => {
+      if (!Number.isFinite(value) || value < min || value > max) {
+        throw new Error(`${label}: Wert muss zwischen ${min} und ${max} liegen.`);
+      }
+    };
+    if (freeState.darkFiber.enabled) {
+      checkSchemaRange(freeState.darkFiber.activeLengthKm, 0, 20000, 'Glasfaserlänge (km)');
+      checkSchemaRange(freeState.darkFiber.contractedIruShare, 0, 1, 'Gebuchter Glasfaseranteil');
+    }
+    if (freeState.h2Row.enabled) {
+      checkSchemaRange(freeState.h2Row.reservedLengthKm, 0, 20000, 'Länge der Leitungstrasse (km)');
+    }
+    if (freeState.wasteHeat.enabled) {
+      for (const st of freeState.wasteHeat.stations) {
+        checkSchemaRange(st.localNetworkDistanceKm, 0, 100, 'Entfernung der Abwärme-Station (km)');
+      }
     }
     const actions = freeActions();
     if (actions.length < 1) throw new Error('Bitte mindestens einen Knoten hinzufügen.');
@@ -1979,6 +2000,13 @@ function freeEvaluate() {
     freeRender();
     return actual;
   } catch (err) {
+    freeLastExport = null;
+    const box = document.getElementById('freeResults');
+    if (box) box.textContent = '';
+    const area = document.getElementById('freeExportJson');
+    if (area) area.value = '';
+    const copy = document.getElementById('freeCopyBtn');
+    if (copy) copy.disabled = true;
     freeSetStatus(`Fehler: ${err.message}`);
     return null;
   }

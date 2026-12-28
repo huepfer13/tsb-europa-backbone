@@ -379,3 +379,21 @@ test('MU-16 Regional-Pull-Zähler, 2-GW-Standardkonverter und ENPV-Faktor sind d
   assert.equal(plan.axes.bankability.coreEnpvFormula.factorYears, 15);
   assert.equal(plan.axes.bankability.coreEnpvFormula.basis.includes('[Modellannahme]'), true);
 });
+
+test('MU-17 Abwärme-Master-Schalter deaktiviert Stationen vollständig in CFADS-opt und DSCR-opt', () => {
+  const mu = (enabled) => ({
+    converterWasteHeat: {
+      enabled,
+      stations: [{ hubId: 'nbg_west', enabled: true, localNetworkDistanceKm: 5, offtakeContracted: true }]
+    }
+  });
+  const base = { hubs: ['nbg_west'], corridors: [] };
+  const on = evaluateFreeBuildPlan({ ...base, multiUtility: mu(true) });
+  const off = evaluateFreeBuildPlan({ ...base, multiUtility: mu(false) });
+  assert.ok(on.axes.bankability.multiUtility.cfadsOptDeltaMioPerYear > 0, 'aktive Station muss Opt-CFADS erhöhen');
+  assert.equal(off.axes.bankability.multiUtility.cfadsOptDeltaMioPerYear, 0, 'Master-Schalter aus darf keinen Opt-CFADS liefern');
+  assert.equal(off.axes.bankability.multiUtility.byOption.converterWasteHeat.eligibleInOptMioY, 0);
+  assert.equal(off.axes.bankability.multiUtility.byOption.converterWasteHeat.statusTag, 'disabled');
+  assert.equal(off.axes.bankability.dscrOpt, off.axes.bankability.dscrBase);
+  assert.equal(off.axes.systemImpact.multiUtilityMemo.wasteHeatRecoveredMwhPerYear, 0);
+});
