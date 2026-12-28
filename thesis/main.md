@@ -687,6 +687,47 @@ wobei $h_i\in[0,1]$ die Sicherheitsabschläge (`Haircuts`, `[Modellannahme]`) un
 
 ![Abbildung 7.1: Energie- und OPEX-Ledger mit getrennten Bilanzkreisen für Infrastruktur, Multi-Utility und Betrieb.](../assets/charts/energy_opex_ledger.svg){width=\linewidth}
 
+### 7.3.3 H₂-/CO₂-Koexistenz im Untergrund: Regelwerksmatrix und Falsifikationsbedarf
+
+Die unterirdische Wegerechtsoption ist bewusst als `open_research_question` und `unvalidated` markiert. Die folgende qualitative Regelwerksmatrix fasst den Prüfrahmen zusammen, ohne daraus ungeprüfte Abstands- oder Kostenwerte abzuleiten; die genannten Regelwerke sind als Prüfrahmen zu verstehen und nicht als Kurzquellen im SSOT-Korpus geführt.
+
+| Prüffeld | Einschlägiger Rahmen | Zu klärende Frage | Benötigte Falsifikationsdaten |
+|---|---|---|---|
+| Leitungssicherheit und Abstände | DVGW-Regelwerk für Stahl-Gasleitungen (G 462/G 463), Planfeststellungsrecht (NABEG, UVP) | Welche Mindestabstände zu Stützenfundamenten, Gründungen und Fahrweg gelten bei 60–100 bar? | Vermessene Bestandsabstände, Baugrund- und Setzungsgutachten, statische Interaktionsprüfung |
+| Korrosions- und Streustromschutz | AfK-Empfehlung Nr. 3, DVGW-/KKS-Regelwerk | Welche induzierten Wechselspannungen und Streuströme entstehen aus 525-kV-HGÜ im Erdschluss-/Betriebsfall, und welche KKS-Auslegung ist normgerecht? | Messung von Bodenwiderstand, KKS-Potenzialen und induzierten Spannungen an einem Testabschnitt |
+| Störfall-, Brand- und Arbeitsschutz | ATEX-Richtlinien, Störfallverordnung (Seveso-III), DVGW-/Feuerwehrkonzepte | Wie werden Absperrung, Belüftung, Abstand und Notfallzugang unabhängig vom Fahrweg sichergestellt? | Sicherheitsgutachten, explosionsschutzfachliche Bewertung, Notfallübungs- und Zugangsprotokoll |
+| Bauverfahren und Flächeneingriff | HDD-/grabenlose Verfahren, kompakter Rohrgraben | Welcher Flächeneingriff und welche Kosten entstehen auf sensiblen Abschnitten im Vergleich zum 34-m-Arbeitsstreifen? | Kostenkalkulation je km nach Bodenklasse, Bauzeiten- und Flächenerhebung aus Referenzprojekten |
+| Institutionelle und Haftungsgrenze | SPV-/Konzessionsvertrag, Beihilfe- und Vergaberecht | Wie werden Bau-, Betriebs-, Störfall- und Wärmeabsatzrisiken sauber beim externen Netzbetreiber/Contractor gehalten? | Verbindliche Haftungs-, Versicherungs- und Pachtvertragsentwürfe (SPV-Gutachten) |
+
+Daraus folgt ausdrücklich keine Freigabe der Option, sondern ein präziser **Falsifikationsplan**: Erst wenn Messdaten zu KKS/Streuströmen, Baugrund, Sicherheitsabständen, HDD-Kosten und Genehmigungszeiten vorliegen, kann die Option aus dem qualitativen Status in eine quantitative Bewertung überführt werden. Bis dahin bleibt sie außerhalb des Güter-NKI und wird nicht in `evaluateFreeBuildPlan` als Basiserlös behandelt.
+
+### 7.3.4 Bauwerks- und Brandschutzprinzip des Trassenträgers
+
+Die These, dass 525-kV-HGÜ und Dark Fiber im Trassenträger klassische Erdkabel-Baustellen vermeiden, verlangt eine belastbare bauwerks- und brandschutzseitige Prinzipskizze. Die folgende Spezifikation ist eine qualitative Anlage und ausdrücklich **keine Bauartzulassung oder statische Prüfstatik**; sie benennt die offenen Prüfpunkte für ein späteres Gutachten.
+
+| Baustein | Prinzipielle Anforderung | Offener Prüf-/Nachweispunkt |
+|---|---|---|
+| Kabelkammer | Getrennte, zugängliche Kammern für 525-kV-HGÜ und Dark Fiber im Hohlkasten; Muffen nur in zugänglichen Schächten | Querschnitts- und Lüftungskonzept, statische Zusatzlast, Befestigung und Dehnungsausgleich |
+| Brandabschnitte | Kapselung/Firebreaks in definierten Abschnitten, brandbeständige Trennungen, Rauch-/Temperaturdetektion | Brandversuch/Bauartzulassung, Rettungs- und Angriffswege für die Feuerwehr |
+| Thermische Auslegung | Wärmeabfuhr für HGÜ-Volllast im Sommer, Vermeidung von Hotspots und Kabelderating | Thermische Simulation, Messung im Testträger, Lüftungs-/Kühlkonzept |
+| Zugänglichkeit und Wartung | Schächte/Mannlöcher in definierten Abständen, fernüberwachte Sensorik, sichere Abschalt- und Erdungsmöglichkeiten | Schachtabstands- und Zugangsnorm, Betriebs- und Instandhaltungshandbuch |
+| Trennung von Verkehr und Störfall | Bauliche Trennung von Fahrweg, Entwässerung, Kabelschacht und Gas-Wegerecht; klare Rettungswege | Gutachten zu Fahrzeugbrand, Entgleisung, Erdschluss und Feuerwehrzugang |
+| Digitale Überwachung | Temperatur-, Feuchte-, Rauch- und Teilladungs-/Isolationsmonitoring; offene Schnittstelle | Sensorik- und Datenschutz-/Betriebskonzept, Kalibrierung und Redundanz |
+
+Die Prinzipskizze macht sichtbar, dass die Multi-Utility-Brücke kein „Selbstläufer“ ist: Sie verlangt eine integrierte Bauwerks-, Brandschutz- und Instandhaltungsplanung. Genau deshalb bleibt der integrierte Kern auf 525-kV-HGÜ und Dark Fiber begrenzt; Hochdruck-H₂/CO₂ und lokale Wärme werden räumlich und institutionell getrennt geführt.
+
+### 7.3.5 Planungs- und Schnittstellen-Sensitivität
+
+Die Multi-Utility-Optionen sind in Achse 1 über `CFADS_base` und `CFADS_opt` getrennt. Unabhängig davon können sie auf Achse 4 **Zeit- und Schnittstellenrisiken** erzeugen: zusätzliche Abstimmungen mit Kommunen, Wärmenetzbetreibern, Fernleitungsnetzbetreibern oder Genehmigungsbehörden, selbst wenn die Haftung formal über eine SPV getrennt ist. Diese Risiken dürfen den Basis-DSCR nicht verändern, müssen aber als Stress-Szenario sichtbar sein.
+
+Der freie Explorer weist deshalb eine **Planungs- und Schnittstellen-Sensitivität** für einen Verzug von 6 bzw. 12 Monaten getrennt auf Achse 4 aus. Die Kapitalbindungskosten werden als `[Modellannahme]` mit einem Jahressatz von 3 % auf den CAPEX periodisiert:
+
+$$
+K_{\mathrm{delay}}(\Delta m) = \mathrm{CAPEX} \cdot r_{\mathrm{carry}} \cdot \frac{\Delta m}{12}, \qquad r_{\mathrm{carry}} = 0{,}03.
+$$
+
+Für 6 Monate Verzug ergeben sich damit 1,5 % des CAPEX, für 12 Monate 3,0 % – nicht als Änderung von `dscrBase`/`dscrOpt`, sondern als separater Stresswert. Die Verzögerung wird nicht in den Güter-NKI eingerechnet; sie dient der Risikokommunikation und der Priorisierung von Schnittstellenmaßnahmen (z. B. frühzeitige Leerrohr-/Wegerechtssicherung, entkoppelte Genehmigungsverfahren, verbindliche Abnahmeverträge).
+
 ## 7.4 Energiepreis-, Nachfrage- und Diskontsatzsensitivitäten
 
 Die Energie- und Strompreissensitivität ist ein eigener Risikokanal: Höhere Strompreise verteuern die Traktion und die Kühlung, während sie die Erlöse der Fahrweg-PV erhöhen. Das Modell trennt deshalb die Strombezugskosten der TSB-Sektorlast von den PV-Erlösen und bildet beide separat ab. Die Modulation „Energy Price“ zeigt, dass die Netto-Abhängigkeit vom Strompreis positiv (also kostensteigernd) bleibt, solange der Eigenversorgungsanteil der PV unter dem Verbrauch liegt; die PV deckt im kalibrierten Joint-Szenario nur einen Teil der TSB-Last, nicht die gesamte Stromrechnung. Die N-1- und Redispatch-Ergebnisse sind entsprechend sensitiv gegenüber der angenommenen Lastverteilung, der Wetterjahr-Stichprobe und der Konverterkapazität.
@@ -939,7 +980,7 @@ Der **wissenschaftliche Beitrag** der Arbeit liegt in vier Punkten: (1) einer in
 
 Hinsichtlich der Gütekriterien ist festzuhalten: *Interne Validität* ist durch deterministische Seeds, Hashes, Tests, Evidenzprotokoll und Konsistenzprüfungen hoch; *Reliabilität* ist durch bitgleiche Reproduzierbarkeit und gepinnte Pakete gesichert; *Objektivität* ist durch offene Quellen, Annahmenkennzeichnung und die Trennung qualitativer Optionen vom Güter-NKI gewahrt. *Externe Validität* bleibt eingeschränkt: Die 23-Zonen-Rechnung ist kein operatives Netzmodell, die SUMO-Studie deckt einen Korridor und vier 24-h-Läufe ab, die LCA ist eine Screening-Rechnung, und die TSB-Cargo-Parameter für 150-km-Korridore sind empirisch noch zu validieren. *Konstruktvalidität* ist dort begrenzt, wo qualitative Governance- und Akzeptanzwirkungen nicht in Geldgrößen abgebildet werden können; die Arbeit behandelt sie deshalb explizit als qualitative Dimensionen und nicht als versteckte NKI-Positionen.
 
-**Forschungsagenda:** (1) vollständiger PyPSA-Eur-Stack (`power_8760h`, `pending_offline_run`) mit realem Wetterjahr-Cutout und Vergleich zum 23-Zonen-Overlay; (2) unabhängige Technikbegutachtung der TSB-Cargo-Fernkorridorparameter; (3) ingenieurmäßige Neu-Trassierung der DEM-widerlegten B-Varianten und belastbare EPD-Daten; (4) rechtliche Prüfung der SCE, Beihilfe, Kommunalbeteiligung, VermAnlG und der H₂-/CO₂-Wegerechts-SPV (KKS, ATEX, StörfallV, grabenlose Verlegung); (5) Feldversuche und partizipative Kampagne mit realen Stakeholdern; (6) Weiterentwicklung des Zero-Trust-Community-Verifiers und der freien Kampagne um zusätzliche performative und lernorientierte Auswertungen.
+**Forschungsagenda:** (1) vollständiger PyPSA-Eur-Stack (`power_8760h`, `pending_offline_run`) mit realem Wetterjahr-Cutout und Vergleich zum 23-Zonen-Overlay; (2) unabhängige Technikbegutachtung der TSB-Cargo-Fernkorridorparameter; (3) ingenieurmäßige Neu-Trassierung der DEM-widerlegten B-Varianten und belastbare EPD-Daten; (4) rechtliche Prüfung der SCE, Beihilfe, Kommunalbeteiligung, VermAnlG und der H₂-/CO₂-Wegerechts-SPV (KKS, ATEX, StörfallV, grabenlose Verlegung) einschließlich der in Abschnitt 7.3.3 benannten Falsifikationsdaten zu Abständen, KKS-Potenzialen, HDD-Kosten und Genehmigungszeiten; (5) Feldversuche und partizipative Kampagne mit realen Stakeholdern; (6) Weiterentwicklung des Zero-Trust-Community-Verifiers und der freien Kampagne um zusätzliche performative und lernorientierte Auswertungen.
 
 **Säulenbezug:** Säule 1 (Minimalimpact-Logistik/3-Anker-Logistik) bleibt der physische Kern der Plattform; Säule 2 (Sektorkopplung/Asset-Splitting) sichert die Energie- und Finanzschichten; Säule 3 (Demokratische SCE-Open-Share-Ökonomie/Partizipative Modellierung/NIMBY) sichert Legitimation und Verteilung; Säule 4 (Offene Plattformarchitektur/Realoptionen/autonomer ÖPNV im freien Mesh) öffnet die Plattform für spätere Nutzungen, ohne den Güter-NKI zu verwässern.
 
