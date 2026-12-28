@@ -5,7 +5,9 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import {
   createInitialCampaignState, startCampaignProject, stepQuarter, advanceQuarters,
@@ -229,6 +231,11 @@ let activePage = null;
 
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await context.route('https://api.github.com/**', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ sha: '0123456789abcdef0123456789abcdef01234567' })
+  }));
   const page = await context.newPage();
   activePage = page;
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
@@ -473,6 +480,65 @@ try {
   }));
   assert.match(europeReset.routes, /0\s*\/\s*275/);
   assert.match(europeReset.connected, /^0\s*\/\s*195$/);
+
+  // Freier Aufbau-Explorer: Knoten/Korridor hinzufügen, auswerten, Schema-2.2.0-Export prüfen.
+  await page.locator('#tabFree').click();
+  await page.waitForSelector('#freeMode:not([hidden])', { timeout: 5000 });
+  await page.fill('#freeHubId', 'test_hub');
+  await page.locator('#freeAddHub').click();
+  await page.selectOption('#freeFromHub', 'regensburg_hafen');
+  await page.selectOption('#freeToHub', 'test_hub');
+  await page.locator('#freeAddCorridor').click();
+  await page.check('#freeDarkFiber');
+  await page.fill('#freeDarkFiberKm', '50');
+  await page.fill('#freeDarkFiberShare', '0.5');
+  await page.selectOption('#freeWasteHub', 'test_hub');
+  await page.check('#freeWasteOfftake');
+  await page.locator('#freeAddWasteHeat').click();
+  await page.check('#freeH2Row');
+  await page.fill('#freeH2RowKm', '40');
+  await page.check('#freeH2Decoupled');
+  await page.selectOption('#freeH2Kks', 'verified');
+  await page.locator('#freeEvaluateBtn').click();
+  const free = await page.evaluate(() => ({
+    mode: document.documentElement.dataset.gameMode,
+    cards: document.querySelectorAll('#freeResults .free-result').length,
+    resultText: document.getElementById('freeResults').textContent,
+    status: document.getElementById('freeStatus').textContent,
+    exportText: document.getElementById('freeExportJson').value
+  }));
+  assert.equal(free.mode, 'free');
+  assert.equal(free.cards, 4, 'Vier getrennte Achsen müssen dargestellt werden');
+  assert.match(free.resultText, /Rückflussdeckung Basis/);
+  assert.match(free.resultText, /Verlagerte LKW pro Tag/);
+  assert.match(free.resultText, /Angeschlossene Knoten/);
+  assert.match(free.resultText, /Umsetzungsreife/);
+  assert.match(free.status, /Auswertung lokal fertig/);
+  const exported = JSON.parse(free.exportText);
+  assert.equal(exported.schema_version, '2.2.0');
+  assert.equal(exported.engine_commit, '0123456789abcdef0123456789abcdef01234567');
+  assert.equal(exported.seed, 42);
+  assert.ok(exported.actions.some((a) => a.type === 'build_hub' && a.hubId === 'test_hub'));
+  assert.ok(exported.actions.some((a) => a.type === 'build_corridor' && a.fromHubId === 'regensburg_hafen' && a.toHubId === 'test_hub'));
+  assert.ok(exported.actions.some((a) => a.type === 'set_waste_heat_station' && a.hubId === 'test_hub'));
+  assert.ok(exported.actions.some((a) => a.type === 'reserve_h2_row' && a.kksAssessmentStatus === 'verified'));
+  assert.equal(exported.claimed_summary.bankability.debt_sizing_basis, 'base_only');
+  assert.equal(exported.claimed_summary.regional_pull.additional_hub_pull_included, false);
+  assert.equal(exported.claimed_summary.execution_readiness.permitting_risk_level, 'moderate');
+  const tmpPayload = path.join(os.tmpdir(), `free-explorer-export-${process.pid}-${Date.now()}.json`);
+  const tmpIndex = path.join(os.tmpdir(), `free-explorer-index-${process.pid}-${Date.now()}.json`);
+  fs.writeFileSync(tmpPayload, free.exportText, 'utf8');
+  try {
+    const verifiedOut = execFileSync(process.execPath, [
+      'scripts/verify_community_run.mjs', '--input', tmpPayload, '--index', tmpIndex,
+      '--verify-commit', exported.engine_commit
+    ], { cwd: process.cwd(), encoding: 'utf8' });
+    assert.match(verifiedOut, /"status": "verified"/);
+  } finally {
+    try { fs.unlinkSync(tmpPayload); } catch { /* ignore */ }
+    try { fs.unlinkSync(tmpIndex); } catch { /* ignore */ }
+  }
+  await assertNoJargon(page, 'Freier Aufbau');
 
   await context.close();
   activePage = null;

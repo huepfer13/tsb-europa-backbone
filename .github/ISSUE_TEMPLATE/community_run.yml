@@ -9,6 +9,7 @@ body:
         ### Hinweise zur Einreichung
         - Der Verifier prüft dein JSON **fail-closed** gegen `schemas/community_run.schema.json` (max. **32 KB**, max. **120 Actions**).
         - Eigene Pachtsätze, Haircuts oder freie Textfelder sind nicht zulässig; alle `[Modellannahme]`-Defaults werden serverseitig aus dem Repository eingesetzt.
+        - `engine_commit` muss der aktuelle 40-Zeichen-Commit des geprüften Branch-Stands auf `feat/v2.2-free-campaign` sein (der Explorer ermittelt ihn automatisch); doppelte Hubs/Korridore, Selbstschleifen und nicht deklarierte Hub-IDs werden abgelehnt.
         - Nach dem Absenden startet automatisch der Workflow `Verify Community Run (Zero-Trust)` und kommentiert das Ergebnis samt `run_id`.
   - type: textarea
     id: payload

@@ -1,13 +1,32 @@
 {
   "schema_version": "2.2.0",
-  "engine_commit": "0123abc",
+  "engine_commit": "0123456789abcdef0123456789abcdef01234567",
   "seed": 42,
   "actions": [
-    { "type": "build_hub", "hubId": "nbg_west" },
-    { "type": "build_hub", "hubId": "regensburg_hafen" },
-    { "type": "build_corridor", "fromHubId": "nbg_west", "toHubId": "regensburg_hafen" },
-    { "type": "set_logistics_anchor", "hubId": "regensburg_hafen", "anchor": "port" },
-    { "type": "toggle_dark_fiber", "enabled": true, "activeLengthKm": 110, "contractedIruShare": 0.4 },
+    {
+      "type": "build_hub",
+      "hubId": "nbg_west"
+    },
+    {
+      "type": "build_hub",
+      "hubId": "regensburg_hafen"
+    },
+    {
+      "type": "build_corridor",
+      "fromHubId": "nbg_west",
+      "toHubId": "regensburg_hafen"
+    },
+    {
+      "type": "set_logistics_anchor",
+      "hubId": "regensburg_hafen",
+      "anchor": "port"
+    },
+    {
+      "type": "toggle_dark_fiber",
+      "enabled": true,
+      "activeLengthKm": 110,
+      "contractedIruShare": 0.4
+    },
     {
       "type": "set_waste_heat_station",
       "hubId": "nbg_west",

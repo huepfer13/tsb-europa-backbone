@@ -292,3 +292,90 @@ test('3-Anker-Logistik und Brückenmechanik wirken strikt komponentenweise', () 
   // four axes remain separated (no combined win score field)
   assert.deepEqual(Object.keys(out.axes).sort(), ['bankability', 'executionReadiness', 'regionalPull', 'systemImpact']);
 });
+
+test('MU-15 Community-Verifier: Duplikate, Selbstschleifen, Zähler-/Risiko-Drift und Commit-Mismatch werden fail-closed abgelehnt', () => {
+  const valid = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/sample_run_valid.json'), 'utf8'));
+  const run = (payload, extra = []) => {
+    const file = path.join(os.tmpdir(), `community-payload-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.json`);
+    const idx = path.join(os.tmpdir(), `community-index-neg-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.json`);
+    fs.writeFileSync(file, JSON.stringify(payload), 'utf8');
+    try {
+      return spawnSync(process.execPath, ['scripts/verify_community_run.mjs', '--input', file, '--index', idx, ...extra], { cwd: ROOT, encoding: 'utf8' });
+    } finally {
+      try { fs.unlinkSync(file); } catch { /* ignore */ }
+      try { fs.unlinkSync(idx); } catch { /* ignore */ }
+    }
+  };
+
+  const dup = JSON.parse(JSON.stringify(valid));
+  dup.actions.push({ type: 'build_corridor', fromHubId: 'regensburg_hafen', toHubId: 'nbg_west' });
+  let res = run(dup);
+  assert.notEqual(res.status, 0);
+  assert.match(res.stderr, /doppelte.*build_corridor/);
+
+  const loop = JSON.parse(JSON.stringify(valid));
+  loop.actions[2] = { type: 'build_corridor', fromHubId: 'nbg_west', toHubId: 'nbg_west' };
+  res = run(loop);
+  assert.notEqual(res.status, 0);
+  assert.match(res.stderr, /Selbstschleife/);
+
+  const undeclared = JSON.parse(JSON.stringify(valid));
+  undeclared.actions[2] = { type: 'build_corridor', fromHubId: 'nbg_west', toHubId: 'unbekannt' };
+  res = run(undeclared);
+  assert.notEqual(res.status, 0);
+  assert.match(res.stderr, /nicht über build_hub deklariert/);
+
+  const badCounter = JSON.parse(JSON.stringify(valid));
+  badCounter.claimed_summary.regional_pull.drain_hub_count = 1;
+  res = run(badCounter);
+  assert.notEqual(res.status, 0);
+  assert.match(res.stderr, /regional_pull\.drain_hub_count/);
+
+  const badRisk = JSON.parse(JSON.stringify(valid));
+  badRisk.claimed_summary.execution_readiness.permitting_risk_level = 'low';
+  res = run(badRisk);
+  assert.notEqual(res.status, 0);
+  assert.match(res.stderr, /permitting_risk_level/);
+
+  const mismatch = run(valid, ['--verify-commit', 'f'.repeat(40)]);
+  assert.notEqual(mismatch.status, 0);
+  assert.match(mismatch.stderr, /engine_commit stimmt nicht/);
+
+  const matched = run(valid, ['--verify-commit', valid.engine_commit]);
+  assert.equal(matched.status, 0, matched.stderr + matched.stdout);
+  assert.match(matched.stdout, /"engine_commit_verified": true/);
+
+  const shortSha = JSON.parse(JSON.stringify(valid));
+  shortSha.engine_commit = 'deadbee';
+  res = run(shortSha);
+  assert.notEqual(res.status, 0);
+  assert.match(res.stderr, /40 Zeichen/);
+});
+
+test('MU-16 Regional-Pull-Zähler, 2-GW-Standardkonverter und ENPV-Faktor sind deterministisch erklärt', () => {
+  const plan = evaluateFreeBuildPlan({
+    hubs: ['core_west', 'hub_north', 'island_a', 'island_b', 'catchup_c'],
+    corridors: [
+      { fromHubId: 'core_west', toHubId: 'hub_north', lengthKm: 100 },
+      { fromHubId: 'island_a', toHubId: 'island_b', lengthKm: 100 }
+    ],
+    anchors: { core_west: ['port'], catchup_c: ['rail_freight'] },
+    multiUtility: {
+      converterWasteHeat: {
+        enabled: true,
+        stations: [{ hubId: 'core_west', localNetworkDistanceKm: 10, offtakeContracted: true }]
+      }
+    }
+  });
+  const rp = plan.axes.regionalPull;
+  assert.equal(rp.connectedHubCount, 2, 'Kern-/Hafenkomponente zählt als connected');
+  assert.equal(rp.drainHubCount, 2, 'unverankerte Insel zählt als drain');
+  assert.equal(rp.catchupHubCount, 1, 'Regionalanker ohne Kern/Hafen zählt als catchup');
+  assert.equal(rp.connectedHubCount + rp.catchupHubCount + rp.drainHubCount, rp.hubCount);
+  const wh = plan.axes.bankability.multiUtility.byOption.converterWasteHeat;
+  assert.equal(wh.eligibleInBaseMioY, 0, 'Abwärme bleibt aus der Basis');
+  assert.ok(wh.eligibleInOptMioY > 0, 'Standardkonverter 2 GW darf nicht auf 0 € fallen');
+  assert.equal(plan.axes.executionReadiness.multiUtility.planningAndInterfaceSensitivity.includedInDscr, false);
+  assert.equal(plan.axes.bankability.coreEnpvFormula.factorYears, 15);
+  assert.equal(plan.axes.bankability.coreEnpvFormula.basis.includes('[Modellannahme]'), true);
+});

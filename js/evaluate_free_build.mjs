@@ -3,14 +3,7 @@
 // 3-anchor logistics, bridge/island mechanics and optional multi-utility block.
 // Defaults are central [Modellannahme] values; no UI constants live here.
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
 export const FREE_BUILD_ENGINE_VERSION = '2.2.0';
-
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, '..');
 
 const roundTo = (value, digits = 4) => {
   const f = 10 ** digits;
@@ -31,6 +24,9 @@ export const FREE_BUILD_DEFAULTS = Object.freeze({
   bridgeCostMioPerQuarter: 4.5,
   islandDampingFactor: 0.85,
   defaultCorridorLengthKm: 50,
+  // [Modellannahme] Simplified screening ENPV proxy for the free-build explorer:
+  // core CFADS x 15 years minus CAPEX. Deliberately not a full 60/24-year DCF.
+  coreEnpvFactor: 15,
   unitCosts: Object.freeze({
     hubCapexMio: 150,
     corridorCapexMioPerKm: 22.5,
@@ -64,6 +60,7 @@ export const FREE_BUILD_DEFAULTS = Object.freeze({
       maxDistanceKm: 30,
       defaultOptHaircut: 0.60,
       defaultLeaseMioPerGwYear: 0.6,
+      defaultConverterGw: 2.0,
       wasteHeatMwPerGw: 10,
       stations: Object.freeze([])
     }),
@@ -87,16 +84,6 @@ const ALLOWED_WH_KEYS = new Set(['enabled', 'stations']);
 const ALLOWED_STATION_KEYS = new Set(['hubId', 'converterGw', 'localNetworkDistanceKm', 'offtakeContracted', 'annualNetLeaseMio', 'optHaircut', 'enabled']);
 const ALLOWED_ROW_KEYS = new Set(['enabled', 'reservedLengthKm', 'commodity', 'externalFidConfirmed', 'annualRowLeasePerKmMio', 'coordinationCostOnceMio', 'decoupledPermitting', 'kksAssessmentStatus', 'optHaircut']);
 const SUSPICIOUS_KEY_RE = /(operator|storfall|seveso|incident|foreign|haftung|spillover|third.?party)/i;
-
-function readPowerStatus() {
-  try {
-    const p = path.join(ROOT, 'data', 'calibration_surrogate.json');
-    const data = JSON.parse(fs.readFileSync(p, 'utf8'));
-    const status = data?.power_grid_pypsa?.status;
-    if (typeof status === 'string' && status.trim()) return status;
-  } catch { /* fail-safe */ }
-  return 'pending_offline_run';
-}
 
 function normalizeHubs(rawHubs, corridors) {
   const set = new Set();
@@ -266,7 +253,7 @@ function sanitizeMultiUtilityInput(rawMu) {
   const stations = stationsRaw.filter((s) => s && typeof s === 'object').map((s, idx) => ({
     hubId: typeof s.hubId === 'string' && s.hubId.trim() ? s.hubId.trim() : `station_${idx}`,
     enabled: boolOr(s.enabled, true),
-    converterGw: numOr(s.converterGw, 0, 0, 1e4),
+    converterGw: numOr(s.converterGw, defaults.converterWasteHeat.defaultConverterGw, 0, 1e4),
     localNetworkDistanceKm: s.localNetworkDistanceKm === null || s.localNetworkDistanceKm === undefined ? null : numOr(s.localNetworkDistanceKm, 0, 0, 1e6),
     offtakeContracted: boolOr(s.offtakeContracted, false),
     annualNetLeaseMio: numOr(s.annualNetLeaseMio, null, 0, 1e6),
@@ -308,6 +295,62 @@ function deriveCorridorLengthKm(input, corridors) {
   return corridors.length * FREE_BUILD_DEFAULTS.defaultCorridorLengthKm;
 }
 
+// Shared browser/Node conversion of schema-2.2 actions to engine input.
+// The verifier and the browser explorer must use this exact function so that
+// a locally exported claimed_summary is always reproduced server-side.
+export function buildEngineInputFromActions(actions, seed, powerGridStatus = 'pending_offline_run') {
+  const hubs = new Set();
+  const corridors = [];
+  const anchors = {};
+  const multiUtility = {
+    darkFiber: { enabled: false, activeLengthKm: 0, contractedIruShare: 0 },
+    converterWasteHeat: { enabled: false, stations: [] },
+    h2Co2Row: { enabled: false, reservedLengthKm: 0, commodity: 'h2', externalFidConfirmed: false, decoupledPermitting: true, kksAssessmentStatus: 'not_started' }
+  };
+  for (const a of actions || []) {
+    if (!a || typeof a !== 'object') continue;
+    switch (a.type) {
+      case 'build_hub': hubs.add(a.hubId); break;
+      case 'build_corridor': corridors.push({ fromHubId: a.fromHubId, toHubId: a.toHubId }); break;
+      case 'set_logistics_anchor':
+        if (!anchors[a.hubId]) anchors[a.hubId] = [];
+        if (!anchors[a.hubId].includes(a.anchor)) anchors[a.hubId].push(a.anchor);
+        break;
+      case 'toggle_dark_fiber':
+        multiUtility.darkFiber = { enabled: a.enabled, activeLengthKm: a.activeLengthKm ?? 0, contractedIruShare: a.contractedIruShare };
+        break;
+      case 'set_waste_heat_station':
+        multiUtility.converterWasteHeat.enabled = multiUtility.converterWasteHeat.enabled || a.enabled;
+        multiUtility.converterWasteHeat.stations.push({
+          hubId: a.hubId,
+          enabled: a.enabled,
+          localNetworkDistanceKm: a.localNetworkDistanceKm,
+          offtakeContracted: a.offtakeContracted
+        });
+        break;
+      case 'reserve_h2_row':
+        multiUtility.h2Co2Row = {
+          enabled: a.enabled,
+          reservedLengthKm: a.reservedLengthKm,
+          commodity: a.commodity,
+          externalFidConfirmed: a.externalFidConfirmed ?? false,
+          decoupledPermitting: a.decoupledPermitting,
+          kksAssessmentStatus: a.kksAssessmentStatus ?? 'not_started'
+        };
+        break;
+      default: break;
+    }
+  }
+  return {
+    seed,
+    hubs: [...hubs].sort(),
+    corridors,
+    anchors,
+    multiUtility,
+    powerGridStatus: typeof powerGridStatus === 'string' && powerGridStatus.trim() ? powerGridStatus.trim() : 'pending_offline_run'
+  };
+}
+
 export function evaluateFreeBuildPlan(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     throw new Error('evaluateFreeBuildPlan: Eingabeobjekt erforderlich');
@@ -318,6 +361,9 @@ export function evaluateFreeBuildPlan(input) {
   const mu = sanitizeMultiUtilityInput(input.multiUtility);
   const defaults = FREE_BUILD_DEFAULTS;
   const uc = defaults.unitCosts;
+  const powerStatus = typeof input.powerGridStatus === 'string' && input.powerGridStatus.trim()
+    ? input.powerGridStatus.trim()
+    : 'pending_offline_run';
   const operatingLengthKm = deriveCorridorLengthKm(input, corridors);
   const corridorLengthKm = operatingLengthKm;
 
@@ -376,7 +422,7 @@ export function evaluateFreeBuildPlan(input) {
   const bridgeCostMioPerYear = roundTo(bridgeCostMioQ * 4, 4);
   const coreCfadsMioPerYear = baseFreightRevenueMio - baseOpexMio - bridgeCostMioPerYear;
   const debtServiceMioPerYear = Math.max(1, totalCapexMio * uc.annualDebtServiceRate);
-  const coreEnpvMioEur = roundTo(coreCfadsMioPerYear * 15 - totalCapexMio, 4);
+  const coreEnpvMioEur = roundTo(coreCfadsMioPerYear * defaults.coreEnpvFactor - totalCapexMio, 4);
 
   // Multi-utility options.
   const df = mu.block.darkFiber;
@@ -484,9 +530,22 @@ export function evaluateFreeBuildPlan(input) {
   const trucksShiftedPerDay = roundTo(clamp((corridorCount * 1500 + hubIds.length * 300) * (0.5 + 0.5 * dampedShare), 0, 500000), 2);
   const hvdcTransitGw = roundTo(corridorCount * 2.0, 3);
   const co2SavedTPerYear = roundTo(trucksShiftedPerDay * 0.9 * 365 * 0.00072, 3);
-  const connectedHubCount = comps.filter((c) => c.hubs.some((h) => anchorsMap[h]?.includes('port') || isCoreHub(h, hubObjs.get(h)))).length
-    ? comps.filter((c) => c.hubs.some((h) => anchorsMap[h]?.includes('port') || isCoreHub(h, hubObjs.get(h)))).reduce((s, c) => s + c.hubs.length, 0) : 0;
-  const catchupHubCount = Math.max(0, hubIds.length - connectedHubCount);
+  // Regional pull classification per connected component (disjoint, sums to hub count):
+  // - connected: component has a core hub or a port anchor;
+  // - catchup: component has a rail-freight or concrete-plant anchor, but no core/port;
+  // - drain: unanchored component (island-damped) that neither connects nor anchors.
+  let connectedHubCount = 0;
+  let catchupHubCount = 0;
+  let drainHubCount = 0;
+  for (const comp of comps) {
+    const compAnchors = [];
+    for (const h of comp.hubs) for (const a of (anchorsMap[h] || [])) if (!compAnchors.includes(a)) compAnchors.push(a);
+    const hasBackboneAnchor = compAnchors.includes('port') || comp.hubs.some((h) => isCoreHub(h, hubObjs.get(h)));
+    const hasRegionalAnchor = compAnchors.includes('rail_freight') || compAnchors.includes('concrete_plant');
+    if (hasBackboneAnchor) connectedHubCount += comp.hubs.length;
+    else if (hasRegionalAnchor) catchupHubCount += comp.hubs.length;
+    else drainHubCount += comp.hubs.length;
+  }
 
   let acceptanceDarkFiber = 0;
   if (df.enabled && darkFiberLengthCapped > 0) acceptanceDarkFiber = 1.0;
@@ -550,6 +609,12 @@ export function evaluateFreeBuildPlan(input) {
     }
   ];
 
+  const coreEnpvFormula = {
+    factorYears: defaults.coreEnpvFactor,
+    basis: 'coreCfadsMioPerYear * factorYears - capexMioEur [Modellannahme]',
+    note: 'Vereinfachter Screening-Barwert der Kernachse; kein vollständiger 60-/24-Jahres-DCF.'
+  };
+
   const byOption = {
     darkFiber: {
       eligibleInBaseMioY: roundTo(dfBaseEligible, 6),
@@ -592,6 +657,7 @@ export function evaluateFreeBuildPlan(input) {
       dscrOpt,
       capexMioEur: roundTo(totalCapexMio, 3),
       coreEnpvMioEur,
+      coreEnpvFormula,
       bridgeCostMioQ,
       bridgeCostMioPerYear,
       componentCount,
@@ -604,7 +670,7 @@ export function evaluateFreeBuildPlan(input) {
         dscrOpt,
         spvIsolationStatus,
         byOption,
-        powerProvenanceRef: readPowerStatus(),
+        powerProvenanceRef: powerStatus,
         assumptionsVersion: defaults.version,
         modelAssumptionsTagged: true
       }
@@ -622,7 +688,7 @@ export function evaluateFreeBuildPlan(input) {
     regionalPull: {
       connectedHubCount,
       catchupHubCount,
-      drainHubCount: Math.max(0, hubIds.length - connectedHubCount - catchupHubCount),
+      drainHubCount,
       hubCount: hubIds.length,
       corridorCount,
       multiUtilityMemo: { additionalHubPullIncluded: false }

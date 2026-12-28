@@ -3,6 +3,7 @@ import {
   adviseOptions, serializePath, parsePath, forkBranch
 } from './game_engine.mjs';
 import { createInitialCampaignState, startCampaignProject, stepQuarter, advanceQuarters, buybackPillars, getBuybackOptions, setCampaignTariff, setProjectBuildMode, setProjectFinancingMix, setCampaignDynamicWorld, resolveCampaignEvent } from './game_campaign.mjs';
+import { evaluateFreeBuildPlan, buildEngineInputFromActions } from './evaluate_free_build.mjs';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const params = new URLSearchParams(window.location.search);
@@ -26,6 +27,17 @@ let worldData = null;
 let europeSelected = new Set();
 let europeChapter = 'all';
 let activeMode = 'campaign';
+let freeEngineCommit = null;
+let freeLastExport = null;
+const freeState = {
+  hubs: ['nbg_west', 'regensburg_hafen'],
+  corridors: [{ fromHubId: 'nbg_west', toHubId: 'regensburg_hafen' }],
+  anchors: { regensburg_hafen: ['port'] },
+  darkFiber: { enabled: false, activeLengthKm: 0, contractedIruShare: 0 },
+  wasteHeat: { enabled: false, stations: [] },
+  h2Row: { enabled: false, reservedLengthKm: 0, commodity: 'h2', externalFidConfirmed: false, decoupledPermitting: true, kksAssessmentStatus: 'not_started' },
+  seed: 42
+};
 
 function fmt(v, digits = 1) {
   if (v === null || v === undefined || !Number.isFinite(Number(v))) return '–';
@@ -1733,11 +1745,358 @@ function restartCampaign() {
   renderCampaign();
 }
 
+function freeActions() {
+  const actions = [];
+  for (const hubId of freeState.hubs) actions.push({ type: 'build_hub', hubId });
+  for (const c of freeState.corridors) actions.push({ type: 'build_corridor', fromHubId: c.fromHubId, toHubId: c.toHubId });
+  for (const hubId of Object.keys(freeState.anchors).sort()) {
+    for (const anchor of freeState.anchors[hubId].slice().sort()) actions.push({ type: 'set_logistics_anchor', hubId, anchor });
+  }
+  if (freeState.darkFiber.enabled) {
+    actions.push({
+      type: 'toggle_dark_fiber',
+      enabled: true,
+      activeLengthKm: Number(freeState.darkFiber.activeLengthKm),
+      contractedIruShare: Number(freeState.darkFiber.contractedIruShare)
+    });
+  }
+  if (freeState.wasteHeat.enabled) {
+    for (const st of freeState.wasteHeat.stations) {
+      actions.push({
+        type: 'set_waste_heat_station',
+        hubId: st.hubId,
+        enabled: true,
+        localNetworkDistanceKm: Number(st.localNetworkDistanceKm),
+        offtakeContracted: !!st.offtakeContracted
+      });
+    }
+  }
+  if (freeState.h2Row.enabled) {
+    actions.push({
+      type: 'reserve_h2_row',
+      enabled: true,
+      reservedLengthKm: Number(freeState.h2Row.reservedLengthKm),
+      commodity: freeState.h2Row.commodity,
+      externalFidConfirmed: !!freeState.h2Row.externalFidConfirmed,
+      decoupledPermitting: !!freeState.h2Row.decoupledPermitting,
+      kksAssessmentStatus: freeState.h2Row.kksAssessmentStatus
+    });
+  }
+  return actions;
+}
+
+function freeSyncFormToState() {
+  const seedEl = document.getElementById('freeSeed');
+  freeState.seed = seedEl ? Number(seedEl.value) : 42;
+  const df = document.getElementById('freeDarkFiber');
+  freeState.darkFiber.enabled = !!(df && df.checked);
+  freeState.darkFiber.activeLengthKm = Number((document.getElementById('freeDarkFiberKm') || {}).value || 0);
+  freeState.darkFiber.contractedIruShare = Number((document.getElementById('freeDarkFiberShare') || {}).value || 0);
+  const wh = document.getElementById('freeWasteHeat');
+  freeState.wasteHeat.enabled = !!(wh && wh.checked);
+  const row = document.getElementById('freeH2Row');
+  freeState.h2Row.enabled = !!(row && row.checked);
+  freeState.h2Row.reservedLengthKm = Number((document.getElementById('freeH2RowKm') || {}).value || 0);
+  freeState.h2Row.commodity = (document.getElementById('freeH2Commodity') || {}).value || 'h2';
+  freeState.h2Row.externalFidConfirmed = !!(document.getElementById('freeH2Fid') || {}).checked;
+  freeState.h2Row.decoupledPermitting = !!(document.getElementById('freeH2Decoupled') || {}).checked;
+  freeState.h2Row.kksAssessmentStatus = (document.getElementById('freeH2Kks') || {}).value || 'not_started';
+}
+
+function freeSetStatus(text) {
+  const el = document.getElementById('freeStatus');
+  if (el) el.textContent = text;
+}
+
+function freeFillSelect(id, options, value) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = '';
+  options.forEach(([val, label]) => {
+    const opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = label;
+    el.appendChild(opt);
+  });
+  if (value !== undefined && options.some(([v]) => v === value)) el.value = value;
+}
+
+function freeRender() {
+  const hubOptions = freeState.hubs.map((h) => [h, h]);
+  freeFillSelect('freeFromHub', hubOptions, (document.getElementById('freeFromHub') || {}).value);
+  freeFillSelect('freeToHub', hubOptions, (document.getElementById('freeToHub') || {}).value);
+  freeFillSelect('freeAnchorHub', hubOptions, (document.getElementById('freeAnchorHub') || {}).value);
+  freeFillSelect('freeWasteHub', hubOptions, (document.getElementById('freeWasteHub') || {}).value);
+  const actionList = document.getElementById('freeActionList');
+  if (actionList) {
+    const actions = freeActions();
+    actionList.textContent = actions.length ? JSON.stringify(actions, null, 2) : 'Noch keine Aktionen.';
+  }
+  const clear = document.getElementById('freeClearBtn');
+  if (clear) clear.disabled = false;
+}
+
+const FREE_FLAG_TEXT = {
+  waste_heat_distance_over_30km: 'Abwärmestandort liegt über 30 km entfernt',
+  h2_row_kks_pending_before_fid: 'Prüfnachweis für die unterirdische Leitungstrasse noch offen',
+  h2_row_coupled_to_core_permitting: 'Genehmigung der Leitungstrasse ist an den Kernbau gekoppelt',
+  dark_fiber_length_capped: 'Glasfaserlänge auf die gebaute Strecke begrenzt',
+  h2_row_length_capped: 'Leitungstrasse auf die gebaute Strecke begrenzt'
+};
+
+function freeResultCard(title, lines) {
+  const card = document.createElement('article');
+  card.className = 'free-result';
+  const h = document.createElement('h4');
+  h.textContent = title;
+  card.appendChild(h);
+  for (const line of lines) {
+    const p = document.createElement('p');
+    p.textContent = line;
+    card.appendChild(p);
+  }
+  return card;
+}
+
+function freeClaimedSummary(actual) {
+  const b = actual.axes.bankability;
+  const summary = {
+    bankability: {
+      dscr_base: b.dscrBase,
+      dscr_opt: b.dscrOpt,
+      base_dscr_unchanged: true,
+      debt_sizing_basis: 'base_only'
+    },
+    system_impact: {
+      trucks_shifted_per_day: actual.axes.systemImpact.trucksShiftedPerDay,
+      hvdc_transit_gw: actual.axes.systemImpact.hvdcTransitGw,
+      included_in_core_freight_and_power: false
+    },
+    regional_pull: {
+      connected_hub_count: actual.axes.regionalPull.connectedHubCount,
+      catchup_hub_count: actual.axes.regionalPull.catchupHubCount,
+      drain_hub_count: actual.axes.regionalPull.drainHubCount,
+      additional_hub_pull_included: false
+    },
+    execution_readiness: {
+      permitting_risk_level: actual.axes.executionReadiness.multiUtility.permittingRiskLevel,
+      decoupled_from_core_build: actual.axes.executionReadiness.multiUtility.decoupledFromCoreBuild,
+      blocking_flags: actual.axes.executionReadiness.multiUtility.blockingFlags.slice()
+    }
+  };
+  const optDelta = b.multiUtility.cfadsOptDeltaMioPerYear;
+  if (Number.isFinite(optDelta) && optDelta >= 0 && optDelta <= 1000) {
+    summary.bankability.multi_utility_opt_delta_mio_y = optDelta;
+  }
+  return summary;
+}
+
+function freeRenderExport() {
+  const area = document.getElementById('freeExportJson');
+  const copy = document.getElementById('freeCopyBtn');
+  if (!area) return;
+  if (!freeLastExport) {
+    area.value = '';
+    if (copy) copy.disabled = true;
+    return;
+  }
+  if (!freeEngineCommit) {
+    area.value = '';
+    if (copy) copy.disabled = true;
+    freeSetStatus('Auswertung lokal fertig. Für den Export wird der aktuelle Engine-Commit benötigt; bitte GitHub-API-Verbindung prüfen oder die Seite mit ?commit=<40-Zeichen-SHA> öffnen.');
+    return;
+  }
+  const payload = {
+    schema_version: '2.2.0',
+    engine_commit: freeEngineCommit,
+    seed: freeLastExport.seed,
+    actions: freeLastExport.actions,
+    claimed_summary: freeLastExport.claimed_summary
+  };
+  area.value = JSON.stringify(payload, null, 2);
+  if (copy) copy.disabled = false;
+  if (!freeLastExport.evaluated) {
+    freeLastExport.evaluated = true;
+    freeSetStatus('Auswertung lokal fertig. Export enthält nur Bau-Aktionen und die nachgerechnete Zusammenfassung.');
+  }
+}
+
+function freeEvaluate() {
+  try {
+    freeSyncFormToState();
+    if (!Number.isInteger(freeState.seed) || freeState.seed < 0 || freeState.seed > 4294967295) {
+      throw new Error('Seed muss eine ganze Zahl zwischen 0 und 4294967295 sein.');
+    }
+    const actions = freeActions();
+    if (actions.length < 1) throw new Error('Bitte mindestens einen Knoten hinzufügen.');
+    if (actions.length > 120) throw new Error('Maximal 120 Aktionen sind erlaubt.');
+    const powerStatus = calibrationSurrogate && calibrationSurrogate.power_grid_pypsa && calibrationSurrogate.power_grid_pypsa.status
+      ? calibrationSurrogate.power_grid_pypsa.status : 'pending_offline_run';
+    const input = buildEngineInputFromActions(actions, freeState.seed, powerStatus);
+    const actual = evaluateFreeBuildPlan(input);
+    const b = actual.axes.bankability;
+    const si = actual.axes.systemImpact;
+    const rp = actual.axes.regionalPull;
+    const er = actual.axes.executionReadiness;
+    const riskLabel = er.multiUtility.permittingRiskLevel === 'elevated' ? 'erhöht' : (er.multiUtility.permittingRiskLevel === 'moderate' ? 'mittel' : 'gering');
+    const flags = er.multiUtility.blockingFlags.map((f) => FREE_FLAG_TEXT[f] || f);
+    const box = document.getElementById('freeResults');
+    if (box) {
+      box.textContent = '';
+      box.appendChild(freeResultCard('Finanzielle Tragfähigkeit', [
+        `Rückflussdeckung Basis: ${fmt(b.dscrBase, 2)}`,
+        `Rückflussdeckung mit Zusatzoptionen: ${fmt(b.dscrOpt, 2)}`,
+        `Baukosten: ${fmt(b.capexMioEur, 1)} Mio. €`,
+        `Brückenkosten je Quartal: ${fmt(b.bridgeCostMioQ, 1)} Mio. €`,
+        `Teilnetze: ${fmt(b.componentCount, 0)}`
+      ]));
+      box.appendChild(freeResultCard('Systemwirkung', [
+        `Verlagerte LKW pro Tag: ${fmt(si.trucksShiftedPerDay, 0)}`,
+        `Strom-Transitleistung: ${fmt(si.hvdcTransitGw, 1)} GW`,
+        `CO₂-Minderung: ${fmt(si.co2SavedTPerYear, 0)} t pro Jahr`
+      ]));
+      box.appendChild(freeResultCard('Regionale Anbindung', [
+        `Angeschlossene Knoten: ${fmt(rp.connectedHubCount, 0)}`,
+        `Aufholende Knoten: ${fmt(rp.catchupHubCount, 0)}`,
+        `Knoten ohne Anker: ${fmt(rp.drainHubCount, 0)}`
+      ]));
+      box.appendChild(freeResultCard('Umsetzungsreife', [
+        `Rückhalt: ${fmt(er.supportPctNet, 1)} %`,
+        `Genehmigungsrisiko: ${riskLabel}`,
+        `Längste Bauzeit: ${fmt(er.buildYearsMax, 1)} Jahre`,
+        flags.length ? `Offene Punkte: ${flags.join('; ')}` : 'Offene Punkte: keine'
+      ]));
+    }
+    freeLastExport = {
+      seed: freeState.seed,
+      actions,
+      claimed_summary: freeClaimedSummary(actual),
+      evaluated: false
+    };
+    const area = document.getElementById('freeExportJson');
+    if (area) area.value = '';
+    freeRenderExport();
+    freeRender();
+    return actual;
+  } catch (err) {
+    freeSetStatus(`Fehler: ${err.message}`);
+    return null;
+  }
+}
+
+async function resolveFreeEngineCommit() {
+  const queryCommit = params.get('commit');
+  if (/^[0-9a-f]{40}$/.test(String(queryCommit || ''))) return queryCommit;
+  if (/^[0-9a-f]{40}$/.test(String(window.TSB_ENGINE_COMMIT || ''))) return window.TSB_ENGINE_COMMIT;
+  try {
+    const res = await fetch('https://api.github.com/repos/huepfer13/tsb-europa-backbone/commits/feat/v2.2-free-campaign', {
+      cache: 'no-store',
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (res && res.ok) {
+      const data = await res.json();
+      if (/^[0-9a-f]{40}$/.test(String(data && data.sha || ''))) return data.sha;
+    }
+  } catch (err) { /* offline: export bleibt deaktiviert, Auswertung funktioniert lokal */ }
+  return null;
+}
+
+function bindFreeExplorer() {
+  const validId = (v) => /^[a-z0-9][a-z0-9_-]{1,47}$/.test(v);
+  const addHub = document.getElementById('freeAddHub');
+  if (addHub) addHub.addEventListener('click', () => {
+    const input = document.getElementById('freeHubId');
+    const id = input ? input.value.trim() : '';
+    if (!validId(id)) { freeSetStatus('Knoten-Kennung: 2–48 Zeichen, Kleinbuchstaben, Ziffern, _ oder -.'); return; }
+    if (freeState.hubs.includes(id)) { freeSetStatus('Dieser Knoten existiert bereits.'); return; }
+    freeState.hubs.push(id);
+    if (input) input.value = '';
+    freeRender();
+    freeSetStatus(`Knoten ${id} hinzugefügt.`);
+  });
+  const addCorridor = document.getElementById('freeAddCorridor');
+  if (addCorridor) addCorridor.addEventListener('click', () => {
+    const a = (document.getElementById('freeFromHub') || {}).value;
+    const b = (document.getElementById('freeToHub') || {}).value;
+    if (!a || !b) { freeSetStatus('Bitte Start- und Zielknoten wählen.'); return; }
+    if (a === b) { freeSetStatus('Start- und Zielknoten müssen verschieden sein.'); return; }
+    const key = [a, b].sort().join('|');
+    if (freeState.corridors.some((c) => [c.fromHubId, c.toHubId].sort().join('|') === key)) {
+      freeSetStatus('Dieser Korridor ist bereits vorhanden.'); return;
+    }
+    freeState.corridors.push({ fromHubId: a, toHubId: b });
+    freeRender();
+    freeSetStatus('Korridor hinzugefügt (Standardlänge 50 km).');
+  });
+  const addAnchor = document.getElementById('freeAddAnchor');
+  if (addAnchor) addAnchor.addEventListener('click', () => {
+    const hub = (document.getElementById('freeAnchorHub') || {}).value;
+    const anchor = (document.getElementById('freeAnchorType') || {}).value;
+    if (!hub || !anchor) { freeSetStatus('Bitte Anker-Knoten und Anker-Art wählen.'); return; }
+    if (!freeState.anchors[hub]) freeState.anchors[hub] = [];
+    if (freeState.anchors[hub].includes(anchor)) { freeSetStatus('Dieser Anker ist bereits gesetzt.'); return; }
+    freeState.anchors[hub].push(anchor);
+    freeRender();
+    freeSetStatus('Logistik-Anker gesetzt.');
+  });
+  const addWaste = document.getElementById('freeAddWasteHeat');
+  if (addWaste) addWaste.addEventListener('click', () => {
+    const hub = (document.getElementById('freeWasteHub') || {}).value;
+    const dist = Number((document.getElementById('freeWasteDistance') || {}).value);
+    const offtake = !!(document.getElementById('freeWasteOfftake') || {}).checked;
+    if (!hub) { freeSetStatus('Bitte eine Station wählen.'); return; }
+    if (!Number.isFinite(dist) || dist < 0 || dist > 100) { freeSetStatus('Entfernung muss zwischen 0 und 100 km liegen.'); return; }
+    freeState.wasteHeat.stations = freeState.wasteHeat.stations.filter((s) => s.hubId !== hub);
+    freeState.wasteHeat.stations.push({ hubId: hub, localNetworkDistanceKm: dist, offtakeContracted: offtake });
+    const wh = document.getElementById('freeWasteHeat');
+    if (wh) wh.checked = true;
+    freeState.wasteHeat.enabled = true;
+    freeRender();
+    freeSetStatus('Abwärme-Station übernommen.');
+  });
+  const evalBtn = document.getElementById('freeEvaluateBtn');
+  if (evalBtn) evalBtn.addEventListener('click', freeEvaluate);
+  const clearBtn = document.getElementById('freeClearBtn');
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    freeState.hubs = [];
+    freeState.corridors = [];
+    freeState.anchors = {};
+    freeState.darkFiber = { enabled: false, activeLengthKm: 0, contractedIruShare:0 };
+    freeState.wasteHeat = { enabled: false, stations: [] };
+    freeState.h2Row = { enabled: false, reservedLengthKm: 0, commodity: 'h2', externalFidConfirmed: false, decoupledPermitting: true, kksAssessmentStatus: 'not_started' };
+    freeLastExport = null;
+    const box = document.getElementById('freeResults');
+    if (box) box.textContent = '';
+    const area = document.getElementById('freeExportJson');
+    if (area) area.value = '';
+    const copy = document.getElementById('freeCopyBtn');
+    if (copy) copy.disabled = true;
+    freeRender();
+    freeSetStatus('Plan zurückgesetzt.');
+  });
+  const copyBtn = document.getElementById('freeCopyBtn');
+  if (copyBtn) copyBtn.addEventListener('click', () => {
+    const area = document.getElementById('freeExportJson');
+    if (!area || !area.value) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(area.value).then(() => freeSetStatus('Export-JSON kopiert.')).catch(() => freeSetStatus('Kopieren nicht möglich; bitte Text markieren und kopieren.'));
+    } else {
+      area.select();
+      freeSetStatus('Kopieren nicht verfügbar; bitte Text markieren und kopieren.');
+    }
+  });
+  freeRender();
+  resolveFreeEngineCommit().then((sha) => {
+    freeEngineCommit = sha;
+    if (freeLastExport) freeRenderExport();
+  });
+}
+
 function setMode(mode, updateLocation) {
-  activeMode = mode === 'lab' ? 'lab' : (mode === 'europe' ? 'europe' : 'campaign');
+  activeMode = (mode === 'lab' || mode === 'europe' || mode === 'free') ? mode : 'campaign';
   document.documentElement.dataset.gameMode = activeMode;
-  const panels = { campaign: 'campaignMode', lab: 'labMode', europe: 'europeMode' };
-  const tabs = { campaign: 'tabCampaign', lab: 'tabLab', europe: 'tabEurope' };
+  const panels = { campaign: 'campaignMode', lab: 'labMode', europe: 'europeMode', free: 'freeMode' };
+  const tabs = { campaign: 'tabCampaign', lab: 'tabLab', europe: 'tabEurope', free: 'tabFree' };
   Object.keys(panels).forEach((key) => {
     const el = document.getElementById(panels[key]);
     if (el) el.hidden = activeMode !== key;
@@ -1763,6 +2122,12 @@ function setMode(mode, updateLocation) {
       const qs = p.toString();
       window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
       renderEurope();
+    } else if (activeMode === 'free') {
+      p.set('mode', 'free');
+      p.delete('path');
+      const qs = p.toString();
+      window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+      freeRender();
     } else {
       p.delete('path');
       p.delete('mode');
@@ -1951,13 +2316,15 @@ async function init() {
   document.querySelectorAll('.mode-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       const rawMode = tab.getAttribute('data-mode');
-      const mode = rawMode === 'lab' ? 'lab' : (rawMode === 'europe' ? 'europe' : 'campaign');
+      const mode = (rawMode === 'lab' || rawMode === 'europe' || rawMode === 'free') ? rawMode : 'campaign';
       if (mode === activeMode) return;
       setMode(mode, true);
       if (mode === 'campaign') renderCampaign();
       if (mode === 'europe') renderEurope();
+      if (mode === 'free') freeRender();
     });
   });
+  bindFreeExplorer();
   renderEuropeChapterOptions();
   const europeChapterSelect = document.getElementById('europeChapter');
   if (europeChapterSelect) {
@@ -2054,7 +2421,7 @@ async function init() {
   renderCampaign();
   renderEurope();
   const modeParam = params.get('mode');
-  const startMode = (params.get('director') === '1' || modeParam === 'lab' || params.has('path')) ? 'lab' : (modeParam === 'europe' ? 'europe' : 'campaign');
+  const startMode = (params.get('director') === '1' || modeParam === 'lab' || params.has('path')) ? 'lab' : (modeParam === 'europe' ? 'europe' : (modeParam === 'free' ? 'free' : 'campaign'));
   setMode(startMode, false);
   if (params.get('director') === '1') {
     const { installDirector } = await import('./game_director.mjs');

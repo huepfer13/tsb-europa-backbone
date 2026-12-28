@@ -10,10 +10,10 @@ Repository – manipulierbare Zahlen werden nicht akzeptiert.
 1. Baue deinen Entwurf im freien Aufbau-Explorer inklusive Trassen, Logistik-Anker
    und optionaler Multi-Utility-Bausteine (Glasfaser im Fahrweg, lokale
    Konverter-Abwärme, unterirdisches H₂-/CO₂-Wegerecht).
-2. Nutze den Export für **Schema `2.2.0`**. Das JSON enthält ausschließlich:
-   * `schema_version` (`"2.2.0"`), `engine_commit` (Git-SHA) und `seed`,
-   * `actions` (Bau- und Konfigurationsschritte, maximal **120**),
-   * `claimed_summary` (die im Browser berechneten Kennzahlen der vier Achsen).
+2. Nutze den Export für **Schema `2.2.0`** (Schaltfläche „Export-JSON kopieren“). Das JSON enthält ausschließlich:
+   * `schema_version` (`"2.2.0"`), `engine_commit` (40-Zeichen-Git-SHA des aktuellen Branch-Stands; der Explorer ermittelt ihn automatisch) und `seed`,
+   * `actions` (Bau- und Konfigurationsschritte, maximal **120**; Hub-IDs werden über `build_hub` deklariert, doppelte Korridore/Selbstschleifen sind unzulässig),
+   * `claimed_summary` (die im Browser mit derselben Engine berechneten Kennzahlen der vier Achsen).
 3. Prüfe die Grenzen: Datei **≤ 32 KB**, keine eigenen Pachtsätze/Haircuts, keine
    freien Textfelder oder personenbezogenen Daten.
 
@@ -30,14 +30,19 @@ Repository – manipulierbare Zahlen werden nicht akzeptiert.
 ## 3. Was die Verify-Antwort bedeutet
 
 Der Workflow `Verify Community Run (Zero-Trust)` prüft Größe, Schema/Allowlist,
-rechnet die `actions` in `evaluateFreeBuildPlan` deterministisch nach und vergleicht
-`claimed_summary`, bevor er die `run_id` in `data/community_runs_index.json` ablegt.
+Duplikate/Selbstschleifen und Hub-Deklarationen, prüft `engine_commit` gegen den
+ausgecheckten Branch-Commit (`--verify-commit`), rechnet die `actions` mit derselben
+Browser-/Node-Funktion `buildEngineInputFromActions` + `evaluateFreeBuildPlan`
+deterministisch nach und vergleicht alle vier Achsen von `claimed_summary`
+(inkl. Regionalzähler, Genehmigungsrisiko und Blocking-Flags), bevor er die `run_id`
+in `data/community_runs_index.json` ablegt. Die Index-Schreibvorgänge sind über eine
+branchweite Concurrency-Gruppe serialisiert.
 
 | Antwort / Status | Bedeutung | Nächster Schritt |
 | :--- | :--- | :--- |
 | **✅ Lauf verifiziert** + Label `verified-run` | Payload ≤ 32 KB, schema-konform, kein Duplikat, `claimed_summary` stimmt mit der Nachrechnung überein. Eintrag liegt in `data/community_runs_index.json`. | Fertig – `run_id` ist dauerhaft referenzierbar. |
-| **❌ Fail-Closed: Schema / Größe** | Unzulässiges Feld (z. B. eigene Pacht-/Haircut-Werte), `> 32 KB`, `> 120 Actions` oder fehlender JSON-Block. | Neu aus dem Explorer exportieren und Issue bearbeiten (triggert den Check erneut). |
-| **❌ Fail-Closed: Abweichung in `claimed_summary`** | Nachrechnung liefert andere Kennzahlen als eingereicht (z. B. abweichender `engine_commit`). | Auf aktuelle Explorer-Version aktualisieren und frisch exportieren. |
+| **❌ Fail-Closed: Schema / Größe** | Unzulässiges Feld (z. B. eigene Pacht-/Haircut-Werte), `> 32 KB`, `> 120 Actions`, doppelte `build_hub`/`build_corridor`-Aktionen, Selbstschleife, nicht deklarierte Hub-IDs oder fehlender JSON-Block. | Neu aus dem Explorer exportieren und das Label `community-run` entfernen und erneut setzen (Bearbeiten allein triggert den Check nicht). |
+| **❌ Fail-Closed: Abweichung in `claimed_summary` oder `engine_commit`** | Nachrechnung liefert andere Kennzahlen als eingereicht oder `engine_commit` entspricht nicht dem aktuell geprüften Branch-Commit (Workflow nutzt `--verify-commit`). | Auf aktuelle Explorer-Version aktualisieren, frisch exportieren und Label neu setzen. |
 | **❌ Fail-Closed: Duplikat** | Genau dieser Lauf (`schema_version` + `engine_commit` + `seed` + `actions`) existiert bereits im Index. | Keine Aktion nötig; auf bestehenden Eintrag verweisen. |
 
 ## 4. Die `run_id` richtig interpretieren
@@ -76,7 +81,9 @@ gh issue create --title "[Community-Run] Smoke-Test valid fixture" --label "comm
 gh run watch --exit-status
 ```
 
-Das leere Start-Index-File `data/community_runs_index.json` ist im Branch enthalten.
+`data/community_runs_index.json` enthält keine verifizierten Läufe; der frühere
+Fixture-Smoke-Test (`d15b143d0d38…`, `engine_commit: "0123abc"`) ist dort ausdrücklich
+nur als `fixture_smoke_runs` archiviert und zählt nicht als Community-Lauf.
 Der Workflow schreibt ausschließlich auf `feat/v2.2-free-campaign` und nur in diese
 Index-Datei; `main`, PR #2, `feat/v2.1-pypsa-calibration` und `docs/master-thesis`
 bleiben unberührt.

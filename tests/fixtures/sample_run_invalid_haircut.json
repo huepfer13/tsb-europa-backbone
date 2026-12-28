@@ -1,9 +1,12 @@
 {
   "schema_version": "2.2.0",
-  "engine_commit": "0123abc",
+  "engine_commit": "0123456789abcdef0123456789abcdef01234567",
   "seed": 42,
   "actions": [
-    { "type": "build_hub", "hubId": "nbg_west" },
+    {
+      "type": "build_hub",
+      "hubId": "nbg_west"
+    },
     {
       "type": "toggle_dark_fiber",
       "enabled": true,

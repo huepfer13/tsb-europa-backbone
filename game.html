@@ -352,6 +352,20 @@
     .europe-route-state{font:800 10.5px/1.3 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#0f4f49}
     .europe-warning{padding:8px 10px;border:1px solid #f2d28b;border-radius:9px;background:#fffbeb;color:#854d0e;font-weight:700}
     .europe-empty{margin:0;padding:14px;border:1px dashed #cfe0dc;border-radius:12px;background:var(--gm-soft);font-size:13px;color:#526b66}
+    .free-mode .free-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+    .free-panel{background:var(--gm-surface);border:1.5px solid #d5e2df;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+    .free-panel h3{margin:0;font:800 15px/1.3 system-ui,sans-serif;color:var(--gm-ink)}
+    .free-panel label{display:flex;flex-direction:column;gap:4px;font:700 12.5px/1.35 system-ui,sans-serif;color:#36534e}
+    .free-panel label.inline{flex-direction:row;align-items:center;gap:8px}
+    .free-panel input[type="text"],.free-panel input[type="number"],.free-panel select{border:1px solid #cfe0dc;border-radius:9px;padding:8px 10px;font:500 13px/1.3 system-ui,sans-serif;background:#fbfdfc;color:var(--gm-ink)}
+    .free-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+    .free-row>label{flex:1 1 120px}
+    .free-actions-list{margin:0;padding:8px 10px;border:1px dashed #cfe0dc;border-radius:10px;background:var(--gm-soft);font:12px/1.45 ui-monospace,monospace;max-height:180px;overflow:auto;white-space:pre-wrap}
+    .free-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+    .free-result{border:1px solid #d5e2df;border-radius:12px;padding:10px;background:#fbfdfc}
+    .free-result h4{margin:0 0 6px;font:800 12.5px/1.3 system-ui,sans-serif;color:#0f4f49}
+    .free-result p{margin:2px 0;font-size:12px;line-height:1.4;color:#36534e}
+    .free-json{width:100%;min-height:140px;font-family:ui-monospace,monospace;font-size:11px;border:1px solid #cfe0dc;border-radius:10px;padding:8px;background:#fbfdfc}
   </style>
   <script src="js/economics.js"></script>
   <script src="js/simulation.js"></script>
@@ -378,6 +392,7 @@
       <button type="button" class="mode-tab" id="tabCampaign" role="tab" aria-selected="true" aria-controls="campaignMode" data-mode="campaign" data-i18n="game_tab_campaign">Kampagne: Baulos für Baulos</button>
       <button type="button" class="mode-tab" id="tabLab" role="tab" aria-selected="false" aria-controls="labMode" data-mode="lab" data-i18n="game_tab_lab">Strategie-Labor (576 Pfade · Wissenschaft)</button>
       <button type="button" class="mode-tab" id="tabEurope" role="tab" aria-selected="false" aria-controls="europeMode" data-mode="europe" data-i18n="game_tab_europe">Europa-Netz · 195 Hubs</button>
+      <button type="button" class="mode-tab" id="tabFree" role="tab" aria-selected="false" aria-controls="freeMode" data-mode="free">Freier Aufbau-Explorer</button>
     </nav>
 
     <!-- ===================== KAMPAGNE: NETZWERK-AUFBAUSPIEL ===================== -->
@@ -790,6 +805,94 @@
         <h2 id="europeRoutesTitle" data-i18n="europe_routes_title">Korridor-Hypothesen</h2>
         <div id="europeRouteList" class="europe-route-list"></div>
       </section>
+    </section>
+
+    <!-- ===================== FREIER AUFBAU-EXPLORER (SCHEMA 2.2.0) ===================== -->
+    <section id="freeMode" class="free-mode" data-mode-panel="free" hidden aria-labelledby="freeHeroTitle">
+      <header class="game-hero">
+        <p class="game-kicker" data-i18n="free_kicker">Freie Netzplanung · vier getrennte Achsen · [Modellannahme]</p>
+        <h1 id="freeHeroTitle" data-i18n="free_title">Freier Aufbau-Explorer</h1>
+        <p class="game-subtitle" data-i18n="free_subtitle">Baue eigene Knoten, Korridore und Logistik-Anker und prüfe die vier Achsen getrennt: finanzielle Tragfähigkeit, Systemwirkung, regionale Anbindung und Umsetzungsreife.</p>
+        <p class="campaign-hint" data-i18n="free_hint">Ergebnisse werden lokal mit derselben Engine berechnet, die auch die Community-Verifikation nutzt. Der Export enthält keine freien Zahlen – nur deine Bau-Aktionen und die daraus berechnete Zusammenfassung.</p>
+      </header>
+      <div class="free-grid">
+        <div class="free-panel">
+          <h3 data-i18n="free_step1">1. Knoten, Korridore &amp; Anker</h3>
+          <div class="free-row">
+            <label><span data-i18n="free_hub_label">Knoten-Kennung (Kleinbuchstaben/Ziffern)</span>
+              <input type="text" id="freeHubId" placeholder="nbg_west" maxlength="48" />
+            </label>
+            <button type="button" class="game-btn" id="freeAddHub" data-i18n="free_btn_add_hub">Knoten hinzufügen</button>
+          </div>
+          <div class="free-row">
+            <label><span data-i18n="free_from_label">Startknoten</span><select id="freeFromHub"></select></label>
+            <label><span data-i18n="free_to_label">Zielknoten</span><select id="freeToHub"></select></label>
+            <button type="button" class="game-btn" id="freeAddCorridor" data-i18n="free_btn_add_corridor">Korridor hinzufügen</button>
+          </div>
+          <div class="free-row">
+            <label><span data-i18n="free_anchor_hub_label">Anker-Knoten</span><select id="freeAnchorHub"></select></label>
+            <label><span data-i18n="free_anchor_type_label">Anker-Art</span>
+              <select id="freeAnchorType">
+                <option value="port" data-i18n="free_anchor_port">Hafen</option>
+                <option value="rail_freight" data-i18n="free_anchor_rail">Bahnfracht</option>
+                <option value="concrete_plant" data-i18n="free_anchor_plant">Betonwerk</option>
+              </select>
+            </label>
+            <button type="button" class="game-btn" id="freeAddAnchor" data-i18n="free_btn_add_anchor">Anker setzen</button>
+          </div>
+          <pre id="freeActionList" class="free-actions-list" aria-live="polite">Noch keine Aktionen.</pre>
+        </div>
+        <div class="free-panel">
+          <h3 data-i18n="free_step2">2. Zusatz-Bausteine (getrennt ausgewiesen)</h3>
+          <label class="inline"><input type="checkbox" id="freeDarkFiber" /> <span data-i18n="free_darkfiber_label">Glasfaser im Fahrweg</span></label>
+          <div class="free-row">
+            <label><span data-i18n="free_darkfiber_km_label">Länge (km)</span><input type="number" id="freeDarkFiberKm" min="0" max="20000" step="1" value="0" /></label>
+            <label><span data-i18n="free_darkfiber_share_label">Langfristig gebuchter Anteil (0–1)</span><input type="number" id="freeDarkFiberShare" min="0" max="1" step="0.05" value="0" /></label>
+          </div>
+          <label class="inline"><input type="checkbox" id="freeWasteHeat" /> <span data-i18n="free_wasteheat_label">Abwärme der Stromstation lokal nutzen</span></label>
+          <div class="free-row">
+            <label><span data-i18n="free_wastehub_label">Station</span><select id="freeWasteHub"></select></label>
+            <label><span data-i18n="free_wastedist_label">Entfernung (km)</span><input type="number" id="freeWasteDistance" min="0" max="100" step="0.5" value="8" /></label>
+          </div>
+          <label class="inline"><input type="checkbox" id="freeWasteOfftake" /> <span data-i18n="free_wasteofftake_label">Abnehmervertrag liegt vor</span></label>
+          <button type="button" class="game-btn" id="freeAddWasteHeat" data-i18n="free_btn_add_waste">Abwärme-Station übernehmen</button>
+          <label class="inline"><input type="checkbox" id="freeH2Row" /> <span data-i18n="free_h2row_label">Unterirdische Leitungstrasse freihalten</span></label>
+          <div class="free-row">
+            <label><span data-i18n="free_h2row_km_label">Länge (km)</span><input type="number" id="freeH2RowKm" min="0" max="20000" step="1" value="0" /></label>
+            <label><span data-i18n="free_h2row_commodity_label">Medium</span>
+              <select id="freeH2Commodity">
+                <option value="h2" data-i18n="free_commodity_h2">Wasserstoff</option>
+                <option value="co2" data-i18n="free_commodity_co2">CO₂</option>
+                <option value="mixed_row" data-i18n="free_commodity_mixed">Mehrfachbelegung</option>
+              </select>
+            </label>
+          </div>
+          <label class="inline"><input type="checkbox" id="freeH2Fid" /> <span data-i18n="free_h2row_fid_label">Externe Zusage liegt vor</span></label>
+          <label class="inline"><input type="checkbox" id="freeH2Decoupled" checked /> <span data-i18n="free_h2row_decoupled_label">Getrennte Genehmigung vom Kernbau</span></label>
+          <div class="free-row">
+            <label><span data-i18n="free_h2row_kks_label">Prüfstatus</span>
+              <select id="freeH2Kks">
+                <option value="not_started" data-i18n="free_kks_not_started">nicht begonnen</option>
+                <option value="in_review" data-i18n="free_kks_in_review">in Prüfung</option>
+                <option value="verified" data-i18n="free_kks_verified">nachgewiesen</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="free-panel">
+          <h3 data-i18n="free_step3">3. Auswerten &amp; exportieren</h3>
+          <div class="free-row">
+            <label><span data-i18n="free_seed_label">Seed</span><input type="number" id="freeSeed" min="0" max="4294967295" step="1" value="42" /></label>
+            <button type="button" class="game-btn primary" id="freeEvaluateBtn" data-i18n="free_btn_eval">Plan auswerten</button>
+            <button type="button" class="game-btn subtle" id="freeClearBtn" data-i18n="free_btn_clear">Zurücksetzen</button>
+          </div>
+          <p class="europe-status" id="freeStatus" aria-live="polite"></p>
+          <div id="freeResults" class="free-results"></div>
+          <label for="freeExportJson" data-i18n="free_export_label">Export (Schema 2.2.0)</label>
+          <textarea id="freeExportJson" class="free-json" readonly aria-label="Export JSON"></textarea>
+          <button type="button" class="game-btn" id="freeCopyBtn" data-i18n="free_btn_copy">Export-JSON kopieren</button>
+        </div>
+      </div>
     </section>
 
     <!-- ===================== STRATEGIE-LABOR (576 PFADE) ===================== -->

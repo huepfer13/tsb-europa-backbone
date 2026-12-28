@@ -8,7 +8,7 @@
   "required": ["schema_version", "engine_commit", "seed", "actions", "claimed_summary"],
   "properties": {
     "schema_version": { "type": "string", "const": "2.2.0" },
-    "engine_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "engine_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
     "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
     "actions": {
       "type": "array",

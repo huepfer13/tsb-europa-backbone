@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -16,7 +17,7 @@ const MAX_BYTES = 32 * 1024;
 const MAX_ACTIONS = 120;
 const NUMERIC_TOLERANCE = 1e-2;
 const ID_RE = /^[a-z0-9][a-z0-9_-]{1,47}$/;
-const COMMIT_RE = /^[0-9a-f]{7,40}$/;
+const COMMIT_RE = /^[0-9a-f]{40}$/;
 const ALLOWED_TOP_KEYS = new Set(["schema_version", "engine_commit", "seed", "actions", "claimed_summary"]);
 const ALLOWED_ANCHORS = new Set(["port", "rail_freight", "concrete_plant"]);
 const ALLOWED_COMMODITIES = new Set(["h2", "co2", "mixed_row"]);
@@ -41,6 +42,7 @@ function parseArgs(argv) {
     input: null,
     indexPath: path.join(ROOT, "data", "community_runs_index.json"),
     writeIndex: false,
+    verifyCommit: null,
     engineModule: path.join(ROOT, "js", "evaluate_free_build.mjs")
   };
   for (let i = 2; i < argv.length; i += 1) {
@@ -48,6 +50,15 @@ function parseArgs(argv) {
     if (token === "--input" && argv[i + 1]) args.input = path.resolve(argv[++i]);
     else if (token === "--index" && argv[i + 1]) args.indexPath = path.resolve(argv[++i]);
     else if (token === "--engine" && argv[i + 1]) args.engineModule = path.resolve(argv[++i]);
+    else if (token === "--verify-commit") {
+      const next = argv[i + 1];
+      if (next && !next.startsWith("--")) {
+        args.verifyCommit = next.toLowerCase();
+        i += 1;
+      } else {
+        args.verifyCommit = "HEAD";
+      }
+    }
     else if (token === "--write-index") args.writeIndex = true;
     else fail(`Unbekanntes Argument: ${token}`);
   }
@@ -79,7 +90,7 @@ function validateSubmission(payload) {
   if (!assertOnlyKeys(payload, ALLOWED_TOP_KEYS, "root", errors)) return errors;
   if (payload.schema_version !== "2.2.0") errors.push("schema_version muss exakt '2.2.0' sein.");
   if (typeof payload.engine_commit !== "string" || !COMMIT_RE.test(payload.engine_commit)) {
-    errors.push("engine_commit muss ein gültiger Hex-Git-SHA (7–40 Zeichen) sein.");
+    errors.push("engine_commit muss ein voller Hex-Git-SHA (40 Zeichen) sein.");
   }
   if (typeof payload.seed !== "number" || !Number.isInteger(payload.seed) || payload.seed < 0 || payload.seed > 4294967295) {
     errors.push("seed muss eine Ganzzahl zwischen 0 und 4294967295 sein.");
@@ -87,6 +98,12 @@ function validateSubmission(payload) {
   if (!Array.isArray(payload.actions) || payload.actions.length < 1 || payload.actions.length > MAX_ACTIONS) {
     errors.push(`actions muss ein Array mit 1 bis ${MAX_ACTIONS} Einträgen sein.`);
   } else {
+    const declaredHubs = new Set();
+    const seenHubActions = new Set();
+    const seenCorridorPairs = new Set();
+    for (const action of payload.actions) {
+      if (action && action.type === "build_hub" && typeof action.hubId === "string") declaredHubs.add(action.hubId);
+    }
     payload.actions.forEach((action, idx) => {
       const label = `actions[${idx}]`;
       if (typeof action !== "object" || action === null || Array.isArray(action)) {
@@ -97,15 +114,28 @@ function validateSubmission(payload) {
         case "build_hub":
           assertOnlyKeys(action, new Set(["type", "hubId"]), label, errors);
           if (typeof action.hubId !== "string" || !ID_RE.test(action.hubId)) errors.push(`${label}.hubId ist ungültig.`);
+          else if (seenHubActions.has(action.hubId)) errors.push(`${label}: doppelter build_hub für '${action.hubId}'.`);
+          else seenHubActions.add(action.hubId);
           break;
-        case "build_corridor":
+        case "build_corridor": {
           assertOnlyKeys(action, new Set(["type", "fromHubId", "toHubId"]), label, errors);
           if (typeof action.fromHubId !== "string" || !ID_RE.test(action.fromHubId)) errors.push(`${label}.fromHubId ist ungültig.`);
           if (typeof action.toHubId !== "string" || !ID_RE.test(action.toHubId)) errors.push(`${label}.toHubId ist ungültig.`);
+          if (action.fromHubId === action.toHubId) errors.push(`${label}: Selbstschleife fromHubId==toHubId ist unzulässig.`);
+          if (typeof action.fromHubId === "string" && typeof action.toHubId === "string") {
+            for (const [field, hid] of [["fromHubId", action.fromHubId], ["toHubId", action.toHubId]]) {
+              if (ID_RE.test(hid) && !declaredHubs.has(hid)) errors.push(`${label}.${field}: Hub '${hid}' wurde nicht über build_hub deklariert.`);
+            }
+            const key = [action.fromHubId, action.toHubId].sort().join("|");
+            if (seenCorridorPairs.has(key)) errors.push(`${label}: doppelte (gerichtungsunabhängige) build_corridor-Action ${action.fromHubId}<->${action.toHubId}.`);
+            else seenCorridorPairs.add(key);
+          }
           break;
+        }
         case "set_logistics_anchor":
           assertOnlyKeys(action, new Set(["type", "hubId", "anchor"]), label, errors);
           if (typeof action.hubId !== "string" || !ID_RE.test(action.hubId)) errors.push(`${label}.hubId ist ungültig.`);
+          else if (!declaredHubs.has(action.hubId)) errors.push(`${label}.hubId: Hub '${action.hubId}' wurde nicht über build_hub deklariert.`);
           if (!ALLOWED_ANCHORS.has(action.anchor)) errors.push(`${label}.anchor muss port, rail_freight oder concrete_plant sein.`);
           break;
         case "toggle_dark_fiber":
@@ -117,6 +147,7 @@ function validateSubmission(payload) {
         case "set_waste_heat_station":
           assertOnlyKeys(action, new Set(["type", "hubId", "enabled", "localNetworkDistanceKm", "offtakeContracted"]), label, errors);
           if (typeof action.hubId !== "string" || !ID_RE.test(action.hubId)) errors.push(`${label}.hubId ist ungültig.`);
+          else if (!declaredHubs.has(action.hubId)) errors.push(`${label}.hubId: Hub '${action.hubId}' wurde nicht über build_hub deklariert.`);
           if (typeof action.enabled !== "boolean") errors.push(`${label}.enabled muss boolean sein.`);
           assertFiniteNumber(action.localNetworkDistanceKm, 0, 100, `${label}.localNetworkDistanceKm`, errors);
           if (typeof action.offtakeContracted !== "boolean") errors.push(`${label}.offtakeContracted muss boolean sein.`);
@@ -151,6 +182,10 @@ function validateSubmission(payload) {
       if (cs.system_impact.included_in_core_freight_and_power !== false) errors.push("system_impact.included_in_core_freight_and_power muss false sein.");
     }
     if (assertOnlyKeys(cs.regional_pull, new Set(["connected_hub_count", "catchup_hub_count", "drain_hub_count", "additional_hub_pull_included"]), "claimed_summary.regional_pull", errors)) {
+      for (const key of ["connected_hub_count", "catchup_hub_count", "drain_hub_count"]) {
+        const val = cs.regional_pull[key];
+        if (!Number.isInteger(val) || val < 0 || val > 250) errors.push(`regional_pull.${key} muss eine Ganzzahl im Bereich [0, 250] sein.`);
+      }
       if (cs.regional_pull.additional_hub_pull_included !== false) errors.push("regional_pull.additional_hub_pull_included muss false sein.");
     }
     if (assertOnlyKeys(cs.execution_readiness, new Set(["permitting_risk_level", "decoupled_from_core_build", "blocking_flags"]), "claimed_summary.execution_readiness", errors)) {
@@ -177,46 +212,6 @@ function computeRunId(payload) {
   return crypto.createHash("sha256").update(canonicalStringify(hashBasis), "utf8").digest("hex");
 }
 
-function buildEngineInputFromActions(actions, seed) {
-  const hubs = new Set();
-  const corridors = [];
-  const anchors = {};
-  const multiUtility = {
-    darkFiber: { enabled: false, activeLengthKm: 0, contractedIruShare: 0 },
-    converterWasteHeat: { enabled: false, stations: [] },
-    h2Co2Row: { enabled: false, reservedLengthKm: 0, commodity: "h2", externalFidConfirmed: false, decoupledPermitting: true, kksAssessmentStatus: "not_started" }
-  };
-  for (const a of actions) {
-    switch (a.type) {
-      case "build_hub": hubs.add(a.hubId); break;
-      case "build_corridor": corridors.push({ fromHubId: a.fromHubId, toHubId: a.toHubId }); break;
-      case "set_logistics_anchor":
-        if (!anchors[a.hubId]) anchors[a.hubId] = [];
-        if (!anchors[a.hubId].includes(a.anchor)) anchors[a.hubId].push(a.anchor);
-        break;
-      case "toggle_dark_fiber":
-        multiUtility.darkFiber = { enabled: a.enabled, activeLengthKm: a.activeLengthKm ?? 0, contractedIruShare: a.contractedIruShare };
-        break;
-      case "set_waste_heat_station":
-        multiUtility.converterWasteHeat.enabled = multiUtility.converterWasteHeat.enabled || a.enabled;
-        multiUtility.converterWasteHeat.stations.push({ hubId: a.hubId, enabled: a.enabled, localNetworkDistanceKm: a.localNetworkDistanceKm, offtakeContracted: a.offtakeContracted });
-        break;
-      case "reserve_h2_row":
-        multiUtility.h2Co2Row = {
-          enabled: a.enabled,
-          reservedLengthKm: a.reservedLengthKm,
-          commodity: a.commodity,
-          externalFidConfirmed: a.externalFidConfirmed ?? false,
-          decoupledPermitting: a.decoupledPermitting,
-          kksAssessmentStatus: a.kksAssessmentStatus ?? "not_started"
-        };
-        break;
-      default: break;
-    }
-  }
-  return { seed, hubs: [...hubs].sort(), corridors, anchors, multiUtility };
-}
-
 function compareSummary(claimed, actual) {
   const diffs = [];
   const checkNum = (name, c, a) => {
@@ -226,6 +221,21 @@ function compareSummary(claimed, actual) {
   checkNum("bankability.dscr_opt", claimed.bankability.dscr_opt, actual.axes.bankability.multiUtility.dscrOpt);
   checkNum("system_impact.trucks_shifted_per_day", claimed.system_impact.trucks_shifted_per_day, actual.axes.systemImpact.trucksShiftedPerDay);
   checkNum("system_impact.hvdc_transit_gw", claimed.system_impact.hvdc_transit_gw, actual.axes.systemImpact.hvdcTransitGw);
+  const checkInt = (name, c, a) => {
+    if (!Number.isInteger(c) || c !== a) diffs.push(`${name}: claimed=${c}, computed=${a}`);
+  };
+  checkInt("regional_pull.connected_hub_count", claimed.regional_pull.connected_hub_count, actual.axes.regionalPull.connectedHubCount);
+  checkInt("regional_pull.catchup_hub_count", claimed.regional_pull.catchup_hub_count, actual.axes.regionalPull.catchupHubCount);
+  checkInt("regional_pull.drain_hub_count", claimed.regional_pull.drain_hub_count, actual.axes.regionalPull.drainHubCount);
+  if (claimed.execution_readiness.permitting_risk_level !== actual.axes.executionReadiness.multiUtility.permittingRiskLevel) {
+    diffs.push(`execution_readiness.permitting_risk_level: claimed=${claimed.execution_readiness.permitting_risk_level}, computed=${actual.axes.executionReadiness.multiUtility.permittingRiskLevel}`);
+  }
+  if (claimed.execution_readiness.decoupled_from_core_build !== actual.axes.executionReadiness.multiUtility.decoupledFromCoreBuild) {
+    diffs.push(`execution_readiness.decoupled_from_core_build: claimed=${claimed.execution_readiness.decoupled_from_core_build}, computed=${actual.axes.executionReadiness.multiUtility.decoupledFromCoreBuild}`);
+  }
+  if ("multi_utility_opt_delta_mio_y" in claimed.bankability) {
+    checkNum("bankability.multi_utility_opt_delta_mio_y", claimed.bankability.multi_utility_opt_delta_mio_y, actual.axes.bankability.multiUtility.cfadsOptDeltaMioPerYear);
+  }
   if (actual.multiUtilityInvariants?.baseDscrExcludesWasteHeatAndRow !== true) diffs.push("Invariante verletzt: baseDscrExcludesWasteHeatAndRow !== true");
   if (actual.multiUtilityInvariants?.coreEnpvUnchanged !== true) diffs.push("Invariante verletzt: coreEnpvUnchanged !== true");
   if (actual.multiUtilityInvariants?.noDoubleCountedHubPull !== true) diffs.push("Invariante verletzt: noDoubleCountedHubPull !== true");
@@ -245,6 +255,28 @@ async function main() {
   try { payload = JSON.parse(raw.toString("utf8")); } catch (err) { fail(`Ungültiges JSON: ${err.message}`); }
   const schemaErrors = validateSubmission(payload);
   if (schemaErrors.length > 0) fail("Schema-Validierung fehlgeschlagen", schemaErrors);
+  if (args.verifyCommit !== null) {
+    let expectedCommit = args.verifyCommit;
+    if (expectedCommit === "HEAD") {
+      try {
+        expectedCommit = execFileSync("git", ["-C", ROOT, "rev-parse", "HEAD"], {
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "ignore"]
+        }).trim().toLowerCase();
+      } catch (err) {
+        fail("--verify-commit: Git-HEAD konnte nicht ermittelt werden.");
+      }
+    }
+    if (!COMMIT_RE.test(expectedCommit)) fail("--verify-commit muss ein voller 40-stelliger Hex-Git-SHA (oder HEAD) sein.");
+    if (payload.engine_commit !== expectedCommit) {
+      fail("engine_commit stimmt nicht mit dem geprüften Engine-Commit überein", [
+        `payload.engine_commit=${payload.engine_commit}`,
+        `verify_commit=${expectedCommit}`
+      ]);
+    }
+  } else {
+    console.error("HINWEIS: --verify-commit nicht gesetzt; engine_commit wird nur syntaktisch geprüft (lokal/Smoke).");
+  }
   const runId = computeRunId(payload);
   let index = { schema_version: "2.2.0", runs: [] };
   if (fs.existsSync(args.indexPath)) {
@@ -252,9 +284,15 @@ async function main() {
     if (index.runs.some((r) => r.run_id === runId)) fail(`Duplikat erkannt: run_id ${runId} ist bereits in ${path.basename(args.indexPath)} verzeichnet.`);
   }
   if (!fs.existsSync(args.engineModule)) fail(`Engine-Modul fehlt: ${args.engineModule}`);
-  const { evaluateFreeBuildPlan } = await import(args.engineModule);
+  const { evaluateFreeBuildPlan, buildEngineInputFromActions } = await import(args.engineModule);
   if (typeof evaluateFreeBuildPlan !== "function") fail(`Export 'evaluateFreeBuildPlan' fehlt in ${args.engineModule}`);
-  const engineInput = buildEngineInputFromActions(payload.actions, payload.seed);
+  if (typeof buildEngineInputFromActions !== "function") fail(`Export 'buildEngineInputFromActions' fehlt in ${args.engineModule}`);
+  let powerGridStatus = "pending_offline_run";
+  try {
+    const surrogate = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "calibration_surrogate.json"), "utf8"));
+    if (typeof surrogate?.power_grid_pypsa?.status === "string") powerGridStatus = surrogate.power_grid_pypsa.status;
+  } catch { /* fail-safe default */ }
+  const engineInput = buildEngineInputFromActions(payload.actions, payload.seed, powerGridStatus);
   const actual = evaluateFreeBuildPlan(engineInput);
   const diffs = compareSummary(payload.claimed_summary, actual);
   if (diffs.length > 0) fail("Nachrechnung weicht von claimed_summary ab", diffs);
@@ -264,6 +302,8 @@ async function main() {
     seed: payload.seed,
     action_count: payload.actions.length,
     verified_at: new Date().toISOString(),
+    engine_commit_verified: args.verifyCommit !== null,
+    verifier_schema: "community_run/2.2.0-hardened",
     summary: {
       dscr_base: actual.axes.bankability.multiUtility.dscrBase,
       dscr_opt: actual.axes.bankability.multiUtility.dscrOpt,
@@ -278,6 +318,13 @@ async function main() {
     fs.mkdirSync(path.dirname(args.indexPath), { recursive: true });
     fs.writeFileSync(args.indexPath, `${JSON.stringify(index, null, 2)}\n`, "utf8");
   }
-  console.log(JSON.stringify({ status: "verified", run_id: runId, wrote_index: args.writeIndex }, null, 2));
+  console.log(JSON.stringify({
+    status: "verified",
+    run_id: runId,
+    wrote_index: args.writeIndex,
+    engine_commit_verified: args.verifyCommit !== null,
+    regional_pull: actual.axes.regionalPull,
+    permitting_risk_level: actual.axes.executionReadiness.multiUtility.permittingRiskLevel
+  }, null, 2));
 }
 main().catch((err) => fail(`Unerwarteter Verifier-Fehler: ${err.message}`));

@@ -5,7 +5,7 @@
     "commit_sha": "1e7087c",
     "umd_sha256": "fd33d4e08b84ef3ad36c49ed60cb2095fa35300a69aad8c8604b601bd352ae6d",
     "evaluated_paths": 576,
-    "tests_total": 124,
+    "tests_total": 126,
     "charts_total": 16,
     "languages": [
       "de",
