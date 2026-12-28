@@ -1,0 +1,1290 @@
+{
+  "schema_version": "1.0.0",
+  "sources": {
+    "total": 71,
+    "ids": 71,
+    "types": {
+      "data_api": 3,
+      "model_assumption": 9,
+      "primary": 59
+    }
+  },
+  "canonical": {
+    "evaluated_paths": 576,
+    "tests_total": 108,
+    "charts_total": 16,
+    "languages": [
+      "de",
+      "en",
+      "cs",
+      "pl",
+      "fr",
+      "it",
+      "nl"
+    ]
+  },
+  "game": {
+    "paths_total": 576,
+    "pareto_count": 6,
+    "dscr_defined_count": 384,
+    "dscr_debt_free_null_count": 192,
+    "nki_mio_eur": {
+      "min": -16214.594,
+      "p05": -12681.303,
+      "p25": -9901.132,
+      "median": -7979.238,
+      "p75": -6494.854,
+      "p95": -5398.008,
+      "max": -4213.862,
+      "mean": -8459.878
+    },
+    "bcr": {
+      "min": 0.228,
+      "p05": 0.251,
+      "p25": 0.296,
+      "median": 0.337,
+      "p75": 0.394,
+      "p95": 0.468,
+      "max": 0.533,
+      "mean": 0.347
+    },
+    "funding_gap_pct": {
+      "min": 84.17,
+      "p05": 100.0,
+      "p25": 100.0,
+      "median": 100.0,
+      "p75": 100.0,
+      "p95": 100.0,
+      "max": 100.0,
+      "mean": 99.923
+    },
+    "choice_counts_per_round": [
+      {
+        "A": 144,
+        "B": 144,
+        "C": 144,
+        "D": 144
+      },
+      {
+        "A": 144,
+        "B": 144,
+        "C": 144,
+        "D": 144
+      },
+      {
+        "A": 144,
+        "B": 144,
+        "C": 144,
+        "D": 144
+      },
+      {
+        "A": 192,
+        "B": 192,
+        "C": 192
+      },
+      {
+        "A": 192,
+        "B": 192,
+        "C": 192
+      }
+    ],
+    "risk_flag_counts": {
+      "active_redispatch_coupling": 192,
+      "baulos0_minimal": 144,
+      "bund_eu_coop": 192,
+      "dem_retrace_required": 144,
+      "double_track_expansion": 144,
+      "dynamic_slot_pricing": 144,
+      "h2_free_tunnel": 144,
+      "hvdc_cofinancing": 192,
+      "industrial_price_cap": 144,
+      "night_heavy_focus": 144,
+      "open_research_question": 144,
+      "ppa_eigen_ee": 144,
+      "ppp_availability_payment": 192,
+      "public_100": 192,
+      "single_line_cap_5760": 144,
+      "spot_price_risk": 144,
+      "standalone": 192,
+      "storage_smoothing": 144
+    },
+    "top_paths": [
+      {
+        "path": "C,C,A,A,A",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": null,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 5722.16,
+        "is_pareto": false,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "single_line_cap_5760",
+          "standalone",
+          "public_100"
+        ]
+      },
+      {
+        "path": "C,C,A,A,C",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": -0.1892,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 5722.16,
+        "is_pareto": false,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "single_line_cap_5760",
+          "standalone",
+          "ppp_availability_payment"
+        ]
+      },
+      {
+        "path": "C,C,A,B,A",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": null,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 5722.16,
+        "is_pareto": false,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "single_line_cap_5760",
+          "hvdc_cofinancing",
+          "public_100"
+        ]
+      },
+      {
+        "path": "C,C,A,B,C",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": -0.2081,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 5722.16,
+        "is_pareto": false,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "single_line_cap_5760",
+          "hvdc_cofinancing",
+          "ppp_availability_payment"
+        ]
+      },
+      {
+        "path": "C,C,C,A,A",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": null,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 5722.16,
+        "is_pareto": false,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "dynamic_slot_pricing",
+          "standalone",
+          "public_100"
+        ]
+      },
+      {
+        "path": "C,C,C,A,C",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": 0.2209,
+        "funding_gap_pct": 92.99,
+        "tco_diff_discounted_mio_eur": 5722.16,
+        "is_pareto": false,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "dynamic_slot_pricing",
+          "standalone",
+          "ppp_availability_payment"
+        ]
+      },
+      {
+        "path": "C,C,C,B,A",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": null,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 5722.16,
+        "is_pareto": false,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "dynamic_slot_pricing",
+          "hvdc_cofinancing",
+          "public_100"
+        ]
+      },
+      {
+        "path": "C,C,C,B,C",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": 0.2429,
+        "funding_gap_pct": 92.38,
+        "tco_diff_discounted_mio_eur": 5722.16,
+        "is_pareto": true,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "dynamic_slot_pricing",
+          "hvdc_cofinancing",
+          "ppp_availability_payment"
+        ]
+      }
+    ],
+    "bottom_paths": [
+      {
+        "path": "A,A,B,A,B",
+        "nki_mio_eur": -16214.594,
+        "bcr": 0.3012,
+        "min_dscr": -3.4003,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": -10176.64,
+        "is_pareto": false,
+        "risk_flags": [
+          "h2_free_tunnel",
+          "spot_price_risk",
+          "double_track_expansion",
+          "standalone",
+          "bund_eu_coop"
+        ]
+      },
+      {
+        "path": "A,A,B,B,B",
+        "nki_mio_eur": -16214.594,
+        "bcr": 0.3012,
+        "min_dscr": -3.5517,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": -10176.64,
+        "is_pareto": false,
+        "risk_flags": [
+          "h2_free_tunnel",
+          "spot_price_risk",
+          "double_track_expansion",
+          "hvdc_cofinancing",
+          "bund_eu_coop"
+        ]
+      },
+      {
+        "path": "A,A,B,C,B",
+        "nki_mio_eur": -16214.594,
+        "bcr": 0.3012,
+        "min_dscr": -3.5517,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": -10176.64,
+        "is_pareto": false,
+        "risk_flags": [
+          "h2_free_tunnel",
+          "spot_price_risk",
+          "double_track_expansion",
+          "active_redispatch_coupling",
+          "bund_eu_coop"
+        ]
+      }
+    ],
+    "pareto_paths": [
+      {
+        "path": "C,C,C,B,C",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": 0.2429,
+        "funding_gap_pct": 92.38,
+        "tco_diff_discounted_mio_eur": 5722.16,
+        "is_pareto": true,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "dynamic_slot_pricing",
+          "hvdc_cofinancing",
+          "ppp_availability_payment"
+        ]
+      },
+      {
+        "path": "C,C,C,C,C",
+        "nki_mio_eur": -4592.525,
+        "bcr": 0.4468,
+        "min_dscr": 0.4335,
+        "funding_gap_pct": 84.17,
+        "tco_diff_discounted_mio_eur": 5308.67,
+        "is_pareto": true,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "dynamic_slot_pricing",
+          "active_redispatch_coupling",
+          "ppp_availability_payment"
+        ]
+      },
+      {
+        "path": "C,C,B,A,C",
+        "nki_mio_eur": -5398.008,
+        "bcr": 0.5042,
+        "min_dscr": -0.2583,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 2595.72,
+        "is_pareto": true,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "double_track_expansion",
+          "standalone",
+          "ppp_availability_payment"
+        ]
+      },
+      {
+        "path": "C,C,B,C,C",
+        "nki_mio_eur": -5776.67,
+        "bcr": 0.4873,
+        "min_dscr": -0.1055,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 2182.23,
+        "is_pareto": true,
+        "risk_flags": [
+          "baulos0_minimal",
+          "industrial_price_cap",
+          "double_track_expansion",
+          "active_redispatch_coupling",
+          "ppp_availability_payment"
+        ]
+      },
+      {
+        "path": "D,C,B,A,C",
+        "nki_mio_eur": -6132.537,
+        "bcr": 0.5326,
+        "min_dscr": -0.2767,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 251.99,
+        "is_pareto": true,
+        "risk_flags": [
+          "open_research_question",
+          "industrial_price_cap",
+          "double_track_expansion",
+          "standalone",
+          "ppp_availability_payment"
+        ]
+      },
+      {
+        "path": "D,C,B,C,C",
+        "nki_mio_eur": -6511.2,
+        "bcr": 0.5176,
+        "min_dscr": -0.1455,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": -161.49,
+        "is_pareto": true,
+        "risk_flags": [
+          "open_research_question",
+          "industrial_price_cap",
+          "double_track_expansion",
+          "active_redispatch_coupling",
+          "ppp_availability_payment"
+        ]
+      }
+    ],
+    "lever_dominance": [
+      {
+        "round_index": 0,
+        "options": [
+          {
+            "option_id": "A",
+            "top_decile_share_pct": 0.0,
+            "mean_delta_nki_mio_eur": -2678.27,
+            "mean_delta_dscr": -0.0697,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "B",
+            "top_decile_share_pct": 0.0,
+            "mean_delta_nki_mio_eur": 33.81,
+            "mean_delta_dscr": -0.0096,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "C",
+            "top_decile_share_pct": 79.31,
+            "mean_delta_nki_mio_eur": 1941.81,
+            "mean_delta_dscr": 0.0805,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "D",
+            "top_decile_share_pct": 20.69,
+            "mean_delta_nki_mio_eur": 702.65,
+            "mean_delta_dscr": -0.0013,
+            "is_no_regret": false
+          }
+        ]
+      },
+      {
+        "round_index": 1,
+        "options": [
+          {
+            "option_id": "A",
+            "top_decile_share_pct": 0.0,
+            "mean_delta_nki_mio_eur": -2089.46,
+            "mean_delta_dscr": -0.9182,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "B",
+            "top_decile_share_pct": 25.86,
+            "mean_delta_nki_mio_eur": 456.31,
+            "mean_delta_dscr": 0.3023,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "C",
+            "top_decile_share_pct": 74.14,
+            "mean_delta_nki_mio_eur": 1889.92,
+            "mean_delta_dscr": 0.6578,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "D",
+            "top_decile_share_pct": 0.0,
+            "mean_delta_nki_mio_eur": -256.77,
+            "mean_delta_dscr": -0.0419,
+            "is_no_regret": false
+          }
+        ]
+      },
+      {
+        "round_index": 2,
+        "options": [
+          {
+            "option_id": "A",
+            "top_decile_share_pct": 31.03,
+            "mean_delta_nki_mio_eur": 480.42,
+            "mean_delta_dscr": -0.0957,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "B",
+            "top_decile_share_pct": 6.9,
+            "mean_delta_nki_mio_eur": -1441.25,
+            "mean_delta_dscr": -0.343,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "C",
+            "top_decile_share_pct": 31.03,
+            "mean_delta_nki_mio_eur": 480.42,
+            "mean_delta_dscr": 0.3405,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "D",
+            "top_decile_share_pct": 31.03,
+            "mean_delta_nki_mio_eur": 480.42,
+            "mean_delta_dscr": 0.0982,
+            "is_no_regret": false
+          }
+        ]
+      },
+      {
+        "round_index": 3,
+        "options": [
+          {
+            "option_id": "A",
+            "top_decile_share_pct": 34.48,
+            "mean_delta_nki_mio_eur": 63.11,
+            "mean_delta_dscr": 0.0298,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "B",
+            "top_decile_share_pct": 39.66,
+            "mean_delta_nki_mio_eur": 63.11,
+            "mean_delta_dscr": -0.0501,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "C",
+            "top_decile_share_pct": 25.86,
+            "mean_delta_nki_mio_eur": -126.22,
+            "mean_delta_dscr": 0.0204,
+            "is_no_regret": false
+          }
+        ]
+      },
+      {
+        "round_index": 4,
+        "options": [
+          {
+            "option_id": "A",
+            "top_decile_share_pct": 39.66,
+            "mean_delta_nki_mio_eur": 66.12,
+            "mean_delta_dscr": null,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "B",
+            "top_decile_share_pct": 15.52,
+            "mean_delta_nki_mio_eur": -132.23,
+            "mean_delta_dscr": -0.5956,
+            "is_no_regret": false
+          },
+          {
+            "option_id": "C",
+            "top_decile_share_pct": 44.83,
+            "mean_delta_nki_mio_eur": 66.12,
+            "mean_delta_dscr": 0.5956,
+            "is_no_regret": false
+          }
+        ]
+      }
+    ],
+    "rollout_bridge": [
+      {
+        "step_index": 1,
+        "chosen_option_id": "C",
+        "nki_mio_eur": -7565.525,
+        "bcr": 0.329,
+        "min_dscr": -1.9393,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 2370.49
+      },
+      {
+        "step_index": 2,
+        "chosen_option_id": "C",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": -0.7366,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 5722.16
+      },
+      {
+        "step_index": 3,
+        "chosen_option_id": "C",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": -0.3801,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 5722.16
+      },
+      {
+        "step_index": 4,
+        "chosen_option_id": "B",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": -0.4181,
+        "funding_gap_pct": 100.0,
+        "tco_diff_discounted_mio_eur": 5722.16
+      },
+      {
+        "step_index": 5,
+        "chosen_option_id": "C",
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.4682,
+        "min_dscr": 0.2429,
+        "funding_gap_pct": 92.38,
+        "tco_diff_discounted_mio_eur": 5722.16
+      }
+    ],
+    "no_regret_count": 0
+  },
+  "uncertainty": {
+    "n_samples": 10000,
+    "seed": 20261225,
+    "sampling": "latin_hypercube_mit_gaussian_copula (korrelierte Ränge, feste Permutation aus Seed)",
+    "deterministic_check_passed": true,
+    "scenarios": {
+      "base": {
+        "nki_mio_eur": {
+          "p05": -17858.0,
+          "p50": -11381.5,
+          "p95": -7690.3,
+          "mean": -11918.6
+        },
+        "bcr": {
+          "p05": 0.132,
+          "p50": 0.208,
+          "p95": 0.313,
+          "mean": 0.214
+        },
+        "min_dscr_p50": -1.529,
+        "fnpv_4_mio_eur_p50": -10279.8,
+        "funding_gap_pct_p50": 100.0,
+        "prob_nki_positive": 0.0,
+        "prob_fnpv_positive": 0.0,
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
+      },
+      "honest_base": {
+        "nki_mio_eur": {
+          "p05": -16944.8,
+          "p50": -10800.2,
+          "p95": -7283.6,
+          "mean": -11311.9
+        },
+        "bcr": {
+          "p05": 0.13,
+          "p50": 0.205,
+          "p95": 0.308,
+          "mean": 0.21
+        },
+        "min_dscr_p50": -1.53,
+        "fnpv_4_mio_eur_p50": -10280.0,
+        "funding_gap_pct_p50": 100.0,
+        "prob_nki_positive": 0.0,
+        "prob_fnpv_positive": 0.0,
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
+      },
+      "honest_all_on": {
+        "nki_mio_eur": {
+          "p05": -17317.2,
+          "p50": -11160.7,
+          "p95": -7614.0,
+          "mean": -11664.3
+        },
+        "bcr": {
+          "p05": 0.127,
+          "p50": 0.2,
+          "p95": 0.299,
+          "mean": 0.205
+        },
+        "min_dscr_p50": -1.386,
+        "fnpv_4_mio_eur_p50": -9791.1,
+        "funding_gap_pct_p50": 100.0,
+        "prob_nki_positive": 0.0,
+        "prob_fnpv_positive": 0.0,
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
+      },
+      "honest_all_on_risk_buffer": {
+        "nki_mio_eur": {
+          "p05": -21073.3,
+          "p50": -13353.0,
+          "p95": -9015.3,
+          "mean": -14019.5
+        },
+        "bcr": {
+          "p05": 0.108,
+          "p50": 0.173,
+          "p95": 0.263,
+          "mean": 0.178
+        },
+        "min_dscr_p50": -1.309,
+        "fnpv_4_mio_eur_p50": -11852.2,
+        "funding_gap_pct_p50": 100.0,
+        "prob_nki_positive": 0.0,
+        "prob_fnpv_positive": 0.0,
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
+      },
+      "honest_all_on_rampup": {
+        "nki_mio_eur": {
+          "p05": -20761.2,
+          "p50": -13151.8,
+          "p95": -8878.8,
+          "mean": -13809.3
+        },
+        "bcr": {
+          "p05": 0.106,
+          "p50": 0.17,
+          "p95": 0.26,
+          "mean": 0.175
+        },
+        "min_dscr_p50": -1.647,
+        "fnpv_4_mio_eur_p50": -11921.1,
+        "funding_gap_pct_p50": 100.0,
+        "prob_nki_positive": 0.0,
+        "prob_fnpv_positive": 0.0,
+        "prob_dscr_ge_1_2": 0.0,
+        "prob_dscr_breach_lt_1_0": 1.0,
+        "share_distribution_locked": 1.0
+      }
+    },
+    "break_even": {
+      "honest_base": {
+        "min_route_price_ct_per_km_for_payback_60y": 100.12,
+        "max_capex_mio_per_km_for_nki_zero": null,
+        "min_shift_pct_for_nki_zero": null,
+        "max_discount_rate_for_nki_zero": null
+      },
+      "all_on": {
+        "min_route_price_ct_per_km_for_payback_60y": 92.64,
+        "max_capex_mio_per_km_for_nki_zero": null,
+        "min_shift_pct_for_nki_zero": null,
+        "max_discount_rate_for_nki_zero": null
+      },
+      "honest_all_on": {
+        "min_route_price_ct_per_km_for_payback_60y": 92.64,
+        "max_capex_mio_per_km_for_nki_zero": null,
+        "min_shift_pct_for_nki_zero": null,
+        "max_discount_rate_for_nki_zero": null
+      },
+      "honest_all_on_risk_buffer": {
+        "min_route_price_ct_per_km_for_payback_60y": 104.38,
+        "max_capex_mio_per_km_for_nki_zero": null,
+        "min_shift_pct_for_nki_zero": null,
+        "max_discount_rate_for_nki_zero": null
+      }
+    },
+    "w5": {
+      "breakeven_hvdc_lease_mio_eur_dscr_1_2": 249.6515,
+      "breakeven_take_or_pay_uplift_pct_dscr_1_2": null,
+      "reference_min_dscr": -1.57441,
+      "reference_funding_gap_pct": 100.0
+    },
+    "input_summary": {
+      "capex_mio_per_km": {
+        "p05": 21.355,
+        "p50": 34.273,
+        "p95": 57.334
+      },
+      "opex_pct": {
+        "p05": 1.805,
+        "p50": 2.252,
+        "p95": 2.763
+      },
+      "mu_hvdc_factor": {
+        "p05": 0.658,
+        "p50": 1.0,
+        "p95": 1.342
+      },
+      "shift_pct": {
+        "p05": 52.734,
+        "p50": 70.444,
+        "p95": 84.72
+      },
+      "route_price_ct_per_km": {
+        "p05": 22.123,
+        "p50": 26.784,
+        "p95": 32.4
+      },
+      "co2_price_eur_per_t": {
+        "p05": 193.304,
+        "p50": 286.926,
+        "p95": 364.635
+      },
+      "discount_rate": {
+        "p05": 0.019,
+        "p50": 0.024,
+        "p95": 0.029
+      },
+      "mu_pv_factor": {
+        "p05": 0.863,
+        "p50": 1.0,
+        "p95": 1.137
+      },
+      "mu_fiber_factor": {
+        "p05": 0.77,
+        "p50": 1.101,
+        "p95": 1.544
+      },
+      "external_cost_eur_per_truck_km": {
+        "p05": 0.079,
+        "p50": 0.12,
+        "p95": 0.161
+      },
+      "co2_saved_t_per_truck_km": {
+        "p05": 0.001,
+        "p50": 0.001,
+        "p95": 0.001
+      }
+    }
+  },
+  "economics": {
+    "p1_reference": {
+      "capex_mio_eur": 3675,
+      "annual_opex_mio_eur": 241.52,
+      "revenue_mio_eur_per_year": 78.6,
+      "operating_surplus_mio_eur_per_year": -162.89,
+      "tco_tsb_60_mio_eur": 20094.9,
+      "nki_pv_60_mio_eur": -8782.7,
+      "bcr": 0.297,
+      "nki_without_external_costs": -10107.4,
+      "bcr_without_external_costs": 0.191,
+      "tco_advantage_discounted_mio_eur": 1041.4,
+      "served_lkw_per_day": 5760,
+      "requested_lkw_per_day": 10850,
+      "spilled_lkw_per_day": 5090,
+      "co2_saved_t_per_year": 217728,
+      "co2_value_mio_eur_per_year": 65.3,
+      "annual_nki_benefit_mio_eur": 101.6,
+      "pv_factor_60y": 36.51
+    },
+    "p1_risk_buffer": {
+      "capex_mio_eur": 4593.75,
+      "nki_pv_60_mio_eur": -10439.3,
+      "bcr": 0.262,
+      "nki_without_external_costs": -11764.1,
+      "tco_advantage_discounted_mio_eur": -767.6
+    },
+    "baulos0_honest": {
+      "length_km": 112.5,
+      "nki_mio_eur": -6882.681,
+      "bcr": 0.2272,
+      "capex_net_mio_eur": 2776.875,
+      "annual_opex_mio_eur": 172.733,
+      "revenue_mio_eur_per_year": 75.948,
+      "trips_per_year": 1546524,
+      "min_dscr": -1.4687,
+      "funding_gap_mio_eur": 5021.471,
+      "funding_gap_pct": 100,
+      "pilot_logistics_nki_range_mio_eur": [
+        -6736.14,
+        -7029.221
+      ]
+    },
+    "financial_reference": {
+      "base_min_dscr": -1.771521,
+      "base_funding_gap_pct": 100,
+      "all_on_min_dscr": -1.57441,
+      "all_on_funding_gap_pct": 100
+    },
+    "corridors": [
+      {
+        "id": "P1",
+        "length_km": 150,
+        "capex_base_mio_eur": 3675,
+        "capex_risk_buffer_mio_eur": 4593.75,
+        "annual_opex_mio_eur": 80.8
+      },
+      {
+        "id": "P2",
+        "length_km": 282,
+        "capex_base_mio_eur": 6795,
+        "capex_risk_buffer_mio_eur": 8493.8,
+        "annual_opex_mio_eur": 149.5
+      },
+      {
+        "id": "P3",
+        "length_km": 205,
+        "capex_base_mio_eur": 4912.5,
+        "capex_risk_buffer_mio_eur": 6140.6,
+        "annual_opex_mio_eur": 108.1
+      }
+    ],
+    "multi_utility_examples": {
+      "pv_mwp_per_km": 1,
+      "pv_annual_generation_gwh_example": 142.5,
+      "pv_annual_revenue_mio_eur_example": 19.95,
+      "hvdc_cofinancing_mio_per_km": 2,
+      "hvdc_capex_reduction_mio_eur_example": 300,
+      "hvdc_is_financing_transfer": false
+    },
+    "reverse_cba": {
+      "horizon_years": 60,
+      "discount_rate_pct": 1.8,
+      "pv_factor": 36.5071,
+      "already_included_external_mio_a": {
+        "co2_shadow_price": 65.3,
+        "other_external_costs": 36.3,
+        "total": 101.6
+      },
+      "annual_benefit_gap_to_bcr_1_mio_a": {
+        "p1_baseline": 240.6,
+        "baulos0": 198.9,
+        "pareto_ccc_bc": 115.4,
+        "pareto_ccc_cc": 125.8
+      },
+      "pareto_ccc_bc_required_annual_benefit_mio_a": 217,
+      "unmodeled_non_claims": [
+        "passenger_transport_time_savings",
+        "avoided_redispatch_and_grid_relief",
+        "supply_security_resilience",
+        "h2_open_research_question",
+        "rollout_detour_delay_stranded_asset_costs"
+      ]
+    },
+    "canonical_baseline": {
+      "p1": {
+        "nki_mio_eur": -8782.655,
+        "bcr": 0.297,
+        "mc_p50_mio_eur": -11381.5,
+        "honest_all_on_mio_eur": -11160.7,
+        "tco_diff_disc_mio_eur": 1041.433,
+        "min_dscr_base": -1.772,
+        "min_dscr_all_on": -1.574,
+        "funding_gap_pct": 100
+      },
+      "baulos0": {
+        "nki_mio_eur": -6882.7,
+        "bcr": 0.227,
+        "min_dscr": -1.469,
+        "funding_gap_pct": 100
+      }
+    },
+    "canonical_strategy_pareto": {
+      "pareto_count": 6,
+      "no_regret_threshold_pct": 95,
+      "no_regret_count": 0,
+      "core_levers_ge_70pct": {
+        "r1_c_top_decile_pct": 79.31,
+        "r2_c_top_decile_pct": 74.14,
+        "combined_nki_gain_mio_eur": 4568.79
+      },
+      "contingency_rounds_3_to_5_range_pct": [
+        31,
+        44.8
+      ],
+      "nki_opt_and_best_h2_free": {
+        "path": "C,C,C,B,C",
+        "is_pareto": true,
+        "nki_mio_eur": -4213.862,
+        "bcr": 0.468,
+        "min_dscr": 0.243,
+        "funding_gap_pct": 92.38,
+        "replay_url": "game.html?path=C,C,C,B,C"
+      },
+      "financing_opt": {
+        "path": "C,C,C,C,C",
+        "is_pareto": true,
+        "nki_mio_eur": -4592.525,
+        "bcr": 0.447,
+        "min_dscr": 0.434,
+        "funding_gap_pct": 84.17,
+        "replay_url": "game.html?path=C,C,C,C,C"
+      },
+      "debt_free_dscr_semantics": {
+        "option": "R5=A",
+        "paths_count": 192,
+        "min_dscr_value": null,
+        "r5_b_mean_delta_dscr_defined": -0.596,
+        "r5_c_mean_delta_dscr_defined": 0.596
+      }
+    }
+  },
+  "lca": {
+    "context": {
+      "annual_saved_lkw_co2_t_per_km": 1451.52,
+      "corridor_length_km": 150,
+      "p1_co2_saved_t_per_year": 217728,
+      "source": "data/cost_model.json#computed_results.p1_reference_default"
+    },
+    "scenarios": {
+      "highway_expansion_6_to_8": {
+        "build_tco2e_per_km": {
+          "base": 1500,
+          "max": 2535,
+          "min": 825
+        },
+        "maintenance_tco2e_per_km": {
+          "base": 1095,
+          "max": 1896,
+          "min": 579
+        },
+        "eol_tco2e_per_km": {
+          "base": 600,
+          "max": 1000,
+          "min": 300
+        },
+        "lifecycle_tco2e_per_km": {
+          "base": 3195,
+          "max": 5431,
+          "min": 1704
+        },
+        "co2_payback_years": null,
+        "concrete_t_per_km": {
+          "base": 6700,
+          "max": 8700,
+          "min": 4800
+        },
+        "asphalt_t_per_km": {
+          "base": 14000,
+          "max": 16500,
+          "min": 11500
+        },
+        "steel_t_per_km": {
+          "base": 700,
+          "max": 1050,
+          "min": 450
+        }
+      },
+      "rail_nbs_reference": {
+        "build_tco2e_per_km": {
+          "base": 5270,
+          "max": 8550,
+          "min": 2970
+        },
+        "maintenance_tco2e_per_km": {
+          "base": 1040,
+          "max": 1905,
+          "min": 535
+        },
+        "eol_tco2e_per_km": {
+          "base": 800,
+          "max": 1400,
+          "min": 400
+        },
+        "lifecycle_tco2e_per_km": {
+          "base": 7110,
+          "max": 11855,
+          "min": 3905
+        },
+        "co2_payback_years": {
+          "base": 4.9,
+          "max": 8.17,
+          "min": 2.69
+        },
+        "concrete_t_per_km": {
+          "base": 15000,
+          "max": 19500,
+          "min": 11000
+        },
+        "asphalt_t_per_km": {
+          "base": 0,
+          "max": 0,
+          "min": 0
+        },
+        "steel_t_per_km": {
+          "base": 2600,
+          "max": 3600,
+          "min": 1750
+        }
+      },
+      "tsb_low_carbon": {
+        "build_tco2e_per_km": {
+          "base": 1062.5,
+          "max": 1882.5,
+          "min": 585
+        },
+        "maintenance_tco2e_per_km": {
+          "base": 118.5,
+          "max": 289.5,
+          "min": 45
+        },
+        "eol_tco2e_per_km": {
+          "base": 120,
+          "max": 250,
+          "min": 50
+        },
+        "lifecycle_tco2e_per_km": {
+          "base": 1301,
+          "max": 2422,
+          "min": 680
+        },
+        "co2_payback_years": {
+          "base": 0.9,
+          "max": 1.67,
+          "min": 0.47
+        },
+        "concrete_t_per_km": {
+          "base": 9400,
+          "max": 12000,
+          "min": 7000
+        },
+        "asphalt_t_per_km": {
+          "base": 0,
+          "max": 0,
+          "min": 0
+        },
+        "steel_t_per_km": {
+          "base": 950,
+          "max": 1280,
+          "min": 700
+        }
+      },
+      "tsb_standard_concrete": {
+        "build_tco2e_per_km": {
+          "base": 2422.5,
+          "max": 3785,
+          "min": 1495
+        },
+        "maintenance_tco2e_per_km": {
+          "base": 312,
+          "max": 635,
+          "min": 130
+        },
+        "eol_tco2e_per_km": {
+          "base": 250,
+          "max": 500,
+          "min": 100
+        },
+        "lifecycle_tco2e_per_km": {
+          "base": 2984.5,
+          "max": 4920,
+          "min": 1725
+        },
+        "co2_payback_years": {
+          "base": 2.06,
+          "max": 3.39,
+          "min": 1.19
+        },
+        "concrete_t_per_km": {
+          "base": 9400,
+          "max": 12000,
+          "min": 7000
+        },
+        "asphalt_t_per_km": {
+          "base": 0,
+          "max": 0,
+          "min": 0
+        },
+        "steel_t_per_km": {
+          "base": 970,
+          "max": 1300,
+          "min": 710
+        }
+      }
+    },
+    "soil_sealing_total_m2_per_km": {
+      "highway_expansion_6_to_8": {
+        "base": 37000,
+        "max": 44000,
+        "min": 32000
+      },
+      "rail_nbs_reference": {
+        "base": 19500,
+        "max": 28000,
+        "min": 12500
+      },
+      "tsb_elevated": {
+        "base": 4270,
+        "max": 5550,
+        "min": 3260
+      }
+    },
+    "soil_sealing_full_m2_per_km": {
+      "highway_expansion_6_to_8": {
+        "base": 32000,
+        "max": 36500,
+        "min": 29000
+      },
+      "rail_nbs_reference": {
+        "base": 1500,
+        "max": 3000,
+        "min": 500
+      },
+      "tsb_elevated": {
+        "base": 320,
+        "max": 500,
+        "min": 180
+      }
+    }
+  },
+  "dem": {
+    "P1-B": {
+      "dem_length_km": 162.955,
+      "nominal_length_km": 132,
+      "delta_length_km": 30.955,
+      "delta_length_pct": 23.45,
+      "max_grade_pct": 27.247,
+      "mean_grade_pct": 2.906,
+      "min_curve_radius_m": 4843.7
+    },
+    "P2-B": {
+      "dem_length_km": 268.446,
+      "nominal_length_km": 254,
+      "delta_length_km": 14.446,
+      "delta_length_pct": 5.69,
+      "max_grade_pct": 12.691,
+      "mean_grade_pct": 2.933,
+      "min_curve_radius_m": 9568.4
+    },
+    "P3-B": {
+      "dem_length_km": 165.577,
+      "nominal_length_km": 184,
+      "delta_length_km": -18.423,
+      "delta_length_pct": -10.01,
+      "max_grade_pct": 15.037,
+      "mean_grade_pct": 2.49,
+      "min_curve_radius_m": 5335.5
+    }
+  },
+  "sumo": {
+    "status": "calibrated",
+    "corridor": "A3_A6_A73_Sengenthal_Feucht_Nuernberg_Regensburg",
+    "sumo_version": "Eclipse SUMO sumo 1.25.0",
+    "artifact_sha256": "fce48aa441cdfe26a08c563ebb3ae635939a128299e6a2bf3adad82ab31fed97",
+    "osm_extract_sha256": "42fe8dc9fa89ee84e7f79d8b6b5d9e03aaf327c10c8425496e72277e94c3881d",
+    "stations": [
+      {
+        "bast_id": "9753",
+        "highway": "A6",
+        "location": "AK Nuernberg-Ost",
+        "dtv_kfz_24h": 43676,
+        "dtv_sv_24h": 9723
+      },
+      {
+        "bast_id": "9047",
+        "highway": "A6",
+        "location": "Raum Nuernberg-Ost/Feucht",
+        "dtv_kfz_24h": null,
+        "dtv_sv_24h": null
+      },
+      {
+        "bast_id": "9005",
+        "highway": "A73",
+        "location": "AD Nuernberg/Feucht",
+        "dtv_kfz_24h": null,
+        "dtv_sv_24h": null
+      }
+    ],
+    "shift_curves": [
+      {
+        "tsb_shift_pct": 25,
+        "trucks_shifted_day": 4421,
+        "avg_speed_gain_kmh": 0.26,
+        "delay_hours_saved_a": 12885.0,
+        "delay_saved_share_of_baseline_pct": 37.6,
+        "insertion_queue_max_trucks": 0
+      },
+      {
+        "tsb_shift_pct": 55,
+        "trucks_shifted_day": 9724,
+        "avg_speed_gain_kmh": 0.41,
+        "delay_hours_saved_a": 23017.5,
+        "delay_saved_share_of_baseline_pct": 67.2,
+        "insertion_queue_max_trucks": 0
+      },
+      {
+        "tsb_shift_pct": 75,
+        "trucks_shifted_day": 13259,
+        "avg_speed_gain_kmh": 0.46,
+        "delay_hours_saved_a": 28262.5,
+        "delay_saved_share_of_baseline_pct": 82.5,
+        "insertion_queue_max_trucks": 0
+      }
+    ],
+    "interpretation": {
+      "scope": "road_relief_sensitivity_not_tsb_track_capacity",
+      "capacity_cap_lkw_eq_per_day": 5760,
+      "capacity_cap_note": "Die 55-%- und 75-%-Szenarien (9.724 bzw. 13.259 LKW/Tag) liegen oberhalb der kapazitätsgedeckelten TSB-Grenze von 5.760 LKW-Äq./Tag je Doppelspur; die Shift-Kurven beschreiben Straßen-Entlastungssensitivitäten, nicht die von einer einzelnen TSB-Doppelspur beförderte Menge.",
+      "time_savings_note": "Die Verzögerungsersparnis ist real und messbar, aber ökonomisch klein (bei üblichen Zeitwerten deutlich unter 1 Mio. €/a) und schließt die Reverse-CBA-Lücke nicht; der Nutzenhebel liegt bei CO₂, Brückenentlastung, Netzkopplung und Versorgungssicherheit."
+    }
+  },
+  "pypsa": {
+    "status": "calibrated",
+    "model_class": "pypsa_23zone_overlay",
+    "scope": "23_zone_8760h_dc_lopf_not_full_pypsa_eur",
+    "provenance": {
+      "pypsa_version": "0.31.1",
+      "solver": "highs",
+      "solver_method": "dual_simplex",
+      "weather_year": 2019,
+      "snapshots": 8760,
+      "seed": 20261227,
+      "input_manifest_sha256": "659e3f42ea64b92b397d6f07c6a45cdaf6d065ca3ae20e414e859baf02115ffb",
+      "artifact_sha256": "2a466595027053f88dbf15dff2318aaf5cc7a72afa54cffb9943abef0a5bb5c3",
+      "generated_at_utc": "2026-12-28T14:17:22Z"
+    },
+    "metrics": {
+      "redispatch_relief_gwh_a": 22316.634,
+      "redispatch_relief_mio_a": 2677.996,
+      "system_cost_delta_mio_a": 5383.759,
+      "curtailment_reduction_gwh_a": 7891.288,
+      "pv_self_consumption_8760h_pct": 100.0,
+      "pv_load_coverage_8760h_pct": 18.2,
+      "max_loading_ac_n0_pct": 100.0,
+      "max_loading_ac_n1_pct": 100.0,
+      "max_loading_converter_n0_pct": 100.0,
+      "max_loading_converter_n1_pct": 100.0,
+      "n1_overloaded_hours_count": 0,
+      "n1_worst_contingency_id": "ac_de_ch"
+    },
+    "full_stack_status": "pending_offline_run"
+  }
+}

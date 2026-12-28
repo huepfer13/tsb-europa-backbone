@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -41,6 +42,7 @@ MD_CITE_RE = re.compile(r"\[(@[A-Za-z0-9_:-]+(?:\s*;\s*@[A-Za-z0-9_:-]+)*)\]")
 BIB_KEY_RE = re.compile(r"@\w+\s*\{\s*([^,\s]+)\s*,")
 CHART_REF_RE = re.compile(r"(?:\.\./)?(assets/charts/[A-Za-z0-9_.\-]+\.svg)")
 SSOT_TAG_RE = re.compile(r"(?:<!--|%)?\s*ssot:([A-Za-z0-9_.\-]+)=([^\s%<>]+)")
+EVIDENCE_TAG_RE = re.compile(r"(?:<!--|%)?\s*evidence:([A-Za-z0-9_.\-]+)=([^\s%<>]+)")
 SYNC_BEGIN = "<!-- BEGIN:SSOT:power_grid_pypsa -->"
 SYNC_END = "<!-- END:SSOT:power_grid_pypsa -->"
 
@@ -283,6 +285,52 @@ def sync_pypsa_block(files: list[Path], surrogate_path: Path) -> int:
     return updated
 
 
+def check_evidence_protocol(files: list[Path], evidence_path: Path) -> list[str]:
+    errors: list[str] = []
+    if not evidence_path.exists():
+        return [f"[EVIDENCE] Datei fehlt: {rel(evidence_path)} (python3 scripts/build_thesis_evidence.py ausführen)"]
+    builder = ROOT / "scripts" / "build_thesis_evidence.py"
+    if not builder.exists():
+        errors.append(f"[EVIDENCE] Generator fehlt: {rel(builder)}")
+    else:
+        proc = subprocess.run(
+            [sys.executable, str(builder), "--check"],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=120,
+        )
+        if proc.returncode != 0:
+            errors.append(f"[EVIDENCE-DRIFT] {proc.stderr.strip() or proc.stdout.strip()}")
+    try:
+        evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        return errors + [f"[EVIDENCE] thesis/evidence.json unlesbar: {exc}"]
+    found_tags = 0
+    for path in files:
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            for key_path, raw_expected in EVIDENCE_TAG_RE.findall(line):
+                found_tags += 1
+                try:
+                    actual = resolve_dotted_path(evidence, key_path)
+                except KeyError:
+                    errors.append(f"[EVIDENCE-KEY] {rel(path)}:{lineno} -> unbekannter Evidenzpfad '{key_path}'")
+                    continue
+                norm_expected = raw_expected.replace(",", ".")
+                try:
+                    if abs(float(norm_expected) - float(actual)) > 1e-2:
+                        errors.append(
+                            f"[EVIDENCE-MISMATCH] {rel(path)}:{lineno} ({key_path}): "
+                            f"Manuskript={raw_expected}, evidence={actual}"
+                        )
+                except (ValueError, TypeError):
+                    if str(actual) != raw_expected:
+                        errors.append(
+                            f"[EVIDENCE-MISMATCH] {rel(path)}:{lineno} ({key_path}): "
+                            f"Manuskript='{raw_expected}', evidence='{actual}'"
+                        )
+    if found_tags < 20:
+        errors.append(f"[EVIDENCE] Zu wenige evidence:-Prüfmarker im Manuskript ({found_tags}, mindestens 20 erwartet).")
+    return errors
+
+
 def check_pypsa_guard(files: list[Path], surrogate_path: Path) -> list[str]:
     errors: list[str] = []
     if not surrogate_path.exists():
@@ -379,6 +427,7 @@ def main() -> int:
     parser.add_argument("--expected-charts", type=int, default=16)
     parser.add_argument("--strict-all-charts", action="store_true", help="Erzwingt Einbindung aller SVGs")
     parser.add_argument("--sync", action="store_true", help="SSOT-Block aus calibration_surrogate.json aktualisieren")
+    parser.add_argument("--evidence", type=Path, default=ROOT / "thesis" / "evidence.json")
     args = parser.parse_args()
 
     try:
@@ -400,6 +449,7 @@ def main() -> int:
     errors.extend(check_citations(files, args.bib, args.sources))
     errors.extend(check_svg_charts(files, args.charts_dir, args.strict_all_charts, args.expected_charts))
     errors.extend(check_ssot_metrics(files, args.metrics))
+    errors.extend(check_evidence_protocol(files, args.evidence))
     errors.extend(check_pypsa_guard(files, args.surrogate))
     errors.extend(check_structure(files))
 
