@@ -152,6 +152,14 @@ test('MU-08 Genehmigungs-Kopplung: decoupledPermitting=false setzt Risiko und Fl
   assert.equal(out.axes.executionReadiness.multiUtility.decoupledFromCoreBuild, false);
   assert.equal(out.axes.executionReadiness.multiUtility.permittingRiskLevel, 'elevated');
   assert.ok(out.axes.executionReadiness.multiUtility.blockingFlags.includes('h2_row_coupled_to_core_permitting'));
+  const ps = out.axes.executionReadiness.multiUtility.planningAndInterfaceSensitivity;
+  assert.equal(ps.includedInDscr, false);
+  assert.equal(ps.includedInEnpv, false);
+  assert.deepEqual(ps.scenarios.map((s) => s.delayMonths), [0, 6, 12]);
+  assert.ok(ps.scenarios[1].capexCarryCostMioEur > 0);
+  assert.equal(ps.scenarios[2].capexCarryCostMioEur, 2 * ps.scenarios[1].capexCarryCostMioEur);
+  assert.ok(ps.scenarios.every((s) => s.dscrBaseUnchanged === true && s.dscrOptUnchanged === true));
+  assert.equal(out.axes.bankability.multiUtility.dscrBase, out.axes.bankability.dscrBase);
 });
 
 test('MU-09 Längen-Kappung: aktive Faser- und ROW-Längen werden auf gebaute Strecke gekappt', () => {

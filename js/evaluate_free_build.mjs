@@ -45,6 +45,10 @@ export const FREE_BUILD_DEFAULTS = Object.freeze({
     annualDebtServiceRate: 0.03,
     defaultCorridorLengthKm: 50
   }),
+  planningStress: Object.freeze({
+    capexCarryRatePerYear: 0.03,
+    delayMonths: Object.freeze([6, 12])
+  }),
   multiUtility: Object.freeze({
     darkFiber: Object.freeze({
       enabled: false,
@@ -508,6 +512,20 @@ export function evaluateFreeBuildPlan(input) {
   const permittingRiskLevel = riskRank >= 2 ? 'elevated' : (riskRank === 1 ? 'moderate' : 'low');
   const decoupledFromCoreBuild = !(row.enabled && !row.decoupledPermitting);
 
+  const carryRate = defaults.planningStress.capexCarryRatePerYear;
+  const planningAndInterfaceSensitivity = {
+    assumption: 'Kapitalbindung waehrend Planungsverzug als [Modellannahme], getrennt von DSCR/NKI',
+    capexCarryRatePerYear: carryRate,
+    includedInDscr: false,
+    includedInEnpv: false,
+    scenarios: [0, ...defaults.planningStress.delayMonths].map((months) => ({
+      delayMonths: months,
+      capexCarryCostMioEur: roundTo(totalCapexMio * carryRate * (months / 12), 4),
+      dscrBaseUnchanged: true,
+      dscrOptUnchanged: true
+    }))
+  };
+
   const cockpitSummary = [
     {
       optionKey: 'darkFiber',
@@ -629,7 +647,8 @@ export function evaluateFreeBuildPlan(input) {
         },
         permittingRiskLevel,
         decoupledFromCoreBuild,
-        blockingFlags
+        blockingFlags,
+        planningAndInterfaceSensitivity
       }
     }
   };
