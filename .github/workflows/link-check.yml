@@ -1,0 +1,29 @@
+name: Quellen-Link-Check
+
+on:
+  schedule:
+    # Monatlich, 1. des Monats 06:00 UTC
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Link-Check (data/sources.json)
+        run: |
+          set -euo pipefail
+          python3 scripts/check_links.py | tee linkcheck.txt
+          {
+            echo "## Quellen-Link-Check"
+            echo '```'
+            cat linkcheck.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
