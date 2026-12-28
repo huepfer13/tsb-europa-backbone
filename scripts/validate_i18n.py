@@ -40,6 +40,8 @@ REQUIRED_DOCS = [
     "05_Detailplanung_und_Kostenmodell.md",
     "06_Multi_Utility_und_Topologie_Trassierung.md",
     "07_Stromverbund_und_HGUE_Simulation.md",
+    "08_Wissenschaftliche_Methodik_und_Unsicherheit.md",
+    "09_Nachhaltigkeit_Ressourcen_und_Kreislaufwirtschaft.md",
 ]
 REQUIRED_POWER_SOURCE_IDS = ["src_20", "src_21", "src_22"]
 REQUIRED_METHOD_SOURCE_IDS = ["src_23", "src_24", "src_25", "src_26"]

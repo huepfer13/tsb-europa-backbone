@@ -38,7 +38,8 @@
           "energy_kwh_per_km",
           "maintenance_eur_per_km"
         ]
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_02",
@@ -58,7 +59,8 @@
         "capex_tsb_regular_mio_eur": 63.8,
         "reason": "geringer Nutzen (nicht allein Umsteigezwang)",
         "capex_tsb_mio_eur_event": 71.1
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_03",
@@ -76,7 +78,8 @@
         "cost_per_km_low_mio_eur": 46,
         "cost_per_km_high_mio_eur": 68,
         "rejected_eur_per_km": 19
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_04",
@@ -96,7 +99,8 @@
         "tunnel_operational": "2044-12",
         "construction_years": 12,
         "tunnel_km_approx": 30.0
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_04b",
@@ -107,7 +111,8 @@
       "url": "https://die-gueterbahnen.com/news/dresdenprag-eine-neubaustrecke-die-den-gueterverkehr-ernst-nimmt.html",
       "additional_urls": [],
       "claims": "Ergänzende Einordnung der NBS Dresden–Prag aus Güterverkehrssicht (Baubeginn Dez. 2032, Inbetriebnahme Dez. 2044).",
-      "values": {}
+      "values": {},
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_05",
@@ -123,7 +128,8 @@
         "planning_order": "nicht durchgängig erteilt (Stand 2026-03)",
         "url_content_status": "kein abrufbarer Artikelinhalt (2026-12-25)",
         "sfs_wendlingen_ulm_note": "nicht durch src_05 belegt"
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_06",
@@ -137,7 +143,8 @@
       "values": {
         "maintenance_share_pct": 60,
         "maintenance_growth_vs_frp2021_pct": 69
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_07",
@@ -158,7 +165,8 @@
         "toll_ct_per_km_noise": 1.2,
         "annual_toll_eur_100k_km": 34800,
         "electric_truck_exemption_until": "2031-06-30"
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_08",
@@ -178,7 +186,8 @@
         "used_eur_per_t": 300,
         "used_methodology": "MK 3.2",
         "methodology_4_0_date": "2026-12-11"
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_09",
@@ -192,7 +201,8 @@
       "values": {
         "endpoint_pattern": "https://verkehr.autobahn.de/o/autobahn/{roadId}/services/roadworks|warnings",
         "api_key_required": false
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_10",
@@ -212,7 +222,8 @@
         "regions_used": 279,
         "regions_with_gdp": 226,
         "latest_year": 2024
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_11",
@@ -229,7 +240,8 @@
           120,
           180
         ]
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_12",
@@ -247,7 +259,8 @@
           25
         ],
         "mountain_multiplier": 1.25
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_13",
@@ -260,7 +273,8 @@
       "claims": "[Modellannahme] Pauschaler Risiko-Puffer von 25 % auf den Basis-CAPEX für Genehmigungs-, Bau- und Inflationsrisiken.",
       "values": {
         "risk_buffer_pct": 25
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_14",
@@ -274,7 +288,8 @@
       "values": {
         "tsb_opex_pct_capex": 2.2,
         "reference_opex_pct_capex": 4.5
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_15",
@@ -292,7 +307,8 @@
         "funnel_leaf_rate": 0.3,
         "funnel_deg2_rate": 0.12,
         "default_rebound_pct": 10
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_16",
@@ -308,7 +324,8 @@
         "max_positive": 22,
         "max_negative": -20,
         "between_penalty_max": 4.5
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_17",
@@ -328,7 +345,8 @@
         "discount_rate": 0.018,
         "horizon_years": 60,
         "external_cost_note": "eigene Modellannahme ohne externe Quelle; rund 36 % des jährlichen NKI-Nutzens"
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_18",
@@ -364,7 +382,8 @@
         ],
         "local_heat_benefit_mio_per_km_year": 0.8,
         "shm_cost_in_opex": true
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_19",
@@ -383,7 +402,8 @@
           "P2-B": 35.0,
           "P3-B": 0.0
         }
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_20",
@@ -413,7 +433,8 @@
           "at",
           "ch"
         ]
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_21",
@@ -447,7 +468,8 @@
         "docs/07",
         "docs/08"
       ],
-      "claim_scope": "Netzentwicklungsplan Strom und Netzausbau-Projekte als Referenz für HGÜ-Ausbaustufen und Konverterstandorte."
+      "claim_scope": "Netzentwicklungsplan Strom und Netzausbau-Projekte als Referenz für HGÜ-Ausbaustufen und Konverterstandorte.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_22",
@@ -478,7 +500,8 @@
         "docs/07",
         "docs/08"
       ],
-      "claim_scope": "Europäische TYNDP-Netzentwicklungs- und Interkonnektorplanung als Referenz für HGÜ-Verbindungen und Grenzkuppelstellen."
+      "claim_scope": "Europäische TYNDP-Netzentwicklungs- und Interkonnektorplanung als Referenz für HGÜ-Verbindungen und Grenzkuppelstellen.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_23",
@@ -505,7 +528,8 @@
         "docs/05",
         "docs/08"
       ],
-      "claim_scope": "CEF-T-Leitfaden zur ökonomischen Bewertung mit inkrementeller Analyse, Kontrafaktual und ENPV/ERR."
+      "claim_scope": "CEF-T-Leitfaden zur ökonomischen Bewertung mit inkrementeller Analyse, Kontrafaktual und ENPV/ERR.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_24",
@@ -535,7 +559,8 @@
         "docs/05",
         "docs/08"
       ],
-      "claim_scope": "EU-CBA-Leitfaden und Vademecum 2021–2027 mit ENPV, ERR, BCR und den Referenzdiskontsätzen 3 % ökonomisch / 4 % finanziell."
+      "claim_scope": "EU-CBA-Leitfaden und Vademecum 2021–2027 mit ENPV, ERR, BCR und den Referenzdiskontsätzen 3 % ökonomisch / 4 % finanziell.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_25",
@@ -567,7 +592,8 @@
         "docs/07",
         "docs/08"
       ],
-      "claim_scope": "TYNDP-2024-CBA-Leitlinien: DC-Lastfluss mit PTDF, N-1-Redispatch, EENS/VoLL und Monte-Carlo-Szenarien."
+      "claim_scope": "TYNDP-2024-CBA-Leitlinien: DC-Lastfluss mit PTDF, N-1-Redispatch, EENS/VoLL und Monte-Carlo-Szenarien.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_26",
@@ -584,7 +610,8 @@
           1,
           4
         ]
-      }
+      },
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_bvwp2030_methodenhandbuch",
@@ -613,7 +640,8 @@
         "docs/05",
         "docs/08"
       ],
-      "claim_scope": "BVWP-2030-Referenzstandard für NKI/NKV, Diskontsatz 1,7 %, Bauzeit- und Ramp-up-Bewertung sowie Abgrenzung externer Kosten."
+      "claim_scope": "BVWP-2030-Referenzstandard für NKI/NKV, Diskontsatz 1,7 %, Bauzeit- und Ramp-up-Bewertung sowie Abgrenzung externer Kosten.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_flyvbjerg_2003_megaprojects",
@@ -639,7 +667,8 @@
         "docs/05",
         "docs/08"
       ],
-      "claim_scope": "Empirische Referenz für Optimism Bias, Kostenüberschreitungen und Reference Class Forecasting bei Großprojekten."
+      "claim_scope": "Empirische Referenz für Optimism Bias, Kostenüberschreitungen und Reference Class Forecasting bei Großprojekten.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_ostrom_1990_commons",
@@ -663,7 +692,8 @@
         "docs/03",
         "docs/08"
       ],
-      "claim_scope": "Theorie polyzentrischer Governance und kollektiver Eigentumsregeln als Grundlage für SCE-Schutzregeln."
+      "claim_scope": "Theorie polyzentrischer Governance und kollektiver Eigentumsregeln als Grundlage für SCE-Schutzregeln.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_uba_texte_50_2022",
@@ -678,7 +708,8 @@
       "claims": "Empirische Einordnung von Preis- und Verlagerungselastizitäten im Straßengüterverkehr zur Abgrenzung der exogenen reliefRules-Szenarioannahmen (M7).",
       "values": {},
       "url_status": "verified",
-      "locator_note": "UBA-Publikationsseite + PDF (305 S., Mai 2022, Blechschmidt/Reher/Thaller/Liedtke) am 2026-12-26 mit HTTP 200 verifiziert."
+      "locator_note": "UBA-Publikationsseite + PDF (305 S., Mai 2022, Blechschmidt/Reher/Thaller/Liedtke) am 2026-12-26 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_svr_jg_2024_25",
@@ -689,7 +720,8 @@
       "url": "https://www.sachverstaendigenrat-wirtschaft.de/jahresgutachten-2024.html",
       "additional_urls": [],
       "claims": "Einordnung der strukturellen Engpässe der deutschen Verkehrsinfrastruktur und der empirisch begrenzten Verlagerbarkeit im Schienengüterverkehr.",
-      "values": {}
+      "values": {},
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_pypsa_eur_hoersch_2018",
@@ -716,7 +748,8 @@
         "docs/07",
         "docs/08"
       ],
-      "claim_scope": "PyPSA-Eur als Open-Source-Benchmark für 8760-h-Sektorkopplung, von dem sich die DC-PTDF-Snapshot-Rechnung methodisch abgrenzt."
+      "claim_scope": "PyPSA-Eur als Open-Source-Benchmark für 8760-h-Sektorkopplung, von dem sich die DC-PTDF-Snapshot-Rechnung methodisch abgrenzt.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_tent_reg_2024_1679",
@@ -740,7 +773,8 @@
         "docs/02",
         "docs/08"
       ],
-      "claim_scope": "Revidierte TEN-V-Verordnung 2024/1679 als Rahmen für Korridore und Komplementärperspektive."
+      "claim_scope": "Revidierte TEN-V-Verordnung 2024/1679 als Rahmen für Korridore und Komplementärperspektive.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_scsne_2026",
@@ -755,7 +789,8 @@
       "claims": "Canal Seine-Nord Europe im aktiven Bau (u. a. Schleusen Montmacq/Oisy-le-Verger, Somme-Kanalbrücke vergeben); Inbetriebnahme 2033–2034; komplementäre Wasserstraßen-Anbindung Paris–Nordseehäfen, kein Parallelbau.",
       "values": {},
       "url_status": "verified",
-      "locator_note": "Offizielle Projektseite (neue Domain canal-seine-nord-europe.fr) + Baustellen-/Fortschrittsseite am 2026-12-26 mit HTTP 200 verifiziert."
+      "locator_note": "Offizielle Projektseite (neue Domain canal-seine-nord-europe.fr) + Baustellen-/Fortschrittsseite am 2026-12-26 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_rail_baltica_2026",
@@ -766,7 +801,8 @@
       "url": "https://www.railbaltica.org/",
       "additional_urls": [],
       "claims": "Rail Baltica: über 40 % (~270 km) der Phase-1-Hauptstrecke im Bau/baureif; realistisches Betriebsziel für Phase 1 im Sept. 2026 in den EU-Haushaltsrahmen 2028–2034 verschoben (formale EU-Frist 2030); Kosten- und Zeitrisiko-Referenz (Optimism Bias).",
-      "values": {}
+      "values": {},
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_jaspers_eib_ua_md_2023",
@@ -777,7 +813,8 @@
       "url": "https://www.eib.org/en/products/advising/jaspers/index.htm",
       "additional_urls": [],
       "claims": "JASPERS/EC/EIB-Strategie zur Integration der ukrainischen und moldauischen Eisenbahnsysteme: 1435-mm-Backbone, Kostenschätzung 11,5–15 Mrd. €; Moldau überwiegend Breitspur (1520 mm, 98 %) und nicht elektrifiziert; Machbarkeitsstudie Ungheni–Chișinău erst Anfang 2028.",
-      "values": {}
+      "values": {},
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_flyvbjerg_2014_megaprojects",
@@ -803,7 +840,8 @@
         "docs/05",
         "docs/08"
       ],
-      "claim_scope": "Iron Law of Megaprojects und Reference Class Forecasting begründen die Abwärtsverschiebung vom deterministischen NKI zum MC-P50."
+      "claim_scope": "Iron Law of Megaprojects und Reference Class Forecasting begründen die Abwärtsverschiebung vom deterministischen NKI zum MC-P50.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_haasnoot_2013_dapp",
@@ -832,7 +870,8 @@
         "docs/08",
         "paper.html"
       ],
-      "claim_scope": "Dynamic Adaptive Policy Pathways fundieren die sequenzielle 576-Pfad-Analyse mit Contingency-Abzweigen und Trigger-Punkten."
+      "claim_scope": "Dynamic Adaptive Policy Pathways fundieren die sequenzielle 576-Pfad-Analyse mit Contingency-Abzweigen und Trigger-Punkten.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_kwakkel_2016_rdm_dapp",
@@ -859,7 +898,8 @@
       "chapters": [
         "docs/08"
       ],
-      "claim_scope": "Vergleich von RDM und DAPP: beide bewerten Strategien über viele plausible Zukünfte statt über ein einzelnes Optimum."
+      "claim_scope": "Vergleich von RDM und DAPP: beide bewerten Strategien über viele plausible Zukünfte statt über ein einzelnes Optimum.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_lempert_2002_decision_science",
@@ -884,7 +924,8 @@
       "chapters": [
         "docs/08"
       ],
-      "claim_scope": "Robust Decision Making sucht über explorative Szenarien nach Strategien, die unter tiefer Unsicherheit über viele Zukünfte robust sind."
+      "claim_scope": "Robust Decision Making sucht über explorative Szenarien nach Strategien, die unter tiefer Unsicherheit über viele Zukünfte robust sind.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_lempert_2003_rdm",
@@ -913,7 +954,8 @@
       "chapters": [
         "docs/08"
       ],
-      "claim_scope": "RDM-Monografie zur quantitativen Langfristanalyse robuster Politiken über breite Unsicherheitsräume."
+      "claim_scope": "RDM-Monografie zur quantitativen Langfristanalyse robuster Politiken über breite Unsicherheitsräume.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_stott_2009_dc_power_flow",
@@ -942,7 +984,8 @@
         "docs/07",
         "docs/08"
       ],
-      "claim_scope": "DC-Power-Flow als lineare Wirkleistungsnäherung ohne Blindleistung, Spannungsniveau und Verluste."
+      "claim_scope": "DC-Power-Flow als lineare Wirkleistungsnäherung ohne Blindleistung, Spannungsniveau und Verluste.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_purchala_2005_dc_power_flow",
@@ -972,7 +1015,8 @@
         "docs/07",
         "docs/08"
       ],
-      "claim_scope": "Vergleich der DC-Näherung mit dem AC-Lastfluss zeigt Nützlichkeit und Abweichungsgrenzen für Wirkleistungsanalysen."
+      "claim_scope": "Vergleich der DC-Näherung mit dem AC-Lastfluss zeigt Nützlichkeit und Abweichungsgrenzen für Wirkleistungsanalysen.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_van_hertem_2010_hvdc",
@@ -1000,7 +1044,8 @@
         "docs/07",
         "docs/08"
       ],
-      "claim_scope": "Technische und regulatorische Hürden mehrerer VSC-HGÜ-Terminals im europäischen Supergrid."
+      "claim_scope": "Technische und regulatorische Hürden mehrerer VSC-HGÜ-Terminals im europäischen Supergrid.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_hunt_2014_multi_utility_tunnels",
@@ -1028,7 +1073,8 @@
         "docs/06",
         "docs/08"
       ],
-      "claim_scope": "Analyse gebündelter Multi-Utility-Infrastruktur: Synergiepotenziale und Koordinationsgrenzen gemeinsamer Trassenerschließung."
+      "claim_scope": "Analyse gebündelter Multi-Utility-Infrastruktur: Synergiepotenziale und Koordinationsgrenzen gemeinsamer Trassenerschließung.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_sce_reg_2003_1435",
@@ -1055,7 +1101,8 @@
         "GOVERNANCE_SCE_ECKPOINTS.md",
         "docs/08"
       ],
-      "claim_scope": "EU-Rechtsrahmen der Europäischen Genossenschaft (SCE) für Mitgliedschaft, Kapital, Stimmrechte und Governance."
+      "claim_scope": "EU-Rechtsrahmen der Europäischen Genossenschaft (SCE) für Mitgliedschaft, Kapital, Stimmrechte und Governance.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_yildiz_2014_citizen_financing",
@@ -1082,7 +1129,8 @@
         "docs/08",
         "GOVERNANCE_SCE_ECKPOINTS.md"
       ],
-      "claim_scope": "Empirische Analyse der Finanzierung erneuerbarer Energien durch Bürgerbeteiligung und Genossenschaften in Deutschland."
+      "claim_scope": "Empirische Analyse der Finanzierung erneuerbarer Energien durch Bürgerbeteiligung und Genossenschaften in Deutschland.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_bauwens_2016_community_energy",
@@ -1111,7 +1159,8 @@
         "docs/08",
         "GOVERNANCE_SCE_ECKPOINTS.md"
       ],
-      "claim_scope": "Vergleichende Empirie europäischer Windenergie-Genossenschaften zu Treibern und Skalierungsgrenzen bürgerschaftlicher Energieprojekte."
+      "claim_scope": "Vergleichende Empirie europäischer Windenergie-Genossenschaften zu Treibern und Skalierungsgrenzen bürgerschaftlicher Energieprojekte.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_sainati_2020_spv",
@@ -1141,7 +1190,8 @@
         "docs/03",
         "docs/08"
       ],
-      "claim_scope": "SPV-Strukturen in Infrastrukturgroßprojekten trennen Risiken, Finanzierungsansprüche und Haftung und ermöglichen Asset-Splitting."
+      "claim_scope": "SPV-Strukturen in Infrastrukturgroßprojekten trennen Risiken, Finanzierungsansprüche und Haftung und ermöglichen Asset-Splitting.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_oekobaudat",
@@ -1169,7 +1219,8 @@
       "claims": "Öffentliche Ökobilanzdatenbasis des Bundes für Baustoffe und Bauprozesse; generische Datensätze nach DIN EN 15804/15978 als Screening-Grundlage.",
       "values": {},
       "url_status": "verified",
-      "locator_note": "Offizielle ÖKOBAUDAT-Seite am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "Offizielle ÖKOBAUDAT-Seite am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_din_en_15978",
@@ -1196,7 +1247,8 @@
       "claims": "DIN EN 15978 definiert die modulare Berechnungsmethodik für Lebenszyklusbewertungen; die aktuelle Fassung 2026-09 ersetzt die Ausgabe 2012-10.",
       "values": {},
       "url_status": "verified",
-      "locator_note": "DIN-Media-Normseite am 2026-12-27 über Websuche/Abruf verifiziert; DOI der Vorgängerfassung 10.31030/1917049."
+      "locator_note": "DIN-Media-Normseite am 2026-12-27 über Websuche/Abruf verifiziert; DOI der Vorgängerfassung 10.31030/1917049.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_uba_emissionsfaktoren",
@@ -1221,7 +1273,8 @@
       "claims": "UBA-Liste mit generischen Emissionsfaktoren zur THG-Bilanzierung von Organisationen, Version 2.1 (März 2026).",
       "values": {},
       "url_status": "verified",
-      "locator_note": "UBA-Seite am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "UBA-Seite am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_bast_vierte_potenz",
@@ -1246,7 +1299,8 @@
       "claims": "AASHO-Road-Test und Vierte-Potenz-Regel sowie Brückenbeanspruchung durch Schwerlastverkehr.",
       "values": {},
       "url_status": "verified",
-      "locator_note": "BASt-PDF am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "BASt-PDF am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_uba_bodenversiegelung",
@@ -1273,7 +1327,8 @@
       "claims": "Bodenversiegelung, Flächeninanspruchnahme und Zerschneidungswirkung; keine Grundwasser-Modellierung.",
       "values": {},
       "url_status": "verified",
-      "locator_note": "UBA-Seite am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "UBA-Seite am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_rq36_querschnitt",
@@ -1298,7 +1353,8 @@
       "claims": "RQ 36 nach RAA mit 36 m Gesamtbreite und 2 × 14,5 m befestigter Breite.",
       "values": {},
       "url_status": "verified",
-      "locator_note": "NLStBV-PDF am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "NLStBV-PDF am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_maxboegl_standorte",
@@ -1325,7 +1381,8 @@
       "claims": "Offizielle Unternehmensstandorte Sengenthal, Hamminkeln, Gera, Leipzig u. a.",
       "values": {},
       "url_status": "verified",
-      "locator_note": "Max-Bögl-Standortseite am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "Max-Bögl-Standortseite am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_duisport_hafen",
@@ -1350,7 +1407,8 @@
       "claims": "Duisport als Binnenhafen- und Logistikstandort.",
       "values": {},
       "url_status": "verified",
-      "locator_note": "duisport-Website am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "duisport-Website am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_bayernhafen_nbg_2023",
@@ -1383,7 +1441,8 @@
         "article_date": "2023-03-14"
       },
       "url_status": "verified",
-      "locator_note": "bayernhafen-Pressemitteilung am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "bayernhafen-Pressemitteilung am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_gnf_daten_fakten",
@@ -1419,7 +1478,8 @@
         "a6_exit_label": "AS 59 Nürnberg-Langwasser"
       },
       "url_status": "verified",
-      "locator_note": "Offizielle Standortseite am 2026-12-27 mit HTTP 200 verifiziert; die im Auftrag genannte Domain ohne 'berg' (gewerbepark-nuern-feucht.de) ist nicht auflösbar, offizielle Domain ist gewerbepark-nuernberg-feucht.de."
+      "locator_note": "Offizielle Standortseite am 2026-12-27 mit HTTP 200 verifiziert; die im Auftrag genannte Domain ohne 'berg' (gewerbepark-nuern-feucht.de) ist nicht auflösbar, offizielle Domain ist gewerbepark-nuernberg-feucht.de.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_bast_zaehlstellen_2025",
@@ -1464,7 +1524,8 @@
         "station_9005_name": "AD Nürnberg/Feucht (W)"
       },
       "url_status": "verified",
-      "locator_note": "BASt-Zählstellenseite 2025 und Detailseiten (9753, 9005) am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "BASt-Zählstellenseite 2025 und Detailseiten (9753, 9005) am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_hafenbruecken_nbg",
@@ -1498,7 +1559,8 @@
         "completion_target": 2030
       },
       "url_status": "verified",
-      "locator_note": "Stadt-Nürnberg-Projektseiten (Hafenbrücken, Frankenschnellwegbrücke, Hafenstraßenbrücken) am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "Stadt-Nürnberg-Projektseiten (Hafenbrücken, Frankenschnellwegbrücke, Hafenstraßenbrücken) am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_brueckenbericht_soer_2023",
@@ -1529,7 +1591,8 @@
         "cause": "Spannungsrisskorrosion"
       },
       "url_status": "verified",
-      "locator_note": "SÖR-Brückenbericht 2023 (PDF) am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "SÖR-Brückenbericht 2023 (PDF) am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_schwarzachbruecke_a9",
@@ -1562,7 +1625,8 @@
         "completion": "Ende 2026"
       },
       "url_status": "verified",
-      "locator_note": "Autobahn-GmbH-Projektseite am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "Autobahn-GmbH-Projektseite am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_wendelsteinbruecke_a73",
@@ -1596,7 +1660,8 @@
         "span_m": 53
       },
       "url_status": "verified",
-      "locator_note": "Autobahn-GmbH-Projektseite und Infoblatt (Stand April 2025) am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "Autobahn-GmbH-Projektseite und Infoblatt (Stand April 2025) am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_talbruecke_unterrieden_a6",
@@ -1630,7 +1695,8 @@
         "completion": "Ende 2025"
       },
       "url_status": "verified",
-      "locator_note": "Autobahn-GmbH-Projektseite und Fertigstellungsmeldung vom 2025-11-28 am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "Autobahn-GmbH-Projektseite und Fertigstellungsmeldung vom 2025-11-28 am 2026-12-27 mit HTTP 200 verifiziert.",
+      "last_checked": "2026-12-28"
     },
     {
       "id": "src_bmdv_tsb_machbarkeit_2021",
@@ -1678,7 +1744,8 @@
         "price_base": 2020
       },
       "url_status": "verified",
-      "locator_note": "BMDV-PDF am 2026-12-27 mit HTTP 200 und 7,68 MB verifiziert; Tabellen 18/19 auf den Seiten 137–138 (PDF-Seiten 136–138) geprüft."
+      "locator_note": "BMDV-PDF am 2026-12-27 mit HTTP 200 und 7,68 MB verifiziert; Tabellen 18/19 auf den Seiten 137–138 (PDF-Seiten 136–138) geprüft.",
+      "last_checked": "2026-12-28"
     }
   ]
 }
