@@ -11,8 +11,12 @@ Der Block `traffic_baulos0_sumo` in `data/calibration_surrogate.json` ist nach
 einem echten Offline-SUMO-Lauf (vier Szenarien, Eclipse SUMO 1.25.0, Seed
 20261227, OSM-Extrakt-SHA `42fe8dc9…`) auf `"calibrated"` gesetzt; Provenance
 enthält `sumo_version`, `osm_extract_sha256`, `config_sha256`,
-`run_timestamp_utc` und `artifact_sha256`. Der PyPSA-Block (`power_8760h`)
-bleibt mangels echtem Offline-Lauf weiterhin `pending_offline_run`. Die
+`run_timestamp_utc` und `artifact_sha256`. Die gepinnte Zielumgebung in
+`Dockerfile`/YAML ist Eclipse SUMO 1.29.0.1; der historische Lauf wurde laut
+Provenance mit 1.25.0 erzeugt – für eine reproduzierbare Neuauflage muss die
+Version im Container/`--sumo-version` an den Pin gebunden werden. Der PyPSA-Block
+(`power_8760h`) bleibt mangels echtem Offline-Lauf weiterhin `pending_offline_run`;
+der separate 23-Zonen-Overlay-Block `power_grid_pypsa` ist davon unabhängig. Die
 synthetische Fixture unter `tests/fixture_sumo_summary.json` wird
 ausschließlich vom `--dry-run`-Gate verwendet und darf **nicht** als kalibrierte
 SSOT geschrieben werden.
@@ -199,6 +203,8 @@ python3 calibration/sumo/export_sumo_surrogate.py \
 
 # Validator (beide Blöcke: power_8760h + traffic_baulos0_sumo)
 node scripts/validate_calibration_surrogate.mjs --check
+# Lokal mit vorhandenen Rohartefakten/OSM-Extrakt fail-closed:
+node scripts/validate_calibration_surrogate.mjs --check --verify-artifacts
 
 # CI-Dry-Run (stdlib-only, schreibt NICHT in data/calibration_surrogate.json)
 python3 calibration/sumo/export_sumo_surrogate.py --dry-run

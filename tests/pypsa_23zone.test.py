@@ -31,6 +31,21 @@ class PyPSA23ZoneTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
         self.assertIn("power_grid_pypsa=", proc.stdout)
 
+    def test_fallback_joint_band_is_ordered_for_both_savings_signs(self):
+        sys.path.insert(0, str(PYDIR))
+        import export_surrogate  # noqa: E402
+        for baseline, joint in [(120.0, 100.0), (100.0, 120.0), (100.0, 100.0)]:
+            j_min, j_max = export_surrogate._fallback_joint_band(baseline, joint, 20.0)
+            self.assertLessEqual(j_min, joint)
+            self.assertLessEqual(joint, j_max)
+            savings_min = baseline - j_max
+            savings_base = baseline - joint
+            savings_max = baseline - j_min
+            self.assertLessEqual(savings_min, savings_base)
+            self.assertLessEqual(savings_base, savings_max)
+            self.assertAlmostEqual(savings_max - savings_base, abs(savings_base) * 0.2)
+            self.assertAlmostEqual(savings_base - savings_min, abs(savings_base) * 0.2)
+
     def test_schema_declares_power_grid_pypsa_fail_closed(self):
         schema = json.loads((ROOT / "schemas" / "calibration_surrogate.v1.schema.json").read_text(encoding="utf-8"))
         block = schema["properties"]["power_grid_pypsa"]

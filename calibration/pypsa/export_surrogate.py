@@ -180,6 +180,13 @@ def _extract_fixture(fixture_path: Path) -> dict:
     }
 
 
+def _fallback_joint_band(baseline_redispatch: float, joint_base: float, band_pct: float) -> tuple[float, float]:
+    """Symmetric sensitivity band around joint_base; savings stay ordered for either sign."""
+    savings_base = baseline_redispatch - joint_base
+    half_band = abs(savings_base) * (band_pct / 100.0)
+    return joint_base - half_band, joint_base + half_band
+
+
 def _read_config_band_pct(config_path: Path) -> float:
     try:
         import yaml  # type: ignore
@@ -225,10 +232,7 @@ def _extract_netcdf(baseline_path: Path, joint_path: Path, config_path: Path) ->
             j_min = _get_scalar(joint_ds, ["redispatch_mio_a_min"], "joint_tsb_hvdc")
             j_max = _get_scalar(joint_ds, ["redispatch_mio_a_max"], "joint_tsb_hvdc")
         except KeyError:
-            savings_base = b_red - j_base
-            factor = band_pct / 100.0
-            j_min = j_base + savings_base * factor
-            j_max = j_base - savings_base * factor
+            j_min, j_max = _fallback_joint_band(b_red, j_base, band_pct)
         return {
             "baseline_redispatch": b_red,
             "baseline_curtailment": b_curt,
