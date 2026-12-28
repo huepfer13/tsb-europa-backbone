@@ -540,6 +540,20 @@ try {
   }
   await assertNoJargon(page, 'Freier Aufbau');
 
+  // Schema-2.2.0-Grenzen: ungültige Eingaben dürfen keinen ungültigen Export erzeugen.
+  await page.check('#freeDarkFiber');
+  await page.fill('#freeDarkFiberKm', '50');
+  await page.fill('#freeDarkFiberShare', '2');
+  await page.locator('#freeEvaluateBtn').click();
+  const invalidFree = await page.evaluate(() => ({
+    status: document.getElementById('freeStatus').textContent,
+    exportText: document.getElementById('freeExportJson').value,
+    cards: document.querySelectorAll('#freeResults .free-result').length
+  }));
+  assert.match(invalidFree.status, /Gebuchter Glasfaseranteil/);
+  assert.equal(invalidFree.exportText, '');
+  assert.equal(invalidFree.cards, 0);
+
   await context.close();
   activePage = null;
 

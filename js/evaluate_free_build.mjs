@@ -475,6 +475,7 @@ export function evaluateFreeBuildPlan(input) {
     whAnyOverDistance = false;
     whAnyEligible = false;
     whAnyPendingPartner = false;
+    whOptEligible = 0;
     whRecoveredMwh = 0;
   }
   // If master switch disabled, ignore station-level flags.
