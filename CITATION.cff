@@ -1,16 +1,12 @@
 cff-version: 1.2.0
-message: "Wenn Sie dieses Arbeitspapier, das Simulationsmodell oder das SCE-Finanzierungsmodell zitieren, nutzen Sie bitte folgende Angaben."
+message: "Wenn Sie dieses Arbeitspapier, das Simulationsmodell oder das SCE-Finanzierungsmodell zitieren, nutzen Sie bitte folgende Angaben. Hinweis: Anonymes Community-Dokument unter dem Pseudonym Projekt Hardtoneselector; reale Autor:innen, Affiliationen und ORCID sind vor externer Zitation zu ergänzen. Keine Förderung/Sponsoren und keine Interessenkonflikte ausgewiesen (offenes Community-Projekt; Angaben vor externer Zitation prüfen)."
 type: software
 title: "TSB Europa-Backbone: Gekoppelter Güter- und HGÜ-Korridor mit genossenschaftlicher Finanzierungsarchitektur (SCE) und Pilot-Nukleus Baulos 0"
 version: "1.7.1"
-draft_attribution: true
-attribution_notes: "Anonymes Community-Dokument unter dem Pseudonym Projekt Hardtoneselector; reale Autor:innen, Affiliationen und ORCID sind vor externer Zitation zu ergänzen."
 date-released: "2026-12-27"
 repository-code: "https://github.com/huepfer13/tsb-europa-backbone"
 url: "https://huepfer13.github.io/tsb-europa-backbone/"
 license: "MIT"
-funding: "Keine Förderung oder Sponsoren ausgewiesen (offenes Community-Projekt; keine erfundenen Angaben)."
-conflicts_of_interest: "Keine Interessenkonflikte ausgewiesen (offenes Community-Projekt; Angaben vor externer Zitation prüfen)."
 authors:
   - alias: "hardtoneselector"
     name-particle: ""
