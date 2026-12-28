@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-27T22:53:15Z",
+  "generated_at": "2026-12-28T02:52:15Z",
   "source": "Autobahn GmbH des Bundes – verkehr.autobahn.de (offene API, ohne Key)",
   "api_base": "https://verkehr.autobahn.de/o/autobahn",
   "attribution": "Autobahn GmbH des Bundes / verkehr.autobahn.de – offene Daten ohne API-Key",
@@ -42,7 +42,7 @@
     "roads_ok": 13,
     "roads_partial": 0,
     "roads_fallback": 0,
-    "roadworks_total": 727,
+    "roadworks_total": 726,
     "warnings_total": 0,
     "corridors_with_live_feed": 9
   },
@@ -176,13 +176,13 @@
     "A8": {
       "road": "A8",
       "status": "ok",
-      "roadworks_count": 50,
+      "roadworks_count": 49,
       "warnings_count": 0,
       "damping_factor": 0.87,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 50
+          "count": 49
         },
         "warnings": {
           "status": "ok",
@@ -318,7 +318,7 @@
         "A8",
         "A9"
       ],
-      "roadworks_count": 175,
+      "roadworks_count": 174,
       "warnings_count": 0,
       "damping_factor": 0.83
     },
@@ -445,7 +445,7 @@
   },
   "power_snapshot": {
     "schema_version": "1.0",
-    "generated_at": "2026-12-27T22:53:19Z",
+    "generated_at": "2026-12-28T02:52:19Z",
     "source": "Fraunhofer ISE Energy-Charts API (public_power, cbet) – offene Daten ohne API-Key",
     "api_base": "https://api.energy-charts.info",
     "attribution": "Fraunhofer ISE / Energy-Charts.info – öffentliche Stromerzeugungs- und Grenzhandelsdaten",
@@ -455,52 +455,57 @@
       "de": {
         "code": "DE",
         "name": "Deutschland",
-        "wind_gw": 35.13,
-        "solar_gw": 0.0,
+        "wind_gw": 18.5,
+        "solar_gw": 9.0,
         "net_export_gw": 3.2,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[de]: HTTPError: HTTP Error 404: Not Found"
+        ]
       },
       "cz": {
         "code": "CZ",
         "name": "Tschechien",
-        "wind_gw": 0.05,
-        "solar_gw": 0.0,
+        "wind_gw": 0.6,
+        "solar_gw": 1.8,
         "net_export_gw": -1.1,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[cz]: HTTPError: HTTP Error 404: Not Found"
+        ]
       },
       "pl": {
         "code": "PL",
         "name": "Polen",
-        "wind_gw": 4.7,
-        "solar_gw": 0.0,
+        "wind_gw": 2.2,
+        "solar_gw": 3.5,
         "net_export_gw": 0.8,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[pl]: HTTPError: HTTP Error 404: Not Found"
+        ]
       },
       "fr": {
         "code": "FR",
         "name": "Frankreich",
-        "wind_gw": 8.68,
-        "solar_gw": 0.0,
+        "wind_gw": 6.5,
+        "solar_gw": 5.0,
         "net_export_gw": 2.0,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[fr]: TimeoutError: The read operation timed out"
+        ]
       },
       "nl": {
         "code": "NL",
         "name": "Niederlande",
-        "wind_gw": 9.96,
-        "solar_gw": 0.0,
+        "wind_gw": 4.5,
+        "solar_gw": 2.8,
         "net_export_gw": 1.2,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[nl]: HTTPError: HTTP Error 404: Not Found"
+        ]
       },
       "at": {
         "code": "AT",
@@ -510,37 +515,38 @@
         "net_export_gw": -0.4,
         "status": "fallback",
         "errors": [
-          "public_power[at]: HTTPError: HTTP Error 429: Too Many Requests"
+          "public_power[at]: HTTPError: HTTP Error 404: Not Found"
         ]
       },
       "ch": {
         "code": "CH",
         "name": "Schweiz",
-        "wind_gw": 0.02,
-        "solar_gw": 0.0,
+        "wind_gw": 0.2,
+        "solar_gw": 1.2,
         "net_export_gw": -1.5,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[ch]: HTTPError: HTTP Error 404: Not Found"
+        ]
       }
     },
     "wind_gw": {
-      "de": 35.13,
-      "cz": 0.05,
-      "pl": 4.7,
-      "fr": 8.68,
-      "nl": 9.96,
+      "de": 18.5,
+      "cz": 0.6,
+      "pl": 2.2,
+      "fr": 6.5,
+      "nl": 4.5,
       "at": 1.2,
-      "ch": 0.02
+      "ch": 0.2
     },
     "solar_gw": {
-      "de": 0.0,
-      "cz": 0.0,
-      "pl": 0.0,
-      "fr": 0.0,
-      "nl": 0.0,
+      "de": 9.0,
+      "cz": 1.8,
+      "pl": 3.5,
+      "fr": 5.0,
+      "nl": 2.8,
       "at": 1.5,
-      "ch": 0.0
+      "ch": 1.2
     },
     "net_export_gw": {
       "de": 3.2,
@@ -561,15 +567,21 @@
     },
     "summary": {
       "countries_total": 7,
-      "countries_ok": 6,
-      "countries_fallback": 1,
-      "wind_total_gw": 59.74,
-      "solar_total_gw": 1.5,
+      "countries_ok": 0,
+      "countries_fallback": 7,
+      "wind_total_gw": 33.7,
+      "solar_total_gw": 24.8,
       "net_export_de_gw": 3.2,
       "offline": false
     },
     "errors": [
-      "public_power[at]: HTTPError: HTTP Error 429: Too Many Requests"
+      "public_power[de]: HTTPError: HTTP Error 404: Not Found",
+      "public_power[cz]: HTTPError: HTTP Error 404: Not Found",
+      "public_power[pl]: HTTPError: HTTP Error 404: Not Found",
+      "public_power[fr]: TimeoutError: The read operation timed out",
+      "public_power[nl]: HTTPError: HTTP Error 404: Not Found",
+      "public_power[at]: HTTPError: HTTP Error 404: Not Found",
+      "public_power[ch]: HTTPError: HTTP Error 404: Not Found"
     ]
   }
 }
