@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "status": "[Modellannahme] Deterministische Ereignis-/Dilemmakarten für die Kampagne (optional mit Seed); alle Effekte sind Planungsannahmen, keine Prognosen.",
+  "source_ids": [
+    "src_15"
+  ],
+  "note": "Jede Karte wird nur bei aktivierter dynamischer Welt und passender Trigger-Bedingung deterministisch aus Seed + Quartal + Event-ID gezogen. Default (ohne dynamische Welt) bleibt die Kampagne unverändert.",
+  "events": [
+    {
+      "id": "reichswald_buergerinitiative",
+      "title_key": "campaign_event_reichswald_title",
+      "text_key": "campaign_event_reichswald_text",
+      "category": "dialogue",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "trigger": {
+        "earliest_quarter_index": 0,
+        "latest_quarter_index": 20,
+        "any_started": true,
+        "probability": 0.6
+      },
+      "choices": [
+        {
+          "id": "schallschutz_oekopaket",
+          "label_key": "campaign_event_reichswald_choice_a",
+          "desc_key": "campaign_event_reichswald_desc_a",
+          "effects": {
+            "account_mio": -90,
+            "support_pct": 12,
+            "balance_mrd": -0.05
+          }
+        },
+        {
+          "id": "sce_vorzugstranche",
+          "label_key": "campaign_event_reichswald_choice_b",
+          "desc_key": "campaign_event_reichswald_desc_b",
+          "effects": {
+            "account_mio": 35,
+            "support_pct": 10,
+            "state_share_pct": -2
+          }
+        },
+        {
+          "id": "planfeststellung_durchziehen",
+          "label_key": "campaign_event_reichswald_choice_c",
+          "desc_key": "campaign_event_reichswald_desc_c",
+          "effects": {
+            "support_pct": -15,
+            "trucks_off_road": -150
+          }
+        }
+      ]
+    },
+    {
+      "id": "donau_niedrigwasser",
+      "title_key": "campaign_event_donau_title",
+      "text_key": "campaign_event_donau_text",
+      "category": "weather",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "trigger": {
+        "earliest_quarter_index": 6,
+        "latest_quarter_index": 60,
+        "min_started": 1,
+        "probability": 0.55
+      },
+      "choices": [
+        {
+          "id": "sonderfrachter",
+          "label_key": "campaign_event_donau_choice_a",
+          "desc_key": "campaign_event_donau_desc_a",
+          "effects": {
+            "account_mio": 25,
+            "support_pct": 5,
+            "trucks_off_road": 150
+          }
+        },
+        {
+          "id": "strasse_ausweichen",
+          "label_key": "campaign_event_donau_choice_b",
+          "desc_key": "campaign_event_donau_desc_b",
+          "effects": {
+            "account_mio": -15,
+            "support_pct": -4,
+            "trucks_off_road": -200
+          }
+        },
+        {
+          "id": "industrie_vertroesten",
+          "label_key": "campaign_event_donau_choice_c",
+          "desc_key": "campaign_event_donau_desc_c",
+          "effects": {
+            "support_pct": -6,
+            "balance_mrd": -0.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "eu_foerderfenster",
+      "title_key": "campaign_event_eu_title",
+      "text_key": "campaign_event_eu_text",
+      "category": "funding",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "trigger": {
+        "earliest_quarter_index": 4,
+        "latest_quarter_index": 44,
+        "min_started": 1,
+        "probability": 0.45
+      },
+      "choices": [
+        {
+          "id": "antrag_stellen",
+          "label_key": "campaign_event_eu_choice_a",
+          "desc_key": "campaign_event_eu_desc_a",
+          "effects": {
+            "account_mio": 80,
+            "support_pct": 2
+          }
+        },
+        {
+          "id": "ablehnen",
+          "label_key": "campaign_event_eu_choice_b",
+          "desc_key": "campaign_event_eu_desc_b",
+          "effects": {
+            "support_pct": -2,
+            "balance_mrd": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "strompreisspitze",
+      "title_key": "campaign_event_strom_title",
+      "text_key": "campaign_event_strom_text",
+      "category": "energy",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "trigger": {
+        "earliest_quarter_index": 8,
+        "latest_quarter_index": 72,
+        "min_completed": 1,
+        "probability": 0.5
+      },
+      "choices": [
+        {
+          "id": "batterie_pv_nutzen",
+          "label_key": "campaign_event_strom_choice_a",
+          "desc_key": "campaign_event_strom_desc_a",
+          "effects": {
+            "account_mio": -15,
+            "support_pct": 3
+          }
+        },
+        {
+          "id": "netzbezug_teurer",
+          "label_key": "campaign_event_strom_choice_b",
+          "desc_key": "campaign_event_strom_desc_b",
+          "effects": {
+            "account_mio": -45,
+            "balance_mrd": -0.1
+          }
+        },
+        {
+          "id": "preis_weitergeben",
+          "label_key": "campaign_event_strom_choice_c",
+          "desc_key": "campaign_event_strom_desc_c",
+          "effects": {
+            "account_mio": 20,
+            "support_pct": -5,
+            "trucks_off_road": -120
+          }
+        }
+      ]
+    },
+    {
+      "id": "brueckensperrung_a6",
+      "title_key": "campaign_event_bruecke_title",
+      "text_key": "campaign_event_bruecke_text",
+      "category": "network",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "trigger": {
+        "earliest_quarter_index": 4,
+        "latest_quarter_index": 68,
+        "any_started": true,
+        "probability": 0.4
+      },
+      "choices": [
+        {
+          "id": "umleitung_organisieren",
+          "label_key": "campaign_event_bruecke_choice_a",
+          "desc_key": "campaign_event_bruecke_desc_a",
+          "effects": {
+            "account_mio": -15,
+            "support_pct": 2
+          }
+        },
+        {
+          "id": "sperrung_hinnehmen",
+          "label_key": "campaign_event_bruecke_choice_b",
+          "desc_key": "campaign_event_bruecke_desc_b",
+          "effects": {
+            "support_pct": -4,
+            "trucks_off_road": -250
+          }
+        }
+      ]
+    }
+  ]
+}

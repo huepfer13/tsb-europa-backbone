@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0.0",
+  "title": "8 europäische Mega-Cluster, Dachser-Eurohubs und DB-Cargo-Knoten",
+  "status": "[Modellannahme] Kuratierte 8 Mega-Cluster mit 65 Kern-Hubs sowie 11 zusätzliche Bahn-, Hafen- und Eurohub-Knoten (Dachser-Eurohubs Lozorno/Combronde, DB-Cargo-Rangier- und Containerknoten Maschen, Kijfhoek, Mannheim, Hagen-Vorhalle, Köln-Gremberg, Seddin, Halle/Saale, Zeebrügge, Wilhelmshaven); Stand 2026-12-27, keine offizielle Netzliste.",
+  "source_note": "[Modellannahme] Clusterzuordnungen, Standorte und Kapazitäten ohne Gewähr; Unternehmensnamen dienen der Orientierung, keine Zusage oder Beteiligung.",
+  "source_ids": [
+    "src_15",
+    "src_tent_reg_2024_1679"
+  ],
+  "chapter": {
+    "id": "chap_mega_hubs",
+    "order": 14,
+    "title_key": "europe_chapter_mega_title",
+    "description_key": "europe_chapter_mega_desc"
+  },
+  "clusters": [
+    {
+      "id": "cluster_zara",
+      "order": 1,
+      "name": "ZARA-Hafen-Cluster",
+      "color": "#2563eb",
+      "hub_ids": [
+        "RTM",
+        "ANR",
+        "MEGA_ZEEBRUGGE",
+        "MEGA_KIJFHOEK",
+        "TOP021",
+        "TOP022",
+        "TOP024",
+        "TOP025"
+      ],
+      "role": "Wichtigstes Import-Tor Europas für Übersee-Container und Sammelgut-Netze.",
+      "forwarders": [
+        "Kühne+Nagel",
+        "DSV",
+        "DHL Group",
+        "Dachser"
+      ]
+    },
+    {
+      "id": "cluster_rhein_ruhr",
+      "order": 2,
+      "name": "Rhein-Ruhr & Niederrhein",
+      "color": "#ea580c",
+      "hub_ids": [
+        "DUI",
+        "TOP023",
+        "SPD_NEUSS",
+        "TOP047",
+        "MEGA_KOELN_GREMBERG",
+        "MEGA_HAGEN_VORHALLE",
+        "SPD_DORTMUND_RHENUS",
+        "TOP052"
+      ],
+      "role": "Größtes industrielles Verbraucher- und Distributionszentrum Europas mit Binnenschiff- und Bahnanbindung.",
+      "forwarders": [
+        "Dachser",
+        "DSV",
+        "Kühne+Nagel",
+        "Rhenus",
+        "DB Cargo"
+      ]
+    },
+    {
+      "id": "cluster_deutsche_bucht",
+      "order": 3,
+      "name": "Deutsche Bucht & Nordachse",
+      "color": "#16a34a",
+      "hub_ids": [
+        "HAM",
+        "TOP048",
+        "MEGA_MASCHEN",
+        "TOP076",
+        "MEGA_WILHELMSHAVEN",
+        "TOP056",
+        "HAJ",
+        "TOP011"
+      ],
+      "role": "Umschlag zwischen Übersee-/Skandinavien-Schifffahrt und Binnenland inkl. Rangierbahnhof Maschen.",
+      "forwarders": [
+        "Dachser",
+        "DSV",
+        "Kühne+Nagel",
+        "DHL Group",
+        "DB Cargo"
+      ]
+    },
+    {
+      "id": "cluster_rhein_main_neckar",
+      "order": 4,
+      "name": "Rhein-Main-Neckar & Zentralachse",
+      "color": "#7c3aed",
+      "hub_ids": [
+        "TOP002",
+        "TOP051",
+        "MEGA_MANNHEIM",
+        "SPD_FRANKFURT_KN",
+        "SPD_ERLENSEE",
+        "TOP001",
+        "TOP006",
+        "SPD_NEUENSTEIN_GLS"
+      ],
+      "role": "Herz des deutschen Stückgut-Nachtsprungs sowie Chemie-, Pharma- und Luftfrachtlogistik.",
+      "forwarders": [
+        "Dachser",
+        "DSV",
+        "Kühne+Nagel",
+        "DHL Group",
+        "DB Cargo"
+      ]
+    },
+    {
+      "id": "cluster_sueddeutschland",
+      "order": 5,
+      "name": "Süddeutschland & Alpen-Nord",
+      "color": "#ca8a04",
+      "hub_ids": [
+        "MUC",
+        "TOP013",
+        "STR",
+        "TOP009",
+        "NUE",
+        "SPD_MEMMINGEN",
+        "TOP017",
+        "BSL"
+      ],
+      "role": "Sammel- und Bündelungszone vor den Alpenübergängen Brenner und Gotthard.",
+      "forwarders": [
+        "Dachser",
+        "DSV",
+        "Kühne+Nagel",
+        "DHL Group"
+      ]
+    },
+    {
+      "id": "cluster_norditalien",
+      "order": 6,
+      "name": "Norditalien-Poebene",
+      "color": "#0d9488",
+      "hub_ids": [
+        "GOA",
+        "TRS",
+        "VRN",
+        "TOP062",
+        "MIL",
+        "TOP060",
+        "TOP043",
+        "TOP042"
+      ],
+      "role": "Gegenpol am Südende der Alpen: Mittelmeerhäfen und Po-Ebene.",
+      "forwarders": [
+        "Dachser",
+        "DSV",
+        "Kühne+Nagel",
+        "DHL Group"
+      ]
+    },
+    {
+      "id": "cluster_ost_mitteleuropa",
+      "order": 7,
+      "name": "Ost-Mitteleuropa-Dreieck",
+      "color": "#dc2626",
+      "hub_ids": [
+        "VIE",
+        "MEGA_LOZORNO",
+        "TOP036",
+        "SPD_WELS_GW",
+        "TOP010",
+        "TOP059",
+        "TOP031",
+        "TOP032",
+        "PRG",
+        "TOP035"
+      ],
+      "role": "Produktions- und Distributionsdrehscheibe für Mittelosteuropa und den Balkan-Korridor.",
+      "forwarders": [
+        "Dachser",
+        "DSV",
+        "Raben Group",
+        "DB Cargo",
+        "Kühne+Nagel"
+      ]
+    },
+    {
+      "id": "cluster_frankreich",
+      "order": 8,
+      "name": "Frankreich- & Iberien-Korridor",
+      "color": "#64748b",
+      "hub_ids": [
+        "LEH",
+        "TOP065",
+        "TOP029",
+        "MEGA_COMBRONDE",
+        "LYS",
+        "MRS",
+        "ZAZ"
+      ],
+      "role": "Hauptachse zwischen Atlantikhäfen, Paris, Rhônetal und Spanien.",
+      "forwarders": [
+        "Dachser",
+        "Geodis",
+        "DSV",
+        "Kühne+Nagel",
+        "DHL Group"
+      ]
+    }
+  ],
+  "strategic_networks": [
+    {
+      "id": "dachser_eurohubs",
+      "operator": "Dachser",
+      "hub_ids": [
+        "TOP002",
+        "MEGA_LOZORNO",
+        "MEGA_COMBRONDE",
+        "SPD_ERLENSEE"
+      ],
+      "note": "Drei offizielle Dachser-Eurohubs (Überherrn, Lozorno, Combronde) plus Lebensmittel-Eurohub Frankfurt/Erlensee; laut Nutzerrecherche/Unternehmensangaben, ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "source_note": "Kuratierte Unternehmens-/Netzangabe (Nutzerrecherche 2026-12-27), ohne Gewähr; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "db_cargo_hubs",
+      "operator": "DB Cargo",
+      "hub_ids": [
+        "MEGA_MASCHEN",
+        "MEGA_KIJFHOEK",
+        "MEGA_MANNHEIM",
+        "STR",
+        "MEGA_HAGEN_VORHALLE",
+        "MEGA_KOELN_GREMBERG",
+        "MEGA_SEDDIN",
+        "MEGA_HALLE_SAALE"
+      ],
+      "note": "Zentrale Rangier- und Container-Hubs von DB Cargo; laut Nutzerrecherche, ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "source_note": "Kuratierte Unternehmens-/Netzangabe (Nutzerrecherche 2026-12-27), ohne Gewähr; keine Standortgarantie.",
+      "curated_model_assumption": true
+    }
+  ],
+  "hubs": [
+    {
+      "id": "MEGA_LOZORNO",
+      "name": "Dachser Eurohub Lozorno",
+      "shortName": "Lozorno",
+      "terminalType": "kv_bahnhof",
+      "hub_type": "eurohub",
+      "pressure": 5,
+      "country": "SK",
+      "coords": [
+        48.27,
+        17.04
+      ],
+      "rationale": "Dachser-Eurohub für Mittel- und Osteuropa bei Bratislava; [Modellannahme].",
+      "tier": "mega",
+      "role": "eurohub",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "MEGA_COMBRONDE",
+      "name": "Dachser Eurohub Combronde",
+      "shortName": "Combronde",
+      "terminalType": "kv_bahnhof",
+      "hub_type": "eurohub",
+      "pressure": 5,
+      "country": "FR",
+      "coords": [
+        45.9,
+        3.1
+      ],
+      "rationale": "Dachser-Eurohub bei Clermont-Ferrand für Frankreich/Iberien/Mitteleuropa; [Modellannahme].",
+      "tier": "mega",
+      "role": "eurohub",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "MEGA_MASCHEN",
+      "name": "Rangierbahnhof Maschen",
+      "shortName": "Maschen",
+      "terminalType": "kv_bahnhof",
+      "hub_type": "rail_yard",
+      "pressure": 5,
+      "country": "DE",
+      "coords": [
+        53.4,
+        10.1
+      ],
+      "rationale": "Größter Rangierbahnhof Europas bei Hamburg; DB-Cargo-Hub für Seehafen-Hinterlandverkehr; [Modellannahme].",
+      "tier": "mega",
+      "role": "rail_yard",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "MEGA_KIJFHOEK",
+      "name": "Rangierbahnhof Kijfhoek",
+      "shortName": "Kijfhoek",
+      "terminalType": "kv_bahnhof",
+      "hub_type": "rail_yard",
+      "pressure": 5,
+      "country": "NL",
+      "coords": [
+        51.84,
+        4.58
+      ],
+      "rationale": "DB-Cargo-Knoten zwischen Rotterdam und Antwerpen; [Modellannahme].",
+      "tier": "mega",
+      "role": "rail_yard",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "MEGA_MANNHEIM",
+      "name": "DB Cargo Rangierbahnhof Mannheim",
+      "shortName": "Mannheim",
+      "terminalType": "kv_bahnhof",
+      "hub_type": "rail_yard",
+      "pressure": 5,
+      "country": "DE",
+      "coords": [
+        49.49,
+        8.5
+      ],
+      "rationale": "DB-Cargo-Drehkreuz Rhein-Neckar und Alpen-Korridor; [Modellannahme].",
+      "tier": "mega",
+      "role": "rail_yard",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "MEGA_HAGEN_VORHALLE",
+      "name": "DB Cargo Hagen-Vorhalle",
+      "shortName": "Hagen",
+      "terminalType": "kv_bahnhof",
+      "hub_type": "rail_yard",
+      "pressure": 4,
+      "country": "DE",
+      "coords": [
+        51.38,
+        7.48
+      ],
+      "rationale": "DB-Cargo-Verteiler für Schwerindustrie und Container-Shuttles im Ruhrgebiet; [Modellannahme].",
+      "tier": "mega",
+      "role": "rail_yard",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "MEGA_KOELN_GREMBERG",
+      "name": "DB Cargo Köln-Gremberg",
+      "shortName": "Köln",
+      "terminalType": "kv_bahnhof",
+      "hub_type": "rail_yard",
+      "pressure": 4,
+      "country": "DE",
+      "coords": [
+        50.91,
+        7.02
+      ],
+      "rationale": "DB-Cargo-Knoten Köln-Gremberg für Container und Rhein-Ruhr-Shuttles; [Modellannahme].",
+      "tier": "mega",
+      "role": "rail_yard",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "MEGA_SEDDIN",
+      "name": "DB Cargo Seddin",
+      "shortName": "Seddin",
+      "terminalType": "kv_bahnhof",
+      "hub_type": "rail_yard",
+      "pressure": 4,
+      "country": "DE",
+      "coords": [
+        52.3,
+        12.98
+      ],
+      "rationale": "DB-Cargo-Knoten bei Berlin für Ost-West-Korridore; [Modellannahme].",
+      "tier": "mega",
+      "role": "rail_yard",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "MEGA_HALLE_SAALE",
+      "name": "DB Cargo Halle (Saale)",
+      "shortName": "Halle (Saale)",
+      "terminalType": "kv_bahnhof",
+      "hub_type": "rail_yard",
+      "pressure": 4,
+      "country": "DE",
+      "coords": [
+        51.48,
+        11.97
+      ],
+      "rationale": "DB-Cargo-Knoten Halle/Saale für Polen- und Tschechien-Korridore; [Modellannahme].",
+      "tier": "mega",
+      "role": "rail_yard",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "MEGA_ZEEBRUGGE",
+      "name": "Hafen Zeebrügge",
+      "shortName": "Zeebrügge",
+      "terminalType": "seehafen",
+      "hub_type": "seaport",
+      "pressure": 5,
+      "country": "BE",
+      "coords": [
+        51.33,
+        3.2
+      ],
+      "rationale": "ZARA-Hafencluster: Container- und RoRo-Gateway an der belgischen Küste; [Modellannahme].",
+      "tier": "mega",
+      "role": "seaport",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "MEGA_WILHELMSHAVEN",
+      "name": "Hafen Wilhelmshaven",
+      "shortName": "Wilhelmshaven",
+      "terminalType": "seehafen",
+      "hub_type": "seaport",
+      "pressure": 5,
+      "country": "DE",
+      "coords": [
+        53.53,
+        8.12
+      ],
+      "rationale": "Deutsche Bucht: Tiefwasserhafen und Container-/Energie-Gateway; [Modellannahme].",
+      "tier": "mega",
+      "role": "seaport",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "capacity_note": "[Modellannahme] Mega-Cluster-/Bahn-/Hafenknoten; Kapazität und Zuordnung ohne Gewähr.",
+      "curated_model_assumption": true
+    }
+  ]
+}

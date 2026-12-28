@@ -1,7 +1,7 @@
 # EXECUTIVE BRIEF: TSB EUROPA-BACKBONE – BAULOS 0 (NUKLEUS BAYERN)
 **Automatisierter Güter- und Stromkorridor entlang bestehender Autobahnen – finanziert als Bürger- und Unternehmensgenossenschaft**
 
-*Stand: Branch `feat/v1.4.0-sim-game` – **v1.4.0 @ 1e7087c** (Open-Source, deterministisch selbstgetestet; externes Review ausstehend) | Zielgruppe: Politik, Kommunen, Kammern & Verbände in Bayern*
+*Stand: Branch `main` – **v1.7.1 @ 589c835** (Open-Source, deterministisch selbstgetestet; externes Review ausstehend) | Zielgruppe: Politik, Kommunen, Kammern & Verbände in Bayern*
 
 ---
 
@@ -64,11 +64,11 @@ Wer frühes Entwicklungs- und Baurisiko trägt, wird im Modell besser gestellt a
 
 > **Governance-Note (W7, counsel-vorbehalten):** (1) Kein `T0`-Vorteil für Träger hoheitlicher Abwägungs- oder Genehmigungsentscheidungen vor bestandskräftiger Planfeststellung. (2) `energy_factor = 2,5` vs. Speditionen `0,5` bildet Flächen- und Mitwirkungsbereitschaft ab, nicht den Cashflow-Beitrag. (3) Bei 100 % öffentlichem Finanzierungsanteil gilt: keine privaten Überschussausschüttungen, solange Zuschüsse oder Bürgschaften offen sind oder `minDscr < 1,20` – eine Clawback-/Public-Return-Regel ist Pflicht. Details: `data/cooperative_model.json#governance_note` und `docs/03` Abschnitt 3.2.
 
-### Wissenschaftliche Transparenz & Nachprüfbarkeit (v1.4.0 @ 1e7087c)
+### Wissenschaftliche Transparenz & Nachprüfbarkeit (v1.7.1 @ 589c835)
 Anders als klassische Konzeptpapiere ist das gesamte Rechen- und Finanzierungsmodell öffentlich einsehbar und **deterministisch reproduzierbar**:
 
 * **Offenes Repository & Arbeitsstand:** [GitHub-Commit 1e7087c (v1.4.0)](https://github.com/huepfer13/tsb-europa-backbone/commit/1e7087c) · [Planungsspiel `C,C,C,B,C`](https://huepfer13.github.io/tsb-europa-backbone/game.html?path=C,C,C,B,C) · [Arbeitspapier Abb. 12–14](https://huepfer13.github.io/tsb-europa-backbone/paper.html?lang=de#abb-12)
-* **Geprüfte Modellhygiene:** Automatisierte Tests gegen Doppelzählung (`double_counting_guard`), strikte Trennung von Pilot-Baulogistik (`pilot_only`) und europäischem Regel-CAPEX (`22,5 Mio. €/km`), geprüfte Quellen-Provenance (**50 Quellen, davon 23 akademische/institutionelle Kernquellen mit `cite_key`**), **92 automatisierte Tests** (Simulation/Coop/Game + Power-Sensitivität 1,8 %/3,0 %), 576 deterministisch evaluierte Spielpfade und Dokumentation in **7 europäischen Sprachen**. Selbsttest- und Reproduktionsnachweis in `REPRODUCIBILITY.md`; externes Review ausstehend.
+* **Geprüfte Modellhygiene:** Automatisierte Tests gegen Doppelzählung (`double_counting_guard`), strikte Trennung von Pilot-Baulogistik (`pilot_only`) und europäischem Regel-CAPEX (`22,5 Mio. €/km`), geprüfte Quellen-Provenance (**67 Quellen, davon 40 akademische/institutionelle Kernquellen mit `cite_key`**), **107 automatisierte Tests** (Simulation/Coop/Game + Power-Sensitivität 1,8 %/3,0 %), 576 deterministisch evaluierte Spielpfade und Dokumentation in **7 europäischen Sprachen**. Selbsttest- und Reproduktionsnachweis in `REPRODUCIBILITY.md`; externes Review ausstehend.
 * **Reproduktionsleitfaden für Fachreferate & Gutachter:** Siehe `REPRODUCIBILITY.md` und `docs/08_Wissenschaftliche_Methodik_und_Unsicherheit.md` Abschnitt 7 – inklusive interaktiver Karte mit zuschaltbarem **Baulos-0-Layer** (`0a` / `0b` / Gesamt-Nukleus).
 
 ---
@@ -80,7 +80,7 @@ Anders als klassische Konzeptpapiere ist das gesamte Rechen- und Finanzierungsmo
 * **Betriebswirtschaft (4 % real, W1):** P1 Basis ehrlich `FNPV(C) = −7.627,3 Mio. €`, Funding Gap 100,0 %, Min-DSCR −1,772; All-on ehrlich `FNPV(C) = −7.143,9 Mio. €`, Funding Gap 100,0 %, Min-DSCR −1,574 (jeweils `breach`, Verteilung gesperrt). Baulos 0 ehrlich: ENPV −6.882,7 Mio. € (BCR 0,227), FNPV(C) −5.021,5 Mio. €, Min-DSCR −1,469, Funding Gap 100,0 % – ohne Zuschüsse/De-Risking nicht bankfähig.
 * **Infrastruktur-Lebenszykluskosten-Vergleich (1,8 %, inkl. einer Initialflotte 300 Mio. € und Re-CAPEX):** NBS-Basis **5.600 Mio. €** (Risiko-Max 8.000, Mittel 6.800 als Sensitivität); TSB **13.758,3 Mio. €** vs. Schiene **14.799,8 Mio. €** = Differenz **+1.041,4 Mio. €** (undiskontiert +625,1 Mio. €); symmetrische OPEX-Sensitivität 2,2 % vs. 2,2 % p.a. = **+2.537,0 Mio. €** (diskontiert +2.204,7 Mio. €). Kein Personenverkehrsnutzen der Schiene enthalten.
 * **Tragfähigkeit & Kapazität:** Der ehrliche All-on-Median bleibt bei −11.160,7 Mio. € (BCR 0,200); die physikalische Kantenkapazität von 5.760 LKW-Äq./Tag je Doppelspur (180 Container/h·Richtung) und Backpressure werden offen ausgewiesen.
-* **Governance & Zitierbarkeit:** `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_MUSTER_Baulos0.md` strukturieren Satzung, Recht und Interessenbekundung (keine Rechtsberatung); `CITATION.cff` liefert Zitiermetadaten (Working Paper 2.0, v1.3.1; Arbeitsstand v1.4.0 @ 1e7087c). Portal/Dashboard-Deeplink: `map.html?lang=de&focus=baulos0&sce_cap=5`; Spiel: `game.html?path=C,C,C,B,C`.
+* **Governance & Zitierbarkeit:** `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_MUSTER_Baulos0.md` strukturieren Satzung, Recht und Interessenbekundung (keine Rechtsberatung); `CITATION.cff` liefert Zitiermetadaten (Working Paper 2.0, v1.3.1; Arbeitsstand v1.7.1 @ 589c835). Portal/Dashboard-Deeplink: `map.html?lang=de&focus=baulos0&sce_cap=5`; Spiel: `game.html?path=C,C,C,B,C`.
 
 ### Reverse-CBA: Welche ausgeklammerten Nutzen müssten den BCR auf 1,0 heben?
 Die Tabelle rechnet nur die Lücke zum BCR 1,0 aus; sie unterstellt **keine** Aufteilung auf einzelne Non-Claims. CO₂-Schattenpreis (65,3 Mio. €/a) und weitere externe Kosten (36,3 Mio. €/a) sind im PV-Nutzen bereits enthalten; zusätzlich zu erschließen sind Personenverkehrs-Reisezeitgewinne, vermiedener Redispatch/Netzentlastung und Versorgungssicherheit.

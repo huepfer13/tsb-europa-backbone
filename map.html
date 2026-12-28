@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta id="mapMetaDescription" name="description" content="Interaktive Karte des TSB Europa-Backbone (Güterverkehr): 41 reale Güterumschlagplätze, 18 Transit-Autobahnen mit Entlastungsmodell, 10 Ausbaustufen 2026–2055, Bestandsnetze, Stromverbund- & HGÜ-Simulation und Konzeptdokumentation." />
+  <meta id="mapMetaDescription" name="description" content="Interaktive Karte des TSB Europa-Backbone (Güterverkehr): 195 Hubs (41 Kern + 39 Erweiterung + 20 Spedition + 59 Top-100 + 25 Stützpunkte + 11 Mega/Bahn), 18 Transit-Autobahnen mit Entlastungsmodell, 10 Ausbaustufen 2026–2055, Bestandsnetze, Stromverbund- & HGÜ-Simulation und Konzeptdokumentation." />
   <meta name="theme-color" content="#070b14" />
   <title data-i18n="map_title">TSB Europa-Backbone (Güterverkehr) · Interaktive Karte &amp; Simulation 2026–2055</title>
 
@@ -82,7 +82,7 @@
       </div>
       <button id="closeSidebarBtn" class="icon-btn" type="button" title="Seitenleiste einklappen" aria-label="Seitenleiste einklappen" data-i18n-title="map_close_sidebar" data-i18n-label="map_close_sidebar">✕</button>
     </div>
-    <p class="sidebar-subtitle" data-i18n="map_sidebar_sub">41 reale Umschlagplätze · 18 Transit-Autobahnen · 10 Ausbaustufen · Stromverbund &amp; HGÜ</p>
+    <p class="sidebar-subtitle" data-i18n="map_sidebar_sub">195 Hubs · Mega-Cluster · Top-100-Spedition · Stützpunkte · Industrie &amp; Großlager · Stromverbund &amp; HGÜ</p>
 
     <div class="sidebar-body">
 
@@ -107,7 +107,7 @@
           </div>
           <div class="dash-mini-card">
             <div class="dash-mini-label" data-i18n="map_dash_terminals">Terminals</div>
-            <div id="dashTerminals" class="dash-mini-val">0/41</div>
+            <div id="dashTerminals" class="dash-mini-val">0/195</div>
           </div>
         </div>
       </section>
@@ -189,9 +189,9 @@
             <span class="layer-info">
               <span class="layer-top">
                 <span class="layer-name" data-i18n="map_layer_hubs_name">Güterumschlagplätze &amp; Druck</span>
-                <span class="count-badge" id="cnt-hubs">41</span>
+                <span class="count-badge" id="cnt-hubs">195</span>
               </span>
-              <span class="layer-desc" data-i18n="map_layer_hubs_desc">41 reale Terminals · Druckpuls 14–72 px, bei TSB-Anschluss −35 %</span>
+              <span class="layer-desc" data-i18n="map_layer_hubs_desc">195 Hubs: 41 Kern + 39 Erweiterung + 20 Spedition + 59 Top-100 + 25 Stützpunkte + 11 Mega/Bahn · Druckpuls 14–72 px</span>
             </span>
             <span class="swatch-dots" aria-hidden="true">
               <span class="swatch-dot" style="background:#ef4444;"></span>
@@ -312,6 +312,19 @@
           </label>
 
           <label class="layer-card">
+            <input type="checkbox" id="toggle-europe" />
+            <span class="layer-switch" aria-hidden="true"></span>
+            <span class="layer-info">
+              <span class="layer-top">
+                <span class="layer-name" data-i18n="map_layer_europe_name">Europa-Korridore (195 Hubs)</span>
+                <span class="count-badge" id="cnt-europe">274</span>
+              </span>
+              <span class="layer-desc" data-i18n="map_layer_europe_desc">Additive Korridor-/Regionalhypothesen aus data/game_world.json · Auslastungs-/Anschlussscore, keine Wirtschaftlichkeitsempfehlung</span>
+            </span>
+            <span class="swatch-line" style="background: linear-gradient(90deg, #15803d, #d97706, #94a3b8);" aria-hidden="true"></span>
+          </label>
+
+          <label class="layer-card">
             <input type="checkbox" id="toggle-nuts" />
             <span class="layer-switch" aria-hidden="true"></span>
             <span class="layer-info">
@@ -367,7 +380,7 @@
             <button class="baulos0-phase-btn" type="button" data-baulos0-phase="0b" aria-pressed="false" data-i18n="map_baulos0_phase_0b">0b Regensburg</button>
           </div>
           <div id="baulos0PhaseInfo" class="baulos0-phase-info"></div>
-          <p class="baulos0-note" data-i18n="map_baulos0_note">Additiver Pilot-Layer: Sengenthal ↔ Feucht-Loop ↔ Nürnberg / Regensburg; die 10 Ausbaustufen und 41 Terminals bleiben unverändert.</p>
+          <p class="baulos0-note" data-i18n="map_baulos0_note">Additiver Pilot-Layer: Sengenthal ↔ Feucht-Loop ↔ Nürnberg / Regensburg; die 10 Ausbaustufen und 41 Kern-Terminals bleiben unverändert (195 Hubs mit Erweiterung, Spedition, Top-100, Stützpunkten, Mega-Clustern und Industrieschicht).</p>
         </div>
       </section>
 
@@ -583,7 +596,7 @@
           <div class="story-kpi-lbl" data-i18n="map_story_lkw">Eingesparte LKW/Tag</div>
         </div>
         <div class="story-kpi-box">
-          <div id="kpiTerminals" class="story-kpi-val">0 / 41</div>
+          <div id="kpiTerminals" class="story-kpi-val">0 / 195</div>
           <div class="story-kpi-lbl" data-i18n="map_story_terminals">Angeschlossene Terminals</div>
         </div>
         <div class="story-kpi-box">

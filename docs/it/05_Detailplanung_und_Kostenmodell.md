@@ -61,7 +61,7 @@ Le varianti TSB A costano, nodi principali inclusi (150 Mio. €/nodo, `src_11`,
 - Buffer di rischio: 25 % sul CAPEX base (`src_13`, [Ipotesi di modello]).
 - Vita utile della via di corsa: 60–80 anni, servizio del capitale circa il 24 % inferiore rispetto a sistemi convenzionali (`src_01`, `src_12`).
 
-| Corridoio | Lunghezza | Nodi | CAPEX base | Intervallo | incl. buffer di rischio 25 % | OPEX p. a. (2,2 %) | TCO 60 anni |
+| Corridoio | Lunghezza | Nodi | CAPEX base | Intervallo | incl. buffer di rischio 25 % | OPEX p. a. (2,2 % maintenance + energy) | TCO 60 anni |
 |---|---|---|---|---|---|---|---|
 | P1 Dresda–Praga (A) | 150 km | 2 | 3.675,0 Mio. € | 3.240–4.110 | 4.593,75 Mio. € | 241,5 Mio. € | 20.094,9 Mio. € |
 | P2 Norimberga–Pilsen–Praga (A) | 282 km | 3 | 6.795,0 Mio. € | 6.000–7.590 | 8.493,8 Mio. € | 149,5 Mio. € | 15.764,4 Mio. € |

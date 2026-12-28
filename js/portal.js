@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var PAPER_ANCHORS = /^#(abstract|kapitel-[1-8]|multi-utility|contact|quellen|rechner|quelle-)/;
+  var PAPER_ANCHORS = /^#(abstract|kapitel-[1-9]|multi-utility|contact|quellen|rechner|quelle-)/;
   function redirectLegacyPaperUrl() {
     var hash = window.location.hash || '';
     var params = new URLSearchParams(window.location.search);

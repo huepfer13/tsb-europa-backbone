@@ -107,6 +107,39 @@ def check_dem_h2():
     if 'A3' not in mw4.get('name', '') or 'A9' not in mw4.get('name', '') or 'A1:' in mw4.get('name', ''):
         err("MW4-Name muss A3 / A8 / A9 sein")
 
+def check_paper_stale_fragments():
+    canonical_027 = [
+        (r'3[.,\s]?890', 'Brutto-CAPEX 3.890'),
+        (r'3[.,\s]?590', 'Netto-CAPEX 3.590'),
+        (r'104[.,]6', 'Erloese 104,6'),
+        (r'246[.,]25', 'OPEX 246,25'),
+        (r'618[.,]1', 'TCO-Vorteil diskontiert 618,1'),
+        (r'66[.,]1', 'TCO-Vorteil undiskontiert 66,1'),
+        (r'9[.,\s]?170[.,]3', 'NKI -9.170,3'),
+        (r'0[.,]288', 'BCR 0,288'),
+    ]
+    for lang in LANGS:
+        frags = load(f'i18n/{lang}/paper.json')['fragments']
+        def one(prefix):
+            keys = [k for k in frags if k.startswith(prefix)]
+            if len(keys) != 1:
+                err(f"{lang}/paper.json: {prefix} nicht eindeutig")
+                return ''
+            return frags[keys[0]]
+        f027 = one('frag.027.')
+        for stale in [r'54[.,]6', r'33[.,]8', r'18[.,]9', r'24[.,]5\s*(?:auf|to|à|a|na|z|van|da)\s*22[.,]5']:
+            if re.search(stale, f027):
+                err(f"{lang}/paper.json frag.027 enthaelt veraltete Kennzahl {stale}")
+        for pat, label in canonical_027:
+            if not re.search(pat, f027):
+                err(f"{lang}/paper.json frag.027 enthaelt nicht {label}")
+        f015 = one('frag.015.')
+        if not re.search(r'27[.,](?:25|247)', f015) or not re.search(r'(widerlegt|refuted|contradict|falsif|vyvrácen|obal|réfut|confut|weerleg)', f015, re.I):
+            err(f"{lang}/paper.json frag.015 muss DEM-Falsifikation (27,25/27,247 %) ausweisen")
+        f007 = one('frag.007.')
+        if not re.search(r'(H2|unvalidated|nicht validiert|neověřen|niezweryfik|non valid|niet gevalideerd|nicht validierten)', f007, re.I):
+            err(f"{lang}/paper.json frag.007 muss Personen-/Tram-Referenzen als H2/unvalidiert trennen")
+
 def validate_chart_schema():
     try:
         cs = load('data/chart_series.json')
@@ -549,12 +582,13 @@ def validate_ssot():
                     err(f"SSOT: Storyboard {sbp.relative_to(ROOT)} doppelte cue_ids")
 
     # Deterministischer Generator-Driftcheck
-    try:
-        pr = subprocess.run(['node', 'scripts/build_canonical_metrics.mjs', '--check'], cwd=str(ROOT), capture_output=True, text=True, timeout=60)
-        if pr.returncode != 0:
-            err(f"SSOT: build_canonical_metrics --check fehlgeschlagen: {(pr.stderr or pr.stdout).strip()[:300]}")
-    except Exception as e:
-        err(f"SSOT: build_canonical_metrics --check nicht ausfuehrbar: {e}")
+    for script in ('scripts/build_cost_model.mjs', 'scripts/build_canonical_metrics.mjs'):
+        try:
+            pr = subprocess.run(['node', script, '--check'], cwd=str(ROOT), capture_output=True, text=True, timeout=60)
+            if pr.returncode != 0:
+                err(f"SSOT: {Path(script).name} --check fehlgeschlagen: {(pr.stderr or pr.stdout).strip()[:300]}")
+        except Exception as e:
+            err(f"SSOT: {Path(script).name} --check nicht ausfuehrbar: {e}")
     warnings.append(f"SSOT: {len(cite_keys)} cite_keys, {n_metric_refs} M-Platzhalter, {n_cite_refs} CITE-Platzhalter geprueft")
 
 
@@ -612,14 +646,24 @@ def validate_sustainability_lca():
     except Exception as e:
         err(f"LCA: build_sustainability_lca --check nicht ausfuehrbar: {e}")
 
+def validate_calibration_surrogate():
+    try:
+        pr = subprocess.run(['node', 'scripts/validate_calibration_surrogate.mjs', '--check'], cwd=str(ROOT), capture_output=True, text=True, timeout=60)
+        if pr.returncode != 0:
+            err(f"Surrogat: validate_calibration_surrogate --check fehlgeschlagen: {(pr.stderr or pr.stdout).strip()[:300]}")
+    except Exception as e:
+        err(f"Surrogat: validate_calibration_surrogate --check nicht ausfuehrbar: {e}")
+
 def main():
     check_banned()
     check_sources()
     check_dem_h2()
+    check_paper_stale_fragments()
     validate_chart_schema()
     validate_game_artifacts()
     validate_ssot()
     validate_sustainability_lca()
+    validate_calibration_surrogate()
     if warnings:
         for w in warnings: print("HINWEIS:", w)
     if errors:

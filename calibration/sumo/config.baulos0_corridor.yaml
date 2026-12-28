@@ -1,0 +1,134 @@
+# TSB Europa-Backbone – Offline-SUMO-Kalibrierung Stufe B (Baulos 0a/0b)
+# ---------------------------------------------------------------------------
+# Dieses Setup läuft ausschließlich lokal/offline auf einer Workstation oder
+# im Homelab. GitHub Pages und die statische CI starten kein SUMO. Nach einem
+# echten Lauf werden die Ergebnis-XMLs mit
+# calibration/sumo/export_sumo_surrogate.py in den Block
+# traffic_baulos0_sumo von data/calibration_surrogate.json exportiert und mit
+# node scripts/validate_calibration_surrogate.mjs --check geprüft.
+# ---------------------------------------------------------------------------
+schema_version: "1.0.0"
+project: "TSB Europa-Backbone – SUMO Baulos 0a/0b Korridorkalibrierung"
+
+sumo:
+  pin: "1.29.0.1"
+  begin_s: 0
+  end_s: 86400
+  step_length_s: 1.0
+  time_to_teleport_s: 300
+  seed: 20261227
+  operating_days_per_year: 250
+
+corridor:
+  id: "A3_A6_A73_Sengenthal_Feucht_Nuernberg_Regensburg"
+  bbox:
+    west: 10.90
+    south: 48.95
+    east: 12.20
+    north: 49.55
+  motorways: ["A3", "A6", "A73"]
+  anchors:
+    - id: "bayernhafen_nuernberg_gvz"
+      name: "bayernhafen Nürnberg / GVZ"
+      lat: 49.405
+      lon: 11.080
+    - id: "gewerbepark_feucht"
+      name: "Gewerbepark Nürnberg–Feucht–Wendelstein"
+      lat: 49.375
+      lon: 11.190
+    - id: "werk_sengenthal"
+      name: "Werk Sengenthal (Max Bögl)"
+      lat: 49.225
+      lon: 11.455
+    - id: "bayernhafen_regensburg"
+      name: "bayernhafen Regensburg"
+      lat: 49.015
+      lon: 12.095
+  osm:
+    extract_file: "calibration/sumo/osm/baulos0_corridor.osm.pbf"
+    source_url: "https://download.geofabrik.de/europe/germany/bayern-latest.osm.pbf"
+    keep_highway_types:
+      - "motorway"
+      - "motorway_link"
+      - "trunk"
+      - "trunk_link"
+      - "primary"
+    note: "Korridor-Extrakt aus dem Bayern-Extrakt (Geofabrik) über Bounding Box; SHA-256 des tatsächlich verwendeten Extraktes wird beim Build/Export protokolliert."
+  network:
+    motorway_link_min_lanes: 2
+    lane_assumption_note: "[Modellannahme] Autobahnkreuz-Rampen (highway=motorway_link) mindestens 2-streifig; OSM lanes=1 wird für die Kalibrierung auf 2 angehoben, um den künstlichen Flaschenhals am A3/A6-Kreuz zu vermeiden (BASt 9753 = 1.820 Kfz/h)."
+    lanes_overrides:
+      - way_id: "311562326"
+        lanes: 3
+        reason: "[Modellannahme] A3-Zulauf zum AK Nürnberg-Ost wird analog zum vorgelagerten 3-streifigen Abschnitt (way 311562323) durchgehend 3-streifig angesetzt (Teilstück way 311562326), damit der 2-streifige Abzweig zum A6-Rampenstrang nicht künstlich auf eine Zufahrtsspur begrenzt wird (BASt 9753 = 1.820 Kfz/h)."
+      - way_id: "311562319"
+        lanes: 3
+        reason: "[Modellannahme] Langes Teilstück des A3-Zulaufs zum AK Nürnberg-Ost (way 311562319, ~2,5 km) ebenfalls 3-streifig; OSM führt hier 2 Fahrstreifen, obwohl der vorgelagerte Abschnitt 3-streifig ist."
+      - way_id: "23336159"
+        lanes: 3
+        reason: "[Modellannahme] Letztes A3-Teilstück vor dem AK Nürnberg-Ost (way 23336159, ~1,2 km) 3-streifig, damit der 2-spurige Abzweig zum A6-Rampenstrang aus zwei Fahrstreifen bedient wird und nicht einstreifig auf ~1.400 Kfz/h begrenzt."
+    build_dir: "calibration/sumo/network"
+    net_file: "calibration/sumo/network/baulos0.net.xml"
+    detectors_file: "calibration/sumo/network/detectors.add.xml"
+    routes_template_file: "calibration/sumo/network/routes_template.rou.xml"
+    build_manifest_file: "calibration/sumo/network/build_manifest.json"
+
+calibration_stations:
+  - bast_id: "9753"
+    highway: "A6"
+    location: "AK Nuernberg-Ost"
+    lat: 49.425
+    lon: 11.185
+    dtv_kfz_24h: 43676
+    dtv_sv_24h: 9723
+    sv_share_pct: 22.3
+    profile: "weekday_24h"
+  - bast_id: "9047"
+    highway: "A6"
+    location: "Raum Nuernberg-Ost/Feucht"
+    lat: 49.405
+    lon: 11.160
+    dtv_kfz_24h: null
+    dtv_sv_24h: null
+    sv_share_pct: null
+    profile: "weekday_24h"
+  - bast_id: "9005"
+    highway: "A73"
+    location: "AD Nuernberg/Feucht"
+    lat: 49.375
+    lon: 11.185
+    dtv_kfz_24h: null
+    dtv_sv_24h: null
+    sv_share_pct: null
+    profile: "weekday_24h"
+
+demand_template:
+  note: "[Modellannahme] An BASt-Dauerzählstelle 9753 (A6 AK Nürnberg-Ost, 43.676 Kfz/24 h, 9.723 SV = 22,3 %) kalibriert. Die Route sengenthal_gvz ist die einzige Route über den A6-Referenzquerschnitt und trägt daher 100 % der BASt-Referenzmenge; der Gesamtdemand wird über route_shares so skaliert, dass diese Route exakt 43.676 Kfz/24 h (davon 9.723 LKW) fährt. Die übrigen Relationen behalten ihr ursprüngliches Verhältnis (45:20:10) untereinander und bleiben Planungsannahme."
+  reference_station: "9753"
+  reference_dtv_kfz_24h: 43676
+  reference_dtv_sv_24h: 9723
+  reference_sv_share_pct: 22.3
+  calibration_route: "sengenthal_gvz"
+  route_shares:
+    gvz_feucht: 0.27
+    sengenthal_gvz: 0.55
+    sengenthal_regensburg: 0.12
+    feucht_gvz: 0.06
+
+scenarios:
+  - id: "baseline_0pct"
+    tsb_shift_pct: 0
+    routes_file: "calibration/sumo/network/routes_baseline_0pct.rou.xml"
+    results_dir: "calibration/sumo/results/baseline_0pct"
+  - id: "shift_25pct"
+    tsb_shift_pct: 25
+    routes_file: "calibration/sumo/network/routes_shift_25pct.rou.xml"
+    results_dir: "calibration/sumo/results/shift_25pct"
+  - id: "shift_55pct"
+    tsb_shift_pct: 55
+    routes_file: "calibration/sumo/network/routes_shift_55pct.rou.xml"
+    results_dir: "calibration/sumo/results/shift_55pct"
+  - id: "shift_75pct"
+    tsb_shift_pct: 75
+    routes_file: "calibration/sumo/network/routes_shift_75pct.rou.xml"
+    results_dir: "calibration/sumo/results/shift_75pct"

@@ -1166,10 +1166,11 @@ test('w7_governance_note_present', () => {
   assert.match(asym.distribution_symbolism_note, /DSCR < 1[.,]0/);
 
   const burden = w7.public_burden_and_clawback;
-  assert.deepEqual(burden.funding_gap_pv_capex_pct_range, [62.1, 89.9]);
-  assert.equal(burden.funding_gap_pv_capex_pct_detail.p1_all_on_honest, 62.1);
-  assert.equal(burden.funding_gap_pv_capex_pct_detail.p1_base_honest, 80.1);
-  assert.equal(burden.funding_gap_pv_capex_pct_detail.baulos0_honest, 89.9);
+  assert.deepEqual(burden.funding_gap_pv_capex_pct_range, [100.0, 100.0]);
+  assert.equal(burden.funding_gap_pv_capex_pct_detail.p1_all_on_honest, 100.0);
+  assert.equal(burden.funding_gap_pv_capex_pct_detail.p1_base_honest, 100.0);
+  assert.equal(burden.funding_gap_pv_capex_pct_detail.baulos0_honest, 100.0);
+  assert.match(burden.status_note, /100 % des PV-CAPEX/);
   assert.match(burden.guardrail, /minDscr < 1,20/);
   assert.match(w7.two_stage_pool_scope, /65\/35/);
 });

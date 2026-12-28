@@ -114,6 +114,67 @@ def main() -> int:
                 if missing:
                     errors.append(f"source_ids verweisen auf unbekannte Quellen: {missing}")
 
+    # 3b. Kuratierte Europa-Layer: jeder Datensatz braucht Quellenbindung und expliziten Annahmenstatus.
+    curated_layers = [
+        ("data/terminals_expansion.json", None, ["id", "name", "country", "coords"]),
+        ("data/forwarder_hubs.json", None, ["id", "name", "country", "coords", "forwarder"]),
+        ("data/logistics_top100.json", "sites", ["rank", "id", "name", "city", "country", "cluster", "coords"]),
+        ("data/support_points.json", "support_points", ["id", "name", "city", "country", "coords"]),
+        ("data/forwarder_campuses.json", "campuses", ["id", "name", "city", "country", "type", "site_ranks"]),
+        ("data/mega_clusters.json", "hubs", ["id", "name", "country", "coords", "hub_type"]),
+        ("data/large_generators.json", "generators", ["id", "category", "name", "city", "country", "coords", "trucks_per_day"]),
+        ("data/truck_forced_corridors.json", "corridors", ["id", "name", "countries", "truck_flow_day", "pressure_index", "route_ids", "hub_ids"]),
+        ("data/europe_routes.json", "routes", ["id", "name", "chapter", "from", "to", "mode"]),
+        ("data/campaign_events.json", "events", ["id", "title_key", "text_key", "choices"]),
+    ]
+    for rel, key, required in curated_layers:
+        obj = data_objs.get(Path(rel).name)
+        if obj is None:
+            errors.append(f"{rel}: kuratierter Europa-Layer fehlt")
+            continue
+        records = obj if isinstance(obj, list) else (obj.get(key) if key else (obj.get("hubs") or obj.get("routes") or obj.get("records")))
+        if not isinstance(records, list) or not records:
+            errors.append(f"{rel}: keine Datensätze gefunden")
+            continue
+        ids = set()
+        for idx, rec in enumerate(records):
+            if not isinstance(rec, dict):
+                errors.append(f"{rel}[{idx}]: Datensatz kein Objekt")
+                continue
+            for field in required:
+                if rec.get(field) in (None, "", []):
+                    errors.append(f"{rel}[{idx}]: Pflichtfeld {field} fehlt")
+            rid = rec.get("id")
+            if rid:
+                if rid in ids:
+                    errors.append(f"{rel}[{idx}]: doppelte ID {rid}")
+                ids.add(rid)
+            if "coords" in rec and not valid_coord(rec.get("coords")):
+                errors.append(f"{rel}[{idx}]: ungültige Koordinaten {rec.get('coords')!r}")
+            country = rec.get("country")
+            if country in ("RU", "BY"):
+                errors.append(f"{rel}[{idx}]: ausgeschlossenes Land {country}")
+            if isinstance(rec.get("countries"), list) and ({"RU", "BY"} & set(rec["countries"])):
+                errors.append(f"{rel}[{idx}]: ausgeschlossenes Land in countries")
+            src = rec.get("source_ids")
+            if not isinstance(src, list) or not src:
+                errors.append(f"{rel}[{idx}]: source_ids fehlt (Quellenbindung pro Datensatz erforderlich)")
+            elif set(src) - source_ids:
+                errors.append(f"{rel}[{idx}]: unbekannte source_ids {sorted(set(src) - source_ids)}")
+            if rec.get("curated_model_assumption") is not True:
+                errors.append(f"{rel}[{idx}]: curated_model_assumption=true fehlt")
+        if rel.endswith("logistics_top100.json"):
+            ranks = sorted(rec.get("rank") for rec in records if isinstance(rec, dict) and isinstance(rec.get("rank"), int))
+            if ranks != list(range(1, 101)):
+                errors.append(f"{rel}: rank muss 1..100 eindeutig abdecken (ist {len(ranks)} Werte)")
+        if rel.endswith("large_generators.json"):
+            for idx, rec in enumerate(records):
+                if isinstance(rec, dict) and not (isinstance(rec.get("trucks_per_day"), (int, float)) and rec["trucks_per_day"] > 0):
+                    errors.append(f"{rel}[{idx}]: trucks_per_day muss > 0 sein")
+        if rel.endswith("truck_forced_corridors.json"):
+            for idx, rec in enumerate(records):
+                if isinstance(rec, dict) and not (isinstance(rec.get("pressure_index"), (int, float)) and 0 <= rec["pressure_index"] <= 100):
+                    errors.append(f"{rel}[{idx}]: pressure_index muss in 0..100 liegen")
     # 4. Annahmen-Marker in zentralen Modelldateien
     checks = [
         ("data/power_grid.json", lambda d: "[Modellannahme]" in str(d.get("note", ""))),

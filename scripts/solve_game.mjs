@@ -25,6 +25,46 @@ const canon = (obj) => {
 };
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const LANGS = ['de', 'en', 'cs', 'pl', 'fr', 'it', 'nl'];
+const STABLE_DIGITS = 9;
+
+// JSON artifacts must not depend on last-digit differences in platform libm/float
+// formatting (review C1: Node 22 vs Node 24 differed by ~1e-13). Round finite
+// floats to a fixed decimal grid before serialising, and compare with tolerance.
+function stableFloats(value) {
+  if (Array.isArray(value)) return value.map(stableFloats);
+  if (value && typeof value === 'object') {
+    const out = {};
+    for (const key of Object.keys(value)) out[key] = stableFloats(value[key]);
+    return out;
+  }
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    const rounded = Number(value.toFixed(STABLE_DIGITS));
+    return Object.is(rounded, -0) ? 0 : rounded;
+  }
+  return value;
+}
+
+function stableArtifactText(obj) {
+  return JSON.stringify(canon(stableFloats(obj)), null, 2) + '\n';
+}
+
+export function artifactsEqualWithTolerance(a, b, tolerance = 1e-9) {
+  if (typeof a === 'number' && typeof b === 'number') {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return a === b;
+    return Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b));
+  }
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    return a.every((item, idx) => artifactsEqualWithTolerance(item, b[idx], tolerance));
+  }
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    const ka = Object.keys(a);
+    const kb = Object.keys(b);
+    if (ka.length !== kb.length || ka.some((k) => !Object.prototype.hasOwnProperty.call(b, k))) return false;
+    return ka.every((k) => artifactsEqualWithTolerance(a[k], b[k], tolerance));
+  }
+  return a === b;
+}
 
 function parseArgs(argv) {
   const out = { objective: 'pareto', top: 5, format: 'table', out: null, check: false };
@@ -310,16 +350,26 @@ function main() {
     for (const e of invariantErrors.slice(0, 30)) console.error(' -', e);
     process.exit(1);
   }
-  const runsText = JSON.stringify(canon(runs), null, 2) + '\n';
-  const paretoText = JSON.stringify(canon(pareto), null, 2) + '\n';
+  const runsText = stableArtifactText(runs);
+  const paretoText = stableArtifactText(pareto);
   const runsFile = path.join(ROOT, 'data/game_runs.json');
   const paretoFile = path.join(ROOT, 'data/game_pareto.json');
   if (args.check) {
     const curRuns = fs.existsSync(runsFile) ? fs.readFileSync(runsFile, 'utf8') : null;
     const curPareto = fs.existsSync(paretoFile) ? fs.readFileSync(paretoFile, 'utf8') : null;
-    if (curRuns !== runsText) { console.error('FEHLER: data/game_runs.json weicht von kanonischer Solver-Ausgabe ab'); process.exit(1); }
-    if (curPareto !== paretoText) { console.error('FEHLER: data/game_pareto.json weicht von kanonischer Solver-Ausgabe ab'); process.exit(1); }
-    console.log(`OK: data/game_runs.json (${runs.runs.length} Pfade) & data/game_pareto.json deterministisch (Schema 1.4.0, ${pareto.provenance.pareto_count} Pareto-Punkte, Zielpfad ${pareto.rollout_bridge.target_path.join(',')}, UMD ${pareto.provenance.umd_sha256.slice(0, 12)})`);
+    const same = (cur, expected, file) => {
+      if (cur === expected) return true;
+      if (cur === null) return false;
+      try {
+        return artifactsEqualWithTolerance(JSON.parse(cur), JSON.parse(expected), 1e-9);
+      } catch (err) {
+        console.error(`FEHLER: ${file} ist kein gültiges JSON: ${err.message}`);
+        return false;
+      }
+    };
+    if (!same(curRuns, runsText, 'data/game_runs.json')) { console.error('FEHLER: data/game_runs.json weicht von kanonischer Solver-Ausgabe ab (Toleranz 1e-9)'); process.exit(1); }
+    if (!same(curPareto, paretoText, 'data/game_pareto.json')) { console.error('FEHLER: data/game_pareto.json weicht von kanonischer Solver-Ausgabe ab (Toleranz 1e-9)'); process.exit(1); }
+    console.log(`OK: data/game_runs.json (${runs.runs.length} Pfade) & data/game_pareto.json deterministisch (Schema 1.4.0, ${pareto.provenance.pareto_count} Pareto-Punkte, Zielpfad ${pareto.rollout_bridge.target_path.join(',')}, UMD ${pareto.provenance.umd_sha256.slice(0, 12)}, Float-Toleranz 1e-9)`);
     return;
   }
   if (args.out) {

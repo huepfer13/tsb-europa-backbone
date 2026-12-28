@@ -24,7 +24,7 @@
     { id: 'docTab07', file: '07_Stromverbund_und_HGUE_Simulation.md', url: 'docs/07_Stromverbund_und_HGUE_Simulation.md', label: 'Stromverbund & HGÜ' }
   ];
   var DATA_URLS = {
-    terminals: 'data/terminals.json',
+    gameWorld: 'data/game_world.json',
     highways: 'data/highways.json',
     baseline: 'data/baseline_infra.json',
     network: 'data/tsb_network.json',
@@ -99,7 +99,7 @@
     routeShowAll: false,
     layerVisibility: {
       water: true, rail: true, motorways: true, cells: true, crossBraces: true,
-      pilots: true, hubs: true, nuts: false, routes: false, labels: true, power: false, baulos0: true
+      pilots: true, hubs: true, nuts: false, routes: false, europe: false, labels: true, power: false, baulos0: true
     },
     simSettings: SIM ? Object.assign({}, SIM.DEFAULT_SETTINGS) : {},
     failures: { edges: [], terminals: [], powerEdges: [], powerConverters: [] },
@@ -360,6 +360,7 @@
         else if (t === 'tsb') { state.layerVisibility.pilots = true; state.layerVisibility.cells = true; state.layerVisibility.crossBraces = true; }
         else if (t === 'nuts2' || t === 'nuts') state.layerVisibility.nuts = true;
         else if (t === 'routes' || t === 'variants') state.layerVisibility.routes = true;
+        else if (t === 'europe' || t === 'europe_routes' || t === 'europa') state.layerVisibility.europe = true;
         else if (t === 'labels') state.layerVisibility.labels = true;
         else if (t === 'power' || t === 'strom' || t === 'grid' || t === 'hvdc' || t === 'hgv') state.layerVisibility.power = true;
         else if (t === 'baulos0' || t === 'baulos_0' || t === 'nukleus' || t === 'nucleus') state.layerVisibility.baulos0 = true;
@@ -481,6 +482,7 @@
       initLayerGroups();
       initNutsLayer();
       initStaticLayers();
+      renderEuropeRoutes();
       renderRoutes();
       buildMilestones();
       syncControlsFromState();
@@ -506,7 +508,8 @@
     return Promise.all(keys.map(function (key) { return fetchJson(DATA_URLS[key]); })).then(function (values) {
       var out = {};
       keys.forEach(function (k, i) { out[k] = values[i]; });
-      if (!Array.isArray(out.terminals) || out.terminals.length !== 41) throw new Error(tr('load_error_terminals', 'terminals.json: 41 Terminals erwartet'));
+      if (!out.gameWorld || !Array.isArray(out.gameWorld.hubs) || out.gameWorld.hubs.length !== 195) throw new Error(tr('load_error_terminals', 'Hubs: 195 (41 Kern + 39 Erweiterung + 20 Spedition + 59 Top-100 + 25 Stützpunkte + 11 Mega/Bahn) erwartet'));
+      out.terminals = out.gameWorld.hubs;
       if (!Array.isArray(out.highways) || out.highways.length !== 18) throw new Error(tr('load_error_highways', 'highways.json: 18 Autobahnen erwartet'));
       if (!out.network || !Array.isArray(out.network.stages) || out.network.stages.length !== 10) throw new Error(tr('load_error_stages', 'tsb_network.json: 10 Ausbaustufen erwartet'));
       if (!out.powerGrid || !Array.isArray(out.powerGrid.zones) || !Array.isArray(out.powerGrid.hvdc_edges)) throw new Error(tr('load_error_power', 'power_grid.json: Stromverbunddaten erwartet'));
@@ -571,7 +574,7 @@
   }
 
   function initLayerGroups() {
-    ['nuts', 'water', 'rail', 'motorways', 'power', 'baulos0', 'cells', 'crossBraces', 'pilots', 'routes', 'hubs'].forEach(function (key) {
+    ['nuts', 'water', 'rail', 'motorways', 'power', 'baulos0', 'cells', 'crossBraces', 'pilots', 'routes', 'europe', 'hubs'].forEach(function (key) {
       layerGroups[key] = L.layerGroup();
       if (state.layerVisibility[key]) layerGroups[key].addTo(map);
     });
@@ -798,6 +801,51 @@
     updateCounts();
     updateVariantControls();
     updateEmbedTopbar();
+  }
+
+  function renderEuropeRoutes() {
+    if (!layerGroups.europe) return;
+    layerGroups.europe.clearLayers();
+    if (!data.gameWorld || !Array.isArray(data.gameWorld.routes)) return;
+    var solverById = new Map();
+    ((data.gameWorld.solver_summary && data.gameWorld.solver_summary.ranked_routes) || []).forEach(function (r) {
+      solverById.set(r.id, r);
+    });
+    data.gameWorld.routes.forEach(function (route) {
+      if (!Array.isArray(route.coords) || route.coords.length < 2) return;
+      var sr = solverById.get(route.id) || null;
+      var verdict = sr ? sr.verdict : 'not_prioritized';
+      var color = verdict === 'prioritize' ? '#15803d' : (verdict === 'conditional' ? '#d97706' : '#94a3b8');
+      var line = L.polyline(toLngLat(route.coords), {
+        pane: 'pane-routes', color: color, weight: verdict === 'prioritize' ? 3 : 2,
+        opacity: 0.62, dashArray: route.mode === 'sea_link' ? '4 6' : null,
+        lineCap: 'round', lineJoin: 'round', className: 'europe-world-route'
+      });
+      var verdictLabel = verdict === 'prioritize'
+        ? tr('europe_badge_prioritize', 'priorisiert')
+        : (verdict === 'conditional' ? tr('europe_badge_conditional', 'bedingt') : tr('europe_badge_not_prioritized', 'nicht priorisiert'));
+      bindGeneratedTooltip(line, function () {
+        return '<strong>' + esc(route.name) + '</strong><br/>' + esc(route.chapter || '') + ' · ' + esc(unitKm(fmt(route.km))) +
+          (sr ? '<br/>' + esc(verdictLabel) + ' · ' + fmt(sr.served_trucks_day || 0) + ' LKW/Tag · ' + tr('europe_route_econ_meta', 'Kostendeckung {coverage} % · Saldo {saldo} Mio. €', { coverage: fmt((sr.bcr || 0) * 100, 0), saldo: signed(sr.nki_mio_eur || 0, 0) }) : '');
+      }, { sticky: true });
+      line.on('click', function (e) {
+        popupOpen(line, function () {
+          var html = '<div class="popup-box"><span class="popup-badge" style="background:' + color + '22;color:' + color + ';border:1px solid ' + color + '66;">' + esc(verdictLabel) + '</span>' +
+            '<div class="popup-title">' + esc(route.name) + '</div>' +
+            '<div class="popup-meta-grid">' +
+            '<div class="popup-meta-item"><span>' + esc(tr('popup_len', 'Länge')) + '</span><strong>' + esc(unitKm(fmt(route.km))) + '</strong></div>' +
+            '<div class="popup-meta-item"><span>' + esc(tr('popup_route', 'Relation')) + '</span><strong>' + esc((route.from || '') + ' → ' + (route.to || '')) + '</strong></div>' +
+            (sr ? '<div class="popup-meta-item"><span>' + esc(tr('map_layer_europe_name', 'Europa-Korridore')) + '</span><strong>' + fmt(sr.served_trucks_day || 0) + ' LKW/Tag</strong></div>' +
+              '<div class="popup-meta-item"><span>' + esc(tr('europe_route_econ_meta', 'Kostendeckung {coverage} % · Saldo {saldo} Mio. €', { coverage: '', saldo: '' }).split('·')[0].replace('{coverage}', '').trim()) + '</span><strong>' + fmt((sr.bcr || 0) * 100, 0) + ' % · ' + signed(sr.nki_mio_eur || 0, 0) + ' Mio. €</strong></div>' : '') +
+            '</div>' +
+            '<div class="savings-banner none">' + esc(route.note || '') + '</div>' +
+            citeHtml(route.source_ids || []) + '</div>';
+          return html;
+        }, e.latlng);
+      });
+      line.addTo(layerGroups.europe);
+    });
+    updateCounts();
   }
 
   function buildRoutePopup(v) {
@@ -1890,6 +1938,16 @@
       pulseSize = Math.max(pulseSize, Math.round(rawPulse * 0.8)); duration = '1.25s';
     } else if (isConnected) {
       ringColor = t.pressure >= 4 ? '#06b6d4' : '#10b981'; tileBg = '#047857';
+    } else if (t.tier === 'forwarder') {
+      ringColor = '#8b5cf6'; tileBg = '#5b21b6';
+    } else if (t.tier === 'top100') {
+      ringColor = '#b45309'; tileBg = '#78350f';
+    } else if (t.tier === 'support') {
+      ringColor = '#0891b2'; tileBg = '#155e75';
+    } else if (t.tier === 'mega') {
+      ringColor = '#be123c'; tileBg = '#881337';
+    } else if (t.tier === 'expansion') {
+      ringColor = '#0ea5e9'; tileBg = '#0369a1';
     } else if (t.pressure >= 4) {
       ringColor = '#ef4444'; tileBg = '#b91c1c';
     } else if (t.pressure === 3) {
@@ -1991,6 +2049,21 @@
       bannerClass = ' none';
     } else if (vis.isConnected) {
       banner = tr('terminal_banner_connected', 'TSB-angeschlossen seit Stufe {stage} · Puls −35 % ({raw} → {pulse} px) · Auslastung {util} %.', { stage: t.connectStage, raw: vis.rawPulse, pulse: vis.pulseSize, util: fmt(ts.utilizationPct, 1) });
+    } else if (t.tier === 'forwarder') {
+      banner = tr('terminal_forwarder_banner', 'Kuratierter Speditionsumschlagplatz · {forwarder} · Kapitel: {chapter}', { forwarder: t.forwarder || '–', chapter: t.role || t.chapter || '–' });
+      bannerClass = ' none';
+    } else if (t.tier === 'top100') {
+      banner = tr('terminal_top100_banner', 'Top-100-Speditionsstandort #{rank} · {cluster} · regionaler Anschluss an das Backbone', { rank: t.top100_rank || '–', cluster: t.role || t.top100_cluster || '–' });
+      bannerClass = ' none';
+    } else if (t.tier === 'support') {
+      banner = tr('terminal_support_banner', 'Regionaler Stützpunkt: {rationale}', { rationale: t.rationale || '–' });
+      bannerClass = ' none';
+    } else if (t.tier === 'mega') {
+      banner = tr('terminal_mega_banner', 'Mega-/Bahn-/Hafenknoten · {cluster} · {rationale}', { cluster: (t.mega_cluster_ids || []).join(', ') || t.hub_type || '–', rationale: t.rationale || '–' });
+      bannerClass = ' none';
+    } else if (t.tier === 'expansion') {
+      banner = tr('terminal_expansion_banner', 'Teil des additiven Erweiterungsnetzes · {chapter}', { chapter: t.role || t.chapter || '–' });
+      bannerClass = ' none';
     } else {
       var ringColorLabel = t.pressure >= 4 ? tr('terminal_color_red', 'Rot') : t.pressure === 3 ? tr('terminal_color_orange', 'Orange') : tr('terminal_color_amber', 'Amber');
       banner = tr('terminal_banner_unrelieved', 'Staudruck unentlastet · Warn-Ring {raw} px ({color}) · geplanter TSB-Anschluss ab Stufe {stage}.', { raw: vis.rawPulse, color: ringColorLabel, stage: t.connectStage });
@@ -2001,7 +2074,7 @@
       '<div class="popup-title">' + esc(t.name) + (t.isSuperHub ? '<span class="super-pin">' + esc(tr('terminal_super_pin', '★ Super-Knoten')) + '</span>' : '') + '</div>' +
       '<div class="popup-meta-grid">' +
       '<div class="popup-meta-item"><span>' + esc(tr('terminal_pressure_label', 'Güterdruck')) + '</span><strong>' + esc(tr('terminal_pressure_value', 'Stufe {pressure}/5 · Puls {pulse} px', { pressure: t.pressure, pulse: vis.pulseSize }) + suffix) + '</strong></div>' +
-      '<div class="popup-meta-item"><span>' + esc(tr('terminal_connect_label', 'TSB-Anschluss')) + '</span><strong>' + esc(vis.isConnected ? tr('terminal_active_since', 'Aktiv seit Stufe {stage}', { stage: t.connectStage }) : tr('terminal_planned_from', 'Geplant ab Stufe {stage}', { stage: t.connectStage })) + '</strong></div>' +
+      '<div class="popup-meta-item"><span>' + esc(tr('terminal_connect_label', 'Netzstatus')) + '</span><strong>' + esc(vis.isConnected ? tr('terminal_active_since', 'Aktiv seit Stufe {stage}', { stage: t.connectStage }) : (t.tier === 'forwarder' ? tr('terminal_forwarder_label', 'Speditionsnetz (Großspeditionen)') : (t.tier === 'top100' ? tr('terminal_top100_label', 'Top-100-Speditionsnetz') : (t.tier === 'support' ? tr('terminal_support_label', 'Regionaler Stützpunkt') : (t.tier === 'mega' ? tr('terminal_mega_label', 'Mega-Cluster / Bahnlogistik') : (t.tier === 'expansion' ? tr('terminal_expansion_label', 'Erweiterungsnetz (39 Hubs)') : tr('terminal_planned_from', 'Geplant ab Stufe {stage}', { stage: t.connectStage }))))))) + '</strong></div>' +
       '<div class="popup-meta-item"><span>' + esc(tr('terminal_baseline_label', 'Umschlag heute (Basis)')) + '</span><strong>' + esc(unitTeuDay(fmt(ts.baselineTeu))) + '</strong></div>' +
       '<div class="popup-meta-item"><span>' + esc(tr('terminal_inflow_capacity_label', 'TSB-Zufluss / Kapazität')) + '</span><strong>' + esc(unitTeuDay('+' + fmt(ts.inflowTeu) + ' / ' + fmt(ts.capacityTeu))) + '</strong></div>' +
       '</div>' +
@@ -2013,8 +2086,17 @@
   function terminalTooltipHtml(t) {
     var vis = terminalVisual(t);
     var ts = vis.ts;
+    var tierState = t.tier === 'forwarder'
+      ? tr('terminal_forwarder_tooltip', 'Speditionshub · {forwarder}', { forwarder: t.forwarder || '–' })
+      : (t.tier === 'top100'
+        ? tr('terminal_top100_tooltip', 'Top-100-Speditionsstandort #{rank}', { rank: t.top100_rank || '–' })
+        : (t.tier === 'support'
+          ? tr('terminal_support_tooltip', 'Regionaler Stützpunkt · Lücken-/Redundanzanschluss')
+          : (t.tier === 'mega'
+            ? tr('terminal_mega_tooltip', 'Mega-/Bahn-/Hafenknoten · {cluster}', { cluster: (t.mega_cluster_ids || []).join(', ') || t.hub_type || '–' })
+            : (t.tier === 'expansion' ? tr('terminal_expansion_tooltip', 'Erweiterungshub · 195-Hub-Netz') : tr('terminal_state_unrelieved_tooltip', 'LKW-Staudruck · TSB ab Stufe {stage}', { stage: t.connectStage })))));
     return '<strong>' + esc(t.name) + '</strong><br/>' + esc(termTypeLabel(t.terminalType)) + ' · ' + esc(tr('terminal_tooltip_pressure', 'Druck {pressure}/5', { pressure: t.pressure })) + ' · ' +
-      esc(ts.failed ? tr('terminal_state_failed_tooltip', 'AUSFALL (Störungstest)') : ts.backpressure ? tr('terminal_state_backpressure_tooltip', 'Überlastet / Backpressure ({util} %)', { util: fmt(ts.utilizationPct, 1) }) : vis.isConnected ? tr('terminal_state_connected_tooltip', 'TSB-entlastet seit Stufe {stage}', { stage: t.connectStage }) : tr('terminal_state_unrelieved_tooltip', 'LKW-Staudruck · TSB ab Stufe {stage}', { stage: t.connectStage })) +
+      esc(ts.failed ? tr('terminal_state_failed_tooltip', 'AUSFALL (Störungstest)') : ts.backpressure ? tr('terminal_state_backpressure_tooltip', 'Überlastet / Backpressure ({util} %)', { util: fmt(ts.utilizationPct, 1) }) : vis.isConnected ? tr('terminal_state_connected_tooltip', 'TSB-entlastet seit Stufe {stage}', { stage: t.connectStage }) : tierState) +
       (state.failureMode ? '<br/><span class="tt-warn">' + esc(tr('terminal_tooltip_failure_mode', 'Klick schaltet Terminal-Ausfall um')) + '</span>' : '');
   }
 
@@ -2030,7 +2112,7 @@
       var superClass = t.isSuperHub ? ' is-super' : '';
       var html = '<div class="terminal-marker-wrap" style="width:' + vis.wrapSize + 'px;height:' + vis.wrapSize + 'px;">' +
         '<div class="terminal-pulse-ring" style="width:' + vis.pulseSize + 'px;height:' + vis.pulseSize + 'px;border-color:' + vis.ringColor + ';background:' + vis.ringColor + '30;animation-duration:' + vis.duration + ';"></div>' +
-        '<div class="terminal-tile type-' + t.terminalType + superClass + (ts.backpressure ? ' is-backpressure' : '') + (ts.failed ? ' is-failed' : '') + '" style="width:' + vis.tileSize + 'px;height:' + vis.tileSize + 'px;background:' + vis.tileBg + ';">' + terminalSvg(t.terminalType) + '</div>' + labelHtml + '</div>';
+        '<div class="terminal-tile type-' + t.terminalType + superClass + (t.tier ? ' tier-' + t.tier : '') + (ts.backpressure ? ' is-backpressure' : '') + (ts.failed ? ' is-failed' : '') + '" style="width:' + vis.tileSize + 'px;height:' + vis.tileSize + 'px;background:' + vis.tileBg + ';">' + terminalSvg(t.terminalType) + '</div>' + labelHtml + '</div>';
       var icon = L.divIcon({ className: 'terminal-div-icon', html: html, iconSize: [vis.wrapSize, vis.wrapSize], iconAnchor: [vis.wrapSize / 2, vis.wrapSize / 2] });
       var marker = L.marker(t.coords, { icon: icon, zIndexOffset: t.pressure * 120 + (t.isSuperHub ? 600 : 0) + (vis.isConnected ? 60 : 0), riseOnHover: true });
       marker._tsbTerminal = t;
@@ -2136,6 +2218,7 @@
     if ($('cnt-rail')) $('cnt-rail').textContent = data.baseline.rail.length;
     if ($('cnt-water')) $('cnt-water').textContent = data.baseline.waterways.length + data.baseline.shortSea.length;
     if ($('cnt-routes')) $('cnt-routes').textContent = visibleVariantIds().length + '/' + data.routes.variants.length;
+    if ($('cnt-europe')) $('cnt-europe').textContent = data.gameWorld && Array.isArray(data.gameWorld.routes) ? String(data.gameWorld.routes.length) : '–';
     if ($('cnt-nuts')) $('cnt-nuts').textContent = data.nuts.feature_count || data.nuts.features.length;
     if ($('labelsState')) $('labelsState').textContent = state.labelsEnabled ? tr('state_on', 'AN') : tr('state_off', 'AUS');
     if (k) {
@@ -2234,6 +2317,7 @@
     if (state.layerVisibility.pilots || state.layerVisibility.cells || state.layerVisibility.crossBraces) tokens.push('tsb');
     if (state.layerVisibility.nuts) tokens.push('nuts2');
     if (state.layerVisibility.routes) tokens.push('routes');
+    if (state.layerVisibility.europe) tokens.push('europe');
     if (state.layerVisibility.labels) tokens.push('labels');
     if (state.layerVisibility.power) tokens.push('power');
     if (state.layerVisibility.baulos0) tokens.push('baulos0');
@@ -2340,6 +2424,7 @@
     if (key === 'hubs' && visible && simResult) renderTerminals();
     if (key === 'labels' && simResult) renderTerminals();
     if (key === 'routes' && visible) renderRoutes();
+    if (key === 'europe' && visible) renderEuropeRoutes();
     if (key === 'power' && visible) renderPower();
     if (key === 'baulos0' && visible) renderBaulos0();
     if (key === 'nuts' && visible) { updateNutsStyles(); }
@@ -2348,7 +2433,7 @@
   }
 
   function syncControlsFromState() {
-    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power', 'baulos0'].forEach(function (key) {
+    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'europe', 'labels', 'power', 'baulos0'].forEach(function (key) {
       var cb = $('toggle-' + key);
       if (cb) cb.checked = !!state.layerVisibility[key];
     });
@@ -2393,7 +2478,7 @@
       });
     });
 
-    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'labels', 'power', 'baulos0'].forEach(function (key) {
+    ['water', 'rail', 'motorways', 'cells', 'crossBraces', 'pilots', 'hubs', 'nuts', 'routes', 'europe', 'labels', 'power', 'baulos0'].forEach(function (key) {
       var cb = $('toggle-' + key);
       if (cb) cb.addEventListener('change', function () { setLayerVisibility(key, cb.checked); });
     });

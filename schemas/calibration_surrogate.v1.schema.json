@@ -1,0 +1,516 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tsb-europa-backbone/schemas/calibration_surrogate.v1.schema.json",
+  "title": "TSB Europa-Backbone Offline Calibration Surrogate",
+  "description": "SSOT-Schnittstelle für offline kalibrierte PyPSA-Eur- und SUMO-Ergebnisse. Ungeprüfte Schätzwerte sind über status=pending_offline_run mit null-Werten ausgeschlossen.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "provenance",
+    "power_8760h",
+    "traffic_baulos0_sumo"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "nullableNumber": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "enum": [
+        "pending_offline_run",
+        "calibrated"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "pypsa_eur_version",
+        "solver",
+        "weather_year",
+        "config_sha256",
+        "run_timestamp_utc",
+        "artifact_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pypsa_eur_version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "solver": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "weather_year": {
+          "const": 2019
+        },
+        "config_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "run_timestamp_utc": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "artifact_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/sha256"
+            }
+          ]
+        }
+      }
+    },
+    "power_8760h": {
+      "type": "object",
+      "required": [
+        "zones_count",
+        "baseline_redispatch_mio_a",
+        "tsb_hvdc_redispatch_savings_mio_a",
+        "curtailment_reduction_gwh_a",
+        "reverse_cba_reference_gap_mio_a",
+        "reverse_cba_gap_remaining_mio_a"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "zones_count": {
+          "const": 23
+        },
+        "baseline_redispatch_mio_a": {
+          "$ref": "#/$defs/nullableNumber"
+        },
+        "tsb_hvdc_redispatch_savings_mio_a": {
+          "type": "object",
+          "required": [
+            "min",
+            "base",
+            "max"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "base": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "max": {
+              "$ref": "#/$defs/nullableNumber"
+            }
+          }
+        },
+        "curtailment_reduction_gwh_a": {
+          "$ref": "#/$defs/nullableNumber"
+        },
+        "reverse_cba_reference_gap_mio_a": {
+          "const": 115.4
+        },
+        "reverse_cba_gap_remaining_mio_a": {
+          "$ref": "#/$defs/nullableNumber"
+        }
+      }
+    },
+    "traffic_baulos0_sumo": {
+      "type": "object",
+      "required": [
+        "status",
+        "corridor",
+        "provenance",
+        "counting_stations",
+        "shift_curves",
+        "interpretation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "pending_offline_run",
+            "calibrated"
+          ]
+        },
+        "corridor": {
+          "const": "A3_A6_A73_Sengenthal_Feucht_Nuernberg_Regensburg"
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "sumo_version",
+            "osm_extract_sha256",
+            "config_sha256",
+            "run_timestamp_utc",
+            "artifact_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sumo_version": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "osm_extract_sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/sha256"
+                }
+              ]
+            },
+            "config_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "run_timestamp_utc": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "artifact_sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/sha256"
+                }
+              ]
+            }
+          }
+        },
+        "counting_stations": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "bast_id",
+              "highway",
+              "location",
+              "dtv_kfz_24h",
+              "dtv_sv_24h"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "bast_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "highway": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dtv_kfz_24h": {
+                "$ref": "#/$defs/nullableNumber"
+              },
+              "dtv_sv_24h": {
+                "$ref": "#/$defs/nullableNumber"
+              }
+            }
+          }
+        },
+        "shift_curves": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tsb_shift_pct",
+              "trucks_shifted_day",
+              "avg_speed_gain_kmh",
+              "delay_hours_saved_a",
+              "delay_saved_share_of_baseline_pct",
+              "insertion_queue_max_trucks"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "tsb_shift_pct": {
+                "type": "number"
+              },
+              "trucks_shifted_day": {
+                "type": "number",
+                "minimum": 0
+              },
+              "avg_speed_gain_kmh": {
+                "type": "number"
+              },
+              "delay_hours_saved_a": {
+                "type": "number"
+              },
+              "insertion_queue_max_trucks": {
+                "type": "number",
+                "minimum": 0
+              },
+              "delay_saved_share_of_baseline_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        "interpretation": {
+          "type": "object",
+          "required": [
+            "scope",
+            "capacity_cap_lkw_eq_per_day",
+            "capacity_cap_note",
+            "time_savings_note"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "scope": {
+              "const": "road_relief_sensitivity_not_tsb_track_capacity"
+            },
+            "capacity_cap_lkw_eq_per_day": {
+              "const": 5760
+            },
+            "capacity_cap_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "time_savings_note": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "pending_offline_run"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "pypsa_eur_version": {
+                "type": "null"
+              },
+              "solver": {
+                "type": "null"
+              },
+              "run_timestamp_utc": {
+                "type": "null"
+              },
+              "artifact_sha256": {
+                "type": "null"
+              }
+            }
+          },
+          "power_8760h": {
+            "properties": {
+              "baseline_redispatch_mio_a": {
+                "type": "null"
+              },
+              "tsb_hvdc_redispatch_savings_mio_a": {
+                "properties": {
+                  "min": {
+                    "type": "null"
+                  },
+                  "base": {
+                    "type": "null"
+                  },
+                  "max": {
+                    "type": "null"
+                  }
+                }
+              },
+              "curtailment_reduction_gwh_a": {
+                "type": "null"
+              },
+              "reverse_cba_gap_remaining_mio_a": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "calibrated"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "pypsa_eur_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "solver": {
+                "type": "string",
+                "minLength": 1
+              },
+              "run_timestamp_utc": {
+                "type": "string",
+                "format": "date-time",
+                "minLength": 1
+              },
+              "artifact_sha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          },
+          "power_8760h": {
+            "properties": {
+              "baseline_redispatch_mio_a": {
+                "type": "number"
+              },
+              "tsb_hvdc_redispatch_savings_mio_a": {
+                "properties": {
+                  "min": {
+                    "type": "number"
+                  },
+                  "base": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                }
+              },
+              "curtailment_reduction_gwh_a": {
+                "type": "number"
+              },
+              "reverse_cba_gap_remaining_mio_a": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "traffic_baulos0_sumo": {
+            "properties": {
+              "status": {
+                "const": "pending_offline_run"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "traffic_baulos0_sumo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "traffic_baulos0_sumo": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "sumo_version": {
+                    "type": "null"
+                  },
+                  "osm_extract_sha256": {
+                    "type": "null"
+                  },
+                  "run_timestamp_utc": {
+                    "type": "null"
+                  },
+                  "artifact_sha256": {
+                    "type": "null"
+                  }
+                }
+              },
+              "shift_curves": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "traffic_baulos0_sumo": {
+            "properties": {
+              "status": {
+                "const": "calibrated"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "traffic_baulos0_sumo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "traffic_baulos0_sumo": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "sumo_version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "osm_extract_sha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "run_timestamp_utc": {
+                    "type": "string",
+                    "format": "date-time",
+                    "minLength": 1
+                  },
+                  "artifact_sha256": {
+                    "$ref": "#/$defs/sha256"
+                  }
+                }
+              },
+              "shift_curves": {
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

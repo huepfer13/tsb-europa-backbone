@@ -514,9 +514,7 @@
       "publisher": "European Commission (DG REGIO)",
       "date": "2021-09",
       "url": "https://ec.europa.eu/regional_policy/sources/guides/vademecum_2127/vademecum_2127_en.pdf",
-      "additional_urls": [
-        "https://ec.europa.eu/regional_policy/en/information/publications/guides/2019/guide-to-cost-benefit-analysis-of-investment-projects"
-      ],
+      "additional_urls": [],
       "claims": "Ökonomische Projektbewertung mit ENPV, ERR und B/C-Verhältnis; Referenz-Diskontsätze: 3 % ökonomisch, 4 % finanziell (Abweichungen begründen).",
       "values": {
         "economic_discount_rate_pct": 3.0,
@@ -535,7 +533,8 @@
         "docs/05",
         "docs/08"
       ],
-      "claim_scope": "EU-CBA-Leitfaden und Vademecum 2021–2027 mit ENPV, ERR, BCR und den Referenzdiskontsätzen 3 % ökonomisch / 4 % finanziell."
+      "claim_scope": "EU-CBA-Leitfaden und Vademecum 2021–2027 mit ENPV, ERR, BCR und den Referenzdiskontsätzen 3 % ökonomisch / 4 % finanziell.",
+      "additional_urls_note": "Veralteter DG-REGIO-Guide-Link entfernt; Primärquelle ist das Vademecum-2021–2027-PDF."
     },
     {
       "id": "src_25",
@@ -1312,9 +1311,7 @@
       "venue_or_publisher": "Max Bögl",
       "doi": null,
       "url": "https://www.max-boegl.de/de/unternehmen/ueber-uns/standorte.html",
-      "additional_urls": [
-        "https://max-boegl.de/unternehmen/standorte/max-boegl-fertigteilwerke"
-      ],
+      "additional_urls": [],
       "chapters": [
         "docs/09"
       ],
@@ -1325,7 +1322,8 @@
       "claims": "Offizielle Unternehmensstandorte Sengenthal, Hamminkeln, Gera, Leipzig u. a.",
       "values": {},
       "url_status": "verified",
-      "locator_note": "Max-Bögl-Standortseite am 2026-12-27 mit HTTP 200 verifiziert."
+      "locator_note": "Max-Bögl-Standortseite am 2026-12-27 mit HTTP 200 verifiziert.",
+      "additional_urls_note": "Defekter Zusatzlink entfernt; Primärquelle ist die offizielle Standortseite."
     },
     {
       "id": "src_duisport_hafen",

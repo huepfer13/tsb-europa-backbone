@@ -179,12 +179,12 @@
     {
       "is_pareto": true,
       "metrics": {
-        "bcr": 0.46816240218806504,
+        "bcr": 0.468162402,
         "funding_gap_pct": 92.379805,
         "min_dscr": 0.242946,
-        "nki_mio_eur": -4213.862470239353,
-        "nki_no_ext_mio_eur": -5538.63045034784,
-        "tco_diff_discounted_mio_eur": 5722.156353432443
+        "nki_mio_eur": -4213.862470239,
+        "nki_no_ext_mio_eur": -5538.630450348,
+        "tco_diff_discounted_mio_eur": 5722.156353432
       },
       "path": [
         "C",
@@ -202,12 +202,12 @@
     {
       "is_pareto": true,
       "metrics": {
-        "bcr": 0.4468087225504498,
+        "bcr": 0.446808723,
         "funding_gap_pct": 84.170255,
         "min_dscr": 0.433506,
-        "nki_mio_eur": -4592.52506029946,
-        "nki_no_ext_mio_eur": -5917.293040407947,
-        "tco_diff_discounted_mio_eur": 5308.670816571879
+        "nki_mio_eur": -4592.525060299,
+        "nki_no_ext_mio_eur": -5917.293040408,
+        "tco_diff_discounted_mio_eur": 5308.670816572
       },
       "path": [
         "C",
@@ -224,12 +224,12 @@
     {
       "is_pareto": true,
       "metrics": {
-        "bcr": 0.5042229857934077,
+        "bcr": 0.504222986,
         "funding_gap_pct": 100,
         "min_dscr": -0.258256,
-        "nki_mio_eur": -5398.007778253116,
-        "nki_no_ext_mio_eur": -7358.710387701876,
-        "tco_diff_discounted_mio_eur": 2595.716115978077
+        "nki_mio_eur": -5398.007778253,
+        "nki_no_ext_mio_eur": -7358.710387702,
+        "tco_diff_discounted_mio_eur": 2595.716115978
       },
       "path": [
         "C",
@@ -248,12 +248,12 @@
     {
       "is_pareto": true,
       "metrics": {
-        "bcr": 0.4872764585969277,
+        "bcr": 0.487276459,
         "funding_gap_pct": 100,
         "min_dscr": -0.105454,
-        "nki_mio_eur": -5776.670368313225,
-        "nki_no_ext_mio_eur": -7737.372977761985,
-        "tco_diff_discounted_mio_eur": 2182.2305791175095
+        "nki_mio_eur": -5776.670368313,
+        "nki_no_ext_mio_eur": -7737.372977762,
+        "tco_diff_discounted_mio_eur": 2182.230579118
       },
       "path": [
         "C",
@@ -271,12 +271,12 @@
     {
       "is_pareto": true,
       "metrics": {
-        "bcr": 0.5325727469861736,
+        "bcr": 0.532572747,
         "funding_gap_pct": 100,
         "min_dscr": -0.276723,
-        "nki_mio_eur": -6132.537321555704,
-        "nki_no_ext_mio_eur": -8627.97700630867,
-        "tco_diff_discounted_mio_eur": 251.9918613936643
+        "nki_mio_eur": -6132.537321556,
+        "nki_no_ext_mio_eur": -8627.977006309,
+        "tco_diff_discounted_mio_eur": 251.991861394
       },
       "path": [
         "D",
@@ -296,12 +296,12 @@
     {
       "is_pareto": true,
       "metrics": {
-        "bcr": 0.5176328346854708,
+        "bcr": 0.517632835,
         "funding_gap_pct": 100,
         "min_dscr": -0.145486,
-        "nki_mio_eur": -6511.199911615812,
-        "nki_no_ext_mio_eur": -9006.63959636878,
-        "tco_diff_discounted_mio_eur": -161.49367546690337
+        "nki_mio_eur": -6511.199911616,
+        "nki_no_ext_mio_eur": -9006.639596369,
+        "tco_diff_discounted_mio_eur": -161.493675467
       },
       "path": [
         "D",
@@ -324,30 +324,30 @@
     "generated_at_utc": "2026-12-27T00:00:00Z",
     "git_commit": "1e7087c",
     "pareto_count": 6,
-    "umd_sha256": "3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c"
+    "umd_sha256": "fd33d4e08b84ef3ad36c49ed60cb2095fa35300a69aad8c8604b601bd352ae6d"
   },
   "rollout_bridge": {
     "baseline_metrics": {
-      "bcr": 0.29693793579314726,
+      "bcr": 0.296937936,
       "funding_gap_pct": 100,
       "min_dscr": -1.771521,
-      "nki_mio_eur": -8782.655213678463,
-      "nki_no_ext_mio_eur": -10107.42319378695,
-      "tco_diff_discounted_mio_eur": 1041.4327095632907
+      "nki_mio_eur": -8782.655213678,
+      "nki_no_ext_mio_eur": -10107.423193787,
+      "tco_diff_discounted_mio_eur": 1041.432709563
     },
     "steps": [
       {
         "chosen_option_id": "C",
         "cumulative_metrics": {
-          "bcr": 0.32899256796391574,
+          "bcr": 0.328992568,
           "funding_gap_pct": 100,
           "min_dscr": -1.939342,
-          "nki_mio_eur": -7565.525459913828,
-          "nki_no_ext_mio_eur": -8890.293440022315,
-          "tco_diff_discounted_mio_eur": 2370.493363757969
+          "nki_mio_eur": -7565.525459914,
+          "nki_no_ext_mio_eur": -8890.293440022,
+          "tco_diff_discounted_mio_eur": 2370.493363758
         },
         "delta_dscr": -0.167821,
-        "delta_nki_mio_eur": 1217.129753764635,
+        "delta_nki_mio_eur": 1217.129753765,
         "label_key": "game_r1_c_label",
         "rationale_key": "game_rollout_rationale_1",
         "round_index": 0,
@@ -356,15 +356,15 @@
       {
         "chosen_option_id": "C",
         "cumulative_metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 100,
           "min_dscr": -0.736647,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
-        "delta_dscr": 1.2026949999999998,
-        "delta_nki_mio_eur": 3351.6629896744753,
+        "delta_dscr": 1.202695,
+        "delta_nki_mio_eur": 3351.662989674,
         "label_key": "game_r2_c_label",
         "rationale_key": "game_rollout_rationale_2",
         "round_index": 1,
@@ -373,14 +373,14 @@
       {
         "chosen_option_id": "C",
         "cumulative_metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 100,
           "min_dscr": -0.380117,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
-        "delta_dscr": 0.35653000000000007,
+        "delta_dscr": 0.35653,
         "delta_nki_mio_eur": 0,
         "label_key": "game_r3_c_label",
         "rationale_key": "game_rollout_rationale_3",
@@ -390,14 +390,14 @@
       {
         "chosen_option_id": "B",
         "cumulative_metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 100,
           "min_dscr": -0.418128,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
-        "delta_dscr": -0.03801100000000002,
+        "delta_dscr": -0.038011,
         "delta_nki_mio_eur": 0,
         "label_key": "game_r4_b_label",
         "rationale_key": "game_rollout_rationale_4",
@@ -407,14 +407,14 @@
       {
         "chosen_option_id": "C",
         "cumulative_metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 92.379805,
           "min_dscr": 0.242946,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
-        "delta_dscr": 0.6610739999999999,
+        "delta_dscr": 0.661074,
         "delta_nki_mio_eur": 0,
         "label_key": "game_r5_c_label",
         "rationale_key": "game_rollout_rationale_5",
@@ -435,12 +435,12 @@
     "best_h2_free": {
       "is_pareto": true,
       "metrics": {
-        "bcr": 0.46816240218806504,
+        "bcr": 0.468162402,
         "funding_gap_pct": 92.379805,
         "min_dscr": 0.242946,
-        "nki_mio_eur": -4213.862470239353,
-        "nki_no_ext_mio_eur": -5538.63045034784,
-        "tco_diff_discounted_mio_eur": 5722.156353432443
+        "nki_mio_eur": -4213.862470239,
+        "nki_no_ext_mio_eur": -5538.630450348,
+        "tco_diff_discounted_mio_eur": 5722.156353432
       },
       "path": [
         "C",
@@ -459,12 +459,12 @@
       {
         "is_pareto": true,
         "metrics": {
-          "bcr": 0.4468087225504498,
+          "bcr": 0.446808723,
           "funding_gap_pct": 84.170255,
           "min_dscr": 0.433506,
-          "nki_mio_eur": -4592.52506029946,
-          "nki_no_ext_mio_eur": -5917.293040407947,
-          "tco_diff_discounted_mio_eur": 5308.670816571879
+          "nki_mio_eur": -4592.525060299,
+          "nki_no_ext_mio_eur": -5917.293040408,
+          "tco_diff_discounted_mio_eur": 5308.670816572
         },
         "path": [
           "C",
@@ -481,12 +481,12 @@
       {
         "is_pareto": true,
         "metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 92.379805,
           "min_dscr": 0.242946,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
         "path": [
           "C",
@@ -504,12 +504,12 @@
       {
         "is_pareto": false,
         "metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 92.990442,
           "min_dscr": 0.22086,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
         "path": [
           "C",
@@ -528,12 +528,12 @@
       {
         "is_pareto": false,
         "metrics": {
-          "bcr": 0.4468087225504498,
+          "bcr": 0.446808723,
           "funding_gap_pct": 94.225138,
           "min_dscr": 0.199337,
-          "nki_mio_eur": -4592.52506029946,
-          "nki_no_ext_mio_eur": -5917.293040407947,
-          "tco_diff_discounted_mio_eur": 5308.670816571879
+          "nki_mio_eur": -4592.525060299,
+          "nki_no_ext_mio_eur": -5917.293040408,
+          "tco_diff_discounted_mio_eur": 5308.670816572
         },
         "path": [
           "C",
@@ -551,12 +551,12 @@
       {
         "is_pareto": false,
         "metrics": {
-          "bcr": 0.3896783626640849,
+          "bcr": 0.389678363,
           "funding_gap_pct": 94.450473,
           "min_dscr": 0.192944,
-          "nki_mio_eur": -5809.654814064095,
-          "nki_no_ext_mio_eur": -7134.422794172582,
-          "tco_diff_discounted_mio_eur": 3979.6101623771992
+          "nki_mio_eur": -5809.654814064,
+          "nki_no_ext_mio_eur": -7134.422794173,
+          "tco_diff_discounted_mio_eur": 3979.610162377
         },
         "path": [
           "D",
@@ -577,12 +577,12 @@
       {
         "is_pareto": true,
         "metrics": {
-          "bcr": 0.4468087225504498,
+          "bcr": 0.446808723,
           "funding_gap_pct": 84.170255,
           "min_dscr": 0.433506,
-          "nki_mio_eur": -4592.52506029946,
-          "nki_no_ext_mio_eur": -5917.293040407947,
-          "tco_diff_discounted_mio_eur": 5308.670816571879
+          "nki_mio_eur": -4592.525060299,
+          "nki_no_ext_mio_eur": -5917.293040408,
+          "tco_diff_discounted_mio_eur": 5308.670816572
         },
         "path": [
           "C",
@@ -599,12 +599,12 @@
       {
         "is_pareto": true,
         "metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 92.379805,
           "min_dscr": 0.242946,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
         "path": [
           "C",
@@ -622,12 +622,12 @@
       {
         "is_pareto": false,
         "metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 92.990442,
           "min_dscr": 0.22086,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
         "path": [
           "C",
@@ -646,12 +646,12 @@
       {
         "is_pareto": false,
         "metrics": {
-          "bcr": 0.4468087225504498,
+          "bcr": 0.446808723,
           "funding_gap_pct": 94.225138,
           "min_dscr": 0.199337,
-          "nki_mio_eur": -4592.52506029946,
-          "nki_no_ext_mio_eur": -5917.293040407947,
-          "tco_diff_discounted_mio_eur": 5308.670816571879
+          "nki_mio_eur": -4592.525060299,
+          "nki_no_ext_mio_eur": -5917.293040408,
+          "tco_diff_discounted_mio_eur": 5308.670816572
         },
         "path": [
           "C",
@@ -669,12 +669,12 @@
       {
         "is_pareto": false,
         "metrics": {
-          "bcr": 0.3896783626640849,
+          "bcr": 0.389678363,
           "funding_gap_pct": 94.450473,
           "min_dscr": 0.192944,
-          "nki_mio_eur": -5809.654814064095,
-          "nki_no_ext_mio_eur": -7134.422794172582,
-          "tco_diff_discounted_mio_eur": 3979.6101623771992
+          "nki_mio_eur": -5809.654814064,
+          "nki_no_ext_mio_eur": -7134.422794173,
+          "tco_diff_discounted_mio_eur": 3979.610162377
         },
         "path": [
           "D",
@@ -695,12 +695,12 @@
       {
         "is_pareto": true,
         "metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 92.379805,
           "min_dscr": 0.242946,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
         "path": [
           "C",
@@ -718,12 +718,12 @@
       {
         "is_pareto": false,
         "metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 92.990442,
           "min_dscr": 0.22086,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
         "path": [
           "C",
@@ -742,12 +742,12 @@
       {
         "is_pareto": false,
         "metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 100,
           "min_dscr": -0.006923,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
         "path": [
           "C",
@@ -766,12 +766,12 @@
       {
         "is_pareto": false,
         "metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 100,
           "min_dscr": -0.007615,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
         "path": [
           "C",
@@ -789,12 +789,12 @@
       {
         "is_pareto": false,
         "metrics": {
-          "bcr": 0.46816240218806504,
+          "bcr": 0.468162402,
           "funding_gap_pct": 100,
           "min_dscr": -0.18915,
-          "nki_mio_eur": -4213.862470239353,
-          "nki_no_ext_mio_eur": -5538.63045034784,
-          "tco_diff_discounted_mio_eur": 5722.156353432443
+          "nki_mio_eur": -4213.862470239,
+          "nki_no_ext_mio_eur": -5538.630450348,
+          "tco_diff_discounted_mio_eur": 5722.156353432
         },
         "path": [
           "C",

@@ -1,0 +1,608 @@
+{
+  "schema_version": "1.0.0",
+  "title": "6 kritische Lkw-Zwangs-Korridore mit hohem Güterdruck",
+  "status": "[Modellannahme] Kuratierte 6 Lkw-Zwangs-Korridore (Nutzerrecherche 2026-12-27) mit hohem Güterdruck und schwacher/fehlender Schienen-/Binnenschiff-Anbindung; LKW/Tag-, Druck- und Entlastungsanteile sind Planungsannahmen ohne Gewähr.",
+  "source_note": "[Modellannahme] Infrastruktur-, Bau- und Verkehrsangaben ohne Gewähr; keine amtliche Verkehrsprognose oder Bauzeitenauskunft.",
+  "source_ids": [
+    "src_15"
+  ],
+  "chapter": {
+    "id": "chap_truck_forced",
+    "order": 15,
+    "title_key": "europe_chapter_truck_title",
+    "description_key": "europe_chapter_truck_desc"
+  },
+  "corridors": [
+    {
+      "id": "TF01_IBERIA",
+      "order": 1,
+      "name": "Deutschland/Benelux ↔ Spanien",
+      "relation": "Überherrn/Paris ↔ Saragossa",
+      "countries": [
+        "DE",
+        "BE",
+        "NL",
+        "FR",
+        "ES"
+      ],
+      "color": "#2563eb",
+      "truck_flow_day": 11500,
+      "pressure_index": 92,
+      "truck_forced_share_pct": 88,
+      "max_relief_share_pct": 30,
+      "rail_waterway_problem": "Spurweitenwechsel an der Grenze (Hendaye/Irún oder Portbou), wenige Gütertrassen in Frankreich (TGV-Priorisierung); A10/A7 stark belastet.",
+      "main_problem": "Reiner Lkw-Langstreckenverkehr (2. Fahrer / Begegnung), kaum konkurrenzfähige Schiene.",
+      "route_ids": [
+        "ZF01_TOP002_PAR",
+        "ZF02_PAR_ZAZ"
+      ],
+      "hub_ids": [
+        "TOP002",
+        "PAR",
+        "TOP027",
+        "LYS",
+        "BOR",
+        "ZAZ",
+        "MAD"
+      ],
+      "alternatives": [
+        "TSB-Korridor Paris–Saragossa",
+        "Rollende Landstraße/Short Sea",
+        "Terminal-Umschlag an Spurwechselpunkten"
+      ],
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "source_note": "[Modellannahme] Infrastruktur-, Bau- und Verkehrsangaben ohne Gewähr; keine amtliche Verkehrsprognose oder Bauzeitenauskunft."
+    },
+    {
+      "id": "TF02_BRENNER",
+      "order": 2,
+      "name": "Süddeutschland ↔ Norditalien via Brenner",
+      "relation": "München-Riem ↔ Verona",
+      "countries": [
+        "DE",
+        "AT",
+        "IT"
+      ],
+      "color": "#dc2626",
+      "truck_flow_day": 6900,
+      "annual_trucks": 2500000,
+      "pressure_index": 96,
+      "truck_forced_share_pct": 72,
+      "max_relief_share_pct": 35,
+      "rail_waterway_problem": "Brenner-Bahnstrecke an der Kapazitätsgrenze; Brenner-Basistunnel erst in den 2030er-Jahren; Lkw-Blockabfertigung und Nachtfahrverbote in Tirol.",
+      "main_problem": "Zeitkritische Stückgut- und Industriesendungen müssen mangels freier Bahntrassen per Lkw über A12/A13.",
+      "route_ids": [
+        "ZF03_MUC_VRN"
+      ],
+      "hub_ids": [
+        "MUC",
+        "TOP013",
+        "SUP_INNSBRUCK",
+        "VRN",
+        "MIL"
+      ],
+      "alternatives": [
+        "TSB-Korridor München–Verona",
+        "Brenner-Basistunnel (2030er)",
+        "Kombinierter Verkehr ab 2030"
+      ],
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "source_note": "[Modellannahme] Infrastruktur-, Bau- und Verkehrsangaben ohne Gewähr; keine amtliche Verkehrsprognose oder Bauzeitenauskunft."
+    },
+    {
+      "id": "TF03_BOHEMIA",
+      "order": 3,
+      "name": "Süddeutschland/Österreich ↔ Tschechien & Südpolen",
+      "relation": "Nürnberg/Regensburg ↔ Prag/Łódź",
+      "countries": [
+        "DE",
+        "AT",
+        "CZ",
+        "PL"
+      ],
+      "color": "#ea580c",
+      "truck_flow_day": 13500,
+      "pressure_index": 90,
+      "truck_forced_share_pct": 90,
+      "max_relief_share_pct": 32,
+      "rail_waterway_problem": "Fehlende Elektrifizierung und zweigleisige Ausbauten über Schwandorf/Furth im Wald bzw. Marktredwitz/Cheb; KV oft unwirtschaftlich/langsam.",
+      "main_problem": "Automobil- und Zuliefernetzwerke erzeugen dichten Lkw-Takt (Just-in-Sequence) über A6/D5.",
+      "route_ids": [
+        "ZF04_NUE_PRG",
+        "ZF05_PRG_TOP031"
+      ],
+      "hub_ids": [
+        "NUE",
+        "SUP_REGENSBURG",
+        "PRG",
+        "TOP031",
+        "LCJ"
+      ],
+      "alternatives": [
+        "TSB-Korridor Nürnberg–Prag",
+        "Elektrifizierung/Ausbau Grenzabschnitte",
+        "KV-Direktzug Nürnberg–Łódź"
+      ],
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "source_note": "[Modellannahme] Infrastruktur-, Bau- und Verkehrsangaben ohne Gewähr; keine amtliche Verkehrsprognose oder Bauzeitenauskunft."
+    },
+    {
+      "id": "TF04_PARIS",
+      "order": 4,
+      "name": "Benelux/Westdeutschland ↔ Nordfrankreich & Paris",
+      "relation": "Antwerpen/Duisburg ↔ Paris-Garonor",
+      "countries": [
+        "BE",
+        "NL",
+        "DE",
+        "FR"
+      ],
+      "color": "#7c3aed",
+      "truck_flow_day": 12500,
+      "pressure_index": 87,
+      "truck_forced_share_pct": 93,
+      "max_relief_share_pct": 28,
+      "rail_waterway_problem": "Kurze bis mittlere Distanz (300–450 km), kein lohnender KV-Vor-/Nachlauf, kaum freie Gütertrassen im Großraum Paris.",
+      "main_problem": "Permanenter Stau- und Umschlagdruck auf A1/E19 durch Konsumgüter, E-Commerce und Seehafen-Vorläufe.",
+      "route_ids": [
+        "ZF06_ANR_PAR",
+        "ZF11_DUI_PAR"
+      ],
+      "hub_ids": [
+        "ANR",
+        "DUI",
+        "TOP065",
+        "TOP029",
+        "PAR"
+      ],
+      "alternatives": [
+        "TSB-Regionalkorridor Antwerpen/Duisburg–Paris",
+        "Bündelung an Delta 3/Dourges",
+        "Short-Sea/Seine-Zubringer"
+      ],
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "source_note": "[Modellannahme] Infrastruktur-, Bau- und Verkehrsangaben ohne Gewähr; keine amtliche Verkehrsprognose oder Bauzeitenauskunft."
+    },
+    {
+      "id": "TF05_BALKAN",
+      "order": 5,
+      "name": "Mitteleuropa ↔ Südosteuropa / Balkan",
+      "relation": "Wien/Bratislava ↔ Budapest/Balkan-Hubs",
+      "countries": [
+        "AT",
+        "SK",
+        "HU",
+        "RS",
+        "BG",
+        "RO",
+        "GR"
+      ],
+      "color": "#0891b2",
+      "truck_flow_day": 10500,
+      "pressure_index": 84,
+      "truck_forced_share_pct": 89,
+      "max_relief_share_pct": 25,
+      "rail_waterway_problem": "Eingleisige/veraltete Bahninfrastruktur südöstlich Ungarn, langsame Grenzabfertigung an EU-Außengrenzen, Donau-Niedrigwasser.",
+      "main_problem": "Nearshoring in Rumänien, Serbien und Bulgarien erzeugt wachsenden Lkw-Druck auf A4/M1.",
+      "route_ids": [
+        "ZF07_VIE_BUD",
+        "ZF08_BUD_BEG"
+      ],
+      "hub_ids": [
+        "VIE",
+        "BTS",
+        "TOP036",
+        "MEGA_LOZORNO",
+        "BUD",
+        "BEG",
+        "SOF",
+        "THE"
+      ],
+      "alternatives": [
+        "TSB-Korridor Wien–Budapest–Belgrad",
+        "Bahnausbau/Grenzoptimierung",
+        "Donau-Transport in Niedrigwasser-freien Fenstern"
+      ],
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "source_note": "[Modellannahme] Infrastruktur-, Bau- und Verkehrsangaben ohne Gewähr; keine amtliche Verkehrsprognose oder Bauzeitenauskunft."
+    },
+    {
+      "id": "TF06_SANIERUNG",
+      "order": 6,
+      "name": "Deutsche Sanierungs-Korridore",
+      "relation": "Rhein-Ruhr ↔ Rhein-Main ↔ Süddeutschland",
+      "countries": [
+        "DE"
+      ],
+      "color": "#64748b",
+      "truck_flow_day": 19000,
+      "pressure_index": 94,
+      "truck_forced_share_pct": 82,
+      "max_relief_share_pct": 30,
+      "rail_waterway_problem": "Mehrjährige Generalsanierungen der Hochleistungskorridore (u. a. Riedbahn, Rhein- und Süd-Korridore) mit monatelangen Vollsperrungen; Umleitungen überlastet.",
+      "main_problem": "Zwangsverlagerung von Container-Ganzzügen auf Autobahnen A3/A5/A61.",
+      "route_ids": [
+        "ZF09_DUI_FRA",
+        "ZF10_FRA_MUC"
+      ],
+      "hub_ids": [
+        "DUI",
+        "TOP047",
+        "FRA",
+        "MEGA_MANNHEIM",
+        "STR",
+        "NUE",
+        "MUC"
+      ],
+      "alternatives": [
+        "TSB-Regionalkorridore als Ausweichachse",
+        "Bauphasen-/Umleitungsmanagement",
+        "Bündelung mit Binnenschiff Rhein"
+      ],
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true,
+      "source_note": "[Modellannahme] Infrastruktur-, Bau- und Verkehrsangaben ohne Gewähr; keine amtliche Verkehrsprognose oder Bauzeitenauskunft."
+    }
+  ],
+  "routes": [
+    {
+      "id": "ZF01_TOP002_PAR",
+      "name": "Überherrn–Paris (A4/Metz–Reims)",
+      "chapter": "chap_truck_forced",
+      "from": "TOP002",
+      "to": "PAR",
+      "via": [
+        [
+          49.2,
+          6.5
+        ],
+        [
+          49.0,
+          4.5
+        ],
+        [
+          48.9,
+          3.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF01_IBERIA",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "ZF02_PAR_ZAZ",
+      "name": "Paris–Saragossa (A10/A7)",
+      "chapter": "chap_truck_forced",
+      "from": "PAR",
+      "to": "ZAZ",
+      "via": [
+        [
+          47.9,
+          1.9
+        ],
+        [
+          46.5,
+          0.5
+        ],
+        [
+          44.9,
+          -0.6
+        ],
+        [
+          43.6,
+          1.45
+        ],
+        [
+          42.5,
+          -0.5
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF01_IBERIA",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "ZF03_MUC_VRN",
+      "name": "München–Verona via Brenner",
+      "chapter": "chap_truck_forced",
+      "from": "MUC",
+      "to": "VRN",
+      "via": [
+        [
+          47.8,
+          11.6
+        ],
+        [
+          47.0,
+          11.5
+        ],
+        [
+          46.0,
+          11.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF02_BRENNER",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "ZF04_NUE_PRG",
+      "name": "Nürnberg–Prag (A6/D5)",
+      "chapter": "chap_truck_forced",
+      "from": "NUE",
+      "to": "PRG",
+      "via": [
+        [
+          49.44,
+          11.85
+        ],
+        [
+          49.35,
+          12.2
+        ],
+        [
+          49.55,
+          12.8
+        ],
+        [
+          49.75,
+          13.4
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF03_BOHEMIA",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "ZF05_PRG_TOP031",
+      "name": "Prag–Stryków/Łódź",
+      "chapter": "chap_truck_forced",
+      "from": "PRG",
+      "to": "TOP031",
+      "via": [
+        [
+          50.0,
+          15.5
+        ],
+        [
+          50.5,
+          17.0
+        ],
+        [
+          51.2,
+          18.5
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF03_BOHEMIA",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "ZF06_ANR_PAR",
+      "name": "Antwerpen–Paris (E19/A1)",
+      "chapter": "chap_truck_forced",
+      "from": "ANR",
+      "to": "PAR",
+      "via": [
+        [
+          51.0,
+          4.2
+        ],
+        [
+          50.7,
+          3.2
+        ],
+        [
+          50.43,
+          3.0
+        ],
+        [
+          49.9,
+          2.7
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF04_PARIS",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "ZF11_DUI_PAR",
+      "name": "Duisburg–Paris",
+      "chapter": "chap_truck_forced",
+      "from": "DUI",
+      "to": "PAR",
+      "via": [
+        [
+          51.2,
+          6.7
+        ],
+        [
+          50.8,
+          5.5
+        ],
+        [
+          50.4,
+          4.0
+        ],
+        [
+          49.9,
+          2.9
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF04_PARIS",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "ZF07_VIE_BUD",
+      "name": "Wien–Budapest (A4/M1)",
+      "chapter": "chap_truck_forced",
+      "from": "VIE",
+      "to": "BUD",
+      "via": [
+        [
+          48.0,
+          17.2
+        ],
+        [
+          47.7,
+          18.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF05_BALKAN",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "ZF08_BUD_BEG",
+      "name": "Budapest–Belgrad",
+      "chapter": "chap_truck_forced",
+      "from": "BUD",
+      "to": "BEG",
+      "via": [
+        [
+          46.0,
+          19.3
+        ],
+        [
+          45.3,
+          20.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.15,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF05_BALKAN",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "ZF09_DUI_FRA",
+      "name": "Duisburg–Frankfurt/Mannheim (Rhein-Ruhr–Rhein-Main)",
+      "chapter": "chap_truck_forced",
+      "from": "DUI",
+      "to": "FRA",
+      "via": [
+        [
+          51.1,
+          6.9
+        ],
+        [
+          50.7,
+          7.1
+        ],
+        [
+          50.3,
+          8.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF06_SANIERUNG",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "ZF10_FRA_MUC",
+      "name": "Frankfurt–München (Rhein-Main–Süddeutschland)",
+      "chapter": "chap_truck_forced",
+      "from": "FRA",
+      "to": "MUC",
+      "via": [
+        [
+          49.8,
+          9.5
+        ],
+        [
+          49.2,
+          10.5
+        ],
+        [
+          48.7,
+          11.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "forced_corridor_id": "TF06_SANIERUNG",
+      "note": "[Modellannahme] Korridor-Hypothese zur Lkw-Entlastung eines kritischen Zwangs-Korridors; Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    }
+  ]
+}

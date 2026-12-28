@@ -1,7 +1,7 @@
 # Outreach-Entwürfe: Baulos 0 (`tsb-europa-backbone`)
 
-> **STATUS: ÖFFENTLICHER ENTWURF – NICHT VERSENDET / Freigabe-Gate Punkt 9 noch geschlossen** (Stand Branch `feat/v1.4.0-sim-game`, v1.4.0 @ `1e7087c`; externes Re-Review ausstehend).  
-> **Stand Modellzahlen:** v1.4.0 mit 576-Pfad-Strategieanalyse, SSOT (`data/canonical_metrics.json`), 23 verifizierten Kernquellen, Reverse-CBA und Director-Modus.  
+> **STATUS: ÖFFENTLICHER ENTWURF – NICHT VERSENDET / Freigabe-Gate Punkt 9 noch geschlossen** (Stand Branch `main`, v1.7.1 @ `589c835`; externes Re-Review ausstehend).
+> **Stand Modellzahlen:** v1.4.0 mit 576-Pfad-Strategieanalyse, SSOT (`data/canonical_metrics.json`), 40 Kernquellen, Reverse-CBA und Director-Modus.
 > **Verwendung:** Erst nach positivem externem Re-Review und vollständiger Befüllung von `impressum.html` mit echten Anbieterdaten extern nutzen. Es wurde keine E-Mail versendet. Die vier Entwürfe sind für Politik & EU, Wirtschaft/ÜNB & Regulierung, Kommunen/Landwirte und Förderbanken/SCE-Verbände gedacht; Presse- und Fachjournalisten erhalten auf Anfrage den verkürzten Fakten- und Methodenstatus.
 
 **Verlinkte Referenz-Artefakte (Single Source of Truth):**
@@ -37,7 +37,7 @@ Ein weiterer, bislang nicht monetarisierter Zusatznutzen betrifft die **Bestands
 
 Für ein technisches Scoping stehen Ihnen die offene Datenbasis, das Reproduktionsprotokoll und unsere Ansprechpartner zur Verfügung: `<PORTAL_URL>` · `paper.html` · `game.html?path=C,C,C,B,C`.
 
-Mit freundlichen Grüßen  
+Mit freundlichen Grüßen
 `<NAME / ORGANISATION>` · `<KONTAKT / IMPRESSUM_LINK>`
 
 ---
@@ -56,7 +56,7 @@ Für die Bündelung sehen wir zwei technische Varianten: den gemeinsamen Pfeiler
 
 Wir würden uns über ein Fachgespräch freuen, in dem wir unsere offenen Daten, Netzannahmen und Berechnungswege vorstellen und mit Ihren realen Netzknoten-, Konverter- und NEP-Daten abgleichen können. Die Ergebnisse ließen sich direkt in die offene Datenbasis zurückspielen; das Planungsspiel macht die Wirkung einzelner Hebel nachvollziehbar (`game.html?path=C,C,C,B,C`), das Arbeitspapier dokumentiert Methodik und Grenzen (`paper.html`). Eine Kontaktaufnahme ist selbstverständlich unverbindlich und begründet keine Zusage oder Beteiligung.
 
-Mit freundlichen Grüßen  
+Mit freundlichen Grüßen
 `<NAME / ORGANISATION>` · `<KONTAKT / IMPRESSUM_LINK>`
 
 ---
@@ -83,7 +83,7 @@ Auch bei einer späteren genossenschaftlichen Beteiligungslogik gilt: Ein Genoss
 
 Über Ihre sachliche Einschätzung zu Flächenkonflikten, Bewirtschaftungsfähigkeit, Sichtbarkeit und fairen Beteiligungsregeln freuen wir uns. Unterlagen und Kartenansicht: `<PORTAL_URL>` · `BUERGER_FAQ_Baulos0.md` · `LOI_MUSTER_Baulos0.md`.
 
-Mit freundlichen Grüßen  
+Mit freundlichen Grüßen
 `<NAME / ORGANISATION>` · `<KONTAKT / IMPRESSUM_LINK>`
 
 ---
@@ -102,5 +102,5 @@ Unsere Empfehlung ist deshalb ein **strukturiertes Asset-Splitting**: Öffentlic
 
 Für die Reverse-CBA gilt: CO₂-Schattenpreis (65,3 Mio. €/a) und weitere externe Kosten (36,3 Mio. €/a) sind im BCR bereits enthalten; beim besten H2-freien Pfad fehlen bis BCR 1,0 noch +115,4 Mio. €/a, bei Baulos 0 +198,9 Mio. €/a an heute nicht bewerteten Nutzen. Diese Lücke ist eine offene Forschungs- und Politikfrage, keine versteckte Renditeerwartung. Wir laden Sie ein, die Strukturierung eines bankfähigen Teil-Vehikels auf Basis von `GOVERNANCE_SCE_ECKPOINTS.md` und `LOI_MUSTER_Baulos0.md` kritisch zu begleiten; die offene Datenbasis und das Planungsspiel (`game.html?path=C,C,C,B,C`) stehen für Ihre Prüfung bereit: `<PORTAL_URL>` · `paper.html`.
 
-Mit freundlichen Grüßen  
+Mit freundlichen Grüßen
 `<NAME / ORGANISATION>` · `<KONTAKT / IMPRESSUM_LINK>`

@@ -7,8 +7,8 @@
   "reference_parameters": {
     "tsb_infrastructure_capex_mio_per_km": {
       "base": 22.5,
-      "low": 20.0,
-      "high": 25.0,
+      "low": 20,
+      "high": 25,
       "note": "Hersteller-/Studienansatz; dichter Bestand kritisch 46–68 Mio. €/km bei ~13 km in Berlin-Spandau laut src_03 (oberes Risikoband).",
       "source_ids": [
         "src_01",
@@ -23,9 +23,9 @@
       ]
     },
     "node_cost_mio_eur": {
-      "base": 150.0,
-      "low": 120.0,
-      "high": 180.0,
+      "base": 150,
+      "low": 120,
+      "high": 180,
       "source_ids": [
         "src_11"
       ]
@@ -94,8 +94,8 @@
     },
     "nbs_dresden_prag": {
       "capex_base_mrd_eur": 5.6,
-      "capex_risk_max_mrd_eur": 8.0,
-      "tunnel_km": 30.0,
+      "capex_risk_max_mrd_eur": 8,
+      "tunnel_km": 30,
       "construction_start": "2032-12",
       "tunnel_operational": "2044-12",
       "source_ids": [
@@ -186,16 +186,16 @@
     {
       "id": "P1",
       "title": "P1: Dresden – Prag (Variante A, Referenz)",
-      "length_km": 150.0,
-      "terrain_factor": 1.0,
+      "length_km": 150,
+      "terrain_factor": 1,
       "nodes": 2,
-      "capex_base_mio_eur": 3675.0,
-      "capex_low_mio_eur": 3240.0,
-      "capex_high_mio_eur": 4110.0,
+      "capex_base_mio_eur": 3675,
+      "capex_low_mio_eur": 3240,
+      "capex_high_mio_eur": 4110,
       "capex_risk_buffer_mio_eur": 4593.75,
       "capex_risk_buffer_delta_mio_eur": 918.75,
       "annual_opex_mio_eur": 80.8,
-      "tco_60_mio_eur": 8526.0,
+      "tco_60_mio_eur": 8526,
       "opex_pct_capex": 2.1999999999999997,
       "is_upper_bound": false,
       "note": "",
@@ -211,12 +211,12 @@
     {
       "id": "P2",
       "title": "P2: Nürnberg – Pilsen – Prag (Variante A, Referenz)",
-      "length_km": 282.0,
-      "terrain_factor": 1.0,
+      "length_km": 282,
+      "terrain_factor": 1,
       "nodes": 3,
-      "capex_base_mio_eur": 6795.0,
-      "capex_low_mio_eur": 6000.0,
-      "capex_high_mio_eur": 7590.0,
+      "capex_base_mio_eur": 6795,
+      "capex_low_mio_eur": 6000,
+      "capex_high_mio_eur": 7590,
       "capex_risk_buffer_mio_eur": 8493.8,
       "capex_risk_buffer_delta_mio_eur": 1698.8,
       "annual_opex_mio_eur": 149.5,
@@ -236,16 +236,16 @@
     {
       "id": "P3",
       "title": "P3: Nürnberg – Stuttgart (Variante A, Referenz)",
-      "length_km": 205.0,
-      "terrain_factor": 1.0,
+      "length_km": 205,
+      "terrain_factor": 1,
       "nodes": 2,
       "capex_base_mio_eur": 4912.5,
-      "capex_low_mio_eur": 4340.0,
-      "capex_high_mio_eur": 5485.0,
+      "capex_low_mio_eur": 4340,
+      "capex_high_mio_eur": 5485,
       "capex_risk_buffer_mio_eur": 6140.6,
       "capex_risk_buffer_delta_mio_eur": 1228.1,
       "annual_opex_mio_eur": 108.1,
-      "tco_60_mio_eur": 11397.0,
+      "tco_60_mio_eur": 11397,
       "opex_pct_capex": 2.1999999999999997,
       "is_upper_bound": false,
       "note": "",
@@ -261,12 +261,12 @@
     {
       "id": "Z1",
       "title": "Böhmische Raute (Z1, Ringkorridor)",
-      "length_km": 1120.0,
+      "length_km": 1120,
       "terrain_factor": 1.15,
       "nodes": 5,
-      "capex_base_mio_eur": 29730.0,
-      "capex_low_mio_eur": 26360.0,
-      "capex_high_mio_eur": 33100.0,
+      "capex_base_mio_eur": 29730,
+      "capex_low_mio_eur": 26360,
+      "capex_high_mio_eur": 33100,
       "capex_risk_buffer_mio_eur": 37162.5,
       "capex_risk_buffer_delta_mio_eur": 7432.5,
       "annual_opex_mio_eur": 654.1,
@@ -284,11 +284,11 @@
     {
       "id": "EU",
       "title": "EU-Vollausbau (Summe aller TSB-Trassen, Rauten & Querstreben)",
-      "length_km": 21810.0,
+      "length_km": 21810,
       "terrain_factor": 1.15,
       "nodes": 41,
       "capex_base_mio_eur": 570483.8,
-      "capex_low_mio_eur": 506550.0,
+      "capex_low_mio_eur": 506550,
       "capex_high_mio_eur": 634417.5,
       "capex_risk_buffer_mio_eur": 713104.7,
       "capex_risk_buffer_delta_mio_eur": 142620.9,
@@ -312,18 +312,18 @@
       "variant": "A",
       "label": "A · Autobahn-Bündelung A17/D8",
       "mode": "tsb",
-      "length_km": 150.0,
-      "max_gradient_pct": 4.0,
+      "length_km": 150,
+      "max_gradient_pct": 4,
       "min_radius_m": 250,
-      "tunnel_km": 0.0,
+      "tunnel_km": 0,
       "construction_years": 3.5,
-      "capex_base_mio_eur": 3675.0,
-      "capex_low_mio_eur": 3240.0,
-      "capex_high_mio_eur": 4110.0,
+      "capex_base_mio_eur": 3675,
+      "capex_low_mio_eur": 3240,
+      "capex_high_mio_eur": 4110,
       "capex_with_risk_buffer_mio_eur": 4593.8,
       "opex_pct_capex": 2.1999999999999997,
       "annual_opex_mio_eur": 80.8,
-      "tco_60_mio_eur": 8526.0,
+      "tco_60_mio_eur": 8526,
       "source_ids": [
         "src_01",
         "src_11",
@@ -331,7 +331,7 @@
         "src_14"
       ],
       "geology_advantage": "Bündelung entlang A17/D8 – geringstes geologisches Risiko, aber Umweg; 250 m Radius.",
-      "tunnel_avoided_km": 0.0,
+      "tunnel_avoided_km": 0,
       "min_radius_used_m": 250
     },
     {
@@ -340,18 +340,18 @@
       "variant": "B",
       "label": "B · Geologisch-topologische Kontur-Trasse (Erzgebirge)",
       "mode": "tsb",
-      "length_km": 132.0,
+      "length_km": 132,
       "max_gradient_pct": 9.8,
       "min_radius_m": 45,
-      "tunnel_km": 0.0,
+      "tunnel_km": 0,
       "construction_years": 4.5,
       "capex_base_mio_eur": 4012.5,
-      "capex_low_mio_eur": 3540.0,
-      "capex_high_mio_eur": 4485.0,
+      "capex_low_mio_eur": 3540,
+      "capex_high_mio_eur": 4485,
       "capex_with_risk_buffer_mio_eur": 5015.6,
       "opex_pct_capex": 2.1999999999999997,
       "annual_opex_mio_eur": 88.3,
-      "tco_60_mio_eur": 9309.0,
+      "tco_60_mio_eur": 9309,
       "source_ids": [
         "src_01",
         "src_11",
@@ -360,9 +360,9 @@
         "src_19"
       ],
       "geology_advantage": "Konturführung folgt tragfähigen Höhenlinien/Felsrücken, umkurrt Elbtal-Hochwasserzonen, Störzonen, Rutschhänge und Schutzgebiete kleinräumig – kein Erzgebirgsbasistunnel nötig.",
-      "tunnel_avoided_km": 30.0,
+      "tunnel_avoided_km": 30,
       "min_radius_used_m": 45,
-      "geometry_length_km": 163.0,
+      "geometry_length_km": 163,
       "gradient_uses_10pct": true
     },
     {
@@ -371,25 +371,25 @@
       "variant": "C",
       "label": "C · NBS Erzgebirgsbasistunnel (Schiene)",
       "mode": "rail",
-      "length_km": 131.0,
+      "length_km": 131,
       "max_gradient_pct": 2.5,
       "min_radius_m": 3000,
-      "tunnel_km": 30.0,
-      "construction_years": 12.0,
-      "capex_base_mio_eur": 6800.0,
-      "capex_low_mio_eur": 5600.0,
-      "capex_high_mio_eur": 8000.0,
-      "capex_with_risk_buffer_mio_eur": 10000.0,
+      "tunnel_km": 30,
+      "construction_years": 12,
+      "capex_base_mio_eur": 6800,
+      "capex_low_mio_eur": 5600,
+      "capex_high_mio_eur": 8000,
+      "capex_with_risk_buffer_mio_eur": 10000,
       "opex_pct_capex": 4.5,
-      "annual_opex_mio_eur": 306.0,
-      "tco_60_mio_eur": 25160.0,
+      "annual_opex_mio_eur": 306,
+      "tco_60_mio_eur": 25160,
       "source_ids": [
         "src_04",
         "src_04b",
         "src_05"
       ],
       "geology_advantage": "Konventionelle Schienen-NBS mit etwa 30 km Erzgebirgsbasistunnel; erzwingt gerade Linienführung (3.000 m Radius).",
-      "tunnel_avoided_km": 0.0,
+      "tunnel_avoided_km": 0,
       "min_radius_used_m": 3000
     },
     {
@@ -398,14 +398,14 @@
       "variant": "A",
       "label": "A · Autobahn-Bündelung A6/D5",
       "mode": "tsb",
-      "length_km": 282.0,
+      "length_km": 282,
       "max_gradient_pct": 4.5,
       "min_radius_m": 220,
-      "tunnel_km": 0.0,
-      "construction_years": 5.0,
-      "capex_base_mio_eur": 6795.0,
-      "capex_low_mio_eur": 6000.0,
-      "capex_high_mio_eur": 7590.0,
+      "tunnel_km": 0,
+      "construction_years": 5,
+      "capex_base_mio_eur": 6795,
+      "capex_low_mio_eur": 6000,
+      "capex_high_mio_eur": 7590,
       "capex_with_risk_buffer_mio_eur": 8493.8,
       "opex_pct_capex": 2.1999999999999997,
       "annual_opex_mio_eur": 149.5,
@@ -417,7 +417,7 @@
         "src_14"
       ],
       "geology_advantage": "Bündelung entlang A6/D5 – robuste Linienführung, 220 m Radius; keine Tunnelvermeidung gegenüber C.",
-      "tunnel_avoided_km": 0.0,
+      "tunnel_avoided_km": 0,
       "min_radius_used_m": 220
     },
     {
@@ -426,13 +426,13 @@
       "variant": "B",
       "label": "B · Geologisch-topologische Kontur-Trasse (Böhmerwald)",
       "mode": "tsb",
-      "length_km": 254.0,
+      "length_km": 254,
       "max_gradient_pct": 9.9,
       "min_radius_m": 45,
-      "tunnel_km": 0.0,
+      "tunnel_km": 0,
       "construction_years": 5.5,
       "capex_base_mio_eur": 7593.8,
-      "capex_low_mio_eur": 6710.0,
+      "capex_low_mio_eur": 6710,
       "capex_high_mio_eur": 8477.5,
       "capex_with_risk_buffer_mio_eur": 9492.2,
       "opex_pct_capex": 2.1999999999999997,
@@ -446,7 +446,7 @@
         "src_19"
       ],
       "geology_advantage": "Geschwungene Kontur-Trasse an Geländekanten und Felsrücken; umgeht Böhmerwald-Störzonen, Rutschhänge und Schutzgebiete – 35 km Tunnel der Referenz C entfallen.",
-      "tunnel_avoided_km": 35.0,
+      "tunnel_avoided_km": 35,
       "min_radius_used_m": 45,
       "geometry_length_km": 268.4,
       "gradient_uses_10pct": true
@@ -457,25 +457,25 @@
       "variant": "C",
       "label": "C · NBS/ABS Nürnberg–Prag (Schiene)",
       "mode": "rail",
-      "length_km": 295.0,
-      "max_gradient_pct": 2.0,
+      "length_km": 295,
+      "max_gradient_pct": 2,
       "min_radius_m": 3000,
-      "tunnel_km": 35.0,
-      "construction_years": 12.0,
-      "capex_base_mio_eur": 11000.0,
-      "capex_low_mio_eur": 9500.0,
-      "capex_high_mio_eur": 12500.0,
-      "capex_with_risk_buffer_mio_eur": 15625.0,
+      "tunnel_km": 35,
+      "construction_years": 12,
+      "capex_base_mio_eur": 11000,
+      "capex_low_mio_eur": 9500,
+      "capex_high_mio_eur": 12500,
+      "capex_with_risk_buffer_mio_eur": 15625,
       "opex_pct_capex": 4.5,
-      "annual_opex_mio_eur": 495.0,
-      "tco_60_mio_eur": 40700.0,
+      "annual_opex_mio_eur": 495,
+      "tco_60_mio_eur": 40700,
       "source_ids": [
         "src_04",
         "src_05",
         "src_12"
       ],
       "geology_advantage": "Konventionelle Schienen-NBS/ABS mit 35 km Tunnel; 3.000 m Radius, lange Bauzeit.",
-      "tunnel_avoided_km": 0.0,
+      "tunnel_avoided_km": 0,
       "min_radius_used_m": 3000
     },
     {
@@ -484,18 +484,18 @@
       "variant": "A",
       "label": "A · Autobahn-Bündelung A6/A81",
       "mode": "tsb",
-      "length_km": 205.0,
+      "length_km": 205,
       "max_gradient_pct": 4.5,
       "min_radius_m": 220,
-      "tunnel_km": 0.0,
-      "construction_years": 4.0,
+      "tunnel_km": 0,
+      "construction_years": 4,
       "capex_base_mio_eur": 4912.5,
-      "capex_low_mio_eur": 4340.0,
-      "capex_high_mio_eur": 5485.0,
+      "capex_low_mio_eur": 4340,
+      "capex_high_mio_eur": 5485,
       "capex_with_risk_buffer_mio_eur": 6140.6,
       "opex_pct_capex": 2.1999999999999997,
       "annual_opex_mio_eur": 108.1,
-      "tco_60_mio_eur": 11397.0,
+      "tco_60_mio_eur": 11397,
       "source_ids": [
         "src_01",
         "src_11",
@@ -503,7 +503,7 @@
         "src_14"
       ],
       "geology_advantage": "Bündelung entlang A6/A81 – geringstes Eingriffsrisiko, 220 m Radius.",
-      "tunnel_avoided_km": 0.0,
+      "tunnel_avoided_km": 0,
       "min_radius_used_m": 220
     },
     {
@@ -512,18 +512,18 @@
       "variant": "B",
       "label": "B · Geologisch-topologische Kontur-Trasse (Frankenhöhe)",
       "mode": "tsb",
-      "length_km": 184.0,
+      "length_km": 184,
       "max_gradient_pct": 9.7,
       "min_radius_m": 45,
-      "tunnel_km": 0.0,
+      "tunnel_km": 0,
       "construction_years": 4.5,
-      "capex_base_mio_eur": 5475.0,
-      "capex_low_mio_eur": 4840.0,
-      "capex_high_mio_eur": 6110.0,
+      "capex_base_mio_eur": 5475,
+      "capex_low_mio_eur": 4840,
+      "capex_high_mio_eur": 6110,
       "capex_with_risk_buffer_mio_eur": 6843.8,
       "opex_pct_capex": 2.1999999999999997,
       "annual_opex_mio_eur": 120.4,
-      "tco_60_mio_eur": 12702.0,
+      "tco_60_mio_eur": 12702,
       "source_ids": [
         "src_01",
         "src_11",
@@ -532,7 +532,7 @@
         "src_19"
       ],
       "geology_advantage": "Folgt Geländekanten der Frankenhöhe, umkurrt Rutschhänge, Störzonen und Schutzgebiete; keine Tunnel, keine langwierigen Autobahnausbau-Baustellen.",
-      "tunnel_avoided_km": 0.0,
+      "tunnel_avoided_km": 0,
       "min_radius_used_m": 45,
       "geometry_length_km": 165.6,
       "gradient_uses_10pct": true
@@ -543,34 +543,34 @@
       "variant": "C",
       "label": "C · 6-streifiger Autobahnausbau + Schienen-Ausbau",
       "mode": "road_rail",
-      "length_km": 205.0,
+      "length_km": 205,
       "max_gradient_pct": 4.5,
       "min_radius_m": 250,
-      "tunnel_km": 0.0,
-      "construction_years": 9.0,
-      "capex_base_mio_eur": 3000.0,
-      "capex_low_mio_eur": 2400.0,
-      "capex_high_mio_eur": 3600.0,
-      "capex_with_risk_buffer_mio_eur": 4500.0,
+      "tunnel_km": 0,
+      "construction_years": 9,
+      "capex_base_mio_eur": 3000,
+      "capex_low_mio_eur": 2400,
+      "capex_high_mio_eur": 3600,
+      "capex_with_risk_buffer_mio_eur": 4500,
       "opex_pct_capex": 4.5,
-      "annual_opex_mio_eur": 135.0,
-      "tco_60_mio_eur": 11100.0,
+      "annual_opex_mio_eur": 135,
+      "tco_60_mio_eur": 11100,
       "source_ids": [
         "src_05",
         "src_06",
         "src_14"
       ],
       "geology_advantage": "Konventionelle Referenz aus 6-streifigem Autobahnausbau und Schienenausbau; 250 m Radius, keine Tunnel.",
-      "tunnel_avoided_km": 0.0,
+      "tunnel_avoided_km": 0,
       "min_radius_used_m": 250
     }
   ],
   "calculator": {
     "reference_corridor": "P1",
     "title": "P1-Referenzkorridor Dresden – Prag (Variante A, 150 km)",
-    "length_km": 150.0,
+    "length_km": 150,
     "nodes": 2,
-    "node_cost_mio_eur": 150.0,
+    "node_cost_mio_eur": 150,
     "trucks_per_day_2026": 15500,
     "operating_days_per_year": 350,
     "capacity_coupling": {
@@ -578,34 +578,40 @@
       "edge_capacity_trucks_per_day": 5760,
       "capacity_coupling_mode": "capped_to_effective_capacity",
       "unconstrained_demand_label": "unconstrained_theoretical_demand",
-      "availability_factor": 1.0,
+      "availability_factor": 1,
       "tracks": 1,
       "derivation": "180 Container/h·Richtung × 24 h × 2 Richtungen / 1,5 TEU je LKW-Äquivalent = 5.760 LKW-Äq./Tag je Doppelspur (src_01).",
       "source_ids": [
         "src_01"
-      ]
+      ],
+      "operational_sensitivity": {
+        "availability_factor": 0.7,
+        "effective_capacity_lkw_per_day": 4032,
+        "label": "70 % Betriebsauslastung",
+        "note": "[Modellannahme] Realistische Betriebskapazität als Sensitivität: 70 % der theoretischen Obergrenze (5.760 × 0,70 = 4.032 LKW-Äq./Tag) für Wartungsfenster, Nacht-/Wochenendtäler und Weichenverluste; Default bleibt die theoretische Obergrenze 5.760."
+      }
     },
     "opex_basis": "gross_capex",
     "multi_utility_capex": {
       "status": "[Modellannahme] P0-2: Komponenten-CAPEX für PV, Batterie, Netzanschluss und Leerrohre, explizit getrennt von der Trassen-Basis; nur bei aktiver Option in grossCapex enthalten.",
-      "pv_modules_eur_per_kwp": 500.0,
-      "pv_mwp_per_km_ref": 1.0,
-      "pv_modules_eur": 75000000.0,
-      "battery_storage_eur_per_kwh": 300.0,
-      "battery_mwh_ref": 400.0,
-      "battery_storage_eur": 120000000.0,
-      "grid_connection_eur_per_km": 100000.0,
-      "grid_connection_eur": 15000000.0,
+      "pv_modules_eur_per_kwp": 500,
+      "pv_mwp_per_km_ref": 1,
+      "pv_modules_eur": 75000000,
+      "battery_storage_eur_per_kwh": 300,
+      "battery_mwh_ref": 400,
+      "battery_storage_eur": 120000000,
+      "grid_connection_eur_per_km": 100000,
+      "grid_connection_eur": 15000000,
       "fiber_conduit_eur_per_km": 33333.33,
-      "fiber_conduit_eur": 5000000.0,
+      "fiber_conduit_eur": 5000000,
       "note": "[Modellannahme] P1-Referenzwerte (150 km): 150 MWp × 500 €/kWp = 75 Mio. € PV-Module; 400 MWh × 300 €/kWh = 120 Mio. € Batteriespeicher; 15 Mio. € Netzanschluss; 5 Mio. € Leerrohre. Skalierung auf andere Korridorlängen über length_km/150."
     },
     "energy_balance_params": {
       "status": "[Modellannahme] P0-2: Bottom-up-Jahresenergiebilanz; Eigenstromdeckung ohne Zeitreihen-/Batterieprofil nur als unverified_annual_ratio ausgewiesen.",
       "traction_kwh_per_km": 3.3,
-      "auxiliary_pct": 15.0,
+      "auxiliary_pct": 15,
       "electricity_price_eur_per_kwh": 0.14,
-      "pv_yield_kwh_per_kwp_year": 950.0,
+      "pv_yield_kwh_per_kwp_year": 950,
       "self_consumption_mode": "time_resolved_pending",
       "warning": "[Modellannahme] Jahresbilanz ersetzt keine stündliche/seasonale Batterie- und Netzbezugsbetrachtung; ungesicherte Leistung bei Nacht/Saison ist nicht modelliert."
     },
@@ -619,15 +625,15 @@
     "external_cost_saved_eur_per_truck_km_status": "[Modellannahme] 0,12 EUR/LKW-km (externe Kosten); kein primärer UBA-/TREMOD-/BVWP-Nachweis hinterlegt; im MC variiert (P0-3). Partielle Screening-Rechnung, keine vollständige BVWP-CBA.",
     "rail_reference": {
       "name": "NBS Dresden–Prag / Erzgebirgsbasistunnel (Variante C)",
-      "capex_base_mio_eur": 5600.0,
-      "capex_risk_max_mio_eur": 8000.0,
-      "capex_mean_mio_eur": 6800.0,
+      "capex_base_mio_eur": 5600,
+      "capex_risk_max_mio_eur": 8000,
+      "capex_mean_mio_eur": 6800,
       "capex_range_mio_eur": [
-        5600.0,
-        8000.0
+        5600,
+        8000
       ],
       "opex_pct_capex": 4.5,
-      "tco_60_mio_eur": 20720.0,
+      "tco_60_mio_eur": 20720,
       "tco_note": "[Quelle src_04] Basisprognose 5.600 Mio. EUR; Risiko-Maximalprognose 8.000 Mio. EUR; 6.800 Mio. EUR nur arithmetisches Mittel/Sensitivitaet. TSB-TCO enthaelt Flotte 300 Mio. EUR und Re-CAPEX Jahre 20/30/40; PV-/Fiber-Erloese werden nicht von den sozialen Infrastrukturkosten abgezogen; kein Personenverkehrsnutzen der Schiene.",
       "source_ids": [
         "src_04",
@@ -696,17 +702,17 @@
     "risk_buffer_definition": "25 % auf den gesamten Basis-CAPEX inkl. Knoten (P1: 4.593,75 Mio. €).",
     "co2_price_note": "Konservativ 300 €/t (UBA MK 3.2); MK 4.0 (11.12.2026): 345 €/t bzw. 880 €/t bei 0 % PRTP als Sensitivität.",
     "realism": {
-      "rebound_pct": 10.0,
+      "rebound_pct": 10,
       "funnel_backpressure_pct": 3.36,
       "stage9_deduction_pct": 13.36,
       "construction_years": 3.5,
       "ramp_up_years": 3,
-      "note": "[Modellannahme] Ehrlicher Modus: Rebound 10 % + Trichter-/Backpressure-Abzug 3,36 % = Stufe-9-Referenzabzug 13,36 % (Peer-Review-Referenzlauf; isolierter Rebound 10 % ergibt NKI −338 Mio. €, Stufe 9 −573 Mio. €). Bauzeit 3,5 Jahre verzögert den Nutzenstrom (CAPEX konservativ zum Zeitpunkt 0); optionaler 3-jähriger Ramp-up. NKI (Mio. €) und BCR (Quotient) werden getrennt ausgewiesen."
+      "note": "[Modellannahme] Ehrlicher Modus: Rebound 10 % + Trichter-/Backpressure-Abzug 3,36 % = Stufe-9-Referenzabzug 13,36 %. Bei 70 % Wunschverlagerung bindet der Kapazitätsdeckel (5.760 LKW-Äq./Tag): Rebound (63 % Shift) und Stufe 9 (60,648 % Shift) ändern die bediente Menge nicht (Level −8.782,7 Mio. €, Delta 0). Unterhalb der Kapazität wirken sie direkt (Shift 20 %: Rebound −7.986,61 statt −7.786,97 Mio. €). Bauzeit 3,5 Jahre nominal werden als 4 diskrete S-Kurven-Jahre [0,20; 0,35; 0,30; 0,15] modelliert (CAPEX konservativ zum Zeitpunkt 0; optionaler 3-jähriger Ramp-up). NKI (Mio. €) und BCR (Quotient) werden getrennt ausgewiesen."
     },
     "fleet_and_recapex": {
       "fleet_units_base": 500,
       "fleet_unit_cost_mio_eur": 0.6,
-      "fleet_capex_mio_eur": 300.0,
+      "fleet_capex_mio_eur": 300,
       "fleet_lifespan_years": 20,
       "control_power_electronics_share_infra_capex": 0.1,
       "control_power_electronics_lifespan_years": 20,
@@ -723,15 +729,15 @@
         0.3,
         0.15
       ],
-      "debt_share_pct": 40.0,
+      "debt_share_pct": 40,
       "debt_interest_rate": 0.04,
       "debt_tenor_years": 30,
       "repayment_type": "annuity",
-      "grant_share_pct": 10.0,
-      "equity_share_pct": 35.0,
-      "subordinated_anchor_share_pct": 15.0,
+      "grant_share_pct": 10,
+      "equity_share_pct": 35,
+      "subordinated_anchor_share_pct": 15,
       "min_dscr_covenant": 1.2,
-      "lockup_dscr_threshold": 1.0,
+      "lockup_dscr_threshold": 1,
       "corporate_tax_rate": 0.3,
       "loss_carryforward": true,
       "decommissioning_reserve_pct_infra_capex": 0.15,
@@ -755,29 +761,29 @@
         "note": "Zeitscheibe statt Dauerrabatt: Die Befreiung wirkt nur im Fenster bis 2031-06-30 als Gegenwind für Zahlungsbereitschaft und Ramp-up; FCFE/DSCR und route_price_ct_per_km werden zu keinem Zeitpunkt pauschal gekürzt. Kurzfristiges Ramp-up-Risiko (Jahre 1–5) wird über Take-or-Pay, HGÜ-Pacht und Zuschüsse abgefedert; die 30–60-jährige Rendite hängt an Durchsatz, OPEX, HGÜ-Pacht und Schuldendienst."
       },
       "slot_ct_per_km": {
-        "default": 26.0,
+        "default": 26,
         "range": [
-          20.0,
-          35.0
+          20,
+          35
         ],
         "pot": "goods_pot_cash",
         "maps_to": "calculator.sliders.route_price_ct_per_km.default",
         "note": "Reiner Fahrweg-Slot an die SCE (Basis für Güter-Cashflow)."
       },
       "traction_and_control_ct_per_km": {
-        "default": 18.0,
+        "default": 18,
         "range": [
-          14.0,
-          28.0
+          14,
+          28
         ],
         "pot": "operating_energy_and_fleet",
         "note": "Traktion, Shuttle-Bereitstellung und Leit-/Sicherungsbetrieb (ohne Fahrerlohn)."
       },
       "terminal_handling_eur_per_container": {
-        "default": 35.0,
+        "default": 35,
         "range": [
-          25.0,
-          55.0
+          25,
+          55
         ],
         "pot": "terminal_operator",
         "note": "Automatisierter Umschlag am Hub; wird im All-in-Vergleich durch Korridorlänge geteilt."
@@ -789,17 +795,17 @@
           {
             "id": "spot",
             "min_share_pct": 0,
-            "slot_discount_pct": 0.0
+            "slot_discount_pct": 0
           },
           {
             "id": "anchor_commit",
             "min_share_pct": 30,
-            "slot_discount_pct": 5.0
+            "slot_discount_pct": 5
           },
           {
             "id": "multi_year_take_or_pay",
             "min_share_pct": 60,
-            "slot_discount_pct": 10.0
+            "slot_discount_pct": 10
           }
         ]
       },
@@ -807,7 +813,7 @@
         "toll_euro6_5ax_co2_class1_ct_per_km": 34.8,
         "toll_euro6_co2_class4_ct_per_km": 26.9,
         "e_truck_toll_until": "2031-06-30",
-        "e_truck_toll_ct_per_km": 0.0,
+        "e_truck_toll_ct_per_km": 0,
         "e_truck_toll_after_window_ct_per_km": null,
         "e_truck_toll_after_window_sensitivity_ct_per_km": 26.9,
         "e_truck_toll_after_window_note": "[Modellannahme] Post-Window-Satz ist politisch offen (Default null → Delta/Break-even bleiben null, postWindowTollPending=true). Sensitivität: 26,9 ct/km (CO₂-Klasse 4) oder voller Mautanker 34,8 ct/km (Klasse 1); kein separates E-Lkw-Gesamtkostenmodell.",
@@ -1469,7 +1475,7 @@
     "p1_reference_with_risk_buffer": {
       "inputs": {
         "capex_mio_per_km": 22.5,
-        "risk_buffer_pct": 25.0,
+        "risk_buffer_pct": 25,
         "shift_pct": 70,
         "co2_price_eur_per_t": 300,
         "route_price_ct_per_km": 26
@@ -1512,7 +1518,8 @@
       "price_15_payback": null,
       "price_50_payback": null,
       "shift_20_nki": -7787,
-      "shift_85_nki": -8782.7
+      "shift_85_nki": -8782.7,
+      "note": "[Modellannahme] shift_20_nki ist wegen des Kapazitätsdeckels und der eingesparten Betriebsstromkosten weniger negativ als die 70-%-Basis (BCR sinkt dennoch von 0,297 auf 0,204); shift_70 und shift_85 sind beide über der Kapazitätsgrenze von 5.760 LKW/Tag und daher identisch (cap-bound)."
     },
     "multi_utility": {
       "pv_only": {
@@ -1693,7 +1700,7 @@
       }
     },
     "honest_reference": {
-      "note": "[Modellannahme] Ehrlicher Modus: NKI (Mio. €) und BCR (Quotient) getrennt; Abzüge wirken auf den Nutzenstrom, Bauzeit 4 Jahre (S-Kurve) verzögert CAPEX, OPEX und Nutzenbeginn (OPEX erst ab Betriebsjahr 1).",
+      "note": "[Modellannahme] Ehrlicher Modus: Alle Felder sind Level-Werte (NKI in Mio. €, BCR als Quotient), keine Delta-Werte; Deltas stehen explizit in *_delta_nki_vs_gross_mio_eur. Rebound 10 % (63 % Shift) und Stufe-9-Abzug 13,36 % (60,648 % Shift) bleiben bei 70 % Wunschverlagerung oberhalb der Kapazitätsgrenze von 5.760 LKW/Tag und sind daher identisch mit gross (ΔNKI = 0). Unterhalb der Kapazität wirken die Abzüge direkt (Shift 20 %: Rebound −7.986,61 statt −7.786,97 Mio. €). construction_3_5y bezeichnet die nominale Bauzeit von 3,5 Jahren, modelliert als 4 diskrete S-Kurven-Perioden [0,20; 0,35; 0,30; 0,15] (building_periods = 4); CAPEX, OPEX und Nutzenbeginn verschieben sich entsprechend.",
       "gross_nki_mio_eur": -8782.7,
       "gross_bcr": 0.297,
       "rebound_10_nki_mio_eur": -8782.7,
@@ -1719,7 +1726,14 @@
       "gross_nki_without_external_costs": -10107.4,
       "gross_bcr_without_external_costs": 0.191,
       "combined_honest_nki_without_external_costs": -9682.1,
-      "combined_honest_bcr_without_external_costs": 0.189
+      "combined_honest_bcr_without_external_costs": 0.189,
+      "capacity_cap_binding_note": "Die Felder rebound_10_* und stage9_deduction_13_36_* sind bei 70 % Wunschverlagerung aus mathematisch nachvollziehbarem Grund identisch mit gross: 10.850 × 0,90 = 9.765 bzw. × 0,8664 = 9.400 LKW/Tag liegen weiterhin über 5.760 LKW/Tag Kapazität. Die Abzüge greifen erst unterhalb der Kapazität (Test shift_20).",
+      "rebound_10_delta_nki_vs_gross_mio_eur": 0,
+      "stage9_deduction_13_36_delta_nki_vs_gross_mio_eur": 0,
+      "construction_3_5y_nominal_years": 3.5,
+      "construction_s_curve_periods": 4,
+      "value_semantics": "level_nki_mio_eur__and_level_bcr__not_delta; delta fields are named *_delta_nki_vs_gross_mio_eur",
+      "construction_note": "construction_3_5y = nominal 3.5 years represented as 4 discrete S-curve periods (0.2/0.35/0.30/0.15); building_periods=4; OPEX starts in operating year 1."
     },
     "discounted_tco_reference": {
       "discount_rate": 0.018,
@@ -2187,7 +2201,7 @@
       "schema_version": "1.3.1",
       "uncertainty_summary_sha256": "d4b1c443de0286b0c2d6a71717fee43f4d3a7c37089e3d479e73bea0b658b664",
       "commit_sha": "1e7087c",
-      "power_umd_sha256": "3ef9b05fd8a4e0ac3ffb578cd4309a00d176b604be69e8e76c1c63d6148de38c",
+      "power_umd_sha256": "fd33d4e08b84ef3ad36c49ed60cb2095fa35300a69aad8c8604b601bd352ae6d",
       "chart_series_path": "data/chart_series.json",
       "chart_svg_dir": "assets/charts",
       "note": "Schema 1.3.1: Provenance, model_evolution-Ablation und modulation_series; check_provenance.py und check_semantic_consistency.py pruefen Schema, kanonische Stufe und Header-Gleichheit."
@@ -2200,7 +2214,7 @@
     "note": "Alle Kennzahlen sind [Modellannahme] (src_18) und im Rechner variierbar; sie sind keine Angebote oder Zusagen von Netzbetreibern, Telcos oder Kommunen. Keine personen- oder firmenbezogenen vertraulichen Angaben.",
     "pv": {
       "label": "Photovoltaik am Fahrweg (750-V-DC-Kopplung)",
-      "mwp_per_km": 1.0,
+      "mwp_per_km": 1,
       "mwp_per_km_range": [
         0.8,
         1.2
@@ -2218,13 +2232,13 @@
     "hvdc": {
       "label": "HGÜ-Stromtrasse (525 kV)",
       "voltage_kv": 525,
-      "cofinancing_mio_per_km": 2.0,
+      "cofinancing_mio_per_km": 2,
       "cofinancing_range_mio_per_km": [
-        1.0,
-        3.0
+        1,
+        3
       ],
       "length_km_example": 150,
-      "capex_reduction_mio_eur_example": 300.0,
+      "capex_reduction_mio_eur_example": 300,
       "is_welfare_resource_saving": false,
       "is_financing_transfer": true,
       "accounting_note": "[Modellannahme] P0-2: HGÜ-Kofinanzierung ist eine Finanzierungs-/Transfergröße und mindert die Finanzierungslücke, nicht automatisch die gesellschaftlichen Ressourcenkosten; OPEX basiert auf Brutto-CAPEX.",
@@ -2249,7 +2263,7 @@
         70000
       ],
       "length_km_example": 150,
-      "annual_revenue_mio_eur_example": 6.0,
+      "annual_revenue_mio_eur_example": 6,
       "description": "Zusätzliche Leerrohrverbände (Speedpipes/Dark Fiber) im Hohlkastenträger parallel zur TSB-Steuerungsfaser; baggersicheres Ultra-Low-Latency-Backbone zwischen Wirtschaftsräumen, Pacht durch Telcos/Rechenzentren.",
       "source_ids": [
         "src_18"
@@ -2280,9 +2294,9 @@
       "min_radius_used_m": 45,
       "max_gradient_pct": 10,
       "tunnel_avoided_km": {
-        "P1-B": 30.0,
-        "P2-B": 35.0,
-        "P3-B": 0.0
+        "P1-B": 30,
+        "P2-B": 35,
+        "P3-B": 0
       },
       "description": "Variante B folgt als geschwungene Kontur-Trasse tragfähigen Höhenlinien und Geländekanten, umkurrt Hochwasserzonen (z. B. Elbtal), Karst-/Störzonen, Rutschhänge und Schutzgebiete kleinräumig und vermeidet Tunnelbauwerke.",
       "source_ids": [
@@ -2307,7 +2321,7 @@
     "status": "[Modellannahme] Pilot-Baulogistik; strikt von den Regel-Kilometerkosten des Europa-Backbone getrennt.",
     "pilot_only": true,
     "regular_network_capex_untouched": true,
-    "axis_length_km": 38.0,
+    "axis_length_km": 38,
     "loop_length_km": 6.5,
     "total_length_km": 44.5,
     "werk_gleisanschluss": {
@@ -2336,7 +2350,7 @@
       "effect": "Fertigteile werden über den frisch montierten Fahrweg bzw. eine mitwachsende Bau-Shuttle-Einheit vor Kopf transportiert"
     },
     "pilot_cost_adjustment_mio_per_km_range": [
-      -2.0,
+      -2,
       -0.5
     ],
     "separation_rule": "Diese Pilotparameter dürfen ausschließlich in Baulos-0-Szenarien (0a Nordwest-Ast und 0b Südost-Ast Regensburg) verwendet werden; die Regel-Kilometerkosten (calculator.sliders.capex_mio_per_km.default = 22.5 Mio. €/km) und die Europa-Backbone-Hochrechnung bleiben unverändert.",
@@ -2349,8 +2363,8 @@
     ],
     "two_direction_expansion": true,
     "central_build_hub": "SENG_WERK",
-    "northwest_axis_length_km_0a": 38.0,
-    "southeast_axis_length_km_0b": 68.0,
+    "northwest_axis_length_km_0a": 38,
+    "southeast_axis_length_km_0b": 68,
     "southeast_length_range_km": [
       65,
       70
@@ -2407,24 +2421,24 @@
     "name": "Baulos 0 – Nukleus Bayern: Sengenthal ↔ Feucht-Loop ↔ Nürnberg/GVZ ↔ Regensburg",
     "length_km": 112.5,
     "sections_km": {
-      "axis_0a_northwest": 38.0,
+      "axis_0a_northwest": 38,
       "offline_loop_feucht": 6.5,
-      "axis_0b_southeast_regensburg": 68.0
+      "axis_0b_southeast_regensburg": 68
     },
     "nodes": 3,
-    "node_cost_mio_eur": 150.0,
+    "node_cost_mio_eur": 150,
     "capex_mio_per_km": 21.25,
     "pilot_logistics_adjustment_mio_per_km_range": [
-      -2.0,
+      -2,
       -0.5
     ],
     "pilot_logistics_adjustment_mio_per_km": -1.25,
-    "risk_buffer_pct": 25.0,
+    "risk_buffer_pct": 25,
     "trucks_per_day_2026": 8500,
     "operating_days_per_year": 350,
-    "shift_pct": 60.0,
-    "route_price_ct_per_km": 26.0,
-    "co2_price_eur_per_t": 300.0,
+    "shift_pct": 60,
+    "route_price_ct_per_km": 26,
+    "co2_price_eur_per_t": 300,
     "co2_saved_t_per_truck_km": 0.00072,
     "external_cost_saved_eur_per_truck_km": 0.12,
     "opex_pct_capex": 2.2,
@@ -2432,7 +2446,7 @@
     "discount_rate": 0.018,
     "horizon_years": 60,
     "realism": {
-      "rebound_pct": 10.0,
+      "rebound_pct": 10,
       "funnel_backpressure_pct": 3.36,
       "stage9_deduction_pct": 13.36,
       "construction_years": 3.5,
@@ -2440,9 +2454,9 @@
       "note": "[Modellannahme] Ehrlicher Modus für Baulos 0: 10 % Rebound + 3,36 % Trichter/Backpressure, 4 Baujahre S-Kurve und optionaler 3-Jahres-Ramp-up."
     },
     "multi_utility": {
-      "hgdc_cofinancing_mio_per_km": 2.0,
+      "hgdc_cofinancing_mio_per_km": 2,
       "hgdc_lease_mio_per_km_year": 0.1,
-      "pv_mwp_per_km": 1.0,
+      "pv_mwp_per_km": 1,
       "pv_full_load_hours": 950,
       "pv_value_eur_per_kwh": 0.14,
       "dark_fiber_lease_eur_per_km_year": 40000
@@ -2450,7 +2464,7 @@
     "fleet_and_recapex": {
       "fleet_units_base": 120,
       "fleet_unit_cost_mio_eur": 0.6,
-      "fleet_capex_mio_eur": 72.0,
+      "fleet_capex_mio_eur": 72,
       "fleet_lifespan_years": 20,
       "control_power_electronics_share_infra_capex": 0.1,
       "control_power_electronics_lifespan_years": 20,
@@ -2466,15 +2480,15 @@
         0.3,
         0.15
       ],
-      "debt_share_pct": 40.0,
+      "debt_share_pct": 40,
       "debt_interest_rate": 0.04,
       "debt_tenor_years": 30,
       "repayment_type": "annuity",
-      "grant_share_pct": 10.0,
-      "equity_share_pct": 35.0,
-      "subordinated_anchor_share_pct": 15.0,
+      "grant_share_pct": 10,
+      "equity_share_pct": 35,
+      "subordinated_anchor_share_pct": 15,
       "min_dscr_covenant": 1.2,
-      "lockup_dscr_threshold": 1.0,
+      "lockup_dscr_threshold": 1,
       "corporate_tax_rate": 0.3,
       "loss_carryforward": true,
       "decommissioning_reserve_pct_infra_capex": 0.15,
@@ -2491,14 +2505,14 @@
     ],
     "note": "Eigener Business Case Baulos 0 (112,5 km = 38 km 0a + 6,5 km Feucht-Loop + 68 km 0b Regensburg) mit realen A3/A6-/bayernhafen-Mengenannahmen (8.500 LKW/Tag, 60 % Verlagerung, 350 Tage), Pilot-Baulogistik-Bandbreite [-2,0; -0,5] Mio. €/km (Mittel -1,25), eigener HGÜ-Mitverlegung (2,0 Mio. €/km Kofinanzierung, 0,10 Mio. €/km/a Pacht), PV und Dark Fiber. Strikt getrennt von P1 (150 km, 15.500 LKW/Tag); alle Werte [Modellannahme].",
     "pilot_cost_adjustment_mio_per_km_range": [
-      -2.0,
+      -2,
       -0.5
     ],
     "pilot_cost_adjustment_mio_per_km": -1.25,
     "traffic_basis": {
       "trucks_per_day_2026": 8500,
       "operating_days_per_year": 350,
-      "shift_pct": 60.0,
+      "shift_pct": 60,
       "section_trucks_per_day": {
         "axis_0a_northwest_38_0_km": 3200,
         "offline_loop_feucht_6_5_km": 1300,

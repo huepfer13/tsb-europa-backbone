@@ -1,0 +1,2362 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Top-100 Speditions-Umschlagplätze & Logistik-Hubs in Europa",
+  "status": "[Modellannahme] Kuratierte Top-100-Liste mit höchstem Güterdruck, strukturiert in fünf strategische Cluster; Eingang vom Nutzer am 2026-12-27. Keine offizielle Einzelrangliste privater Speditionsterminals.",
+  "source_note": "[Modellannahme] Standorte/Koordinaten und Kapazitäten sind Planungsannahmen ohne Gewähr; Unternehmensnamen dienen der Orientierung, keine Zusage oder Beteiligung.",
+  "source_ids": [
+    "src_15"
+  ],
+  "clusters": [
+    {
+      "id": "cluster_land_de",
+      "order": 1,
+      "title_key": "europe_cluster_land_de_title",
+      "description_key": "europe_cluster_land_de_desc"
+    },
+    {
+      "id": "cluster_land_intl",
+      "order": 2,
+      "title_key": "europe_cluster_land_intl_title",
+      "description_key": "europe_cluster_land_intl_desc"
+    },
+    {
+      "id": "cluster_multimodal",
+      "order": 3,
+      "title_key": "europe_cluster_multimodal_title",
+      "description_key": "europe_cluster_multimodal_desc"
+    },
+    {
+      "id": "cluster_seaport",
+      "order": 4,
+      "title_key": "europe_cluster_seaport_title",
+      "description_key": "europe_cluster_seaport_desc"
+    },
+    {
+      "id": "cluster_aircargo",
+      "order": 5,
+      "title_key": "europe_cluster_aircargo_title",
+      "description_key": "europe_cluster_aircargo_desc"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "chap_top100_land_de",
+      "order": 8,
+      "cluster_id": "cluster_land_de",
+      "title_key": "europe_cluster_land_de_title",
+      "description_key": "europe_cluster_land_de_desc"
+    },
+    {
+      "id": "chap_top100_land_intl",
+      "order": 9,
+      "cluster_id": "cluster_land_intl",
+      "title_key": "europe_cluster_land_intl_title",
+      "description_key": "europe_cluster_land_intl_desc"
+    },
+    {
+      "id": "chap_top100_multimodal",
+      "order": 10,
+      "cluster_id": "cluster_multimodal",
+      "title_key": "europe_cluster_multimodal_title",
+      "description_key": "europe_cluster_multimodal_desc"
+    },
+    {
+      "id": "chap_top100_seaport",
+      "order": 11,
+      "cluster_id": "cluster_seaport",
+      "title_key": "europe_cluster_seaport_title",
+      "description_key": "europe_cluster_seaport_desc"
+    },
+    {
+      "id": "chap_top100_aircargo",
+      "order": 12,
+      "cluster_id": "cluster_aircargo",
+      "title_key": "europe_cluster_aircargo_title",
+      "description_key": "europe_cluster_aircargo_desc"
+    }
+  ],
+  "sites": [
+    {
+      "rank": 1,
+      "id": "TOP001",
+      "name": "Friedewald (DSV/DB Schenker SELC)",
+      "city": "Friedewald",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "DSV",
+        "DB Schenker"
+      ],
+      "coords": [
+        50.88,
+        9.87
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 2,
+      "id": "TOP002",
+      "name": "Überherrn (Dachser Eurohub)",
+      "city": "Überherrn",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "Dachser"
+      ],
+      "coords": [
+        49.27,
+        6.7
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 3,
+      "id": "TOP003",
+      "name": "Bad Salzuflen (Dachser Eurohub OWL)",
+      "city": "Bad Salzuflen",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "Dachser"
+      ],
+      "coords": [
+        52.09,
+        8.74
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 4,
+      "id": "TOP004",
+      "name": "Memmingen (Dachser Logistikzentrum Allgäu)",
+      "city": "Memmingen",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "Dachser"
+      ],
+      "coords": [
+        47.987,
+        10.181
+      ],
+      "linked_hub_id": "SPD_MEMMINGEN",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 5,
+      "id": "TOP005",
+      "name": "Erlensee (DHL Freight Hub)",
+      "city": "Erlensee",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "DHL Group",
+        "Dachser"
+      ],
+      "coords": [
+        50.135,
+        8.995
+      ],
+      "linked_hub_id": "SPD_ERLENSEE",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 6,
+      "id": "TOP006",
+      "name": "Niederaula (Emons / IDS Zentralhub)",
+      "city": "Niederaula",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "Emons",
+        "IDS"
+      ],
+      "coords": [
+        50.8,
+        9.6
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 7,
+      "id": "TOP007",
+      "name": "Neuenstein (CargoLine Zentralhub / Geis)",
+      "city": "Neuenstein",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "CargoLine",
+        "Geis",
+        "GLS"
+      ],
+      "coords": [
+        50.916,
+        9.583
+      ],
+      "linked_hub_id": "SPD_NEUENSTEIN_GLS",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 8,
+      "id": "TOP008",
+      "name": "Hattenbach (System Alliance / Online Systemlogistik Hub)",
+      "city": "Hattenbach",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "System Alliance",
+        "Online Systemlogistik"
+      ],
+      "coords": [
+        50.8,
+        9.65
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 9,
+      "id": "TOP009",
+      "name": "Korntal-Münchingen (Dachser / Kühne+Nagel Stuttgart)",
+      "city": "Korntal-Münchingen",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "Dachser",
+        "Kühne+Nagel"
+      ],
+      "coords": [
+        48.83,
+        9.12
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 10,
+      "id": "TOP010",
+      "name": "Hörsching (DSV/DB Schenker & Gebrüder Weiss)",
+      "city": "Hörsching",
+      "country": "AT",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "DSV",
+        "DB Schenker",
+        "Gebrüder Weiss"
+      ],
+      "coords": [
+        48.22,
+        14.18
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 11,
+      "id": "TOP011",
+      "name": "Langenhagen/Hannover (DSV/DB Schenker, DHL, Dachser)",
+      "city": "Langenhagen",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "DSV",
+        "DB Schenker",
+        "DHL Group",
+        "Dachser"
+      ],
+      "coords": [
+        52.43,
+        9.73
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 12,
+      "id": "TOP012",
+      "name": "Unna / Dortmund (DHL Freight, Dachser, Rhenus)",
+      "city": "Unna",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "DHL Group",
+        "Dachser",
+        "Rhenus"
+      ],
+      "coords": [
+        51.54,
+        7.69
+      ],
+      "linked_hub_id": "SPD_DORTMUND_RHENUS",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 13,
+      "id": "TOP013",
+      "name": "Neufahrn bei Freising (Dachser / DSV München)",
+      "city": "Neufahrn",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "Dachser",
+        "DSV"
+      ],
+      "coords": [
+        48.32,
+        11.66
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 14,
+      "id": "TOP014",
+      "name": "Malsch bei Karlsruhe (DSV/DB Schenker / Dachser)",
+      "city": "Malsch",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "DSV",
+        "DB Schenker",
+        "Dachser"
+      ],
+      "coords": [
+        48.93,
+        8.46
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 15,
+      "id": "TOP015",
+      "name": "Erfurt / Apfelstädt (DSV/DB Schenker, DHL, Emons)",
+      "city": "Erfurt/Apfelstädt",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "DSV",
+        "DB Schenker",
+        "DHL Group",
+        "Emons"
+      ],
+      "coords": [
+        50.9,
+        10.89
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 16,
+      "id": "TOP016",
+      "name": "Schönefeld / Großbeeren (Süd-Hub Berlin)",
+      "city": "Großbeeren",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "Systemspeditionen"
+      ],
+      "coords": [
+        52.362,
+        13.307
+      ],
+      "linked_hub_id": "BER",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 17,
+      "id": "TOP017",
+      "name": "Langenau bei Ulm (Dachser / DSV)",
+      "city": "Langenau",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "Dachser",
+        "DSV"
+      ],
+      "coords": [
+        48.5,
+        10.12
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 18,
+      "id": "TOP018",
+      "name": "Radeburg bei Dresden (Dachser / DHL)",
+      "city": "Radeburg",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "Dachser",
+        "DHL Group"
+      ],
+      "coords": [
+        51.16,
+        13.73
+      ],
+      "linked_hub_id": "DRS",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 19,
+      "id": "TOP019",
+      "name": "Feucht / Nürnberg (Dachser, Geis, DSV)",
+      "city": "Feucht/Nürnberg",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "Dachser",
+        "Geis",
+        "DSV"
+      ],
+      "coords": [
+        49.386,
+        11.115
+      ],
+      "linked_hub_id": "NUE",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 20,
+      "id": "TOP020",
+      "name": "Koblenz / Polch (DSV/DB Schenker / Dachser)",
+      "city": "Polch",
+      "country": "DE",
+      "cluster": "cluster_land_de",
+      "cluster_chapter": "chap_top100_land_de",
+      "operators": [
+        "DSV",
+        "DB Schenker",
+        "Dachser"
+      ],
+      "coords": [
+        50.3,
+        7.31
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 21,
+      "id": "TOP021",
+      "name": "Bornem (DHL Freight Super-Hub)",
+      "city": "Bornem",
+      "country": "BE",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DHL Group"
+      ],
+      "coords": [
+        51.1,
+        4.24
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 22,
+      "id": "TOP022",
+      "name": "Willebroek (DSV / Kühne+Nagel / Dachser)",
+      "city": "Willebroek",
+      "country": "BE",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "Kühne+Nagel",
+        "Dachser"
+      ],
+      "coords": [
+        51.06,
+        4.37
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 23,
+      "id": "TOP023",
+      "name": "Venlo (DSV, DHL, Kühne+Nagel, Seacon)",
+      "city": "Venlo",
+      "country": "NL",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "DHL Group",
+        "Kühne+Nagel",
+        "Seacon"
+      ],
+      "coords": [
+        51.37,
+        6.17
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 24,
+      "id": "TOP024",
+      "name": "Tilburg (DSV / Rhenus / DB Schenker)",
+      "city": "Tilburg",
+      "country": "NL",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "Rhenus",
+        "DB Schenker"
+      ],
+      "coords": [
+        51.56,
+        5.09
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 25,
+      "id": "TOP025",
+      "name": "Eindhoven (DHL / DSV)",
+      "city": "Eindhoven",
+      "country": "NL",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DHL Group",
+        "DSV"
+      ],
+      "coords": [
+        51.44,
+        5.48
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 26,
+      "id": "TOP026",
+      "name": "Combles-en-Barrois / Metz (Dachser / Geodis)",
+      "city": "Metz",
+      "country": "FR",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "Dachser",
+        "Geodis"
+      ],
+      "coords": [
+        48.8,
+        5.2
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 27,
+      "id": "TOP027",
+      "name": "Saran / Orléans (Geodis / DSV)",
+      "city": "Orléans",
+      "country": "FR",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "Geodis",
+        "DSV"
+      ],
+      "coords": [
+        47.95,
+        1.88
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 28,
+      "id": "TOP028",
+      "name": "Saint-Priest / Lyon (Dachser, Geodis, DSV)",
+      "city": "Lyon",
+      "country": "FR",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "Dachser",
+        "Geodis",
+        "DSV"
+      ],
+      "coords": [
+        45.7,
+        4.94
+      ],
+      "linked_hub_id": "LYS",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 29,
+      "id": "TOP029",
+      "name": "Garonor / Aulnay-sous-Bois (Paris Nord)",
+      "city": "Paris Nord",
+      "country": "FR",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DHL Group",
+        "DSV",
+        "Geodis"
+      ],
+      "coords": [
+        48.93,
+        2.5
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 30,
+      "id": "TOP030",
+      "name": "Gennevilliers (Paris – Multimodaler Speditionshub)",
+      "city": "Gennevilliers",
+      "country": "FR",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "Multimodal"
+      ],
+      "coords": [
+        48.94,
+        2.285
+      ],
+      "linked_hub_id": "PAR",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 31,
+      "id": "TOP031",
+      "name": "Stryków / Łódź (Zentralhub DSV, DHL, Raben, Dachser)",
+      "city": "Stryków",
+      "country": "PL",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "DHL Group",
+        "Raben Group",
+        "Dachser"
+      ],
+      "coords": [
+        51.9,
+        19.6
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 32,
+      "id": "TOP032",
+      "name": "Gądki / Posen (Raben / DSV / Dachser)",
+      "city": "Gądki",
+      "country": "PL",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "Raben Group",
+        "DSV",
+        "Dachser"
+      ],
+      "coords": [
+        52.32,
+        17.0
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 33,
+      "id": "TOP033",
+      "name": "Błonie / Warschau (DSV, DHL, Kühne+Nagel)",
+      "city": "Błonie",
+      "country": "PL",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "DHL Group",
+        "Kühne+Nagel"
+      ],
+      "coords": [
+        52.2,
+        20.62
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 34,
+      "id": "TOP034",
+      "name": "Jažlovice / Prag (DSV, DHL, Dachser)",
+      "city": "Prag",
+      "country": "CZ",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "DHL Group",
+        "Dachser"
+      ],
+      "coords": [
+        49.98,
+        14.6
+      ],
+      "linked_hub_id": "PRG",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 35,
+      "id": "TOP035",
+      "name": "Győr / Biatorbágy (DSV, DHL, Gebrüder Weiss)",
+      "city": "Győr",
+      "country": "HU",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "DHL Group",
+        "Gebrüder Weiss"
+      ],
+      "coords": [
+        47.687,
+        17.635
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 36,
+      "id": "TOP036",
+      "name": "Bratislava / Senec (DSV, Dachser, Kühne+Nagel)",
+      "city": "Senec",
+      "country": "SK",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "Dachser",
+        "Kühne+Nagel"
+      ],
+      "coords": [
+        48.22,
+        17.4
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 37,
+      "id": "TOP037",
+      "name": "Jönköping (DSV, DHL, PostNord)",
+      "city": "Jönköping",
+      "country": "SE",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "DHL Group",
+        "PostNord"
+      ],
+      "coords": [
+        57.78,
+        14.16
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 38,
+      "id": "TOP038",
+      "name": "Horsens / Kolding (DSV Haupt-Hub)",
+      "city": "Horsens/Kolding",
+      "country": "DK",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV"
+      ],
+      "coords": [
+        55.7,
+        9.7
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 39,
+      "id": "TOP039",
+      "name": "Zaragoza (Plaza Logística: DHL, DSV, Dachser)",
+      "city": "Zaragoza",
+      "country": "ES",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DHL Group",
+        "DSV",
+        "Dachser"
+      ],
+      "coords": [
+        41.655,
+        -0.877
+      ],
+      "linked_hub_id": "ZAZ",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 40,
+      "id": "TOP040",
+      "name": "Coslada / Madrid (Dachser, DSV, DHL)",
+      "city": "Madrid",
+      "country": "ES",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "Dachser",
+        "DSV",
+        "DHL Group"
+      ],
+      "coords": [
+        40.406,
+        -3.588
+      ],
+      "linked_hub_id": "MAD",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 41,
+      "id": "TOP041",
+      "name": "Martorell / Barcelona (DSV, Dachser, Kühne+Nagel)",
+      "city": "Martorell",
+      "country": "ES",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "Dachser",
+        "Kühne+Nagel"
+      ],
+      "coords": [
+        41.47,
+        1.93
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 42,
+      "id": "TOP042",
+      "name": "Piacenza (DSV, DHL, Dachser, Kühne+Nagel)",
+      "city": "Piacenza",
+      "country": "IT",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "DHL Group",
+        "Dachser",
+        "Kühne+Nagel"
+      ],
+      "coords": [
+        45.05,
+        9.69
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 43,
+      "id": "TOP043",
+      "name": "Bologna Interporto (Zentralhub Nord-/Süd-Achse)",
+      "city": "Bologna",
+      "country": "IT",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "Interporto"
+      ],
+      "coords": [
+        44.53,
+        11.38
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 44,
+      "id": "TOP044",
+      "name": "Verona Quadrante Europa (Alpen-Transit-Knoten)",
+      "city": "Verona",
+      "country": "IT",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "Quadrante Europa"
+      ],
+      "coords": [
+        45.415,
+        10.945
+      ],
+      "linked_hub_id": "VRN",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 45,
+      "id": "TOP045",
+      "name": "Pratteln / Basel (DSV, Kühne+Nagel, Planzer)",
+      "city": "Basel",
+      "country": "CH",
+      "cluster": "cluster_land_intl",
+      "cluster_chapter": "chap_top100_land_intl",
+      "operators": [
+        "DSV",
+        "Kühne+Nagel",
+        "Planzer"
+      ],
+      "coords": [
+        47.52,
+        7.69
+      ],
+      "linked_hub_id": "BSL",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 46,
+      "id": "TOP046",
+      "name": "Duisburg (Logport I–VI)",
+      "city": "Duisburg",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "duisport",
+        "KV"
+      ],
+      "coords": [
+        51.404,
+        6.723
+      ],
+      "linked_hub_id": "DUI",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 47,
+      "id": "TOP047",
+      "name": "Köln-Eifeltor (DUSS-Bahnterminal)",
+      "city": "Köln",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "DUSS"
+      ],
+      "coords": [
+        50.94,
+        6.94
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 48,
+      "id": "TOP048",
+      "name": "Hamburg-Billwerder (KV-Terminal)",
+      "city": "Hamburg",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "KV"
+      ],
+      "coords": [
+        53.49,
+        10.06
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 49,
+      "id": "TOP049",
+      "name": "München-Riem (Alpen-Transit)",
+      "city": "München",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "DUSS"
+      ],
+      "coords": [
+        48.148,
+        11.685
+      ],
+      "linked_hub_id": "MUC",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 50,
+      "id": "TOP050",
+      "name": "Kornwestheim (Stuttgart)",
+      "city": "Stuttgart",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "DUSS"
+      ],
+      "coords": [
+        48.859,
+        9.185
+      ],
+      "linked_hub_id": "STR",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 51,
+      "id": "TOP051",
+      "name": "Ludwigshafen (KTL)",
+      "city": "Ludwigshafen",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "KTL"
+      ],
+      "coords": [
+        49.48,
+        8.44
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 52,
+      "id": "TOP052",
+      "name": "Herne / Wanne-Eickel (Ruhrgebiets-Drehscheibe)",
+      "city": "Herne",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "DSV",
+        "Rhenus"
+      ],
+      "coords": [
+        51.53,
+        7.16
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 53,
+      "id": "TOP053",
+      "name": "Lehrte (MegaHub Hannover)",
+      "city": "Lehrte",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "MegaHub"
+      ],
+      "coords": [
+        52.374,
+        9.976
+      ],
+      "linked_hub_id": "HAJ",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 54,
+      "id": "TOP054",
+      "name": "Leipzig-Wahren (KV-Knoten Mitteldeutschland)",
+      "city": "Leipzig",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "KV"
+      ],
+      "coords": [
+        51.365,
+        12.3
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 55,
+      "id": "TOP055",
+      "name": "Nürnberg Hafen (TriCon)",
+      "city": "Nürnberg",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "TriCon"
+      ],
+      "coords": [
+        49.386,
+        11.115
+      ],
+      "linked_hub_id": "NUE",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 56,
+      "id": "TOP056",
+      "name": "Bremen GVZ",
+      "city": "Bremen",
+      "country": "DE",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "GVZ"
+      ],
+      "coords": [
+        53.07,
+        8.8
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 57,
+      "id": "TOP057",
+      "name": "Wien Süd (Inzersdorf)",
+      "city": "Wien",
+      "country": "AT",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "WienCont"
+      ],
+      "coords": [
+        48.165,
+        16.475
+      ],
+      "linked_hub_id": "VIE",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 58,
+      "id": "TOP058",
+      "name": "Wels (DSV, Gebrüder Weiss)",
+      "city": "Wels",
+      "country": "AT",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "DSV",
+        "Gebrüder Weiss"
+      ],
+      "coords": [
+        48.16,
+        14.03
+      ],
+      "linked_hub_id": "SPD_WELS_GW",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 59,
+      "id": "TOP059",
+      "name": "Graz Süd (Werndorf)",
+      "city": "Graz",
+      "country": "AT",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "KV"
+      ],
+      "coords": [
+        46.93,
+        15.5
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 60,
+      "id": "TOP060",
+      "name": "Novara (CIM)",
+      "city": "Novara",
+      "country": "IT",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "CIM"
+      ],
+      "coords": [
+        45.45,
+        8.62
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 61,
+      "id": "TOP061",
+      "name": "Mailand-Melzo",
+      "city": "Mailand",
+      "country": "IT",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "Contship"
+      ],
+      "coords": [
+        45.502,
+        9.423
+      ],
+      "linked_hub_id": "MIL",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 62,
+      "id": "TOP062",
+      "name": "Busto Arsizio",
+      "city": "Busto Arsizio",
+      "country": "IT",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "Hupac"
+      ],
+      "coords": [
+        45.61,
+        8.85
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 63,
+      "id": "TOP063",
+      "name": "Aarau / Dietikon",
+      "city": "Aarau/Dietikon",
+      "country": "CH",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "Planzer",
+        "Galliker"
+      ],
+      "coords": [
+        47.39,
+        8.05
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 64,
+      "id": "TOP064",
+      "name": "Geleen (Chemelot)",
+      "city": "Geleen",
+      "country": "NL",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "Chemelot"
+      ],
+      "coords": [
+        50.97,
+        5.8
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 65,
+      "id": "TOP065",
+      "name": "Mouscron / Lille (Dourges)",
+      "city": "Dourges",
+      "country": "FR",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "Delta 3"
+      ],
+      "coords": [
+        50.43,
+        3.0
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 66,
+      "id": "TOP066",
+      "name": "Vénissieux (Lyon)",
+      "city": "Lyon",
+      "country": "FR",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "KV"
+      ],
+      "coords": [
+        45.716,
+        4.89
+      ],
+      "linked_hub_id": "LYS",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 67,
+      "id": "TOP067",
+      "name": "Bettembourg (Eurohub Sud)",
+      "city": "Bettembourg",
+      "country": "LU",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "Eurohub"
+      ],
+      "coords": [
+        49.515,
+        6.103
+      ],
+      "linked_hub_id": "LUX",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 68,
+      "id": "TOP068",
+      "name": "Małaszewicze",
+      "city": "Małaszewicze",
+      "country": "PL",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "Breitspur/Normalspur"
+      ],
+      "coords": [
+        52.03,
+        23.53
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 69,
+      "id": "TOP069",
+      "name": "Curtici",
+      "city": "Curtici",
+      "country": "RO",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "Rail-Road-Terminal"
+      ],
+      "coords": [
+        46.35,
+        21.31
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 70,
+      "id": "TOP070",
+      "name": "Halkali (Istanbul)",
+      "city": "Istanbul",
+      "country": "TR",
+      "cluster": "cluster_multimodal",
+      "cluster_chapter": "chap_top100_multimodal",
+      "operators": [
+        "Türkei-Landverkehr"
+      ],
+      "coords": [
+        41.047,
+        28.784
+      ],
+      "linked_hub_id": "IST",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 71,
+      "id": "TOP071",
+      "name": "Rotterdam (Maasvlakte I & II)",
+      "city": "Rotterdam",
+      "country": "NL",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        51.957,
+        4.02
+      ],
+      "linked_hub_id": "RTM",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 72,
+      "id": "TOP072",
+      "name": "Antwerpen-Brügge",
+      "city": "Antwerpen",
+      "country": "BE",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        51.287,
+        4.267
+      ],
+      "linked_hub_id": "ANR",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 73,
+      "id": "TOP073",
+      "name": "Hamburg (Altenwerder / Burchardkai)",
+      "city": "Hamburg",
+      "country": "DE",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        53.524,
+        9.935
+      ],
+      "linked_hub_id": "HAM",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 74,
+      "id": "TOP074",
+      "name": "Valencia",
+      "city": "Valencia",
+      "country": "ES",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        39.448,
+        -0.315
+      ],
+      "linked_hub_id": "VLC",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 75,
+      "id": "TOP075",
+      "name": "Piräus",
+      "city": "Piräus",
+      "country": "GR",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        37.96,
+        23.595
+      ],
+      "linked_hub_id": "PIR",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 76,
+      "id": "TOP076",
+      "name": "Bremerhaven",
+      "city": "Bremerhaven",
+      "country": "DE",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        53.54,
+        8.58
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 77,
+      "id": "TOP077",
+      "name": "Algeciras",
+      "city": "Algeciras",
+      "country": "ES",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        36.131,
+        -5.435
+      ],
+      "linked_hub_id": "ALG",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 78,
+      "id": "TOP078",
+      "name": "Barcelona",
+      "city": "Barcelona",
+      "country": "ES",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        41.325,
+        2.155
+      ],
+      "linked_hub_id": "BCN",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 79,
+      "id": "TOP079",
+      "name": "Le Havre (Haropa)",
+      "city": "Le Havre",
+      "country": "FR",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        49.493,
+        0.108
+      ],
+      "linked_hub_id": "LEH",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 80,
+      "id": "TOP080",
+      "name": "Felixstowe",
+      "city": "Felixstowe",
+      "country": "UK",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        51.96,
+        1.351
+      ],
+      "linked_hub_id": "FXT",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 81,
+      "id": "TOP081",
+      "name": "Genua",
+      "city": "Genua",
+      "country": "IT",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        44.426,
+        8.789
+      ],
+      "linked_hub_id": "GOA",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 82,
+      "id": "TOP082",
+      "name": "Triest",
+      "city": "Triest",
+      "country": "IT",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        45.636,
+        13.76
+      ],
+      "linked_hub_id": "TRS",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 83,
+      "id": "TOP083",
+      "name": "Danzig (Baltic Hub)",
+      "city": "Danzig",
+      "country": "PL",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        54.396,
+        18.705
+      ],
+      "linked_hub_id": "GDN",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 84,
+      "id": "TOP084",
+      "name": "Koper",
+      "city": "Koper",
+      "country": "SI",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        45.549,
+        13.73
+      ],
+      "linked_hub_id": "KOP",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 85,
+      "id": "TOP085",
+      "name": "Göteborg",
+      "city": "Göteborg",
+      "country": "SE",
+      "cluster": "cluster_seaport",
+      "cluster_chapter": "chap_top100_seaport",
+      "operators": [
+        "Seehafen"
+      ],
+      "coords": [
+        57.7089,
+        11.9746
+      ],
+      "linked_hub_id": "GOT",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 86,
+      "id": "TOP086",
+      "name": "Frankfurt am Main (FRA Cargo City Süd/Nord)",
+      "city": "Frankfurt",
+      "country": "DE",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "DHL Group",
+        "Kühne+Nagel",
+        "DSV",
+        "Lufthansa Cargo"
+      ],
+      "coords": [
+        50.053,
+        8.57
+      ],
+      "linked_hub_id": "SPD_FRANKFURT_KN",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 87,
+      "id": "TOP087",
+      "name": "Leipzig/Halle (LEJ)",
+      "city": "Leipzig/Halle",
+      "country": "DE",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "DHL Group"
+      ],
+      "coords": [
+        51.424,
+        12.236
+      ],
+      "linked_hub_id": "SPD_LEIPZIG_DHL",
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 88,
+      "id": "TOP088",
+      "name": "Paris-Charles de Gaulle (CDG)",
+      "city": "Paris CDG",
+      "country": "FR",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "FedEx",
+        "Air France Cargo"
+      ],
+      "coords": [
+        49.01,
+        2.55
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 89,
+      "id": "TOP089",
+      "name": "Amsterdam Schiphol (AMS)",
+      "city": "Amsterdam",
+      "country": "NL",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Luftfracht"
+      ],
+      "coords": [
+        52.31,
+        4.76
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 90,
+      "id": "TOP090",
+      "name": "Lüttich (LGG)",
+      "city": "Lüttich",
+      "country": "BE",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Frachtflug",
+        "E-Commerce"
+      ],
+      "coords": [
+        50.64,
+        5.44
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 91,
+      "id": "TOP091",
+      "name": "Köln/Bonn (CGN)",
+      "city": "Köln/Bonn",
+      "country": "DE",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "UPS",
+        "Fracht"
+      ],
+      "coords": [
+        50.86,
+        7.14
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 92,
+      "id": "TOP092",
+      "name": "London Heathrow (LHR)",
+      "city": "London",
+      "country": "UK",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Luftfracht"
+      ],
+      "coords": [
+        51.47,
+        -0.45
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 93,
+      "id": "TOP093",
+      "name": "East Midlands (EMA)",
+      "city": "East Midlands",
+      "country": "UK",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Express",
+        "Fracht"
+      ],
+      "coords": [
+        52.83,
+        -1.33
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 94,
+      "id": "TOP094",
+      "name": "Luxemburg-Findel (LUX)",
+      "city": "Luxemburg",
+      "country": "LU",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Cargolux",
+        "Pharma",
+        "Schwergut"
+      ],
+      "coords": [
+        49.62,
+        6.21
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 95,
+      "id": "TOP095",
+      "name": "Mailand-Malpensa (MXP)",
+      "city": "Mailand",
+      "country": "IT",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Luftfracht"
+      ],
+      "coords": [
+        45.63,
+        8.72
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 96,
+      "id": "TOP096",
+      "name": "Madrid-Barajas (MAD)",
+      "city": "Madrid",
+      "country": "ES",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Luftfracht",
+        "Lateinamerika"
+      ],
+      "coords": [
+        40.47,
+        -3.57
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 97,
+      "id": "TOP097",
+      "name": "Brüssel-Zaventem (BRU)",
+      "city": "Brüssel",
+      "country": "BE",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Pharma-Luftfracht"
+      ],
+      "coords": [
+        50.9,
+        4.48
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 98,
+      "id": "TOP098",
+      "name": "Wien-Schwechat (VIE)",
+      "city": "Wien",
+      "country": "AT",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Luftfracht Osteuropa"
+      ],
+      "coords": [
+        48.11,
+        16.57
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 99,
+      "id": "TOP099",
+      "name": "Zürich (ZRH)",
+      "city": "Zürich",
+      "country": "CH",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Pharma",
+        "Uhren",
+        "Finanzen"
+      ],
+      "coords": [
+        47.46,
+        8.55
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    },
+    {
+      "rank": 100,
+      "id": "TOP100",
+      "name": "Kopenhagen (CPH)",
+      "city": "Kopenhagen",
+      "country": "DK",
+      "cluster": "cluster_aircargo",
+      "cluster_chapter": "chap_top100_aircargo",
+      "operators": [
+        "Luftfracht Skandinavien"
+      ],
+      "coords": [
+        55.62,
+        12.65
+      ],
+      "linked_hub_id": null,
+      "source_note": "[Modellannahme] Vom Nutzer bereitgestellte Kuratierung 2026-12-27; kein offizielles Ranking, Unternehmenszuordnungen ohne Gewähr.",
+      "source_ids": [
+        "src_15"
+      ],
+      "curated_model_assumption": true
+    }
+  ]
+}

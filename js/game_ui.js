@@ -2,7 +2,7 @@ import {
   ROUNDS, configureGame, createInitialState, step, undo, replayPath,
   adviseOptions, serializePath, parsePath, forkBranch
 } from './game_engine.mjs';
-import { createInitialCampaignState, startCampaignProject, stepQuarter, advanceQuarters, buybackPillars, getBuybackOptions } from './game_campaign.mjs';
+import { createInitialCampaignState, startCampaignProject, stepQuarter, advanceQuarters, buybackPillars, getBuybackOptions, setCampaignTariff, setProjectBuildMode, setProjectFinancingMix, setCampaignDynamicWorld, resolveCampaignEvent } from './game_campaign.mjs';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const params = new URLSearchParams(window.location.search);
@@ -14,12 +14,17 @@ let paretoData = null;
 let state = null;
 let runA = null;
 let runB = null;
-let assistOn = true;
+let assistOn = false;
 let replaying = false;
 const SAVED_KEY = 'tsbGameRuns.v1';
 let savedRuns = [];
 let campaignData = null;
 let campaignState = null;
+let calibrationSurrogate = null;
+let campaignEventsData = null;
+let worldData = null;
+let europeSelected = new Set();
+let europeChapter = 'all';
 let activeMode = 'campaign';
 
 function fmt(v, digits = 1) {
@@ -391,6 +396,33 @@ function renderCampaignCockpit() {
   setCampaignText('campaignSupportSub', t(supportKey, ''));
   setCampaignCardTone('campaignCardSupport', supportTone);
   setCampaignBar('campaignSupportBar', support);
+
+  const co2 = Number(m.co2_net_mio_t_per_year || 0);
+  const co2Goal = campaignData.co2_goal || {};
+  const co2TargetYear = Number(co2Goal.target_year) || 2050;
+  const co2Max = Number.isFinite(Number(co2Goal.neutral_max_mio_t_per_year)) ? Number(co2Goal.neutral_max_mio_t_per_year) : 0;
+  const co2GoalData = campaignData.co2_goal || {};
+  const initialCo2 = Number.isFinite(Number(co2GoalData.baseline_corridor_trucks_per_day))
+    ? (Number(co2GoalData.baseline_corridor_trucks_per_day) * Number(co2GoalData.assumed_truck_km_per_day || 0) *
+      Number(co2GoalData.co2_factor_t_per_truck_km || 0) * Number(co2GoalData.operating_days || 0)) / 1e6
+    : Number(campaignData.initial && campaignData.initial.co2_net_mio_t_per_year);
+  const co2Neutral = co2 <= co2Max;
+  const co2Tone = co2Neutral ? 'good' : (co2 <= Math.max(0, initialCo2 * 0.35) ? 'mid' : 'bad');
+  setCampaignText('campaignCo2Value', `${fmt(co2, 2)} Mio. t CO₂/Jahr`);
+  if (co2Neutral) {
+    setCampaignText('campaignCo2Sub', fillTemplate('campaign_cockpit_co2_sub_neutral', 'CO₂-neutral {year} erreicht (≤ 0)', { year: co2TargetYear }));
+  } else {
+    setCampaignText('campaignCo2Sub', fillTemplate(
+      'campaign_cockpit_co2_sub_positive',
+      'Noch {value} Mio. t/Jahr über dem Ziel {year}',
+      { value: fmt(Math.max(0, co2 - co2Max), 2), year: co2TargetYear }
+    ));
+  }
+  setCampaignCardTone('campaignCardCo2', co2Tone);
+  const co2Progress = Number.isFinite(initialCo2) && initialCo2 > 0
+    ? Math.max(0, Math.min(100, ((initialCo2 - co2) / initialCo2) * 100))
+    : (co2Neutral ? 100 : 0);
+  setCampaignBar('campaignCo2Bar', co2Progress);
 }
 
 function renderCampaignQuarterPanel() {
@@ -417,28 +449,36 @@ function renderCampaignQuarterPanel() {
   setCampaignText('campaignInflowValue', formatMio(flows.total_inflow_mio || 0, 1));
   setCampaignText('campaignInflowBreakdown', fillTemplate(
     'campaign_cash_inflow_breakdown',
-    'Eigene Einnahmen: {own} Mio. € · Förderung (Staat/EU): {funding} Mio. €',
-    { own: fmt(flows.own_revenue_mio || 0, 1), funding: fmt(flows.funding_mio || 0, 1) }
+    'Eigene Einnahmen: {own} Mio. € · Förderung (Staat/EU): {funding} Mio. € · Bürger-SCE: {sce} Mio. € · Kredit: {credit} Mio. €',
+    {
+      own: fmt(flows.own_revenue_mio || 0, 1),
+      funding: fmt(flows.funding_mio || 0, 1),
+      sce: fmt(flows.sce_financing_mio || 0, 1),
+      credit: fmt(flows.credit_financing_mio || 0, 1)
+    }
   ));
   const stakeholderOutflow = (flows.stakeholder_landowners_mio || 0)
     + (flows.stakeholder_investors_mio || 0) + (flows.stakeholder_municipalities_mio || 0);
   setCampaignText('campaignOutflowValue', formatMio(flows.total_outflow_mio || 0, 1));
   setCampaignText('campaignOutflowBreakdown', fillTemplate(
     'campaign_cash_outflow_breakdown',
-    'Baukosten: {construction} Mio. € · Betrieb: {opex} Mio. € · Pacht/Ausschüttung: {stakeholders} Mio. €',
+    'Baukosten: {construction} Mio. € · Betrieb: {opex} Mio. € · Lebenszyklus-Rücklage: {reserve} Mio. € · Pacht/Ausschüttung: {stakeholders} Mio. €',
     {
       construction: fmt(flows.construction_cost_mio || 0, 1),
       opex: fmt(flows.operating_opex_mio || 0, 1),
+      reserve: fmt(flows.lifecycle_reserve_mio || 0, 2),
       stakeholders: fmt(stakeholderOutflow, 1)
     }
   ));
   const cumOwn = cumulative.own_revenue_mio || 0;
   const cumFunding = cumulative.funding_mio || 0;
-  setCampaignText('campaignCumulativeValue', formatMio(cumOwn + cumFunding, 1));
+  const cumSce = cumulative.sce_financing_mio || 0;
+  const cumCredit = cumulative.credit_financing_mio || 0;
+  setCampaignText('campaignCumulativeValue', formatMio(cumOwn + cumFunding + cumSce + cumCredit, 1));
   setCampaignText('campaignCumulativeBreakdown', fillTemplate(
     'campaign_cash_cumulative_breakdown',
-    'Bisher aus Einnahmen finanziert: {own} Mio. € · Bisher aus Förderung: {funding} Mio. €',
-    { own: fmt(cumOwn, 1), funding: fmt(cumFunding, 1) }
+    'Bisher aus Einnahmen finanziert: {own} Mio. € · Bisher aus Förderung: {funding} Mio. € · SCE/Kredit: {other} Mio. €',
+    { own: fmt(cumOwn, 1), funding: fmt(cumFunding, 1), other: fmt(cumSce + cumCredit, 1) }
   ));
 
   const curTotal = campaignState.stakeholder_income_total_mio || 0;
@@ -458,7 +498,7 @@ function renderCampaignQuarterPanel() {
     }
   ));
   const sceActive = campaignState.completed_ids.includes('upgrade_525kv_sce');
-  if (sceActive) {
+  if (sceActive || (campaignState.stakeholder_income_investors_mio || 0) > 0) {
     setCampaignText('campaignStakeholderInvestors', fillTemplate(
       'campaign_stakeholder_investors',
       'Bürger-Einleger: {quarter} Mio. €/Q · kumuliert {cumulative} Mio. €',
@@ -484,10 +524,11 @@ function renderCampaignQuarterPanel() {
     warning.hidden = !campaignState.liquidity_warning;
     warning.textContent = campaignState.liquidity_warning ? t('campaign_event_liquidity_text', '') : '';
   }
+  const pendingEvent = !!(campaignState.events && campaignState.events.pending);
   const nextBtn = document.getElementById('campaignNextQuarter');
-  if (nextBtn) nextBtn.disabled = campaignState.timeline_complete;
+  if (nextBtn) nextBtn.disabled = campaignState.timeline_complete || pendingEvent;
   const yearBtn = document.getElementById('campaignNextYear');
-  if (yearBtn) yearBtn.disabled = campaignState.timeline_complete;
+  if (yearBtn) yearBtn.disabled = campaignState.timeline_complete || pendingEvent;
 }
 
 function renderCampaignActiveBuilds() {
@@ -532,6 +573,56 @@ function renderCampaignActiveBuilds() {
     bar.appendChild(fill);
     item.appendChild(top);
     item.appendChild(bar);
+    const controls = document.createElement('div');
+    controls.className = 'campaign-build-controls';
+    const paceRow = document.createElement('div');
+    paceRow.className = 'campaign-build-control-row';
+    const paceLabel = document.createElement('span');
+    paceLabel.textContent = t('campaign_pace_label', 'Bautempo');
+    paceRow.appendChild(paceLabel);
+    const paceCfg = (campaignData.operational && campaignData.operational.build_pace) || {};
+    const currentMode = (campaignState.operational && campaignState.operational.build_modes && campaignState.operational.build_modes[action.id]) || 'normal';
+    ['normal', 'express', 'pause'].forEach((mode) => {
+      if (!paceCfg[mode]) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `campaign-pace-btn${currentMode === mode ? ' is-active' : ''}`;
+      b.setAttribute('data-campaign-pace-action', action.id);
+      b.setAttribute('data-campaign-pace-mode', mode);
+      b.setAttribute('aria-pressed', String(currentMode === mode));
+      b.textContent = t(paceCfg[mode].label_key || `campaign_pace_${mode}`, mode);
+      b.addEventListener('click', () => chooseBuildMode(action.id, mode));
+      paceRow.appendChild(b);
+    });
+    controls.appendChild(paceRow);
+    const finRow = document.createElement('div');
+    finRow.className = 'campaign-build-control-row';
+    const finLabel = document.createElement('span');
+    finLabel.textContent = t('campaign_financing_label', 'Finanzierung');
+    finRow.appendChild(finLabel);
+    const select = document.createElement('select');
+    select.className = 'campaign-financing-select';
+    select.setAttribute('data-campaign-financing-action', action.id);
+    const storedMix = campaignState.operational && campaignState.operational.financing_mix ? campaignState.operational.financing_mix[action.id] : null;
+    const currentPreset = storedMix && storedMix.preset ? storedMix.preset : 'standard';
+    [['standard', 'campaign_financing_standard', 'Standard'], ['sce', 'campaign_financing_sce', 'Bürger-SCE'], ['credit', 'campaign_financing_credit', 'Kredit'], ['grant', 'campaign_financing_grant', 'Mehr Förderung']].forEach(([value, key, fallback]) => {
+      const opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = t(key, fallback);
+      if (value === currentPreset) opt.selected = true;
+      select.appendChild(opt);
+    });
+    if (currentPreset === 'custom') {
+      const opt = document.createElement('option');
+      opt.value = 'custom';
+      opt.textContent = t('campaign_financing_custom', 'Individuell');
+      opt.selected = true;
+      select.appendChild(opt);
+    }
+    select.addEventListener('change', () => chooseFinancingMix(action.id, select.value));
+    finRow.appendChild(select);
+    controls.appendChild(finRow);
+    item.appendChild(controls);
     box.appendChild(item);
   });
 }
@@ -593,12 +684,71 @@ function renderCampaignMap() {
     el.classList.toggle('is-active', active);
     el.classList.remove('is-missing');
   });
-  const box = document.getElementById('campaignEvents');
-  if (box) { box.hidden = true; box.innerHTML = ''; }
   setCampaignText('campaignMapProgress', `${t('campaign_map_progress_label', 'Netz-Ebenen')}: ${builtLayers.size} / ${campaignData.map_layers.length}`);
   const statusKey = campaignState.timeline_complete ? 'campaign_map_status_done'
     : (campaignState.started_ids.length === 0 ? 'campaign_map_status_start' : 'campaign_map_status_progress');
   setCampaignText('campaignMapStatus', t(statusKey, ''));
+}
+
+function renderCampaignOperational() {
+  if (!campaignState || !campaignData) return;
+  const cfg = campaignData.operational || {};
+  const tariffEl = document.getElementById('campaignTariff');
+  const tariff = Number(campaignState.operational && campaignState.operational.tariff_ct_per_km);
+  if (tariffEl) {
+    if (cfg.min_tariff_ct_per_km !== undefined) tariffEl.min = String(cfg.min_tariff_ct_per_km);
+    if (cfg.max_tariff_ct_per_km !== undefined) tariffEl.max = String(cfg.max_tariff_ct_per_km);
+    if (document.activeElement !== tariffEl && Number.isFinite(tariff)) tariffEl.value = String(tariff);
+  }
+  setCampaignText('campaignTariffOut', `${fmt(Number.isFinite(tariff) ? tariff : 26, 1)} ct/km`);
+  const dynamicEl = document.getElementById('campaignDynamicToggle');
+  if (dynamicEl) dynamicEl.checked = !!(campaignState.events && campaignState.events.enabled);
+  const seedEl = document.getElementById('campaignSeedInput');
+  if (seedEl && document.activeElement !== seedEl) {
+    seedEl.value = (campaignState.events && campaignState.events.seed) || '2027';
+  }
+}
+
+function renderCampaignEvents() {
+  const box = document.getElementById('campaignEvents');
+  if (!box || !campaignState) return;
+  const pending = campaignState.events && campaignState.events.pending;
+  box.innerHTML = '';
+  if (!pending) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  const card = document.createElement('div');
+  card.className = 'campaign-event event-event_choice';
+  card.setAttribute('data-campaign-event', pending.event_id);
+  const strong = document.createElement('strong');
+  strong.textContent = t(pending.title_key, pending.event_id);
+  const text = document.createElement('p');
+  text.textContent = t(pending.text_key, '');
+  card.appendChild(strong);
+  card.appendChild(text);
+  const choices = document.createElement('div');
+  choices.className = 'campaign-event-choices';
+  (pending.choices || []).forEach((choice) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'campaign-option campaign-event-choice-btn';
+    btn.setAttribute('data-campaign-event-choice', choice.id);
+    const body = document.createElement('span');
+    body.className = 'campaign-option-body';
+    const label = document.createElement('strong');
+    label.textContent = t(choice.label_key, choice.id);
+    const desc = document.createElement('span');
+    desc.textContent = t(choice.desc_key || '', '');
+    body.appendChild(label);
+    body.appendChild(desc);
+    btn.appendChild(body);
+    btn.addEventListener('click', () => chooseEventChoice(pending.event_id, choice.id));
+    choices.appendChild(btn);
+  });
+  card.appendChild(choices);
+  box.appendChild(card);
 }
 
 function renderCampaignRound() {
@@ -690,6 +840,10 @@ function renderCampaignReaction() {
       parts.push(t(ev.reason_key, ''));
     } else if (ev.type === 'liquidity_recovered' && ev.reason_key) {
       parts.push(t(ev.reason_key, ''));
+    } else if (ev.type === 'event_choice') {
+      const label = t(ev.label_key, '');
+      const desc = ev.desc_key ? t(ev.desc_key, '') : '';
+      parts.push(desc ? `${label}: ${desc}` : label);
     }
   });
   if (!parts.length) {
@@ -798,6 +952,10 @@ function renderCampaignFinal() {
   setCampaignText('campaignFinalShare', `${fmt(m.state_share_pct, 0)} %`);
   setCampaignText('campaignFinalTrucks', `${fmt(m.trucks_off_road, 0)} LKW/Tag`);
   setCampaignText('campaignFinalSupport', `${fmt(m.support_pct, 0)} %`);
+  const co2Neutral = outcome.co2_neutral !== undefined
+    ? !!outcome.co2_neutral
+    : (Number(m.co2_net_mio_t_per_year || 0) <= 0);
+  setCampaignText('campaignFinalCo2', `${fmt(m.co2_net_mio_t_per_year, 2)} Mio. t/Jahr · ${t(co2Neutral ? 'campaign_final_co2_neutral_yes' : 'campaign_final_co2_neutral_no', co2Neutral ? 'CO₂-neutral' : 'nicht CO₂-neutral')}`);
   const actionById = campaignActionById();
   const pathParts = campaignState.started_ids.map((id) => {
     const action = actionById.get(id);
@@ -808,13 +966,668 @@ function renderCampaignFinal() {
   if (eventsBox) eventsBox.hidden = true;
 }
 
+function renderCampaignCalibration() {
+  if (!campaignState) return;
+  const cal = campaignState.calibration || null;
+  const powerActive = !!(cal && cal.active === true);
+  const traffic = cal && cal.traffic;
+  const sumoActive = !!(traffic && traffic.active === true);
+  const sumoBadge = document.getElementById('campaignSumoBadge');
+  if (sumoBadge) {
+    sumoBadge.hidden = !sumoActive;
+    if (sumoActive) {
+      sumoBadge.textContent = t('campaign_sumo_badge', 'Verkehrsfluss kalibriert mit SUMO Baulos 0');
+      const parts = [
+        traffic.sumo_version,
+        traffic.selected_stage_pct != null ? `${traffic.selected_stage_pct} %` : null
+      ].filter(Boolean);
+      sumoBadge.title = parts.join(' · ');
+      sumoBadge.dataset.calibrated = 'true';
+    } else {
+      sumoBadge.dataset.calibrated = 'false';
+      sumoBadge.removeAttribute('title');
+    }
+  }
+  const badge = document.getElementById('campaignCalibrationBadge');
+  if (badge) {
+    badge.hidden = !powerActive;
+    if (powerActive) {
+      badge.textContent = t('campaign_calibration_badge', 'Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h');
+      const parts = [cal.pypsa_eur_version, cal.weather_year ? String(cal.weather_year) : null].filter(Boolean);
+      badge.title = parts.join(' · ');
+      badge.dataset.calibrated = 'true';
+    } else {
+      badge.dataset.calibrated = 'false';
+      badge.removeAttribute('title');
+    }
+  }
+  const note = document.getElementById('campaignCalibrationNote');
+  if (note) {
+    const show = powerActive && !!cal.applied;
+    note.hidden = !show;
+    if (show) {
+      note.textContent = t(
+        'campaign_calibration_round3_note',
+        'Kalibrierter Stromnetz-Effekt nach Inbetriebnahme des 525-kV-Upgrades: {bonus} Mrd. € aus der PyPSA-Eur-8760-h-Kalibrierung.'
+      ).replace('{bonus}', signed(cal.balance_bonus_mrd, 2));
+      if (cal.applied_quarter_label) note.dataset.appliedQuarter = cal.applied_quarter_label;
+    } else {
+      note.removeAttribute('data-applied-quarter');
+    }
+  }
+}
+
+function campaignCostTotal(flows) {
+  const f = flows || {};
+  return Number(f.total_outflow_mio) || 0;
+}
+
+function buildCampaignForecast(quarters) {
+  if (!campaignData || !campaignState || campaignState.timeline_complete) return [];
+  if (campaignState.events && campaignState.events.pending) return [];
+  let sim = JSON.parse(JSON.stringify(campaignState));
+  Object.defineProperty(sim, '_campaign', { value: campaignData, enumerable: false, writable: true });
+  if (sim.events) { sim.events.enabled = false; sim.events.pending = null; }
+  const maxSteps = Math.min(quarters, Math.max(0, campaignState.max_quarters - campaignState.quarter_index));
+  const points = [];
+  for (let i = 0; i < maxSteps; i += 1) {
+    const next = stepQuarter(sim, campaignData);
+    const last = next.history && next.history.length ? next.history[next.history.length - 1] : null;
+    points.push({
+      label: (last && last.label) || next.current_quarter_label,
+      quarter_index: last && Number.isInteger(last.quarter_index) ? last.quarter_index : next.quarter_index - 1,
+      cost: campaignCostTotal(next.flows)
+    });
+    sim = next;
+    if (next.timeline_complete) break;
+  }
+  return points;
+}
+
+function renderCampaignCostChart() {
+  const svg = document.getElementById('campaignCostChart');
+  const wrap = svg ? svg.parentElement : null;
+  const emptyEl = document.getElementById('campaignCostEmpty');
+  const summaryEl = document.getElementById('campaignCostSummary');
+  if (!svg || !wrap || !campaignState || !campaignData) return;
+  const actual = [];
+  const seenQuarters = new Set();
+  (campaignState.history || []).forEach((snap) => {
+    if (!snap || snap.event_type === 'buyback') return;
+    if (!Number.isInteger(snap.quarter_index) || seenQuarters.has(snap.quarter_index)) return;
+    seenQuarters.add(snap.quarter_index);
+    actual.push({
+      label: snap.label || `Q${(snap.quarter_index % 4) + 1} ${campaignState.start_year + Math.floor(snap.quarter_index / 4)}`,
+      quarter_index: snap.quarter_index,
+      cost: campaignCostTotal(snap.flows)
+    });
+  });
+  actual.sort((a, b) => a.quarter_index - b.quarter_index);
+  const forecast = buildCampaignForecast(8);
+  const hasActivity = actual.some((p) => p.cost > 0) || forecast.some((p) => p.cost > 0);
+  if (!hasActivity) {
+    wrap.hidden = true;
+    if (emptyEl) emptyEl.hidden = false;
+    if (summaryEl) summaryEl.textContent = '';
+    return;
+  }
+  wrap.hidden = false;
+  if (emptyEl) emptyEl.hidden = true;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = 720;
+  const H = 250;
+  const padL = 58;
+  const padR = 18;
+  const padT = 20;
+  const padB = 38;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const allCosts = actual.map((p) => p.cost).concat(forecast.map((p) => p.cost));
+  const maxCost = Math.max(0, ...allCosts);
+  const maxY = maxCost > 0 ? maxCost * 1.15 : 1;
+  const totalPoints = actual.length + forecast.length;
+  const xAt = (idx) => padL + (totalPoints > 1 ? (idx / (totalPoints - 1)) * plotW : plotW / 2);
+  const yAt = (cost) => padT + plotH - (Math.max(0, cost) / maxY) * plotH;
+
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const make = (tag, attrs, text) => {
+    const el = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach((k) => el.setAttribute(k, String(attrs[k])));
+    if (text !== undefined) el.textContent = titleOrText(text);
+    return el;
+  };
+  function titleOrText(value) { return value; }
+  const titleEl = make('title', { id: 'campaignCostChartTitle' }, t('campaign_cost_chart_title', 'Kostenverlauf & Prognose'));
+  const descEl = make('desc', { id: 'campaignCostChartDesc' }, t('campaign_cost_chart_desc', 'Liniendiagramm der tatsächlichen Kosten je Quartal und der Prognose für die nächsten Quartale.'));
+  svg.appendChild(titleEl);
+  svg.appendChild(descEl);
+
+  // Grid + y-axis labels
+  [0, 0.5, 1].forEach((frac) => {
+    const y = padT + plotH - frac * plotH;
+    svg.appendChild(make('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: '#d6e5e1', 'stroke-width': 1 }));
+    svg.appendChild(make('text', { x: padL - 8, y: y + 3, 'text-anchor': 'end', 'font-size': 10, fill: '#5a716d' }, fmt(maxY * frac, 1)));
+  });
+  svg.appendChild(make('text', { x: padL, y: 12, 'font-size': 10, 'font-weight': 700, fill: '#526b66' }, t('campaign_cost_chart_axis_y', 'Mio. € / Quartal')));
+
+  const pts = actual.map((p, i) => ({ ...p, x: xAt(i), y: yAt(p.cost), kind: 'actual' }))
+    .concat(forecast.map((p, j) => ({ ...p, x: xAt(actual.length + j), y: yAt(p.cost), kind: 'forecast' })));
+
+  // Forecast line starts at the last actual point (continuity), otherwise at first forecast point.
+  const forecastPts = [];
+  if (actual.length > 0 && forecast.length > 0) {
+    forecastPts.push(pts[actual.length - 1]);
+  }
+  for (let i = actual.length; i < pts.length; i += 1) forecastPts.push(pts[i]);
+  if (forecastPts.length > 1) {
+    const d = forecastPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    svg.appendChild(make('path', { d, fill: 'none', stroke: '#d97706', 'stroke-width': 3, 'stroke-dasharray': '7 5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  }
+  if (pts.length > 1) {
+    const actualPts = pts.filter((p) => p.kind === 'actual');
+    if (actualPts.length > 1) {
+      const d = actualPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      svg.appendChild(make('path', { d, fill: 'none', stroke: '#0f766e', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    }
+  }
+  // Points
+  pts.forEach((p) => {
+    const c = make('circle', {
+      cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: p.kind === 'actual' ? 3.6 : 3.2,
+      fill: p.kind === 'actual' ? '#0f766e' : '#fffdf5',
+      stroke: p.kind === 'actual' ? '#0f766e' : '#d97706', 'stroke-width': 2
+    });
+    const tip = `${p.label}: ${fmt(p.cost, 1)} Mio. € (${p.kind === 'actual' ? t('campaign_cost_chart_actual', 'Tatsächlich') : t('campaign_cost_chart_forecast', 'Prognose')})`;
+    const tipEl = make('title', {}, tip);
+    c.appendChild(tipEl);
+    svg.appendChild(c);
+  });
+  // Vertical separation between actual and forecast
+  if (actual.length > 0 && forecast.length > 0) {
+    const sepX = (pts[actual.length - 1].x + pts[actual.length].x) / 2;
+    svg.appendChild(make('line', { x1: sepX, y1: padT, x2: sepX, y2: padT + plotH, stroke: '#e2c9a0', 'stroke-width': 1, 'stroke-dasharray': '3 4' }));
+  }
+  // X labels (thinned to avoid overlap)
+  const xStep = Math.max(1, Math.ceil(pts.length / 6));
+  pts.forEach((p, idx) => {
+    if (idx % xStep !== 0 && idx !== pts.length - 1) return;
+    svg.appendChild(make('text', { x: p.x, y: H - 14, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#5a716d' }, p.label));
+  });
+
+  const actualSum = actual.reduce((sum, p) => sum + p.cost, 0);
+  const forecastSum = forecast.reduce((sum, p) => sum + p.cost, 0);
+  if (summaryEl) {
+    if (forecast.length > 0) {
+      const base = fillTemplate(
+        'campaign_cost_chart_summary',
+        'Bisher {actual} Mio. € · Prognose nächste {quarters} Quartale: {forecast} Mio. €',
+        { actual: fmt(actualSum, 1), quarters: forecast.length, forecast: fmt(forecastSum, 1) }
+      );
+      const next = fillTemplate('campaign_cost_chart_next', 'Nächstes Quartal: {cost} Mio. €', { cost: fmt(forecast[0].cost, 1) });
+      summaryEl.textContent = `${base} · ${next}`;
+    } else {
+      summaryEl.textContent = fillTemplate(
+        'campaign_cost_chart_summary_actual',
+        'Bisher {actual} Mio. €',
+        { actual: fmt(actualSum, 1) }
+      );
+    }
+  }
+}
+
+
+function europeVerdictLabel(verdict) {
+  const keyMap = {
+    prioritize: 'europe_badge_prioritize',
+    conditional: 'europe_badge_conditional',
+    not_prioritized: 'europe_badge_not_prioritized'
+  };
+  return t(keyMap[verdict] || verdict, verdict);
+}
+
+function europeModeLabel(mode) {
+  return mode === 'sea_link' ? t('europe_mode_sea', 'See-/Fährzubringer') : t('europe_mode_land', 'TSB-Korridor');
+}
+
+function europeHubTierLabel(tier) {
+  if (tier === 'core') return t('europe_legend_core', 'Kern-Hub (41)');
+  if (tier === 'forwarder') return t('europe_legend_forwarder', 'Speditionshub (20)');
+  if (tier === 'top100') return t('europe_legend_top100', 'Top-100-Speditionsstandort');
+  if (tier === 'support') return t('europe_legend_support', 'Regionaler Stützpunkt');
+  if (tier === 'mega') return t('europe_legend_mega', 'Mega-/Bahn-/Hafenknoten');
+  return t('europe_legend_expansion', 'Erweiterungshub (39)');
+}
+
+function renderEuropeChapterOptions() {
+  const select = document.getElementById('europeChapter');
+  if (!select || !worldData) return;
+  select.innerHTML = '';
+  const allOpt = document.createElement('option');
+  allOpt.value = 'all';
+  allOpt.textContent = t('europe_chapter_all', 'Alle Kapitel');
+  select.appendChild(allOpt);
+  const chapters = (worldData.chapters || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+  chapters.forEach((chapter) => {
+    const opt = document.createElement('option');
+    opt.value = chapter.id;
+    opt.textContent = t(chapter.title_key, chapter.id);
+    select.appendChild(opt);
+  });
+  if (!chapters.some((c) => c.id === europeChapter)) europeChapter = 'all';
+  select.value = europeChapter;
+}
+
+function renderEuropeMap(solverById, network) {
+  const svg = document.getElementById('europeMap');
+  if (!svg || !worldData) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = 900;
+  const H = 520;
+  const latMin = 34.5;
+  const latMax = 64.5;
+  const lonMin = -11;
+  const lonMax = 33;
+  const padX = 24;
+  const padY = 20;
+  function project(coords) {
+    const lat = Number(coords[0]);
+    const lon = Number(coords[1]);
+    const x = padX + ((lon - lonMin) / (lonMax - lonMin)) * (W - 2 * padX);
+    const y = padY + ((latMax - lat) / (latMax - latMin)) * (H - 2 * padY);
+    return [x, y];
+  }
+  const selected = europeSelected;
+  const selectedEndpointIds = new Set();
+  (worldData.routes || []).forEach((route) => {
+    if (!selected.has(route.id)) return;
+    selectedEndpointIds.add(route.from);
+    selectedEndpointIds.add(route.to);
+  });
+  const chapterHubIds = new Set();
+  if (europeChapter !== 'all') {
+    const ch = (worldData.chapters || []).find((c) => c.id === europeChapter);
+    (ch && ch.hub_ids || []).forEach((id) => chapterHubIds.add(id));
+  }
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const make = (tag, attrs, text) => {
+    const el = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach((k) => el.setAttribute(k, String(attrs[k])));
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  svg.appendChild(make('title', { id: 'europeMapTitleSvg' }, t('europe_map_title', 'Europas 195 Hubs, Mega-Cluster & Industrieanker')));
+  svg.appendChild(make('desc', { id: 'europeMapDesc' }, t('europe_map_desc', '')));
+  svg.appendChild(make('rect', { x: 0, y: 0, width: W, height: H, rx: 14, fill: '#edf5f3' }));
+  for (let gx = -10; gx <= 30; gx += 10) {
+    const [x] = project([50, gx]);
+    svg.appendChild(make('line', { x1: x, y1: padY, x2: x, y2: H - padY, stroke: '#dbe9e6', 'stroke-width': 1, 'stroke-dasharray': '3 7' }));
+  }
+  for (let gy = 35; gy <= 65; gy += 5) {
+    const [, y] = project([gy, 10]);
+    if (y < padY || y > H - padY) continue;
+    svg.appendChild(make('line', { x1: padX, y1: y, x2: W - padX, y2: y, stroke: '#dbe9e6', 'stroke-width': 1, 'stroke-dasharray': '3 7' }));
+  }
+  const forcedCorridors = (worldData.truck_forced_corridors && worldData.truck_forced_corridors.corridors) || [];
+  forcedCorridors.forEach((corridor) => {
+    const coords = corridor.coords || [];
+    if (coords.length < 2) return;
+    const d = coords.map((pt, idx) => {
+      const [x, y] = project(pt);
+      return `${idx === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
+    }).join(' ');
+    const path = make('path', { d, class: 'europe-forced-path', 'data-europe-forced-corridor': corridor.id });
+    path.appendChild(make('title', {}, `${corridor.name} · ${corridor.relation} · ${fmt(corridor.truck_flow_day, 0)} LKW/Tag · Druck ${corridor.pressure_index}/100`));
+    svg.appendChild(path);
+  });
+  const routes = worldData.routes || [];
+  const drawRoute = (route, isSelected) => {
+    const sr = solverById.get(route.id);
+    if (!sr) return;
+    const verdict = sr.verdict || 'not_prioritized';
+    const coords = route.coords || [];
+    if (coords.length < 2) return;
+    const d = coords.map((pt, idx) => {
+      const [x, y] = project(pt);
+      return `${idx === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
+    }).join(' ');
+    const dimmed = europeChapter !== 'all' && route.chapter !== europeChapter;
+    const classes = [
+      'europe-route-path',
+      `verdict-${verdict}`,
+      route.mode === 'sea_link' ? 'sea' : '',
+      isSelected ? 'is-selected' : '',
+      dimmed && !isSelected ? 'is-dimmed' : ''
+    ].filter(Boolean).join(' ');
+    const attrs = { d, class: classes, 'data-europe-route': route.id, tabindex: '0', role: 'button', 'aria-label': route.name };
+    const path = make('path', attrs);
+    const tip = make('title', {}, `${route.name} · ${europeVerdictLabel(verdict)} · ${fmt(sr.length_km, 0)} km · ${fmt(sr.served_trucks_day, 0)} LKW/Tag`);
+    path.appendChild(tip);
+    svg.appendChild(path);
+  };
+  routes.forEach((route) => { if (!selected.has(route.id)) drawRoute(route, false); });
+  routes.forEach((route) => { if (selected.has(route.id)) drawRoute(route, true); });
+
+  const hubs = worldData.hubs || [];
+  const labelIds = new Set(selectedEndpointIds);
+  chapterHubIds.forEach((id) => labelIds.add(id));
+  if (europeChapter === 'all' && labelIds.size === 0) {
+    hubs.filter((h) => h.isSuperHub).forEach((h) => labelIds.add(h.id));
+  }
+  hubs.forEach((h) => {
+    const [x, y] = project(h.coords);
+    const nh = network.hubs[h.id] || {};
+    const tier = h.tier || 'core';
+    const r = Math.max(3.2, 2.5 + (Number(h.pressure) || 1) * 0.55);
+    const classes = [
+      'europe-hub',
+      tier,
+      Number(h.generator_trucks_day || 0) > 0 ? 'generator-pressure' : '',
+      nh.connected ? 'is-connected' : '',
+      nh.backpressure ? 'is-backpressure' : '',
+      selectedEndpointIds.has(h.id) ? 'is-selected-endpoint' : ''
+    ].filter(Boolean).join(' ');
+    const circle = make('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1), class: classes, 'data-europe-hub': h.id });
+    const tierText = europeHubTierLabel(tier);
+    const extras = [];
+    if (h.forwarder) extras.push(h.forwarder);
+    if (h.top100_rank) extras.push(`Top-100 #${h.top100_rank}`);
+    if (Array.isArray(h.top100_ranks) && h.top100_ranks.length) extras.push(`Top-100 #${h.top100_ranks.join('/')}`);
+    if (h.support_id && h.rationale) extras.push(h.rationale);
+    if (h.mega_id && h.rationale) extras.push(h.rationale);
+    if (Array.isArray(h.mega_cluster_ids) && h.mega_cluster_ids.length) extras.push(h.mega_cluster_ids.join('/'));
+    if (Number(h.generator_trucks_day || 0) > 0) extras.push(`${fmt(h.generator_trucks_day, 0)} LKW/Tag Region`);
+    circle.appendChild(make('title', {}, `${h.name} (${h.country}) · ${tierText}${extras.length ? ' · ' + extras.join(' · ') : ''}`));
+    svg.appendChild(circle);
+    if (labelIds.has(h.id) || ((tier === 'forwarder' || tier === 'top100' || tier === 'support') && selectedEndpointIds.has(h.id))) {
+      const label = make('text', { x: x.toFixed(1), y: (y - r - 4).toFixed(1), class: 'europe-hub-label' }, h.shortName || h.id);
+      svg.appendChild(label);
+    }
+  });
+}
+
+function renderEuropeLayerLists(network) {
+  const forcedBox = document.getElementById('europeForcedList');
+  const forced = network.truck_forced_corridors || [];
+  if (forcedBox) {
+    forcedBox.innerHTML = '';
+    forced.forEach((c) => {
+      const item = document.createElement('div');
+      item.className = 'europe-layer-item europe-forced-item';
+      item.setAttribute('data-europe-forced-corridor', c.id);
+      item.style.borderLeftColor = c.color || '#dc2626';
+      const strong = document.createElement('strong');
+      strong.textContent = `${c.name} · ${fmt(c.truck_flow_day, 0)} LKW/Tag`;
+      const meta = document.createElement('small');
+      meta.textContent = `${c.relation} · Druck ${c.pressure_index}/100 · Lkw-Anteil ${fmt(c.truck_forced_share_pct, 0)} % · Entlastung ${fmt(c.relieved_trucks_day, 0)} / ${fmt(c.relief_potential_trucks_day, 0)} LKW/Tag`;
+      const reason = document.createElement('small');
+      reason.textContent = `${c.rail_waterway_problem || ''} ${c.main_problem || ''}`.trim();
+      item.appendChild(strong);
+      item.appendChild(meta);
+      item.appendChild(reason);
+      if (c.selected_route_ids && c.selected_route_ids.length) {
+        const sel = document.createElement('small');
+        sel.textContent = `${t('europe_route_selected', 'Ausgewählt')}: ${c.selected_route_ids.join(' · ')}`;
+        item.appendChild(sel);
+      }
+      forcedBox.appendChild(item);
+    });
+    const potential = forced.reduce((sum, c) => sum + (c.relief_potential_trucks_day || 0), 0);
+    const relieved = forced.reduce((sum, c) => sum + (c.relieved_trucks_day || 0), 0);
+    setCampaignText('europeForcedSummary', fillTemplate(
+      'europe_forced_summary',
+      '{relieved} von {potential} LKW/Tag Entlastungspotenzial erschlossen · {share} % des Druckpotenzials.',
+      {
+        relieved: fmt(relieved, 0),
+        potential: fmt(potential, 0),
+        share: fmt(potential > 0 ? (relieved / potential) * 100 : 0, 1)
+      }
+    ));
+  }
+  const campusBox = document.getElementById('europeCampusList');
+  if (campusBox && worldData.forwarder_campuses) {
+    campusBox.innerHTML = '';
+    (worldData.forwarder_campuses.campuses || []).forEach((campus) => {
+      const item = document.createElement('div');
+      item.className = 'europe-layer-item';
+      item.setAttribute('data-europe-campus', campus.id);
+      const strong = document.createElement('strong');
+      strong.textContent = `${campus.name} · ${campus.city} (${campus.country})`;
+      const small = document.createElement('small');
+      small.textContent = `${(campus.forwarders || []).join(' · ')} · ${campus.role || ''}`;
+      item.appendChild(strong);
+      item.appendChild(small);
+      campusBox.appendChild(item);
+    });
+  }
+  const supportBox = document.getElementById('europeSupportList');
+  if (supportBox && worldData.support_points) {
+    supportBox.innerHTML = '';
+    (worldData.support_points.support_points || []).forEach((sp) => {
+      const item = document.createElement('div');
+      item.className = 'europe-layer-item';
+      item.setAttribute('data-europe-support', sp.id);
+      const strong = document.createElement('strong');
+      strong.textContent = `${sp.name} · ${sp.country}`;
+      const small = document.createElement('small');
+      small.textContent = sp.rationale || '';
+      item.appendChild(strong);
+      item.appendChild(small);
+      supportBox.appendChild(item);
+    });
+  }
+  const generatorBox = document.getElementById('europeGeneratorList');
+  const generators = (worldData.large_generators && worldData.large_generators.generators) || [];
+  const regional = network.regional_feeders || {};
+  setCampaignText('europeGeneratorsSummary', fillTemplate(
+    'europe_generators_summary',
+    '{connected} von {total} Großlager-/Industrieankern am Netz · {trucks} LKW/Tag regional angebunden.',
+    {
+      connected: regional.generators_connected || 0,
+      total: regional.generators_total || generators.length,
+      trucks: fmt(regional.trucks_connected_day || 0, 0)
+    }
+  ));
+  if (generatorBox) {
+    generatorBox.innerHTML = '';
+    const byCategory = {};
+    for (const cat of ((worldData.large_generators && worldData.large_generators.categories) || [])) {
+      byCategory[cat.id] = cat.title || cat.id;
+    }
+    const sorted = generators.slice().sort((a, b) => (b.trucks_per_day || 0) - (a.trucks_per_day || 0));
+    sorted.forEach((g) => {
+      const item = document.createElement('div');
+      item.className = 'europe-layer-item';
+      item.setAttribute('data-europe-generator', g.category || 'other');
+      const strong = document.createElement('strong');
+      strong.textContent = `${g.name} · ${fmt(g.trucks_per_day || 0, 0)} LKW/Tag`;
+      const small = document.createElement('small');
+      const hubNames = (g.regional_feeders || []).map((f) => `${f.hub_name} (${fmt(f.trucks_per_day, 0)})`).join(' · ');
+      small.textContent = `${byCategory[g.category] || g.category || ''} · ${g.city} (${g.country}) · ${hubNames}`;
+      item.appendChild(strong);
+      item.appendChild(small);
+      generatorBox.appendChild(item);
+    });
+  }
+  const megaBox = document.getElementById('europeMegaList');
+  if (megaBox && worldData.mega_clusters) {
+    megaBox.innerHTML = '';
+    const hubById = new Map((worldData.hubs || []).map((h) => [h.id, h]));
+    (worldData.mega_clusters.clusters || []).forEach((cluster) => {
+      const item = document.createElement('div');
+      item.className = 'europe-layer-item';
+      item.setAttribute('data-europe-mega-cluster', cluster.id);
+      const strong = document.createElement('strong');
+      const dot = document.createElement('span');
+      dot.style.cssText = `display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:${cluster.color || '#64748b'}`;
+      strong.appendChild(dot);
+      strong.appendChild(document.createTextNode(`${cluster.name} · ${cluster.hub_ids.length} Hubs`));
+      const small = document.createElement('small');
+      small.textContent = `${cluster.role || ''} ${(cluster.forwarders || []).join(' · ')}`;
+      item.appendChild(strong);
+      item.appendChild(small);
+      megaBox.appendChild(item);
+    });
+    (worldData.mega_clusters.strategic_networks || []).forEach((sn) => {
+      const item = document.createElement('div');
+      item.className = 'europe-layer-item';
+      item.setAttribute('data-europe-strategic-network', sn.id);
+      const strong = document.createElement('strong');
+      strong.textContent = `${sn.operator} · ${sn.hub_ids.length} Knoten`;
+      const small = document.createElement('small');
+      small.textContent = `${sn.hub_ids.map((id) => (hubById.get(id) || {}).shortName || id).join(' · ')} · ${sn.note || ''}`;
+      item.appendChild(strong);
+      item.appendChild(small);
+      megaBox.appendChild(item);
+    });
+  }
+}
+
+function toggleEuropeRoute(routeId) {
+  if (!worldData || !routeId) return;
+  if (europeSelected.has(routeId)) europeSelected.delete(routeId);
+  else europeSelected.add(routeId);
+  renderEurope();
+}
+
+function renderEurope() {
+  if (!worldData) return;
+  const SIM = window.TSBSimulation;
+  if (!SIM || typeof SIM.solveEuropeRoutes !== 'function' || typeof SIM.evaluateEuropeNetwork !== 'function') return;
+  const solver = SIM.solveEuropeRoutes(worldData);
+  const network = SIM.evaluateEuropeNetwork(worldData, Array.from(europeSelected));
+  const solverById = new Map(solver.ranked_routes.map((r) => [r.id, r]));
+  const k = network.kpis || {};
+  setCampaignText('europeKpiHubs', fmt(worldData.hubs.length, 0));
+  setCampaignText('europeKpiConnected', `${fmt(network.connected_hubs, 0)} / ${fmt(worldData.hubs.length, 0)}`);
+  setCampaignText('europeKpiRoutes', `${fmt(k.selected_routes || 0, 0)} / ${fmt(worldData.routes.length, 0)}`);
+  setCampaignText('europeKpiServed', `${fmt(k.network_served_trucks_day || 0, 0)} LKW/Tag`);
+  setCampaignText('europeKpiCost', formatMio(k.total_capex_mio_eur || 0, 0));
+  setCampaignText('europeKpiBenefit', `${fmt(k.total_annual_public_benefit_mio_eur || 0, 1)} Mio. €/a`);
+  setCampaignText('europeKpiCoverage', `${fmt((k.bcr || 0) * 100, 1)} %`);
+  setCampaignText('europeKpiBackpressure', fmt(k.backpressure_hubs_count || 0, 0));
+  setCampaignText('europeKpiGenerators', `${fmt(k.connected_generators || 0, 0)} / ${fmt(k.generators_total || 0, 0)}`);
+  setCampaignText('europeSolverStatus', fillTemplate(
+    'europe_solver_status',
+    'Solver: {p} wirtschaftlich tragfähig, {c} Prüffälle (Auslastung/Netz), {n} nicht priorisiert ({total} Routen).',
+    {
+      p: solver.counts_by_verdict.prioritize || 0,
+      c: solver.counts_by_verdict.conditional || 0,
+      n: solver.counts_by_verdict.not_prioritized || 0,
+      total: solver.routes_total || worldData.routes.length
+    }
+  ));
+  const solverWarningEl = document.getElementById('europeSolverWarning');
+  if (solverWarningEl) {
+    const hasWarning = !!solver.suggestion_warning;
+    solverWarningEl.hidden = !hasWarning;
+    solverWarningEl.textContent = hasWarning ? t('europe_solver_warning', '') : '';
+  }
+  setCampaignText('europeNetworkSummary', fillTemplate(
+    'europe_network_summary',
+    '{connected} von {total} Hubs angeschlossen · {served} LKW/Tag · {cost} Mio. € Baukosten · Kostendeckung {bcr} %.',
+    {
+      connected: network.connected_hubs,
+      total: worldData.hubs.length,
+      served: fmt(k.network_served_trucks_day || 0, 0),
+      cost: fmt(k.total_capex_mio_eur || 0, 0),
+      bcr: fmt((k.bcr || 0) * 100, 1)
+    }
+  ));
+  setCampaignText('europeN1Status', fillTemplate(
+    'europe_n1_status',
+    'N-1: {redundant} neue Hubs mit Zweitroute · {single} mit nur einer Route · {critical} kritische Korridore.',
+    {
+      redundant: k.n1_redundant_new_hubs || 0,
+      single: k.n1_single_point_new_hubs || 0,
+      critical: k.critical_routes_count || 0
+    }
+  ));
+  renderEuropeMap(solverById, network);
+  renderEuropeLayerLists(network);
+
+  const list = document.getElementById('europeRouteList');
+  if (list) {
+    list.innerHTML = '';
+    const chapterRoutes = solver.ranked_routes.filter((r) => europeChapter === 'all' || r.chapter === europeChapter);
+    if (!chapterRoutes.length) {
+      const empty = document.createElement('p');
+      empty.className = 'europe-empty';
+      empty.textContent = t('europe_no_routes', 'Keine Route in diesem Kapitel.');
+      list.appendChild(empty);
+    } else {
+      chapterRoutes.forEach((r) => {
+        const isSelected = europeSelected.has(r.id);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `europe-route-card verdict-${r.verdict}${isSelected ? ' is-selected' : ''}`;
+        card.setAttribute('data-europe-route', r.id);
+        card.setAttribute('data-europe-verdict', r.verdict);
+        card.setAttribute('data-europe-selected', String(isSelected));
+        card.setAttribute('aria-pressed', String(isSelected));
+        const top = document.createElement('span');
+        top.className = 'europe-route-top';
+        const name = document.createElement('strong');
+        name.className = 'europe-route-name';
+        name.textContent = `${r.name} (${r.from_name || r.from} → ${r.to_name || r.to})`;
+        const badges = document.createElement('span');
+        badges.className = 'europe-route-badges';
+        const badgeVerdict = document.createElement('span');
+        badgeVerdict.className = `europe-badge ${r.verdict}`;
+        badgeVerdict.textContent = europeVerdictLabel(r.verdict);
+        const badgeMode = document.createElement('span');
+        badgeMode.className = `europe-badge${r.mode === 'sea_link' ? ' sea' : ''}`;
+        badgeMode.textContent = europeModeLabel(r.mode);
+        badges.appendChild(badgeVerdict);
+        badges.appendChild(badgeMode);
+        top.appendChild(name);
+        top.appendChild(badges);
+        const meta = document.createElement('span');
+        meta.className = 'europe-route-meta';
+        meta.textContent = fillTemplate(
+          'europe_route_meta',
+          '{km} km · {cost} Mio. € · {served} LKW/Tag · {score} Punkte',
+          {
+            km: fmt(r.length_km, 0),
+            cost: fmt(r.capex_mio_eur, 0),
+            served: fmt(r.served_trucks_day, 0),
+            score: fmt(r.priority_score, 2)
+          }
+        );
+        const econMeta = document.createElement('span');
+        econMeta.className = 'europe-route-meta';
+        econMeta.textContent = fillTemplate(
+          'europe_route_econ_meta',
+          'Kostendeckung {coverage} % · Saldo {saldo} Mio. €',
+          { coverage: fmt((Number(r.bcr) || 0) * 100, 0), saldo: signed(Number(r.nki_mio_eur) || 0, 0) }
+        );
+        const state = document.createElement('span');
+        state.className = 'europe-route-state';
+        state.textContent = isSelected ? t('europe_route_selected', 'Ausgewählt') : t('europe_route_select', 'Route auswählen');
+        card.appendChild(top);
+        card.appendChild(meta);
+        card.appendChild(econMeta);
+        card.appendChild(state);
+        card.addEventListener('click', () => toggleEuropeRoute(r.id));
+        list.appendChild(card);
+      });
+    }
+  }
+}
+
 function renderCampaign() {
   if (!campaignData || !campaignState) return;
   renderCampaignCockpit();
+  renderCampaignOperational();
   renderCampaignQuarterPanel();
+  renderCampaignEvents();
+  renderCampaignCostChart();
   renderCampaignActiveBuilds();
   renderCampaignMap();
   renderCampaignRound();
+  renderCampaignCalibration();
   renderCampaignReaction();
   renderCampaignBuybackPanel();
   renderCampaignHistory();
@@ -824,7 +1637,7 @@ function renderCampaign() {
 function chooseCampaignAction(actionId) {
   if (!campaignData || !campaignState || campaignState.timeline_complete) return;
   try {
-    campaignState = startCampaignProject(campaignState, actionId, campaignData);
+    campaignState = startCampaignProject(campaignState, actionId, campaignData, calibrationSurrogate);
   } catch (err) {
     const status = document.getElementById('gameStatus');
     if (status) status.textContent = `Fehler: ${err.message}`;
@@ -848,7 +1661,43 @@ function advanceCampaignQuarters(count) {
 function chooseBuyback(actionId) {
   if (!campaignData || !campaignState) return;
   try {
-    campaignState = buybackPillars(campaignState, actionId, campaignData);
+    campaignState = buybackPillars(campaignState, actionId, campaignData, calibrationSurrogate);
+  } catch (err) {
+    const status = document.getElementById('gameStatus');
+    if (status) status.textContent = `Fehler: ${err.message}`;
+    return;
+  }
+  renderCampaign();
+}
+
+function chooseBuildMode(actionId, mode) {
+  if (!campaignData || !campaignState) return;
+  try {
+    campaignState = setProjectBuildMode(campaignState, actionId, mode, campaignData, calibrationSurrogate);
+  } catch (err) {
+    const status = document.getElementById('gameStatus');
+    if (status) status.textContent = `Fehler: ${err.message}`;
+    return;
+  }
+  renderCampaign();
+}
+
+function chooseFinancingMix(actionId, preset) {
+  if (!campaignData || !campaignState || preset === 'custom') return;
+  try {
+    campaignState = setProjectFinancingMix(campaignState, actionId, preset, campaignData, calibrationSurrogate);
+  } catch (err) {
+    const status = document.getElementById('gameStatus');
+    if (status) status.textContent = `Fehler: ${err.message}`;
+    return;
+  }
+  renderCampaign();
+}
+
+function chooseEventChoice(eventId, choiceId) {
+  if (!campaignData || !campaignState) return;
+  try {
+    campaignState = resolveCampaignEvent(campaignState, eventId, choiceId, campaignData, calibrationSurrogate);
   } catch (err) {
     const status = document.getElementById('gameStatus');
     if (status) status.textContent = `Fehler: ${err.message}`;
@@ -859,27 +1708,33 @@ function chooseBuyback(actionId) {
 
 function restartCampaign() {
   if (!campaignData) return;
-  campaignState = createInitialCampaignState(campaignData);
+  const dynEl = document.getElementById('campaignDynamicToggle');
+  const seedEl = document.getElementById('campaignSeedInput');
+  const dynamicWorld = !!(dynEl && dynEl.checked);
+  const seed = seedEl && seedEl.value.trim() ? seedEl.value.trim() : '2027';
+  campaignState = createInitialCampaignState(campaignData, calibrationSurrogate, {
+    dynamicWorld,
+    seed,
+    eventsData: campaignEventsData
+  });
   renderCampaign();
 }
 
 function setMode(mode, updateLocation) {
-  activeMode = mode === 'lab' ? 'lab' : 'campaign';
+  activeMode = mode === 'lab' ? 'lab' : (mode === 'europe' ? 'europe' : 'campaign');
   document.documentElement.dataset.gameMode = activeMode;
-  const campaignEl = document.getElementById('campaignMode');
-  const labEl = document.getElementById('labMode');
-  if (campaignEl) campaignEl.hidden = activeMode !== 'campaign';
-  if (labEl) labEl.hidden = activeMode !== 'lab';
-  const tabCampaign = document.getElementById('tabCampaign');
-  const tabLab = document.getElementById('tabLab');
-  if (tabCampaign) {
-    tabCampaign.setAttribute('aria-selected', String(activeMode === 'campaign'));
-    tabCampaign.tabIndex = activeMode === 'campaign' ? 0 : -1;
-  }
-  if (tabLab) {
-    tabLab.setAttribute('aria-selected', String(activeMode === 'lab'));
-    tabLab.tabIndex = activeMode === 'lab' ? 0 : -1;
-  }
+  const panels = { campaign: 'campaignMode', lab: 'labMode', europe: 'europeMode' };
+  const tabs = { campaign: 'tabCampaign', lab: 'tabLab', europe: 'tabEurope' };
+  Object.keys(panels).forEach((key) => {
+    const el = document.getElementById(panels[key]);
+    if (el) el.hidden = activeMode !== key;
+  });
+  Object.keys(tabs).forEach((key) => {
+    const tab = document.getElementById(tabs[key]);
+    if (!tab) return;
+    tab.setAttribute('aria-selected', String(activeMode === key));
+    tab.tabIndex = activeMode === key ? 0 : -1;
+  });
   if (updateLocation) {
     const p = new URLSearchParams(window.location.search);
     if (lang && lang !== 'de') p.set('lang', lang); else p.delete('lang');
@@ -889,6 +1744,12 @@ function setMode(mode, updateLocation) {
       const qs = p.toString();
       window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
       render();
+    } else if (activeMode === 'europe') {
+      p.set('mode', 'europe');
+      p.delete('path');
+      const qs = p.toString();
+      window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+      renderEurope();
     } else {
       p.delete('path');
       p.delete('mode');
@@ -980,18 +1841,30 @@ function directorApplyAction(action) {
 }
 
 async function init() {
-  const [uiDe, uiLang, cm, pareto, campaign] = await Promise.all([
+  const [uiDe, uiLang, cm, pareto, campaign, surrogate, world, campaignEvents] = await Promise.all([
     fetch('i18n/de/ui.json', { cache: 'no-store' }).then((r) => r.json()),
     fetch(`i18n/${lang}/ui.json`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
     fetch('data/cost_model.json', { cache: 'no-store' }).then((r) => r.json()),
     fetch('data/game_pareto.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
-    fetch('data/game_campaign.json', { cache: 'no-store' }).then((r) => r.json())
+    fetch('data/game_campaign.json', { cache: 'no-store' }).then((r) => r.json()),
+    fetch('data/calibration_surrogate.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+    fetch('data/game_world.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null),
+    fetch('data/campaign_events.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null)
   ]);
   ui = Object.assign({}, uiDe, uiLang || {});
   t = (key, fallback) => ui[key] || fallback || key;
   paretoData = pareto;
   campaignData = campaign;
-  campaignState = createInitialCampaignState(campaignData);
+  calibrationSurrogate = surrogate || null;
+  worldData = world || null;
+  campaignEventsData = campaignEvents || null;
+  const initialDynamic = params.get('dynamic') === '1' || params.has('seed');
+  const initialSeed = params.get('seed') || '2027';
+  campaignState = createInitialCampaignState(campaignData, calibrationSurrogate, {
+    dynamicWorld: initialDynamic,
+    seed: initialSeed,
+    eventsData: campaignEventsData
+  });
   document.documentElement.lang = lang;
   const sel = document.getElementById('gameLang');
   if (sel) {
@@ -1064,12 +1937,56 @@ async function init() {
   });
   document.querySelectorAll('.mode-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
-      const mode = tab.getAttribute('data-mode') === 'lab' ? 'lab' : 'campaign';
+      const rawMode = tab.getAttribute('data-mode');
+      const mode = rawMode === 'lab' ? 'lab' : (rawMode === 'europe' ? 'europe' : 'campaign');
       if (mode === activeMode) return;
       setMode(mode, true);
       if (mode === 'campaign') renderCampaign();
+      if (mode === 'europe') renderEurope();
     });
   });
+  renderEuropeChapterOptions();
+  const europeChapterSelect = document.getElementById('europeChapter');
+  if (europeChapterSelect) {
+    europeChapterSelect.addEventListener('change', () => {
+      europeChapter = europeChapterSelect.value || 'all';
+      renderEurope();
+    });
+  }
+  const europeApply = document.getElementById('europeSolverApply');
+  if (europeApply) {
+    europeApply.addEventListener('click', () => {
+      if (!worldData || !window.TSBSimulation) return;
+      const solver = window.TSBSimulation.solveEuropeRoutes(worldData);
+      europeSelected = new Set(solver.suggested_route_ids || []);
+      europeChapter = 'all';
+      const chapterSelect = document.getElementById('europeChapter');
+      if (chapterSelect) chapterSelect.value = 'all';
+      renderEurope();
+    });
+  }
+  const europeReset = document.getElementById('europeReset');
+  if (europeReset) {
+    europeReset.addEventListener('click', () => {
+      europeSelected = new Set();
+      renderEurope();
+    });
+  }
+  const europeMapEl = document.getElementById('europeMap');
+  if (europeMapEl) {
+    europeMapEl.addEventListener('click', (ev) => {
+      const target = ev.target && ev.target.closest ? ev.target.closest('[data-europe-route]') : null;
+      if (!target) return;
+      toggleEuropeRoute(target.getAttribute('data-europe-route'));
+    });
+    europeMapEl.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      const target = ev.target && ev.target.closest ? ev.target.closest('[data-europe-route]') : null;
+      if (!target) return;
+      ev.preventDefault();
+      toggleEuropeRoute(target.getAttribute('data-europe-route'));
+    });
+  }
   const restartTop = document.getElementById('campaignRestartTop');
   if (restartTop) restartTop.addEventListener('click', restartCampaign);
   const restartFinal = document.getElementById('campaignRestartFinal');
@@ -1082,6 +1999,34 @@ async function init() {
   if (nextQuarter) nextQuarter.addEventListener('click', () => advanceCampaignQuarters(1));
   const nextYear = document.getElementById('campaignNextYear');
   if (nextYear) nextYear.addEventListener('click', () => advanceCampaignQuarters(4));
+  const tariffInput = document.getElementById('campaignTariff');
+  if (tariffInput) tariffInput.addEventListener('input', () => {
+    if (!campaignState) return;
+    try {
+      campaignState = setCampaignTariff(campaignState, Number(tariffInput.value), campaignData, calibrationSurrogate);
+      renderCampaign();
+    } catch (err) {
+      const status = document.getElementById('gameStatus');
+      if (status) status.textContent = `Fehler: ${err.message}`;
+    }
+  });
+  const dynToggle = document.getElementById('campaignDynamicToggle');
+  const seedInput = document.getElementById('campaignSeedInput');
+  function applyDynamicWorld() {
+    if (!campaignState) return;
+    try {
+      campaignState = setCampaignDynamicWorld(campaignState, {
+        enabled: !!(dynToggle && dynToggle.checked),
+        seed: seedInput && seedInput.value.trim() ? seedInput.value.trim() : '2027'
+      }, campaignData, calibrationSurrogate, campaignEventsData);
+      renderCampaign();
+    } catch (err) {
+      const status = document.getElementById('gameStatus');
+      if (status) status.textContent = `Fehler: ${err.message}`;
+    }
+  }
+  if (dynToggle) dynToggle.addEventListener('change', applyDynamicWorld);
+  if (seedInput) seedInput.addEventListener('change', applyDynamicWorld);
   const campaignMapEl = document.getElementById('campaignMap');
   if (campaignMapEl) {
     campaignMapEl.addEventListener('click', (ev) => {
@@ -1094,7 +2039,9 @@ async function init() {
   if (state.actions.length === ROUNDS.length) saveRun(true);
   render();
   renderCampaign();
-  const startMode = (params.get('director') === '1' || params.get('mode') === 'lab' || params.has('path')) ? 'lab' : 'campaign';
+  renderEurope();
+  const modeParam = params.get('mode');
+  const startMode = (params.get('director') === '1' || modeParam === 'lab' || params.has('path')) ? 'lab' : (modeParam === 'europe' ? 'europe' : 'campaign');
   setMode(startMode, false);
   if (params.get('director') === '1') {
     const { installDirector } = await import('./game_director.mjs');

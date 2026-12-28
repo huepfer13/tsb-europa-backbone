@@ -2,7 +2,7 @@
    TSB Europa-Backbone – Stromverbund- & Sektorkopplungs-Simulation (UMD)
    AUTOGENERIERT aus js/power_core.mjs – nicht manuell editieren.
    Generator: node scripts/build_power_umd.mjs
-   SHA-256(js/power_core.mjs): c6cdf4d2531b2675a199e5d554d43877125c67b2af75e7ef6466cd702b3cf1ee
+   SHA-256(js/power_core.mjs): b3418846bbf05e5ba2706b56db33e6e7d82f1408b45bcee58f18b058112f4fa2
 
    Browser-/Kompatibilitätsschicht für map.html und js/app.js.
    Der reine M2/Welle-2-Kern (PTDF/B_red, LODF, N-1, cbet/cbpf-Fallback,
@@ -2707,10 +2707,6 @@ function computePowerSimulation({
     coupling_rent_physical_meur: couplingPhysical,
     coupling_rent_transport_capex_residual_meur: couplingNeutralResidual,
     coupling_rent_decomposition_residual_meur: couplingDecompositionResidual,
-    welfare_traffic_mode: welfareTrafficMode,
-    traffic_coupling: trafficCoupling,
-    headline_coupling_rent_eur: null,
-    physical_coupling_proof_available: welfareTrafficMode !== 'uncoupled_stub' && trafficCoupling.coupled_traffic_proof_available === true,
     cost_ledger: costLedger,
     ledger: costLedger,
     double_counting_guard: accountingGuard,

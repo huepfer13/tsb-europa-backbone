@@ -1,0 +1,32 @@
+{
+  "fixture_purpose": "Synthetische Test-Fixture für calibration/sumo/export_sumo_surrogate.py --dry-run. Keine realen SUMO-Ergebnisse; darf nicht in data/calibration_surrogate.json geschrieben werden.",
+  "sumo_version": "fixture-synthetic-1.0",
+  "run_timestamp_utc": "2026-12-27T00:00:00Z",
+  "operating_days_per_year": 250,
+  "scenarios": {
+    "baseline_0pct": {
+      "trucks_loaded_day": 10850,
+      "truck_mean_speed_kmh": 48.0,
+      "truck_delay_hours_day": 38.0,
+      "insertion_queue_max_trucks": 5090
+    },
+    "shift_25pct": {
+      "trucks_loaded_day": 9050,
+      "truck_mean_speed_kmh": 51.5,
+      "truck_delay_hours_day": 31.0,
+      "insertion_queue_max_trucks": 4300
+    },
+    "shift_55pct": {
+      "trucks_loaded_day": 7250,
+      "truck_mean_speed_kmh": 56.2,
+      "truck_delay_hours_day": 22.5,
+      "insertion_queue_max_trucks": 3100
+    },
+    "shift_75pct": {
+      "trucks_loaded_day": 6050,
+      "truck_mean_speed_kmh": 59.0,
+      "truck_delay_hours_day": 17.0,
+      "insertion_queue_max_trucks": 2300
+    }
+  }
+}

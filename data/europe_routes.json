@@ -1,0 +1,1899 @@
+{
+  "schema_version": "1.0.0",
+  "status": "[Modellannahme] Basis-Korridorlayer der Europa-Erweiterung (41 Kern + 39 Ausbau + 20 Speditionshubs) mit 73 Basiskorridoren; die Gesamtspielwelt in data/game_world.json umfasst additiv 274 Routen (inkl. Top-100-, Stützpunkt-, Mega-/Bahn-, Industrie- und Lkw-Zwangs-Korridorschicht).",
+  "source_ids": [
+    "src_15",
+    "src_tent_reg_2024_1679"
+  ],
+  "solver_model": {
+    "status": "[Modellannahme] Planungsmodell zur Korridorbewertung auf Basis der kanonischen Kosten-/Nutzenparameter; kein Ersatz für die 576-Pfad-Strategie-Laborrechnung.",
+    "horizon_years": 60,
+    "discount_rate": 0.018,
+    "operating_days": 350,
+    "capex_mio_per_km": 22.5,
+    "node_cost_mio_eur": 150.0,
+    "risk_buffer_pct": 25.0,
+    "opex_pct_capex": 2.2,
+    "traction_kwh_per_km": 3.3,
+    "auxiliary_pct": 15.0,
+    "electricity_price_eur_per_kwh": 0.14,
+    "route_price_eur_per_truck_km": 0.26,
+    "co2_factor_t_per_truck_km": 0.00072,
+    "co2_price_eur_per_t": 300.0,
+    "external_cost_eur_per_truck_km": 0.12,
+    "capacity_trucks_per_day": 5760,
+    "default_shift_pct": 60.0,
+    "sea_link_capacity_trucks_per_day": 1200,
+    "sea_link_capex_mio_eur": 90.0,
+    "sea_link_opex_eur_per_truck_km": 0.35,
+    "sea_link_external_eur_per_truck_km": 0.05,
+    "priority_weights": {
+      "capacity_utilization": 0.35,
+      "public_bcr": 0.3,
+      "new_hub_connection": 0.2,
+      "revenue_coverage": 0.15
+    },
+    "thresholds": {
+      "prioritize_min_score": 0.34,
+      "prioritize_min_served_trucks_day": 220,
+      "conditional_min_score": 0.18,
+      "conditional_min_served_trucks_day": 60
+    },
+    "utilization_target_trucks_day": 1800,
+    "bcr_reference": 0.3
+  },
+  "chapters": [
+    {
+      "id": "chap_nordic",
+      "order": 1,
+      "title_key": "europe_chapter_nordic_title",
+      "description_key": "europe_chapter_nordic_desc"
+    },
+    {
+      "id": "chap_baltic",
+      "order": 2,
+      "title_key": "europe_chapter_baltic_title",
+      "description_key": "europe_chapter_baltic_desc"
+    },
+    {
+      "id": "chap_british",
+      "order": 3,
+      "title_key": "europe_chapter_british_title",
+      "description_key": "europe_chapter_british_desc"
+    },
+    {
+      "id": "chap_iberia_atlantic",
+      "order": 4,
+      "title_key": "europe_chapter_iberia_atlantic_title",
+      "description_key": "europe_chapter_iberia_atlantic_desc"
+    },
+    {
+      "id": "chap_adria_balkan",
+      "order": 5,
+      "title_key": "europe_chapter_adria_balkan_title",
+      "description_key": "europe_chapter_adria_balkan_desc"
+    },
+    {
+      "id": "chap_east",
+      "order": 6,
+      "title_key": "europe_chapter_east_title",
+      "description_key": "europe_chapter_east_desc"
+    },
+    {
+      "id": "chap_forwarder",
+      "order": 7,
+      "title_key": "europe_chapter_forwarder_title",
+      "description_key": "europe_chapter_forwarder_desc"
+    }
+  ],
+  "routes": [
+    {
+      "id": "N01_OSL_GOT",
+      "name": "Oslo–Göteborg",
+      "chapter": "chap_nordic",
+      "from": "OSL",
+      "to": "GOT",
+      "via": [
+        [
+          59.2,
+          11.4
+        ],
+        [
+          58.3,
+          12.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "N02_GOT_MAL",
+      "name": "Göteborg–Malmö",
+      "chapter": "chap_nordic",
+      "from": "GOT",
+      "to": "MAL",
+      "via": [
+        [
+          56.7,
+          12.7
+        ],
+        [
+          55.9,
+          13.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.22,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "N03_STO_MAL",
+      "name": "Stockholm–Malmö",
+      "chapter": "chap_nordic",
+      "from": "STO",
+      "to": "MAL",
+      "via": [
+        [
+          57.8,
+          15.0
+        ],
+        [
+          56.7,
+          13.6
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "N04_AAR_HAM",
+      "name": "Aarhus–Hamburg",
+      "chapter": "chap_nordic",
+      "from": "AAR",
+      "to": "HAM",
+      "via": [
+        [
+          55.6,
+          9.5
+        ],
+        [
+          54.5,
+          9.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "N05_MAL_LBC",
+      "name": "Malmö–Lübeck (Ostsee-Fähre)",
+      "chapter": "chap_nordic",
+      "from": "MAL",
+      "to": "LBC",
+      "via": [
+        [
+          55.6,
+          12.6
+        ],
+        [
+          54.8,
+          11.2
+        ]
+      ],
+      "mode": "sea_link",
+      "terrain_factor": 1.0,
+      "capture_share": 0.05,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "N06_TMP_HEL",
+      "name": "Tampere–Helsinki",
+      "chapter": "chap_nordic",
+      "from": "TMP",
+      "to": "HEL",
+      "via": [
+        [
+          61.0,
+          24.5
+        ],
+        [
+          60.5,
+          25.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "N07_HEL_TLL",
+      "name": "Helsinki–Tallinn (Finnischer Meerbusen)",
+      "chapter": "chap_nordic",
+      "from": "HEL",
+      "to": "TLL",
+      "via": [
+        [
+          60.0,
+          25.0
+        ],
+        [
+          59.7,
+          25.0
+        ]
+      ],
+      "mode": "sea_link",
+      "terrain_factor": 1.0,
+      "capture_share": 0.05,
+      "source_ids": [
+        "src_15",
+        "src_scsne_2026"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "N08_OSL_STO",
+      "name": "Oslo–Stockholm",
+      "chapter": "chap_nordic",
+      "from": "OSL",
+      "to": "STO",
+      "via": [
+        [
+          59.9,
+          12.5
+        ],
+        [
+          59.3,
+          15.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "B01_WAW_KAU",
+      "name": "Warschau–Kaunas",
+      "chapter": "chap_baltic",
+      "from": "WAW",
+      "to": "KAU",
+      "via": [
+        [
+          53.2,
+          22.3
+        ],
+        [
+          54.3,
+          23.1
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_rail_baltica_2026",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "B02_KAU_KLA",
+      "name": "Kaunas–Klaipėda",
+      "chapter": "chap_baltic",
+      "from": "KAU",
+      "to": "KLA",
+      "via": [
+        [
+          55.3,
+          22.5
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "B03_KAU_RIX",
+      "name": "Kaunas–Riga (Rail Baltica)",
+      "chapter": "chap_baltic",
+      "from": "KAU",
+      "to": "RIX",
+      "via": [
+        [
+          55.9,
+          23.8
+        ],
+        [
+          56.4,
+          24.1
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_rail_baltica_2026"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "B04_RIX_TLL",
+      "name": "Riga–Tallinn (Rail Baltica)",
+      "chapter": "chap_baltic",
+      "from": "RIX",
+      "to": "TLL",
+      "via": [
+        [
+          57.8,
+          24.6
+        ],
+        [
+          58.7,
+          25.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_rail_baltica_2026"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "B05_GDN_KAU",
+      "name": "Danzig–Kaunas",
+      "chapter": "chap_baltic",
+      "from": "GDN",
+      "to": "KAU",
+      "via": [
+        [
+          54.9,
+          21.8
+        ],
+        [
+          54.9,
+          22.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "B06_KLA_RIX",
+      "name": "Klaipėda–Riga",
+      "chapter": "chap_baltic",
+      "from": "KLA",
+      "to": "RIX",
+      "via": [
+        [
+          56.2,
+          22.5
+        ],
+        [
+          56.8,
+          23.6
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "W01_LON_FXT",
+      "name": "London Gateway–Felixstowe",
+      "chapter": "chap_british",
+      "from": "LON",
+      "to": "FXT",
+      "via": [
+        [
+          51.75,
+          0.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "W02_FXT_RTM",
+      "name": "Felixstowe–Rotterdam (Nordsee)",
+      "chapter": "chap_british",
+      "from": "FXT",
+      "to": "RTM",
+      "via": [
+        [
+          52.3,
+          2.6
+        ],
+        [
+          52.1,
+          3.5
+        ]
+      ],
+      "mode": "sea_link",
+      "terrain_factor": 1.0,
+      "capture_share": 0.05,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "W03_DUB_LON",
+      "name": "Dublin–London Gateway (Irische See)",
+      "chapter": "chap_british",
+      "from": "DUB",
+      "to": "LON",
+      "via": [
+        [
+          53.0,
+          -4.5
+        ],
+        [
+          52.2,
+          -2.5
+        ],
+        [
+          51.7,
+          -0.5
+        ]
+      ],
+      "mode": "sea_link",
+      "terrain_factor": 1.0,
+      "capture_share": 0.04,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "W04_LON_ANR",
+      "name": "London Gateway–Antwerpen (Nordsee)",
+      "chapter": "chap_british",
+      "from": "LON",
+      "to": "ANR",
+      "via": [
+        [
+          51.6,
+          1.8
+        ],
+        [
+          51.4,
+          3.2
+        ]
+      ],
+      "mode": "sea_link",
+      "terrain_factor": 1.0,
+      "capture_share": 0.05,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "I01_LEI_SIN",
+      "name": "Leixões–Sines",
+      "chapter": "chap_iberia_atlantic",
+      "from": "LEI",
+      "to": "SIN",
+      "via": [
+        [
+          40.2,
+          -8.8
+        ],
+        [
+          39.0,
+          -9.2
+        ],
+        [
+          38.3,
+          -9.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "I02_SIN_MAD",
+      "name": "Sines–Madrid",
+      "chapter": "chap_iberia_atlantic",
+      "from": "SIN",
+      "to": "MAD",
+      "via": [
+        [
+          38.5,
+          -6.5
+        ],
+        [
+          39.5,
+          -4.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.22,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "I03_BIL_ZAZ",
+      "name": "Bilbao–Zaragoza",
+      "chapter": "chap_iberia_atlantic",
+      "from": "BIL",
+      "to": "ZAZ",
+      "via": [
+        [
+          42.5,
+          -2.0
+        ],
+        [
+          41.9,
+          -1.1
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "I04_ZAZ_MAD",
+      "name": "Zaragoza–Madrid",
+      "chapter": "chap_iberia_atlantic",
+      "from": "ZAZ",
+      "to": "MAD",
+      "via": [
+        [
+          41.2,
+          -2.5
+        ],
+        [
+          40.6,
+          -3.3
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "I05_BIL_BOR",
+      "name": "Bilbao–Bordeaux",
+      "chapter": "chap_iberia_atlantic",
+      "from": "BIL",
+      "to": "BOR",
+      "via": [
+        [
+          44.2,
+          -1.5
+        ],
+        [
+          44.6,
+          -0.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "I06_LEH_PAR",
+      "name": "Le Havre–Paris",
+      "chapter": "chap_iberia_atlantic",
+      "from": "LEH",
+      "to": "PAR",
+      "via": [
+        [
+          49.3,
+          1.2
+        ],
+        [
+          49.0,
+          2.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "I07_LUX_PAR",
+      "name": "Bettembourg–Paris",
+      "chapter": "chap_iberia_atlantic",
+      "from": "LUX",
+      "to": "PAR",
+      "via": [
+        [
+          49.2,
+          4.5
+        ],
+        [
+          48.95,
+          3.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "I08_LUX_FRA",
+      "name": "Bettembourg–Frankfurt/Mannheim",
+      "chapter": "chap_iberia_atlantic",
+      "from": "LUX",
+      "to": "FRA",
+      "via": [
+        [
+          49.5,
+          7.3
+        ],
+        [
+          49.9,
+          8.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "I09_BIL_MAD",
+      "name": "Bilbao–Madrid",
+      "chapter": "chap_iberia_atlantic",
+      "from": "BIL",
+      "to": "MAD",
+      "via": [
+        [
+          42.7,
+          -4.3
+        ],
+        [
+          41.6,
+          -4.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A01_TRS_KOP",
+      "name": "Triest–Koper",
+      "chapter": "chap_adria_balkan",
+      "from": "TRS",
+      "to": "KOP",
+      "via": [
+        [
+          45.65,
+          13.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A02_KOP_RJK",
+      "name": "Koper–Rijeka",
+      "chapter": "chap_adria_balkan",
+      "from": "KOP",
+      "to": "RJK",
+      "via": [
+        [
+          45.5,
+          14.1
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A03_RJK_ZAG",
+      "name": "Rijeka–Zagreb",
+      "chapter": "chap_adria_balkan",
+      "from": "RJK",
+      "to": "ZAG",
+      "via": [
+        [
+          45.5,
+          15.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A04_ZAG_BEG",
+      "name": "Zagreb–Belgrad",
+      "chapter": "chap_adria_balkan",
+      "from": "ZAG",
+      "to": "BEG",
+      "via": [
+        [
+          45.2,
+          17.5
+        ],
+        [
+          44.9,
+          19.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A05_BEG_SAR",
+      "name": "Belgrad–Sarajevo",
+      "chapter": "chap_adria_balkan",
+      "from": "BEG",
+      "to": "SAR",
+      "via": [
+        [
+          44.2,
+          19.5
+        ],
+        [
+          43.9,
+          18.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A06_SAR_BAR",
+      "name": "Sarajevo–Bar",
+      "chapter": "chap_adria_balkan",
+      "from": "SAR",
+      "to": "BAR",
+      "via": [
+        [
+          43.0,
+          18.8
+        ],
+        [
+          42.5,
+          19.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.12,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A07_BEG_SKP",
+      "name": "Belgrad–Skopje",
+      "chapter": "chap_adria_balkan",
+      "from": "BEG",
+      "to": "SKP",
+      "via": [
+        [
+          43.5,
+          20.8
+        ],
+        [
+          42.7,
+          21.3
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A08_SKP_THE",
+      "name": "Skopje–Thessaloniki",
+      "chapter": "chap_adria_balkan",
+      "from": "SKP",
+      "to": "THE",
+      "via": [
+        [
+          41.3,
+          22.1
+        ],
+        [
+          40.9,
+          22.6
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A09_DUR_THE",
+      "name": "Durrës–Thessaloniki",
+      "chapter": "chap_adria_balkan",
+      "from": "DUR",
+      "to": "THE",
+      "via": [
+        [
+          41.0,
+          21.0
+        ],
+        [
+          40.7,
+          22.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A10_THE_SOF",
+      "name": "Thessaloniki–Sofia",
+      "chapter": "chap_adria_balkan",
+      "from": "THE",
+      "to": "SOF",
+      "via": [
+        [
+          41.8,
+          23.1
+        ],
+        [
+          42.3,
+          23.3
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A11_NAP_BRI",
+      "name": "Neapel–Bari",
+      "chapter": "chap_adria_balkan",
+      "from": "NAP",
+      "to": "BRI",
+      "via": [
+        [
+          40.8,
+          15.5
+        ],
+        [
+          41.0,
+          16.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A12_BRI_DUR",
+      "name": "Bari–Durrës (Adria-Fähre)",
+      "chapter": "chap_adria_balkan",
+      "from": "BRI",
+      "to": "DUR",
+      "via": [
+        [
+          41.1,
+          18.0
+        ],
+        [
+          41.2,
+          18.8
+        ]
+      ],
+      "mode": "sea_link",
+      "terrain_factor": 1.0,
+      "capture_share": 0.05,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A13_NAP_PAL",
+      "name": "Neapel–Palermo (Tyrrhenisches Meer)",
+      "chapter": "chap_adria_balkan",
+      "from": "NAP",
+      "to": "PAL",
+      "via": [
+        [
+          40.0,
+          14.2
+        ],
+        [
+          39.0,
+          13.8
+        ]
+      ],
+      "mode": "sea_link",
+      "terrain_factor": 1.0,
+      "capture_share": 0.05,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "A14_PIR_THE",
+      "name": "Piräus–Thessaloniki",
+      "chapter": "chap_adria_balkan",
+      "from": "PIR",
+      "to": "THE",
+      "via": [
+        [
+          39.3,
+          22.8
+        ],
+        [
+          40.0,
+          22.7
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "O01_BTS_KOS",
+      "name": "Bratislava–Košice",
+      "chapter": "chap_east",
+      "from": "BTS",
+      "to": "KOS",
+      "via": [
+        [
+          48.5,
+          19.8
+        ],
+        [
+          48.7,
+          20.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "O02_BUD_DEB",
+      "name": "Budapest–Debrecen",
+      "chapter": "chap_east",
+      "from": "BUD",
+      "to": "DEB",
+      "via": [
+        [
+          47.5,
+          20.3
+        ],
+        [
+          47.5,
+          21.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "O03_DEB_CLJ",
+      "name": "Debrecen–Cluj",
+      "chapter": "chap_east",
+      "from": "DEB",
+      "to": "CLJ",
+      "via": [
+        [
+          47.1,
+          22.2
+        ],
+        [
+          46.9,
+          23.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "O04_CLJ_BEG",
+      "name": "Cluj–Belgrad",
+      "chapter": "chap_east",
+      "from": "CLJ",
+      "to": "BEG",
+      "via": [
+        [
+          45.8,
+          22.0
+        ],
+        [
+          45.0,
+          21.0
+        ],
+        [
+          44.8,
+          20.5
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.15,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "O05_KOS_LVV",
+      "name": "Košice–Lviv",
+      "chapter": "chap_east",
+      "from": "KOS",
+      "to": "LVV",
+      "via": [
+        [
+          48.8,
+          22.7
+        ],
+        [
+          49.2,
+          23.5
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.17,
+      "source_ids": [
+        "src_15",
+        "src_jaspers_eib_ua_md_2023"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "O06_LVV_KYI",
+      "name": "Lviv–Kyiv",
+      "chapter": "chap_east",
+      "from": "LVV",
+      "to": "KYI",
+      "via": [
+        [
+          49.9,
+          25.5
+        ],
+        [
+          50.2,
+          28.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_jaspers_eib_ua_md_2023"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "O07_KYI_ODS",
+      "name": "Kyiv–Odesa",
+      "chapter": "chap_east",
+      "from": "KYI",
+      "to": "ODS",
+      "via": [
+        [
+          49.0,
+          29.5
+        ],
+        [
+          47.5,
+          30.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_jaspers_eib_ua_md_2023"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "O08_LVV_CHI",
+      "name": "Lviv–Chișinău",
+      "chapter": "chap_east",
+      "from": "LVV",
+      "to": "CHI",
+      "via": [
+        [
+          48.5,
+          25.5
+        ],
+        [
+          47.6,
+          27.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15",
+        "src_jaspers_eib_ua_md_2023"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "O09_CHI_ODS",
+      "name": "Chișinău–Odesa",
+      "chapter": "chap_east",
+      "from": "CHI",
+      "to": "ODS",
+      "via": [
+        [
+          47.4,
+          29.2
+        ],
+        [
+          46.8,
+          30.1
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15",
+        "src_jaspers_eib_ua_md_2023"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "O10_SOF_IST",
+      "name": "Sofia–Istanbul (Halkalı)",
+      "chapter": "chap_east",
+      "from": "SOF",
+      "to": "IST",
+      "via": [
+        [
+          42.2,
+          25.5
+        ],
+        [
+          41.5,
+          27.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridorpotenzial aus Endpunkt-Umschlag und Capture-Anteil; physische Trassierung/Genehmigung offen.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F01_MEMMINGEN_MUC",
+      "name": "Dachser Memmingen–München",
+      "chapter": "chap_forwarder",
+      "from": "SPD_MEMMINGEN",
+      "to": "MUC",
+      "via": [
+        [
+          48.2,
+          10.9
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F02_MEMMINGEN_STR",
+      "name": "Dachser Memmingen–Stuttgart",
+      "chapter": "chap_forwarder",
+      "from": "SPD_MEMMINGEN",
+      "to": "STR",
+      "via": [
+        [
+          48.4,
+          9.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F03_NEUSS_DUI",
+      "name": "Dachser Neuss–Duisburg",
+      "chapter": "chap_forwarder",
+      "from": "SPD_NEUSS",
+      "to": "DUI",
+      "via": [
+        [
+          51.3,
+          6.72
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F04_NEUSS_ANR",
+      "name": "Dachser Neuss–Antwerpen",
+      "chapter": "chap_forwarder",
+      "from": "SPD_NEUSS",
+      "to": "ANR",
+      "via": [
+        [
+          51.25,
+          5.5
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F05_ERLENSEE_FRA",
+      "name": "Dachser Frankfurt Ost–Frankfurt/Mannheim",
+      "chapter": "chap_forwarder",
+      "from": "SPD_ERLENSEE",
+      "to": "FRA",
+      "via": [
+        [
+          50.13,
+          8.78
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F06_DUISBURG_DUI",
+      "name": "DB Schenker Duisburg–Duisport",
+      "chapter": "chap_forwarder",
+      "from": "SPD_DUISBURG_SCHENKER",
+      "to": "DUI",
+      "via": [
+        [
+          51.42,
+          6.74
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.2,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F07_LEIPZIG_SCHENKER_BER",
+      "name": "DB Schenker Leipzig–Berlin Süd",
+      "chapter": "chap_forwarder",
+      "from": "SPD_LEIPZIG_SCHENKER",
+      "to": "BER",
+      "via": [
+        [
+          51.8,
+          13.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F08_DHL_LEIPZIG_DRS",
+      "name": "DHL Leipzig/Halle–Dresden",
+      "chapter": "chap_forwarder",
+      "from": "SPD_LEIPZIG_DHL",
+      "to": "DRS",
+      "via": [
+        [
+          51.2,
+          12.9
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F09_BONN_DHL_DUI",
+      "name": "DHL Bonn–Duisburg",
+      "chapter": "chap_forwarder",
+      "from": "SPD_BONN_DHL",
+      "to": "DUI",
+      "via": [
+        [
+          50.9,
+          7.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.15,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F10_FRANKFURT_KN_FRA",
+      "name": "Kühne+Nagel Frankfurt–Frankfurt/Mannheim",
+      "chapter": "chap_forwarder",
+      "from": "SPD_FRANKFURT_KN",
+      "to": "FRA",
+      "via": [
+        [
+          50.08,
+          8.65
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F11_HAMBURG_KN_HAM",
+      "name": "Kühne+Nagel Hamburg–Hamburg CTA",
+      "chapter": "chap_forwarder",
+      "from": "SPD_HAMBURG_KN",
+      "to": "HAM",
+      "via": [
+        [
+          53.53,
+          9.96
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F12_CPH_DSV_MAL",
+      "name": "DSV Kopenhagen–Malmö",
+      "chapter": "chap_forwarder",
+      "from": "SPD_HEDEHUSENE_DSV",
+      "to": "MAL",
+      "via": [
+        [
+          55.8,
+          12.6
+        ],
+        [
+          55.65,
+          12.9
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F13_HERNING_DSV_AAR",
+      "name": "DSV Herning–Aarhus",
+      "chapter": "chap_forwarder",
+      "from": "SPD_HERNING_DSV",
+      "to": "AAR",
+      "via": [
+        [
+          56.05,
+          9.5
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F14_DORTMUND_RHENUS_DUI",
+      "name": "Rhenus Dortmund–Duisburg",
+      "chapter": "chap_forwarder",
+      "from": "SPD_DORTMUND_RHENUS",
+      "to": "DUI",
+      "via": [
+        [
+          51.45,
+          7.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.17,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F15_OSNABRUECK_HAJ",
+      "name": "Hellmann Osnabrück–Hannover/Lehrte",
+      "chapter": "chap_forwarder",
+      "from": "SPD_OSNABRUECK_HELLMANN",
+      "to": "HAJ",
+      "via": [
+        [
+          52.3,
+          8.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.15,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F16_LAUTERACH_MUC",
+      "name": "Gebrüder Weiss Lauterach–München",
+      "chapter": "chap_forwarder",
+      "from": "SPD_LAUTERACH_GW",
+      "to": "MUC",
+      "via": [
+        [
+          47.8,
+          10.3
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.15,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F17_WELS_VIE",
+      "name": "Gebrüder Weiss Wels–Wien",
+      "chapter": "chap_forwarder",
+      "from": "SPD_WELS_GW",
+      "to": "VIE",
+      "via": [
+        [
+          48.2,
+          15.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F18_NEUENSTEIN_FRA",
+      "name": "GLS Neuenstein–Frankfurt/Mannheim",
+      "chapter": "chap_forwarder",
+      "from": "SPD_NEUENSTEIN_GLS",
+      "to": "FRA",
+      "via": [
+        [
+          50.4,
+          9.2
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.15,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F19_POZNAN_RABEN_LCJ",
+      "name": "Raben Poznań–Łódź",
+      "chapter": "chap_forwarder",
+      "from": "SPD_POZNAN_RABEN",
+      "to": "LCJ",
+      "via": [
+        [
+          52.3,
+          17.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F20_PHALSBOURG_FM_LUX",
+      "name": "FM Logistic Phalsbourg–Bettembourg",
+      "chapter": "chap_forwarder",
+      "from": "SPD_PHALSBOURG_FM",
+      "to": "LUX",
+      "via": [
+        [
+          48.9,
+          6.8
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.14,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F21_ORGON_ID_MRS",
+      "name": "ID Logistics Orgon–Marseille/Fos",
+      "chapter": "chap_forwarder",
+      "from": "SPD_ORGON_ID",
+      "to": "MRS",
+      "via": [
+        [
+          43.6,
+          4.9
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.13,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "F22_PARIS_GEODIS_PAR",
+      "name": "Geodis Paris/Gennevilliers–Paris",
+      "chapter": "chap_forwarder",
+      "from": "SPD_PARIS_GEODIS",
+      "to": "PAR",
+      "via": [
+        [
+          48.92,
+          2.29
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.16,
+      "source_ids": [
+        "src_15"
+      ],
+      "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    }
+  ],
+  "forwarder_research": {
+    "method": "Kuratierte Web-Recherche (Unternehmensstandorte/Logistikzentren, Stand 2026-12-27) zu großen europäischen Speditionen und Kontraktlogistikern; keine vollständige Markterhebung.",
+    "companies": [
+      "DB Schenker",
+      "DHL Group",
+      "DSV",
+      "Dachser",
+      "FM Logistic",
+      "GLS",
+      "Gebrüder Weiss",
+      "Geodis",
+      "Hellmann",
+      "ID Logistics",
+      "Kühne+Nagel",
+      "Raben Group",
+      "Rhenus"
+    ],
+    "excluded": [
+      "RU",
+      "BY"
+    ],
+    "caveat": "[Modellannahme] Standorte und Kapazitäten sind Planungsannahmen ohne Gewähr; Unternehmensnamen dienen der Orientierung und belegen keine Zusage oder Beteiligung."
+  }
+}
