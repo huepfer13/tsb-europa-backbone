@@ -3,7 +3,9 @@
 Mit dieser Anleitung reichst du einen eigenen Netz-Entwurf aus dem freien Aufbau-Explorer
 (`feat/v2.2-free-campaign`) reproduzierbar ein und lässt ihn automatisch von GitHub
 nachrechnen. Alle Modellparameter und Pachtsätze stammen serverseitig aus dem
-Repository – manipulierbare Zahlen werden nicht akzeptiert.
+Repository – manipulierbare Zahlen werden nicht akzeptiert. **Hinweis:** Der Browser-Explorer
+ist derzeit noch nicht in `game.html` integriert; ein gültiger Payload kann bis dahin aus
+den Schema-Fixtures bzw. über `evaluateFreeBuildPlan` erzeugt werden.
 
 ## 1. Lauf aus dem Explorer exportieren
 
@@ -30,8 +32,12 @@ Repository – manipulierbare Zahlen werden nicht akzeptiert.
 ## 3. Was die Verify-Antwort bedeutet
 
 Der Workflow `Verify Community Run (Zero-Trust)` prüft Größe, Schema/Allowlist,
-rechnet die `actions` in `evaluateFreeBuildPlan` deterministisch nach und vergleicht
-`claimed_summary`, bevor er die `run_id` in `data/community_runs_index.json` ablegt.
+Duplikate/Selbstschleifen von Aktionen, verifiziert den deklarierten `engine_commit`
+gegen den ausgecheckten Repository-Stand (`--verify-commit`), rechnet die `actions` in
+`evaluateFreeBuildPlan` deterministisch nach und vergleicht **alle** Felder von
+`claimed_summary` (inkl. `regional_pull`, Risikostufe, Entkopplung und optionalem
+`multi_utility_opt_delta_mio_y`), bevor er die `run_id` in
+`data/community_runs_index.json` ablegt.
 
 | Antwort / Status | Bedeutung | Nächster Schritt |
 | :--- | :--- | :--- |

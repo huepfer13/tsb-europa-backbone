@@ -4,10 +4,12 @@
  * Verwendung:
  *   node scripts/verify_community_run.mjs --input path/to/submission.json
  *   node scripts/verify_community_run.mjs --input path/to/submission.json --write-index
+ *   node scripts/verify_community_run.mjs --input path/to/submission.json --verify-commit
  */
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -41,6 +43,7 @@ function parseArgs(argv) {
     input: null,
     indexPath: path.join(ROOT, "data", "community_runs_index.json"),
     writeIndex: false,
+    verifyCommit: false,
     engineModule: path.join(ROOT, "js", "evaluate_free_build.mjs")
   };
   for (let i = 2; i < argv.length; i += 1) {
@@ -49,6 +52,7 @@ function parseArgs(argv) {
     else if (token === "--index" && argv[i + 1]) args.indexPath = path.resolve(argv[++i]);
     else if (token === "--engine" && argv[i + 1]) args.engineModule = path.resolve(argv[++i]);
     else if (token === "--write-index") args.writeIndex = true;
+    else if (token === "--verify-commit") args.verifyCommit = true;
     else fail(`Unbekanntes Argument: ${token}`);
   }
   if (!args.input) fail("Bitte --input <pfad/zur/datei.json> angeben.");
@@ -74,6 +78,23 @@ function assertFiniteNumber(val, min, max, label, errors) {
   return true;
 }
 
+function verifyEngineCommit(declaredCommit) {
+  let head;
+  let resolved;
+  try {
+    head = execFileSync("git", ["-C", ROOT, "rev-parse", "HEAD"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    resolved = execFileSync("git", ["-C", ROOT, "rev-parse", "--verify", `${declaredCommit}^{commit}`], {
+      encoding: "utf8", stdio: ["ignore", "pipe", "ignore"]
+    }).trim();
+  } catch (err) {
+    fail(`engine_commit '${declaredCommit}' ist kein auflösbarer Git-Commit im Repository.`);
+  }
+  if (resolved !== head) {
+    fail(`engine_commit ${declaredCommit} (${resolved.slice(0, 12)}) entspricht nicht dem geprüften Repository-Stand ${head.slice(0, 12)}.`);
+  }
+  return resolved;
+}
+
 function validateSubmission(payload) {
   const errors = [];
   if (!assertOnlyKeys(payload, ALLOWED_TOP_KEYS, "root", errors)) return errors;
@@ -87,6 +108,8 @@ function validateSubmission(payload) {
   if (!Array.isArray(payload.actions) || payload.actions.length < 1 || payload.actions.length > MAX_ACTIONS) {
     errors.push(`actions muss ein Array mit 1 bis ${MAX_ACTIONS} Einträgen sein.`);
   } else {
+    const seenHubs = new Set();
+    const seenCorridors = new Set();
     payload.actions.forEach((action, idx) => {
       const label = `actions[${idx}]`;
       if (typeof action !== "object" || action === null || Array.isArray(action)) {
@@ -97,12 +120,26 @@ function validateSubmission(payload) {
         case "build_hub":
           assertOnlyKeys(action, new Set(["type", "hubId"]), label, errors);
           if (typeof action.hubId !== "string" || !ID_RE.test(action.hubId)) errors.push(`${label}.hubId ist ungültig.`);
+          else if (seenHubs.has(action.hubId)) errors.push(`${label}: doppelte build_hub-Action für '${action.hubId}'.`);
+          else seenHubs.add(action.hubId);
           break;
-        case "build_corridor":
+        case "build_corridor": {
           assertOnlyKeys(action, new Set(["type", "fromHubId", "toHubId"]), label, errors);
-          if (typeof action.fromHubId !== "string" || !ID_RE.test(action.fromHubId)) errors.push(`${label}.fromHubId ist ungültig.`);
-          if (typeof action.toHubId !== "string" || !ID_RE.test(action.toHubId)) errors.push(`${label}.toHubId ist ungültig.`);
+          const fromOk = typeof action.fromHubId === "string" && ID_RE.test(action.fromHubId);
+          const toOk = typeof action.toHubId === "string" && ID_RE.test(action.toHubId);
+          if (!fromOk) errors.push(`${label}.fromHubId ist ungültig.`);
+          if (!toOk) errors.push(`${label}.toHubId ist ungültig.`);
+          if (fromOk && toOk) {
+            if (action.fromHubId === action.toHubId) {
+              errors.push(`${label}: fromHubId und toHubId dürfen nicht identisch sein.`);
+            } else {
+              const key = [action.fromHubId, action.toHubId].sort().join("|");
+              if (seenCorridors.has(key)) errors.push(`${label}: doppelte build_corridor-Action für ${action.fromHubId} ↔ ${action.toHubId}.`);
+              else seenCorridors.add(key);
+            }
+          }
           break;
+        }
         case "set_logistics_anchor":
           assertOnlyKeys(action, new Set(["type", "hubId", "anchor"]), label, errors);
           if (typeof action.hubId !== "string" || !ID_RE.test(action.hubId)) errors.push(`${label}.hubId ist ungültig.`);
@@ -151,6 +188,10 @@ function validateSubmission(payload) {
       if (cs.system_impact.included_in_core_freight_and_power !== false) errors.push("system_impact.included_in_core_freight_and_power muss false sein.");
     }
     if (assertOnlyKeys(cs.regional_pull, new Set(["connected_hub_count", "catchup_hub_count", "drain_hub_count", "additional_hub_pull_included"]), "claimed_summary.regional_pull", errors)) {
+      for (const key of ["connected_hub_count", "catchup_hub_count", "drain_hub_count"]) {
+        const val = cs.regional_pull[key];
+        if (!Number.isInteger(val) || val < 0 || val > 250) errors.push(`claimed_summary.regional_pull.${key} muss eine Ganzzahl im Bereich [0, 250] sein.`);
+      }
       if (cs.regional_pull.additional_hub_pull_included !== false) errors.push("regional_pull.additional_hub_pull_included muss false sein.");
     }
     if (assertOnlyKeys(cs.execution_readiness, new Set(["permitting_risk_level", "decoupled_from_core_build", "blocking_flags"]), "claimed_summary.execution_readiness", errors)) {
@@ -226,6 +267,22 @@ function compareSummary(claimed, actual) {
   checkNum("bankability.dscr_opt", claimed.bankability.dscr_opt, actual.axes.bankability.multiUtility.dscrOpt);
   checkNum("system_impact.trucks_shifted_per_day", claimed.system_impact.trucks_shifted_per_day, actual.axes.systemImpact.trucksShiftedPerDay);
   checkNum("system_impact.hvdc_transit_gw", claimed.system_impact.hvdc_transit_gw, actual.axes.systemImpact.hvdcTransitGw);
+  checkNum("regional_pull.connected_hub_count", claimed.regional_pull.connected_hub_count, actual.axes.regionalPull.connectedHubCount);
+  checkNum("regional_pull.catchup_hub_count", claimed.regional_pull.catchup_hub_count, actual.axes.regionalPull.catchupHubCount);
+  checkNum("regional_pull.drain_hub_count", claimed.regional_pull.drain_hub_count, actual.axes.regionalPull.drainHubCount);
+  if (Object.prototype.hasOwnProperty.call(claimed.bankability, "multi_utility_opt_delta_mio_y")) {
+    checkNum(
+      "bankability.multi_utility_opt_delta_mio_y",
+      claimed.bankability.multi_utility_opt_delta_mio_y,
+      actual.axes.bankability.multiUtility.cfadsOptDeltaMioPerYear
+    );
+  }
+  if (claimed.execution_readiness.permitting_risk_level !== actual.axes.executionReadiness.multiUtility.permittingRiskLevel) {
+    diffs.push(`execution_readiness.permitting_risk_level: claimed=${claimed.execution_readiness.permitting_risk_level}, computed=${actual.axes.executionReadiness.multiUtility.permittingRiskLevel}`);
+  }
+  if (claimed.execution_readiness.decoupled_from_core_build !== actual.axes.executionReadiness.multiUtility.decoupledFromCoreBuild) {
+    diffs.push(`execution_readiness.decoupled_from_core_build: claimed=${claimed.execution_readiness.decoupled_from_core_build}, computed=${actual.axes.executionReadiness.multiUtility.decoupledFromCoreBuild}`);
+  }
   if (actual.multiUtilityInvariants?.baseDscrExcludesWasteHeatAndRow !== true) diffs.push("Invariante verletzt: baseDscrExcludesWasteHeatAndRow !== true");
   if (actual.multiUtilityInvariants?.coreEnpvUnchanged !== true) diffs.push("Invariante verletzt: coreEnpvUnchanged !== true");
   if (actual.multiUtilityInvariants?.noDoubleCountedHubPull !== true) diffs.push("Invariante verletzt: noDoubleCountedHubPull !== true");
@@ -245,6 +302,7 @@ async function main() {
   try { payload = JSON.parse(raw.toString("utf8")); } catch (err) { fail(`Ungültiges JSON: ${err.message}`); }
   const schemaErrors = validateSubmission(payload);
   if (schemaErrors.length > 0) fail("Schema-Validierung fehlgeschlagen", schemaErrors);
+  if (args.verifyCommit) verifyEngineCommit(payload.engine_commit);
   const runId = computeRunId(payload);
   let index = { schema_version: "2.2.0", runs: [] };
   if (fs.existsSync(args.indexPath)) {

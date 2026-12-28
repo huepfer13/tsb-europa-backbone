@@ -240,6 +240,72 @@ test('MU-13 Community-Verifier: Positiv-Fixture passiert, unzulässige Haircuts 
   assert.match(invalid.stderr, /Schema-Validierung fehlgeschlagen|unzulässiges Feld/);
 });
 
+test('MU-15 Community-Verifier: Commit-Bindung, vollständige claimed_summary und Duplikat-Schutz', () => {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(head.status, 0, 'Git-HEAD muss für Commit-Bindung verfügbar sein');
+  const commit = head.stdout.trim();
+  const base = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/sample_run_valid.json'), 'utf8'));
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+  const run = (payload, extraArgs = []) => {
+    const tmpFile = path.join(os.tmpdir(), `community-run-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.json`);
+    const tmpIndex = path.join(os.tmpdir(), `community-index-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.json`);
+    fs.writeFileSync(tmpFile, JSON.stringify(payload), 'utf8');
+    try {
+      return spawnSync(process.execPath, [
+        'scripts/verify_community_run.mjs',
+        '--input', tmpFile,
+        '--index', tmpIndex,
+        ...extraArgs
+      ], { cwd: ROOT, encoding: 'utf8' });
+    } finally {
+      fs.rmSync(tmpFile, { force: true });
+      fs.rmSync(tmpIndex, { force: true });
+    }
+  };
+
+  const validWithCommit = clone(base);
+  validWithCommit.engine_commit = commit;
+  const accepted = run(validWithCommit, ['--verify-commit']);
+  assert.equal(accepted.status, 0, accepted.stderr + accepted.stdout);
+  assert.match(accepted.stdout, /"status": "verified"/);
+
+  const wrongCommit = clone(base);
+  wrongCommit.engine_commit = 'deadbee';
+  const rejectedCommit = run(wrongCommit, ['--verify-commit']);
+  assert.notEqual(rejectedCommit.status, 0);
+  assert.match(rejectedCommit.stderr, /engine_commit/);
+
+  const wrongRegional = clone(base);
+  wrongRegional.claimed_summary.regional_pull.connected_hub_count = 250;
+  const rejectedRegional = run(wrongRegional);
+  assert.notEqual(rejectedRegional.status, 0);
+  assert.match(rejectedRegional.stderr, /regional_pull\.connected_hub_count/);
+
+  const wrongRisk = clone(base);
+  wrongRisk.claimed_summary.execution_readiness.permitting_risk_level = 'elevated';
+  const rejectedRisk = run(wrongRisk);
+  assert.notEqual(rejectedRisk.status, 0);
+  assert.match(rejectedRisk.stderr, /permitting_risk_level/);
+
+  const duplicateCorridor = clone(base);
+  duplicateCorridor.actions.push({ type: 'build_corridor', fromHubId: 'nbg_west', toHubId: 'regensburg_hafen' });
+  const rejectedDuplicate = run(duplicateCorridor);
+  assert.notEqual(rejectedDuplicate.status, 0);
+  assert.match(rejectedDuplicate.stderr, /doppelte build_corridor-Action/);
+
+  const selfLoop = clone(base);
+  selfLoop.actions.push({ type: 'build_corridor', fromHubId: 'nbg_west', toHubId: 'nbg_west' });
+  const rejectedSelfLoop = run(selfLoop);
+  assert.notEqual(rejectedSelfLoop.status, 0);
+  assert.match(rejectedSelfLoop.stderr, /dürfen nicht identisch sein/);
+
+  const wrongRegionalType = clone(base);
+  wrongRegionalType.claimed_summary.regional_pull.drain_hub_count = -1;
+  const rejectedRegionalType = run(wrongRegionalType);
+  assert.notEqual(rejectedRegionalType.status, 0);
+  assert.match(rejectedRegionalType.stderr, /Ganzzahl im Bereich/);
+});
+
 test('MU-14 Alltagssprache: cockpitSummary enthält keine Fachkürzel', () => {
   const out = evaluateFreeBuildPlan(withMu({
     darkFiber: { enabled: true, activeLengthKm: 100, contractedIruShare: 0.4, baseHaircut: 0.5 },
