@@ -1,0 +1,26 @@
+name: Workflow Drift Check (main vs. feat/v2.2)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Fetch feat/v2.2 workflow ref
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin feat/v2.2-free-campaign:refs/remotes/origin/feat/v2.2-free-campaign
+          git diff --exit-code origin/main..origin/feat/v2.2-free-campaign -- .github/workflows/verify-community-run.yml

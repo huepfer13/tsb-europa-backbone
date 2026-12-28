@@ -701,7 +701,7 @@
       "stage9_deduction_pct": 13.36,
       "construction_years": 3.5,
       "ramp_up_years": 3,
-      "note": "[Modellannahme] Ehrlicher Modus: Rebound 10 % + Trichter-/Backpressure-Abzug 3,36 % = Stufe-9-Referenzabzug 13,36 % (Peer-Review-Referenzlauf; isolierter Rebound 10 % ergibt NKI −338 Mio. €, Stufe 9 −573 Mio. €). Bauzeit 3,5 Jahre verzögert den Nutzenstrom (CAPEX konservativ zum Zeitpunkt 0); optionaler 3-jähriger Ramp-up. NKI (Mio. €) und BCR (Quotient) werden getrennt ausgewiesen."
+      "note": "[Modellannahme] Ehrlicher Modus: Rebound 10 % + Trichter-/Backpressure-Abzug 3,36 % = Stufe-9-Referenzabzug 13,36 %. Bei 70 % Wunschverlagerung bindet der Kapazitätsdeckel (5.760 LKW-Äq./Tag): Rebound (63 % Shift) und Stufe 9 (60,648 % Shift) ändern die bediente Menge nicht (Level −8.782,7 Mio. €, Delta 0). Unterhalb der Kapazität wirken sie direkt (Shift 20 %: Rebound −7.986,61 statt −7.786,97 Mio. €). Bauzeit 3,5 Jahre nominal werden als 4 diskrete S-Kurven-Jahre [0,20; 0,35; 0,30; 0,15] modelliert (CAPEX konservativ zum Zeitpunkt 0; optionaler 3-jähriger Ramp-up). NKI (Mio. €) und BCR (Quotient) werden getrennt ausgewiesen."
     },
     "fleet_and_recapex": {
       "fleet_units_base": 500,
@@ -2437,7 +2437,7 @@
       "stage9_deduction_pct": 13.36,
       "construction_years": 3.5,
       "ramp_up_years": 3,
-      "note": "[Modellannahme] Ehrlicher Modus für Baulos 0: 10 % Rebound + 3,36 % Trichter/Backpressure, 4 Baujahre S-Kurve und optionaler 3-Jahres-Ramp-up."
+      "note": "[Modellannahme] Ehrlicher Modus: Rebound 10 % + Trichter-/Backpressure-Abzug 3,36 % = Stufe-9-Referenzabzug 13,36 %. Bei 70 % Wunschverlagerung bindet der Kapazitätsdeckel (5.760 LKW-Äq./Tag): Rebound (63 % Shift) und Stufe 9 (60,648 % Shift) ändern die bediente Menge nicht (Level −8.782,7 Mio. €, Delta 0). Unterhalb der Kapazität wirken sie direkt (Shift 20 %: Rebound −7.986,61 statt −7.786,97 Mio. €). Bauzeit 3,5 Jahre nominal werden als 4 diskrete S-Kurven-Jahre [0,20; 0,35; 0,30; 0,15] modelliert (CAPEX konservativ zum Zeitpunkt 0; optionaler 3-jähriger Ramp-up). NKI (Mio. €) und BCR (Quotient) werden getrennt ausgewiesen."
     },
     "multi_utility": {
       "hgdc_cofinancing_mio_per_km": 2.0,
