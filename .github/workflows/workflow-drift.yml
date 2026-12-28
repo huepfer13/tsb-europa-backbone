@@ -23,14 +23,15 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags origin feat/v2.2-free-campaign:refs/remotes/origin/feat/v2.2-free-campaign
-          # Alle synchronisierten Verifier-Artefakte pruefen, nicht nur den Workflow-YAML.
+          # Synchronisierte Code-/Schema-/Fixture-Artefakte pruefen, nicht den Workflow-YAML allein.
+          # data/community_runs_index.json ist bewusst NICHT dabei: Der Index ist Laufzeit-Zustand
+          # und waechst durch verifizierte Community-Laeufe auf feat/v2.2-free-campaign.
           git diff --exit-code origin/main..origin/feat/v2.2-free-campaign -- \
             .github/workflows/verify-community-run.yml \
             scripts/verify_community_run.mjs \
             schemas/community_run.schema.json \
             js/evaluate_free_build.mjs \
-            data/community_runs_index.json \
             tests/fixtures/sample_run_valid.json \
             tests/fixtures/sample_run_invalid_haircut.json
-          # Der Index ist Laufzeit-Zustand, aber muss auf main parsebar bleiben.
+          # Der Index muss auf main parsebar bleiben (Laufzeit-Zustand, kein Drift-Vergleich).
           python3 -m json.tool data/community_runs_index.json >/dev/null
