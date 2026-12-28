@@ -33,6 +33,9 @@ DEFAULT_OUT_DIR = HERE / "outputs"
 STAGE5_SCRIPT = HERE / "extract_stage5_loads.mjs"
 
 SEED = 20261227
+# [Modellannahme] Redispatch-Kostensatz 120 EUR/MWh (kein kalibrierter
+# Marktpreis; konsistent mit docs/07 und als Sensitivitaets-/Methodenannahme
+# im Summary ausgewiesen). Nicht mit den LP-Grenzkosten zu verwechseln.
 REDISPATCH_COST_EUR_PER_MWH = 120.0
 VOLL_EUR_PER_MWH = 3000.0
 CO2_PRICE_EUR_PER_T = 300.0
@@ -713,6 +716,7 @@ def run_n1_screening(
     worst_conv = 0.0
     worst_id: str | None = None
     overloaded_hours = 0
+    failed_contingencies: list[dict[str, str]] = []
     contingencies = [("line", cid) for cid in critical_ac] + [("link", cid) for cid in critical_links] + [("conv", cid) for cid in critical_conv]
     for kind, cid in contingencies:
         sub, _ = build_network(grid, inputs, mode=mode, stage=stage, copperplate=False, snapshots=hours)
@@ -736,7 +740,8 @@ def run_n1_screening(
                     sub.links.loc[lid, "p_nom"] = 0.0
         try:
             solve_lopf(sub, f"N-1 {kind}:{cid}", grid=grid, link_map=link_map, enforce_converter_limits=True)
-        except Exception:
+        except Exception as exc:  # fail-closed: never silently skip a contingency
+            failed_contingencies.append({"contingency": f"{kind}:{cid}", "error": str(exc)})
             del sub
             continue
         ac_series = compute_ac_loading_series(sub)
@@ -752,6 +757,11 @@ def run_n1_screening(
                 worst_id = cid
         overloaded_hours += int(((ac_series > 100.05) | (conv_series > 100.05)).sum())
         del sub
+    if failed_contingencies:
+        raise RuntimeError(
+            f"N-1-Screening unvollstaendig: {len(failed_contingencies)} Kontingenz(en) fehlgeschlagen: "
+            + "; ".join(f"{x['contingency']}={x['error']}" for x in failed_contingencies[:5])
+        )
     return {
         "max_loading_ac_n1_pct": round(worst_ac, 2),
         "max_loading_converter_n1_pct": round(worst_conv, 2),
@@ -941,6 +951,13 @@ def _run_n1_and_summary(args: argparse.Namespace, grid: dict[str, Any], inputs: 
             "generated_at_utc": run_timestamp,
             "model_name": "pypsa_23zone_overlay",
             "not_full_pypsa_eur": True,
+        },
+        "assumptions": {
+            "redispatch_cost_eur_per_mwh": REDISPATCH_COST_EUR_PER_MWH,
+            "redispatch_cost_status": "[Modellannahme] 120 EUR/MWh (Sensitivitaets-/Methodenannahme, kein kalibrierter Marktpreis)",
+            "voll_eur_per_mwh": VOLL_EUR_PER_MWH,
+            "co2_price_eur_per_t": CO2_PRICE_EUR_PER_T,
+            "n1_scope": "top-24-Stresstunden, kritische Kuppelleitungen/HGUE/Konverter; Fehler fail-closed",
         },
         "inputs": {
             "capacity_years": inputs["capacity_years"],

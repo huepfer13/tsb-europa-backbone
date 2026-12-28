@@ -66,7 +66,7 @@ ohne zu optimieren.
   belastet. Im Kupferplatten-Marktlauf entfallen Netz- und Konvertergrenzen.
 * **Zwei-Stufen-Redispatch:** Kupferplatten-Marktlauf (`s_nom`/`p_nom = 1e6 MW`)
   vs. Netz-LOPF; Redispatch-Volumen `1/2 · Σ|p_net − p_mkt|`, Redispatch-Kosten
-  `120 €/MWh`. CO₂-Schattenpreis 300 €/t, VOLL 3000 €/MWh, HiGHS (`threads=1`,
+  `120 €/MWh` (**[Modellannahme]**, kein kalibrierter Marktpreis; im Summary als `assumptions.redispatch_cost_status` ausgewiesen). CO₂-Schattenpreis 300 €/t, VOLL 3000 €/MWh, HiGHS (`threads=1`,
   `random_seed=20261227`, `presolve=on`, `solver=simplex`). Dual-Simplex
   liefert für das LP dasselbe Optimum wie IPM, vermeidet aber die
   IPM+Crossover-Laufzeit von >11 min pro 8760-h-Solve und damit Swap-Spitzen.
@@ -90,7 +90,7 @@ beide NetCDF-Dateien (`baseline_nep.nc`, `joint_tsb_stage5.nc`) sowie in
   8× Last) über kritische 380-kV-Kuppelleitungen, `hvdc_suedlink`,
   `hvdc_suedostlink` und `cv_nue`/`cv_drs`/`cv_prg` →
   `max_loading_ac_n1_pct`, `max_loading_converter_n1_pct`,
-  `n1_overloaded_hours_count`, `n1_worst_contingency_id`.
+  `n1_overloaded_hours_count`, `n1_worst_contingency_id`. Fehlgeschlagene Kontingenz-LP-Läufe werden nicht mehr still übersprungen, sondern lösen einen `RuntimeError` aus (fail-closed). Die N-1-Metriken bleiben durch die harten Leitungs-/Konvertergrenzen im LP auf ≤100 % begrenzt; eine Lastabwurf-/VOLL-N-1-Bewertung ist als offene Erweiterung dokumentiert.
 
 ## OOM-Härtung: isolierte Einzelszenarien
 
@@ -171,7 +171,9 @@ Der ausgewiesene Redispatch-Effekt ist in `data/canonical_metrics.json` als
 Info-Hinweis angezeigt – niemals als 60-Jahres-Barwert auf `balance_mrd` addiert.
 `artifact_sha256` ist der SHA-256 über die newline-verketteten SHA-256-Digests
 von `config.tsb_23zones.yaml`, `input_manifest.json`, `baseline_nep.nc` und
-`joint_tsb_stage5.nc`. Der Standard-`--check` prüft im CI ohne Rohartefakte nur
+`joint_tsb_stage5.nc`. Lokal am 28.12.2026 gegen die vorhandenen (git-ignorierten)
+Rohartefakte verifiziert: `artifact_sha256 = 2a466595027053f88dbf15dff2318aaf5cc7a72afa54cffb9943abef0a5bb5c3`
+(Inputs 133 MB, Outputs 112 MB); die dauerhafte Archivierung der Rohdaten bleibt offen. Der Standard-`--check` prüft im CI ohne Rohartefakte nur
 deren Format; `--check --verify-artifacts` prüft die Dateien fail-closed, sobald
 der git-ignorierte Offline-Lauf lokal vorhanden ist (und meldet fehlende Artefakte
 bei `calibrated` als Fehler).

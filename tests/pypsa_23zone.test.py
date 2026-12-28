@@ -46,6 +46,34 @@ class PyPSA23ZoneTests(unittest.TestCase):
             self.assertAlmostEqual(savings_max - savings_base, abs(savings_base) * 0.2)
             self.assertAlmostEqual(savings_base - savings_min, abs(savings_base) * 0.2)
 
+    def test_n1_screening_does_not_silently_skip_failed_contingencies(self):
+        try:
+            import pandas  # noqa: F401
+            import numpy  # noqa: F401
+            import pypsa  # noqa: F401
+        except ImportError:
+            self.skipTest("pypsa/pandas fehlen in System-Python")
+        sys.path.insert(0, str(PYDIR))
+        import run_23zone_8760h as run  # noqa: E402
+        grid = {"ac_edges": [{"id": "ac_de_ch", "coupling": True}], "hvdc_edges": [], "converters": []}
+        orig_build = run.build_network
+        orig_solve = run.solve_lopf
+        import pandas as pd
+        class FakeNetwork:
+            lines = pd.DataFrame({"s_nom": [100.0]}, index=["ac_de_ch"])
+        def fake_build(*args, **kwargs):
+            return FakeNetwork(), {}
+        def boom(*args, **kwargs):
+            raise RuntimeError("synthetic solver failure")
+        run.build_network = fake_build
+        run.solve_lopf = boom
+        try:
+            with self.assertRaisesRegex(RuntimeError, "N-1-Screening unvollstaendig.*synthetic solver failure"):
+                run.run_n1_screening(grid, {}, "baseline_nep", 5, set())
+        finally:
+            run.build_network = orig_build
+            run.solve_lopf = orig_solve
+
     def test_schema_declares_power_grid_pypsa_fail_closed(self):
         schema = json.loads((ROOT / "schemas" / "calibration_surrogate.v1.schema.json").read_text(encoding="utf-8"))
         block = schema["properties"]["power_grid_pypsa"]
