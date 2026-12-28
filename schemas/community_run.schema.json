@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huepfer13/tsb-europa-backbone/schemas/community_run.schema.json",
+  "title": "TSB Free Campaign Community Run (Zero-Trust)",
+  "description": "Kompaktes, personenbezugsfreies Schema für deterministisch nachrechenbare Community-Läufe inkl. der drei erlaubten Multi-Utility-Actions. Keine eigenen Pachtsätze, Haircuts oder freien Texte zulässig.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "engine_commit", "seed", "actions", "claimed_summary"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.2.0" },
+    "engine_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 120,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/buildHubAction" },
+          { "$ref": "#/$defs/buildCorridorAction" },
+          { "$ref": "#/$defs/setLogisticsAnchorAction" },
+          { "$ref": "#/$defs/toggleDarkFiberAction" },
+          { "$ref": "#/$defs/setWasteHeatStationAction" },
+          { "$ref": "#/$defs/reserveH2RowAction" }
+        ]
+      }
+    },
+    "claimed_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bankability", "system_impact", "regional_pull", "execution_readiness"],
+      "properties": {
+        "bankability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dscr_base", "dscr_opt", "base_dscr_unchanged", "debt_sizing_basis"],
+          "properties": {
+            "dscr_base": { "type": "number", "minimum": 0, "maximum": 100 },
+            "dscr_opt": { "type": "number", "minimum": 0, "maximum": 100 },
+            "base_dscr_unchanged": { "type": "boolean", "const": true },
+            "debt_sizing_basis": { "type": "string", "const": "base_only" },
+            "multi_utility_opt_delta_mio_y": { "type": "number", "minimum": 0, "maximum": 1000 }
+          }
+        },
+        "system_impact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["trucks_shifted_per_day", "hvdc_transit_gw", "included_in_core_freight_and_power"],
+          "properties": {
+            "trucks_shifted_per_day": { "type": "number", "minimum": 0, "maximum": 500000 },
+            "hvdc_transit_gw": { "type": "number", "minimum": 0, "maximum": 500 },
+            "included_in_core_freight_and_power": { "type": "boolean", "const": false }
+          }
+        },
+        "regional_pull": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["connected_hub_count", "catchup_hub_count", "drain_hub_count", "additional_hub_pull_included"],
+          "properties": {
+            "connected_hub_count": { "type": "integer", "minimum": 0, "maximum": 250 },
+            "catchup_hub_count": { "type": "integer", "minimum": 0, "maximum": 250 },
+            "drain_hub_count": { "type": "integer", "minimum": 0, "maximum": 250 },
+            "additional_hub_pull_included": { "type": "boolean", "const": false }
+          }
+        },
+        "execution_readiness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["permitting_risk_level", "decoupled_from_core_build", "blocking_flags"],
+          "properties": {
+            "permitting_risk_level": { "type": "string", "enum": ["low", "moderate", "elevated"] },
+            "decoupled_from_core_build": { "type": "boolean" },
+            "blocking_flags": {
+              "type": "array",
+              "maxItems": 20,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "waste_heat_distance_over_30km",
+                  "h2_row_kks_pending_before_fid",
+                  "h2_row_coupled_to_core_permitting",
+                  "dark_fiber_length_capped",
+                  "h2_row_length_capped"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "idToken": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,47}$" },
+    "buildHubAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "hubId"],
+      "properties": { "type": { "type": "string", "const": "build_hub" }, "hubId": { "$ref": "#/$defs/idToken" } }
+    },
+    "buildCorridorAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "fromHubId", "toHubId"],
+      "properties": {
+        "type": { "type": "string", "const": "build_corridor" },
+        "fromHubId": { "$ref": "#/$defs/idToken" },
+        "toHubId": { "$ref": "#/$defs/idToken" }
+      }
+    },
+    "setLogisticsAnchorAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "hubId", "anchor"],
+      "properties": {
+        "type": { "type": "string", "const": "set_logistics_anchor" },
+        "hubId": { "$ref": "#/$defs/idToken" },
+        "anchor": { "type": "string", "enum": ["port", "rail_freight", "concrete_plant"] }
+      }
+    },
+    "toggleDarkFiberAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "enabled", "contractedIruShare"],
+      "properties": {
+        "type": { "type": "string", "const": "toggle_dark_fiber" },
+        "enabled": { "type": "boolean" },
+        "activeLengthKm": { "type": "number", "minimum": 0, "maximum": 20000 },
+        "contractedIruShare": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "setWasteHeatStationAction": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "hubId", "enabled", "localNetworkDistanceKm", "offtakeContracted"],
+      "properties": {
+        "type": { "type": "string", "const": "set_waste_heat_station" },
+        "hubId": { "$ref": "#/$defs/idToken" },
+        "enabled": { "type": "boolean" },
+        "localNetworkDistanceKm": { "type": "number", "minimum": 0, "maximum": 100 },
+        "offtakeContracted": { "type": "boolean" }
+      }
+    },
+    "reserveH2RowAction": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "enabled", "reservedLengthKm", "commodity", "decoupledPermitting"],
+      "properties": {
+        "type": { "type": "string", "const": "reserve_h2_row" },
+        "enabled": { "type": "boolean" },
+        "reservedLengthKm": { "type": "number", "minimum": 0, "maximum": 20000 },
+        "commodity": { "type": "string", "enum": ["h2", "co2", "mixed_row"] },
+        "externalFidConfirmed": { "type": "boolean", "default": false },
+        "decoupledPermitting": { "type": "boolean", "default": true },
+        "kksAssessmentStatus": { "type": "string", "enum": ["not_started", "in_review", "verified"], "default": "not_started" }
+      }
+    }
+  }
+}

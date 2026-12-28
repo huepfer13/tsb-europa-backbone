@@ -13,6 +13,7 @@ import {
   setCampaignTariff, setProjectBuildMode, setProjectFinancingMix,
   setCampaignDynamicWorld, resolveCampaignEvent
 } from '../js/game_campaign.mjs';
+import { evaluateFreeBuildPlan } from '../js/evaluate_free_build.mjs';
 
 const ROOT = process.cwd();
 const MIME = {
@@ -29,6 +30,24 @@ const MIME = {
 // 1) Deterministic quarterly engine assertions.
 const campaignData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game_campaign.json'), 'utf8'));
 const campaignEventsData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/campaign_events.json'), 'utf8'));
+// Multi-utility cockpit summary must stay plain-language (MU-14 / jargon gate).
+{
+  const freeOut = evaluateFreeBuildPlan({
+    hubs: ['core_west', 'hub_north'],
+    corridors: [{ fromHubId: 'core_west', toHubId: 'hub_north', lengthKm: 120 }],
+    anchors: { core_west: ['concrete_plant'], hub_north: ['port'] },
+    multiUtility: {
+      darkFiber: { enabled: true, activeLengthKm: 100, contractedIruShare: 0.4 },
+      converterWasteHeat: { enabled: true, stations: [{ hubId: 'core_west', converterGw: 2, localNetworkDistanceKm: 8, offtakeContracted: true }] },
+      h2Co2Row: { enabled: true, reservedLengthKm: 100, commodity: 'h2', externalFidConfirmed: true }
+    }
+  });
+  const plainRe = /\b(CAPEX|DSCR|FNPV|NKI|BCR|IRU|Haircut|KKS|ATEX|Seveso|FID|SPV|Spill)\b|A1\s*[–-]\s*A3/i;
+  for (const entry of freeOut.cockpitSummary) {
+    const text = [entry.headline, entry.effectNote, entry.riskNote].join(' ');
+    assert.equal(plainRe.test(text), false, `Fachkürzel im Multi-Utility-Cockpit: ${text}`);
+  }
+}
 let engineState = createInitialCampaignState(campaignData);
 assert.equal(engineState.current_quarter_label, 'Q1 2027');
 assert.equal(engineState.max_build_slots, 2);
@@ -186,7 +205,7 @@ function startStaticServer() {
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
-const FORBIDDEN = /\b(NKI|BCR|DSCR|FNPV|CAPEX|OPEX|Spill|localStorage)\b|State-Machine/i;
+const FORBIDDEN = /\b(NKI|BCR|DSCR|FNPV|CAPEX|OPEX|IRU|Haircut|KKS|ATEX|Seveso|FID|SPV|Spill|localStorage)\b|A1\s*[–-]\s*A3|State-Machine/i;
 
 async function assertNoJargon(page, label) {
   const text = await page.evaluate(() => {

@@ -1,0 +1,63 @@
+name: "Community-Run einreichen (Zero-Trust)"
+description: "Reiche einen deterministisch nachrechenbaren Lauf des freien Aufbau-Explorers (Schema 2.2.0) zur automatischen Verifikation ein."
+title: "[Community-Run] "
+labels: ["community-run"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Hinweise zur Einreichung
+        - Der Verifier prüft dein JSON **fail-closed** gegen `schemas/community_run.schema.json` (max. **32 KB**, max. **120 Actions**).
+        - Eigene Pachtsätze, Haircuts oder freie Textfelder sind nicht zulässig; alle `[Modellannahme]`-Defaults werden serverseitig aus dem Repository eingesetzt.
+        - Nach dem Absenden startet automatisch der Workflow `Verify Community Run (Zero-Trust)` und kommentiert das Ergebnis samt `run_id`.
+  - type: textarea
+    id: payload
+    attributes:
+      label: "Run-JSON (Schema 2.2.0)"
+      description: "Füge hier den exportierten JSON-Block ohne die umschließenden Backticks ein."
+      render: json
+      placeholder: |
+        {
+          "schema_version": "2.2.0",
+          "engine_commit": "0123abc",
+          "seed": 42,
+          "actions": [
+            { "type": "build_hub", "hubId": "nbg_west" },
+            { "type": "toggle_dark_fiber", "enabled": true, "contractedIruShare": 0.4 }
+          ],
+          "claimed_summary": {
+            "bankability": {
+              "dscr_base": 0.95,
+              "dscr_opt": 1.12,
+              "base_dscr_unchanged": true,
+              "debt_sizing_basis": "base_only"
+            },
+            "system_impact": {
+              "trucks_shifted_per_day": 12000,
+              "hvdc_transit_gw": 2.0,
+              "included_in_core_freight_and_power": false
+            },
+            "regional_pull": {
+              "connected_hub_count": 2,
+              "catchup_hub_count": 1,
+              "drain_hub_count": 0,
+              "additional_hub_pull_included": false
+            },
+            "execution_readiness": {
+              "permitting_risk_level": "low",
+              "decoupled_from_core_build": true,
+              "blocking_flags": []
+            }
+          }
+        }
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Kurz-Check vor dem Absenden"
+      options:
+        - label: "Die Datei ist ≤ 32 KB groß und enthält maximal 120 Actions."
+          required: true
+        - label: "Es sind keine eigenen Pachtsätze, Haircuts oder personenbezogenen Daten enthalten."
+          required: true

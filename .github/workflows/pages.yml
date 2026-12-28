@@ -38,6 +38,7 @@ jobs:
           for f in data/*.json; do python3 -m json.tool "$f" > /dev/null; done
           python3 -m json.tool data/nuts2_prosperity.geojson > /dev/null
           python3 -m json.tool schemas/calibration_surrogate.v1.schema.json > /dev/null
+          python3 -m json.tool schemas/community_run.schema.json > /dev/null
           node --check js/simulation.js
           node --check js/economics.js
           node --check js/power_core.mjs
@@ -107,6 +108,12 @@ jobs:
           node scripts/solve_game.mjs --objective pareto --check
           node scripts/build_canonical_metrics.mjs --check
           node scripts/build_sustainability_lca.mjs --check
+
+      - name: Multi-Utility & Community-Verifier Tests
+        run: |
+          node --check js/evaluate_free_build.mjs
+          node --check scripts/verify_community_run.mjs
+          node --test tests/multi_utility.test.mjs
 
       - name: Kalibrierungs-Surrogat Tests
         run: node --test tests/calibration_surrogate.test.mjs

@@ -6,6 +6,7 @@
 
 export const CAMPAIGN_ENGINE_VERSION = '2.1.0';
 
+
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const isFiniteNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 
