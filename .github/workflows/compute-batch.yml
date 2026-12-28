@@ -1,0 +1,198 @@
+name: Compute Batch (23-Zonen-PyPSA, workflow_dispatch)
+
+# Kostenloser GitHub-Actions-Rechenbatch für RAM-intensive Offline-Szenarien.
+# Jedes Matrix-Szenario läuft in einem eigenen ubuntu-latest-Runner (4 vCPU,
+# 16 GB RAM, 6 h Limit) mit threads=1 und eigenen Artefakten samt SHA-256.
+# Der Summary-Job führt N-1-Screening und Summary-Erzeugung auf Basis der
+# Matrix-Artefakte aus. Keine Änderungen an main/PR #2; rein manuell startbar.
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Szenario einzeln oder alle vier Matrix-Szenarien"
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - baseline_mkt
+          - baseline_net
+          - joint_mkt
+          - joint_net
+          - n1_and_summary
+      stage:
+        description: "TSB-Ausbaustufe (Standard 5)"
+        required: false
+        default: "5"
+        type: string
+      run_timestamp_utc:
+        description: "Optionaler fester ISO-UTC-Zeitstempel (leer = jetzt)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compute-batch-${{ github.ref }}-${{ github.event.inputs.scenario }}
+  cancel-in-progress: false
+
+jobs:
+  pypsa-23zone:
+    name: PyPSA 23-Zonen (${{ matrix.scenario }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario:
+          - baseline_mkt
+          - baseline_net
+          - joint_mkt
+          - joint_net
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Eingangsdaten cachen
+        uses: actions/cache@v4
+        with:
+          path: calibration/pypsa/inputs
+          key: pypsa-23zone-inputs-${{ hashFiles('calibration/pypsa/input_manifest.json') }}
+          restore-keys: |
+            pypsa-23zone-inputs-
+
+      - name: Gepinnte Pakete installieren
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -r calibration/pypsa/requirements-23zone.txt
+
+      - name: Eingangsdaten laden und Manifest fail-closed verifizieren
+        run: |
+          set -euo pipefail
+          python calibration/pypsa/fetch_inputs.py
+          git checkout -- calibration/pypsa/input_manifest.json
+          python calibration/pypsa/fetch_inputs.py --verify-only
+
+      - name: Szenario als isolierter Einzelprozess rechnen
+        if: ${{ github.event.inputs.scenario == 'all' || github.event.inputs.scenario == 'n1_and_summary' || github.event.inputs.scenario == matrix.scenario }}
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+          STAGE: ${{ github.event.inputs.stage }}
+          RUN_TS: ${{ github.event.inputs.run_timestamp_utc }}
+        run: |
+          set -euo pipefail
+          mkdir -p calibration/pypsa/outputs
+          ts="${RUN_TS:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
+          /usr/bin/time -v -o "calibration/pypsa/outputs/time_${SCENARIO}.txt" \
+            python calibration/pypsa/run_23zone_8760h.py \
+            --scenario "$SCENARIO" \
+            --out-dir calibration/pypsa/outputs \
+            --stage "$STAGE" \
+            --run-timestamp-utc "$ts" \
+            > "calibration/pypsa/outputs/log_${SCENARIO}.txt" 2>&1
+          case "$SCENARIO" in
+            baseline_mkt) files=(cache_baseline_market.pkl) ;;
+            baseline_net) files=(cache_baseline_network.pkl baseline_nep.nc) ;;
+            joint_mkt) files=(cache_joint_market.pkl) ;;
+            joint_net) files=(cache_joint_network.pkl joint_tsb_stage5.nc) ;;
+            *) echo "Unbekanntes Szenario: $SCENARIO" >&2; exit 2 ;;
+          esac
+          (cd calibration/pypsa/outputs && sha256sum "${files[@]}" "log_${SCENARIO}.txt" "time_${SCENARIO}.txt" > "SHA256SUMS_${SCENARIO}.txt")
+          cat "calibration/pypsa/outputs/SHA256SUMS_${SCENARIO}.txt"
+
+      - name: Artefakt inkl. SHA-256 hochladen
+        if: ${{ github.event.inputs.scenario == 'all' || github.event.inputs.scenario == 'n1_and_summary' || github.event.inputs.scenario == matrix.scenario }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pypsa-23zone-${{ matrix.scenario }}-${{ github.run_id }}
+          path: calibration/pypsa/outputs
+          retention-days: 14
+          if-no-files-found: error
+
+  pypsa-summary:
+    name: N-1-Screening und Summary
+    needs: pypsa-23zone
+    if: ${{ always() && (github.event.inputs.scenario == 'all' || github.event.inputs.scenario == 'n1_and_summary') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Eingangsdaten cachen
+        uses: actions/cache@v4
+        with:
+          path: calibration/pypsa/inputs
+          key: pypsa-23zone-inputs-${{ hashFiles('calibration/pypsa/input_manifest.json') }}
+          restore-keys: |
+            pypsa-23zone-inputs-
+
+      - name: Gepinnte Pakete installieren
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -r calibration/pypsa/requirements-23zone.txt
+
+      - name: Eingangsdaten laden und Manifest fail-closed verifizieren
+        run: |
+          set -euo pipefail
+          python calibration/pypsa/fetch_inputs.py
+          git checkout -- calibration/pypsa/input_manifest.json
+          python calibration/pypsa/fetch_inputs.py --verify-only
+
+      - name: Matrix-Artefakte herunterladen
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pypsa-23zone-*-${{ github.run_id }}
+          path: calibration/pypsa/outputs
+          merge-multiple: true
+
+      - name: Vollständigkeit der vier Szenario-Caches prüfen
+        run: |
+          set -euo pipefail
+          for f in cache_baseline_market.pkl cache_baseline_network.pkl \
+                   cache_joint_market.pkl cache_joint_network.pkl \
+                   baseline_nep.nc joint_tsb_stage5.nc; do
+            test -s "calibration/pypsa/outputs/$f" || { echo "FEHLER: $f fehlt" >&2; exit 1; }
+          done
+
+      - name: N-1-Screening und Summary als Einzelprozess
+        env:
+          STAGE: ${{ github.event.inputs.stage }}
+          RUN_TS: ${{ github.event.inputs.run_timestamp_utc }}
+        run: |
+          set -euo pipefail
+          ts="${RUN_TS:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
+          /usr/bin/time -v -o calibration/pypsa/outputs/time_n1_and_summary.txt \
+            python calibration/pypsa/run_23zone_8760h.py \
+            --scenario n1_and_summary \
+            --out-dir calibration/pypsa/outputs \
+            --stage "$STAGE" \
+            --run-timestamp-utc "$ts" \
+            > calibration/pypsa/outputs/log_n1_and_summary.txt 2>&1
+          cd calibration/pypsa/outputs
+          sha256sum pypsa_23zone_summary.json baseline_nep.nc joint_tsb_stage5.nc \
+            cache_n1.json log_n1_and_summary.txt time_n1_and_summary.txt > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Summary-Artefakt inkl. SHA-256 hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: pypsa-23zone-summary-${{ github.run_id }}
+          path: calibration/pypsa/outputs
+          retention-days: 14
+          if-no-files-found: error

@@ -99,12 +99,12 @@
       "snapshots": 8760,
       "seed": 20261227,
       "input_manifest_sha256": "659e3f42ea64b92b397d6f07c6a45cdaf6d065ca3ae20e414e859baf02115ffb",
-      "artifact_sha256": "b383724fa65f0a7c4650c769688e637221e803e602b732b6232d75d020aa7cdb",
-      "generated_at_utc": "2026-12-28T12:00:00Z"
+      "artifact_sha256": "2a466595027053f88dbf15dff2318aaf5cc7a72afa54cffb9943abef0a5bb5c3",
+      "generated_at_utc": "2026-12-28T14:17:22Z"
     },
     "metrics": {
-      "redispatch_relief_gwh_a": 22315.444,
-      "redispatch_relief_mio_a": 2677.853,
+      "redispatch_relief_gwh_a": 22316.634,
+      "redispatch_relief_mio_a": 2677.996,
       "system_cost_delta_mio_a": 5383.759,
       "curtailment_reduction_gwh_a": 7891.288,
       "pv_self_consumption_8760h_pct": 100.0,

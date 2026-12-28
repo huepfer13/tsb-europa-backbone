@@ -92,6 +92,7 @@ class PyPSA23ZoneTests(unittest.TestCase):
         warnings.filterwarnings("ignore")
         grid = json.loads((ROOT / "data" / "power_grid.json").read_text(encoding="utf-8"))
         inputs = run.load_2019_inputs(grid, manifest, PYDIR)
+        self.assertEqual(run.HIGHS_OPTIONS["threads"], 1, "OOM-Härtung: threads=1")
         snapshots = run._snapshots()[:24]
         net, meta = run.build_network(grid, inputs, mode="joint_tsb_stage5", stage=5, snapshots=snapshots)
         self.assertIn("converter_link_map", meta)

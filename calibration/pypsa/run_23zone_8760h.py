@@ -41,7 +41,9 @@ MAX_GAP_HOURS = 3
 # Größenordnungen schneller als IPM+Crossover (Benchmark 720 h: 7,9 s vs.
 # 665 s bei IPM+Crossover für 8760 h); vermeidet zudem Swap-Spitzen.
 HIGHS_OPTIONS = {
-    "threads": 4,
+    # threads=1 hält den Peak-RSS pro Szenario-Prozess klein (OOM-Härtung);
+    # Dual-Simplex ist ohnehin seriell deterministisch.
+    "threads": 1,
     "random_seed": SEED,
     "presolve": "on",
     "solver": "simplex",
@@ -825,66 +827,45 @@ def _solve_network_case(
     return result
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="23-Zonen-PyPSA-8760h-Kalibrierungslauf")
-    parser.add_argument("--grid", type=Path, default=DEFAULT_GRID)
-    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
-    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
-    parser.add_argument("--stage", type=int, default=5)
-    parser.add_argument("--dry-run", action="store_true", help="Prüft nur Manifest, Netzaufbau & Schema")
-    parser.add_argument("--skip-n1", action="store_true", help="N-1-Screening überspringen (nur Debug)")
-    parser.add_argument("--run-timestamp-utc", default=None)
-    parser.add_argument("--reuse-cache", action="store_true", help="Zwischenergebnisse aus outputs/cache_*.pkl wiederverwenden")
-    parser.add_argument("--case", choices=["baseline_market", "baseline_network", "joint_market", "joint_network", "n1"], default=None,
-                        help="Nur eine Phase in eigenem Prozess ausführen (speicherarm, checkpointing)")
-    args = parser.parse_args()
-
-    grid = json.loads(args.grid.read_text(encoding="utf-8"))
-    manifest, manifest_sha = load_and_verify_manifest(args.manifest)
-    inputs = load_2019_inputs(grid, manifest, args.manifest.parent)
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-
-    if args.case:
-        cache_dir = args.out_dir
-        if args.case == "baseline_market":
-            _solve_network_case(grid, inputs, "baseline_nep", True, args.stage, "baseline_market", cache_dir=cache_dir, reuse_cache=args.reuse_cache)
-        elif args.case == "baseline_network":
-            _solve_network_case(grid, inputs, "baseline_nep", False, args.stage, "baseline_network", args.out_dir / "baseline_nep.nc", cache_dir=cache_dir, reuse_cache=args.reuse_cache)
-        elif args.case == "joint_market":
-            _solve_network_case(grid, inputs, "joint_tsb_stage5", True, args.stage, "joint_market", cache_dir=cache_dir, reuse_cache=args.reuse_cache)
-        elif args.case == "joint_network":
-            _solve_network_case(grid, inputs, "joint_tsb_stage5", False, args.stage, "joint_network", args.out_dir / "joint_tsb_stage5.nc", cache_dir=cache_dir, reuse_cache=args.reuse_cache)
-        elif args.case == "n1":
-            n1_cache = args.out_dir / "cache_n1.json"
-            if args.reuse_cache and n1_cache.exists():
-                print("REUSE n1_screening", flush=True)
-            else:
-                print("START n1_screening", flush=True)
-                n1 = run_n1_screening(grid, inputs, "joint_tsb_stage5", args.stage, top_stress_hours(inputs))
-                n1_cache.write_text(json.dumps(n1, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-                print("DONE n1_screening", flush=True)
-        return
-
-    if args.dry_run:
-        n_base, meta_base = build_network(grid, inputs, mode="baseline_nep", stage=args.stage)
-        n_joint, meta_joint = build_network(grid, inputs, mode="joint_tsb_stage5", stage=args.stage)
-        print(
-            f"DRY-RUN OK: {len(grid['zones'])} Zonen, {len(n_base.lines)} AC-Linien, "
-            f"{len(n_base.links)} Basis-HGÜ-Links, {len(n_joint.links)} Joint-Links, "
-            f"{len(n_joint.generators)} Generatoren, {len(n_joint.storage_units)} Speicher, "
-            f"Manifest-SHA {manifest_sha[:12]}…, TSB-Last {inputs['stage5']['tsb_load_mw']} MW"
+def _load_cache(path: Path) -> dict[str, Any]:
+    import pickle
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Cache fehlt: {path}. Zuerst die vier Szenario-Schritte "
+            "(baseline_mkt, baseline_net, joint_mkt, joint_net) als eigene Prozesse ausführen."
         )
-        return
+    with path.open("rb") as fh:
+        return pickle.load(fh)
 
-    run_timestamp = (args.run_timestamp_utc or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")).strip()
+
+def _run_n1_and_summary(args: argparse.Namespace, grid: dict[str, Any], inputs: dict[str, Any],
+                        manifest_sha: str, run_timestamp: str) -> None:
+    cache_dir = args.out_dir
     base_nc = args.out_dir / "baseline_nep.nc"
     joint_nc = args.out_dir / "joint_tsb_stage5.nc"
+    for path in (base_nc, joint_nc):
+        if not path.exists():
+            raise FileNotFoundError(f"NetCDF-Artefakt fehlt: {path}")
+    base_mkt = _load_cache(cache_dir / "cache_baseline_market.pkl")
+    base_net = _load_cache(cache_dir / "cache_baseline_network.pkl")
+    joint_mkt = _load_cache(cache_dir / "cache_joint_market.pkl")
+    joint_net = _load_cache(cache_dir / "cache_joint_network.pkl")
 
-    cache_dir = args.out_dir
-    base_mkt = _solve_network_case(grid, inputs, "baseline_nep", True, args.stage, "baseline_market", cache_dir=cache_dir, reuse_cache=args.reuse_cache)
-    base_net = _solve_network_case(grid, inputs, "baseline_nep", False, args.stage, "baseline_network", base_nc, cache_dir=cache_dir, reuse_cache=args.reuse_cache)
-    joint_mkt = _solve_network_case(grid, inputs, "joint_tsb_stage5", True, args.stage, "joint_market", cache_dir=cache_dir, reuse_cache=args.reuse_cache)
-    joint_net = _solve_network_case(grid, inputs, "joint_tsb_stage5", False, args.stage, "joint_network", joint_nc, cache_dir=cache_dir, reuse_cache=args.reuse_cache)
+    top_hours = top_stress_hours(inputs)
+    n1_cache = args.out_dir / "cache_n1.json"
+    if args.skip_n1:
+        n1 = {
+            "max_loading_ac_n1_pct": None, "max_loading_converter_n1_pct": None,
+            "n1_overloaded_hours_count": None, "n1_worst_contingency_id": None,
+        }
+    elif args.reuse_cache and n1_cache.exists():
+        n1 = json.loads(n1_cache.read_text(encoding="utf-8"))
+        print("REUSE n1_screening", flush=True)
+    else:
+        print("START n1_screening", flush=True)
+        n1 = run_n1_screening(grid, inputs, "joint_tsb_stage5", args.stage, top_hours)
+        n1_cache.write_text(json.dumps(n1, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("DONE n1_screening", flush=True)
 
     rd_base_gwh = compute_redispatch_gwh(
         type("_N", (), {"generators_t": type("_T", (), {"p": base_net["p_gen"]})()})(),
@@ -905,23 +886,6 @@ def main() -> None:
     obj_base_net = base_net["objective"]
     obj_joint_mkt = joint_mkt["objective"]
     obj_joint_net = joint_net["objective"]
-
-    top_hours = top_stress_hours(inputs)
-    if args.skip_n1:
-        n1 = {
-            "max_loading_ac_n1_pct": None, "max_loading_converter_n1_pct": None,
-            "n1_overloaded_hours_count": None, "n1_worst_contingency_id": None,
-        }
-    else:
-        n1_cache = args.out_dir / "cache_n1.json"
-        if args.reuse_cache and n1_cache.exists():
-            n1 = json.loads(n1_cache.read_text(encoding="utf-8"))
-            print("REUSE n1_screening", flush=True)
-        else:
-            print("START n1_screening", flush=True)
-            n1 = run_n1_screening(grid, inputs, "joint_tsb_stage5", args.stage, top_hours)
-            n1_cache.write_text(json.dumps(n1, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            print("DONE n1_screening", flush=True)
 
     base_metrics = {
         "redispatch_gwh_a": round(rd_base_gwh, 3),
@@ -997,6 +961,65 @@ def main() -> None:
     out_json = args.out_dir / "pypsa_23zone_summary.json"
     out_json.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"OK: {out_json} (artifact_sha256={sha256_file(out_json)[:12]}…)")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="23-Zonen-PyPSA-8760h-Kalibrierungslauf (OOM-gehärtet, ein Szenario je Prozess)")
+    parser.add_argument("--grid", type=Path, default=DEFAULT_GRID)
+    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument("--stage", type=int, default=5)
+    parser.add_argument("--dry-run", action="store_true", help="Prüft nur Manifest, Netzaufbau & Schema")
+    parser.add_argument("--skip-n1", action="store_true", help="N-1-Screening überspringen (nur Debug)")
+    parser.add_argument("--run-timestamp-utc", default=None)
+    parser.add_argument("--reuse-cache", action="store_true", help="Zwischenergebnisse aus outputs/cache_*.pkl wiederverwenden")
+    parser.add_argument(
+        "--scenario",
+        choices=["baseline_mkt", "baseline_net", "joint_mkt", "joint_net", "n1_and_summary"],
+        default=None,
+        help="Genau ein Szenario in diesem Prozess rechnen (OOM-Härtung); "
+             "n1_and_summary führt N-1-Screening + Summary aus.",
+    )
+    args = parser.parse_args()
+    if not args.scenario and not args.dry_run:
+        parser.error("--scenario ist erforderlich (oder --dry-run); "
+                     "für alle Schritte sequenziell: calibration/pypsa/run_all_scenarios.sh")
+
+    grid = json.loads(args.grid.read_text(encoding="utf-8"))
+    manifest, manifest_sha = load_and_verify_manifest(args.manifest)
+    inputs = load_2019_inputs(grid, manifest, args.manifest.parent)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.dry_run:
+        n_base, meta_base = build_network(grid, inputs, mode="baseline_nep", stage=args.stage)
+        n_joint, meta_joint = build_network(grid, inputs, mode="joint_tsb_stage5", stage=args.stage)
+        print(
+            f"DRY-RUN OK: {len(grid['zones'])} Zonen, {len(n_base.lines)} AC-Linien, "
+            f"{len(n_base.links)} Basis-HGÜ-Links, {len(n_joint.links)} Joint-Links, "
+            f"{len(n_joint.generators)} Generatoren, {len(n_joint.storage_units)} Speicher, "
+            f"Manifest-SHA {manifest_sha[:12]}…, TSB-Last {inputs['stage5']['tsb_load_mw']} MW"
+        )
+        return
+
+    run_timestamp = (args.run_timestamp_utc or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")).strip()
+    cache_dir = args.out_dir
+    sc = args.scenario
+    if sc == "baseline_mkt":
+        _solve_network_case(grid, inputs, "baseline_nep", True, args.stage, "baseline_market",
+                            cache_dir=cache_dir, reuse_cache=args.reuse_cache)
+    elif sc == "baseline_net":
+        _solve_network_case(grid, inputs, "baseline_nep", False, args.stage, "baseline_network",
+                            args.out_dir / "baseline_nep.nc", cache_dir=cache_dir, reuse_cache=args.reuse_cache)
+    elif sc == "joint_mkt":
+        _solve_network_case(grid, inputs, "joint_tsb_stage5", True, args.stage, "joint_market",
+                            cache_dir=cache_dir, reuse_cache=args.reuse_cache)
+    elif sc == "joint_net":
+        _solve_network_case(grid, inputs, "joint_tsb_stage5", False, args.stage, "joint_network",
+                            args.out_dir / "joint_tsb_stage5.nc", cache_dir=cache_dir, reuse_cache=args.reuse_cache)
+    elif sc == "n1_and_summary":
+        _run_n1_and_summary(args, grid, inputs, manifest_sha, run_timestamp)
+    else:  # pragma: no cover - argparse choices makes this unreachable
+        parser.error(f"Unbekanntes Szenario: {sc}")
 
 
 if __name__ == "__main__":

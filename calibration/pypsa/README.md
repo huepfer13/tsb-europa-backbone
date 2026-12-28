@@ -66,7 +66,7 @@ ohne zu optimieren.
   belastet. Im Kupferplatten-Marktlauf entfallen Netz- und Konvertergrenzen.
 * **Zwei-Stufen-Redispatch:** Kupferplatten-Marktlauf (`s_nom`/`p_nom = 1e6 MW`)
   vs. Netz-LOPF; Redispatch-Volumen `1/2 · Σ|p_net − p_mkt|`, Redispatch-Kosten
-  `120 €/MWh`. CO₂-Schattenpreis 300 €/t, VOLL 3000 €/MWh, HiGHS (`threads=4`,
+  `120 €/MWh`. CO₂-Schattenpreis 300 €/t, VOLL 3000 €/MWh, HiGHS (`threads=1`,
   `random_seed=20261227`, `presolve=on`, `solver=simplex`). Dual-Simplex
   liefert für das LP dasselbe Optimum wie IPM, vermeidet aber die
   IPM+Crossover-Laufzeit von >11 min pro 8760-h-Solve und damit Swap-Spitzen.
@@ -92,12 +92,60 @@ beide NetCDF-Dateien (`baseline_nep.nc`, `joint_tsb_stage5.nc`) sowie in
   `max_loading_ac_n1_pct`, `max_loading_converter_n1_pct`,
   `n1_overloaded_hours_count`, `n1_worst_contingency_id`.
 
-## Lauf & Export
+## OOM-Härtung: isolierte Einzelszenarien
+
+Der 8760-h-Lauf ist für Workstations mit begrenztem RAM (~8 GB frei) gehärtet:
+
+* **Ein Szenario je Python-Prozess:** `--scenario {baseline_mkt,baseline_net,joint_mkt,joint_net,n1_and_summary}`
+  baut und löst genau ein Szenario, schreibt Cache/NetCDF auf Disk und beendet
+  sich sofort. Der Lineare-Programm-Speicher (Linopy/HiGHS) wird erst mit dem
+  Prozessende vollständig freigegeben.
+* **`threads=1`:** reduziert die parallelen Solver-Arbeitsmatrizen; der
+  Dual-Simplex bleibt deterministisch.
+* **Bound-Folding:** PyPSA-Einzelvariablen-Ungleichungen
+  (`Generator-fix-p-*`, `Line-fix-s-*`, `Link-fix-p-*`, `StorageUnit-fix-*`)
+  werden vor dem Matrixaufbau in LP-Variablenschranken gefaltet. Dadurch sinkt
+  die LP-Zeilenzahl bei identischem Optimum von ~7,1 Mio. auf ~0,79 Mio.
+* **Peak-RSS-Logging & Fail-closed-Schwelle:** Der Wrapper misst jeden Schritt
+  mit `/usr/bin/time -v`, schreibt `outputs/peak_rss_kb.tsv` und bricht bei
+  Überschreitung von 7,5 GB (`MAX_RSS_KB=7500000`) ab. Fallback ist die
+  GitHub-Actions-Matrix `.github/workflows/compute-batch.yml`
+  (`workflow_dispatch`, ein Szenario je `ubuntu-latest`-Runner mit 16 GB RAM).
+* **Niedrigpriorisierter Start:** `scripts/run_low_prio.sh` kapselt Befehle mit
+  `nice -n 19 ionice -c 3` (optional `USE_SYSTEMD=1` mit
+  `CPU_WEIGHT`/`MEM_HIGH_MB`/`MEM_MAX_MB`).
 
 ```bash
-.venv-pypsa/bin/python calibration/pypsa/run_23zone_8760h.py \
-  --out-dir calibration/pypsa/outputs
+# Alle 5 Schritte streng sequenziell als getrennte Subprozesse:
+calibration/pypsa/run_all_scenarios.sh --clean
 
+# Einzelschritt (z. B. nach Server-Restart):
+.venv-pypsa/bin/python calibration/pypsa/run_23zone_8760h.py \
+  --scenario baseline_mkt --out-dir calibration/pypsa/outputs
+```
+
+### Gemessene Peak-RSS-Werte (Lauf 2026-12-28, threads=1)
+
+Der sequenzielle Wrapper `calibration/pypsa/run_all_scenarios.sh --clean` lief
+lokal mit getrennten Python-Prozessen und `/usr/bin/time -v`; alle Schritte
+blieben deutlich unter der Fail-closed-Schwelle von 7,5 GB:
+
+| Schritt | Peak-RSS (kB) | entspricht | Laufzeit (s) |
+|---|---:|---:|---:|
+| `baseline_mkt` | 2.403.928 | ~2,29 GiB | 68 |
+| `baseline_net` | 2.507.900 | ~2,39 GiB | 87 |
+| `joint_mkt` | 2.922.680 | ~2,79 GiB | 89 |
+| `joint_net` | 3.070.352 | ~2,93 GiB | 222 |
+| `n1_and_summary` | 493.364 | ~0,47 GiB | 105 |
+
+Das Protokoll liegt im git-ignorierten `outputs/peak_rss_kb.tsv`; alle Blöcke
+dieses Laufs wurden anschließend fail-closed validiert und exportiert
+(`solver_method: "dual_simplex"`, `threads: 1`). Der vollständige
+PyPSA-Eur-Stack `power_8760h` bleibt unabhängig davon `pending_offline_run`.
+
+## Export & Validierung
+
+```bash
 .venv-pypsa/bin/python calibration/pypsa/export_surrogate.py \
   --model pypsa-23zone \
   --baseline calibration/pypsa/outputs/baseline_nep.nc \
@@ -107,7 +155,7 @@ beide NetCDF-Dateien (`baseline_nep.nc`, `joint_tsb_stage5.nc`) sowie in
   --out data/calibration_surrogate.json
 
 node scripts/validate_calibration_surrogate.mjs --check
-python3 tests/pypsa_23zone.test.py
+.venv-pypsa/bin/python tests/pypsa_23zone.test.py
 ```
 
 Der Export schreibt ausschließlich `power_grid_pypsa` (Status `calibrated`,
