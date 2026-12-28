@@ -3,8 +3,8 @@
 
 Real mode (requires the pinned environment from calibration/pypsa/environment.yml):
     python3 calibration/pypsa/export_surrogate.py \
-        --baseline results/baseline_nep.nc \
-        --joint results/joint_tsb_hvdc.nc \
+        --baseline calibration/pypsa/outputs/baseline_nep.nc \
+        --joint calibration/pypsa/outputs/joint_tsb_stage5.nc \
         --pypsa-eur-version v2025.x
 reads the two solved PyPSA-Eur NetCDF results, deterministically derives the
 redispatch savings band (min/base/max), curtailment reduction and remaining
@@ -44,8 +44,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "calibration/pypsa/config.tsb_23zones.yaml"
 DEFAULT_FIXTURE = ROOT / "calibration/pypsa/tests/fixture_summary.json"
-DEFAULT_BASELINE = ROOT / "calibration/pypsa/results/baseline_nep.nc"
-DEFAULT_JOINT = ROOT / "calibration/pypsa/results/joint_tsb_hvdc.nc"
+DEFAULT_BASELINE = ROOT / "calibration/pypsa/outputs/baseline_nep.nc"
+DEFAULT_JOINT = ROOT / "calibration/pypsa/outputs/joint_tsb_stage5.nc"
 DEFAULT_OUT = ROOT / "data/calibration_surrogate.json"
 DEFAULT_MANIFEST = ROOT / "calibration/pypsa/input_manifest.json"
 CANONICAL_METRICS = ROOT / "data/canonical_metrics.json"

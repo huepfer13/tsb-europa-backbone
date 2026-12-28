@@ -31,6 +31,12 @@ class PyPSA23ZoneTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
         self.assertIn("power_grid_pypsa=", proc.stdout)
 
+    def test_exporter_default_paths_point_to_outputs_dir(self):
+        sys.path.insert(0, str(PYDIR))
+        import export_surrogate  # noqa: E402
+        self.assertEqual(export_surrogate.DEFAULT_BASELINE.relative_to(ROOT).as_posix(), "calibration/pypsa/outputs/baseline_nep.nc")
+        self.assertEqual(export_surrogate.DEFAULT_JOINT.relative_to(ROOT).as_posix(), "calibration/pypsa/outputs/joint_tsb_stage5.nc")
+
     def test_fallback_joint_band_is_ordered_for_both_savings_signs(self):
         sys.path.insert(0, str(PYDIR))
         import export_surrogate  # noqa: E402
