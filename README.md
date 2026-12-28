@@ -73,6 +73,8 @@ node --test tests/simulation.test.mjs tests/europe_world.test.mjs tests/cooperat
 python3 scripts/run_uncertainty.py && git diff --exit-code data/uncertainty_summary.json
 node scripts/export_chart_series.mjs --check && node scripts/build_charts.mjs --check
 node scripts/build_cost_model.mjs --check
+node scripts/check_cost_model_ledger.mjs   # Ledger in data/cost_model.json gegen js/economics.js
+python3 scripts/check_links.py             # Quellen-Links (404/410 = fail, 403/000 = warn)
 python3 scripts/validate_i18n.py && python3 scripts/check_provenance.py
 node scripts/build_game_world.mjs --check
 python3 scripts/check_semantic_consistency.py

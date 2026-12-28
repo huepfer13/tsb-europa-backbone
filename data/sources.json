@@ -514,7 +514,9 @@
       "publisher": "European Commission (DG REGIO)",
       "date": "2021-09",
       "url": "https://ec.europa.eu/regional_policy/sources/guides/vademecum_2127/vademecum_2127_en.pdf",
-      "additional_urls": [],
+      "additional_urls": [
+        "https://ec.europa.eu/regional_policy/information-sources/publications/guides/2019/guide-to-cost-benefit-analysis-of-investment-projects_en"
+      ],
       "claims": "Ökonomische Projektbewertung mit ENPV, ERR und B/C-Verhältnis; Referenz-Diskontsätze: 3 % ökonomisch, 4 % finanziell (Abweichungen begründen).",
       "values": {
         "economic_discount_rate_pct": 3.0,
@@ -1311,7 +1313,9 @@
       "venue_or_publisher": "Max Bögl",
       "doi": null,
       "url": "https://www.max-boegl.de/de/unternehmen/ueber-uns/standorte.html",
-      "additional_urls": [],
+      "additional_urls": [
+        "https://max-boegl.de/unternehmen/standorte/"
+      ],
       "chapters": [
         "docs/09"
       ],
