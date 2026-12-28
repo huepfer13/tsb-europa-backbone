@@ -60,9 +60,28 @@ function readJson(rel) {
 }
 
 export function sha256File(rel) {
-  const p = path.join(ROOT, rel);
+  const p = path.isAbsolute(rel) ? rel : path.join(ROOT, rel);
   return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 }
+
+export function artifactDigest(files) {
+  const parts = files.map((rel) => sha256File(rel));
+  return crypto.createHash('sha256').update(`${parts.join('\n')}\n`, 'ascii').digest('hex');
+}
+
+const POWER_ARTIFACT_FILES = [
+  'calibration/pypsa/config.tsb_23zones.yaml',
+  'calibration/pypsa/input_manifest.json',
+  'calibration/pypsa/outputs/baseline_nep.nc',
+  'calibration/pypsa/outputs/joint_tsb_stage5.nc'
+];
+const SUMO_RESULT_FILES = ['baseline_0pct', 'shift_25pct', 'shift_55pct', 'shift_75pct']
+  .flatMap((sid) => ['summary.xml', 'tripinfo.xml', 'detectors.xml'].map((name) => `calibration/sumo/results/${sid}/${name}`));
+const SUMO_ARTIFACT_FILES = [
+  'calibration/sumo/config.baulos0_corridor.yaml',
+  'calibration/sumo/osm/baulos0_corridor.osm.pbf',
+  ...SUMO_RESULT_FILES
+];
 
 export function initialSurrogate() {
   return {
@@ -108,7 +127,7 @@ export function initialSurrogate() {
   };
 }
 
-export function validateSurrogate(data, { configSha256, sumoConfigSha256 } = {}) {
+export function validateSurrogate(data, { configSha256, sumoConfigSha256, verifyArtifacts = false } = {}) {
   const errors = [];
   const err = (msg) => errors.push(msg);
 
@@ -385,6 +404,24 @@ export function validateSurrogate(data, { configSha256, sumoConfigSha256 } = {})
       }
     }
   }
+
+  // ---- Optional artifact verification (local/pinned offline runs) ----
+  if (verifyArtifacts) {
+    const verifyBlock = (label, status, stored, files) => {
+      if (status !== 'calibrated') return;
+      const missing = files.filter((rel) => !fs.existsSync(path.join(ROOT, rel)));
+      if (missing.length) {
+        err(`${label}: calibrated, aber Artefakte fehlen (${missing.join(', ')})`);
+        return;
+      }
+      const actual = artifactDigest(files);
+      if (stored !== actual) {
+        err(`${label}: artifact_sha256=${String(stored)} passt nicht zu den Artefakten (erwartet ${actual})`);
+      }
+    };
+    verifyBlock('power_grid_pypsa', data.power_grid_pypsa?.status, data.power_grid_pypsa?.provenance?.artifact_sha256, POWER_ARTIFACT_FILES);
+    verifyBlock('traffic_baulos0_sumo', data.traffic_baulos0_sumo?.status, data.traffic_baulos0_sumo?.provenance?.artifact_sha256, SUMO_ARTIFACT_FILES);
+  }
   return errors;
 }
 
@@ -392,8 +429,9 @@ function main() {
   const args = new Set(process.argv.slice(2));
   const init = args.has('--init');
   const check = args.has('--check');
+  const verifyArtifacts = args.has('--verify-artifacts');
   if (!init && !check) {
-    console.error('Verwendung: node scripts/validate_calibration_surrogate.mjs --check | --init');
+    console.error('Verwendung: node scripts/validate_calibration_surrogate.mjs --check [--verify-artifacts] | --init');
     process.exit(2);
   }
   const filePath = path.join(ROOT, SURROGATE);
@@ -423,7 +461,7 @@ function main() {
     console.error(`FEHLER: ${SURROGATE} ungueltiges JSON: ${e.message}`);
     process.exit(1);
   }
-  const errors = validateSurrogate(data);
+  const errors = validateSurrogate(data, { verifyArtifacts });
   if (errors.length) {
     console.error('FEHLER: calibration_surrogate ungueltig:');
     for (const e of errors) console.error(' -', e);
@@ -442,7 +480,8 @@ function main() {
     : 'keine 23-Zonen-Kalibrierungswerte (Zero-Hallucination-Initialzustand)';
   console.log(
     `OK: ${SURROGATE} (power=${data.status}, ${powerDetail}; traffic=${traffic.status}, ${trafficDetail}; ` +
-    `power_grid_pypsa=${pg.status}, ${pgDetail}; sumo config sha256 ${traffic.provenance.config_sha256.slice(0, 12)})`
+    `power_grid_pypsa=${pg.status}, ${pgDetail}; sumo config sha256 ${traffic.provenance.config_sha256.slice(0, 12)}` +
+    `${verifyArtifacts ? '; Artefakt-Hashes verifiziert' : ''})`
   );
 }
 

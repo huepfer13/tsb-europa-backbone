@@ -155,6 +155,8 @@ PyPSA-Eur-Stack `power_8760h` bleibt unabhängig davon `pending_offline_run`.
   --out data/calibration_surrogate.json
 
 node scripts/validate_calibration_surrogate.mjs --check
+# Optional, fail-closed gegen lokale Rohartefakte/NetCDFs:
+node scripts/validate_calibration_surrogate.mjs --check --verify-artifacts
 .venv-pypsa/bin/python tests/pypsa_23zone.test.py
 ```
 
@@ -164,7 +166,10 @@ Der Export schreibt ausschließlich `power_grid_pypsa` (Status `calibrated`,
 `traffic_baulos0_sumo` bleibt unverändert) werden per Guard nicht verändert.
 `artifact_sha256` ist der SHA-256 über die newline-verketteten SHA-256-Digests
 von `config.tsb_23zones.yaml`, `input_manifest.json`, `baseline_nep.nc` und
-`joint_tsb_stage5.nc`.
+`joint_tsb_stage5.nc`. Der Standard-`--check` prüft im CI ohne Rohartefakte nur
+deren Format; `--check --verify-artifacts` prüft die Dateien fail-closed, sobald
+der git-ignorierte Offline-Lauf lokal vorhanden ist (und meldet fehlende Artefakte
+bei `calibrated` als Fehler).
 
 Die frühere, hier nicht mehr empfohlene Snakemake-/PyPSA-Eur-Vollstack-Skizze
 diente nur als konzeptioneller Ursprung; der 23-Zonen-Overlay-Lauf ist der
