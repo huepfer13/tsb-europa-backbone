@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.2.0",
+  "engine_commit": "0123456789abcdef0123456789abcdef01234567",
+  "seed": 42,
+  "actions": [
+    {
+      "type": "build_hub",
+      "hubId": "nbg_west"
+    },
+    {
+      "type": "toggle_dark_fiber",
+      "enabled": true,
+      "activeLengthKm": 110,
+      "contractedIruShare": 0.4,
+      "baseHaircut": 0.95,
+      "netLeasePerKmYearMio": 0.25
+    }
+  ],
+  "claimed_summary": {
+    "bankability": {
+      "dscr_base": 1.45,
+      "dscr_opt": 1.65,
+      "base_dscr_unchanged": true,
+      "debt_sizing_basis": "base_only"
+    },
+    "system_impact": {
+      "trucks_shifted_per_day": 12000,
+      "hvdc_transit_gw": 2.0,
+      "included_in_core_freight_and_power": false
+    },
+    "regional_pull": {
+      "connected_hub_count": 1,
+      "catchup_hub_count": 0,
+      "drain_hub_count": 0,
+      "additional_hub_pull_included": false
+    },
+    "execution_readiness": {
+      "permitting_risk_level": "low",
+      "decoupled_from_core_build": true,
+      "blocking_flags": []
+    }
+  }
+}

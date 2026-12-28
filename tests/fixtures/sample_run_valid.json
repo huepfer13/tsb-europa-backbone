@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.2.0",
+  "engine_commit": "0123456789abcdef0123456789abcdef01234567",
+  "seed": 42,
+  "actions": [
+    {
+      "type": "build_hub",
+      "hubId": "nbg_west"
+    },
+    {
+      "type": "build_hub",
+      "hubId": "regensburg_hafen"
+    },
+    {
+      "type": "build_corridor",
+      "fromHubId": "nbg_west",
+      "toHubId": "regensburg_hafen"
+    },
+    {
+      "type": "set_logistics_anchor",
+      "hubId": "regensburg_hafen",
+      "anchor": "port"
+    },
+    {
+      "type": "toggle_dark_fiber",
+      "enabled": true,
+      "activeLengthKm": 110,
+      "contractedIruShare": 0.4
+    },
+    {
+      "type": "set_waste_heat_station",
+      "hubId": "nbg_west",
+      "enabled": true,
+      "localNetworkDistanceKm": 8.5,
+      "offtakeContracted": false
+    },
+    {
+      "type": "reserve_h2_row",
+      "enabled": true,
+      "reservedLengthKm": 95,
+      "commodity": "h2",
+      "externalFidConfirmed": false,
+      "decoupledPermitting": true,
+      "kksAssessmentStatus": "in_review"
+    }
+  ],
+  "claimed_summary": {
+    "bankability": {
+      "dscr_base": 1.2427,
+      "dscr_opt": 1.2841,
+      "base_dscr_unchanged": true,
+      "debt_sizing_basis": "base_only"
+    },
+    "system_impact": {
+      "trucks_shifted_per_day": 2100,
+      "hvdc_transit_gw": 2.0,
+      "included_in_core_freight_and_power": false
+    },
+    "regional_pull": {
+      "connected_hub_count": 2,
+      "catchup_hub_count": 0,
+      "drain_hub_count": 0,
+      "additional_hub_pull_included": false
+    },
+    "execution_readiness": {
+      "permitting_risk_level": "moderate",
+      "decoupled_from_core_build": true,
+      "blocking_flags": [
+        "h2_row_kks_pending_before_fid",
+        "dark_fiber_length_capped",
+        "h2_row_length_capped"
+      ]
+    }
+  }
+}
