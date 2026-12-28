@@ -57,7 +57,11 @@ python3 -m http.server 8080
 ## Gates
 
 ```bash
-# Node 22 (siehe .nvmrc); alle Node-Tests bzw. alle deterministischen Gates:
+# Node 22 (siehe .nvmrc); Abhängigkeiten für Smoke-Tests (Playwright) deklariert installieren:
+npm ci --ignore-scripts
+npx playwright install chromium   # einmalig für die Browser-Smoke-Tests
+
+# alle Node-Tests bzw. alle deterministischen Gates:
 npm test
 npm run check
 npm run test:smokes
