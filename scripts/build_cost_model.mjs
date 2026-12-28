@@ -126,6 +126,8 @@ function fillFinancialCase(tplCase, r, scenario, economicMode) {
   const finDst = out.financial;
   const finSrc = scenario === 'honest' ? r.financial.honest : r.financial.gross;
   copyKeys(finDst, finSrc, Object.keys(finDst), `financial_reference.${scenario}`);
+  finDst.financingSurplusMio = finSrc.financingSurplusMio;
+  finDst.financing_surplus_mio_eur = finSrc.financing_surplus_mio_eur;
   return out;
 }
 
@@ -254,6 +256,8 @@ function buildCostModel(template) {
 
   // 8) Baulos 0 business case computed block
   const b0 = ECON.computeBaulos0BusinessCase(econCm);
+  const b0RiskPct = Number(b0.business_case && b0.business_case.declared_risk_buffer_pct) || 25;
+  const b0Risk = ECON.computeBaulos0BusinessCase(econCm, { riskBufferPct: b0RiskPct });
   const b0Low = ECON.computeBaulos0BusinessCase(econCm, { capexMioPerKm: 20.5 });
   const b0High = ECON.computeBaulos0BusinessCase(econCm, { capexMioPerKm: 22.0 });
   const bc = clone(tpl.baulos0_business_case.computed);
@@ -285,6 +289,34 @@ function buildCostModel(template) {
   copyKeys(range.high, b0High.financial.honest, Object.keys(range.high), 'b0.range.high');
   range.economic_honest_nki_low = b0Low.honest.nki;
   range.economic_honest_nki_high = b0High.honest.nki;
+  bc.traffic_basis = clone(b0.business_case.traffic_basis);
+  bc.risk_buffer_sensitivity = {
+    pct: b0RiskPct,
+    included_in_base: false,
+    economic_gross: {
+      nkiMioEur: b0Risk.gross.nki,
+      bcr: b0Risk.gross.bcr,
+      capexMioEur: b0Risk.gross.capex
+    },
+    economic_honest: {
+      nkiMioEur: b0Risk.honest.nki,
+      bcr: b0Risk.honest.bcr,
+      capexMioEur: b0Risk.honest.netCapex
+    },
+    financial_honest: {
+      totalCapex: b0Risk.financial.honest.totalCapex,
+      minDscr: b0Risk.financial.honest.minDscr,
+      dscrStatus: b0Risk.financial.honest.dscrStatus,
+      fnpvC: b0Risk.financial.honest.fnpvC,
+      fundingGapMioEur: b0Risk.financial.honest.fundingGapMioEur,
+      fundingGapPct: b0Risk.financial.honest.fundingGapPct,
+      grantAmount: b0Risk.financial.honest.grantAmount,
+      debtAmount: b0Risk.financial.honest.debtAmount,
+      equityAndAnchorAmount: b0Risk.financial.honest.equityAndAnchorAmount,
+      financingSurplusMio: b0Risk.financial.honest.financingSurplusMio
+    },
+    note: '[Modellannahme] 25 % Risikopuffer auf Basis-Infrastruktur-CAPEX inkl. Knoten; getrennte Sensitivität, nicht in der Basis.'
+  };
   next.baulos0_business_case.computed = bc;
 
   // 9) bankability sensitivity matrix

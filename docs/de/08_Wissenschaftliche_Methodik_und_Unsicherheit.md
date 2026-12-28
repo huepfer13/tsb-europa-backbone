@@ -65,7 +65,7 @@
 
 Deterministischer Referenzpunkt: P1 Basis ehrlich (Bauzeit + 13,36 %) ENPV −8.426,4 Mio. € (BCR 0,294); All-on ehrlich ENPV −9.170,3 Mio. € (BCR 0,288), FNPV(C) @ 4 % −7.143,9 Mio. €, Min-DSCR −1,574 (`breach`, gesperrt), Funding Gap 100,0 % (7.143,9 Mio. €). `P(DSCR >= 1,2)` ist in allen ehrlichen Szenarien 0,0 %.
 
-**W5-Bankability-Nachtrag:** Break-even für `Min-DSCR >= 1,20`: P1 All-on Zuschuss 100 % (Rand, schuldenfrei), HGÜ-Pacht 249,6515 Mio. €/a, Take-or-Pay nicht erreichbar (null); P1 Basis Zuschuss 100 %, Pacht 286,3253 Mio. €/a, Take-or-Pay null; Baulos 0 Zuschuss 100 %, Pacht 198,5426 Mio. €/a, Take-or-Pay null. Die W5-MC-Szenarien ergeben `P(DSCR >= 1,2) = 0,0 %` (`w5_grant_reduces_debt`, `w5_hvdc_lease_path`, `w5_take_or_pay_floor`) und 100 % gesperrte Verteilung. Details in docs/05 Abschnitt 5.2a und `data/uncertainty_summary.json#w5_sensitivity`.
+**W5-Bankability-Nachtrag:** Break-even für `Min-DSCR >= 1,20`: P1 All-on Zuschuss 100 % (Rand, schuldenfrei), HGÜ-Pacht 249,6515 Mio. €/a, Take-or-Pay nicht erreichbar (null); P1 Basis Zuschuss 100 %, Pacht 286,3253 Mio. €/a, Take-or-Pay null; Baulos 0 Zuschuss 100 %, Pacht 162,9256 Mio. €/a, Take-or-Pay null. Die W5-MC-Szenarien ergeben `P(DSCR >= 1,2) = 0,0 %` (`w5_grant_reduces_debt`, `w5_hvdc_lease_path`, `w5_take_or_pay_floor`) und 100 % gesperrte Verteilung. Details in docs/05 Abschnitt 5.2a und `data/uncertainty_summary.json#w5_sensitivity`.
 
 ## 3. M2-Umsetzung: PTDF-DC-Netz, N-1, EENS/VoLL und Kopplungsrente
 

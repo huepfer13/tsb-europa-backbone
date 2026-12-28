@@ -524,6 +524,8 @@ test('W4: Eigener Baulos-0-Business-Case ist strikt von P1 getrennt', () => {
   assert.equal(bc.length_km, 112.5);
   assert.deepEqual(bc.sections_km, { axis_0a_northwest: 38.0, offline_loop_feucht: 6.5, axis_0b_southeast_regensburg: 68.0 });
   assert.equal(bc.traffic_basis.trucks_per_day_2026, 8500);
+  assert.equal(bc.traffic_basis.section_truck_km_per_day, 402050);
+  assert.ok(Math.abs(bc.traffic_basis.length_weighted_full_length_trucks_per_day - 402050 / 112.5) < 1e-4);
   assert.equal(bc.traffic_basis.harbors.length, 2);
   assert.ok(bc.traffic_basis.motorways.includes('A3') && bc.traffic_basis.motorways.includes('A6'));
   assert.deepEqual(bc.pilot_cost_adjustment_mio_per_km_range, [-2.0, -0.5]);
@@ -552,8 +554,24 @@ test('W4: Eigener Baulos-0-Business-Case ist strikt von P1 getrennt', () => {
   const p1 = ECON.computeProjectEconomics(costModel, {});
   approx(p1.gross.capex, 3675, 0.01, 'P1-Regelnetz bleibt unverändert');
   approx(p1.gross.nki, -8782.655, 0.2);
-  approx(comp.economic_honest.nkiMioEur, -6882.68, 0.02, 'Baulos-0 ENPV ehrlich kanonisch');
-  approx(comp.economic_honest.bcr, 0.227, 0.001, 'Baulos-0 BCR ehrlich kanonisch');
+  approx(comp.economic_honest.nkiMioEur, -5915.35, 0.02, 'Baulos-0 ENPV ehrlich kanonisch (Abschnittsflussbasis)');
+  approx(comp.economic_honest.bcr, 0.126, 0.001, 'Baulos-0 BCR ehrlich kanonisch (Abschnittsflussbasis)');
+  approx(comp.economic_honest.trips, 650227.424, 0.01, 'Abschnittsfluss: 402.050 LKW-km/Tag x 60 % x (1-13,36 %) x 350 Tage / 112,5');
+  approx(comp.economic_gross.annualBenefitMioEur, 28.368648, 0.001, 'Brutto-Jahresnutzen aus Abschnittsflüssen, nicht 67,47');
+  assert.equal(fresh.business_case.traffic_basis.method, 'section_flow_length_weighted');
+  assert.equal(fresh.business_case.traffic_basis.section_truck_km_per_day, 402050);
+  assert.equal(fresh.business_case.risk_buffer_included_in_base, false);
+  assert.equal(bc.risk_buffer_basis, 'sensitivity_only_not_in_base');
+  assert.equal(bc.pv_revenue_treatment, 'private_revenue_not_welfare_benefit_in_nki');
+  assert.equal(bc.financing_surplus_treatment, 'booked_as_financingSurplusMio_when_grant_plus_debt_exceeds_totalCapex');
+  assert.ok(comp.risk_buffer_sensitivity, 'Risikopuffer-Sensitivität fehlt');
+  assert.equal(comp.risk_buffer_sensitivity.pct, 25);
+  assert.equal(comp.risk_buffer_sensitivity.included_in_base, false);
+  approx(comp.risk_buffer_sensitivity.economic_honest.nkiMioEur, -7148.74, 0.05, 'Risikopuffer-Sensitivität Baulos 0');
+  // Abschnittsleistung ist strikt kleiner als die frühere OD-Annahme 8.500 x 112,5.
+  const sectionTruckKm = 38 * 3200 + 6.5 * 1300 + 68 * 4000;
+  assert.equal(sectionTruckKm, 402050);
+  assert.ok(Math.abs(fresh.gross.trips / (fresh.gross.servedLkwPerDay * 350) - 1) < 1e-9);
   // Baulos-0-Parameter dürfen nicht in P1-computed_results einfließen.
   assert.equal(Object.hasOwn(costModel.computed_results, 'baulos0_business_case'), false);
 });
@@ -631,8 +649,18 @@ test('W5: Bankability-Szenarien – grant_reduces_debt, HGÜ-Pacht, Take-or-Pay 
   approx(w5.cases.baulos0_honest.grant_sensitivity.breakeven_grant_pct_dscr_1_2, 100.0, 0.01, 'Baulos 0 Break-even-Zuschuss am Rand');
   // Baulos 0: negative EBITDA, Zuschüsse heben DSCR nicht über 1,2.
   const b0Below = ECON.computeBaulos0BusinessCase(costModel, { financingMode: 'debt_reducing_grant', grantSharePct: 70 }).financial.honest;
-  approx(b0Below.minDscr, -4.895507, 0.001);
+  approx(b0Below.minDscr, -3.093943, 0.001);
   assert.equal(b0Below.t2RefinancingReady, false);
+  // contract_base-Bilanz: Zuschuss + Schulden > 100 % CAPEX wird als Finanzierungsüberschuss gebucht.
+  const overfunded = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, {
+    grantSharePct: 85, financingMode: 'contract_base'
+  })).financial.honest;
+  approx(overfunded.financingSurplusMio, 972.5, 0.01, '85 % Zuschuss + 40 % Debt auf totalCapex 3.890');
+  assert.equal(overfunded.financing_surplus_mio_eur, overfunded.financingSurplusMio);
+  const normalFunding = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, {
+    grantSharePct: 10, financingMode: 'contract_base'
+  })).financial.honest;
+  assert.equal(normalFunding.financingSurplusMio, 0);
 
   // HGÜ-Pacht-Pfad: 30/40 Mio. €/a heben den Min-DSCR nicht über 1,20; Break-even liegt bei 249,6515 Mio. €/a.
   const lease30 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { hvdcLeaseRevenueMioEur: 30 })).financial.honest;
@@ -644,7 +672,7 @@ test('W5: Bankability-Szenarien – grant_reduces_debt, HGÜ-Pacht, Take-or-Pay 
   approx(lease40.fundingGapPct, 100.0, 0.01);
   assert.equal(lease40.t2RefinancingReady, false);
   approx(w5.cases.p1_all_on_honest.breakeven_hvdc_lease_mio_eur_dscr_1_2, 249.6515, 0.01);
-  approx(w5.cases.baulos0_honest.breakeven_hvdc_lease_mio_eur_dscr_1_2, 198.5426, 0.01);
+  approx(w5.cases.baulos0_honest.breakeven_hvdc_lease_mio_eur_dscr_1_2, 162.9256, 0.01);
 
   // Take-or-Pay-Floor: +15 %/+20 % reichen nicht; Break-even > 300 % (nicht erreichbar im Suchbereich).
   const topup15 = ECON.computeProjectEconomics(costModel, Object.assign({}, baseOpts, { takeOrPayUpliftPct: 15 })).financial.honest;

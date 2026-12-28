@@ -63,6 +63,7 @@
       : totalCapex;
     var debtAmount = debtBase * (debtSharePct / 100);
     var equityAndAnchorAmount = Math.max(0, totalCapex - grantAmount - debtAmount);
+    var financingSurplusMio = Math.max(0, grantAmount + debtAmount - totalCapex);
     var rDebt = params.debtInterestRate;
     var tenor = Math.max(0, Math.floor(params.debtTenorYears));
     var annuity = 0;
@@ -278,6 +279,8 @@
       debtAmount: round6(debtAmount),
       grantAmount: round6(grantAmount),
       equityAndAnchorAmount: round6(equityAndAnchorAmount),
+      financingSurplusMio: round6(financingSurplusMio),
+      financing_surplus_mio_eur: round6(financingSurplusMio),
       annualDebtService: round6(annuity),
       annualOpex: round6(opexAnnual),
       annualDecommissioningReserve: round6(decommAnnual),
@@ -855,6 +858,34 @@
     }
     var bc = costModel.baulos0_business_case;
     var mu = bc.multi_utility || {};
+    var b0Length = num(bc.length_km, 112.5);
+    var tb = bc.traffic_basis || {};
+    var flows = tb.section_trucks_per_day && typeof tb.section_trucks_per_day === 'object' ? tb.section_trucks_per_day : {};
+    var flowLengths = tb.section_lengths_km && typeof tb.section_lengths_km === 'object' ? tb.section_lengths_km : {};
+    var flowKeys = Object.keys(flows);
+    var flowsValid = flowKeys.length > 0 && flowKeys.every(function (k) {
+      return Number.isFinite(Number(flows[k])) && Number(flows[k]) >= 0 &&
+        Number.isFinite(Number(flowLengths[k])) && Number(flowLengths[k]) > 0;
+    });
+    var sectionTruckKmPerDay = flowsValid
+      ? flowKeys.reduce(function (s, k) { return s + Number(flows[k]) * Number(flowLengths[k]); }, 0)
+      : null;
+    // Traffic basis is sum of section flows (LKW-km/day), not an OD matrix where
+    // every truck traverses all 112.5 km. Convert to full-length equivalents so
+    // revenue, toll, energy and external benefits scale by actual truck-km.
+    var effectiveTrucksPerDay = sectionTruckKmPerDay !== null
+      ? sectionTruckKmPerDay / b0Length
+      : num(bc.trucks_per_day_2026, 8500);
+    var trafficBasisMeta = {
+      method: sectionTruckKmPerDay !== null ? 'section_flow_length_weighted' : 'fallback_full_length',
+      declared_section_sum_trucks_per_day: flowKeys.length ? flowKeys.reduce(function (s, k) { return s + Number(flows[k] || 0); }, 0) : num(bc.trucks_per_day_2026, 8500),
+      section_truck_km_per_day: sectionTruckKmPerDay !== null ? Math.round(sectionTruckKmPerDay * 1e4) / 1e4 : null,
+      length_km: b0Length,
+      length_weighted_full_length_trucks_per_day: Math.round(effectiveTrucksPerDay * 1e4) / 1e4,
+      note: '[Modellannahme] Abschnittsflüsse (LKW/Tag je Abschnitt x Abschnittslänge) werden auf volle Korridorlänge umgerechnet; kein OD-Modell.'
+    };
+    var riskBufferPct = Math.max(0, num(input && input.riskBufferPct !== undefined ? input.riskBufferPct : 0, 0));
+    var riskFactor = 1 + riskBufferPct / 100;
     var synthetic = {
       multi_utility: {
         pv: {
@@ -871,10 +902,10 @@
         }
       },
       calculator: {
-        length_km: num(bc.length_km, 112.5),
+        length_km: b0Length,
         nodes: num(bc.nodes, 3),
-        node_cost_mio_eur: num(bc.node_cost_mio_eur, 150),
-        trucks_per_day_2026: num(bc.trucks_per_day_2026, 8500),
+        node_cost_mio_eur: num(bc.node_cost_mio_eur, 150) * riskFactor,
+        trucks_per_day_2026: effectiveTrucksPerDay,
         operating_days_per_year: num(bc.operating_days_per_year, 350),
         tsb_opex_pct_capex: num(bc.opex_pct_capex, 2.2),
         reference_opex_pct_capex: num(bc.reference_opex_pct_capex, 4.5),
@@ -887,7 +918,7 @@
         financial: bc.financial || {},
         rail_reference: bc.rail_reference || (costModel.calculator && costModel.calculator.rail_reference) || {},
         sliders: {
-          capex_mio_per_km: { default: num(bc.capex_mio_per_km, 21.25) },
+          capex_mio_per_km: { default: num(bc.capex_mio_per_km, 21.25) * riskFactor },
           shift_pct: { default: num(bc.shift_pct, 60) },
           co2_price_eur_per_t: { default: num(bc.co2_price_eur_per_t, 300) },
           route_price_ct_per_km: { default: num(bc.route_price_ct_per_km, 26) }
@@ -904,7 +935,10 @@
       peak_vehicles: num(bc.fleet_and_recapex && bc.fleet_and_recapex.fleet_units_base, 0),
       fleet_capex_mio_eur: num(bc.fleet_and_recapex && bc.fleet_and_recapex.fleet_capex_mio_eur, 0),
       pilot_cost_adjustment_mio_per_km_range: Array.isArray(bc.pilot_cost_adjustment_mio_per_km_range) ? bc.pilot_cost_adjustment_mio_per_km_range.slice() : null,
-      risk_buffer_pct: num(bc.risk_buffer_pct, 25),
+      risk_buffer_pct: riskBufferPct,
+      declared_risk_buffer_pct: num(bc.risk_buffer_pct, 25),
+      risk_buffer_included_in_base: riskBufferPct > 0,
+      traffic_basis: trafficBasisMeta,
       note: bc.note || ''
     };
     return result;
@@ -917,6 +951,8 @@
       debtAmount: fin.debtAmount,
       grantAmount: fin.grantAmount,
       equityAndAnchorAmount: fin.equityAndAnchorAmount,
+      financingSurplusMio: fin.financingSurplusMio,
+      financing_surplus_mio_eur: fin.financing_surplus_mio_eur,
       annualDebtService: fin.annualDebtService,
       ebitdaYear1: fin.ebitdaYear1,
       dscrYear1: fin.dscrYear1,

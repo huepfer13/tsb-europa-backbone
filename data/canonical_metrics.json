@@ -29,9 +29,9 @@
       "funding_gap_pct": 100
     },
     "baulos0": {
-      "nki_mio_eur": -6882.7,
-      "bcr": 0.227,
-      "min_dscr": -1.469,
+      "nki_mio_eur": -5915.4,
+      "bcr": 0.126,
+      "min_dscr": -0.928,
       "funding_gap_pct": 100
     }
   },
@@ -85,7 +85,7 @@
     },
     "annual_benefit_gap_to_bcr_1_mio_a": {
       "p1_baseline": 240.6,
-      "baulos0": 198.9,
+      "baulos0": 170.9,
       "pareto_ccc_bc": 115.4,
       "pareto_ccc_cc": 125.8
     },

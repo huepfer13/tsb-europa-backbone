@@ -105,15 +105,16 @@ Re-CAPEX Jahre 20/40: Flotte 300 + 10 % `grossInfraCapex` (367,5) = 667,5 Mio. �
 
 - W1-Referenz unverändert: `debtAmount = 40 % × totalCapex`; `grant_share` 10–85 % in `contract_base` ändert DSCR/FNPV nicht.
 - `debt_reducing_grant`: `debtBase = max(0, totalCapex − grantAmount)`; Break-even für Min-DSCR ≥ 1,20 am Rand **100,0 %** (dann schuldenfrei); 30/50/70 % = −2,249 / −3,149 / −5,248 (jeweils `breach`).
-- HGÜ-Pacht Break-even: P1 All-on **249,6515 Mio. €/a**, P1 Basis **286,3253 Mio. €/a**, Baulos 0 **198,5426 Mio. €/a**; 30 Mio. €/a → Min-DSCR −1,241016; 60 Mio. €/a → −0,907622.
+- HGÜ-Pacht Break-even: P1 All-on **249,6515 Mio. €/a**, P1 Basis **286,3253 Mio. €/a**, Baulos 0 **162,9256 Mio. €/a**; 30 Mio. €/a → Min-DSCR −1,241016; 60 Mio. €/a → −0,907622.
 - Take-or-Pay-Uplift: Break-even > 300 % (null); 15 % → −1,443346; 20 % → −1,399658.
 - Kombiniert P1: Pacht 30 + ToP 15 % → Min-DSCR −1,109952; Zuschuss 50 % + Pacht 30 + ToP 15 % → −2,219904 (nicht T2-reif).
 - MC-W5 (N = 10.000): `P(DSCR >= 1,2) = 0,0 %` in `w5_grant_reduces_debt`, `w5_hvdc_lease_path`, `w5_take_or_pay_floor`; Verteilung 100 % gesperrt; FNPV-P50 −9.791,1 / −8.986,6 / −9.469,7 Mio. €.
 
 ### 3.4 Baulos-0-Business-Case (112,5 km, strikt getrennt von P1)
 
-- Brutto-ENPV −6.844,605 Mio. € (BCR 0,26464); ehrlich inkl. 13,36 % + Bauzeit **−6.882,681 Mio. € (BCR 0,22715)**; Spanne Baulogistik (20,5–22,0 Mio. €/km): ehrlich −6.736,1 bis −7.029,2 Mio. €.
-- Ehrlich: `totalCapex` 2.848,875 Mio. € (Flotte 72), `debtAmount` 1.139,55, Annuität 65,900289, OPEX 172,732931, EBITDA J1 −96,784604, Min-DSCR **−1,468652** (`breach`, gesperrt), FNPV(C) **−5.021,470539 Mio. €**, Funding Gap 5.021,470539 Mio. € / **100,0 %**.
+- Brutto-ENPV −6.014,821 Mio. € (BCR 0,14689); ehrlich inkl. 13,36 % + Bauzeit **−5.915,353 Mio. € (BCR 0,12571)**; Spanne Baulogistik (20,5–22,0 Mio. €/km): ehrlich −5.768,8 bis −6.061,9 Mio. €.
+- Ehrlich: `totalCapex` 2.848,875 Mio. € (Flotte 72), `debtAmount` 1.139,55, Annuität 65,900289, OPEX 110,899175, EBITDA J1 −61,167522, Min-DSCR **−0,928183** (`breach`, gesperrt), FNPV(C) **−4.305,13266 Mio. €**, Funding Gap 4.305,13266 Mio. € / **100,0 %**.
+- Verkehrsbasis: Abschnittsflüsse 3.200×38 + 1.300×6,5 + 4.000×68 = 402.050 LKW-km/Tag = 3.573,7778 volle Korridoräquivalente/Tag (keine OD-Annahme); 25-%-Risikopuffer nur als `risk_buffer_sensitivity` (ehrlich −7.148,7 Mio. € / BCR 0,106 / FNPV(C) −5.371,012 Mio. €); PV-Erlöse bleiben außerhalb des NKI; `financingSurplusMio` bucht Überschüsse aus `grant + debt > totalCapex`.
 
 ### 3.5 Monte-Carlo (N = 10.000, Seed 20261225, Latin Hypercube + Gauß-Copula)
 

@@ -71,7 +71,7 @@ Der deterministische Referenzpunkt P1 Basis ehrlich (Bauzeit + 13,36 %) liegt be
 Die W5-Bankability-Rechnung zeigt, wie weit das Projekt von einer regulären Finanzierung entfernt ist: Für einen Min-DSCR von 1,20 benötigt selbst P1 All-on 100 % Zuschuss oder eine HGÜ-Pacht von rund 250 Mio. €/a; Take-or-Pay bleibt außer Reichweite. Die exakten Break-even-Werte stehen in der folgenden Methodik-Box.
 
 > **Methodik-Box – W5-Bankability und Break-even-Werte:**
-> Die W5-Bankability-Rechnung zeigt, wie weit das Projekt von einer regulären Finanzierung entfernt ist. Für `Min-DSCR >= 1,20` ergibt sich: P1 All-on benötigt 100 % Zuschuss (Rand, schuldenfrei), eine HGÜ-Pacht von 249,6515 Mio. €/a oder Take-or-Pay (nicht erreichbar); P1 Basis benötigt 100 % Zuschuss, eine Pacht von 286,3253 Mio. €/a oder Take-or-Pay (null); Baulos 0 benötigt 100 % Zuschuss, eine Pacht von 198,5426 Mio. €/a oder Take-or-Pay (null). Die W5-MC-Szenarien ergeben `P(DSCR >= 1,2) = 0,0 %` (`w5_grant_reduces_debt`, `w5_hvdc_lease_path`, `w5_take_or_pay_floor`) und eine zu 100 % gesperrte Verteilung. Details stehen in `docs/05` Abschnitt 5.2a und `data/uncertainty_summary.json#w5_sensitivity`.
+> Die W5-Bankability-Rechnung zeigt, wie weit das Projekt von einer regulären Finanzierung entfernt ist. Für `Min-DSCR >= 1,20` ergibt sich: P1 All-on benötigt 100 % Zuschuss (Rand, schuldenfrei), eine HGÜ-Pacht von 249,6515 Mio. €/a oder Take-or-Pay (nicht erreichbar); P1 Basis benötigt 100 % Zuschuss, eine Pacht von 286,3253 Mio. €/a oder Take-or-Pay (null); Baulos 0 benötigt 100 % Zuschuss, eine Pacht von 162,9256 Mio. €/a oder Take-or-Pay (null). Die W5-MC-Szenarien ergeben `P(DSCR >= 1,2) = 0,0 %` (`w5_grant_reduces_debt`, `w5_hvdc_lease_path`, `w5_take_or_pay_floor`) und eine zu 100 % gesperrte Verteilung. Details stehen in `docs/05` Abschnitt 5.2a und `data/uncertainty_summary.json#w5_sensitivity`.
 
 ## 3. Das Stromnetz als Planungsmodell: warum DC-PTDF statt AC-OPF
 
@@ -263,7 +263,7 @@ Die folgende Rechnung beantwortet ausschließlich die Frage, welcher zusätzlich
 | P1-Baseline | 12.492,0 | 3.709,4 | −8.782,7 | 0,297 | 8.782,7 | +240,6 | 342,2 |
 | `C,C,C,B,C` (bester H2-freier Pareto-Punkt) | 7.923,2 | 3.709,4 | −4.213,9 | 0,468 | 4.213,9 | **+115,4** | 217,0 |
 | `C,C,C,C,C` (Finanzierungs-Punkt) | 8.301,9 | 3.709,4 | −4.592,5 | 0,447 | 4.592,5 | +125,8 | 227,4 |
-| Baulos 0 (ehrlich, 112,5 km) | 8.905,6 | 2.022,9 | −6.882,7 | 0,227 | 6.882,7 | +198,9 | 257,4 |
+| Baulos 0 (ehrlich, 112,5 km) | 6.765,9 | 850,5 | −5.915,4 | 0,126 | 5.915,4 | +170,9 | 195,5 |
 
 *Berechnung:* ΔPV = PV-Kosten − PV-Nutzen = −NKI; Δ pro Jahr = ΔPV / PV-Faktor (60 Jahre, 1,8 % real: 36,5071 für P1-Pfade; 34,6046 für Baulos 0 mit 3,5 Jahren Bauzeit). Quelle: `js/economics.js` (`computeProjectEconomics`, `computeBaulos0BusinessCase`) auf `data/cost_model.json`; alle Werte deterministisch ohne Zusatzannahmen. Der beste H2-freie Pareto-Pfad müsste demnach zusätzlich **115,4 Mio. €/a** an heute nicht bewerteten Nutzen erschließen (Jahresnutzen 101,6 → 217,0 Mio. €/a); ob dies durch Personenverkehr, Redispatch-/Netzentlastung und Versorgungssicherheit erreichbar ist, bleibt offene Forschungs- und Politikfrage.
 
