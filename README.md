@@ -2,7 +2,7 @@
 
 Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbone (Güterverkehr)“**: Portal-Startseite (`index.html`), wissenschaftliches Konzeptpapier (`paper.html`), interaktive Vollbild-Karte & Simulation (`map.html`), deterministisches Planungsspiel (`game.html`, 576 Pfade), offene Live-Verkehrs- und Stromdaten, Stromverbund-/HGÜ-Layer mit Sektor-Kopplung, Varianten- und Kostenmodell sowie NUTS-2-Wohlstandsanalyse. Kein Build-Step, kein Tailwind, keine API-Keys.
 
-**GitHub-Pages-URL:** `https://huepfer13.github.io/tsb-europa-backbone/` · **Version:** `v1.4.0` (Branch `feat/v1.4.0-sim-game`, Commit `1e7087c`) · **Zitierformat:** `CITATION.cff`
+**GitHub-Pages-URL:** `https://huepfer13.github.io/tsb-europa-backbone/` · **Version:** `v1.7.1` (Branch `main`, Commit `65ce7df`) · **Zitierformat:** `CITATION.cff`
 
 ## Was die Anwendung bietet
 
@@ -23,8 +23,8 @@ Interaktives, statisches GitHub-Pages-Projekt zum Konzept **„TSB Europa-Backbo
 - **W5 – DSCR-Pfad & Bankability-Szenarien:** `computeBankabilitySensitivity()` für P1 Basis/All-on und Baulos 0. Wegen negativen EBITDA nach Stromkosten erreicht kein Zuschuss im Band 10–85 % DSCR ≥ 1,20; Break-even-Zuschuss am Rand 100 % (schuldenfrei), HGÜ-Pacht-Break-even 249,6515 Mio. €/a (P1 All-on) / 198,5426 Mio. €/a (Baulos 0), Take-or-Pay nicht erreichbar (null). MC-W5-Szenarien: `P(DSCR >= 1,2) = 0,0 %`, Verteilung 100 % gesperrt.
 - **W6 – Dreiteiliger Speditions-Container-Tarif & E-Lkw-Gegenprobe:** Slot/Maut 26 ct/km (20–35), Traktion/Leitbetrieb 18 ct/km (14–28), Terminal-Handling 35 €/Container (25–55), Take-or-Pay-Staffeln 0/5/10 % über `goods_pot_points`. Post-2031-Post-Window offen (`null`, `postWindowTollPending = true`).
 - **Deterministische Diagramme & Chart-Schema:** `scripts/export_chart_series.mjs` erzeugt `data/chart_series.json` (Schema 1.3.1, Provenance, `model_evolution`-Ablation, `modulation_series` für Energiepreis, Diskontsatz, Traffic-Kopplung, Monte-Carlo, DEM-Profile und Highway-Dämpfung), `scripts/build_charts.mjs` rendert die SVGs in `assets/charts/`; `--check`-Gates in CI.
-- **Internationalisierung:** 7 aktive Sprachen (`de`, `en`, `cs`, `pl`, `fr`, `it`, `nl`) in `i18n/<lang>/{ui,paper,data_overlay}.json`, Glossar, `docs/<lang>/01–08`; `scripts/validate_i18n.py` prüft Key-Parität, Quellen, Dokumente, HTML-Coverage, Glossar und JS-Syntax.
-- **Quellen- und Referenzpflicht:** `data/sources.json` (37 Quellen); Paper-Quellen [31] UBA Texte 50/2022 und [35] SCSNE sind mit den verifizierten URLs synchron.
+- **Internationalisierung:** 7 aktive Sprachen (`de`, `en`, `cs`, `pl`, `fr`, `it`, `nl`) in `i18n/<lang>/{ui,paper,data_overlay}.json`, Glossar, `docs/<lang>/01–08 (DE: 01–09)`; `scripts/validate_i18n.py` prüft Key-Parität, Quellen, Dokumente, HTML-Coverage, Glossar und JS-Syntax.
+- **Quellen- und Referenzpflicht:** `data/sources.json` (67 Quellen); Paper-Quellen [31] UBA Texte 50/2022 und [35] SCSNE sind mit den verifizierten URLs synchron.
 
 ## Verzeichnisstruktur (Auszug)
 
