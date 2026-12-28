@@ -1,0 +1,10 @@
+# Gepinnte Minimal-Umgebung für das 23-Zonen-PyPSA-8760h-Overlay (Python 3.12)
+# Bewusst ohne Snakemake/atlite/PyPSA-Eur-Stack (RAM-Budget ~2,5–5,5 GB)
+pypsa==0.31.1
+linopy==0.4.4
+highspy==1.8.1
+pandas==2.2.3
+numpy==1.26.4
+scipy==1.14.1
+xarray==2024.11.0
+netCDF4==1.7.2

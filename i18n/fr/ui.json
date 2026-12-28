@@ -1738,5 +1738,7 @@
   "campaign_event_bruecke_choice_a": "Organise detour",
   "campaign_event_bruecke_desc_a": "−€15m, +2 % support.",
   "campaign_event_bruecke_choice_b": "Accept closure",
-  "campaign_event_bruecke_desc_b": "−4 % support, 250 fewer trucks/day shifted."
+  "campaign_event_bruecke_desc_b": "−4 % support, 250 fewer trucks/day shifted.",
+  "campaign_calibration_badge_pypsa_23zone": "Données du réseau électrique calibrées avec l’overlay PyPSA 23 zones (8760 h)",
+  "campaign_calibration_round3_note_pypsa_23zone": "Effet réseau calibré après mise en service de l’upgrade 525 kV : {bonus} Md€ issus de l’étalonnage PyPSA 23 zones 8760 h."
 }

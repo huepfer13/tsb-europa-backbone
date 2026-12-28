@@ -86,5 +86,35 @@
       "capacity_cap_note": "Die 55-%- und 75-%-Szenarien (9.724 bzw. 13.259 LKW/Tag) liegen oberhalb der kapazitätsgedeckelten TSB-Grenze von 5.760 LKW-Äq./Tag je Doppelspur; die Shift-Kurven beschreiben Straßen-Entlastungssensitivitäten, nicht die von einer einzelnen TSB-Doppelspur beförderte Menge.",
       "time_savings_note": "Die Verzögerungsersparnis ist real und messbar, aber ökonomisch klein (bei üblichen Zeitwerten deutlich unter 1 Mio. €/a) und schließt die Reverse-CBA-Lücke nicht; der Nutzenhebel liegt bei CO₂, Brückenentlastung, Netzkopplung und Versorgungssicherheit."
     }
+  },
+  "power_grid_pypsa": {
+    "status": "calibrated",
+    "model_class": "pypsa_23zone_overlay",
+    "scope": "23_zone_8760h_dc_lopf_not_full_pypsa_eur",
+    "provenance": {
+      "pypsa_version": "0.31.1",
+      "solver": "highs",
+      "solver_method": "dual_simplex",
+      "weather_year": 2019,
+      "snapshots": 8760,
+      "seed": 20261227,
+      "input_manifest_sha256": "659e3f42ea64b92b397d6f07c6a45cdaf6d065ca3ae20e414e859baf02115ffb",
+      "artifact_sha256": "b383724fa65f0a7c4650c769688e637221e803e602b732b6232d75d020aa7cdb",
+      "generated_at_utc": "2026-12-28T12:00:00Z"
+    },
+    "metrics": {
+      "redispatch_relief_gwh_a": 22315.444,
+      "redispatch_relief_mio_a": 2677.853,
+      "system_cost_delta_mio_a": 5383.759,
+      "curtailment_reduction_gwh_a": 7891.288,
+      "pv_self_consumption_8760h_pct": 100.0,
+      "pv_load_coverage_8760h_pct": 18.2,
+      "max_loading_ac_n0_pct": 100.0,
+      "max_loading_ac_n1_pct": 100.0,
+      "max_loading_converter_n0_pct": 100.0,
+      "max_loading_converter_n1_pct": 100.0,
+      "n1_overloaded_hours_count": 0,
+      "n1_worst_contingency_id": "ac_de_ch"
+    }
   }
 }

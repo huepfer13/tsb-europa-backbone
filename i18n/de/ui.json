@@ -1738,5 +1738,7 @@
   "campaign_event_bruecke_choice_a": "Umleitung organisieren",
   "campaign_event_bruecke_desc_a": "−15 Mio. €, +2 % Rückhalt.",
   "campaign_event_bruecke_choice_b": "Sperrung hinnehmen",
-  "campaign_event_bruecke_desc_b": "−4 % Rückhalt, 250 LKW/Tag weniger Wirkung."
+  "campaign_event_bruecke_desc_b": "−4 % Rückhalt, 250 LKW/Tag weniger Wirkung.",
+  "campaign_calibration_badge_pypsa_23zone": "Stromnetz-Daten kalibriert mit PyPSA 23-Zonen-Overlay (8760 h)",
+  "campaign_calibration_round3_note_pypsa_23zone": "Kalibrierter Stromnetz-Effekt nach Inbetriebnahme des 525-kV-Upgrades: {bonus} Mrd. € aus der PyPSA-23-Zonen-8760-h-Kalibrierung."
 }

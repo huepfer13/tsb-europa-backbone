@@ -992,8 +992,11 @@ function renderCampaignCalibration() {
   if (badge) {
     badge.hidden = !powerActive;
     if (powerActive) {
-      badge.textContent = t('campaign_calibration_badge', 'Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h');
-      const parts = [cal.pypsa_eur_version, cal.weather_year ? String(cal.weather_year) : null].filter(Boolean);
+      const is23 = cal.model_class === 'pypsa_23zone_overlay';
+      badge.textContent = is23
+        ? t('campaign_calibration_badge_pypsa_23zone', 'Stromnetz-Daten kalibriert mit PyPSA 23-Zonen-Overlay (8760 h)')
+        : t('campaign_calibration_badge', 'Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h');
+      const parts = [is23 ? cal.pypsa_version : cal.pypsa_eur_version, cal.weather_year ? String(cal.weather_year) : null].filter(Boolean);
       badge.title = parts.join(' · ');
       badge.dataset.calibrated = 'true';
     } else {
@@ -1006,10 +1009,16 @@ function renderCampaignCalibration() {
     const show = powerActive && !!cal.applied;
     note.hidden = !show;
     if (show) {
-      note.textContent = t(
-        'campaign_calibration_round3_note',
-        'Kalibrierter Stromnetz-Effekt nach Inbetriebnahme des 525-kV-Upgrades: {bonus} Mrd. € aus der PyPSA-Eur-8760-h-Kalibrierung.'
-      ).replace('{bonus}', signed(cal.balance_bonus_mrd, 2));
+      const is23 = cal.model_class === 'pypsa_23zone_overlay';
+      note.textContent = (is23
+        ? t(
+          'campaign_calibration_round3_note_pypsa_23zone',
+          'Kalibrierter Stromnetz-Effekt nach Inbetriebnahme des 525-kV-Upgrades: {bonus} Mrd. € aus der PyPSA-23-Zonen-8760-h-Kalibrierung.'
+        )
+        : t(
+          'campaign_calibration_round3_note',
+          'Kalibrierter Stromnetz-Effekt nach Inbetriebnahme des 525-kV-Upgrades: {bonus} Mrd. € aus der PyPSA-Eur-8760-h-Kalibrierung.'
+        )).replace('{bonus}', signed(cal.balance_bonus_mrd, 2));
       if (cal.applied_quarter_label) note.dataset.appliedQuarter = cal.applied_quarter_label;
     } else {
       note.removeAttribute('data-applied-quarter');

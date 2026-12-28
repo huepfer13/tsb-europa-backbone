@@ -47,6 +47,7 @@ DEFAULT_FIXTURE = ROOT / "calibration/pypsa/tests/fixture_summary.json"
 DEFAULT_BASELINE = ROOT / "calibration/pypsa/results/baseline_nep.nc"
 DEFAULT_JOINT = ROOT / "calibration/pypsa/results/joint_tsb_hvdc.nc"
 DEFAULT_OUT = ROOT / "data/calibration_surrogate.json"
+DEFAULT_MANIFEST = ROOT / "calibration/pypsa/input_manifest.json"
 CANONICAL_METRICS = ROOT / "data/canonical_metrics.json"
 TRAFFIC_DEFAULT = {
     "status": "not_started",
@@ -77,6 +78,10 @@ def round2(value: float) -> float:
 
 def round1(value: float) -> float:
     return float(Decimal(str(round(float(value), 10))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
+def round3(value: float) -> float:
+    return float(Decimal(str(round(float(value), 10))).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
 
 
 def require_finite(value, label: str) -> float:
@@ -278,6 +283,200 @@ def validate_calibrated_surrogate(surrogate: dict, config_path: Path, reference_
         raise ValueError(f"reverse_cba_gap_remaining_mio_a={remaining} != round({ref} - {base}, 1)={expected}")
 
 
+POWER_GRID_METRICS = [
+    "redispatch_relief_gwh_a", "redispatch_relief_mio_a", "system_cost_delta_mio_a",
+    "curtailment_reduction_gwh_a", "pv_self_consumption_8760h_pct", "pv_load_coverage_8760h_pct",
+    "max_loading_ac_n0_pct", "max_loading_ac_n1_pct", "max_loading_converter_n0_pct",
+    "max_loading_converter_n1_pct", "n1_overloaded_hours_count", "n1_worst_contingency_id",
+]
+
+
+def _has_23zone_outputs(baseline_path: Path, joint_path: Path) -> bool:
+    try:
+        import xarray as xr  # type: ignore
+        with xr.open_dataset(joint_path) as ds:
+            return "redispatch_relief_gwh_a" in ds.variables or "redispatch_relief_gwh_a" in ds.attrs
+    except Exception:
+        return False
+
+
+def _get_optional_scalar(ds, name: str):
+    if name in ds.variables and int(ds[name].size) == 1:
+        return ds[name].values.reshape(-1)[0].item()
+    if name in ds.attrs:
+        return ds.attrs[name]
+    return None
+
+
+def build_power_grid_block(
+    *,
+    baseline_path: Path,
+    joint_path: Path,
+    manifest_path: Path,
+    config_path: Path,
+    summary_path: Path,
+    service_commit: str | None = None,
+) -> dict:
+    """Builds the new power_grid_pypsa block from 23-zone NetCDF outputs + run summary."""
+    try:
+        import xarray as xr  # type: ignore
+    except ImportError as exc:
+        raise RuntimeError("xarray/netcdf4 fehlen für den 23-Zonen-Export") from exc
+    if not baseline_path.exists() or not joint_path.exists():
+        raise FileNotFoundError(f"23-Zonen-NetCDF fehlt: {baseline_path} / {joint_path}")
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"input_manifest.json fehlt: {manifest_path}")
+    if not summary_path.exists():
+        raise FileNotFoundError(f"PyPSA-23-Zonen-Summary fehlt: {summary_path}")
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    prov_s = summary.get("provenance") or {}
+    if summary.get("model_class") != "pypsa_23zone_overlay":
+        raise ValueError("Summary model_class muss pypsa_23zone_overlay sein")
+    if summary.get("scope") != "23_zone_8760h_dc_lopf_not_full_pypsa_eur":
+        raise ValueError("Summary scope ungueltig")
+    manifest_sha = sha256_file(manifest_path)
+    if prov_s.get("input_manifest_sha256") != manifest_sha:
+        raise ValueError("Summary input_manifest_sha256 passt nicht zu input_manifest.json")
+    if prov_s.get("baseline_nc_sha256") and prov_s["baseline_nc_sha256"] != sha256_file(baseline_path):
+        raise ValueError("baseline_nep.nc weicht von der im Lauf protokollierten SHA-256 ab")
+    if prov_s.get("joint_nc_sha256") and prov_s["joint_nc_sha256"] != sha256_file(joint_path):
+        raise ValueError("joint_tsb_stage5.nc weicht von der im Lauf protokollierten SHA-256 ab")
+
+    summary_metrics = summary.get("metrics")
+    if not isinstance(summary_metrics, dict):
+        raise ValueError("Summary metrics fehlen")
+    summary_baseline = summary.get("baseline") or {}
+    summary_joint = summary.get("joint") or {}
+    if not isinstance(summary_baseline, dict) or not isinstance(summary_joint, dict):
+        raise ValueError("Summary baseline/joint fehlen")
+
+    with xr.open_dataset(baseline_path) as base_ds:
+        for key in ("redispatch_gwh_a", "redispatch_mio_a", "curtailment_gwh_a", "system_cost_mio_a"):
+            raw = _get_optional_scalar(base_ds, key)
+            if raw is None or isinstance(raw, (str, bool)):
+                raise ValueError(f"baseline_nep.nc: Skalar {key} fehlt")
+            value = require_finite(float(raw), f"baseline_nep.nc.{key}")
+            expected = require_finite(summary_baseline.get(key), f"summary.baseline.{key}")
+            if abs(value - expected) > 1e-3:
+                raise ValueError(
+                    f"baseline_nep.nc.{key}={value} inkonsistent zu Summary ({expected})"
+                )
+
+    with xr.open_dataset(joint_path) as ds:
+        raw_metrics: dict[str, Any] = {}
+        for key in POWER_GRID_METRICS:
+            raw_metrics[key] = _get_optional_scalar(ds, key)
+        metrics: dict[str, Any] = {}
+        for key in POWER_GRID_METRICS:
+            value = raw_metrics[key]
+            if key == "n1_worst_contingency_id":
+                if value is None:
+                    raise ValueError("joint_tsb_stage5.nc: n1_worst_contingency_id fehlt (N-1-Lauf vollständig ausführen)")
+                metrics[key] = str(value)
+                continue
+            if value is None:
+                raise ValueError(f"joint_tsb_stage5.nc: Skalar {key} fehlt (N-1-Lauf vollständig ausführen)")
+            numeric = require_finite(float(value), f"joint_tsb_stage5.nc.{key}")
+            if key == "n1_overloaded_hours_count":
+                rounded = int(round(numeric))
+                if abs(numeric - rounded) > 1e-6:
+                    raise ValueError("joint_tsb_stage5.nc.n1_overloaded_hours_count muss ganzzahlig sein")
+                metrics[key] = rounded
+            elif key in {
+                "redispatch_relief_gwh_a", "redispatch_relief_mio_a",
+                "system_cost_delta_mio_a", "curtailment_reduction_gwh_a",
+            }:
+                metrics[key] = round3(numeric)
+            else:
+                metrics[key] = round2(numeric)
+        for key in ("redispatch_gwh_a", "redispatch_mio_a", "curtailment_gwh_a",
+                    "system_cost_mio_a", "pv_self_consumption_8760h_pct",
+                    "pv_load_coverage_8760h_pct", "max_loading_ac_n0_pct",
+                    "max_loading_converter_n0_pct"):
+            raw = _get_optional_scalar(ds, key)
+            if raw is None or isinstance(raw, (str, bool)):
+                raise ValueError(f"joint_tsb_stage5.nc: Skalar {key} fehlt")
+            value = require_finite(float(raw), f"joint_tsb_stage5.nc.{key}")
+            expected = require_finite(summary_joint.get(key), f"summary.joint.{key}")
+            if abs(value - expected) > 1e-3:
+                raise ValueError(
+                    f"joint_tsb_stage5.nc.{key}={value} inkonsistent zu Summary ({expected})"
+                )
+
+    for key, formatted in metrics.items():
+        if key == "n1_worst_contingency_id":
+            expected = summary_metrics.get(key)
+            if str(expected) != formatted:
+                raise ValueError(
+                    f"Summary metrics.{key}={expected!r} inkonsistent zu NetCDF ({formatted!r})"
+                )
+            continue
+        expected_raw = summary_metrics.get(key)
+        if expected_raw is None or isinstance(expected_raw, bool):
+            raise ValueError(f"Summary metrics.{key} fehlt")
+        expected = float(expected_raw)
+        if abs(expected - float(formatted)) > 1e-6:
+            raise ValueError(
+                f"Summary metrics.{key}={expected} inkonsistent zu NetCDF ({formatted})"
+            )
+
+    expected_mio = round3(metrics["redispatch_relief_gwh_a"] * 0.12)
+    if abs(metrics["redispatch_relief_mio_a"] - expected_mio) > 1e-6:
+        raise ValueError(
+            f"redispatch_relief_mio_a={metrics['redispatch_relief_mio_a']} != "
+            f"round(redispatch_relief_gwh_a*0.12,3)={expected_mio}"
+        )
+
+    pypsa_version = str(prov_s.get("pypsa_version") or "").strip()
+    if not pypsa_version:
+        raise ValueError("provenance.pypsa_version fehlt im Summary")
+    generated_at = str(prov_s.get("generated_at_utc") or "").strip()
+    if not generated_at:
+        raise ValueError("provenance.generated_at_utc fehlt im Summary")
+    artifact_sha = artifact_digest([config_path, manifest_path, baseline_path, joint_path])
+    return {
+        "status": "calibrated",
+        "model_class": "pypsa_23zone_overlay",
+        "scope": "23_zone_8760h_dc_lopf_not_full_pypsa_eur",
+        "provenance": {
+            "pypsa_version": pypsa_version,
+            "solver": str(prov_s.get("solver") or "highs"),
+            "solver_method": str(prov_s.get("solver_method") or "dual_simplex"),
+            "weather_year": int(prov_s.get("weather_year", 2019)),
+            "snapshots": int(prov_s.get("snapshots", 8760)),
+            "seed": int(prov_s.get("seed", 20261227)),
+            "input_manifest_sha256": manifest_sha,
+            "artifact_sha256": artifact_sha,
+            "generated_at_utc": generated_at,
+        },
+        "metrics": metrics,
+    }
+
+
+def validate_power_grid_block(block: dict, *, baseline_path: Path, joint_path: Path,
+                              manifest_path: Path, config_path: Path) -> None:
+    if block.get("status") != "calibrated":
+        raise ValueError("power_grid_pypsa.status muss calibrated sein")
+    if block.get("model_class") != "pypsa_23zone_overlay":
+        raise ValueError("power_grid_pypsa.model_class ungueltig")
+    if block.get("scope") != "23_zone_8760h_dc_lopf_not_full_pypsa_eur":
+        raise ValueError("power_grid_pypsa.scope ungueltig")
+    prov = block.get("provenance") or {}
+    if prov.get("input_manifest_sha256") != sha256_file(manifest_path):
+        raise ValueError("power_grid_pypsa input_manifest_sha256 inkonsistent")
+    if prov.get("artifact_sha256") != artifact_digest([config_path, manifest_path, baseline_path, joint_path]):
+        raise ValueError("power_grid_pypsa artifact_sha256 inkonsistent")
+    metrics = block.get("metrics") or {}
+    if set(metrics.keys()) != set(POWER_GRID_METRICS):
+        raise ValueError("power_grid_pypsa metrics Keys ungueltig")
+    for key in POWER_GRID_METRICS:
+        if key == "n1_worst_contingency_id":
+            if not (metrics[key] is None or (isinstance(metrics[key], str) and metrics[key].strip())):
+                raise ValueError("power_grid_pypsa n1_worst_contingency_id ungueltig")
+        else:
+            require_finite(metrics[key], f"power_grid_pypsa.metrics.{key}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Export PyPSA-Eur calibration results into data/calibration_surrogate.json")
     parser.add_argument("--dry-run", action="store_true", help="synthetische Fixture verwenden, ohne PyPSA/xarray und ohne SSOT zu schreiben")
@@ -291,6 +490,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-timestamp-utc", default=None, help="ISO-8601-Zeitstempel des Laufs (default: jetzt UTC)")
     parser.add_argument("--weather-year", type=int, default=2019)
     parser.add_argument("--print-json", action="store_true", help="Surrogat-JSON auf stdout ausgeben")
+    parser.add_argument("--model", choices=["auto", "pypsa-23zone", "pypsa-eur"], default="auto",
+                        help="Exportmodell (auto erkennt 23-Zonen-NetCDF-Skalare)")
+    parser.add_argument("--summary", default=None,
+                        help="Pfad zur pypsa_23zone_summary.json (23-Zonen-Modell)")
+    parser.add_argument("--manifest", default=str(DEFAULT_MANIFEST),
+                        help="Pfad zur input_manifest.json (23-Zonen-Modell)")
     args = parser.parse_args(argv)
 
     config_path = Path(args.config).resolve()
@@ -334,15 +539,48 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    baseline_path = Path(args.baseline).resolve() if args.baseline else DEFAULT_BASELINE
+    joint_path = Path(args.joint).resolve() if args.joint else DEFAULT_JOINT
+    out_path = Path(args.out).resolve() if args.out else DEFAULT_OUT
+    model = args.model
+    if model == "auto":
+        model = "pypsa-23zone" if (baseline_path.exists() and joint_path.exists() and _has_23zone_outputs(baseline_path, joint_path)) else "pypsa-eur"
+    if model == "pypsa-23zone":
+        manifest_path = Path(args.manifest).resolve()
+        summary_path = Path(args.summary).resolve() if args.summary else (baseline_path.parent / "pypsa_23zone_summary.json")
+        block = build_power_grid_block(
+            baseline_path=baseline_path, joint_path=joint_path,
+            manifest_path=manifest_path, config_path=config_path,
+            summary_path=summary_path,
+        )
+        validate_power_grid_block(
+            block, baseline_path=baseline_path, joint_path=joint_path,
+            manifest_path=manifest_path, config_path=config_path,
+        )
+        if not out_path.exists():
+            raise SystemExit(f"FEHLER: bestehende Surrogat-SSOT fehlt: {out_path}")
+        full = json.loads(out_path.read_text(encoding="utf-8"))
+        full_before = json.loads(json.dumps(full))
+        full["power_grid_pypsa"] = block
+        for key in full_before:
+            if key != "power_grid_pypsa" and full.get(key) != full_before.get(key):
+                raise RuntimeError(f"Interner Guard: Block {key} würde verändert")
+        write_output(out_path, full)
+        if args.print_json:
+            print(json.dumps(block, ensure_ascii=False, indent=2))
+        print(
+            f"OK: power_grid_pypsa in {out_path} geschrieben (status=calibrated, "
+            f"redispatch_relief={block['metrics']['redispatch_relief_mio_a']} Mio. €/a, "
+            f"artifact_sha256={block['provenance']['artifact_sha256'][:12]}…)"
+        )
+        return 0
+
     pypsa_version = (args.pypsa_eur_version or os.environ.get("PYPSA_EUR_VERSION") or "").strip()
     if not pypsa_version:
         raise SystemExit("FEHLER: --pypsa-eur-version (oder ENV PYPSA_EUR_VERSION) ist für einen echten Lauf erforderlich")
     solver = (args.solver or "").strip()
     if not solver:
         raise SystemExit("FEHLER: --solver darf nicht leer sein")
-    baseline_path = Path(args.baseline).resolve() if args.baseline else DEFAULT_BASELINE
-    joint_path = Path(args.joint).resolve() if args.joint else DEFAULT_JOINT
-    out_path = Path(args.out).resolve() if args.out else DEFAULT_OUT
     run_timestamp = (args.run_timestamp_utc or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")).strip()
     extracted = _extract_netcdf(baseline_path, joint_path, config_path)
     artifact_sha = artifact_digest([config_path, baseline_path, joint_path])

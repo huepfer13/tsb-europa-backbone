@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "model_class": "pypsa_23zone_overlay",
+  "weather_year": 2019,
+  "generated_at_utc": "2026-12-28T11:20:10Z",
+  "files": {
+    "opsd_time_series": {
+      "url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv",
+      "rel_path": "inputs/time_series_60min_singleindex.csv",
+      "license": "CC-BY-4.0",
+      "description": "OPSD Hourly Time Series 2020-10-06 (Last, Wind, Solar; 2019 = 8760 h)",
+      "bytes": 130339665,
+      "sha256": "6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8"
+    },
+    "generation_capacity": {
+      "url": "https://data.open-power-system-data.org/national_generation_capacity/2020-10-01/national_generation_capacity_stacked.csv",
+      "rel_path": "inputs/national_generation_capacity_stacked.csv",
+      "license": "CC-BY-4.0",
+      "description": "OPSD National Generation Capacity 2020-10-01 (installierte Kraftwerksleistung je Land/Technologie)",
+      "bytes": 6463593,
+      "sha256": "4890bf0e329499fbe22da29bd7a1c29418775dbf0f10cd38eff93e3035153d70"
+    },
+    "technology_costs": {
+      "url": "https://raw.githubusercontent.com/PyPSA/technology-data/v0.9.2/outputs/costs_2025.csv",
+      "rel_path": "inputs/costs_2025.csv",
+      "license": "MIT / CC-BY-4.0",
+      "description": "PyPSA technology-data v0.9.2 (Grenzkosten, Wirkungsgrade, CO2-Faktoren)",
+      "bytes": 210763,
+      "sha256": "456b22e48a4589653f495bfacb7625df4a0fd02a2c3675bf8405e03219ba4c06"
+    },
+    "openmeteo_era5_pl": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.275&longitude=21.028&start_date=2019-01-01&end_date=2019-12-31&hourly=shortwave_radiation%2Cwind_speed_100m&timezone=UTC",
+      "rel_path": "inputs/openmeteo_era5_pl.json",
+      "license": "CC-BY-4.0 (Open-Meteo Historical Weather API / ERA5 reanalysis)",
+      "description": "Reale ERA5-Reanalyse 2019 (shortwave_radiation, wind_speed_100m) als dokumentierter Gap-Fill f\u00fcr PL; ersetzt OPSD-L\u00fccken > 3 h bzw. fehlende Serien.",
+      "gap_fill_for": "PL",
+      "location": {
+        "lat": 52.275,
+        "lon": 21.028
+      },
+      "bytes": 252270,
+      "sha256": "8aafed6c99bb96b69d9361fe24f43bf9d4edc10266bcfc974afa34ea2088919f"
+    },
+    "openmeteo_era5_nl": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.13&longitude=5.29&start_date=2019-01-01&end_date=2019-12-31&hourly=shortwave_radiation%2Cwind_speed_100m&timezone=UTC",
+      "rel_path": "inputs/openmeteo_era5_nl.json",
+      "license": "CC-BY-4.0 (Open-Meteo Historical Weather API / ERA5 reanalysis)",
+      "description": "Reale ERA5-Reanalyse 2019 (shortwave_radiation, wind_speed_100m) als dokumentierter Gap-Fill f\u00fcr NL; ersetzt OPSD-L\u00fccken > 3 h bzw. fehlende Serien.",
+      "gap_fill_for": "NL",
+      "location": {
+        "lat": 52.13,
+        "lon": 5.29
+      },
+      "bytes": 252272,
+      "sha256": "ace6e54a8c52aae072a4d20c1ddadbf13d75cb2a4bac189e37324ab22d4a6055"
+    },
+    "openmeteo_era5_hu": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.375&longitude=19.123&start_date=2019-01-01&end_date=2019-12-31&hourly=shortwave_radiation%2Cwind_speed_100m&timezone=UTC",
+      "rel_path": "inputs/openmeteo_era5_hu.json",
+      "license": "CC-BY-4.0 (Open-Meteo Historical Weather API / ERA5 reanalysis)",
+      "description": "Reale ERA5-Reanalyse 2019 (shortwave_radiation, wind_speed_100m) als dokumentierter Gap-Fill f\u00fcr HU; ersetzt OPSD-L\u00fccken > 3 h bzw. fehlende Serien.",
+      "gap_fill_for": "HU",
+      "location": {
+        "lat": 47.375,
+        "lon": 19.123
+      },
+      "bytes": 251534,
+      "sha256": "736605568dbac60b90c8b7b6a432141b41c66520a91d05cb1c88d8a590066eaa"
+    },
+    "openmeteo_era5_fr": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.857&longitude=2.352&start_date=2019-01-01&end_date=2019-12-31&hourly=shortwave_radiation%2Cwind_speed_100m&timezone=UTC",
+      "rel_path": "inputs/openmeteo_era5_fr.json",
+      "license": "CC-BY-4.0 (Open-Meteo Historical Weather API / ERA5 reanalysis)",
+      "description": "Reale ERA5-Reanalyse 2019 (shortwave_radiation, wind_speed_100m) als dokumentierter Gap-Fill f\u00fcr FR; ersetzt OPSD-L\u00fccken > 3 h bzw. fehlende Serien.",
+      "gap_fill_for": "FR",
+      "location": {
+        "lat": 48.857,
+        "lon": 2.352
+      },
+      "bytes": 251978,
+      "sha256": "e4a779842c1f89998933883481edd7f3f267e267bdabfb2c71bfc9bc6bd6fea7"
+    },
+    "openmeteo_era5_es": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.417&longitude=-3.704&start_date=2019-01-01&end_date=2019-12-31&hourly=shortwave_radiation%2Cwind_speed_100m&timezone=UTC",
+      "rel_path": "inputs/openmeteo_era5_es.json",
+      "license": "CC-BY-4.0 (Open-Meteo Historical Weather API / ERA5 reanalysis)",
+      "description": "Reale ERA5-Reanalyse 2019 (shortwave_radiation, wind_speed_100m) als dokumentierter Gap-Fill f\u00fcr ES; ersetzt OPSD-L\u00fccken > 3 h bzw. fehlende Serien.",
+      "gap_fill_for": "ES",
+      "location": {
+        "lat": 40.417,
+        "lon": -3.704
+      },
+      "bytes": 251329,
+      "sha256": "f9d824b6777643fa547a87005d6e2fd0e6c941c1fb6826bdec3b01b6f85756e9"
+    },
+    "openmeteo_era5_gr": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.96&longitude=23.595&start_date=2019-01-01&end_date=2019-12-31&hourly=shortwave_radiation%2Cwind_speed_100m&timezone=UTC",
+      "rel_path": "inputs/openmeteo_era5_gr.json",
+      "license": "CC-BY-4.0 (Open-Meteo Historical Weather API / ERA5 reanalysis)",
+      "description": "Reale ERA5-Reanalyse 2019 (shortwave_radiation, wind_speed_100m) als dokumentierter Gap-Fill f\u00fcr GR; ersetzt OPSD-L\u00fccken > 3 h bzw. fehlende Serien.",
+      "gap_fill_for": "GR",
+      "location": {
+        "lat": 37.96,
+        "lon": 23.595
+      },
+      "bytes": 250599,
+      "sha256": "3ad381b36a6b3ec675f6975b36898cdb68554dba0b7f6288be484ba2669ba32f"
+    },
+    "openmeteo_era5_rs": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=44.756&longitude=20.388&start_date=2019-01-01&end_date=2019-12-31&hourly=shortwave_radiation%2Cwind_speed_100m&timezone=UTC",
+      "rel_path": "inputs/openmeteo_era5_rs.json",
+      "license": "CC-BY-4.0 (Open-Meteo Historical Weather API / ERA5 reanalysis)",
+      "description": "Reale ERA5-Reanalyse 2019 (shortwave_radiation, wind_speed_100m) als dokumentierter Gap-Fill f\u00fcr RS; ersetzt OPSD-L\u00fccken > 3 h bzw. fehlende Serien.",
+      "gap_fill_for": "RS",
+      "location": {
+        "lat": 44.756,
+        "lon": 20.388
+      },
+      "bytes": 251288,
+      "sha256": "c8b07d80bffad83e6a72b7738393c2f8d0032c1c6f2d86fa3fd8b5653da6d7a0"
+    }
+  }
+}

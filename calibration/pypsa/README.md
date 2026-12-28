@@ -1,106 +1,123 @@
-# Offline-Kalibrierung Stufe A: PyPSA-Eur 8760 h
+# 23-Zonen-PyPSA-Overlay (8760 h) – Offline-Kalibrierung Stufe A
 
-Dieses Verzeichnis enthält das reproduzierbare Offline-Setup für den späteren
-PyPSA-Eur-Referenzlauf (Deutschland + Nachbarländer, 23 Zonen, Wetterjahr 2019,
-8760 h, HiGHS). **Es läuft ausschließlich lokal auf einer Workstation/einem
-Homelab** – GitHub Pages und die statische CI laden weder PyPSA noch xarray.
+Dieses Verzeichnis enthält das eigenständige, deterministische
+**PyPSA-23-Zonen-Overlay** (`pypsa_23zone_overlay`) auf Basis von
+`data/power_grid.json` und offenen 2019er-Daten. Es ist ausdrücklich **nicht**
+der vollständige PyPSA-Eur-Snakemake-Stack und trägt kein „PyPSA-Eur“-Etikett:
+Modellklasse `pypsa_23zone_overlay`, Scope
+`23_zone_8760h_dc_lopf_not_full_pypsa_eur`.
 
-Solange kein echter Lauf mit Solver-Logs und Input-Hashes durchgeführt wurde,
-bleibt `data/calibration_surrogate.json` auf `status: "pending_offline_run"`
-mit `null`-Werten. Die synthetische Fixture unter `tests/fixture_summary.json`
-dient ausschließlich dem `--dry-run`-Gate und darf **nicht** als kalibrierte
-SSOT geschrieben werden.
+## Datenbasis & Provenance
 
-## Dateien
+Alle Rohdaten werden von `fetch_inputs.py` in `calibration/pypsa/inputs/`
+(git-ignored) geladen und in `calibration/pypsa/input_manifest.json` mit URL,
+Lizenz und SHA-256 verankert (`--verify-only` prüft fail-closed):
 
-| Datei | Zweck |
-|---|---|
-| `config.tsb_23zones.yaml` | PyPSA-Eur-Overlay: 23 Cluster, DE + Nachbarn, 2019/8760 h, HiGHS; definiert `baseline_nep` vs. `joint_tsb_hvdc` (525-kV-Mitverlegung Baulos 0 / P1) |
-| `environment.yml` | Gepinnte Python-/Paketversionen (`pypsa`, `highspy`, `xarray`, `pandas`, `pyyaml`, `netcdf4`) |
-| `export_surrogate.py` | Exportiert die beiden NetCDF-Ergebnisse deterministisch nach `data/calibration_surrogate.json` (`status: "calibrated"`); `--dry-run` nutzt nur die synthetische Fixture |
-| `tests/fixture_summary.json` | Synthetische CI-Fixture (keine echten Messwerte) |
+| Quelle | Verwendung | Lizenz |
+|---|---|---|
+| OPSD `time_series` 2020-10-06 (`time_series_60min_singleindex.csv`) | 2019er-Last/Wind/Solar (8760 h) | CC-BY-4.0 |
+| OPSD `national_generation_capacity` 2020-10-01 (`national_generation_capacity_stacked.csv`) | installierte Kapazitäten je Land/Technologie | CC-BY-4.0 |
+| PyPSA `technology-data` v0.9.2 (`outputs/costs_2025.csv`) | Grenzkosten, Wirkungsgrade, CO₂-Faktoren | MIT / CC-BY-4.0 |
+| Open-Meteo ERA5 Historical Archive (`openmeteo_era5_*.json`) | realer Reanalyse-Gap-Fill (Shortwave-Radiation/Wind 100 m) für OPSD-Lücken >3 h bzw. fehlende Serien in PL/NL/HU/FR/ES/GR/RS | CC-BY-4.0 |
 
-## Hardware-Bedarf (Richtwert)
+Gap-Fills werden nicht stillschweigend verwendet: `run_23zone_8760h.py` schreibt
+jede Ersetzung/Bandarung mit Quelle und Stundenzahl in
+`inputs.gapfill` der Summary. Die Umrechnung der ERA5-Strahlung/Winddaten in
+p.u.-Profile ist als `[Modellannahme]` dokumentiert (`pv = clip(GHI/1000 · 0,85)`;
+Wind-Leistungskennlinie 3/12/25 m/s). Kapazitätsjahre unter 2019 (z. B. DE/BE/HU/RS
+2016, DK 2018) und Kapazitäts-Fallbacks (Aggregat „Fossil fuels“ → Gas,
+beobachtete Spitzenleistung als Kapazitätsuntergrenze) stehen in der Summary.
 
-- Linux-x86_64-Workstation, 16 CPU-Kerne empfohlen (HiGHS mit `threads: 1` ist reproduzierbar, kann aber je Lauf länger dauern)
-- 32–64 GB RAM (bei 23 Clustern und 8760 Zeitpunkten; mehr für höhere Auflösung)
-- 50–100 GB freier SSD-Platz für Cutout, NetCDF-Zwischenstände und Ergebnisse
-- Erwartete Laufzeit pro Szenario: mehrere Stunden bis über Nacht (abhängig von Clustern/Hardware); die beiden Läufe `baseline_nep` und `joint_tsb_hvdc` nutzen denselben Wetterjahr-Cutout
-
-## Einmalige Einrichtung
+## Umgebung & Dry-Run
 
 ```bash
-# 1) PyPSA-Eur-Repository auschecken und Version/Commit notieren
-#    (der exakte Stand wird später beim Export als --pypsa-eur-version übergeben)
-git clone https://github.com/PyPSA/pypsa-eur.git
-cd pypsa-eur
-git checkout <PINNED_PYPSA_EUR_COMMIT_OR_TAG>
+python3.12 -m venv .venv-pypsa
+.venv-pypsa/bin/pip install -r calibration/pypsa/requirements-23zone.txt
 
-# 2) Gepinnte Zusatzumgebung aus diesem Repo anlegen
-conda env create -f /pfad/zu/tsb-europa-backbone/calibration/pypsa/environment.yml
-conda activate tsb-pypsa-calibration
+.venv-pypsa/bin/python calibration/pypsa/fetch_inputs.py
+.venv-pypsa/bin/python calibration/pypsa/fetch_inputs.py --verify-only
+.venv-pypsa/bin/python calibration/pypsa/run_23zone_8760h.py --dry-run
 ```
 
-## Läufe (Baseline und Joint)
+`--dry-run` prüft Manifest, 8760-Snapshots, 23 Zonen, Kapazitäten und den
+Netzaufbau (23 Busse, 31 AC-Linien, 8 Basis-HGÜ-Paare = 16 gerichtete Links,
+Joint-Paare Stufe 5 = 44 gerichtete Links, Generator-/Speicher-/Lastinventar),
+ohne zu optimieren.
 
-Die beiden Vergleichsläufe verwenden exakt dasselbe Overlay
-`config.tsb_23zones.yaml`. Der Wrapper setzt für `baseline_nep` die
-525-kV-Mitverlegung nicht und für `joint_tsb_hvdc` die gekoppelte
-525-kV-HGÜ-Korridorkapazität entlang Baulos 0 / P1 (siehe
-`tsb_calibration.corridor` in der YAML). Vor dem Start die Cutout-Erzeugung
-für `europe-2019` sicherstellen.
+## Modell (Baseline NEP vs. Joint TSB Stufe 5)
+
+* **Baseline `baseline_nep`:** alle `ac_edges` (DC-Lastfluss, Reaktanz aus
+  `data/power_grid.json`), alle `hvdc_edges` (8 Bestands-/NEP-HGÜ-Verbindungen
+  als zwei gerichtete Links je Kante mit η = 0,98), Erzeugerflotte aus
+  OPSD-Kapazitäten und Grenzkosten aus `technology-data`. Die gerichtete
+  Zerlegung verhindert die asymmetrische Rückfluss-Energieerzeugung eines
+  bidirektionalen Links (`p_min_pu=-1`, η<1) und erlaubt die lineare
+  Konverterdurchsatzrestriktion.
+* **Joint `joint_tsb_stage5`:** identisch plus alle `tsb_hvdc_edges` mit
+  `stage <= 5` (2,0 GW je Kante, η = 0,985, an Endpunkt-Konverterleistung
+  gebunden), 1,0 MWp/km Fahrweg-PV, TSB-Sektorlast (Traktion/Kräne/MCS aus
+  `extract_stage5_loads.mjs` = kanonischer Stufe-5-Lauf von `js/simulation.js`,
+  Werktags-/Wochenend-Bandprofil als `[Modellannahme]`) und Terminalbatterien
+  (85 % nutzbar, 4-h-Rate, η 0,90).
+* **Konverterdurchsatz:** Im Netz-LOPF wird die Summe der inzidenten
+  gerichteten Linkflüsse je Konverter (abzüglich Linkverlust am Empfangsende)
+  auf `converter_gw` begrenzt; ohne diese Nebenbedingung würden
+  Multi-Terminal-Standorte mit mehreren 2-GW-Kanten über ihre Nennleistung
+  belastet. Im Kupferplatten-Marktlauf entfallen Netz- und Konvertergrenzen.
+* **Zwei-Stufen-Redispatch:** Kupferplatten-Marktlauf (`s_nom`/`p_nom = 1e6 MW`)
+  vs. Netz-LOPF; Redispatch-Volumen `1/2 · Σ|p_net − p_mkt|`, Redispatch-Kosten
+  `120 €/MWh`. CO₂-Schattenpreis 300 €/t, VOLL 3000 €/MWh, HiGHS (`threads=4`,
+  `random_seed=20261227`, `presolve=on`, `solver=simplex`). Dual-Simplex
+  liefert für das LP dasselbe Optimum wie IPM, vermeidet aber die
+  IPM+Crossover-Laufzeit von >11 min pro 8760-h-Solve und damit Swap-Spitzen.
+* **Vereinfachungen `[Modellannahme]`:** 23 Zonen aggregieren Länder/Teilzonen;
+  Laufwasserkraft/Wasserkraft ist als dispatchbare Kapazität ohne Zuflussprofil
+  modelliert; Pumpspeicher als 4-h-Speicher; Netz-/Kuppelkapazitäten und
+  Reaktanzen stammen aus dem Planungsmodell `data/power_grid.json`. Das Modell
+  ersetzt kein vollständiges PyPSA-Eur-Netzbild.
+
+## Kennzahlen & N-1-Screening
+
+`run_23zone_8760h.py` berechnet deterministisch und schreibt die Skalare in
+beide NetCDF-Dateien (`baseline_nep.nc`, `joint_tsb_stage5.nc`) sowie in
+`outputs/pypsa_23zone_summary.json`:
+
+- `redispatch_relief_gwh_a`, `redispatch_relief_mio_a`, `system_cost_delta_mio_a`
+- `curtailment_reduction_gwh_a`
+- `pv_self_consumption_8760h_pct`, `pv_load_coverage_8760h_pct`
+- `max_loading_ac_n0_pct`, `max_loading_converter_n0_pct`
+- N-1: eigener Contingency-Lauf auf den Top-24-Stresstunden (8× Wind, 8× Solar,
+  8× Last) über kritische 380-kV-Kuppelleitungen, `hvdc_suedlink`,
+  `hvdc_suedostlink` und `cv_nue`/`cv_drs`/`cv_prg` →
+  `max_loading_ac_n1_pct`, `max_loading_converter_n1_pct`,
+  `n1_overloaded_hours_count`, `n1_worst_contingency_id`.
+
+## Lauf & Export
 
 ```bash
-# Im PyPSA-Eur-Checkout (Cutout ggf. vorab mit snakemake build_cutout erzeugen)
-snakemake -call --configfile /pfad/zu/tsb-europa-backbone/calibration/pypsa/config.tsb_23zones.yaml \
-  --configfile <(printf 'tsb_calibration:\n  active_run: baseline_nep\n') \
-  --cores 16
+.venv-pypsa/bin/python calibration/pypsa/run_23zone_8760h.py \
+  --out-dir calibration/pypsa/outputs
 
-# Ergebnis-NetCDF nach calibration/pypsa/results/baseline_nep.nc kopieren
-# (der Wrapper/Export-Schritt muss die skalaren Summary-Größen unten bereitstellen)
-
-snakemake -call --configfile /pfad/zu/tsb-europa-backbone/calibration/pypsa/config.tsb_23zones.yaml \
-  --configfile <(printf 'tsb_calibration:\n  active_run: joint_tsb_hvdc\n') \
-  --cores 16
-
-# Ergebnis-NetCDF nach calibration/pypsa/results/joint_tsb_hvdc.nc kopieren
-```
-
-### NetCDF-Summary-Vertrag für `export_surrogate.py`
-
-Jede Ergebnis-NetCDF muss die folgenden skalaren Größen enthalten (als
-NetCDF-Variable oder globales Attribut; der Export liest sie deterministisch):
-
-- `baseline_nep.nc`: `redispatch_mio_a`, `curtailment_gwh_a`
-- `joint_tsb_hvdc.nc`: `redispatch_mio_a` (oder `redispatch_mio_a_base`), `curtailment_gwh_a`
-- optional im Joint-NetCDF: `redispatch_mio_a_min`, `redispatch_mio_a_max`; fehlen sie, wird das Sensitivitätsband über `tsb_calibration.sensitivity_band_pct` aus der YAML (Default 20 %) abgeleitet
-
-Der Export berechnet daraus:
-
-- `tsb_hvdc_redispatch_savings_mio_a = baseline_redispatch − joint_redispatch` (min/base/max über das Band)
-- `curtailment_reduction_gwh_a = baseline_curtailment − joint_curtailment`
-- `reverse_cba_gap_remaining_mio_a = round(reverse_cba_reference_gap_mio_a − savings.base, 1)` gegen `data/canonical_metrics.json`
-- `config_sha256 = SHA-256(config.tsb_23zones.yaml)`
-- `artifact_sha256 = SHA-256` über die newline-verketteten SHA-256-Digests von `config.tsb_23zones.yaml`, `baseline_nep.nc` und `joint_tsb_hvdc.nc` (Reihenfolge wie hier)
-
-## Export & Gate
-
-```bash
-# Echter Lauf (Beispiel; Version/Commit des PyPSA-Eur-Checkouts angeben)
-conda activate tsb-pypsa-calibration
-python3 calibration/pypsa/export_surrogate.py \
-  --baseline calibration/pypsa/results/baseline_nep.nc \
-  --joint calibration/pypsa/results/joint_tsb_hvdc.nc \
-  --pypsa-eur-version <VERSION_OR_COMMIT> \
-  --solver highs \
+.venv-pypsa/bin/python calibration/pypsa/export_surrogate.py \
+  --model pypsa-23zone \
+  --baseline calibration/pypsa/outputs/baseline_nep.nc \
+  --joint calibration/pypsa/outputs/joint_tsb_stage5.nc \
+  --summary calibration/pypsa/outputs/pypsa_23zone_summary.json \
+  --manifest calibration/pypsa/input_manifest.json \
   --out data/calibration_surrogate.json
 
-# Danach immer den Surrogat-Validator laufen lassen
 node scripts/validate_calibration_surrogate.mjs --check
-
-# CI-Dry-Run (ohne PyPSA/xarray; schreibt NICHT in data/calibration_surrogate.json)
-python3 calibration/pypsa/export_surrogate.py --dry-run
+python3 tests/pypsa_23zone.test.py
 ```
 
-Im Real-Modus bleiben vorhandene `traffic_baulos0_sumo`-Inhalte aus
-`data/calibration_surrogate.json` erhalten (Stufe B/SUMO folgt separat).
+Der Export schreibt ausschließlich `power_grid_pypsa` (Status `calibrated`,
+`model_class`, `scope`, Provenance und Metriken); bestehende Blöcke
+(`power_8760h` bleibt bis zu einem vollen PyPSA-Eur-Lauf `pending_offline_run`,
+`traffic_baulos0_sumo` bleibt unverändert) werden per Guard nicht verändert.
+`artifact_sha256` ist der SHA-256 über die newline-verketteten SHA-256-Digests
+von `config.tsb_23zones.yaml`, `input_manifest.json`, `baseline_nep.nc` und
+`joint_tsb_stage5.nc`.
+
+Die frühere, hier nicht mehr empfohlene Snakemake-/PyPSA-Eur-Vollstack-Skizze
+diente nur als konzeptioneller Ursprung; der 23-Zonen-Overlay-Lauf ist der
+tatsächlich ausführbare Offline-Pfad auf Workstations mit ~14 GB RAM.

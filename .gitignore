@@ -21,3 +21,8 @@ node_modules
 
 # Lokales Review-/Archivartefakt (nicht Teil des Repository-Stands)
 review_bundle_v1.4.0.txt
+
+# Lokale Python-3.12-Umgebung und PyPSA-Offline-Artefakte (nicht versionieren)
+.venv-pypsa/
+calibration/pypsa/inputs/
+calibration/pypsa/outputs/

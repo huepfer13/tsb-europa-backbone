@@ -90,6 +90,7 @@ jobs:
           python3 calibration/pypsa/export_surrogate.py --dry-run
           python3 calibration/sumo/export_sumo_surrogate.py --dry-run
           python3 -m unittest discover -s calibration/sumo/tests -p 'test_*.py'
+          python3 tests/pypsa_23zone.test.py
 
       - name: Verkehrs-, Wirtschaftlichkeits- & NUTS-Tests (Welle B/C)
         run: node --test tests/simulation.test.mjs

@@ -551,11 +551,35 @@ function normalizeTrafficCurves(traffic) {
 
 function resolvePowerCalibration(surrogateData, data) {
   if (!surrogateData || typeof surrogateData !== 'object') return null;
-  if (surrogateData.status !== 'calibrated') return null;
-  const power = surrogateData.power_8760h || {};
-  const savings = power.tsb_hvdc_redispatch_savings_mio_a || {};
-  const base = savings.base;
-  if (!isFiniteNumber(base)) return null;
+  const pg = surrogateData.power_grid_pypsa;
+  const pgCalibrated = !!(pg && pg.status === 'calibrated' && pg.metrics && typeof pg.metrics === 'object');
+  let base = null;
+  let prov = {};
+  let savings = {};
+  let sourceStatus = null;
+  let modelClass = 'pypsa_eur_8760h';
+  let pypsaEurVersion = null;
+  let pypsaVersion = null;
+  if (pgCalibrated) {
+    base = isFiniteNumber(pg.metrics.redispatch_relief_mio_a)
+      ? pg.metrics.redispatch_relief_mio_a
+      : (isFiniteNumber(pg.metrics.system_cost_delta_mio_a) ? pg.metrics.system_cost_delta_mio_a : null);
+    if (!isFiniteNumber(base)) return null;
+    prov = pg.provenance || {};
+    savings = { base, min: base, max: base };
+    sourceStatus = pg.status;
+    modelClass = typeof pg.model_class === 'string' ? pg.model_class : 'pypsa_23zone_overlay';
+    pypsaVersion = typeof prov.pypsa_version === 'string' ? prov.pypsa_version : null;
+  } else {
+    if (surrogateData.status !== 'calibrated') return null;
+    const power = surrogateData.power_8760h || {};
+    savings = power.tsb_hvdc_redispatch_savings_mio_a || {};
+    base = savings.base;
+    if (!isFiniteNumber(base)) return null;
+    prov = surrogateData.provenance || {};
+    sourceStatus = surrogateData.status;
+    pypsaEurVersion = typeof prov.pypsa_eur_version === 'string' ? prov.pypsa_eur_version : null;
+  }
   const hook = data.calibration_hook || {};
   const actionId = typeof hook.action_id === 'string' && hook.action_id.trim()
     ? hook.action_id
@@ -565,11 +589,12 @@ function resolvePowerCalibration(surrogateData, data) {
   const divisor = isFiniteNumber(hook.unit_divisor) ? hook.unit_divisor : 1000;
   const pvFactor = rate === 0 ? years : (1 - Math.pow(1 + rate, -years)) / rate;
   const balanceBonusMrd = roundTo((base * pvFactor) / divisor, 2);
-  const prov = surrogateData.provenance || {};
   return {
     active: true,
-    surrogate_status: surrogateData.status,
-    pypsa_eur_version: typeof prov.pypsa_eur_version === 'string' ? prov.pypsa_eur_version : null,
+    surrogate_status: sourceStatus,
+    model_class: modelClass,
+    pypsa_eur_version: pypsaEurVersion,
+    pypsa_version: pypsaVersion,
     solver: typeof prov.solver === 'string' ? prov.solver : null,
     weather_year: isFiniteNumber(prov.weather_year) ? prov.weather_year : null,
     action_id: actionId,

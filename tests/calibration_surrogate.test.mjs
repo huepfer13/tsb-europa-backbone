@@ -57,6 +57,21 @@ const pendingSurrogate = {
       capacity_cap_note: 'Die 55-%- und 75-%-Szenarien (9.724 bzw. 13.259 LKW/Tag) liegen oberhalb der kapazitätsgedeckelten TSB-Grenze von 5.760 LKW-Äq./Tag je Doppelspur; die Shift-Kurven beschreiben Straßen-Entlastungssensitivitäten, nicht die von einer einzelnen TSB-Doppelspur beförderte Menge.',
       time_savings_note: 'Die Verzögerungsersparnis ist real und messbar, aber ökonomisch klein (bei üblichen Zeitwerten deutlich unter 1 Mio. €/a) und schließt die Reverse-CBA-Lücke nicht; der Nutzenhebel liegt bei CO₂, Brückenentlastung, Netzkopplung und Versorgungssicherheit.'
     }
+  },
+  power_grid_pypsa: {
+    status: 'pending_offline_run',
+    model_class: 'pypsa_23zone_overlay',
+    scope: '23_zone_8760h_dc_lopf_not_full_pypsa_eur',
+    provenance: {
+      pypsa_version: null, solver: 'highs', solver_method: 'dual_simplex', weather_year: 2019, snapshots: 8760, seed: 20261227,
+      input_manifest_sha256: null, artifact_sha256: null, generated_at_utc: null
+    },
+    metrics: {
+      redispatch_relief_gwh_a: null, redispatch_relief_mio_a: null, system_cost_delta_mio_a: null,
+      curtailment_reduction_gwh_a: null, pv_self_consumption_8760h_pct: null, pv_load_coverage_8760h_pct: null,
+      max_loading_ac_n0_pct: null, max_loading_ac_n1_pct: null, max_loading_converter_n0_pct: null,
+      max_loading_converter_n1_pct: null, n1_overloaded_hours_count: null, n1_worst_contingency_id: null
+    }
   }
 };
 
@@ -90,7 +105,8 @@ function calibratedPowerFixture() {
       status: 'not_started',
       corridor: 'A3_A6_A73_Sengenthal_Feucht_Nuernberg_Regensburg',
       shift_curves: []
-    }
+    },
+    power_grid_pypsa: JSON.parse(JSON.stringify(pendingSurrogate.power_grid_pypsa))
   };
 }
 
@@ -251,6 +267,33 @@ test('surrogate interpretation separates road relief sensitivities from TSB trac
   ok.provenance.config_sha256 = hashes.configSha256;
   ok.traffic_baulos0_sumo.provenance.config_sha256 = hashes.sumoConfigSha256;
   assert.deepEqual(validateSurrogate(ok, hashes), []);
+});
+
+test('calibrated power_grid_pypsa drives campaign bonus and labels the 23-zone overlay', () => {
+  const fixture = JSON.parse(JSON.stringify(pendingSurrogate));
+  fixture.power_grid_pypsa = {
+    status: 'calibrated',
+    model_class: 'pypsa_23zone_overlay',
+    scope: '23_zone_8760h_dc_lopf_not_full_pypsa_eur',
+    provenance: {
+      pypsa_version: '0.31.1', solver: 'highs', solver_method: 'dual_simplex', weather_year: 2019, snapshots: 8760, seed: 20261227,
+      input_manifest_sha256: 'a'.repeat(64), artifact_sha256: 'b'.repeat(64),
+      generated_at_utc: '2026-12-28T12:00:00Z'
+    },
+    metrics: {
+      redispatch_relief_gwh_a: 100.0, redispatch_relief_mio_a: 12.0, system_cost_delta_mio_a: 15.0,
+      curtailment_reduction_gwh_a: 25.0, pv_self_consumption_8760h_pct: 61.5, pv_load_coverage_8760h_pct: 42.0,
+      max_loading_ac_n0_pct: 99.0, max_loading_ac_n1_pct: 118.0,
+      max_loading_converter_n0_pct: 95.0, max_loading_converter_n1_pct: 112.0,
+      n1_overloaded_hours_count: 3, n1_worst_contingency_id: 'ac_de_pl'
+    }
+  };
+  const state = runUpgradePath(campaignData, fixture);
+  assert.equal(state.calibration.active, true);
+  assert.equal(state.calibration.model_class, 'pypsa_23zone_overlay');
+  assert.equal(state.calibration.pypsa_version, '0.31.1');
+  assert.equal(state.calibration.redispatch_savings_base_mio_a, 12);
+  assert.equal(state.calibration.balance_bonus_mrd, 0.44);
 });
 
 test('live data/calibration_surrogate.json passes the fail-closed SSOT validator', () => {

@@ -9,7 +9,8 @@
     "status",
     "provenance",
     "power_8760h",
-    "traffic_baulos0_sumo"
+    "traffic_baulos0_sumo",
+    "power_grid_pypsa"
   ],
   "additionalProperties": false,
   "$defs": {
@@ -293,6 +294,154 @@
           }
         }
       }
+    },
+    "power_grid_pypsa": {
+      "type": "object",
+      "required": [
+        "status",
+        "model_class",
+        "scope",
+        "provenance",
+        "metrics"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "pending_offline_run",
+            "calibrated"
+          ]
+        },
+        "model_class": {
+          "const": "pypsa_23zone_overlay"
+        },
+        "scope": {
+          "const": "23_zone_8760h_dc_lopf_not_full_pypsa_eur"
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "pypsa_version",
+            "solver",
+            "weather_year",
+            "snapshots",
+            "seed",
+            "input_manifest_sha256",
+            "artifact_sha256",
+            "generated_at_utc",
+            "solver_method"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pypsa_version": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "solver": {
+              "type": "string",
+              "minLength": 1
+            },
+            "weather_year": {
+              "const": 2019
+            },
+            "snapshots": {
+              "const": 8760
+            },
+            "seed": {
+              "const": 20261227
+            },
+            "input_manifest_sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/sha256"
+                }
+              ]
+            },
+            "artifact_sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/sha256"
+                }
+              ]
+            },
+            "generated_at_utc": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            },
+            "solver_method": {
+              "const": "dual_simplex"
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "required": [
+            "redispatch_relief_gwh_a",
+            "redispatch_relief_mio_a",
+            "system_cost_delta_mio_a",
+            "curtailment_reduction_gwh_a",
+            "pv_self_consumption_8760h_pct",
+            "pv_load_coverage_8760h_pct",
+            "max_loading_ac_n0_pct",
+            "max_loading_ac_n1_pct",
+            "max_loading_converter_n0_pct",
+            "max_loading_converter_n1_pct",
+            "n1_overloaded_hours_count",
+            "n1_worst_contingency_id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "redispatch_relief_gwh_a": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "redispatch_relief_mio_a": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "system_cost_delta_mio_a": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "curtailment_reduction_gwh_a": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "pv_self_consumption_8760h_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "pv_load_coverage_8760h_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "max_loading_ac_n0_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "max_loading_ac_n1_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "max_loading_converter_n0_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "max_loading_converter_n1_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "n1_overloaded_hours_count": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "n1_worst_contingency_id": {
+              "$ref": "#/$defs/nullableString"
+            }
+          }
+        }
+      }
     }
   },
   "allOf": [
@@ -506,6 +655,171 @@
               "shift_curves": {
                 "minItems": 3,
                 "maxItems": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "power_grid_pypsa": {
+            "properties": {
+              "status": {
+                "const": "pending_offline_run"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "power_grid_pypsa"
+        ]
+      },
+      "then": {
+        "properties": {
+          "power_grid_pypsa": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "pypsa_version": {
+                    "type": "null"
+                  },
+                  "input_manifest_sha256": {
+                    "type": "null"
+                  },
+                  "artifact_sha256": {
+                    "type": "null"
+                  },
+                  "generated_at_utc": {
+                    "type": "null"
+                  }
+                }
+              },
+              "metrics": {
+                "properties": {
+                  "redispatch_relief_gwh_a": {
+                    "type": "null"
+                  },
+                  "redispatch_relief_mio_a": {
+                    "type": "null"
+                  },
+                  "system_cost_delta_mio_a": {
+                    "type": "null"
+                  },
+                  "curtailment_reduction_gwh_a": {
+                    "type": "null"
+                  },
+                  "pv_self_consumption_8760h_pct": {
+                    "type": "null"
+                  },
+                  "pv_load_coverage_8760h_pct": {
+                    "type": "null"
+                  },
+                  "max_loading_ac_n0_pct": {
+                    "type": "null"
+                  },
+                  "max_loading_ac_n1_pct": {
+                    "type": "null"
+                  },
+                  "max_loading_converter_n0_pct": {
+                    "type": "null"
+                  },
+                  "max_loading_converter_n1_pct": {
+                    "type": "null"
+                  },
+                  "n1_overloaded_hours_count": {
+                    "type": "null"
+                  },
+                  "n1_worst_contingency_id": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "power_grid_pypsa": {
+            "properties": {
+              "status": {
+                "const": "calibrated"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "power_grid_pypsa"
+        ]
+      },
+      "then": {
+        "properties": {
+          "power_grid_pypsa": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "pypsa_version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "input_manifest_sha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "artifact_sha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "generated_at_utc": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "metrics": {
+                "properties": {
+                  "redispatch_relief_gwh_a": {
+                    "type": "number"
+                  },
+                  "redispatch_relief_mio_a": {
+                    "type": "number"
+                  },
+                  "system_cost_delta_mio_a": {
+                    "type": "number"
+                  },
+                  "curtailment_reduction_gwh_a": {
+                    "type": "number"
+                  },
+                  "pv_self_consumption_8760h_pct": {
+                    "type": "number"
+                  },
+                  "pv_load_coverage_8760h_pct": {
+                    "type": "number"
+                  },
+                  "max_loading_ac_n0_pct": {
+                    "type": "number"
+                  },
+                  "max_loading_ac_n1_pct": {
+                    "type": "number"
+                  },
+                  "max_loading_converter_n0_pct": {
+                    "type": "number"
+                  },
+                  "max_loading_converter_n1_pct": {
+                    "type": "number"
+                  },
+                  "n1_overloaded_hours_count": {
+                    "type": "number"
+                  }
+                }
               }
             }
           }

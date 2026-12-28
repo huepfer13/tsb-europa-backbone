@@ -25,6 +25,24 @@ const TRAFFIC_INTERPRETATION = {
   time_savings_note: 'Die Verzögerungsersparnis ist real und messbar, aber ökonomisch klein (bei üblichen Zeitwerten deutlich unter 1 Mio. €/a) und schließt die Reverse-CBA-Lücke nicht; der Nutzenhebel liegt bei CO₂, Brückenentlastung, Netzkopplung und Versorgungssicherheit.'
 };
 const EXPECTED_STAGES = [25, 55, 75];
+const POWER_GRID_METRIC_KEYS = [
+  'redispatch_relief_gwh_a', 'redispatch_relief_mio_a', 'system_cost_delta_mio_a',
+  'curtailment_reduction_gwh_a', 'pv_self_consumption_8760h_pct', 'pv_load_coverage_8760h_pct',
+  'max_loading_ac_n0_pct', 'max_loading_ac_n1_pct', 'max_loading_converter_n0_pct',
+  'max_loading_converter_n1_pct', 'n1_overloaded_hours_count', 'n1_worst_contingency_id'
+];
+const POWER_GRID_PENDING_METRICS = Object.fromEntries(POWER_GRID_METRIC_KEYS.map((k) => [k, null]));
+const POWER_GRID_PENDING_PROVENANCE = {
+  pypsa_version: null,
+  solver: 'highs',
+  solver_method: 'dual_simplex',
+  weather_year: 2019,
+  snapshots: 8760,
+  seed: 20261227,
+  input_manifest_sha256: null,
+  artifact_sha256: null,
+  generated_at_utc: null
+};
 const EXPECTED_STATIONS = [
   { bast_id: '9753', highway: 'A6', location: 'AK Nuernberg-Ost', dtv_kfz_24h: 43676, dtv_sv_24h: 9723 },
   { bast_id: '9047', highway: 'A6', location: 'Raum Nuernberg-Ost/Feucht', dtv_kfz_24h: null, dtv_sv_24h: null },
@@ -79,6 +97,13 @@ export function initialSurrogate() {
       counting_stations: EXPECTED_STATIONS.map((s) => ({ ...s })),
       shift_curves: [],
       interpretation: { ...TRAFFIC_INTERPRETATION }
+    },
+    power_grid_pypsa: {
+      status: 'pending_offline_run',
+      model_class: 'pypsa_23zone_overlay',
+      scope: '23_zone_8760h_dc_lopf_not_full_pypsa_eur',
+      provenance: { ...POWER_GRID_PENDING_PROVENANCE },
+      metrics: { ...POWER_GRID_PENDING_METRICS }
     }
   };
 }
@@ -107,7 +132,7 @@ export function validateSurrogate(data, { configSha256, sumoConfigSha256 } = {})
     err('Surrogat muss ein JSON-Objekt sein');
     return errors;
   }
-  const allowedTop = ['schema_version', 'status', 'provenance', 'power_8760h', 'traffic_baulos0_sumo'];
+  const allowedTop = ['schema_version', 'status', 'provenance', 'power_8760h', 'traffic_baulos0_sumo', 'power_grid_pypsa'];
   if (JSON.stringify(sortedKeys(data)) !== JSON.stringify(allowedTop.slice().sort())) {
     err(`Top-Level-Keys ungueltig: ${sortedKeys(data).join(', ')}`);
   }
@@ -292,6 +317,74 @@ export function validateSurrogate(data, { configSha256, sumoConfigSha256 } = {})
       });
     }
   }
+  // ---- Power block NEU: 23-Zonen-PyPSA-Overlay (Stufe A, 8760 h) ----
+  const pg = data.power_grid_pypsa || {};
+  const pgKeys = ['metrics', 'model_class', 'provenance', 'scope', 'status'];
+  if (JSON.stringify(sortedKeys(pg)) !== JSON.stringify(pgKeys)) {
+    err('power_grid_pypsa-Keys ungueltig');
+  }
+  if (!['pending_offline_run', 'calibrated'].includes(pg.status)) {
+    err(`power_grid_pypsa.status ungueltig: ${String(pg.status)}`);
+  }
+  if (pg.model_class !== 'pypsa_23zone_overlay') err('power_grid_pypsa.model_class muss pypsa_23zone_overlay sein');
+  if (pg.scope !== '23_zone_8760h_dc_lopf_not_full_pypsa_eur') {
+    err('power_grid_pypsa.scope ungueltig');
+  }
+  const pgProv = pg.provenance || {};
+  const pgProvKeys = ['artifact_sha256', 'generated_at_utc', 'input_manifest_sha256', 'pypsa_version', 'seed', 'snapshots', 'solver', 'solver_method', 'weather_year'];
+  if (JSON.stringify(sortedKeys(pgProv)) !== JSON.stringify(pgProvKeys)) {
+    err('power_grid_pypsa.provenance-Keys ungueltig');
+  }
+  if (typeof pgProv.solver !== 'string' || !pgProv.solver.trim()) err('power_grid_pypsa.provenance.solver fehlt');
+  if (pgProv.solver_method !== 'dual_simplex') err('power_grid_pypsa.provenance.solver_method muss dual_simplex sein');
+  if (pgProv.weather_year !== 2019) err('power_grid_pypsa.provenance.weather_year muss 2019 sein');
+  if (pgProv.snapshots !== 8760) err('power_grid_pypsa.provenance.snapshots muss 8760 sein');
+  if (pgProv.seed !== 20261227) err('power_grid_pypsa.provenance.seed muss 20261227 sein');
+  const pgMetrics = pg.metrics || {};
+  if (JSON.stringify(sortedKeys(pgMetrics)) !== JSON.stringify(POWER_GRID_METRIC_KEYS.slice().sort())) {
+    err('power_grid_pypsa.metrics-Keys ungueltig');
+  }
+  if (pg.status === 'pending_offline_run') {
+    if (pgProv.pypsa_version !== null) err('power_grid_pypsa pending: pypsa_version muss null sein');
+    if (pgProv.input_manifest_sha256 !== null) err('power_grid_pypsa pending: input_manifest_sha256 muss null sein');
+    if (pgProv.artifact_sha256 !== null) err('power_grid_pypsa pending: artifact_sha256 muss null sein');
+    if (pgProv.generated_at_utc !== null) err('power_grid_pypsa pending: generated_at_utc muss null sein');
+    for (const key of POWER_GRID_METRIC_KEYS) {
+      if (pgMetrics[key] !== null) err(`power_grid_pypsa pending: metrics.${key} muss null sein`);
+    }
+  } else if (pg.status === 'calibrated') {
+    if (typeof pgProv.pypsa_version !== 'string' || !pgProv.pypsa_version.trim()) {
+      err('power_grid_pypsa calibrated: pypsa_version fehlt');
+    }
+    if (!isSha256(pgProv.input_manifest_sha256)) err('power_grid_pypsa calibrated: input_manifest_sha256 muss SHA-256 sein');
+    if (!isSha256(pgProv.artifact_sha256)) err('power_grid_pypsa calibrated: artifact_sha256 muss SHA-256 sein');
+    if (!isIsoUtc(pgProv.generated_at_utc)) err('power_grid_pypsa calibrated: generated_at_utc muss ISO-8601 sein');
+    for (const key of POWER_GRID_METRIC_KEYS) {
+      if (key === 'n1_worst_contingency_id') {
+        if (!(pgMetrics[key] === null || (typeof pgMetrics[key] === 'string' && pgMetrics[key].trim()))) {
+          err('power_grid_pypsa calibrated: n1_worst_contingency_id muss String oder null sein');
+        }
+      } else if (!isFiniteNumber(pgMetrics[key])) {
+        err(`power_grid_pypsa calibrated: metrics.${key} muss numerisch sein`);
+      }
+    }
+    for (const key of ['pv_self_consumption_8760h_pct', 'pv_load_coverage_8760h_pct']) {
+      if (isFiniteNumber(pgMetrics[key]) && (pgMetrics[key] < 0 || pgMetrics[key] > 100)) {
+        err(`power_grid_pypsa calibrated: metrics.${key} ausserhalb 0..100`);
+      }
+    }
+    for (const key of ['max_loading_ac_n0_pct', 'max_loading_ac_n1_pct', 'max_loading_converter_n0_pct', 'max_loading_converter_n1_pct', 'n1_overloaded_hours_count']) {
+      if (isFiniteNumber(pgMetrics[key]) && pgMetrics[key] < 0) {
+        err(`power_grid_pypsa calibrated: metrics.${key} darf nicht negativ sein`);
+      }
+    }
+    if (isFiniteNumber(pgMetrics.redispatch_relief_gwh_a) && isFiniteNumber(pgMetrics.redispatch_relief_mio_a)) {
+      const expectedMio = Math.round((pgMetrics.redispatch_relief_gwh_a * 0.12 + Number.EPSILON) * 1000) / 1000;
+      if (Math.abs(pgMetrics.redispatch_relief_mio_a - expectedMio) > 1e-6) {
+        err(`power_grid_pypsa calibrated: redispatch_relief_mio_a=${pgMetrics.redispatch_relief_mio_a} != round(redispatch_relief_gwh_a*0.12, 3)=${expectedMio}`);
+      }
+    }
+  }
   return errors;
 }
 
@@ -343,9 +436,13 @@ function main() {
   const trafficDetail = traffic.status === 'calibrated'
     ? `curves=${traffic.shift_curves.map((c) => `${c.tsb_shift_pct}%:${c.trucks_shifted_day}`).join(',')}`
     : 'keine SUMO-Kurven (Zero-Hallucination-Initialzustand)';
+  const pg = data.power_grid_pypsa || {};
+  const pgDetail = pg.status === 'calibrated'
+    ? `redispatch_relief=${pg.metrics.redispatch_relief_mio_a} Mio. €/a, curtailment_reduction=${pg.metrics.curtailment_reduction_gwh_a} GWh/a`
+    : 'keine 23-Zonen-Kalibrierungswerte (Zero-Hallucination-Initialzustand)';
   console.log(
     `OK: ${SURROGATE} (power=${data.status}, ${powerDetail}; traffic=${traffic.status}, ${trafficDetail}; ` +
-    `sumo config sha256 ${traffic.provenance.config_sha256.slice(0, 12)})`
+    `power_grid_pypsa=${pg.status}, ${pgDetail}; sumo config sha256 ${traffic.provenance.config_sha256.slice(0, 12)})`
   );
 }
 
