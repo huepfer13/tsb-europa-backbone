@@ -43,9 +43,11 @@ def probe(item: tuple[str, str, bool], timeout: float) -> dict:
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 code = resp.status
+                note = ""
             break
         except urllib.error.HTTPError as exc:
             code = exc.code
+            note = ""
             break
         except Exception as exc:  # Timeout, DNS, TLS, ConnectionReset ...
             note = type(exc).__name__
@@ -66,9 +68,16 @@ def main() -> int:
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(lambda item: probe(item, args.timeout), urls))
 
-    hard = [r for r in results if r["status"] in HARD_FAIL and r.get("document", True)]
-    warn = [r for r in results if r["status"] not in (200,) and r not in hard]
-    ok = [r for r in results if r["status"] == 200]
+    ok: list[dict] = []
+    warn: list[dict] = []
+    hard: list[dict] = []
+    for r in results:
+        if r["status"] == 200:
+            ok.append(r)
+        elif r["status"] in HARD_FAIL and r.get("document", True):
+            hard.append(r)
+        else:
+            warn.append(r)
 
     if args.json:
         print(json.dumps({"total": len(results), "ok": len(ok), "warnings": len(warn),
@@ -82,7 +91,8 @@ def main() -> int:
     if hard:
         print(f"FEHLER: {len(hard)} tote(r) Quellen-Link(s) (404/410)", file=sys.stderr)
         return 1
-    print("OK: keine toten Links (404/410)")
+    if not args.json:
+        print("OK: keine toten Links (404/410)")
     return 0
 
 
