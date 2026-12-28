@@ -20,6 +20,32 @@ Alle wesentlichen Änderungen am TSB Europa-Backbone werden hier dokumentiert. D
 - **Review-Härtung (B1, M1–M7, N1–N3):** Kalibrierungs-SSOT fail-closed auf `pending_offline_run` zurückgerollt (Live-SSOT-Test in `tests/calibration_surrogate.test.mjs`); Europa-Netz bilanziert Knoten-CAPEX einmal pro eindeutigem Hub und teilt Hub-Nachfrage über incidente Routen mit Kapazitätsdeckel; Priorisierung nur noch bei NKI ≥ 0 und BCR ≥ 1 (aktuell 0 priorisiert, 196 Prüffälle, 78 nicht priorisiert, Top-8 nur als Auslastungs-/Anschlussheuristic mit Warnhinweis); Anschluss nur über tatsächlich gewählte Routen; jede kuratierte Europa-Datenschicht hat Pro-Datensatz-`source_ids` und `curated_model_assumption=true` (Gate in `check_provenance.py`); `map.html` rendert die 274 Europa-Korridore als zuschaltbaren Layer; SUMO-Exporter prüft Summary-Zähler, vollständige Tripinfos (laufend/wartend), Teleports und Routenabdeckung der BASt-Anker, `build_network.py` erzwingt den Referenzquerschnitt nur auf `sengenthal_gvz`; stale UI-/Doku-Texte und Trailing Whitespace bereinigt.
 - **Gates:** `validate_calibration_surrogate --check`, `export_surrogate.py --dry-run`, `export_sumo_surrogate.py --dry-run`, `tests/calibration_surrogate.test.mjs` in CI/`check_semantic_consistency.py` eingehängt; `data/canonical_metrics.json` auf 107 Tests aktualisiert.
 
+## [1.7.1-audit.1] - 2026-12-28 (Review- & Härtungsstand)
+
+Konsolidierter Audit- und Release-Eintrag nach dem Review vom 28.12.2026. Reproduzierbarkeit, Metadaten-Konformität, Dokumentations-Parität und die Zero-Trust-Community-Pipeline sind auf den betroffenen Branches verifiziert; PR #2 bleibt unberührt.
+
+### Added
+- Reproduzierbare Toolchain auf `main` (PR #8, `760394b`) und `feat/v2.2-free-campaign` (`07f18cf`): `package.json` + `package-lock.json` (Playwright `1.63.0`), `.nvmrc` (Node 22), `requirements.txt` (`jsonschema>=4.20,<5`).
+- Drift-Gate `.github/workflows/workflow-drift.yml` für den Abgleich zwischen `main` und `feat/v2.2-free-campaign`.
+- Vollständige `docs/09_Nachhaltigkeit_*`-Spiegelung über alle 7 Sprachordner mit erweitertem `validate_i18n.py` (`01`–`09`) auf `main` (PR #9, `32747d9`).
+- Explizite Einordnungen in `docs/master-thesis` (`f505ebf`, `8fa1bb6`): Diskontsatz-Diskordanz (`1,8 %` deterministisch vs. MC-Median `2,4 %`), `simple_payback_years ≥ 200`-Cap und `honest_reference`-Ledger-Konvention.
+
+### Changed
+- `scripts/solve_game.mjs --check` (`760394b`, `07f18cf`) auf Float-Toleranz `1e-9` statt Byte-Fließkomma-Vergleich umgestellt.
+- Community-Workflow (`760394b`) auf Commit-SHAs gepinnt und `edited`-Trigger entfernt.
+- `CITATION.cff` (`32747d9`, `f505ebf`/`8fa1bb6`) auf striktes CFF 1.2 bereinigt; `README.md`, `index.html` und `paper.html` auf `v1.7.1` und `67` Quellen synchronisiert.
+- `realism.note` in `data/cost_model.json` (`32747d9`) an die Kapazitätskopplung angepasst; `last_checked` in `data/sources.json` ergänzt und URL-Checks aktualisiert.
+
+### Security & Verification
+- `main` gegen Force-Pushes und Löschen geschützt (`enforce_admins: false`, keine blockierenden Required Checks/Reviews für den Bot).
+- Live-Pipeline verifiziert: Issue #3 Erfolg, Issues #5/#6/#7 Fail-Closed, `data/community_runs_index.json` mit genau einem Eintrag (`d15b143d0d38…`); `npm run test:smokes` 4/4 (0 Console-Errors).
+
+### Open / Deferred
+- **C7 (`build_cost_model.mjs --check`):** Auf `feat/v2.2-free-campaign` grün; Nachzug auf `main` im Rahmen der Branch-Konvergenz.
+- **Branch-Konvergenz:** `data/community_runs_index.json` bei späteren Merges explizit erhalten.
+- **C9 (Frontend-Hygiene):** `innerHTML`-Audit (u. a. `game_ui.js`) und optionale CSP-Metatags.
+- **`power_8760h`:** Bleibt `pending_offline_run` (kein stilles Ersetzen durch Overlay-Werte).
+
 ## [v1.7.1] - 2026-12-27 (Working-Paper-Sync: v1.6.1/v1.7.0-Inhalte, Quellen [59]–[67], Kampagnen-Link & Einheiten-Fix)
 
 ### Added
