@@ -554,6 +554,21 @@ Die räumliche Zuordnung folgt dem Prinzip des Asset-Splittings und trennt die M
 
 Die Akzeptanzkommunikation folgt deshalb der klaren Botschaft: Der Trassenträger ist eine **„Multi-Utility-Brücke“ für Strom (525 kV) und Daten (Dark Fiber)** – leicht, passiv, wartbar und ohne breiten Erdkabel-Graben. Hochdruck-Gas bleibt bewusst draußen und wird – wenn überhaupt – nur als entkoppelte, grabenlos oder kompakt verlegte Wegerechts-Option im Boden darunter/daneben geführt. Diese Trennung macht die Trasse genehmigungsfähiger, leichter und wartungsärmer, ohne die Akzeptanzidee des minimalen Bodenverbrauchs aufzugeben.
 
+### 7.3.2 Physische Verortung: Warum HGÜ und Dark Fiber in den Trassenträger gehören, Hochdruck-H₂/CO₂ jedoch nicht
+
+Aus Sicht der Flächenschonung und gesellschaftlichen Akzeptanz ist das Ziel eindeutig: Durch die Konzentration auf Punkt-Fundamente für die Stützenreihe sollen offene Grabenbaustellen entlang von Agrar- und Waldflächen vermieden werden. Bei der Frage, welche Medien tatsächlich in den aufgeständerten **Hohlkasten-Träger** integriert werden können, ergibt sich jedoch eine klare technische Trennlinie zwischen **Strom/Daten** und **Hochdruck-Gasen**:
+
+| Prüfkriterium | Dark Fiber & 525-kV-HGÜ *(im Trassenträger)* | Hochdruck-H₂ / CO₂ (60–100 bar) *(im Untergrund)* |
+| :--- | :--- | :--- |
+| **Leckage- & Einschlussrisiko** | Keine Gasfreisetzung; bei HGÜ beherrschbare Brand- und Erdschlussabschnitte. | Geschlossener Hohlkasten wirkt als **Gassammelfalle** (H₂ ist leicht entzündlich; CO₂ verdrängt Sauerstoff). |
+| **Wechselwirkung mit 525 kV & Verkehr** | Standard-Isolations- und Abschirmtechnik; keine explosive Atmosphäre bei Lichtbogen oder Fahrzeugbrand. | Unzulässiges Risiko-Cluster aus Hochdruckgas, 525-kV-Lichtbogenpotenzial und automatisiertem Schwerlastverkehr (ATEX / StörfallV). |
+| **Dynamik & Wärmedehnung** | Flexible Kabel gleichen Träger-Schwingungen und Temperaturdehnung problemlos aus. | Dickwandige Stahlrohre reagieren empfindlich auf Bremskräfte und Tag/Nacht-Temperaturwechsel; zahlreiche Kompensatoren wären nötig. |
+| **Eigengewicht & CAPEX** | Geringe Zusatzlast; kein Aufblähen der Stützen- und Fundamentquerschnitte auf der Gesamtstrecke. | Hohes Rohr- und Armaturengewicht verteuert Stützen und Träger durchgängig – auch ohne konkreten Gas-Abnehmer. |
+| **Wartung & Notfallzugang** | Wartungsarm bzw. fernüberwacht; sichere Trennung in elektrischen Abschnitten. | Im Schadensfall müssen Absperrung, Entlüftung und Feuerwehrzugang unabhängig vom Fahrweg gewährleistet sein. |
+| **Lösung für den Bodenschutz** | Vollständige Integration im Träger **eliminiert** klassische Erdkabel-Baustellen. | **Entkoppelte Verlegung im Untergrund** entlang der Stützenreihe; auf sensiblen Abschnitten über **grabenlose Bohrverfahren (HDD)** oder kompakte Mitverlegung statt breiter 34-m-Arbeitsstreifen. |
+
+Das Argument des minimalen Bodeneingriffs bleibt vollständig erhalten – es wird lediglich technisch sauber zugeordnet: Der **Trassenträger** fungiert als Multi-Utility-Brücke für **525-kV-HGÜ und Dark Fiber** und vermeidet damit genau jene großflächigen Erdkabelgräben, die heute viele HGÜ-Projekte verzögern. **Hochdruck-H₂ und CO₂** bleiben bewusst aus dem aufgeständerten Hohlkasten ausgeschlossen. Die optionale Wegerechtspacht beschränkt sich auf den **Untergrund**, wo Standard-Schutzkonzepte (kathodischer Korrosionsschutz / KKS nach DVGW-/AfK-Regelwerk) und grabenlose Querungen eine sichere, genehmigungsfähige und vom TSB-Kernprojekt entkoppelte Koexistenz ermöglichen.
+
 ### 7.3.1 Verankerung in Achse 1 (Bankability) und Achse 4 (Umsetzungsreife)
 
 Im 4-Achsen-Bewertungsmodell erfüllen die drei Multi-Utility-Optionen unterschiedliche Rollen. Zwei Leitprinzipien gelten: (1) Nicht vertraglich gesicherte Nebenerlöse dürfen die Schuldentragfähigkeit im Basismodell nicht künstlich anheben und keine operativen Risiken fremder Sektoren in die Kern-SPV ziehen. (2) Lokale Zusatznutzen wirken dort, wo Infrastruktur sichtbar wird (insbesondere an Konverterknoten), während regulierungsintensive Bündelungen zusätzlichen Prüf- und Abstimmungsaufwand auslösen. Die Einordnung ist als `[Modellannahme]` gekennzeichnet:
