@@ -84,6 +84,9 @@ jobs:
       - name: Semantische Konsistenz (Altstrings, Paper-Quellen, DEM/H2, Chart-Schema)
         run: python3 scripts/check_semantic_consistency.py
 
+      - name: Thesis-Konsistenz (Altwerte, Bib/Sources, SVGs, SSOT, PyPSA-Status)
+        run: python3 scripts/check_thesis_consistency.py --strict-all-charts
+
       - name: Surrogat-Validator & Offline-Export-Dry-Run
         run: |
           node scripts/validate_calibration_surrogate.mjs --check

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-27",
+  "generated_at": "2026-12-28",
   "note": "Zentrale Quellen- und Referenzbasis. Jeder empirische Wert in Paper, cost_model.json, route_variants.json und Karten-Popups referenziert eine source_id. Eigene Modellparameter sind als type=model_assumption gekennzeichnet und im Rechner variierbar. Standard-Literaturquellen für das Kapitel „Stand der Forschung & Abgrenzung“ (BVWP 2030, Flyvbjerg, Ostrom, UBA Texte 50/2022, SVR, PyPSA-Eur) sind als kanonische src_*-IDs ergänzt.",
   "sources": [
     {
@@ -566,7 +566,8 @@
         "docs/07",
         "docs/08"
       ],
-      "claim_scope": "TYNDP-2024-CBA-Leitlinien: DC-Lastfluss mit PTDF, N-1-Redispatch, EENS/VoLL und Monte-Carlo-Szenarien."
+      "claim_scope": "TYNDP-2024-CBA-Leitlinien: DC-Lastfluss mit PTDF, N-1-Redispatch, EENS/VoLL und Monte-Carlo-Szenarien.",
+      "bibtex_key": "entsoe2024tyndp"
     },
     {
       "id": "src_26",
@@ -612,7 +613,8 @@
         "docs/05",
         "docs/08"
       ],
-      "claim_scope": "BVWP-2030-Referenzstandard für NKI/NKV, Diskontsatz 1,7 %, Bauzeit- und Ramp-up-Bewertung sowie Abgrenzung externer Kosten."
+      "claim_scope": "BVWP-2030-Referenzstandard für NKI/NKV, Diskontsatz 1,7 %, Bauzeit- und Ramp-up-Bewertung sowie Abgrenzung externer Kosten.",
+      "bibtex_key": "bmdv2016bvwp"
     },
     {
       "id": "src_flyvbjerg_2003_megaprojects",
@@ -1677,6 +1679,110 @@
       },
       "url_status": "verified",
       "locator_note": "BMDV-PDF am 2026-12-27 mit HTTP 200 und 7,68 MB verifiziert; Tabellen 18/19 auf den Seiten 137–138 (PDF-Seiten 136–138) geprüft."
+    },
+    {
+      "id": "src_cst_system",
+      "type": "primary",
+      "title": "Cargo sous terrain (CST): Gesamtlogistiksystem & Finanzierungsmodell",
+      "publisher": "Cargo sous terrain AG",
+      "date": "2022",
+      "url": "https://www.cst.ch/",
+      "additional_urls": [],
+      "claims": "Direkter Systemvergleich eines konsortial finanzierten, automatisierten Güter-Backbones: unterirdischer Tunnel-CAPEX statt elevierter, bündelungsfähiger TSB-Trasse; dient ausschließlich als qualitative Vergleichsfolie und liefert keine Modellkennzahlen für den TSB-NKI.",
+      "values": {},
+      "cite_key": "cst2022system",
+      "bibtex_key": "cst2022system",
+      "category": "regional_infrastructure",
+      "authors": [
+        "Cargo sous terrain AG"
+      ],
+      "year": 2022,
+      "venue_or_publisher": "Cargo sous terrain AG",
+      "doi": null,
+      "chapters": [
+        "thesis/03"
+      ],
+      "claim_scope": "System- und Finanzierungsvergleich Cargo sous terrain (unterirdischer Tunnel-CAPEX) versus eleviertes TSB-Backbone; qualitative Vergleichsstudie ohne NKI-Zahlenübernahme.",
+      "relevance": "Engster Verwandter eines automatisierten Güter-Backbones; zeigt den Systemunterschied zwischen Tunnel- und aufgeständerter Bündelungstrasse."
+    },
+    {
+      "id": "src_ifeu_ehighway_2022",
+      "type": "primary",
+      "title": "Current technical findings on the eHighway system from field tests (ELISA, FESH, eWayBW)",
+      "publisher": "IFEU – Institut für Energie- und Umweltforschung Heidelberg",
+      "date": "2022",
+      "url": "https://www.ifeu.de/fileadmin/uploads/pdf/2022-10-24_ERS_Working_Paper_TechnicalAssessment_en_v2.pdf",
+      "additional_urls": [],
+      "claims": "Empirische Gegenfolie straßengebundener Oberleitungs-Elektrifizierung (ELISA, FESH, eWayBW): verbleibende Brückenlast, Fahrerbedarf und Straßenflächenverbrauch; keine direkte Übertragung auf TSB-Kennzahlen.",
+      "values": {},
+      "cite_key": "joehrens2022ehighway",
+      "bibtex_key": "joehrens2022ehighway",
+      "category": "regional_infrastructure",
+      "authors": [
+        "Jöhrens, Julius",
+        "IFEU Heidelberg"
+      ],
+      "year": 2022,
+      "venue_or_publisher": "IFEU – Institut für Energie- und Umweltforschung Heidelberg",
+      "doi": null,
+      "chapters": [
+        "thesis/03"
+      ],
+      "claim_scope": "Vergleichsfolie eHighway-Feldversuche (ELISA/FESH/eWayBW) zu Brückenlast, Fahrerbedarf und Flächenverbrauch; qualitative Abgrenzung zum entkoppelten Güter-Backbone.",
+      "relevance": "Zeigt die Grenzen straßengebundener Elektrifizierung als Gegenfolie zum aufgeständerten Güter- und Stromkorridor."
+    },
+    {
+      "id": "src_sihk_a45_rahmedetal",
+      "type": "primary",
+      "title": "Studie zur Schadensbetrachtung für die Wirtschaft als Folge der A45-Vollsperrung (Rahmedetalbrücke)",
+      "publisher": "Südwestfälische Industrie- und Handelskammer zu Hagen (SIHK) / IW Consult",
+      "date": "2022",
+      "url": "https://www.ihk.de/hagen/servicemarken/branchen/verkehr/a45vollsperrung/studiea45-5475808",
+      "additional_urls": [],
+      "claims": "Empirischer Kontext für volkswirtschaftliche Folgekosten von Autobahnbrücken-Sperrungen und Ausweichverkehren (A45/Rahmedetalbrücke); dient als Einordnung für SUMO-Stufe-B- und Baulos-0-Brückenentlastung, ohne in den TSB-NKI eingerechnet zu werden.",
+      "values": {},
+      "cite_key": "sihk2022a45",
+      "bibtex_key": "sihk2022a45",
+      "category": "regional_infrastructure",
+      "authors": [
+        "Südwestfälische Industrie- und Handelskammer zu Hagen (SIHK)",
+        "IW Consult"
+      ],
+      "year": 2022,
+      "venue_or_publisher": "SIHK zu Hagen",
+      "doi": null,
+      "chapters": [
+        "thesis/03",
+        "thesis/06"
+      ],
+      "claim_scope": "Empirischer Beleg für wirtschaftliche Folgekosten von Autobahnbrücken-Sperrungen (A45 Rahmedetalbrücke) als Kontext, nicht als TSB-NKI-Position.",
+      "relevance": "Kontext für Brückenentlastung und Ausweichverkehr; belegt die Relevanz von Resilienz- und Erhaltungskosten."
+    },
+    {
+      "id": "src_witte2014_icm",
+      "type": "primary",
+      "title": "The Corridor Chronicles: Integrated Perspectives on European Transport Corridor Development",
+      "publisher": "Utrecht University",
+      "date": "2014",
+      "url": "https://dspace.library.uu.nl/",
+      "additional_urls": [],
+      "claims": "Theoretischer Rahmen für Integrated Corridor Management (ICM), Multi-Level-Governance und Politikintegration in europäischen Verkehrskorridoren; qualitative Grundlage für das SCE-Beteiligungsmodell.",
+      "values": {},
+      "cite_key": "witte2014corridor",
+      "bibtex_key": "witte2014corridor",
+      "category": "governance_sce",
+      "authors": [
+        "Witte, Patrick"
+      ],
+      "year": 2014,
+      "venue_or_publisher": "Utrecht University",
+      "doi": null,
+      "chapters": [
+        "thesis/03",
+        "thesis/09"
+      ],
+      "claim_scope": "Integrated Corridor Management und Korridor-Governance als qualitativer Rahmen für Partizipation und Multi-Level-Governance; liefert keine TSB-Modellparameter.",
+      "relevance": "Verbindet Korridor-Management mit Governance- und Akzeptanzfragen; ergänzt Ostrom und die SCE-Architektur."
     }
   ]
 }

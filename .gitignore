@@ -26,3 +26,6 @@ review_bundle_v1.4.0.txt
 .venv-pypsa/
 calibration/pypsa/inputs/
 calibration/pypsa/outputs/
+
+# Build-Artefakte der Thesis (Markdown/PDF werden lokal erzeugt)
+thesis/dist/
