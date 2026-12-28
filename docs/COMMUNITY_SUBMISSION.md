@@ -55,6 +55,8 @@ Die `run_id` ist ein **SHA-256-Hash** über die kanonisch sortierte Eingabe
 
 ## 5. Lokaler Smoke-Test und GitHub-Inbetriebnahme
 
+> **Runbook für künftige Schema-/Verifier-Updates:** Siehe [`docs/RUNBOOK.md`](RUNBOOK.md) – dort ist beschrieben, wann ein isolierter Workflow-Sync-PR gegen `main` nötig ist und wie Drift fail-closed diagnostiziert wird.
+
 ```bash
 # Positiv-Test (muss Exit-Code 0 liefern)
 node scripts/verify_community_run.mjs --input tests/fixtures/sample_run_valid.json
