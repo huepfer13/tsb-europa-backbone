@@ -21,6 +21,9 @@ Prüft:
  9. Portal-Reader-Dokumente: alle data-doc-Ziele existieren im Root, alle
     data-doc-title-key sind im Master und in allen 7 Sprachen vorhanden;
     Governance-, Regulatory-, LoI- und Outreach-Entwürfe sind verlinkt.
+10. EN-Fallback-Audit: meldet längere Strings in cs/pl/fr/it/nl, die identisch
+    mit dem englischen Master (und verschieden vom deutschen Master) sind.
+    Standardmäßig Warnung; mit --strict-en-fallback fail-closed.
 """
 from __future__ import annotations
 
@@ -56,6 +59,9 @@ HTML_VOID_TAGS = {
 }
 errors: list[str] = []
 warnings: list[str] = []
+STRICT_EN_FALLBACK = "--strict-en-fallback" in sys.argv[1:]
+EN_FALLBACK_MIN_CHARS = 25
+en_fallback_total = 0
 
 
 class HtmlCoverageAudit(HTMLParser):
@@ -385,8 +391,49 @@ def main() -> int:
                 err("OUTREACH_ENTWUERFE_Baulos0.md: 4 getrennte Entwürfe erwartet")
         else:
             err("OUTREACH_ENTWUERFE_Baulos0.md fehlt im Repository-Root")
+    check_en_fallbacks(parsed, active, default_lang)
+    if STRICT_EN_FALLBACK and en_fallback_total:
+        pass  # Fehler wurden in check_en_fallbacks ergänzt
     print_summary(len(active), master_src, html_checked, html_violations)
     return 1 if errors else 0
+
+
+def check_en_fallbacks(parsed: dict, active: list[str], default_lang: str) -> None:
+    global en_fallback_total
+    if "en" not in active:
+        return
+    en_master = {}
+    default_master = {}
+    for fname in OVERLAYS:
+        en_master[fname] = flatten(parsed.get(ROOT / "i18n" / "en" / fname, {}) or {})
+        default_master[fname] = flatten(parsed.get(ROOT / "i18n" / default_lang / fname, {}) or {})
+    for lang in active:
+        if lang in (default_lang, "en"):
+            continue
+        for fname in OVERLAYS:
+            lp = ROOT / "i18n" / lang / fname
+            if not lp.exists():
+                continue
+            flat = flatten(parsed.get(lp, {}) or {})
+            fallback = [
+                k for k, v in flat.items()
+                if isinstance(v, str) and len(v.strip()) > EN_FALLBACK_MIN_CHARS
+                and en_master[fname].get(k) == v
+                and default_master[fname].get(k) != v
+            ]
+            if not fallback:
+                continue
+            en_fallback_total += len(fallback)
+            prefixes: dict[str, int] = {}
+            for k in fallback:
+                pref = k.split("_", 1)[0]
+                prefixes[pref] = prefixes.get(pref, 0) + 1
+            top = ", ".join(f"{k}={v}" for k, v in sorted(prefixes.items(), key=lambda x: (-x[1], x[0]))[:4])
+            msg = f"EN-Fallback {lang}/{fname}: {len(fallback)} Strings >{EN_FALLBACK_MIN_CHARS} Zeichen identisch mit en (Top: {top}; z. B. {fallback[:3]})"
+            if STRICT_EN_FALLBACK:
+                err(msg)
+            else:
+                warnings.append(msg)
 
 
 def print_summary(active_count: int, master_src: list[str], html_checked: int = 0, html_violations: int = 0) -> None:
@@ -405,7 +452,8 @@ def print_summary(active_count: int, master_src: list[str], html_checked: int = 
         if len(errors) > 80:
             print(f"  … und {len(errors)-80} weitere")
     else:
-        print("OK: 0 Fehler – Key-Parität, Quellen, Dokumente, HTML-Coverage, Glossar und JS-Syntax valide.")
+        strict = " (strict EN-Fallback aktiv)" if STRICT_EN_FALLBACK else ""
+        print(f"OK: 0 Fehler – Key-Parität, Quellen, Dokumente, HTML-Coverage, Glossar und JS-Syntax valide{strict}. EN-Fallback-Warnungen: {en_fallback_total}")
 
 
 if __name__ == "__main__":
