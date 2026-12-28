@@ -1,7 +1,7 @@
 # Reproduzierbarkeit: Selbsttest- und Reproduktionsnachweis (externes Review ausstehend)
 
 Dieses Dokument beschreibt den vollständigen, deterministischen Reproduktionspfad des
-*TSB Europa-Backbone* auf dem Branch `fix/v1.3.1-audit-remediation` (**v1.3.1**, Audit-Remediation B-01..B-09 / M1..M15): Laufzeitumgebungen, Prüfkommandos, erwartete Kennzahlen, Daten-Provenance, Annahmen-Trennung sowie die expliziten MAUP-, Snapshot-, M7- und Modell-Non-Claims. Die statische Site benötigt **keinen Bundler und keine npm-Installation**; alle Skripte verwenden ausschließlich Node-Standardbibliothek bzw. Python-Standardbibliothek. Zitierfähigkeit: `CITATION.cff` (CFF 1.2.0, Working Paper 2.0, v1.3.1). **Dies ist kein externes Review-Verfahren; ein unabhängiges externes Review steht aus.**
+*TSB Europa-Backbone* auf dem Branch `feat/v2.2-free-campaign` (Paket-/Paper-Stand **v1.7.1**, Working Paper 2.0; die historischen Audit-Ergebnisse B-01..B-09 / M1..M15 sind in `CHANGELOG.md` dokumentiert): Laufzeitumgebungen, Prüfkommandos, erwartete Kennzahlen, Daten-Provenance, Annahmen-Trennung sowie die expliziten MAUP-, Snapshot-, M7- und Modell-Non-Claims. Die statische Site benötigt **keinen Bundler und keine npm-Installation**; alle Skripte verwenden ausschließlich Node-Standardbibliothek bzw. Python-Standardbibliothek (Playwright ist nur optionale devDependency für Browser-Smokes). Zitierfähigkeit: `CITATION.cff` (CFF 1.2.0, Working Paper 2.0, v1.7.1). **Dies ist kein externes Review-Verfahren; ein unabhängiges externes Review steht aus.**
 
 ## 1. Laufzeitumgebung
 
@@ -60,7 +60,7 @@ for f in data/*.json data/dem_profiles/*.json; do python3 -m json.tool "$f" >/de
 python3 -m json.tool data/nuts2_prosperity.geojson >/dev/null
 ```
 
-## 3. Erwartete deterministische Kennzahlen (v1.3.1)
+## 3. Erwartete deterministische Kennzahlen (kanonischer Stand v1.7.1)
 
 ### 3.1 P1-Referenz (150 km, 2 Knoten, 5.760 bediente LKW/Tag von 10.850 gewünschten, 70 % Verlagerungsquote nominal, 22,5 Mio. €/km, 300 €/t CO₂, 1,8 % Diskontsatz, 60 Jahre)
 
@@ -131,12 +131,12 @@ Alle Szenarien: Verteilung in 100 % gesperrt (`share_distribution_locked = 1.0`)
 
 - **EU-DEM-25m-Profile:** P1-B 162,955 km / max. 27,247 %, P2-B 268,446 km / 12,691 %, P3-B 165,577 km / 15,037 %. Alle drei überschreiten die 10-%-H2-Grenze; `h2_status = contradicted_by_dem_profile_requires_retracing`, `gradient_uses_10pct = false`. H2 (`45 m / 10 % / 150 km/h`) bleibt `open_research_question`/`unvalidated`.
 - **Highway-Ledger:** 18 Korridore; 9 `heuristic_api_mapping` (Band ±10 %, nicht kalibriert), 9 `model_extrapolation` (Band ±15 %); MW4 = A3/A8/A9; `src_15` Kapazität 5.760 LKW-Äq./Tag je Doppelspur, keine km-Abhängigkeit (alter 15.000+52×km-Ansatz historisch abgelöst).
-- **Chart-Schema 1.3.1 (`data/chart_series.json`):** Provenance (`generated_at_utc`, `git_commit`, `umd_sha256`, `mc_seed`, `discount_rate_base`, `sources`), `model_evolution` (Ablation mit genau einer kanonischen Stufe `is_canonical: true`), `modulation_series` (Kategorien `energy_price`, `discount_rate`, `traffic_coupling`, `monte_carlo`, `dem_profile`, `highway_damping`) mit i18n-`*_key`, Unsicherheitsbändern und Flags. Schema: `schemas/chart_series.v1.schema.json`; Gate: `scripts/check_semantic_consistency.py` prüft Schema, kanonische Stufe und Altstring-Verbot.
-- **Statische Charts:** 14 deterministische SVGs in `assets/charts/` werden ausschließlich aus `data/chart_series.json` gerendert (`scripts/build_charts.mjs --check`).
+- **Chart-Schema 1.4.0 (`data/chart_series.json`):** Provenance (`generated_at_utc`, `git_commit`, `umd_sha256`, `mc_seed`, `discount_rate_base`, `sources`), `model_evolution` (Ablation mit genau einer kanonischen Stufe `is_canonical: true`), `modulation_series` (Kategorien `energy_price`, `discount_rate`, `traffic_coupling`, `monte_carlo`, `dem_profile`, `highway_damping`) mit i18n-`*_key`, Unsicherheitsbändern und Flags. Schema: `schemas/chart_series.v1.schema.json`; Gate: `scripts/check_semantic_consistency.py` prüft Schema, kanonische Stufe und Altstring-Verbot.
+- **Statische Charts:** 16 deterministische SVGs in `assets/charts/` werden ausschließlich aus `data/chart_series.json` gerendert (`scripts/build_charts.mjs --check`).
 
 ## 4. Daten-Provenance, Literatur & Annahmen-Trennung
 
-- Beobachtete/verifizierte Quellen und explizit markierte `[Modellannahme]`-Einträge in `data/sources.json` (37 Quellen, 0 verwaist/ungenutzt); Paper-Quellen [31] (UBA Texte 50/2022) und [35] (SCSNE) sind mit den verifizierten URLs in `i18n/*/paper.json` synchron.
+- Beobachtete/verifizierte Quellen und explizit markierte `[Modellannahme]`-Einträge in `data/sources.json` (67 Quellen, 0 verwaist/ungenutzt; `url_status`/Metadatenstand siehe Quellen-Gate); Paper-Quellen [31] (UBA Texte 50/2022) und [35] (SCSNE) sind mit den verifizierten URLs in `i18n/*/paper.json` synchron. Der vollständige 7-Sprachen-Paper-Index umfasst 67 Quellen-LI-Einträge.
 - Externe Daten: Autobahn-API (Baustellen/Warnungen, 13 DE-Autobahnen), Energy-Charts API (`public_power`/`cbet` vs. `cbpf`, Fallback bei 503), Eurostat GISCO NUTS-2 2021; alle mit Zeitstempel/Status und ohne stille Fallback-Beobachtung.
 - Keine Fixtures/Stubs in produktiven JSONs; Test-Fixtures nur unter `tests/fixtures/` mit Stub-Guard.
 
@@ -161,8 +161,8 @@ Alle Szenarien: Verteilung in 100 % gesperrt (`share_distribution_locked = 1.0`)
 6. `python3 scripts/validate_i18n.py` + `python3 scripts/check_provenance.py`
 7. `python3 scripts/check_semantic_consistency.py`
 
-## 7. Versionierung, Zitierbarkeit & Einstiege (v1.3.1)
+## 7. Versionierung, Zitierbarkeit & Einstiege (v1.7.1 / v2.2-Branch)
 
-- `CHANGELOG.md` dokumentiert chronologisch `v1.3.1` (Audit-Remediation), `v1.3.0`, `v1.2.0` und ältere Stände; `[Unreleased]` ist bereinigt.
-- `CITATION.cff`: Working Paper 2.0, Version `1.3.1`; offene TODO-Felder (Autor:innen/ORCID, Finanzierung, Interessenkonflikte) bleiben fail-closed Platzhalter.
+- `CHANGELOG.md` dokumentiert chronologisch `v1.7.1`, `v1.7.0`, `v1.6.x`, `v1.3.1` und ältere Stände; `[Unreleased]` enthält den aktuellen v2.x-/Audit-Stand.
+- `CITATION.cff`: Working Paper 2.0, Version `1.7.1` (CFF 1.2.0); Autor:innen/ORCID, Finanzierung und Interessenkonflikte sind als offene Angaben im `message`-Feld kenntlich gemacht und vor externer Zitation zu ergänzen.
 - Einstiege: `index.html`, `paper.html`, `map.html`, `game.html`, `EXECUTIVE_BRIEF_Baulos0.md`, `BUERGER_FAQ_Baulos0.md`, `OUTREACH_ENTWUERFE_Baulos0.md`, `GOVERNANCE_SCE_ECKPOINTS.md`, `REGULATORY_ROADMAP_Baulos0.md`, `LOI_MUSTER_Baulos0.md`.
