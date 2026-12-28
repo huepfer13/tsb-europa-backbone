@@ -68,6 +68,7 @@ jobs:
           node --check tests/campaign_smoke.mjs
           node --check tests/calibration_surrogate.test.mjs
           node --check tests/europe_world.test.mjs
+          node --check tests/tooling.test.mjs
           python3 -m py_compile calibration/pypsa/export_surrogate.py calibration/sumo/build_network.py calibration/sumo/export_sumo_surrogate.py
 
       - name: UMD-Adapter-Drift prüfen (Single Source of Truth)
@@ -117,6 +118,9 @@ jobs:
 
       - name: Kalibrierungs-Surrogat Tests
         run: node --test tests/calibration_surrogate.test.mjs
+
+      - name: Tooling-Tests (Link-Check)
+        run: node --test tests/tooling.test.mjs
 
       - name: M2-Stromkern Tests (Diskontsatz 1,8 %)
         env:
