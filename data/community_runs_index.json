@@ -1,4 +1,20 @@
 {
   "schema_version": "2.2.0",
-  "runs": []
+  "runs": [
+    {
+      "run_id": "d15b143d0d38babde822addbca117e63a7dc7a91c6d73e19532c924efd29efb5",
+      "engine_commit": "0123abc",
+      "seed": 42,
+      "action_count": 7,
+      "verified_at": "2026-12-28T14:44:41.368Z",
+      "summary": {
+        "dscr_base": 1.2427,
+        "dscr_opt": 1.2841,
+        "trucks_shifted_per_day": 2100,
+        "hvdc_transit_gw": 2,
+        "permitting_risk_level": "moderate",
+        "decoupled_from_core_build": true
+      }
+    }
+  ]
 }
