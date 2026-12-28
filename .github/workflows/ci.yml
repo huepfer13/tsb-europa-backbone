@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, feat/v2.2-free-campaign]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates-and-tests:
+    name: Gates, Node- und Python-Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Node.js 22 einrichten
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Abhängigkeiten installieren
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          python3 -m pip install --user --break-system-packages -r requirements.txt
+
+      - name: Deterministische Gates
+        run: npm run check
+
+      - name: Node-Tests
+        run: npm test
+
+      - name: Python-/Kalibrierungs-Tests und Dry-Runs
+        run: |
+          set -euo pipefail
+          python3 -m py_compile calibration/pypsa/export_surrogate.py calibration/sumo/build_network.py calibration/sumo/export_sumo_surrogate.py
+          python3 -m unittest discover -s calibration/sumo/tests -p 'test_*.py'
+          python3 tests/pypsa_23zone.test.py
+          python3 calibration/pypsa/export_surrogate.py --dry-run
+          python3 calibration/sumo/export_sumo_surrogate.py --dry-run
+
+      - name: Unsicherheits-SSOT reproduzieren
+        run: |
+          set -euo pipefail
+          python3 scripts/run_uncertainty.py --output /tmp/uncertainty_summary.json
+          diff -q /tmp/uncertainty_summary.json data/uncertainty_summary.json
+
+      - name: Diff-Hygiene
+        run: git diff --check
+
+  browser-smokes:
+    name: Browser-Smokes (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Node.js 22 einrichten
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Abhängigkeiten und Chromium installieren
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+
+      - name: Browser-Smokes ausführen
+        run: npm run test:smokes
