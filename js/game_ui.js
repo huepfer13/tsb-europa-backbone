@@ -994,9 +994,9 @@ function renderCampaignCalibration() {
     if (powerActive) {
       const is23 = cal.model_class === 'pypsa_23zone_overlay';
       badge.textContent = is23
-        ? t('campaign_calibration_badge_pypsa_23zone', 'Stromnetz-Daten kalibriert mit PyPSA 23-Zonen-Overlay (8760 h)')
-        : t('campaign_calibration_badge', 'Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h');
-      const parts = [is23 ? cal.pypsa_version : cal.pypsa_eur_version, cal.weather_year ? String(cal.weather_year) : null].filter(Boolean);
+        ? t('campaign_calibration_badge_pypsa_23zone', 'Stromnetz-Overlay: PyPSA 23 Zonen (8760 h, nicht bilanziert)')
+        : t('campaign_calibration_badge', 'Stromnetz-Daten mit PyPSA-Eur 8760 h modelliert (nicht bilanziert)');
+      const parts = [is23 ? cal.pypsa_version : cal.pypsa_eur_version, cal.weather_year ? String(cal.weather_year) : null, cal.scope || null].filter(Boolean);
       badge.title = parts.join(' · ');
       badge.dataset.calibrated = 'true';
     } else {
@@ -1006,22 +1006,26 @@ function renderCampaignCalibration() {
   }
   const note = document.getElementById('campaignCalibrationNote');
   if (note) {
-    const show = powerActive && !!cal.applied;
+    const relief = cal && (cal.non_claim_annual_effect_mio_a != null ? cal.non_claim_annual_effect_mio_a : cal.redispatch_savings_base_mio_a);
+    const show = powerActive && relief != null && Number.isFinite(Number(relief));
     note.hidden = !show;
     if (show) {
       const is23 = cal.model_class === 'pypsa_23zone_overlay';
       note.textContent = (is23
         ? t(
           'campaign_calibration_round3_note_pypsa_23zone',
-          'Kalibrierter Stromnetz-Effekt nach Inbetriebnahme des 525-kV-Upgrades: {bonus} Mrd. € aus der PyPSA-23-Zonen-8760-h-Kalibrierung.'
+          'PyPSA-23-Zonen-Overlay (8760 h): {relief} Mio. €/a gesellschaftliche Stromnetz-Entlastung – als unmodellierter Nicht-Anspruch nicht in der Kampagnenbilanz enthalten.'
         )
         : t(
           'campaign_calibration_round3_note',
-          'Kalibrierter Stromnetz-Effekt nach Inbetriebnahme des 525-kV-Upgrades: {bonus} Mrd. € aus der PyPSA-Eur-8760-h-Kalibrierung.'
-        )).replace('{bonus}', signed(cal.balance_bonus_mrd, 2));
-      if (cal.applied_quarter_label) note.dataset.appliedQuarter = cal.applied_quarter_label;
+          'Stromnetz-Effekt: {relief} Mio. €/a – als gesellschaftlicher Nicht-Anspruch nicht in der Kampagnenbilanz enthalten.'
+        )).replace('{relief}', fmt(relief, 1));
+      note.dataset.campaignBalanceEffect = cal.campaign_balance_effect || 'unmodeled_non_claim';
+      if (cal.scope) note.dataset.overlayScope = String(cal.scope);
+      else delete note.dataset.overlayScope;
     } else {
-      note.removeAttribute('data-applied-quarter');
+      delete note.dataset.campaignBalanceEffect;
+      delete note.dataset.overlayScope;
     }
   }
 }

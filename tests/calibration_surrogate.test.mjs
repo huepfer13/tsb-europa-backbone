@@ -136,7 +136,7 @@ test('pending_offline_run surrogate is a bit-identical no-op compared to v1.7.1'
   assert.equal(Object.prototype.hasOwnProperty.call(resultPending, 'calibration'), false);
 });
 
-test('calibrated surrogate deterministically injects the redispatch benefit when 525 kV upgrade completes', () => {
+test('calibrated grid surrogate stays an unmodeled non-claim and never alters campaign balance', () => {
   const calibrated = calibratedPowerFixture();
   const baselineBefore = runUpgradePath(campaignData, null);
   const firstBefore = runUpgradePath(campaignData, calibrated);
@@ -147,9 +147,11 @@ test('calibrated surrogate deterministically injects the redispatch benefit when
   assert.equal(firstBefore.calibration.pypsa_eur_version, 'vtest-fixture');
   assert.equal(firstBefore.calibration.action_id, 'upgrade_525kv_sce');
   assert.equal(firstBefore.calibration.redispatch_savings_base_mio_a, 25);
-  assert.equal(firstBefore.calibration.balance_bonus_mrd, 0.91);
+  assert.equal(firstBefore.calibration.non_claim_annual_effect_mio_a, 25);
+  assert.equal(firstBefore.calibration.campaign_balance_effect, 'unmodeled_non_claim');
+  assert.equal(firstBefore.calibration.balance_bonus_mrd, 0);
   assert.equal(firstBefore.calibration.applied, false);
-  assert.equal(round2(firstBefore.metrics.balance_mrd - baselineBefore.metrics.balance_mrd), 0, 'bonus waits for upgrade completion');
+  assert.equal(round2(firstBefore.metrics.balance_mrd - baselineBefore.metrics.balance_mrd), 0, 'grid effect must not enter campaign balance');
 
   let baseline = baselineBefore;
   let state = firstBefore;
@@ -158,11 +160,9 @@ test('calibrated surrogate deterministically injects the redispatch benefit when
     state = stepQuarter(state);
   }
   assert.equal(state.projects.upgrade_525kv_sce.status, 'operating');
-  assert.equal(state.calibration.applied, true);
-  assert.equal(state.calibration.applied_quarter_index, 9);
-  assert.equal(state.calibration.applied_quarter_label, 'Q2 2029');
-  assert.equal(state.history[state.history.length - 1].calibration.balance_bonus_mrd, 0.91);
-  assert.equal(round2(state.metrics.balance_mrd - baseline.metrics.balance_mrd), 0.91, 'bonus applies exactly once on completion');
+  assert.equal(state.calibration.applied, false);
+  assert.equal(state.calibration.applied_quarter_index, null);
+  assert.equal(round2(state.metrics.balance_mrd - baseline.metrics.balance_mrd), 0, 'no 60-year PV bonus on completion');
   assert.equal(state.metrics.state_share_pct, baseline.metrics.state_share_pct);
   assert.equal(state.metrics.trucks_off_road, baseline.metrics.trucks_off_road);
   assert.equal(state.metrics.support_pct, baseline.metrics.support_pct);
@@ -171,15 +171,17 @@ test('calibrated surrogate deterministically injects the redispatch benefit when
     baseline = stepQuarter(baseline);
     state = stepQuarter(state);
   }
-  assert.equal(round2(state.metrics.balance_mrd - baseline.metrics.balance_mrd), 0.91, 'bonus must not double-apply');
+  assert.equal(round2(state.metrics.balance_mrd - baseline.metrics.balance_mrd), 0, 'non-claim must never double-apply');
 
   const sequence = ['baulos_0a_feucht_nbg', 'upgrade_525kv_sce'];
   const resultBaseline = evaluateNetworkCampaign(sequence, campaignData);
   const resultCalibrated = evaluateNetworkCampaign(sequence, campaignData, calibrated);
   const resultRepeat = evaluateNetworkCampaign(sequence, campaignData, calibrated);
   assert.equal(JSON.stringify(resultRepeat), JSON.stringify(resultCalibrated));
-  assert.equal(resultCalibrated.calibration.applied, true);
-  assert.equal(round2(resultCalibrated.metrics.balance_mrd - resultBaseline.metrics.balance_mrd), 0.91);
+  assert.equal(resultCalibrated.calibration.active, true);
+  assert.equal(resultCalibrated.calibration.non_claim_annual_effect_mio_a, 25);
+  assert.equal(resultCalibrated.calibration.balance_bonus_mrd, 0);
+  assert.deepEqual(withoutCalibration(resultCalibrated), resultBaseline);
 });
 
 test('pending_offline_run SUMO traffic is a bit-identical no-op', () => {
@@ -269,7 +271,7 @@ test('surrogate interpretation separates road relief sensitivities from TSB trac
   assert.deepEqual(validateSurrogate(ok, hashes), []);
 });
 
-test('calibrated power_grid_pypsa drives campaign bonus and labels the 23-zone overlay', () => {
+test('calibrated power_grid_pypsa labels the 23-zone overlay but keeps balance_mrd unchanged', () => {
   const fixture = JSON.parse(JSON.stringify(pendingSurrogate));
   fixture.power_grid_pypsa = {
     status: 'calibrated',
@@ -288,12 +290,37 @@ test('calibrated power_grid_pypsa drives campaign bonus and labels the 23-zone o
       n1_overloaded_hours_count: 3, n1_worst_contingency_id: 'ac_de_pl'
     }
   };
-  const state = runUpgradePath(campaignData, fixture);
+  let baselineState = runUpgradePath(campaignData, null);
+  let state = runUpgradePath(campaignData, fixture);
   assert.equal(state.calibration.active, true);
   assert.equal(state.calibration.model_class, 'pypsa_23zone_overlay');
+  assert.equal(state.calibration.scope, '23_zone_8760h_dc_lopf_not_full_pypsa_eur');
   assert.equal(state.calibration.pypsa_version, '0.31.1');
   assert.equal(state.calibration.redispatch_savings_base_mio_a, 12);
-  assert.equal(state.calibration.balance_bonus_mrd, 0.44);
+  assert.equal(state.calibration.non_claim_annual_effect_mio_a, 12);
+  assert.equal(state.calibration.campaign_balance_effect, 'unmodeled_non_claim');
+  assert.equal(state.calibration.balance_bonus_mrd, 0);
+  for (let i = 0; i < 4; i += 1) {
+    baselineState = stepQuarter(baselineState, campaignData);
+    state = stepQuarter(state, campaignData, fixture);
+  }
+  assert.equal(state.projects.upgrade_525kv_sce.status, 'operating');
+  assert.equal(round2(state.metrics.balance_mrd - baselineState.metrics.balance_mrd), 0, 'overlay must not create a balance bonus');
+});
+
+test('live PyPSA overlay values never jump campaign balance_mrd by the 97.77 bn € PV artifact', () => {
+  const live = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/calibration_surrogate.json'), 'utf8'));
+  assert.equal(live.power_grid_pypsa.status, 'calibrated');
+  assert.equal(live.power_grid_pypsa.scope, '23_zone_8760h_dc_lopf_not_full_pypsa_eur');
+  assert.equal(live.power_grid_pypsa.metrics.redispatch_relief_mio_a, 2677.996);
+  const sequence = ['baulos_0a_feucht_nbg', 'upgrade_525kv_sce'];
+  const baseline = evaluateNetworkCampaign(sequence, campaignData);
+  const withLive = evaluateNetworkCampaign(sequence, campaignData, live);
+  assert.equal(withLive.calibration.model_class, 'pypsa_23zone_overlay');
+  assert.equal(withLive.calibration.non_claim_annual_effect_mio_a, 2677.996);
+  assert.equal(withLive.calibration.campaign_balance_effect, 'unmodeled_non_claim');
+  assert.equal(withLive.calibration.balance_bonus_mrd, 0);
+  assert.deepEqual(withoutCalibration(withLive), baseline, 'live overlay must not alter campaign metrics or outcome');
 });
 
 test('live data/calibration_surrogate.json passes the fail-closed SSOT validator', () => {

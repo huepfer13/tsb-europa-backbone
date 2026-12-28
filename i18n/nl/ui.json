@@ -1563,8 +1563,8 @@
   "campaign_projects_progress_template": "{started} of {max} projects started",
   "campaign_stakeholder_municipalities": "Municipalities (business tax per pillar): €{quarter}m/quarter · cumulative €{cumulative}m",
   "paper_version": "v1.7.1",
-  "campaign_calibration_badge": "Elektriciteitsnetdata gekalibreerd met PyPSA-Eur 8760 h",
-  "campaign_calibration_round3_note": "Gekalibreerd neteffect na ingebruikname van de 525 kV-upgrade: {bonus} mld. € uit de PyPSA-Eur 8760 h-kalibratie.",
+  "campaign_calibration_badge": "Elektriciteitsnetdata gemodelleerd met PyPSA-Eur 8760 u (buiten balans)",
+  "campaign_calibration_round3_note": "Neteffect: {relief} mln. €/jaar – niet-gemodelleerde vordering, niet opgenomen in de campagnebalans.",
   "campaign_sumo_badge": "SUMO traffic-flow data (display only, not game-effective)",
   "portal_hero_status": "Status: conceptfase · geen vast tracé · geen beleggingsaanbod · geen toezeggingen van derden",
   "campaign_cost_chart_kicker": "Kwartaalplanning",
@@ -1739,6 +1739,6 @@
   "campaign_event_bruecke_desc_a": "−€15m, +2 % support.",
   "campaign_event_bruecke_choice_b": "Accept closure",
   "campaign_event_bruecke_desc_b": "−4 % support, 250 fewer trucks/day shifted.",
-  "campaign_calibration_badge_pypsa_23zone": "Elektriciteitsnetdata gekalibreerd met PyPSA 23-zone-overlay (8760 u)",
-  "campaign_calibration_round3_note_pypsa_23zone": "Gekalibreerd neteffect na ingebruikname van de 525 kV-upgrade: {bonus} mld. € uit de PyPSA 23-zone-8760-u-kalibratie."
+  "campaign_calibration_badge_pypsa_23zone": "Netoverlay: PyPSA 23 zones (8760 u, buiten balans)",
+  "campaign_calibration_round3_note_pypsa_23zone": "PyPSA 23-zone-overlay (8760 u): {relief} mln. €/jaar maatschappelijke netontlasting – niet-gemodelleerde vordering, niet opgenomen in de campagnebalans."
 }

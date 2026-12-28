@@ -1563,8 +1563,8 @@
   "campaign_projects_progress_template": "{started} of {max} projects started",
   "campaign_stakeholder_municipalities": "Municipalities (business tax per pillar): €{quarter}m/quarter · cumulative €{cumulative}m",
   "paper_version": "v1.7.1",
-  "campaign_calibration_badge": "Dati della rete elettrica calibrati con PyPSA-Eur 8760 h",
-  "campaign_calibration_round3_note": "Effetto calibrato della rete elettrica dopo l’entrata in servizio dell’upgrade 525 kV: {bonus} Mrd. € dalla calibrazione PyPSA-Eur 8760 h.",
+  "campaign_calibration_badge": "Dati della rete modellati con PyPSA-Eur 8760 h (fuori bilancio)",
+  "campaign_calibration_round3_note": "Effetto rete: {relief} Mio. €/anno – credito non modellato, non incluso nel bilancio della campagna.",
   "campaign_sumo_badge": "SUMO traffic-flow data (display only, not game-effective)",
   "portal_hero_status": "Stato: fase di concetto · nessun tracciato stabilito · nessuna offerta di investimento · nessun impegno di terzi",
   "campaign_cost_chart_kicker": "Pianificazione trimestrale",
@@ -1739,6 +1739,6 @@
   "campaign_event_bruecke_desc_a": "−€15m, +2 % support.",
   "campaign_event_bruecke_choice_b": "Accept closure",
   "campaign_event_bruecke_desc_b": "−4 % support, 250 fewer trucks/day shifted.",
-  "campaign_calibration_badge_pypsa_23zone": "Dati della rete elettrica calibrati con l’overlay PyPSA a 23 zone (8760 h)",
-  "campaign_calibration_round3_note_pypsa_23zone": "Effetto di rete calibrato dopo l’entrata in servizio dell’upgrade 525 kV: {bonus} Mrd. € dalla calibrazione PyPSA 23 zone 8760 h."
+  "campaign_calibration_badge_pypsa_23zone": "Overlay rete: PyPSA 23 zone (8760 h, fuori bilancio)",
+  "campaign_calibration_round3_note_pypsa_23zone": "Overlay PyPSA 23 zone (8760 h): {relief} Mio. €/anno di sollievo sociale della rete – credito non modellato, non incluso nel bilancio della campagna."
 }

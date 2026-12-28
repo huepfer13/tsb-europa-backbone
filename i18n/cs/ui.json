@@ -1563,8 +1563,8 @@
   "campaign_projects_progress_template": "{started} of {max} projects started",
   "campaign_stakeholder_municipalities": "Municipalities (business tax per pillar): €{quarter}m/quarter · cumulative €{cumulative}m",
   "paper_version": "v1.7.1",
-  "campaign_calibration_badge": "Data elektrické sítě kalibrována pomocí PyPSA-Eur 8760 h",
-  "campaign_calibration_round3_note": "Kalibrovaný efekt elektrické sítě po uvedení 525kV upgradu do provozu: {bonus} mld. € z kalibrace PyPSA-Eur 8760 h.",
+  "campaign_calibration_badge": "Data elektrické sítě modelována s PyPSA-Eur 8760 h (mimo bilanci)",
+  "campaign_calibration_round3_note": "Efekt elektrické sítě: {relief} mil. €/rok – jako nemodelovaný nárok mimo kampaňovou bilanci.",
   "campaign_sumo_badge": "SUMO traffic-flow data (display only, not game-effective)",
   "portal_hero_status": "Stav: fáze konceptu · žádná pevná trasa · žádná nabídka investice · žádné závazky třetích stran",
   "campaign_cost_chart_kicker": "Čtvrtletní plánování",
@@ -1739,6 +1739,6 @@
   "campaign_event_bruecke_desc_a": "−€15m, +2 % support.",
   "campaign_event_bruecke_choice_b": "Accept closure",
   "campaign_event_bruecke_desc_b": "−4 % support, 250 fewer trucks/day shifted.",
-  "campaign_calibration_badge_pypsa_23zone": "Data elektrické sítě kalibrována pomocí PyPSA 23zónového overlaye (8760 h)",
-  "campaign_calibration_round3_note_pypsa_23zone": "Kalibrovaný efekt elektrické sítě po uvedení 525 kV posílení do provozu: {bonus} mld. € z 23zónové kalibrace PyPSA 8760 h."
+  "campaign_calibration_badge_pypsa_23zone": "Overlay elektrické sítě: PyPSA 23 zón (8760 h, mimo bilanci)",
+  "campaign_calibration_round3_note_pypsa_23zone": "Overlay PyPSA 23 zón (8760 h): {relief} mil. €/rok společenské odlehčení sítě – jako nemodelovaný nárok mimo kampaňovou bilanci."
 }

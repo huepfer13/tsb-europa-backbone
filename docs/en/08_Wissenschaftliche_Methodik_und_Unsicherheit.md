@@ -177,3 +177,8 @@ Reproduction: `python3 scripts/run_uncertainty.py` → `data/uncertainty_summary
 ### Quellen der Standardliteratur und Projektstände
 
 `src_bvwp2030_methodenhandbuch`, `src_flyvbjerg_2003_megaprojects`, `src_ostrom_1990_commons`, `src_uba_texte_50_2022`, `src_svr_jg_2024_25`, `src_pypsa_eur_hoersch_2018`, `src_tent_reg_2024_1679`, `src_scsne_2026`, `src_rail_baltica_2026`, `src_jaspers_eib_ua_md_2023`. Reproduktion: `python3 scripts/run_uncertainty.py` und `node --test tests/simulation.test.mjs`.
+
+### 7.5 Calibration overlay: 23 zones, 8760 h, explicitly not a full stack
+
+`data/calibration_surrogate.json` records `power_grid_pypsa` as a **calibrated 23-zone/8760-h DC-Lopf overlay** (`pypsa_23zone_overlay`, `23_zone_8760h_dc_lopf_not_full_pypsa_eur`; `artifact_sha256 = 2a466595…`). The full PyPSA-Eur stack remains open under `power_8760h` with status `pending_offline_run`. The overlay metric `redispatch_relief_mio_a = 2,677.996` is a societal sensitivity (€120/MWh × 1/2·Σ|Δp|); `data/canonical_metrics.json` explicitly lists `avoided_redispatch_and_grid_relief` under `unmodeled_non_claims`. In the quarterly campaign it is therefore shown only as an information note (“not in balance”) and is not multiplied by a 60-year present-value factor into `balance_mrd` or `present_value_net_mio`.
+

@@ -585,25 +585,27 @@ function resolvePowerCalibration(surrogateData, data) {
   const actionId = typeof hook.action_id === 'string' && hook.action_id.trim()
     ? hook.action_id
     : 'upgrade_525kv_sce';
-  const years = isFiniteNumber(hook.horizon_years) ? hook.horizon_years : 60;
-  const rate = isFiniteNumber(hook.discount_rate) ? hook.discount_rate : 0.018;
-  const divisor = isFiniteNumber(hook.unit_divisor) ? hook.unit_divisor : 1000;
-  const pvFactor = rate === 0 ? years : (1 - Math.pow(1 + rate, -years)) / rate;
-  const balanceBonusMrd = roundTo((base * pvFactor) / divisor, 2);
+  // W1: The 23-zone 8760-h PyPSA overlay is an external/societal redispatch
+  // sensitivity. canonical_metrics.json lists "avoided_redispatch_and_grid_relief"
+  // as an unmodeled non-claim, so it must never be multiplied by a 60-year PV
+  // factor and booked into the 24-year campaign balance_mrd (scale −6..+3 Mrd €).
+  // Keep it as a transparent, deterministic info field only.
   return {
     active: true,
     surrogate_status: sourceStatus,
     model_class: modelClass,
+    scope: typeof pg?.scope === 'string' ? pg.scope : null,
     pypsa_eur_version: pypsaEurVersion,
     pypsa_version: pypsaVersion,
     solver: typeof prov.solver === 'string' ? prov.solver : null,
     weather_year: isFiniteNumber(prov.weather_year) ? prov.weather_year : null,
     action_id: actionId,
-    redispatch_savings_base_mio_a: roundTo(base, 2),
-    redispatch_savings_min_mio_a: isFiniteNumber(savings.min) ? roundTo(savings.min, 2) : null,
-    redispatch_savings_max_mio_a: isFiniteNumber(savings.max) ? roundTo(savings.max, 2) : null,
-    pv_factor: roundTo(pvFactor, 4),
-    balance_bonus_mrd: balanceBonusMrd,
+    redispatch_savings_base_mio_a: roundTo(base, 3),
+    redispatch_savings_min_mio_a: isFiniteNumber(savings.min) ? roundTo(savings.min, 3) : null,
+    redispatch_savings_max_mio_a: isFiniteNumber(savings.max) ? roundTo(savings.max, 3) : null,
+    non_claim_annual_effect_mio_a: roundTo(base, 3),
+    campaign_balance_effect: 'unmodeled_non_claim',
+    balance_bonus_mrd: 0,
     applied: false,
     applied_quarter_index: null,
     applied_quarter_label: null
@@ -751,7 +753,6 @@ export function stepQuarter(state, campaignData = null, surrogateData = null, ev
   // 2) complete projects in deterministic action order, apply network effects + unlock slots.
   const completedSet = new Set(state.completed_ids);
   const completionDetails = [];
-  let calibrationApplied = false;
   for (const actionId of completions) {
     const action = actionById.get(actionId);
     const ctx = {
@@ -765,18 +766,6 @@ export function stepQuarter(state, campaignData = null, surrogateData = null, ev
     const grantDiff = roundTo(financingMix.grant_pct - action.funding_share_pct, 1);
     if (grantDiff !== 0) deltas.state_share_pct += grantDiff * opCfg.financing.grant_state_share_weight;
     if (financingMix.sce_pct > 0) deltas.support_pct += opCfg.financing.sce_support_bonus_pct;
-    if (
-      next.calibration &&
-      next.calibration.active === true &&
-      !next.calibration.applied &&
-      next.calibration.action_id === actionId
-    ) {
-      deltas.balance_mrd += next.calibration.balance_bonus_mrd;
-      next.calibration.applied = true;
-      next.calibration.applied_quarter_index = quarterIndex;
-      next.calibration.applied_quarter_label = formatQuarterLabel(quarterIndex, next.start_year);
-      calibrationApplied = true;
-    }
     const before = clone(next.metrics);
     const nextTrucksOffRoad = Math.max(bounds.trucks_off_road_min, Math.round(before.trucks_off_road + deltas.trucks_off_road));
     next.metrics = {
@@ -961,14 +950,6 @@ export function stepQuarter(state, campaignData = null, surrogateData = null, ev
     metrics: clone(next.metrics),
     max_build_slots: next.max_build_slots
   };
-  if (calibrationApplied) {
-    snapshot.calibration = {
-      action_id: next.calibration.action_id,
-      redispatch_savings_base_mio_a: next.calibration.redispatch_savings_base_mio_a,
-      balance_bonus_mrd: next.calibration.balance_bonus_mrd,
-      applied_quarter_label: next.calibration.applied_quarter_label
-    };
-  }
   next.history = next.history.concat([snapshot]);
 
   if (next.timeline_complete) {

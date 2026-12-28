@@ -150,7 +150,9 @@
         "KOS",
         "KYI",
         "LVV",
+        "NUE",
         "ODS",
+        "PLZ",
         "SOF"
       ],
       "id": "chap_east",
@@ -165,7 +167,8 @@
         "O07_KYI_ODS",
         "O08_LVV_CHI",
         "O09_CHI_ODS",
-        "O10_SOF_IST"
+        "O10_SOF_IST",
+        "E11_NUE_PLZ"
       ],
       "title_key": "europe_chapter_east_title"
     },
@@ -9682,7 +9685,7 @@
       "data/highways.json"
     ],
     "mega_source": "data/mega_clusters.json (8 Mega-Cluster, Dachser-Eurohubs, DB-Cargo-Knoten und Seehäfen)",
-    "model_note": "[Modellannahme] Basis-Korridorlayer der Europa-Erweiterung (41 Kern + 39 Ausbau + 20 Speditionshubs) mit 73 Basiskorridoren; die Gesamtspielwelt in data/game_world.json umfasst additiv 274 Routen (inkl. Top-100-, Stützpunkt-, Mega-/Bahn-, Industrie- und Lkw-Zwangs-Korridorschicht). Gesamtspielwelt: 274 Routen, 195 Hubs; alle neuen Layer sind additiv ([Modellannahme]).",
+    "model_note": "[Modellannahme] Basis-Korridorlayer der Europa-Erweiterung (41 Kern + 39 Ausbau + 20 Speditionshubs) mit 74 Basiskorridoren; die Gesamtspielwelt in data/game_world.json umfasst additiv 275 Routen (inkl. Top-100-, Stützpunkt-, Mega-/Bahn-, Industrie- und Lkw-Zwangs-Korridorschicht). Gesamtspielwelt: 275 Routen, 195 Hubs; alle neuen Layer sind additiv ([Modellannahme]).",
     "support_source": "data/support_points.json (25 regionale Stützpunkte zur Lücken-/Redundanzschließung)",
     "top100_source": "data/logistics_top100.json (Top-100 Speditions-/Logistik-Hubs, 5 Cluster, nutzerseitige Kuratierung 2026-12-27)"
   },
@@ -12764,6 +12767,59 @@
         [
           48.92,
           2.29
+        ]
+      ]
+    },
+    {
+      "capture_share": 0.18,
+      "chapter": "chap_east",
+      "coords": [
+        [
+          49.386,
+          11.115
+        ],
+        [
+          49.44,
+          11.85
+        ],
+        [
+          49.55,
+          12.55
+        ],
+        [
+          49.65,
+          13
+        ],
+        [
+          49.713,
+          13.215
+        ]
+      ],
+      "curated_model_assumption": true,
+      "from": "NUE",
+      "id": "E11_NUE_PLZ",
+      "km": 156.8,
+      "mode": "land",
+      "name": "Nürnberg–Pilsen (A6)",
+      "note": "[Modellannahme] Korridor-Hypothese zur Anbindung des Kern-Hubs Pilsen-Nýřany an Nürnberg/Feucht (A6); physische Trassierung/Genehmigung offen.",
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "terrain_factor": 1,
+      "to": "PLZ",
+      "via": [
+        [
+          49.44,
+          11.85
+        ],
+        [
+          49.55,
+          12.55
+        ],
+        [
+          49.65,
+          13
         ]
       ]
     },
@@ -18700,7 +18756,7 @@
     "core_hubs": 41,
     "counts_by_verdict": {
       "conditional": 196,
-      "not_prioritized": 78,
+      "not_prioritized": 79,
       "prioritize": 0
     },
     "economic_viable_count": 0,
@@ -25771,6 +25827,32 @@
         "verdict": "not_prioritized"
       },
       {
+        "annual_opex_mio_eur": 84.29,
+        "annual_public_benefit_mio_eur": 4.22,
+        "annual_revenue_mio_eur": 3.27,
+        "bcr": 0.0206,
+        "capex_mio_eur": 4410,
+        "chapter": "chap_east",
+        "economic_viable": false,
+        "economic_warning": "negative_nki",
+        "from": "NUE",
+        "from_tier": "core",
+        "id": "E11_NUE_PLZ",
+        "length_km": 156.8,
+        "mode": "land",
+        "name": "Nürnberg–Pilsen (A6)",
+        "new_hubs_connected": 0,
+        "nki_mio_eur": -7333.1,
+        "priority_score": 0.071,
+        "rank": 272,
+        "requested_trucks_day": 229,
+        "served_trucks_day": 229,
+        "spilled_trucks_day": 0,
+        "to": "PLZ",
+        "to_tier": "core",
+        "verdict": "not_prioritized"
+      },
+      {
         "annual_opex_mio_eur": 166.24,
         "annual_public_benefit_mio_eur": 8.06,
         "annual_revenue_mio_eur": 6.24,
@@ -25788,7 +25870,7 @@
         "new_hubs_connected": 0,
         "nki_mio_eur": -14496.4,
         "priority_score": 0.069,
-        "rank": 272,
+        "rank": 273,
         "requested_trucks_day": 221,
         "served_trucks_day": 221,
         "spilled_trucks_day": 0,
@@ -25814,7 +25896,7 @@
         "new_hubs_connected": 0,
         "nki_mio_eur": -10091,
         "priority_score": 0.044,
-        "rank": 273,
+        "rank": 274,
         "requested_trucks_day": 140,
         "served_trucks_day": 140,
         "spilled_trucks_day": 0,
@@ -25840,7 +25922,7 @@
         "new_hubs_connected": 0,
         "nki_mio_eur": -14682.1,
         "priority_score": 0.03,
-        "rank": 274,
+        "rank": 275,
         "requested_trucks_day": 95,
         "served_trucks_day": 95,
         "spilled_trucks_day": 0,
@@ -25849,7 +25931,7 @@
         "verdict": "not_prioritized"
       }
     ],
-    "routes_total": 274,
+    "routes_total": 275,
     "schema_version": "1.0.0",
     "suggested_route_ids": [
       "M10_TO_ANR",
@@ -25866,7 +25948,7 @@
     "top100_hubs": 59,
     "verdict_definition": "prioritize nur bei NKI >= 0 und BCR >= 1; conditional = Auslastungs-/Anschlussscore ohne Wirtschaftlichkeitsfreigabe; not_prioritized = unter Schwellenwert."
   },
-  "status": "Additive Europa-Backbone-Spielwelt: 195 Hubs, 274 Routen, 15 Kapitel (Basis 73 + Top-100/Stützpunkt/Mega/Industrie/Zwangs-Korridor); [Modellannahme].",
+  "status": "Additive Europa-Backbone-Spielwelt: 195 Hubs, 275 Routen, 15 Kapitel (Basis 74 + Top-100/Stützpunkt/Mega/Industrie/Zwangs-Korridor); [Modellannahme].",
   "support_points": {
     "chapter": {
       "description_key": "europe_chapter_support_desc",

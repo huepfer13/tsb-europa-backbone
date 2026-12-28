@@ -1563,8 +1563,8 @@
   "campaign_projects_progress_template": "{started} von {max} Projekten gestartet",
   "campaign_stakeholder_municipalities": "Kommunen (Gewerbesteuer je Stützpfeiler): {quarter} Mio. €/Q · kumuliert {cumulative} Mio. €",
   "paper_version": "v1.7.1",
-  "campaign_calibration_badge": "Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h",
-  "campaign_calibration_round3_note": "Kalibrierter Stromnetz-Effekt nach Inbetriebnahme des 525-kV-Upgrades: {bonus} Mrd. € aus der PyPSA-Eur-8760-h-Kalibrierung.",
+  "campaign_calibration_badge": "Stromnetz-Daten mit PyPSA-Eur 8760 h modelliert (nicht bilanziert)",
+  "campaign_calibration_round3_note": "Stromnetz-Effekt: {relief} Mio. €/a – als gesellschaftlicher Nicht-Anspruch nicht in der Kampagnenbilanz enthalten.",
   "campaign_sumo_badge": "SUMO-Verkehrsflussdaten (nur Anzeige, nicht spielwirksam)",
   "portal_hero_status": "Status: Konzeptphase · keine festgelegte Trasse · kein Beteiligungsangebot · keine Zusage Dritter",
   "campaign_cost_chart_kicker": "Quartalsplanung",
@@ -1739,6 +1739,6 @@
   "campaign_event_bruecke_desc_a": "−15 Mio. €, +2 % Rückhalt.",
   "campaign_event_bruecke_choice_b": "Sperrung hinnehmen",
   "campaign_event_bruecke_desc_b": "−4 % Rückhalt, 250 LKW/Tag weniger Wirkung.",
-  "campaign_calibration_badge_pypsa_23zone": "Stromnetz-Daten kalibriert mit PyPSA 23-Zonen-Overlay (8760 h)",
-  "campaign_calibration_round3_note_pypsa_23zone": "Kalibrierter Stromnetz-Effekt nach Inbetriebnahme des 525-kV-Upgrades: {bonus} Mrd. € aus der PyPSA-23-Zonen-8760-h-Kalibrierung."
+  "campaign_calibration_badge_pypsa_23zone": "Stromnetz-Overlay: PyPSA 23 Zonen (8760 h, nicht bilanziert)",
+  "campaign_calibration_round3_note_pypsa_23zone": "PyPSA-23-Zonen-Overlay (8760 h): {relief} Mio. €/a gesellschaftliche Stromnetz-Entlastung – als unmodellierter Nicht-Anspruch nicht in der Kampagnenbilanz enthalten."
 }

@@ -2154,7 +2154,10 @@
     savedEl.classList.toggle('has-savings', k.savedLkwPerDay > 0);
     $('dashAvgLoad').innerHTML = '<span class="bad">' + k.avgLoadNoTsb + '%</span><span class="arrow">→</span><span class="' + (k.avgLoadWithTsb < k.avgLoadNoTsb ? 'good' : 'neutral') + '">' + k.avgLoadWithTsb + '%</span>';
     $('dashTsbKm').textContent = unitKm(fmt(k.tsbKm));
-    $('dashTerminals').textContent = k.connectedTerminals + '/' + k.totalTerminals;
+    var coreConnected = k.connectedCoreTerminals != null ? k.connectedCoreTerminals : k.connectedTerminals;
+    var coreTotal = k.totalCoreTerminals != null ? k.totalCoreTerminals : k.totalTerminals;
+    $('dashTerminals').textContent = coreConnected + '/' + coreTotal;
+    $('dashTerminals').title = k.connectedTerminals + ' / ' + k.totalTerminals;
 
     $('storyBadge').textContent = tr('stage_word', 'Stufe') + ' ' + step + ' / 9';
     $('storyYear').textContent = stepInfo.labelYear;
@@ -2162,7 +2165,8 @@
     $('kpiKm').textContent = unitKm(fmt(k.tsbKm));
     $('kpiLkw').textContent = k.savedLkwPerDay > 0 ? '−' + fmt(k.savedLkwPerDay) : (k.savedLkwPerDay < 0 ? '+' + fmt(-k.savedLkwPerDay) : '0');
     $('kpiLkw').className = 'story-kpi-val ' + (k.savedLkwPerDay > 0 ? 'is-good' : k.savedLkwPerDay < 0 ? 'is-alert' : 'is-neutral');
-    $('kpiTerminals').textContent = k.connectedTerminals + ' / ' + k.totalTerminals;
+    $('kpiTerminals').textContent = coreConnected + ' / ' + coreTotal;
+    $('kpiTerminals').title = k.connectedTerminals + ' / ' + k.totalTerminals;
     var avgEl = $('kpiAvgLoad');
     avgEl.textContent = k.avgLoadWithTsb + ' %';
     avgEl.style.color = SIM.loadColor(k.avgLoadWithTsb);

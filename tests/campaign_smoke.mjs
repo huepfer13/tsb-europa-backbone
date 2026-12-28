@@ -394,7 +394,7 @@ try {
   await assertNoJargon(page, 'Operative Regler');
   await page.locator('#campaignRestartQuarter').click();
 
-  // Europa-Erweiterung: 195 Hubs (41 Kern + 39 Erweiterung + 20 Spedition + 59 Top-100 + 25 Stützpunkte + 11 Mega/Bahn) und 274 spielbare Korridore.
+  // Europa-Erweiterung: 195 Hubs (41 Kern + 39 Erweiterung + 20 Spedition + 59 Top-100 + 25 Stützpunkte + 11 Mega/Bahn) und 275 spielbare Korridore.
   await page.locator('#tabEurope').click();
   await page.waitForSelector('#europeMode:not([hidden])', { timeout: 5000 });
   const europeInitial = await page.evaluate(() => ({
@@ -409,8 +409,8 @@ try {
   }));
   assert.equal(europeInitial.mode, 'europe');
   assert.equal(europeInitial.hubs, 195, 'Europa-Karte muss 195 Hubs rendern');
-  assert.equal(europeInitial.routes, 274, 'Europa-Karte muss 274 Korridore rendern');
-  assert.equal(europeInitial.cards, 274, 'Alle 274 Routen sind als spielbare Karten gelistet');
+  assert.equal(europeInitial.routes, 275, 'Europa-Karte muss 275 Korridore rendern');
+  assert.equal(europeInitial.cards, 275, 'Alle 275 Routen sind als spielbare Karten gelistet');
   assert.equal(europeInitial.chapters, 16, 'Alle Kapitel + 5 Top-100-Cluster + Speditions-/Stützpunkt-/Mega-/Zwangs-Korridor-Kapitel');
   assert.match(europeInitial.connected, /^0\s*\/\s*195$/);
   assert.match(europeInitial.solver, /0 wirtschaftlich tragfähig/);
@@ -462,7 +462,7 @@ try {
     selectedCards: document.querySelectorAll('#europeRouteList .europe-route-card.is-selected').length,
     connected: document.getElementById('europeKpiConnected').textContent
   }));
-  assert.match(europeSolver.routes, /8\s*\/\s*274/);
+  assert.match(europeSolver.routes, /8\s*\/\s*275/);
   assert.ok(europeSolver.selectedCards > 0);
   assert.match(europeSolver.connected, /^10\s*\/\s*195$/);
   await assertNoJargon(page, 'Europa 195 Hubs');
@@ -471,7 +471,7 @@ try {
     routes: document.getElementById('europeKpiRoutes').textContent,
     connected: document.getElementById('europeKpiConnected').textContent
   }));
-  assert.match(europeReset.routes, /0\s*\/\s*274/);
+  assert.match(europeReset.routes, /0\s*\/\s*275/);
   assert.match(europeReset.connected, /^0\s*\/\s*195$/);
 
   await context.close();
@@ -496,6 +496,21 @@ try {
       curtailment_reduction_gwh_a: 50.0,
       reverse_cba_reference_gap_mio_a: 115.4,
       reverse_cba_gap_remaining_mio_a: 90.4
+    },
+    power_grid_pypsa: {
+      status: 'calibrated',
+      model_class: 'pypsa_23zone_overlay',
+      scope: '23_zone_8760h_dc_lopf_not_full_pypsa_eur',
+      provenance: {
+        pypsa_version: '0.31.1', solver: 'highs', solver_method: 'dual_simplex', weather_year: 2019, snapshots: 8760, seed: 20261227,
+        input_manifest_sha256: 'a'.repeat(64), artifact_sha256: 'b'.repeat(64), generated_at_utc: '2026-12-28T12:00:00Z'
+      },
+      metrics: {
+        redispatch_relief_gwh_a: 22316.634, redispatch_relief_mio_a: 2677.996, system_cost_delta_mio_a: 5383.759,
+        curtailment_reduction_gwh_a: 7891.288, pv_self_consumption_8760h_pct: 100.0, pv_load_coverage_8760h_pct: 18.2,
+        max_loading_ac_n0_pct: 100.0, max_loading_ac_n1_pct: 100.0, max_loading_converter_n0_pct: 100.0,
+        max_loading_converter_n1_pct: 100.0, n1_overloaded_hours_count: 0, n1_worst_contingency_id: 'ac_de_ch'
+      }
     },
     traffic_baulos0_sumo: {
       status: 'calibrated',
@@ -543,14 +558,17 @@ try {
     sumoHidden: document.getElementById('campaignSumoBadge').hidden,
     sumoText: document.getElementById('campaignSumoBadge').textContent,
     sumoTitle: document.getElementById('campaignSumoBadge').title,
-    noteHidden: document.getElementById('campaignCalibrationNote').hidden
+    noteHidden: document.getElementById('campaignCalibrationNote').hidden,
+    noteText: document.getElementById('campaignCalibrationNote').textContent
   }));
   assert.equal(badges.powerHidden, false, 'Kalibriertes PyPSA-Surrogat muss Badge anzeigen');
-  assert.match(badges.powerText, /Stromnetz-Daten kalibriert mit PyPSA-Eur 8760 h/);
+  assert.match(badges.powerText, /PyPSA 23 Zonen \(8760 h, nicht bilanziert\)/);
   assert.equal(badges.sumoHidden, false, 'Kalibriertes SUMO-Surrogat muss Badge anzeigen');
   assert.match(badges.sumoText, /SUMO-Verkehrsflussdaten \(nur Anzeige/);
   assert.match(badges.sumoTitle, /25\s*%/);
-  assert.equal(badges.noteHidden, true);
+  assert.equal(badges.noteHidden, false, 'Nicht-Anspruch-Hinweis muss sichtbar sein');
+  assert.match(badges.noteText, /2\.678,0 Mio\. €\/a/);
+  assert.match(badges.noteText, /nicht in der Kampagnenbilanz enthalten/);
   await assertNoJargon(page3, 'Kalibriert Start');
   await page3.locator('#map-layer-0a').dispatchEvent('click');
   await page3.locator('[data-campaign-action="baulos_0b_regensburg"]').click();
@@ -561,11 +579,14 @@ try {
   const note = await page3.evaluate(() => ({
     hidden: document.getElementById('campaignCalibrationNote').hidden,
     text: document.getElementById('campaignCalibrationNote').textContent,
-    appliedQuarter: document.getElementById('campaignCalibrationNote').dataset.appliedQuarter
+    balanceEffect: document.getElementById('campaignCalibrationNote').dataset.campaignBalanceEffect,
+    overlayScope: document.getElementById('campaignCalibrationNote').dataset.overlayScope
   }));
-  assert.equal(note.hidden, false, 'Hinweis muss nach Fertigstellung des 525-kV-Upgrades erscheinen');
-  assert.match(note.text, /\+0,91\s*Mrd\.\s*€/);
-  assert.equal(note.appliedQuarter, 'Q2 2029');
+  assert.equal(note.hidden, false, 'Nicht-Anspruch-Hinweis bleibt nach Fertigstellung sichtbar');
+  assert.match(note.text, /2\.678,0 Mio\. €\/a/);
+  assert.match(note.text, /nicht in der Kampagnenbilanz enthalten/);
+  assert.equal(note.balanceEffect, 'unmodeled_non_claim');
+  assert.equal(note.overlayScope, '23_zone_8760h_dc_lopf_not_full_pypsa_eur');
   await assertNoJargon(page3, 'Kalibriert abgeschlossen');
   await context3.close();
   activePage = null;

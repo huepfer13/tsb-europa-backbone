@@ -162,6 +162,11 @@ Der Export schreibt ausschließlich `power_grid_pypsa` (Status `calibrated`,
 `model_class`, `scope`, Provenance und Metriken); bestehende Blöcke
 (`power_8760h` bleibt bis zu einem vollen PyPSA-Eur-Lauf `pending_offline_run`,
 `traffic_baulos0_sumo` bleibt unverändert) werden per Guard nicht verändert.
+**Abgrenzung:** Dies ist ein 23-Zonen-/8760-h-DC-Lopf-**Overlay** (`pypsa_23zone_overlay`,
+`23_zone_8760h_dc_lopf_not_full_pypsa_eur`), kein vollständiger PyPSA-Eur-Europa-Stack.
+Der ausgewiesene Redispatch-Effekt ist in `data/canonical_metrics.json` als
+`unmodeled_non_claims` geführt und wird in der Kampagne nur als nicht bilanzierter
+Info-Hinweis angezeigt – niemals als 60-Jahres-Barwert auf `balance_mrd` addiert.
 `artifact_sha256` ist der SHA-256 über die newline-verketteten SHA-256-Digests
 von `config.tsb_23zones.yaml`, `input_manifest.json`, `baseline_nep.nc` und
 `joint_tsb_stage5.nc`.

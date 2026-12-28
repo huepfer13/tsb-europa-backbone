@@ -266,3 +266,8 @@ Die folgende Rechnung beantwortet ausschließlich die Frage, welcher zusätzlich
 | Baulos 0 (ehrlich, 112,5 km) | 8.905,6 | 2.022,9 | −6.882,7 | 0,227 | 6.882,7 | +198,9 | 257,4 |
 
 *Berechnung:* ΔPV = PV-Kosten − PV-Nutzen = −NKI; Δ pro Jahr = ΔPV / PV-Faktor (60 Jahre, 1,8 % real: 36,5071 für P1-Pfade; 34,6046 für Baulos 0 mit 3,5 Jahren Bauzeit). Quelle: `js/economics.js` (`computeProjectEconomics`, `computeBaulos0BusinessCase`) auf `data/cost_model.json`; alle Werte deterministisch ohne Zusatzannahmen. Der beste H2-freie Pareto-Pfad müsste demnach zusätzlich **115,4 Mio. €/a** an heute nicht bewerteten Nutzen erschließen (Jahresnutzen 101,6 → 217,0 Mio. €/a); ob dies durch Personenverkehr, Redispatch-/Netzentlastung und Versorgungssicherheit erreichbar ist, bleibt offene Forschungs- und Politikfrage.
+
+### 7.5 Kalibrierungs-Overlay: 23 Zonen, 8760 h, ausdrücklich kein Vollstack
+
+`data/calibration_surrogate.json` führt `power_grid_pypsa` als **kalibriertes 23-Zonen-/8760-h-DC-Lopf-Overlay** (`pypsa_23zone_overlay`, `23_zone_8760h_dc_lopf_not_full_pypsa_eur`; `artifact_sha256 = 2a466595…`). Der vollständige PyPSA-Eur-Stack bleibt unter `power_8760h` mit Status `pending_offline_run` offen. Die Overlay-Metrik `redispatch_relief_mio_a = 2.677,996` ist eine gesellschaftliche Sensitivität (120 €/MWh × 1/2·Σ|Δp|); `data/canonical_metrics.json` führt `avoided_redispatch_and_grid_relief` ausdrücklich unter `unmodeled_non_claims`. Deshalb wird der Wert in der Quartals-Kampagne nur als Info-Hinweis „nicht bilanziert“ gezeigt und nicht mit einem 60-Jahres-Barwertfaktor in `balance_mrd` oder `present_value_net_mio` eingerechnet.
+

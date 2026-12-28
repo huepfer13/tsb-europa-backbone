@@ -18,10 +18,9 @@
   },
   "calibration_hook": {
     "action_id": "upgrade_525kv_sce",
-    "metric": "power_8760h.tsb_hvdc_redispatch_savings_mio_a.base",
-    "horizon_years": 60,
-    "discount_rate": 0.018,
-    "unit_divisor": 1000,
+    "metric": "power_grid_pypsa.metrics.redispatch_relief_mio_a",
+    "mode": "display_only_unmodeled_non_claim",
+    "note": "[Modellannahme] Das PyPSA-23-Zonen-8760-h-Overlay ist eine gesellschaftliche Redispatch-Sensitivität und in data/canonical_metrics.json ausdrücklich als unmodeled non-claim geführt. Es wird nur als jährlicher Info-Wert angezeigt und nicht in balance_mrd oder present_value_net_mio eingerechnet.",
     "traffic_stages_pct": {
       "both_baulos0": 75,
       "single_0a": 55,

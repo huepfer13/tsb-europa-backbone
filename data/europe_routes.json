@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "status": "[Modellannahme] Basis-Korridorlayer der Europa-Erweiterung (41 Kern + 39 Ausbau + 20 Speditionshubs) mit 73 Basiskorridoren; die Gesamtspielwelt in data/game_world.json umfasst additiv 274 Routen (inkl. Top-100-, Stützpunkt-, Mega-/Bahn-, Industrie- und Lkw-Zwangs-Korridorschicht).",
+  "status": "[Modellannahme] Basis-Korridorlayer der Europa-Erweiterung (41 Kern + 39 Ausbau + 20 Speditionshubs) mit 74 Basiskorridoren; die Gesamtspielwelt in data/game_world.json umfasst additiv 275 Routen (inkl. Top-100-, Stützpunkt-, Mega-/Bahn-, Industrie- und Lkw-Zwangs-Korridorschicht).",
   "source_ids": [
     "src_15",
     "src_tent_reg_2024_1679"
@@ -1870,6 +1870,36 @@
         "src_15"
       ],
       "note": "[Modellannahme] Speditionskorridor von einem kuratierten Großspeditions-Umschlagplatz zum TSB-Kern-/Erweiterungsnetz; keine Standortgarantie.",
+      "curated_model_assumption": true
+    },
+    {
+      "id": "E11_NUE_PLZ",
+      "name": "Nürnberg–Pilsen (A6)",
+      "chapter": "chap_east",
+      "from": "NUE",
+      "to": "PLZ",
+      "via": [
+        [
+          49.44,
+          11.85
+        ],
+        [
+          49.55,
+          12.55
+        ],
+        [
+          49.65,
+          13.0
+        ]
+      ],
+      "mode": "land",
+      "terrain_factor": 1.0,
+      "capture_share": 0.18,
+      "source_ids": [
+        "src_15",
+        "src_tent_reg_2024_1679"
+      ],
+      "note": "[Modellannahme] Korridor-Hypothese zur Anbindung des Kern-Hubs Pilsen-Nýřany an Nürnberg/Feucht (A6); physische Trassierung/Genehmigung offen.",
       "curated_model_assumption": true
     }
   ],

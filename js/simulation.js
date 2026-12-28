@@ -817,6 +817,13 @@
     var connectedTerminals = data.terminals.filter(function (t) {
       return terminalResults[t.id] && terminalResults[t.id].connected;
     }).length;
+    var coreTerminals = data.terminals.filter(function (t) {
+      return !t.tier || t.tier === 'core';
+    });
+    var totalCoreTerminals = coreTerminals.length;
+    var connectedCoreTerminals = coreTerminals.filter(function (t) {
+      return terminalResults[t.id] && terminalResults[t.id].connected;
+    }).length;
 
     // 8. TSB-km der aktiven Ebene (Baunetz, unabhängig von Störungen)
     var tsbKm =
@@ -881,6 +888,8 @@
         avgLoadWithTsb: avgWithTsb,
         connectedTerminals: connectedTerminals,
         totalTerminals: totalTerminals,
+        connectedCoreTerminals: connectedCoreTerminals,
+        totalCoreTerminals: totalCoreTerminals,
         improvedMotorways: improved,
         worsenedMotorways: worsened,
         unchangedMotorways: unchanged,

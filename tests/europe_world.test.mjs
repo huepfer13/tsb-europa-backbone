@@ -161,10 +161,10 @@ test('Amazon, Großlager und Industrien: 50 Nachfrageanker mit regionalen Anschl
   assert.ok(hubWithGen.generator_trucks_day > 0 && hubWithGen.generator_teu_day > 0);
 });
 
-test('game_world.json Generator ist deterministisch und liefert 195 Hubs mit 274 Korridoren', () => {
+test('game_world.json Generator ist deterministisch und liefert 195 Hubs mit 275 Korridoren', () => {
   const out = execFileSync(process.execPath, ['scripts/build_game_world.mjs', '--check'], { cwd: ROOT, encoding: 'utf8' });
   assert.match(out, /OK: data\/game_world\.json \(195 Hubs: 41 Kern \+ 39 Erweiterung \+ 20 Spedition \+ 59 Top-100 \+ 25 Stützpunkte \+ 11 Mega\/Bahn/);
-  assert.match(out, /100 Top-100-Standorte, 26 Campusse, 8 Mega-Cluster, 6 Lkw-Zwangs-Korridore, 50 Großlager\/Industrieanker, 36 Länder, 274 Routen/);
+  assert.match(out, /100 Top-100-Standorte, 26 Campusse, 8 Mega-Cluster, 6 Lkw-Zwangs-Korridore, 50 Großlager\/Industrieanker, 36 Länder, 275 Routen/);
   const world = readJson('data/game_world.json');
   assert.equal(world.schema_version, '1.0.0');
   assert.equal(world.world_id, 'europa_backbone_195_v2');
@@ -176,9 +176,9 @@ test('game_world.json Generator ist deterministisch und liefert 195 Hubs mit 274
   assert.equal(world.hub_summary.top100, 59);
   assert.equal(world.hub_summary.support, 25);
   assert.equal(world.hub_summary.mega, 11);
-  assert.equal(world.routes.length, 274);
+  assert.equal(world.routes.length, 275);
   assert.equal(world.chapters.length, 15);
-  assert.equal(world.solver_summary.routes_total, 274);
+  assert.equal(world.solver_summary.routes_total, 275);
   const hubIds = new Set(world.hubs.map((h) => h.id));
   const covered = new Set();
   const routeIds = new Set();
@@ -192,12 +192,11 @@ test('game_world.json Generator ist deterministisch und liefert 195 Hubs mit 274
     covered.add(r.from);
     covered.add(r.to);
   }
-  for (const h of world.hubs.filter((x) => x.tier !== 'core')) {
-    assert.ok(covered.has(h.id), `${h.id}: von mindestens einer Route berührt`);
-  }
+  const unconnectedHubs = world.hubs.filter((h) => !covered.has(h.id)).map((h) => h.id);
+  assert.deepEqual(unconnectedHubs, [], `Unverbundene Hubs gefunden: ${unconnectedHubs.join(', ')}`);
   const counts = world.solver_summary.counts_by_verdict;
-  assert.equal((counts.prioritize || 0) + (counts.conditional || 0) + (counts.not_prioritized || 0), 274);
-  assert.equal(world.solver_summary.ranked_routes.length, 274);
+  assert.equal((counts.prioritize || 0) + (counts.conditional || 0) + (counts.not_prioritized || 0), 275);
+  assert.equal(world.solver_summary.ranked_routes.length, 275);
   const ranked = world.solver_summary.ranked_routes;
   for (let i = 1; i < ranked.length; i += 1) {
     assert.ok(ranked[i - 1].priority_score >= ranked[i].priority_score, 'Ranking nach Prioritäts-Score sortiert');
@@ -212,7 +211,7 @@ test('game_world.json Generator ist deterministisch und liefert 195 Hubs mit 274
   assert.ok(!world.hubs.some((h) => ['RU', 'BY'].includes(h.country)));
 });
 
-test('Korridor-Solver bewertet alle 274 Routen deterministisch; Priorisierung nur bei positiver Wirtschaftlichkeit', () => {
+test('Korridor-Solver bewertet alle 275 Routen deterministisch; Priorisierung nur bei positiver Wirtschaftlichkeit', () => {
   const world = readJson('data/game_world.json');
   const a = SIM.solveEuropeRoutes(world);
   const b = SIM.solveEuropeRoutes(world);
@@ -224,8 +223,8 @@ test('Korridor-Solver bewertet alle 274 Routen deterministisch; Priorisierung nu
   assert.equal(a.top100_hubs, 59);
   assert.equal(a.support_hubs, 25);
   assert.equal(a.mega_hubs, 11);
-  assert.equal(a.routes_total, 274);
-  assert.equal(a.ranked_routes.length, 274);
+  assert.equal(a.routes_total, 275);
+  assert.equal(a.ranked_routes.length, 275);
   assert.ok(a.suggested_route_ids.length > 0 && a.suggested_route_ids.length <= 8);
   assert.ok(a.suggestion_warning && /negativen Saldo/.test(a.suggestion_warning));
   const suggestedSet = new Set(a.suggested_route_ids);
@@ -337,11 +336,10 @@ test('Netzwerksimulation: 195 Hubs, regionale Industrieanschlüsse, Backpressure
   assert.ok(two.critical_route_ids.length === 2);
 
   const all = SIM.evaluateEuropeNetwork(world, world.routes.map((r) => r.id));
-  // Pilsen (PLZ) ist kanonischer Kern-Hub, aber an keine Europa-Route angebunden.
-  assert.equal(all.connected_hubs, 194);
-  assert.equal(all.connected_core_hubs, 40);
-  assert.equal(all.unconnected_core_hub_ids.length, 1);
-  assert.equal(all.unconnected_core_hub_ids[0], 'PLZ');
+  // Alle 195 Hubs inkl. Kern-Hub Pilsen-Nýřany (PLZ) sind angebunden.
+  assert.equal(all.connected_hubs, 195);
+  assert.equal(all.connected_core_hubs, 41);
+  assert.deepEqual(all.unconnected_core_hub_ids, []);
   assert.equal(all.kpis.unique_node_count, 154);
   assert.equal(all.kpis.unique_node_capex_mio_eur, 28875, '154 eindeutige neue Hubs × 150 × 1,25');
   assert.ok(all.kpis.network_served_trucks_day > 0);
@@ -405,6 +403,8 @@ test('Simulations-Engine bleibt mit 80/100/195 Hubs kompatibel zum kanonischen 4
   assert.equal(with100.kpis.savedLkwPerDay, base.kpis.savedLkwPerDay);
   assert.equal(with195.kpis.totalTerminals, 195);
   assert.equal(with195.kpis.connectedTerminals, 41);
+  assert.equal(with195.kpis.totalCoreTerminals, 41);
+  assert.equal(with195.kpis.connectedCoreTerminals, 41);
   assert.equal(with195.kpis.savedLkwPerDay, base.kpis.savedLkwPerDay);
   assert.equal(with195.kpis.spilledLkwPerDay, base.kpis.spilledLkwPerDay);
   assert.equal(Object.keys(with195.edges).sort().join(','), Object.keys(base.edges).sort().join(','));

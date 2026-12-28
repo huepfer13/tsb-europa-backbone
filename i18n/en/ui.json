@@ -1563,8 +1563,8 @@
   "campaign_projects_progress_template": "{started} of {max} projects started",
   "campaign_stakeholder_municipalities": "Municipalities (business tax per pillar): €{quarter}m/quarter · cumulative €{cumulative}m",
   "paper_version": "v1.7.1",
-  "campaign_calibration_badge": "Power-grid data calibrated with PyPSA-Eur 8760 h",
-  "campaign_calibration_round3_note": "Calibrated power-grid effect after commissioning of the 525 kV upgrade: {bonus} bn € from the PyPSA-Eur 8760 h calibration.",
+  "campaign_calibration_badge": "Power-grid data modelled with PyPSA-Eur 8760 h (not in balance)",
+  "campaign_calibration_round3_note": "Power-grid effect: {relief} million €/a – an unmodeled non-claim, not included in the campaign balance.",
   "campaign_sumo_badge": "SUMO traffic-flow data (display only, not game-effective)",
   "portal_hero_status": "Status: concept phase · no fixed route · no investment offering · no commitments from third parties",
   "campaign_cost_chart_kicker": "Quarterly planning",
@@ -1739,6 +1739,6 @@
   "campaign_event_bruecke_desc_a": "−€15m, +2 % support.",
   "campaign_event_bruecke_choice_b": "Accept closure",
   "campaign_event_bruecke_desc_b": "−4 % support, 250 fewer trucks/day shifted.",
-  "campaign_calibration_badge_pypsa_23zone": "Grid data calibrated with PyPSA 23-zone overlay (8760 h)",
-  "campaign_calibration_round3_note_pypsa_23zone": "Calibrated grid effect after commissioning of the 525 kV upgrade: {bonus} bn € from the PyPSA 23-zone 8760 h calibration."
+  "campaign_calibration_badge_pypsa_23zone": "Power-grid overlay: PyPSA 23 zones (8760 h, not in balance)",
+  "campaign_calibration_round3_note_pypsa_23zone": "PyPSA 23-zone overlay (8760 h): {relief} million €/a societal grid relief – an unmodeled non-claim, not included in the campaign balance."
 }

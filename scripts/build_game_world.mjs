@@ -549,7 +549,7 @@ export function buildGameWorld() {
   const world = {
     schema_version: '1.0.0',
     world_id: 'europa_backbone_195_v2',
-    status: 'Additive Europa-Backbone-Spielwelt: 195 Hubs, 274 Routen, 15 Kapitel (Basis 73 + Top-100/Stützpunkt/Mega/Industrie/Zwangs-Korridor); [Modellannahme].',
+    status: 'Additive Europa-Backbone-Spielwelt: 195 Hubs, 275 Routen, 15 Kapitel (Basis 74 + Top-100/Stützpunkt/Mega/Industrie/Zwangs-Korridor); [Modellannahme].',
     provenance: {
       generated_at_utc: '2026-12-27T00:00:00Z',
       generator: 'scripts/build_game_world.mjs',
