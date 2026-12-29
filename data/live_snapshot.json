@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-29T04:39:17Z",
+  "generated_at": "2026-12-29T13:32:35Z",
   "source": "Autobahn GmbH des Bundes – verkehr.autobahn.de (offene API, ohne Key)",
   "api_base": "https://verkehr.autobahn.de/o/autobahn",
   "attribution": "Autobahn GmbH des Bundes / verkehr.autobahn.de – offene Daten ohne API-Key",
@@ -42,7 +42,7 @@
     "roads_ok": 13,
     "roads_partial": 0,
     "roads_fallback": 0,
-    "roadworks_total": 745,
+    "roadworks_total": 791,
     "warnings_total": 0,
     "corridors_with_live_feed": 9
   },
@@ -50,13 +50,13 @@
     "A1": {
       "road": "A1",
       "status": "ok",
-      "roadworks_count": 177,
+      "roadworks_count": 181,
       "warnings_count": 0,
       "damping_factor": 0.78,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 177
+          "count": 181
         },
         "warnings": {
           "status": "ok",
@@ -68,13 +68,13 @@
     "A2": {
       "road": "A2",
       "status": "ok",
-      "roadworks_count": 37,
+      "roadworks_count": 40,
       "warnings_count": 0,
       "damping_factor": 0.89,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 37
+          "count": 40
         },
         "warnings": {
           "status": "ok",
@@ -86,13 +86,13 @@
     "A3": {
       "road": "A3",
       "status": "ok",
-      "roadworks_count": 98,
+      "roadworks_count": 106,
       "warnings_count": 0,
-      "damping_factor": 0.82,
+      "damping_factor": 0.81,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 98
+          "count": 106
         },
         "warnings": {
           "status": "ok",
@@ -104,13 +104,13 @@
     "A4": {
       "road": "A4",
       "status": "ok",
-      "roadworks_count": 116,
+      "roadworks_count": 120,
       "warnings_count": 0,
-      "damping_factor": 0.81,
+      "damping_factor": 0.8,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 116
+          "count": 120
         },
         "warnings": {
           "status": "ok",
@@ -122,13 +122,13 @@
     "A5": {
       "road": "A5",
       "status": "ok",
-      "roadworks_count": 30,
+      "roadworks_count": 36,
       "warnings_count": 0,
-      "damping_factor": 0.9,
+      "damping_factor": 0.89,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 30
+          "count": 36
         },
         "warnings": {
           "status": "ok",
@@ -140,13 +140,13 @@
     "A6": {
       "road": "A6",
       "status": "ok",
-      "roadworks_count": 46,
+      "roadworks_count": 60,
       "warnings_count": 0,
-      "damping_factor": 0.88,
+      "damping_factor": 0.86,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 46
+          "count": 60
         },
         "warnings": {
           "status": "ok",
@@ -176,13 +176,13 @@
     "A8": {
       "road": "A8",
       "status": "ok",
-      "roadworks_count": 49,
+      "roadworks_count": 52,
       "warnings_count": 0,
       "damping_factor": 0.87,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 49
+          "count": 52
         },
         "warnings": {
           "status": "ok",
@@ -194,13 +194,13 @@
     "A9": {
       "road": "A9",
       "status": "ok",
-      "roadworks_count": 38,
+      "roadworks_count": 37,
       "warnings_count": 0,
       "damping_factor": 0.89,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 38
+          "count": 37
         },
         "warnings": {
           "status": "ok",
@@ -212,13 +212,13 @@
     "A17": {
       "road": "A17",
       "status": "ok",
-      "roadworks_count": 1,
+      "roadworks_count": 2,
       "warnings_count": 0,
-      "damping_factor": 0.98,
+      "damping_factor": 0.97,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 1
+          "count": 2
         },
         "warnings": {
           "status": "ok",
@@ -230,13 +230,13 @@
     "A24": {
       "road": "A24",
       "status": "ok",
-      "roadworks_count": 13,
+      "roadworks_count": 17,
       "warnings_count": 0,
-      "damping_factor": 0.94,
+      "damping_factor": 0.93,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 13
+          "count": 17
         },
         "warnings": {
           "status": "ok",
@@ -288,18 +288,18 @@
       "roads": [
         "A6"
       ],
-      "roadworks_count": 46,
+      "roadworks_count": 60,
       "warnings_count": 0,
-      "damping_factor": 0.88
+      "damping_factor": 0.86
     },
     "MW2": {
       "status": "ok",
       "roads": [
         "A17"
       ],
-      "roadworks_count": 1,
+      "roadworks_count": 2,
       "warnings_count": 0,
-      "damping_factor": 0.98
+      "damping_factor": 0.97
     },
     "MW3": {
       "status": "ok",
@@ -307,9 +307,9 @@
         "A6",
         "A81"
       ],
-      "roadworks_count": 77,
+      "roadworks_count": 91,
       "warnings_count": 0,
-      "damping_factor": 0.88
+      "damping_factor": 0.86
     },
     "MW4": {
       "status": "ok",
@@ -318,9 +318,9 @@
         "A8",
         "A9"
       ],
-      "roadworks_count": 185,
+      "roadworks_count": 195,
       "warnings_count": 0,
-      "damping_factor": 0.82
+      "damping_factor": 0.81
     },
     "MW5": {
       "status": "ok",
@@ -328,7 +328,7 @@
         "A2",
         "A24"
       ],
-      "roadworks_count": 50,
+      "roadworks_count": 57,
       "warnings_count": 0,
       "damping_factor": 0.89
     },
@@ -338,7 +338,7 @@
         "A1",
         "A7"
       ],
-      "roadworks_count": 279,
+      "roadworks_count": 283,
       "warnings_count": 0,
       "damping_factor": 0.78
     },
@@ -355,18 +355,18 @@
       "roads": [
         "A4"
       ],
-      "roadworks_count": 116,
+      "roadworks_count": 120,
       "warnings_count": 0,
-      "damping_factor": 0.81
+      "damping_factor": 0.8
     },
     "MW9": {
       "status": "ok",
       "roads": [
         "A5"
       ],
-      "roadworks_count": 30,
+      "roadworks_count": 36,
       "warnings_count": 0,
-      "damping_factor": 0.9
+      "damping_factor": 0.89
     },
     "MW10": {
       "status": "not_covered",
@@ -430,7 +430,7 @@
         "A9",
         "A72"
       ],
-      "roadworks_count": 45,
+      "roadworks_count": 44,
       "warnings_count": 0,
       "damping_factor": 0.89
     },
@@ -445,7 +445,7 @@
   },
   "power_snapshot": {
     "schema_version": "1.0",
-    "generated_at": "2026-12-29T04:39:20Z",
+    "generated_at": "2026-12-29T13:32:38Z",
     "source": "Fraunhofer ISE Energy-Charts API (public_power, cbet) – offene Daten ohne API-Key",
     "api_base": "https://api.energy-charts.info",
     "attribution": "Fraunhofer ISE / Energy-Charts.info – öffentliche Stromerzeugungs- und Grenzhandelsdaten",
@@ -460,7 +460,7 @@
         "net_export_gw": 3.2,
         "status": "fallback",
         "errors": [
-          "public_power[de]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "public_power[de]: TimeoutError: The read operation timed out"
         ]
       },
       "cz": {
@@ -515,7 +515,7 @@
         "net_export_gw": -0.4,
         "status": "fallback",
         "errors": [
-          "public_power[at]: URLError: <urlopen error [Errno 101] Network is unreachable>"
+          "public_power[at]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
         ]
       },
       "ch": {
@@ -562,7 +562,7 @@
       "neighbor_net_from_de_gw": {},
       "exchanges": [],
       "errors": [
-        "cbet: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+        "cbet: URLError: <urlopen error [Errno 101] Network is unreachable>"
       ]
     },
     "summary": {
@@ -575,12 +575,12 @@
       "offline": false
     },
     "errors": [
-      "public_power[de]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
+      "public_power[de]: TimeoutError: The read operation timed out",
       "public_power[cz]: URLError: <urlopen error [Errno 101] Network is unreachable>",
       "public_power[pl]: URLError: <urlopen error [Errno 101] Network is unreachable>",
       "public_power[fr]: URLError: <urlopen error [Errno 101] Network is unreachable>",
       "public_power[nl]: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "public_power[at]: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "public_power[at]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
       "public_power[ch]: URLError: <urlopen error [Errno 101] Network is unreachable>"
     ]
   }
