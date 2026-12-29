@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-28T22:29:00Z",
+  "generated_at": "2026-12-29T04:39:17Z",
   "source": "Autobahn GmbH des Bundes – verkehr.autobahn.de (offene API, ohne Key)",
   "api_base": "https://verkehr.autobahn.de/o/autobahn",
   "attribution": "Autobahn GmbH des Bundes / verkehr.autobahn.de – offene Daten ohne API-Key",
@@ -42,7 +42,7 @@
     "roads_ok": 13,
     "roads_partial": 0,
     "roads_fallback": 0,
-    "roadworks_total": 737,
+    "roadworks_total": 745,
     "warnings_total": 0,
     "corridors_with_live_feed": 9
   },
@@ -86,13 +86,13 @@
     "A3": {
       "road": "A3",
       "status": "ok",
-      "roadworks_count": 91,
+      "roadworks_count": 98,
       "warnings_count": 0,
-      "damping_factor": 0.83,
+      "damping_factor": 0.82,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 91
+          "count": 98
         },
         "warnings": {
           "status": "ok",
@@ -104,13 +104,13 @@
     "A4": {
       "road": "A4",
       "status": "ok",
-      "roadworks_count": 115,
+      "roadworks_count": 116,
       "warnings_count": 0,
       "damping_factor": 0.81,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 115
+          "count": 116
         },
         "warnings": {
           "status": "ok",
@@ -318,9 +318,9 @@
         "A8",
         "A9"
       ],
-      "roadworks_count": 178,
+      "roadworks_count": 185,
       "warnings_count": 0,
-      "damping_factor": 0.83
+      "damping_factor": 0.82
     },
     "MW5": {
       "status": "ok",
@@ -355,7 +355,7 @@
       "roads": [
         "A4"
       ],
-      "roadworks_count": 115,
+      "roadworks_count": 116,
       "warnings_count": 0,
       "damping_factor": 0.81
     },
@@ -445,7 +445,7 @@
   },
   "power_snapshot": {
     "schema_version": "1.0",
-    "generated_at": "2026-12-28T22:29:06Z",
+    "generated_at": "2026-12-29T04:39:20Z",
     "source": "Fraunhofer ISE Energy-Charts API (public_power, cbet) – offene Daten ohne API-Key",
     "api_base": "https://api.energy-charts.info",
     "attribution": "Fraunhofer ISE / Energy-Charts.info – öffentliche Stromerzeugungs- und Grenzhandelsdaten",
@@ -460,7 +460,7 @@
         "net_export_gw": 3.2,
         "status": "fallback",
         "errors": [
-          "public_power[de]: HTTPError: HTTP Error 404: Not Found"
+          "public_power[de]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
         ]
       },
       "cz": {
@@ -471,7 +471,7 @@
         "net_export_gw": -1.1,
         "status": "fallback",
         "errors": [
-          "public_power[cz]: TimeoutError: The read operation timed out"
+          "public_power[cz]: URLError: <urlopen error [Errno 101] Network is unreachable>"
         ]
       },
       "pl": {
@@ -482,7 +482,7 @@
         "net_export_gw": 0.8,
         "status": "fallback",
         "errors": [
-          "public_power[pl]: TimeoutError: The read operation timed out"
+          "public_power[pl]: URLError: <urlopen error [Errno 101] Network is unreachable>"
         ]
       },
       "fr": {
@@ -493,7 +493,7 @@
         "net_export_gw": 2.0,
         "status": "fallback",
         "errors": [
-          "public_power[fr]: HTTPError: HTTP Error 404: Not Found"
+          "public_power[fr]: URLError: <urlopen error [Errno 101] Network is unreachable>"
         ]
       },
       "nl": {
@@ -504,7 +504,7 @@
         "net_export_gw": 1.2,
         "status": "fallback",
         "errors": [
-          "public_power[nl]: HTTPError: HTTP Error 404: Not Found"
+          "public_power[nl]: URLError: <urlopen error [Errno 101] Network is unreachable>"
         ]
       },
       "at": {
@@ -515,7 +515,7 @@
         "net_export_gw": -0.4,
         "status": "fallback",
         "errors": [
-          "public_power[at]: HTTPError: HTTP Error 404: Not Found"
+          "public_power[at]: URLError: <urlopen error [Errno 101] Network is unreachable>"
         ]
       },
       "ch": {
@@ -526,7 +526,7 @@
         "net_export_gw": -1.5,
         "status": "fallback",
         "errors": [
-          "public_power[ch]: HTTPError: HTTP Error 429: Too Many Requests"
+          "public_power[ch]: URLError: <urlopen error [Errno 101] Network is unreachable>"
         ]
       }
     },
@@ -562,7 +562,7 @@
       "neighbor_net_from_de_gw": {},
       "exchanges": [],
       "errors": [
-        "cbet-Antwort ohne verwertbare Export-/Import-Flüsse"
+        "cbet: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
       ]
     },
     "summary": {
@@ -575,13 +575,13 @@
       "offline": false
     },
     "errors": [
-      "public_power[de]: HTTPError: HTTP Error 404: Not Found",
-      "public_power[cz]: TimeoutError: The read operation timed out",
-      "public_power[pl]: TimeoutError: The read operation timed out",
-      "public_power[fr]: HTTPError: HTTP Error 404: Not Found",
-      "public_power[nl]: HTTPError: HTTP Error 404: Not Found",
-      "public_power[at]: HTTPError: HTTP Error 404: Not Found",
-      "public_power[ch]: HTTPError: HTTP Error 429: Too Many Requests"
+      "public_power[de]: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
+      "public_power[cz]: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "public_power[pl]: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "public_power[fr]: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "public_power[nl]: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "public_power[at]: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "public_power[ch]: URLError: <urlopen error [Errno 101] Network is unreachable>"
     ]
   }
 }
