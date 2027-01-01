@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2027-01-01T11:05:13Z",
+  "generated_at": "2027-01-01T18:52:14Z",
   "source": "Autobahn GmbH des Bundes – verkehr.autobahn.de (offene API, ohne Key)",
   "api_base": "https://verkehr.autobahn.de/o/autobahn",
   "attribution": "Autobahn GmbH des Bundes / verkehr.autobahn.de – offene Daten ohne API-Key",
@@ -42,7 +42,7 @@
     "roads_ok": 13,
     "roads_partial": 0,
     "roads_fallback": 0,
-    "roadworks_total": 748,
+    "roadworks_total": 747,
     "warnings_total": 0,
     "corridors_with_live_feed": 9
   },
@@ -104,13 +104,13 @@
     "A4": {
       "road": "A4",
       "status": "ok",
-      "roadworks_count": 111,
+      "roadworks_count": 110,
       "warnings_count": 0,
       "damping_factor": 0.81,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 111
+          "count": 110
         },
         "warnings": {
           "status": "ok",
@@ -355,7 +355,7 @@
       "roads": [
         "A4"
       ],
-      "roadworks_count": 111,
+      "roadworks_count": 110,
       "warnings_count": 0,
       "damping_factor": 0.81
     },
@@ -445,7 +445,7 @@
   },
   "power_snapshot": {
     "schema_version": "1.0",
-    "generated_at": "2027-01-01T11:05:18Z",
+    "generated_at": "2027-01-01T18:52:18Z",
     "source": "Fraunhofer ISE Energy-Charts API (public_power, cbet) – offene Daten ohne API-Key",
     "api_base": "https://api.energy-charts.info",
     "attribution": "Fraunhofer ISE / Energy-Charts.info – öffentliche Stromerzeugungs- und Grenzhandelsdaten",
@@ -455,18 +455,19 @@
       "de": {
         "code": "DE",
         "name": "Deutschland",
-        "wind_gw": 40.07,
-        "solar_gw": 0.83,
+        "wind_gw": 18.5,
+        "solar_gw": 9.0,
         "net_export_gw": 3.2,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[de]: TimeoutError: The read operation timed out"
+        ]
       },
       "cz": {
         "code": "CZ",
         "name": "Tschechien",
-        "wind_gw": 0.2,
-        "solar_gw": 0.45,
+        "wind_gw": 0.29,
+        "solar_gw": 0.0,
         "net_export_gw": -1.1,
         "status": "ok",
         "errors": [],
@@ -475,8 +476,8 @@
       "pl": {
         "code": "PL",
         "name": "Polen",
-        "wind_gw": 4.81,
-        "solar_gw": 1.06,
+        "wind_gw": 5.51,
+        "solar_gw": 0.0,
         "net_export_gw": 0.8,
         "status": "ok",
         "errors": [],
@@ -485,8 +486,8 @@
       "fr": {
         "code": "FR",
         "name": "Frankreich",
-        "wind_gw": 19.67,
-        "solar_gw": 0.45,
+        "wind_gw": 18.01,
+        "solar_gw": 0.18,
         "net_export_gw": 2.0,
         "status": "ok",
         "errors": [],
@@ -527,19 +528,19 @@
       }
     },
     "wind_gw": {
-      "de": 40.07,
-      "cz": 0.2,
-      "pl": 4.81,
-      "fr": 19.67,
+      "de": 18.5,
+      "cz": 0.29,
+      "pl": 5.51,
+      "fr": 18.01,
       "nl": 4.5,
       "at": 1.2,
       "ch": 0.2
     },
     "solar_gw": {
-      "de": 0.83,
-      "cz": 0.45,
-      "pl": 1.06,
-      "fr": 0.45,
+      "de": 9.0,
+      "cz": 0.0,
+      "pl": 0.0,
+      "fr": 0.18,
       "nl": 2.8,
       "at": 1.5,
       "ch": 1.2
@@ -558,19 +559,20 @@
       "neighbor_net_from_de_gw": {},
       "exchanges": [],
       "errors": [
-        "cbet-Antwort ohne verwertbare Export-/Import-Flüsse"
+        "cbet: TimeoutError: The read operation timed out"
       ]
     },
     "summary": {
       "countries_total": 7,
-      "countries_ok": 4,
-      "countries_fallback": 3,
-      "wind_total_gw": 70.65,
-      "solar_total_gw": 8.29,
+      "countries_ok": 3,
+      "countries_fallback": 4,
+      "wind_total_gw": 48.21,
+      "solar_total_gw": 14.68,
       "net_export_de_gw": 3.2,
       "offline": false
     },
     "errors": [
+      "public_power[de]: TimeoutError: The read operation timed out",
       "public_power[nl]: HTTPError: HTTP Error 429: Too Many Requests",
       "public_power[at]: HTTPError: HTTP Error 429: Too Many Requests",
       "public_power[ch]: HTTPError: HTTP Error 429: Too Many Requests"
