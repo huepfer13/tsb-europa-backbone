@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T21:52:07Z",
+  "generated_at": "2027-01-01T02:45:25Z",
   "source": "Autobahn GmbH des Bundes – verkehr.autobahn.de (offene API, ohne Key)",
   "api_base": "https://verkehr.autobahn.de/o/autobahn",
   "attribution": "Autobahn GmbH des Bundes / verkehr.autobahn.de – offene Daten ohne API-Key",
@@ -42,7 +42,7 @@
     "roads_ok": 13,
     "roads_partial": 0,
     "roads_fallback": 0,
-    "roadworks_total": 750,
+    "roadworks_total": 749,
     "warnings_total": 0,
     "corridors_with_live_feed": 9
   },
@@ -50,13 +50,13 @@
     "A1": {
       "road": "A1",
       "status": "ok",
-      "roadworks_count": 182,
+      "roadworks_count": 181,
       "warnings_count": 0,
       "damping_factor": 0.78,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 182
+          "count": 181
         },
         "warnings": {
           "status": "ok",
@@ -68,13 +68,13 @@
     "A2": {
       "road": "A2",
       "status": "ok",
-      "roadworks_count": 41,
+      "roadworks_count": 40,
       "warnings_count": 0,
-      "damping_factor": 0.88,
+      "damping_factor": 0.89,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 41
+          "count": 40
         },
         "warnings": {
           "status": "ok",
@@ -158,13 +158,13 @@
     "A7": {
       "road": "A7",
       "status": "ok",
-      "roadworks_count": 97,
+      "roadworks_count": 98,
       "warnings_count": 0,
       "damping_factor": 0.82,
       "services": {
         "roadworks": {
           "status": "ok",
-          "count": 97
+          "count": 98
         },
         "warnings": {
           "status": "ok",
@@ -328,9 +328,9 @@
         "A2",
         "A24"
       ],
-      "roadworks_count": 54,
+      "roadworks_count": 53,
       "warnings_count": 0,
-      "damping_factor": 0.88
+      "damping_factor": 0.89
     },
     "MW6": {
       "status": "ok",
@@ -445,7 +445,7 @@
   },
   "power_snapshot": {
     "schema_version": "1.0",
-    "generated_at": "2026-12-31T21:52:11Z",
+    "generated_at": "2027-01-01T02:45:30Z",
     "source": "Fraunhofer ISE Energy-Charts API (public_power, cbet) – offene Daten ohne API-Key",
     "api_base": "https://api.energy-charts.info",
     "attribution": "Fraunhofer ISE / Energy-Charts.info – öffentliche Stromerzeugungs- und Grenzhandelsdaten",
@@ -466,12 +466,13 @@
       "cz": {
         "code": "CZ",
         "name": "Tschechien",
-        "wind_gw": 0.2,
-        "solar_gw": 0.0,
+        "wind_gw": 0.6,
+        "solar_gw": 1.8,
         "net_export_gw": -1.1,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[cz]: TimeoutError: The read operation timed out"
+        ]
       },
       "pl": {
         "code": "PL",
@@ -498,12 +499,13 @@
       "nl": {
         "code": "NL",
         "name": "Niederlande",
-        "wind_gw": 9.31,
-        "solar_gw": 0.0,
+        "wind_gw": 4.5,
+        "solar_gw": 2.8,
         "net_export_gw": 1.2,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[nl]: TimeoutError: The read operation timed out"
+        ]
       },
       "at": {
         "code": "AT",
@@ -513,7 +515,7 @@
         "net_export_gw": -0.4,
         "status": "fallback",
         "errors": [
-          "public_power[at]: HTTPError: HTTP Error 429: Too Many Requests"
+          "public_power[at]: TimeoutError: The read operation timed out"
         ]
       },
       "ch": {
@@ -524,25 +526,25 @@
         "net_export_gw": -1.5,
         "status": "fallback",
         "errors": [
-          "public_power[ch]: HTTPError: HTTP Error 429: Too Many Requests"
+          "public_power[ch]: TimeoutError: The read operation timed out"
         ]
       }
     },
     "wind_gw": {
       "de": 18.5,
-      "cz": 0.2,
+      "cz": 0.6,
       "pl": 2.2,
       "fr": 6.5,
-      "nl": 9.31,
+      "nl": 4.5,
       "at": 1.2,
       "ch": 0.2
     },
     "solar_gw": {
       "de": 9.0,
-      "cz": 0.0,
+      "cz": 1.8,
       "pl": 3.5,
       "fr": 5.0,
-      "nl": 0.0,
+      "nl": 2.8,
       "at": 1.5,
       "ch": 1.2
     },
@@ -560,24 +562,26 @@
       "neighbor_net_from_de_gw": {},
       "exchanges": [],
       "errors": [
-        "cbet-Antwort ohne verwertbare Export-/Import-Flüsse"
+        "cbet: TimeoutError: The read operation timed out"
       ]
     },
     "summary": {
       "countries_total": 7,
-      "countries_ok": 2,
-      "countries_fallback": 5,
-      "wind_total_gw": 38.11,
-      "solar_total_gw": 20.2,
+      "countries_ok": 0,
+      "countries_fallback": 7,
+      "wind_total_gw": 33.7,
+      "solar_total_gw": 24.8,
       "net_export_de_gw": 3.2,
       "offline": false
     },
     "errors": [
       "public_power[de]: TimeoutError: The read operation timed out",
+      "public_power[cz]: TimeoutError: The read operation timed out",
       "public_power[pl]: TimeoutError: The read operation timed out",
       "public_power[fr]: TimeoutError: The read operation timed out",
-      "public_power[at]: HTTPError: HTTP Error 429: Too Many Requests",
-      "public_power[ch]: HTTPError: HTTP Error 429: Too Many Requests"
+      "public_power[nl]: TimeoutError: The read operation timed out",
+      "public_power[at]: TimeoutError: The read operation timed out",
+      "public_power[ch]: TimeoutError: The read operation timed out"
     ]
   }
 }
