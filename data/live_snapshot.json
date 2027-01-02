@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2027-01-01T18:52:14Z",
+  "generated_at": "2027-01-02T00:43:47Z",
   "source": "Autobahn GmbH des Bundes – verkehr.autobahn.de (offene API, ohne Key)",
   "api_base": "https://verkehr.autobahn.de/o/autobahn",
   "attribution": "Autobahn GmbH des Bundes / verkehr.autobahn.de – offene Daten ohne API-Key",
@@ -445,7 +445,7 @@
   },
   "power_snapshot": {
     "schema_version": "1.0",
-    "generated_at": "2027-01-01T18:52:18Z",
+    "generated_at": "2027-01-02T00:43:52Z",
     "source": "Fraunhofer ISE Energy-Charts API (public_power, cbet) – offene Daten ohne API-Key",
     "api_base": "https://api.energy-charts.info",
     "attribution": "Fraunhofer ISE / Energy-Charts.info – öffentliche Stromerzeugungs- und Grenzhandelsdaten",
@@ -466,32 +466,35 @@
       "cz": {
         "code": "CZ",
         "name": "Tschechien",
-        "wind_gw": 0.29,
-        "solar_gw": 0.0,
+        "wind_gw": 0.6,
+        "solar_gw": 1.8,
         "net_export_gw": -1.1,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[cz]: TimeoutError: The read operation timed out"
+        ]
       },
       "pl": {
         "code": "PL",
         "name": "Polen",
-        "wind_gw": 5.51,
-        "solar_gw": 0.0,
+        "wind_gw": 2.2,
+        "solar_gw": 3.5,
         "net_export_gw": 0.8,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[pl]: TimeoutError: The read operation timed out"
+        ]
       },
       "fr": {
         "code": "FR",
         "name": "Frankreich",
-        "wind_gw": 18.01,
-        "solar_gw": 0.18,
+        "wind_gw": 6.5,
+        "solar_gw": 5.0,
         "net_export_gw": 2.0,
-        "status": "ok",
-        "errors": [],
-        "net_export_source": "fallback_modellannahme"
+        "status": "fallback",
+        "errors": [
+          "public_power[fr]: TimeoutError: The read operation timed out"
+        ]
       },
       "nl": {
         "code": "NL",
@@ -501,7 +504,7 @@
         "net_export_gw": 1.2,
         "status": "fallback",
         "errors": [
-          "public_power[nl]: HTTPError: HTTP Error 429: Too Many Requests"
+          "public_power[nl]: TimeoutError: The read operation timed out"
         ]
       },
       "at": {
@@ -529,18 +532,18 @@
     },
     "wind_gw": {
       "de": 18.5,
-      "cz": 0.29,
-      "pl": 5.51,
-      "fr": 18.01,
+      "cz": 0.6,
+      "pl": 2.2,
+      "fr": 6.5,
       "nl": 4.5,
       "at": 1.2,
       "ch": 0.2
     },
     "solar_gw": {
       "de": 9.0,
-      "cz": 0.0,
-      "pl": 0.0,
-      "fr": 0.18,
+      "cz": 1.8,
+      "pl": 3.5,
+      "fr": 5.0,
       "nl": 2.8,
       "at": 1.5,
       "ch": 1.2
@@ -559,21 +562,24 @@
       "neighbor_net_from_de_gw": {},
       "exchanges": [],
       "errors": [
-        "cbet: TimeoutError: The read operation timed out"
+        "cbet-Antwort ohne verwertbare Export-/Import-Flüsse"
       ]
     },
     "summary": {
       "countries_total": 7,
-      "countries_ok": 3,
-      "countries_fallback": 4,
-      "wind_total_gw": 48.21,
-      "solar_total_gw": 14.68,
+      "countries_ok": 0,
+      "countries_fallback": 7,
+      "wind_total_gw": 33.7,
+      "solar_total_gw": 24.8,
       "net_export_de_gw": 3.2,
       "offline": false
     },
     "errors": [
       "public_power[de]: TimeoutError: The read operation timed out",
-      "public_power[nl]: HTTPError: HTTP Error 429: Too Many Requests",
+      "public_power[cz]: TimeoutError: The read operation timed out",
+      "public_power[pl]: TimeoutError: The read operation timed out",
+      "public_power[fr]: TimeoutError: The read operation timed out",
+      "public_power[nl]: TimeoutError: The read operation timed out",
       "public_power[at]: HTTPError: HTTP Error 429: Too Many Requests",
       "public_power[ch]: HTTPError: HTTP Error 429: Too Many Requests"
     ]
